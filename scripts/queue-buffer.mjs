@@ -328,7 +328,66 @@ function getItemBrandSlugs(item) {
   return slugs;
 }
 
-function scoreItem(item, { morningPost = null, nowMs = Date.now() } = {}) {
+function looksLikeUsableImageUrl(url, usedImageUrls = new Set()) {
+  if (!url || typeof url !== "string") return false;
+  const trimmed = url.trim();
+  if (!trimmed.startsWith("https://")) return false;
+  if (trimmed === DEFAULT_IMAGE_URL) return false;
+  if (usedImageUrls.has(trimmed)) return false;
+  // Instagram via Buffer requires JPEG/PNG (rejects SVG, GIF, WebP, AVIF, data URIs)
+  if (/\.(?:svg|gif|webp|avif)(?:[?#].*)?$/i.test(trimmed)) return false;
+  return true;
+}
+
+async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
+  if (!looksLikeUsableImageUrl(url, usedImageUrls)) return null;
+  const trimmed = url.trim();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  try {
+    let res = await fetch(trimmed, {
+      method: "HEAD",
+      redirect: "follow",
+      signal: controller.signal,
+      headers: { "User-Agent": "BrandBite-SocialBot/1.0" },
+    });
+    if (res.status === 405 || res.status === 403) {
+      res = await fetch(trimmed, {
+        method: "GET",
+        redirect: "follow",
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "BrandBite-SocialBot/1.0",
+          Range: "bytes=0-1023",
+        },
+      });
+    }
+    if (!res.ok) return null;
+    const contentType = (res.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("image/jpeg") && !contentType.includes("image/png")) {
+      return null;
+    }
+    const contentLength = Number.parseInt(res.headers.get("content-length") || "", 10);
+    if (Number.isFinite(contentLength) && (contentLength < 5000 || contentLength > 8_000_000)) {
+      return null;
+    }
+    return trimmed;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function pickFirstValidImage(candidateUrls = [], usedImageUrls = new Set()) {
+  for (const url of candidateUrls) {
+    const valid = await validateSocialImageUrl(url, usedImageUrls);
+    if (valid) return valid;
+  }
+  return DEFAULT_IMAGE_URL;
+}
+
+function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs = Date.now() } = {}) {
   let score = 0;
   const ts = Date.parse(item.publishedAt || "");
   const ageHours = Number.isFinite(ts)
@@ -345,7 +404,8 @@ function scoreItem(item, { morningPost = null, nowMs = Date.now() } = {}) {
   if (item.type === "Deal") score += 22;
   else if (item.type === "Limited-Time Offer") score += 20;
   if (isRecognizedBrand(item)) score += 15;
-  if (item.image) score += 4;
+  // Strongly prioritize items with a unique, unused food photo
+  if (looksLikeUsableImageUrl(item.image, usedImageUrls)) score += 28;
 
   // Diversity boost relative to morning post (so afternoon feels genuinely different)
   if (morningPost) {
@@ -360,7 +420,7 @@ function scoreItem(item, { morningPost = null, nowMs = Date.now() } = {}) {
   return score;
 }
 
-function buildItemPayload(item) {
+function buildItemPayload(item, verifiedImageUrl = DEFAULT_IMAGE_URL) {
   const cleanBrand =
     item.brand && !/wire|desk/i.test(item.brand)
       ? scrubCompetitors(item.brand)
@@ -419,15 +479,16 @@ function buildItemPayload(item) {
     type: item.type || null,
     trendKey: null,
     text: clampCaption(captionBody, link),
-    imageUrl: DEFAULT_IMAGE_URL,
+    imageUrl: verifiedImageUrl || DEFAULT_IMAGE_URL,
     metaLabel: `${cleanBrand} — ${cleanTitle}`,
   };
 }
 
-function pickBestItem({
+async function pickBestItem({
   items,
   existingTexts,
   recentDailyPosts = [],
+  usedImageUrls = new Set(),
   morningPost = null,
   requireFreshInteresting = false,
   now = new Date(),
@@ -493,13 +554,23 @@ function pickBestItem({
 
     eligible.push({
       item,
-      score: scoreItem(item, { morningPost, nowMs }),
+      score: scoreItem(item, { morningPost, usedImageUrls, nowMs }),
     });
   }
 
   eligible.sort((a, b) => b.score - a.score);
   if (eligible.length === 0) return null;
-  return buildItemPayload(eligible[0].item);
+
+  // Prefer the highest-ranked candidate whose unique JPEG/PNG food photo actually validates
+  for (const entry of eligible.slice(0, 12)) {
+    const verifiedImg = await validateSocialImageUrl(entry.item.image, usedImageUrls);
+    if (verifiedImg) {
+      return buildItemPayload(entry.item, verifiedImg);
+    }
+  }
+
+  // Fallback to top candidate with BrandBite avatar only if no candidate had a valid photo
+  return buildItemPayload(eligible[0].item, DEFAULT_IMAGE_URL);
 }
 
 function evaluateAfternoonInterest(items, now = new Date()) {
@@ -689,6 +760,12 @@ async function main() {
   const excludeTrendKeys = new Set(
     todaysPosts.map((p) => p.trendKey).filter(Boolean)
   );
+  const usedImageUrls = new Set(
+    history.dailyPosts
+      .slice(0, 80)
+      .map((p) => p.imageUrl)
+      .filter((u) => u && u !== DEFAULT_IMAGE_URL)
+  );
 
   // 3. Determine post content (custom override OR merged special-day/trend + daily/afternoon curation)
   let postPayload = null;
@@ -721,6 +798,10 @@ async function main() {
         console.log(
           `🚨 Morning special-day / trend match: ${detectedTrend.label} (${detectedTrend.trendKey})`
         );
+        const trendImageUrl = await pickFirstValidImage(
+          detectedTrend.candidateImages || [],
+          usedImageUrls
+        );
         postPayload = {
           kind: "trend",
           itemId: null,
@@ -730,14 +811,15 @@ async function main() {
           type: "Trend",
           trendKey: detectedTrend.trendKey,
           text: detectedTrend.caption,
-          imageUrl: DEFAULT_IMAGE_URL,
+          imageUrl: trendImageUrl,
           metaLabel: `Special Day / Trend — ${detectedTrend.label}`,
         };
       } else {
-        postPayload = pickBestItem({
+        postPayload = await pickBestItem({
           items: feedItems,
           existingTexts: dedupeTexts,
           recentDailyPosts: history.dailyPosts.slice(0, 30),
+          usedImageUrls,
           morningPost: null,
           requireFreshInteresting: false,
           now,
@@ -749,6 +831,10 @@ async function main() {
         console.log(
           `🚨 Afternoon newly-emerged special-day / trend match: ${detectedTrend.label} (${detectedTrend.trendKey})`
         );
+        const trendImageUrl = await pickFirstValidImage(
+          detectedTrend.candidateImages || [],
+          usedImageUrls
+        );
         postPayload = {
           kind: "trend",
           itemId: null,
@@ -758,7 +844,7 @@ async function main() {
           type: "Trend",
           trendKey: detectedTrend.trendKey,
           text: detectedTrend.caption,
-          imageUrl: DEFAULT_IMAGE_URL,
+          imageUrl: trendImageUrl,
           metaLabel: `Special Day / Trend — ${detectedTrend.label}`,
         };
       } else {
@@ -770,10 +856,11 @@ async function main() {
           return;
         }
 
-        postPayload = pickBestItem({
+        postPayload = await pickBestItem({
           items: feedItems,
           existingTexts: dedupeTexts,
           recentDailyPosts: history.dailyPosts.slice(0, 30),
+          usedImageUrls,
           morningPost,
           requireFreshInteresting: true,
           now,
@@ -839,7 +926,7 @@ async function main() {
       continue;
     }
 
-    const input = {
+    const buildInput = (imgUrl) => ({
       channelId: ch.id,
       text: formatTextForChannel(postPayload.text, ch.service),
       schedulingType: "automatic",
@@ -847,7 +934,7 @@ async function main() {
       // so publish immediately rather than letting Buffer's queue push an afternoon post to tomorrow.
       mode: "shareNow",
       needsApproval: false,
-      assets: [{ image: { url: postPayload.imageUrl } }],
+      assets: [{ image: { url: imgUrl } }],
       ...(ch.service === "instagram"
         ? {
             metadata: {
@@ -858,10 +945,25 @@ async function main() {
             },
           }
         : {}),
-    };
+    });
 
-    const res = await bufferGraphQL(apiKey, createMutation, { input });
-    const outcome = res?.createPost;
+    let res = await bufferGraphQL(apiKey, createMutation, {
+      input: buildInput(postPayload.imageUrl),
+    });
+    let outcome = res?.createPost;
+
+    // If a channel (e.g. Instagram aspect ratio check) rejects the article photo,
+    // retry cleanly with BrandBite's square avatar so the post still publishes.
+    if (!outcome?.post?.id && postPayload.imageUrl !== DEFAULT_IMAGE_URL) {
+      console.warn(
+        `⚠️  ${ch.service} rejected image (${outcome?.message || "unknown error"}); retrying with fallback BrandBite avatar...`
+      );
+      res = await bufferGraphQL(apiKey, createMutation, {
+        input: buildInput(DEFAULT_IMAGE_URL),
+      });
+      outcome = res?.createPost;
+    }
+
     if (outcome?.post?.id) {
       queuedCount++;
       console.log(
@@ -894,6 +996,7 @@ async function main() {
       category: postPayload.category,
       type: postPayload.type,
       trendKey: postPayload.trendKey,
+      imageUrl: postPayload.imageUrl,
       label: postPayload.metaLabel,
       postedAt: now.toISOString(),
     });

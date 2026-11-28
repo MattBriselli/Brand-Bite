@@ -210,6 +210,18 @@ export function isTrendOnCooldown(candidate, firedAlerts = [], now = new Date())
   });
 }
 
+function collectCandidateImages(items) {
+  const seen = new Set();
+  const urls = [];
+  for (const item of items) {
+    const img = typeof item?.image === "string" ? item.image.trim() : "";
+    if (!img || !img.startsWith("https://") || seen.has(img)) continue;
+    seen.add(img);
+    urls.push(img);
+  }
+  return urls;
+}
+
 export function detectSameDayTrends(items = [], now = new Date()) {
   const cutoffMs = now.getTime() - TREND_WINDOW_MS;
   const recentItems = items.filter((item) => {
@@ -235,6 +247,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
         category: "Special Day",
         label: holiday.label,
         brandSlugs: [...new Set(matches.map((i) => i.brandSlug).filter(Boolean))],
+        candidateImages: collectCandidateImages(matches),
         caption: `🎉 ${holiday.label} is live right now${brandStr}! Here's a quick guide to today's best offers and app perks.\n\nLive deal tracker:\nhttps://eatbrandbite.com/?type=Deal#feed`,
       });
     }
@@ -255,6 +268,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
       category: "Deals",
       label: `Heavy Fast-Food Deal Wave (${distinctDealBrands.size} chains)`,
       brandSlugs: [...distinctDealBrands],
+      candidateImages: collectCandidateImages(recentDeals),
       caption: `💸 ${distinctDealBrands.size} chains are running deals right now (${mentions.join(", ")} & more) — great day to grab a bite and save.\n\nEvery live deal:\nhttps://eatbrandbite.com/?type=Deal#feed`,
     });
   }
@@ -278,6 +292,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
         category,
         label: `${category} Blitz (${uniqueBrands.size} brands)`,
         brandSlugs: [...uniqueBrands],
+        candidateImages: collectCandidateImages(list),
         caption: `✨ Big day for ${category}: ${mentions.join(", ")} all have fresh promos and limited-time items live today.\n\nTrack all of them live:\nhttps://eatbrandbite.com/?type=Deal#feed`,
       });
     }
