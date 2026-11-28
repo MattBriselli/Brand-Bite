@@ -12,5 +12,23 @@
       "label": "Black Friday 2026 Fast-Food Deals",
       "firedAt": "2026-11-27T15:23:07.000Z"
     }
+  ],
+  "dailyPosts": [
+    {
+      "date": "2026-11-28",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "tastingtable-5de16dd0673a",
+      "brandSlug": "aldi",
+      "crossoverBrandSlugs": [
+        "aldi",
+        "eggo"
+      ],
+      "category": "Breakfast & Diners",
+      "type": "News",
+      "trendKey": null,
+      "label": "Aldi — One Of Aldi's Best Breakfast Finds Of 2026 Rivals Eggo And Has 4X More Protein",
+      "postedAt": "2026-11-28T22:25:24.192Z"
+    }
   ]
 }

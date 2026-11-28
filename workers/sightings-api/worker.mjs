@@ -1130,8 +1130,50 @@ async function handleReactionsRequest(request, env, url) {
         if (row.reaction_type === "want") counts[row.item_id].want = Number(row.cnt || 0);
       }
 
-      return jsonResponse(request, { ok: true, counts }, 200, {
-        "Cache-Control": "public, max-age=5, stale-while-revalidate=20",
+      // Hydrate which items this reader has already pressed ("I Tried It" / "Want to Try")
+      const userVotes = {};
+      const authHeader = request.headers.get("Authorization") || "";
+      const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+      const clientId = cleanText(url.searchParams.get("clientId") || "", 64);
+      const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+      const salt = env.IP_HASH_SALT || "brandbite";
+
+      const candidateHashes = [];
+      if (idToken) {
+        const user = await verifyGoogleIdToken(idToken, env);
+        if (user?.pseudoId) {
+          candidateHashes.push(await sha256Hex(`${salt}:react:user:${user.pseudoId}`));
+        }
+      }
+      if (clientId) {
+        candidateHashes.push(await sha256Hex(`${salt}:react:${ip}:${clientId}`));
+      }
+
+      if (candidateHashes.length > 0) {
+        const hashPlaceholders = candidateHashes.map(() => "?").join(",");
+        const { results: voteRows } = await env.DB.prepare(
+          `SELECT item_id, reaction_type
+           FROM reactions
+           WHERE item_id IN (${placeholders})
+             AND voter_hash IN (${hashPlaceholders})`
+        )
+          .bind(...ids, ...candidateHashes)
+          .all();
+
+        for (const row of voteRows || []) {
+          if (!row.item_id) continue;
+          if (!userVotes[row.item_id]) userVotes[row.item_id] = {};
+          if (row.reaction_type === "tried") userVotes[row.item_id].tried = true;
+          if (row.reaction_type === "want") userVotes[row.item_id].want = true;
+        }
+      }
+
+      const isPersonalized = Boolean(idToken || clientId);
+      return jsonResponse(request, { ok: true, counts, userVotes }, 200, {
+        "Cache-Control": isPersonalized
+          ? "private, no-store"
+          : "public, max-age=5, stale-while-revalidate=20",
+        Vary: "Origin, Authorization",
       });
     } catch (err) {
       console.error(JSON.stringify({ message: "get_reactions_failed", error: String(err) }));
@@ -1166,22 +1208,45 @@ async function handleReactionsRequest(request, env, url) {
     }
 
     const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
-    const voterHash = await sha256Hex(
-      `${env.IP_HASH_SALT || "brandbite"}:react:${ip}:${clientId || "anon"}`
-    );
+    const salt = env.IP_HASH_SALT || "brandbite";
+    const authHeader = request.headers.get("Authorization") || "";
+    const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    const user = idToken ? await verifyGoogleIdToken(idToken, env) : null;
+
+    const anonHash = await sha256Hex(`${salt}:react:${ip}:${clientId || "anon"}`);
+    const userHash = user?.pseudoId
+      ? await sha256Hex(`${salt}:react:user:${user.pseudoId}`)
+      : null;
+    const primaryHash = userHash || anonHash;
 
     if (action === "remove") {
-      await env.DB.prepare(
-        `DELETE FROM reactions WHERE item_id = ? AND reaction_type = ? AND voter_hash = ?`
-      )
-        .bind(itemId, reactionType, voterHash)
-        .run();
+      if (userHash) {
+        await env.DB.prepare(
+          `DELETE FROM reactions WHERE item_id = ? AND reaction_type = ? AND voter_hash IN (?, ?)`
+        )
+          .bind(itemId, reactionType, userHash, anonHash)
+          .run();
+      } else {
+        await env.DB.prepare(
+          `DELETE FROM reactions WHERE item_id = ? AND reaction_type = ? AND voter_hash = ?`
+        )
+          .bind(itemId, reactionType, primaryHash)
+          .run();
+      }
     } else {
+      // If user signed in after voting anonymously on the same device, migrate the row cleanly
+      if (userHash) {
+        await env.DB.prepare(
+          `DELETE FROM reactions WHERE item_id = ? AND reaction_type = ? AND voter_hash = ?`
+        )
+          .bind(itemId, reactionType, anonHash)
+          .run();
+      }
       await env.DB.prepare(
         `INSERT OR IGNORE INTO reactions (item_id, reaction_type, voter_hash, created_at)
          VALUES (?, ?, ?, ?)`
       )
-        .bind(itemId, reactionType, voterHash, new Date().toISOString())
+        .bind(itemId, reactionType, primaryHash, new Date().toISOString())
         .run();
     }
 

@@ -18,6 +18,11 @@ import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { fetchCommentCounts } from "@/lib/upvotes";
+import {
+  AUTH_CHANGED_EVENT,
+  type GoogleUserSession,
+  readGoogleSession,
+} from "@/lib/google-auth";
 
 const REACTIONS_API_URL = "https://api.eatbrandbite.com/reactions";
 const VOTES_STORAGE_KEY = "brandbite:special-votes";
@@ -57,6 +62,8 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
   const [counts, setCounts] = useState<Record<string, ReactionCount>>({});
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   const [userVotes, setUserVotes] = useState<UserVotes>({});
+  const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
+  const [authHydrated, setAuthHydrated] = useState(false);
   const [openCommentId, setOpenCommentId] = useState<string | null>(null);
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
@@ -178,9 +185,11 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
     return base.filter((s) => s.cadence === cadenceFilter);
   }, [compact, cadenceFilter, activeSpecials]);
 
-  // Restore user's local vote toggles & refresh real clock for expiration guard
+  // Restore user's local vote toggles, auth session, & refresh real clock for expiration guard
   useEffect(() => {
     setNowMs(Date.now());
+    setGoogleUser(readGoogleSession());
+    setAuthHydrated(true);
     try {
       const raw = localStorage.getItem(VOTES_STORAGE_KEY);
       if (raw) {
@@ -189,17 +198,55 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
     } catch {
       // Ignore storage errors
     }
+
+    const onAuthChanged = () => {
+      setGoogleUser(readGoogleSession());
+    };
+    window.addEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
+    return () => window.removeEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
   }, []);
 
-  // Fetch live reaction counts from Cloudflare D1
+  // Fetch live reaction counts AND user's active votes from Cloudflare D1
   useEffect(() => {
+    if (!authHydrated) return;
     const ids = WEEKLY_SPECIALS.map((s) => s.id).join(",");
+    const clientId = getOrCreateClientId();
     let active = true;
-    fetch(`${REACTIONS_API_URL}?ids=${encodeURIComponent(ids)}`)
+    const headers: Record<string, string> = { Accept: "application/json" };
+    if (googleUser?.idToken) {
+      headers.Authorization = `Bearer ${googleUser.idToken}`;
+    }
+    fetch(
+      `${REACTIONS_API_URL}?ids=${encodeURIComponent(ids)}&clientId=${encodeURIComponent(clientId)}`,
+      { headers, cache: "no-store" }
+    )
       .then((r) => r.json())
       .then((data) => {
-        if (active && data?.ok && data.counts) {
+        if (!active || !data?.ok) return;
+        if (data.counts) {
           setCounts(data.counts);
+        }
+        if (data.userVotes && typeof data.userVotes === "object") {
+          const serverVotes = data.userVotes as UserVotes;
+          setUserVotes((prev) => {
+            const merged: UserVotes = {};
+            const allKeys = new Set([...Object.keys(prev), ...Object.keys(serverVotes)]);
+            for (const key of allKeys) {
+              const p = prev[key] || {};
+              const s = serverVotes[key] || {};
+              const tried = Boolean(s.tried || p.tried);
+              const want = Boolean(s.want || p.want);
+              if (tried || want) {
+                merged[key] = { ...(tried ? { tried: true } : {}), ...(want ? { want: true } : {}) };
+              }
+            }
+            try {
+              localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(merged));
+            } catch {
+              // Ignore storage errors
+            }
+            return merged;
+          });
         }
       })
       .catch(() => {
@@ -223,7 +270,7 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
       active = false;
       window.removeEventListener("brandbite:comment-changed", onCommentChanged);
     };
-  }, []);
+  }, [authHydrated, googleUser?.idToken]);
 
   const toggleReaction = async (itemId: string, reactionType: "tried" | "want") => {
     const currentlyActive = Boolean(userVotes[itemId]?.[reactionType]);
@@ -257,9 +304,13 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
     });
 
     try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (googleUser?.idToken) {
+        headers.Authorization = `Bearer ${googleUser.idToken}`;
+      }
       const res = await fetch(REACTIONS_API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           itemId,
           reactionType,
@@ -468,7 +519,7 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
                     onClick={() => toggleReaction(special.id, "tried")}
                     className={`flex-1 inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                       triedActive
-                        ? "border-emerald-600 bg-emerald-600 text-white"
+                        ? "border-emerald-600 bg-emerald-600 text-white shadow-xs ring-2 ring-emerald-500/30"
                         : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
@@ -485,11 +536,15 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
                     onClick={() => toggleReaction(special.id, "want")}
                     className={`flex-1 inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                       wantActive
-                        ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                        ? "border-red-600 bg-red-600 text-white shadow-xs ring-2 ring-red-500/30"
                         : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
-                    <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <Bookmark
+                      className="w-3.5 h-3.5 shrink-0"
+                      fill={wantActive ? "currentColor" : "none"}
+                      aria-hidden="true"
+                    />
                     <span>Want to Try</span>
                     {itemCounts.want > 0 && (
                       <span className="opacity-85">({itemCounts.want})</span>
