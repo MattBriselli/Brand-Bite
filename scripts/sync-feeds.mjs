@@ -117,7 +117,7 @@ export const FEED_SOURCES = [
     id: "cult-grocery-snacks-wire",
     name: "Cult Grocery, Convenience & Snack Drops",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22Costco%22+OR+%22Aldi%22+OR+%22Trader+Joe%27s%22+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(%22Costco%22+OR+%22Aldi%22+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://news.google.com",
     badgeColor: "#0d9488",
   },
@@ -429,6 +429,8 @@ const NOISE_TITLE_PATTERNS = [
   /\b(?:shareholder alert|class action|securities fraud|investors who suffered|nasdaq\s*:|nyse\s*:|lawsuit|conspired to inflate|accused of driving up|stock (?:jumps|drops|falls|soars|slides|looks stronger|to buy)|beverage stock|zacks investment|motley fool|seeking alpha|dividend|earnings call)\b/i,
   /\b(?:charlotte checkers|hockey|ahl\b|nhl\b|loaned to checkers|roster move)\b/i,
   /\b(?:agency of record|marketing agency|nosh live|pitch slam|meet the (?:judges|investors)|opentable to acquire|goes beyond the title|fsma 204|erp ready|stop buying boring|forget boring tea|digital marketing in-house|lay off over \d+ workers|animal abuse by peta)\b/i,
+  /\b(?:mini totes?|tote bags?|canvas tote|planning a new [a-z\s]+ store|opening (?:a )?new [a-z\s]+ (?:location|store))\b/i,
+  /[\u0600-\u06FF\u0400-\u04FF\u4E00-\u9FFF]/,
 ];
 
 export function isNoiseItem(title, summary = "", source = {}) {
