@@ -122,6 +122,14 @@ export const FEED_SOURCES = [
     badgeColor: "#0d9488",
   },
   {
+    id: "trader-joes-new-drops",
+    name: "Trader Joe's New Product Drops",
+    kind: "rss",
+    url: "https://news.google.com/rss/search?q=%22Trader+Joe%27s%22+(%22new%22+OR+%22returning%22+OR+%22limited+time%22+OR+%22what%27s+new%22)+(snack+OR+dessert+OR+cookie+OR+ice+cream+OR+frozen+OR+cheese+OR+sauce+OR+chocolate+OR+cake+OR+dip+OR+item+OR+product)+-tote+-bag+-store+-opening+-location+-hours+-recall+-lawsuit+when:7d&hl=en-US&gl=US&ceid=US:en",
+    homepage: "https://www.traderjoes.com/home/products/category/products-2?filters=%7B%22areNewProducts%22%3Atrue%7D",
+    badgeColor: "#047857",
+  },
+  {
     id: "nrn",
     name: "Nation's Restaurant News",
     kind: "rss",

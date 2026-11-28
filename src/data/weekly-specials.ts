@@ -82,7 +82,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     goneByLabel: "Available while your local store's stock lasts.",
     verifiedAt: "Nov 27, 2026",
     expiresAt: "2027-01-05T05:00:00Z",
-    menuUrl: "https://www.traderjoes.com/home/products/whats-new",
+    menuUrl:
+      "https://www.traderjoes.com/home/products/category/products-2?filters=%7B%22areNewProducts%22%3Atrue%7D",
     linkKind: "menu",
     accentColor: "#047857",
   },
