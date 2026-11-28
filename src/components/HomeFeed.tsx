@@ -1321,6 +1321,45 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
             <div
               className="inline-flex rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1"
               role="group"
+              aria-label="Sort by New or Trending"
+            >
+              <button
+                type="button"
+                aria-pressed={sortBy === "latest"}
+                onClick={() => {
+                  setSortBy("latest");
+                  trackFeedFilterSelect({ filterKind: "sort", filterValue: "latest" });
+                }}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                  sortBy === "latest"
+                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                New
+              </button>
+              <button
+                type="button"
+                aria-pressed={sortBy === "trending"}
+                onClick={() => {
+                  setSortBy("trending");
+                  trackFeedFilterSelect({ filterKind: "sort", filterValue: "trending" });
+                }}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                  sortBy === "trending"
+                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+                Trending
+              </button>
+            </div>
+
+            <div
+              className="inline-flex rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1"
+              role="group"
               aria-label="Card or concise view layout"
             >
               <button
@@ -1404,7 +1443,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                     timeRange !== "all",
                     selectedCategory !== "All Categories",
                     selectedSourceId !== "all",
-                    sortBy !== "latest",
+                    sortBy === "brand-asc",
                   ].filter(Boolean).length;
                   return activeCount > 0 ? (
                     <span className="rounded-full bg-[var(--accent-brand)] text-white px-1.5 py-0.5 text-[10px] leading-none">
