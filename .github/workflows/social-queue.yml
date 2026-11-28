@@ -113,15 +113,21 @@ jobs:
             ORIGINAL_URL=$(node -e 'console.log(require("/tmp/brandbite-prepared.json").originalUrl || "")')
             if [ -n "$ORIGINAL_URL" ] && [[ "$ORIGINAL_URL" == *"/reviews/"* ]]; then
               echo "Waiting for Original to go live at $ORIGINAL_URL ..."
-              for i in $(seq 1 18); do
-                STATUS=$(curl -sS -o /dev/null -w "%{http_code}" "$ORIGINAL_URL" || echo "000")
+              LIVE=0
+              for i in $(seq 1 25); do
+                STATUS=$(curl -sSL -o /dev/null -w "%{http_code}" "$ORIGINAL_URL" || echo "000")
                 if [ "$STATUS" = "200" ]; then
                   echo "✅ Original is live (HTTP 200)!"
+                  LIVE=1
                   break
                 fi
-                echo "Attempt $i/18: HTTP $STATUS — waiting 8s..."
+                echo "Attempt $i/25: HTTP $STATUS — waiting 8s..."
                 sleep 8
               done
+              if [ "$LIVE" != "1" ]; then
+                echo "❌ Original did not go live in time ($ORIGINAL_URL). Aborting social post to avoid 404 link."
+                exit 1
+              fi
             fi
           fi
 

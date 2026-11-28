@@ -92,7 +92,14 @@ function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
     item.type === "Deal" || item.type === "Limited-Time Offer" || item.type === "News"
       ? item.type
       : "News";
-  const slugBase = slugify(`${cleanBrand !== "Menu Drop" ? cleanBrand : ""} ${cleanTitle}`);
+  const titleHasBrand =
+    cleanBrand !== "Menu Drop" &&
+    cleanTitle.toLowerCase().includes(cleanBrand.toLowerCase());
+  const slugBase = slugify(
+    titleHasBrand || cleanBrand === "Menu Drop"
+      ? cleanTitle
+      : `${cleanBrand} ${cleanTitle}`
+  );
   const slug = `${slugBase}-${todayEt}`;
   const brandSlug = isRecognizedBrand(item) ? item.brandSlug : "mcdonalds";
   const brandUrl = isRecognizedBrand(item) ? brandDomains.get(item.brandSlug) : null;

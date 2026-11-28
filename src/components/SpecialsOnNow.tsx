@@ -228,25 +228,12 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
         }
         if (data.userVotes && typeof data.userVotes === "object") {
           const serverVotes = data.userVotes as UserVotes;
-          setUserVotes((prev) => {
-            const merged: UserVotes = {};
-            const allKeys = new Set([...Object.keys(prev), ...Object.keys(serverVotes)]);
-            for (const key of allKeys) {
-              const p = prev[key] || {};
-              const s = serverVotes[key] || {};
-              const tried = Boolean(s.tried || p.tried);
-              const want = Boolean(s.want || p.want);
-              if (tried || want) {
-                merged[key] = { ...(tried ? { tried: true } : {}), ...(want ? { want: true } : {}) };
-              }
-            }
-            try {
-              localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(merged));
-            } catch {
-              // Ignore storage errors
-            }
-            return merged;
-          });
+          setUserVotes(serverVotes);
+          try {
+            localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(serverVotes));
+          } catch {
+            // Ignore storage errors
+          }
         }
       })
       .catch(() => {
