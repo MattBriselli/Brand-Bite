@@ -137,39 +137,67 @@ async function fetchRecentSightings(cutoffMs, sentSightingIds) {
   }
 }
 
+const AUTO_ORIGINALS_PATH = path.resolve(__dirname, "../src/data/auto-originals.json");
+
 async function loadRecentOriginals(cutoffMs, sentUrls) {
+  const entries = [];
+  const seenUrls = new Set();
+
+  // 1. Auto-published BrandBite Originals
+  try {
+    const autoList = JSON.parse(await fs.readFile(AUTO_ORIGINALS_PATH, "utf8"));
+    for (const a of autoList || []) {
+      if (!a?.slug || !a?.title || !a?.publishedAt) continue;
+      const url = `${SITE_URL}/reviews/${a.slug}`;
+      if (sentUrls.has(url) || seenUrls.has(url)) continue;
+      const ts = Date.parse(`${a.publishedAt}T12:00:00Z`);
+      if (Number.isFinite(ts) && ts >= cutoffMs) {
+        seenUrls.add(url);
+        entries.push({
+          title: a.title,
+          excerpt: a.excerpt || "",
+          url,
+          publishedAt: a.publishedAt,
+        });
+      }
+    }
+  } catch {
+    // Ignore missing auto-originals.json
+  }
+
+  // 2. Hand-authored BrandBite Originals in articles.ts
   try {
     const src = await fs.readFile(ARTICLES_PATH, "utf8");
     const articlesBlockMatch = src.match(
       /export const ARTICLES:\s*Article\[\]\s*=\s*\[([\s\S]*?)\n\];/
     );
-    if (!articlesBlockMatch) return [];
-    const block = articlesBlockMatch[1];
+    if (articlesBlockMatch) {
+      const block = articlesBlockMatch[1];
+      const slugRegex = /slug:\s*"([^"]+)"/g;
+      let m;
+      while ((m = slugRegex.exec(block)) !== null) {
+        const start = Math.max(0, m.index - 200);
+        const chunk = block.slice(start, m.index + 1200);
+        const slug = m[1];
+        const url = `${SITE_URL}/reviews/${slug}`;
+        if (sentUrls.has(url) || seenUrls.has(url)) continue;
 
-    const entries = [];
-    const slugRegex = /slug:\s*"([^"]+)"/g;
-    let m;
-    while ((m = slugRegex.exec(block)) !== null) {
-      const start = Math.max(0, m.index - 200);
-      const chunk = block.slice(start, m.index + 1200);
-      const slug = m[1];
-      const url = `${SITE_URL}/reviews/${slug}`;
-      if (sentUrls.has(url)) continue;
+        const title = chunk.match(/title:\s*"([^"]+)"/)?.[1];
+        const excerpt = chunk.match(/excerpt:\s*"([^"]+)"/)?.[1];
+        const publishedAt = chunk.match(/publishedAt:\s*"([^"]+)"/)?.[1];
+        if (!title || !publishedAt) continue;
 
-      const title = chunk.match(/title:\s*"([^"]+)"/)?.[1];
-      const excerpt = chunk.match(/excerpt:\s*"([^"]+)"/)?.[1];
-      const publishedAt = chunk.match(/publishedAt:\s*"([^"]+)"/)?.[1];
-      if (!title || !publishedAt) continue;
-
-      const ts = Date.parse(`${publishedAt}T12:00:00Z`);
-      if (Number.isFinite(ts) && ts >= cutoffMs) {
-        entries.push({ title, excerpt: excerpt || "", url, publishedAt });
+        const ts = Date.parse(`${publishedAt}T12:00:00Z`);
+        if (Number.isFinite(ts) && ts >= cutoffMs) {
+          seenUrls.add(url);
+          entries.push({ title, excerpt: excerpt || "", url, publishedAt });
+        }
       }
     }
-    return entries.slice(0, 2);
   } catch {
-    return [];
+    // Ignore read error
   }
+  return entries.slice(0, 3);
 }
 
 function nextFriday9amEtIso() {

@@ -3,7 +3,7 @@ name: Queue social posts to Buffer
 on:
   schedule:
     # Daily morning post (7 days/week) at 15:15 UTC (10:15 AM EST / 11:15 AM EDT)
-    # Includes special-day / food-holiday / deal-wave detection
+    # Publishes a BrandBite Original to the site FIRST, then links socials back to it
     - cron: "15 15 * * *"
     # Optional daily afternoon post (7 days/week) at 20:15 UTC (3:15 PM EST / 4:15 PM EDT)
     # Fires ONLY if there is enough fresh interesting content today & it differs from morning
@@ -20,7 +20,7 @@ on:
           - "morning"
           - "afternoon"
       dry_run:
-        description: "Preview without posting to Buffer"
+        description: "Preview without writing Original or posting to Buffer"
         required: false
         default: "false"
         type: choice
@@ -46,7 +46,9 @@ concurrency:
 jobs:
   queue-buffer:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    env:
+      CF_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -56,7 +58,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Queue next BrandBite post in Buffer
+      - name: Stage 1 — Prepare BrandBite Original & social payload
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           CUSTOM_TEXT: ${{ github.event.inputs.custom_text }}
@@ -77,6 +79,8 @@ jobs:
           fi
           if [ "$DRY_RUN" = "true" ]; then
             args+=(--dry-run)
+          else
+            args+=(--prepare-only /tmp/brandbite-prepared.json)
           fi
           if [ -n "$CUSTOM_TEXT" ]; then
             args+=(--text "$CUSTOM_TEXT")
@@ -86,7 +90,52 @@ jobs:
           fi
           node scripts/queue-buffer.mjs "${args[@]}"
 
-      - name: Commit updated social ledger
+      - name: Stage 2 — Publish Original to site & wait until live
+        run: |
+          if [ ! -f /tmp/brandbite-prepared.json ]; then
+            echo "No post prepared (skipped or dry run)."
+            exit 0
+          fi
+
+          if ! git diff --quiet -- src/data/auto-originals.json; then
+            node scripts/build-agent-feeds.mjs
+            git config user.name "github-actions[bot]"
+            git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+            git add src/data/auto-originals.json public/llms.txt public/feed.json public/rss.xml public/live.xml
+            git commit -m "chore: publish BrandBite Original ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase origin main
+            git push origin main
+
+            if [ -n "$CF_HOOK" ]; then
+              curl -fsS -X POST "$CF_HOOK" || true
+            fi
+
+            ORIGINAL_URL=$(node -e 'console.log(require("/tmp/brandbite-prepared.json").originalUrl || "")')
+            if [ -n "$ORIGINAL_URL" ] && [[ "$ORIGINAL_URL" == *"/reviews/"* ]]; then
+              echo "Waiting for Original to go live at $ORIGINAL_URL ..."
+              for i in $(seq 1 18); do
+                STATUS=$(curl -sS -o /dev/null -w "%{http_code}" "$ORIGINAL_URL" || echo "000")
+                if [ "$STATUS" = "200" ]; then
+                  echo "✅ Original is live (HTTP 200)!"
+                  break
+                fi
+                echo "Attempt $i/18: HTTP $STATUS — waiting 8s..."
+                sleep 8
+              done
+            fi
+          fi
+
+      - name: Stage 3 — Publish social posts linking back to the live Original
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if [ ! -f /tmp/brandbite-prepared.json ]; then
+            echo "No prepared post to publish."
+            exit 0
+          fi
+          node scripts/queue-buffer.mjs --publish-prepared /tmp/brandbite-prepared.json
+
+      - name: Stage 4 — Commit updated social ledger
         run: |
           if git diff --quiet -- src/data/trend-alerts-history.json; then
             echo "No social ledger changes."

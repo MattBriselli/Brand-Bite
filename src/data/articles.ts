@@ -1,3 +1,5 @@
+import autoOriginalsJson from "./auto-originals.json";
+
 export type ArticleType = "Review" | "News" | "Limited-Time Offer" | "Deal";
 
 export interface ReviewSpec {
@@ -1748,6 +1750,7 @@ export const BRANDS: BrandInfo[] = [
 // Original BrandBite editorial dispatches & first-hand taste tests.
 // Never add fabricated taste-test scores; roundups omit `review` until tasted in person.
 export const ARTICLES: Article[] = [
+  ...(autoOriginalsJson as Article[]),
   {
     id: "roundup-black-friday-2026-deals",
     slug: "black-friday-2026-fast-food-deals",

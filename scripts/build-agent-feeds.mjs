@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const FEED_PATH = path.join(ROOT, "src/data/live-feed.json");
 const ARTICLES_PATH = path.join(ROOT, "src/data/articles.ts");
+const AUTO_ORIGINALS_PATH = path.join(ROOT, "src/data/auto-originals.json");
 const SPECIALS_PATH = path.join(ROOT, "src/data/weekly-specials.ts");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const SITE_URL = "https://eatbrandbite.com";
@@ -108,13 +109,40 @@ function parseSpecials(src) {
 }
 
 async function main() {
-  const [articlesSrc, specialsSrc, feedRaw] = await Promise.all([
+  const [articlesSrc, autoOriginalsRaw, specialsSrc, feedRaw] = await Promise.all([
     fs.readFile(ARTICLES_PATH, "utf8"),
+    fs.readFile(AUTO_ORIGINALS_PATH, "utf8").catch(() => "[]"),
     fs.readFile(SPECIALS_PATH, "utf8").catch(() => ""),
     fs.readFile(FEED_PATH, "utf8"),
   ]);
 
-  const articles = parseArticles(articlesSrc);
+  const handAuthored = parseArticles(articlesSrc);
+  const autoOriginals = JSON.parse(autoOriginalsRaw || "[]").map((a) => {
+    const inlineCodes = (a.body || []).flatMap((p) =>
+      Array.from(String(p).matchAll(/`([A-Z0-9]{4,16})`/g)).map((x) => x[1])
+    );
+    const codes = Array.from(
+      new Set([...(a.dealCode ? [a.dealCode] : []), ...inlineCodes])
+    );
+    return {
+      slug: a.slug,
+      url: `${SITE_URL}/reviews/${a.slug}`,
+      title: a.title,
+      type: a.type || "News",
+      brand: a.brand || "BrandBite",
+      category: a.category || "Food",
+      publishedAt: a.publishedAt || "",
+      excerpt: a.excerpt || "",
+      image: a.image || null,
+      codes,
+    };
+  });
+  const seenSlugs = new Set();
+  const articles = [...autoOriginals, ...handAuthored].filter((a) => {
+    if (!a.slug || seenSlugs.has(a.slug)) return false;
+    seenSlugs.add(a.slug);
+    return true;
+  });
   const specials = parseSpecials(specialsSrc);
   const brands = parseBrands(articlesSrc);
   const nonFoodRe = /\b(?:tvs?|television|hisense|samsung|laptop|mattress|area rug|floral rug|angel reese|jensen huang|nvidia|lawsuit)\b/i;

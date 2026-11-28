@@ -248,6 +248,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
         label: holiday.label,
         brandSlugs: [...new Set(matches.map((i) => i.brandSlug).filter(Boolean))],
         candidateImages: collectCandidateImages(matches),
+        matchedItems: matches.slice(0, 8),
         caption: `🎉 ${holiday.label} is live right now${brandStr}! Here's a quick guide to today's best offers and app perks.\n\nLive deal tracker:\nhttps://eatbrandbite.com/?type=Deal#feed`,
       });
     }
@@ -269,6 +270,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
       label: `Heavy Fast-Food Deal Wave (${distinctDealBrands.size} chains)`,
       brandSlugs: [...distinctDealBrands],
       candidateImages: collectCandidateImages(recentDeals),
+      matchedItems: recentDeals.slice(0, 8),
       caption: `💸 ${distinctDealBrands.size} chains are running deals right now (${mentions.join(", ")} & more) — great day to grab a bite and save.\n\nEvery live deal:\nhttps://eatbrandbite.com/?type=Deal#feed`,
     });
   }
@@ -293,6 +295,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
         label: `${category} Blitz (${uniqueBrands.size} brands)`,
         brandSlugs: [...uniqueBrands],
         candidateImages: collectCandidateImages(list),
+        matchedItems: list.slice(0, 8),
         caption: `✨ Big day for ${category}: ${mentions.join(", ")} all have fresh promos and limited-time items live today.\n\nTrack all of them live:\nhttps://eatbrandbite.com/?type=Deal#feed`,
       });
     }

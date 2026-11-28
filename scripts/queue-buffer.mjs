@@ -11,13 +11,245 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEED_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
 const HISTORY_PATH = path.resolve(__dirname, "../src/data/trend-alerts-history.json");
+const AUTO_ORIGINALS_PATH = path.resolve(__dirname, "../src/data/auto-originals.json");
+const BRAND_DOMAINS_PATH = path.resolve(__dirname, "../src/data/brand-domains.ts");
 const DOTENV_PATH = path.resolve(__dirname, "../.env");
 
+const SITE_URL = "https://eatbrandbite.com";
 const BUFFER_ENDPOINT = "https://api.buffer.com";
 const DEFAULT_IMAGE_URL = "https://eatbrandbite.com/brandbite-avatar.png";
 const MAX_QUEUED_PER_CHANNEL = 8; // Safely under Buffer Free's 10-post-per-channel limit
 const MAX_POSTS_PER_DAY = 2; // Daily morning post + at most 1 conditional afternoon post
 const AFTERNOON_FRESH_WINDOW_MS = 24 * 60 * 60 * 1000; // 24h window for same-day momentum check
+
+const VALID_FOOD_CATEGORIES = new Set([
+  "Burgers & Sandwiches",
+  "Chicken & Wings",
+  "Tacos & Burritos",
+  "Pizza & Italian",
+  "Breakfast & Diners",
+  "Coffee & Drinks",
+  "Cookies & Sweets",
+  "Chips & Crisps",
+  "Frozen & Grocery",
+]);
+
+function mapToFoodCategory(cat = "") {
+  if (VALID_FOOD_CATEGORIES.has(cat)) return cat;
+  const lower = String(cat).toLowerCase();
+  if (/burger|sandwich|sub/.test(lower)) return "Burgers & Sandwiches";
+  if (/chicken|wing/.test(lower)) return "Chicken & Wings";
+  if (/taco|burrito|mexican/.test(lower)) return "Tacos & Burritos";
+  if (/pizza|italian/.test(lower)) return "Pizza & Italian";
+  if (/breakfast|diner|bagel|pancake/.test(lower)) return "Breakfast & Diners";
+  if (/coffee|drink|soda|tea|beverage/.test(lower)) return "Coffee & Drinks";
+  if (/cookie|sweet|dessert|donut|doughnut|ice cream|bakery|candy/.test(lower)) return "Cookies & Sweets";
+  if (/chip|crisp|snack/.test(lower)) return "Chips & Crisps";
+  return "Frozen & Grocery";
+}
+
+function slugify(str = "") {
+  return String(str)
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+}
+
+function formatEtDateDisplay(isoDate) {
+  const [y, m, d] = isoDate.split("-").map((n) => Number.parseInt(n, 10));
+  const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1, 12, 0, 0));
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(dt);
+}
+
+async function loadBrandDomains() {
+  const map = new Map();
+  try {
+    const raw = await fs.readFile(BRAND_DOMAINS_PATH, "utf8");
+    for (const m of raw.matchAll(/"([a-z0-9-]+)"\s*:\s*"([^"]+)"/g)) {
+      map.set(m[1], `https://${m[2].replace(/^https?:\/\//, "")}`);
+    }
+  } catch {
+    // Optional
+  }
+  return map;
+}
+
+function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
+  const cleanBrand =
+    item.brand && !/wire|desk/i.test(item.brand)
+      ? scrubCompetitors(item.brand)
+      : "Menu Drop";
+  const cleanTitle = scrubCompetitors(item.title || "");
+  const cleanExcerpt = scrubCompetitors(item.excerpt || "");
+  const articleType =
+    item.type === "Deal" || item.type === "Limited-Time Offer" || item.type === "News"
+      ? item.type
+      : "News";
+  const slugBase = slugify(`${cleanBrand !== "Menu Drop" ? cleanBrand : ""} ${cleanTitle}`);
+  const slug = `${slugBase}-${todayEt}`;
+  const brandSlug = isRecognizedBrand(item) ? item.brandSlug : "mcdonalds";
+  const brandUrl = isRecognizedBrand(item) ? brandDomains.get(item.brandSlug) : null;
+  const brandLinkMd = brandUrl ? `[${cleanBrand}](${brandUrl})` : cleanBrand;
+
+  const subtitle =
+    cleanExcerpt && cleanExcerpt.length >= 24 && !/^reported by/i.test(cleanExcerpt)
+      ? cleanExcerpt
+      : `Everything we know so far about ${cleanBrand}'s latest ${articleType.toLowerCase()} — plus where to check availability.`;
+
+  const body = [];
+  if (item.isCrossover && Array.isArray(item.crossoverBrands) && item.crossoverBrands.length >= 2) {
+    const partners = item.crossoverBrands.join(" × ");
+    body.push(
+      `A fun new brand crossover is hitting menus and shelves: ${partners} are teaming up on "${cleanTitle}."`
+    );
+  } else if (articleType === "Deal") {
+    body.push(
+      `${brandLinkMd} has a fresh offer worth knowing about today: "${cleanTitle}."`
+    );
+  } else {
+    body.push(
+      `${brandLinkMd} is rolling out something new for fans to watch for: "${cleanTitle}."`
+    );
+  }
+
+  if (cleanExcerpt && cleanExcerpt.length >= 30 && !/^reported by/i.test(cleanExcerpt)) {
+    body.push(cleanExcerpt);
+  }
+
+  const links = [];
+  if (brandUrl) {
+    links.push(`check the latest menu and app offers directly at [${cleanBrand}](${brandUrl})`);
+  }
+  if (item.url && /^https?:\/\//.test(item.url)) {
+    links.push(`read the [original announcement](${item.url})`);
+  }
+  if (links.length > 0) {
+    body.push(`For full participation details and local availability, you can ${links.join(" or ")}.`);
+  }
+
+  body.push(
+    `Spotted this at your local drive-thru or grocery aisle? Drop a comment below and let everyone know if it's worth grabbing!`
+  );
+
+  const tags = Array.from(
+    new Set([
+      ...(isRecognizedBrand(item) ? [item.brandSlug] : []),
+      ...(Array.isArray(item.crossoverBrandSlugs) ? item.crossoverBrandSlugs : []),
+      ...(item.isCrossover ? ["brand-crossover"] : []),
+      articleType === "Deal" ? "deals" : articleType === "Limited-Time Offer" ? "lto" : "news",
+    ])
+  );
+
+  return {
+    id: `orig-${slug}`,
+    slug,
+    title: cleanTitle,
+    subtitle,
+    type: articleType,
+    brand: cleanBrand,
+    brandSlug,
+    category: mapToFoodCategory(item.category),
+    publishedAt: todayEt,
+    publishedDateFormatted: formatEtDateDisplay(todayEt),
+    author: "BrandBite Desk",
+    image: imageUrl && imageUrl !== DEFAULT_IMAGE_URL ? imageUrl : null,
+    imageAlt: `${cleanBrand}: ${cleanTitle}`,
+    excerpt: subtitle,
+    tags,
+    ...(item.isCrossover
+      ? {
+          isCrossover: true,
+          crossoverBrands: item.crossoverBrands || [],
+          crossoverBrandSlugs: item.crossoverBrandSlugs || [],
+        }
+      : {}),
+    body,
+  };
+}
+
+function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }) {
+  const slug = `${slugify(trend.trendKey || trend.label)}-${todayEt}`;
+  const matched = Array.isArray(trend.matchedItems) ? trend.matchedItems : [];
+  const primaryBrandSlug =
+    (trend.brandSlugs || []).find((s) => s && s !== "industry-wire") || "mcdonalds";
+  const articleType = trend.trendType === "category-blitz" ? "Limited-Time Offer" : "Deal";
+  const title = `${trend.label} (${formatEtDateDisplay(todayEt)})`;
+  const subtitle = `A quick, live roundup of today's standout drops and offers across ${(trend.brandSlugs || []).length || "multiple"} chains and brands.`;
+
+  const body = [
+    `Big day across drive-thrus and snack aisles: ${trend.label} is live right now. Here's a quick look at the standout drops we're tracking today:`,
+  ];
+
+  const seenBrands = new Set();
+  let idx = 1;
+  for (const m of matched) {
+    const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
+    if (bSlug && seenBrands.has(bSlug)) continue;
+    if (bSlug) seenBrands.add(bSlug);
+    const bName = scrubCompetitors(m.brand || "Featured Drop");
+    const bUrl = bSlug ? brandDomains.get(bSlug) : null;
+    const bMd = bUrl ? `[${bName}](${bUrl})` : bName;
+    const mTitle = scrubCompetitors(m.title || "");
+    const srcMd = m.url && /^https?:\/\//.test(m.url) ? ` ([details](${m.url}))` : "";
+    body.push(`${idx}. ${bMd} — ${mTitle}${srcMd}`);
+    idx++;
+    if (idx > 6) break;
+  }
+
+  body.push(
+    `Found another great offer or limited-time drop today? Share it in the comments below so fellow BrandBite readers can grab it too!`
+  );
+
+  return {
+    id: `orig-${slug}`,
+    slug,
+    title,
+    subtitle,
+    type: articleType,
+    brand: trend.label,
+    brandSlug: primaryBrandSlug,
+    category: mapToFoodCategory(trend.category),
+    publishedAt: todayEt,
+    publishedDateFormatted: formatEtDateDisplay(todayEt),
+    author: "BrandBite Desk",
+    image: imageUrl && imageUrl !== DEFAULT_IMAGE_URL ? imageUrl : null,
+    imageAlt: title,
+    excerpt: subtitle,
+    tags: Array.from(
+      new Set([
+        trend.trendKey,
+        articleType === "Deal" ? "deals" : "lto",
+        ...(trend.brandSlugs || []).slice(0, 5),
+      ])
+    ),
+    body,
+  };
+}
+
+async function saveAutoOriginal(article) {
+  let list = [];
+  try {
+    list = JSON.parse(await fs.readFile(AUTO_ORIGINALS_PATH, "utf8"));
+    if (!Array.isArray(list)) list = [];
+  } catch {
+    list = [];
+  }
+  const filtered = list.filter((a) => a && a.slug !== article.slug);
+  filtered.unshift(article);
+  await fs.writeFile(
+    AUTO_ORIGINALS_PATH,
+    JSON.stringify(filtered.slice(0, 180), null, 2) + "\n",
+    "utf8"
+  );
+  console.log(`📝 Published BrandBite Original -> ${SITE_URL}/reviews/${article.slug}`);
+}
 
 // Official brand handles for organic discovery & mentions on Instagram/Threads
 const BRAND_SOCIAL_HANDLES = {
@@ -275,6 +507,8 @@ function parseCliArgs(argv) {
     slot: "auto",
     text: null,
     image: null,
+    prepareOnly: null,
+    publishPrepared: null,
   };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--text" && argv[i + 1]) {
@@ -282,6 +516,12 @@ function parseCliArgs(argv) {
       i++;
     } else if (argv[i] === "--image" && argv[i + 1]) {
       opts.image = argv[i + 1];
+      i++;
+    } else if (argv[i] === "--prepare-only" && argv[i + 1]) {
+      opts.prepareOnly = argv[i + 1];
+      i++;
+    } else if (argv[i] === "--publish-prepared" && argv[i + 1]) {
+      opts.publishPrepared = argv[i + 1];
       i++;
     } else if (argv[i] === "--slot" && argv[i + 1]) {
       const val = argv[i + 1].toLowerCase();
@@ -420,17 +660,19 @@ function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs 
   return score;
 }
 
-function buildItemPayload(item, verifiedImageUrl = DEFAULT_IMAGE_URL) {
+function buildItemPayload(item, verifiedImageUrl = DEFAULT_IMAGE_URL, targetLink = null) {
   const cleanBrand =
     item.brand && !/wire|desk/i.test(item.brand)
       ? scrubCompetitors(item.brand)
       : "New Drop";
   const cleanTitle = scrubCompetitors(item.title);
-  const link = item.isCrossover
-    ? "https://eatbrandbite.com/crossovers"
-    : isRecognizedBrand(item)
-    ? `https://eatbrandbite.com/brands/${item.brandSlug}`
-    : "https://eatbrandbite.com";
+  const link =
+    targetLink ||
+    (item.isCrossover
+      ? "https://eatbrandbite.com/crossovers"
+      : isRecognizedBrand(item)
+      ? `https://eatbrandbite.com/brands/${item.brandSlug}`
+      : "https://eatbrandbite.com");
 
   const emoji = item.isCrossover
     ? "🤝"
@@ -470,6 +712,7 @@ function buildItemPayload(item, verifiedImageUrl = DEFAULT_IMAGE_URL) {
 
   return {
     kind: "item",
+    item,
     itemId: item.id || null,
     brandSlug: item.brandSlug || null,
     crossoverBrandSlugs: Array.isArray(item.crossoverBrandSlugs)
@@ -478,6 +721,8 @@ function buildItemPayload(item, verifiedImageUrl = DEFAULT_IMAGE_URL) {
     category: item.category || null,
     type: item.type || null,
     trendKey: null,
+    originalSlug: null,
+    captionBody,
     text: clampCaption(captionBody, link),
     imageUrl: verifiedImageUrl || DEFAULT_IMAGE_URL,
     metaLabel: `${cleanBrand} — ${cleanTitle}`,
@@ -629,8 +874,11 @@ async function writeHistory(history) {
 async function main() {
   const opts = parseCliArgs(process.argv.slice(2));
   const now = new Date();
-  const todayEt = todayEasternDate(now);
-  const slot = resolveSlot(opts.slot, now);
+  const preparedData = opts.publishPrepared
+    ? JSON.parse(await fs.readFile(opts.publishPrepared, "utf8"))
+    : null;
+  const todayEt = preparedData?.todayEt || todayEasternDate(now);
+  const slot = preparedData?.slot || resolveSlot(opts.slot, now);
 
   const feed = JSON.parse(await fs.readFile(FEED_PATH, "utf8"));
   const feedItems = feed.items || [];
@@ -767,11 +1015,15 @@ async function main() {
       .filter((u) => u && u !== DEFAULT_IMAGE_URL)
   );
 
-  // 3. Determine post content (custom override OR merged special-day/trend + daily/afternoon curation)
+  // 3. Determine post content (prepared handoff OR custom override OR site-first Original + social)
   let postPayload = null;
   let detectedTrend = null;
+  let originalArticle = null;
 
-  if (opts.text) {
+  if (preparedData) {
+    postPayload = preparedData.postPayload;
+    detectedTrend = preparedData.detectedTrend || null;
+  } else if (opts.text) {
     postPayload = {
       kind: "custom",
       itemId: null,
@@ -780,11 +1032,14 @@ async function main() {
       category: null,
       type: null,
       trendKey: null,
+      originalSlug: null,
       text: scrubCompetitors(opts.text),
       imageUrl: opts.image || DEFAULT_IMAGE_URL,
       metaLabel: "Custom CLI Post",
     };
   } else {
+    const brandDomains = await loadBrandDomains();
+
     // Check for an eligible special day / food holiday / heavy deal wave / category blitz
     detectedTrend = pickEligibleTrend(
       feedItems,
@@ -802,20 +1057,28 @@ async function main() {
           detectedTrend.candidateImages || [],
           usedImageUrls
         );
+        originalArticle = buildOriginalFromTrend(detectedTrend, {
+          imageUrl: trendImageUrl,
+          todayEt,
+          brandDomains,
+        });
+        const originalUrl = `${SITE_URL}/reviews/${originalArticle.slug}`;
+        const trendBody = detectedTrend.caption.replace(/https?:\/\/\S+/gi, "").trim();
         postPayload = {
           kind: "trend",
           itemId: null,
-          brandSlug: null,
+          brandSlug: originalArticle.brandSlug,
           crossoverBrandSlugs: detectedTrend.brandSlugs || [],
-          category: detectedTrend.category || "Special Day",
+          category: originalArticle.category,
           type: "Trend",
           trendKey: detectedTrend.trendKey,
-          text: detectedTrend.caption,
+          originalSlug: originalArticle.slug,
+          text: clampCaption(trendBody, originalUrl),
           imageUrl: trendImageUrl,
           metaLabel: `Special Day / Trend — ${detectedTrend.label}`,
         };
       } else {
-        postPayload = await pickBestItem({
+        const picked = await pickBestItem({
           items: feedItems,
           existingTexts: dedupeTexts,
           recentDailyPosts: history.dailyPosts.slice(0, 30),
@@ -824,6 +1087,20 @@ async function main() {
           requireFreshInteresting: false,
           now,
         });
+        if (picked?.item) {
+          originalArticle = buildOriginalFromItem(picked.item, {
+            imageUrl: picked.imageUrl,
+            todayEt,
+            brandDomains,
+          });
+          const originalUrl = `${SITE_URL}/reviews/${originalArticle.slug}`;
+          postPayload = {
+            ...picked,
+            item: undefined,
+            originalSlug: originalArticle.slug,
+            text: clampCaption(picked.captionBody, originalUrl),
+          };
+        }
       }
     } else {
       // Afternoon slot: ONLY post if there's enough interesting content today AND it differs from morning
@@ -835,15 +1112,23 @@ async function main() {
           detectedTrend.candidateImages || [],
           usedImageUrls
         );
+        originalArticle = buildOriginalFromTrend(detectedTrend, {
+          imageUrl: trendImageUrl,
+          todayEt,
+          brandDomains,
+        });
+        const originalUrl = `${SITE_URL}/reviews/${originalArticle.slug}`;
+        const trendBody = detectedTrend.caption.replace(/https?:\/\/\S+/gi, "").trim();
         postPayload = {
           kind: "trend",
           itemId: null,
-          brandSlug: null,
+          brandSlug: originalArticle.brandSlug,
           crossoverBrandSlugs: detectedTrend.brandSlugs || [],
-          category: detectedTrend.category || "Special Day",
+          category: originalArticle.category,
           type: "Trend",
           trendKey: detectedTrend.trendKey,
-          text: detectedTrend.caption,
+          originalSlug: originalArticle.slug,
+          text: clampCaption(trendBody, originalUrl),
           imageUrl: trendImageUrl,
           metaLabel: `Special Day / Trend — ${detectedTrend.label}`,
         };
@@ -856,7 +1141,7 @@ async function main() {
           return;
         }
 
-        postPayload = await pickBestItem({
+        const picked = await pickBestItem({
           items: feedItems,
           existingTexts: dedupeTexts,
           recentDailyPosts: history.dailyPosts.slice(0, 30),
@@ -866,12 +1151,25 @@ async function main() {
           now,
         });
 
-        if (!postPayload) {
+        if (!picked?.item) {
           console.log(
             `⏭️  Skipping afternoon post: no fresh, distinct high-interest drop differs from today's morning post (${morningPost?.label || "none"}).`
           );
           return;
         }
+
+        originalArticle = buildOriginalFromItem(picked.item, {
+          imageUrl: picked.imageUrl,
+          todayEt,
+          brandDomains,
+        });
+        const originalUrl = `${SITE_URL}/reviews/${originalArticle.slug}`;
+        postPayload = {
+          ...picked,
+          item: undefined,
+          originalSlug: originalArticle.slug,
+          text: clampCaption(picked.captionBody, originalUrl),
+        };
       }
     }
   }
@@ -881,6 +1179,11 @@ async function main() {
     return;
   }
 
+  if (originalArticle) {
+    console.log(
+      `\n📝 BrandBite Original [${originalArticle.type}]: ${originalArticle.title}\n   URL: ${SITE_URL}/reviews/${originalArticle.slug}`
+    );
+  }
   console.log(
     `\n📣 Target Post [${slot.toUpperCase()}] — Bluesky / Threads (${postPayload.metaLabel}):\n---\n${postPayload.text}\n---`
   );
@@ -895,7 +1198,34 @@ async function main() {
   );
 
   if (opts.dryRun) {
-    console.log("\n✅ Dry run complete — no posts were created in Buffer.");
+    console.log("\n✅ Dry run complete — no Original written and no posts created in Buffer.");
+    return;
+  }
+
+  // Always publish the Original to the site BEFORE posting to social media
+  if (originalArticle) {
+    await saveAutoOriginal(originalArticle);
+  }
+
+  // In --prepare-only mode, write handoff JSON so CI can deploy the Original live before Buffer posts
+  if (opts.prepareOnly) {
+    const handoff = {
+      slot,
+      todayEt,
+      originalUrl: originalArticle
+        ? `${SITE_URL}/reviews/${originalArticle.slug}`
+        : SITE_URL,
+      postPayload,
+      detectedTrend: detectedTrend
+        ? { trendKey: detectedTrend.trendKey, label: detectedTrend.label }
+        : null,
+    };
+    await fs.writeFile(
+      opts.prepareOnly,
+      JSON.stringify(handoff, null, 2) + "\n",
+      "utf8"
+    );
+    console.log(`📦 Prepared site-first handoff at ${opts.prepareOnly}.`);
     return;
   }
 
@@ -996,6 +1326,7 @@ async function main() {
       category: postPayload.category,
       type: postPayload.type,
       trendKey: postPayload.trendKey,
+      originalSlug: postPayload.originalSlug || null,
       imageUrl: postPayload.imageUrl,
       label: postPayload.metaLabel,
       postedAt: now.toISOString(),
