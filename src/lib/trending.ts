@@ -158,8 +158,11 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
     const upvotes = upvoteCounts[item.id.toLowerCase()] || 0;
     const comments = commentCounts[toSlugKey(item)] || 0;
 
-    // Cross-source buzz + reader likes (upvotes), comments & clicks + recency decay
-    const buzzPoints = distinctSources48h >= 2 ? (distinctSources48h - 1) * 12 : 0;
+    // Cross-source buzz (scoped to items published within 48h & capped) + reader engagement + recency decay
+    const buzzPoints =
+      ageHours <= 48 && distinctSources48h >= 2
+        ? Math.min(24, (distinctSources48h - 1) * 6)
+        : 0;
     const commentPoints = comments * 18;
     const upvotePoints = upvotes * 14;
     const clickPoints = clicks * 6;
@@ -194,7 +197,7 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
       reasonLabel = `${upvotes} ${upvotes === 1 ? "like" : "likes"}`;
     } else if (clicks >= 3) {
       reasonLabel = `${clicks} clicks`;
-    } else if (distinctSources48h >= 2) {
+    } else if (ageHours <= 48 && distinctSources48h >= 2) {
       reasonLabel = `${distinctSources48h} sources covering`;
     } else if (clicks >= 1) {
       reasonLabel = "Getting clicks";
@@ -252,4 +255,47 @@ export function pickTopTrendingItems<T extends TrendingCandidate>(
   }
 
   return picked;
+}
+
+/**
+ * Sorts items by trending score while applying a diminishing repeat-brand penalty
+ * so one heavily covered brand (e.g. Costco with 15 articles) cannot monopolize
+ * the top of the Trending feed. Each brand's #1 trending story keeps its full score,
+ * while its 2nd, 3rd, ... stories are naturally interleaved behind other brands.
+ */
+export function sortTrendingWithBrandDiversity<T extends TrendingCandidate>(
+  items: T[],
+  metricsMap: Map<string, TrendingMetrics>
+): T[] {
+  const byRawScore = [...items].sort((a, b) => {
+    const scoreA = metricsMap.get(a.id)?.score ?? 0;
+    const scoreB = metricsMap.get(b.id)?.score ?? 0;
+    if (scoreB !== scoreA) return scoreB - scoreA;
+    return b.publishedAt.localeCompare(a.publishedAt);
+  });
+
+  const seenBrandCount = new Map<string, number>();
+  const diversified = byRawScore.map((item) => {
+    const rawScore = metricsMap.get(item.id)?.score ?? 0;
+    const slug = item.brandSlug;
+    let brandRank = 0;
+    if (slug && slug !== "industry-wire") {
+      brandRank = seenBrandCount.get(slug) || 0;
+      seenBrandCount.set(slug, brandRank + 1);
+    }
+    const effectiveScore = rawScore - brandRank * 22;
+    return { item, effectiveScore, rawScore };
+  });
+
+  diversified.sort((a, b) => {
+    if (b.effectiveScore !== a.effectiveScore) {
+      return b.effectiveScore - a.effectiveScore;
+    }
+    if (b.rawScore !== a.rawScore) {
+      return b.rawScore - a.rawScore;
+    }
+    return b.item.publishedAt.localeCompare(a.item.publishedAt);
+  });
+
+  return diversified.map((d) => d.item);
 }

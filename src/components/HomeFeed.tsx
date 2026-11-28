@@ -59,6 +59,7 @@ import {
   fetchTrendingSignals,
   pickTopTrendingItems,
   recordCardClick,
+  sortTrendingWithBrandDiversity,
 } from "@/lib/trending";
 import {
   AUTH_CHANGED_EVENT,
@@ -734,6 +735,10 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
       }
       return true;
     });
+
+    if (sortBy === "trending" && selectedBrandSlug === "all") {
+      return sortTrendingWithBrandDiversity(list, trendingMetricsMap);
+    }
 
     return [...list].sort((a, b) => {
       if (sortBy === "trending") {
