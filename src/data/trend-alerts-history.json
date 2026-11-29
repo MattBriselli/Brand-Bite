@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-11-29",
+      "trendKey": "category-blitz-cookies-sweets",
+      "label": "Cookies & Sweets Blitz (4 brands)",
+      "firedAt": "2026-11-29T15:17:34.321Z"
+    },
+    {
       "date": "2026-11-28",
       "trendKey": "black-friday",
       "label": "Black Friday Fast-Food Deals",
@@ -14,6 +20,26 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-11-29",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "mcdonalds",
+      "crossoverBrandSlugs": [
+        "mcdonalds",
+        "crumbl",
+        "jenis-ice-cream",
+        "trader-joes"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "Trend",
+      "trendKey": "category-blitz-cookies-sweets",
+      "originalSlug": "category-blitz-cookies-sweets-2026-11-29",
+      "imageUrl": "https://eatbrandbite.com/brandbite-avatar.png",
+      "label": "Special Day / Trend — Cookies & Sweets Blitz (4 brands)",
+      "postedAt": "2026-11-29T15:17:34.321Z"
+    },
     {
       "date": "2026-11-28",
       "slot": "morning",
