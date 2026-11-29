@@ -543,21 +543,38 @@ function buildSmartSummary(rawSummary, title, sourceName, brand, type) {
     .trim()}…`;
 }
 
-function extractFirstImage(rawHtml = "") {
-  const mediaMatch = rawHtml.match(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["']/i);
-  if (mediaMatch?.[1] && !mediaMatch[1].includes("pixel")) return mediaMatch[1];
+function isUsableFeedImageUrl(url = "") {
+  if (!url || typeof url !== "string") return false;
+  const lower = url.toLowerCase();
+  if (!lower.startsWith("http://") && !lower.startsWith("https://")) return false;
+  if (
+    lower.includes("pixel") ||
+    lower.includes("1x1") ||
+    lower.includes("feeds.feedburner.com") ||
+    lower.includes("youtube.com/embed") ||
+    lower.includes("youtu.be/") ||
+    lower.includes("vimeo.com/") ||
+    /\.(?:mp4|webm|m3u8|mov)(?:[?#].*)?$/.test(lower)
+  ) {
+    return false;
+  }
+  return true;
+}
 
-  const enclosureMatch = rawHtml.match(/<enclosure[^>]+url=["']([^"']+)["']/i);
-  if (enclosureMatch?.[1]) return enclosureMatch[1];
+function extractFirstImage(rawHtml = "") {
+  for (const m of rawHtml.matchAll(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["'][^>]*>/gi)) {
+    if (/medium=["']video["']/i.test(m[0])) continue;
+    if (isUsableFeedImageUrl(m[1])) return m[1];
+  }
+
+  for (const m of rawHtml.matchAll(/<enclosure[^>]+url=["']([^"']+)["'][^>]*>/gi)) {
+    if (/type=["'](?:video|audio)\//i.test(m[0])) continue;
+    if (isUsableFeedImageUrl(m[1])) return m[1];
+  }
 
   const decoded = decodeHtmlEntities(rawHtml);
-  const imgMatch = decoded.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (
-    imgMatch?.[1] &&
-    !imgMatch[1].includes("feeds.feedburner.com") &&
-    !imgMatch[1].includes("1x1")
-  ) {
-    return imgMatch[1];
+  for (const m of decoded.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) {
+    if (isUsableFeedImageUrl(m[1])) return m[1];
   }
   return null;
 }

@@ -581,9 +581,34 @@ function looksLikeUsableImageUrl(url, usedImageUrls = new Set()) {
   if (!trimmed.startsWith("https://")) return false;
   if (trimmed === DEFAULT_IMAGE_URL) return false;
   if (usedImageUrls.has(trimmed)) return false;
-  // Instagram via Buffer requires JPEG/PNG (rejects SVG, GIF, WebP, AVIF, data URIs)
-  if (/\.(?:svg|gif|webp|avif)(?:[?#].*)?$/i.test(trimmed)) return false;
+  // Reject video embeds and non-JPEG/PNG formats (Instagram via Buffer requires JPEG/PNG)
+  if (
+    /(?:youtube\.com\/embed|youtu\.be\/|vimeo\.com\/)/i.test(trimmed) ||
+    /\.(?:svg|gif|webp|avif|mp4|webm|m3u8)(?:[?#].*)?$/i.test(trimmed)
+  ) {
+    return false;
+  }
   return true;
+}
+
+function decodeHtmlAttr(str = "") {
+  return str
+    .replace(/&amp;/g, "&")
+    .replace(/&#38;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+function parseTotalByteLength(res) {
+  // For 206 Partial Content (Range: bytes=0-1023), Content-Length is only 1024,
+  // so read total object size from Content-Range: bytes 0-1023/244618.
+  const contentRange = res.headers.get("content-range") || "";
+  const rangeMatch = contentRange.match(/\/(\d+)$/);
+  if (rangeMatch?.[1]) {
+    return Number.parseInt(rangeMatch[1], 10);
+  }
+  if (res.status === 206) return NaN;
+  return Number.parseInt(res.headers.get("content-length") || "", 10);
 }
 
 async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
@@ -591,12 +616,16 @@ async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
   const trimmed = url.trim();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 6000);
+  const baseHeaders = {
+    "User-Agent": "Mozilla/5.0 (compatible; BrandBite-SocialBot/1.0)",
+    Accept: "image/jpeg, image/png;q=0.9, */*;q=0.1",
+  };
   try {
     let res = await fetch(trimmed, {
       method: "HEAD",
       redirect: "follow",
       signal: controller.signal,
-      headers: { "User-Agent": "BrandBite-SocialBot/1.0" },
+      headers: baseHeaders,
     });
     if (res.status === 405 || res.status === 403) {
       res = await fetch(trimmed, {
@@ -604,7 +633,7 @@ async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
         redirect: "follow",
         signal: controller.signal,
         headers: {
-          "User-Agent": "BrandBite-SocialBot/1.0",
+          ...baseHeaders,
           Range: "bytes=0-1023",
         },
       });
@@ -614,8 +643,8 @@ async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
     if (!contentType.includes("image/jpeg") && !contentType.includes("image/png")) {
       return null;
     }
-    const contentLength = Number.parseInt(res.headers.get("content-length") || "", 10);
-    if (Number.isFinite(contentLength) && (contentLength < 5000 || contentLength > 8_000_000)) {
+    const totalBytes = parseTotalByteLength(res);
+    if (Number.isFinite(totalBytes) && (totalBytes < 5000 || totalBytes > 8_000_000)) {
       return null;
     }
     return trimmed;
@@ -626,12 +655,85 @@ async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
   }
 }
 
-async function pickFirstValidImage(candidateUrls = [], usedImageUrls = new Set()) {
-  for (const url of candidateUrls) {
-    const valid = await validateSocialImageUrl(url, usedImageUrls);
-    if (valid) return valid;
+async function extractOgImageFromArticle(articleUrl, usedImageUrls = new Set()) {
+  if (!articleUrl || typeof articleUrl !== "string") return null;
+  const trimmed = articleUrl.trim();
+  if (!trimmed.startsWith("https://")) return null;
+  // Google News RSS wrapper URLs don't expose the publisher's og:image directly
+  if (/^https:\/\/news\.google\.com\//i.test(trimmed)) return null;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6500);
+  try {
+    const res = await fetch(trimmed, {
+      method: "GET",
+      redirect: "follow",
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; BrandBite/1.0; +https://eatbrandbite.com)",
+        Accept: "text/html,application/xhtml+xml",
+      },
+    });
+    if (!res.ok) return null;
+    const html = (await res.text()).slice(0, 80_000);
+    const candidates = [];
+    for (const pattern of [
+      /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/gi,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::secure_url)?["']/gi,
+      /<meta[^>]+name=["']twitter:image(?::src)?["'][^>]+content=["']([^"']+)["']/gi,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image(?::src)?["']/gi,
+    ]) {
+      for (const m of html.matchAll(pattern)) {
+        const raw = decodeHtmlAttr(m[1] || "").trim();
+        if (raw && !candidates.includes(raw)) candidates.push(raw);
+      }
+    }
+    for (const candidate of candidates.slice(0, 4)) {
+      const valid = await validateSocialImageUrl(candidate, usedImageUrls);
+      if (valid) return valid;
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
   }
-  return DEFAULT_IMAGE_URL;
+}
+
+async function pickValidImagesForTrend(trend, usedImageUrls = new Set()) {
+  const validImages = [];
+  const seen = new Set();
+  const pushIfValid = (u) => {
+    if (u && !seen.has(u)) {
+      seen.add(u);
+      validImages.push(u);
+    }
+  };
+
+  // 1. Direct RSS candidate images first
+  for (const url of trend?.candidateImages || []) {
+    const valid = await validateSocialImageUrl(url, usedImageUrls);
+    if (valid) {
+      pushIfValid(valid);
+      if (validImages.length >= 2) break;
+    }
+  }
+
+  // 2. Fallback: scrape og:image from matched trend articles (recovers Sporked, etc.)
+  if (validImages.length === 0) {
+    for (const item of (trend?.matchedItems || []).slice(0, 6)) {
+      const ogImg = await extractOgImageFromArticle(item?.url, usedImageUrls);
+      if (ogImg) {
+        pushIfValid(ogImg);
+        if (validImages.length >= 2) break;
+      }
+    }
+  }
+
+  return {
+    imageUrl: validImages[0] || DEFAULT_IMAGE_URL,
+    backupImageUrls: validImages.slice(1),
+  };
 }
 
 function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs = Date.now() } = {}) {
@@ -776,6 +878,8 @@ async function pickBestItem({
     const cleanTitle = scrubCompetitors(item.title || "");
     if (!cleanTitle || cleanTitle.length < 12) continue;
     if (NON_FOOD_RETAIL_REGEX.test(cleanTitle)) continue;
+    // Skip DIY/homemade recipes (e.g. "Tortilla Soup Recipe" false-matching "chipotle" pepper)
+    if (/\brecipes?\b/i.test(cleanTitle)) continue;
 
     if (requireFreshInteresting) {
       const ts = Date.parse(item.publishedAt || "");
@@ -813,15 +917,23 @@ async function pickBestItem({
   eligible.sort((a, b) => b.score - a.score);
   if (eligible.length === 0) return null;
 
-  // Prefer the highest-ranked candidate whose unique JPEG/PNG food photo actually validates
-  for (const entry of eligible.slice(0, 12)) {
+  // Pass 1: Prefer the highest-ranked candidate whose direct RSS JPEG/PNG food photo validates
+  for (const entry of eligible.slice(0, 25)) {
     const verifiedImg = await validateSocialImageUrl(entry.item.image, usedImageUrls);
     if (verifiedImg) {
       return buildItemPayload(entry.item, verifiedImg);
     }
   }
 
-  // Fallback to top candidate with BrandBite avatar only if no candidate had a valid photo
+  // Pass 2: Try scraping og:image / twitter:image from top candidates' article pages
+  for (const entry of eligible.slice(0, 10)) {
+    const ogImg = await extractOgImageFromArticle(entry.item.url, usedImageUrls);
+    if (ogImg) {
+      return buildItemPayload(entry.item, ogImg);
+    }
+  }
+
+  // Fallback to top candidate with BrandBite avatar only if no candidate had a valid photo anywhere
   return buildItemPayload(eligible[0].item, DEFAULT_IMAGE_URL);
 }
 
@@ -1056,14 +1168,26 @@ async function main() {
     );
 
     if (slot === "morning") {
-      if (detectedTrend) {
+      let useTrend = Boolean(detectedTrend);
+      let trendImages = null;
+      if (useTrend) {
+        trendImages = await pickValidImagesForTrend(detectedTrend, usedImageUrls);
+        if (
+          trendImages.imageUrl === DEFAULT_IMAGE_URL &&
+          detectedTrend.trendType !== "holiday"
+        ) {
+          console.log(
+            `⚠️  Trend "${detectedTrend.label}" has no unique verified food photo; falling back to top photo-backed item.`
+          );
+          useTrend = false;
+        }
+      }
+
+      if (useTrend) {
         console.log(
           `🚨 Morning special-day / trend match: ${detectedTrend.label} (${detectedTrend.trendKey})`
         );
-        const trendImageUrl = await pickFirstValidImage(
-          detectedTrend.candidateImages || [],
-          usedImageUrls
-        );
+        const trendImageUrl = trendImages.imageUrl;
         originalArticle = buildOriginalFromTrend(detectedTrend, {
           imageUrl: trendImageUrl,
           todayEt,
@@ -1082,6 +1206,7 @@ async function main() {
           originalSlug: originalArticle.slug,
           text: clampCaption(trendBody, originalUrl),
           imageUrl: trendImageUrl,
+          backupImageUrls: trendImages.backupImageUrls || [],
           metaLabel: `Special Day / Trend — ${detectedTrend.label}`,
         };
       } else {
@@ -1111,14 +1236,26 @@ async function main() {
       }
     } else {
       // Afternoon slot: ONLY post if there's enough interesting content today AND it differs from morning
-      if (detectedTrend && morningPost?.kind !== "trend") {
+      let useAfternoonTrend = Boolean(detectedTrend && morningPost?.kind !== "trend");
+      let afternoonTrendImages = null;
+      if (useAfternoonTrend) {
+        afternoonTrendImages = await pickValidImagesForTrend(detectedTrend, usedImageUrls);
+        if (
+          afternoonTrendImages.imageUrl === DEFAULT_IMAGE_URL &&
+          detectedTrend.trendType !== "holiday"
+        ) {
+          console.log(
+            `⚠️  Afternoon trend "${detectedTrend.label}" has no unique verified food photo; falling back to top photo-backed item.`
+          );
+          useAfternoonTrend = false;
+        }
+      }
+
+      if (useAfternoonTrend) {
         console.log(
           `🚨 Afternoon newly-emerged special-day / trend match: ${detectedTrend.label} (${detectedTrend.trendKey})`
         );
-        const trendImageUrl = await pickFirstValidImage(
-          detectedTrend.candidateImages || [],
-          usedImageUrls
-        );
+        const trendImageUrl = afternoonTrendImages.imageUrl;
         originalArticle = buildOriginalFromTrend(detectedTrend, {
           imageUrl: trendImageUrl,
           todayEt,
@@ -1137,6 +1274,7 @@ async function main() {
           originalSlug: originalArticle.slug,
           text: clampCaption(trendBody, originalUrl),
           imageUrl: trendImageUrl,
+          backupImageUrls: afternoonTrendImages.backupImageUrls || [],
           metaLabel: `Special Day / Trend — ${detectedTrend.label}`,
         };
       } else {
@@ -1284,21 +1422,27 @@ async function main() {
         : {}),
     });
 
-    let res = await bufferGraphQL(apiKey, createMutation, {
-      input: buildInput(postPayload.imageUrl),
-    });
-    let outcome = res?.createPost;
+    const imageAttempts = Array.from(
+      new Set([
+        postPayload.imageUrl,
+        ...(Array.isArray(postPayload.backupImageUrls) ? postPayload.backupImageUrls : []),
+        DEFAULT_IMAGE_URL,
+      ].filter(Boolean))
+    );
 
-    // If a channel (e.g. Instagram aspect ratio check) rejects the article photo,
-    // retry cleanly with BrandBite's square avatar so the post still publishes.
-    if (!outcome?.post?.id && postPayload.imageUrl !== DEFAULT_IMAGE_URL) {
-      console.warn(
-        `⚠️  ${ch.service} rejected image (${outcome?.message || "unknown error"}); retrying with fallback BrandBite avatar...`
-      );
-      res = await bufferGraphQL(apiKey, createMutation, {
-        input: buildInput(DEFAULT_IMAGE_URL),
+    let outcome = null;
+    for (let i = 0; i < imageAttempts.length; i++) {
+      const attemptUrl = imageAttempts[i];
+      const res = await bufferGraphQL(apiKey, createMutation, {
+        input: buildInput(attemptUrl),
       });
       outcome = res?.createPost;
+      if (outcome?.post?.id) break;
+      if (i + 1 < imageAttempts.length) {
+        console.warn(
+          `⚠️  ${ch.service} rejected image (${outcome?.message || "unknown error"}); retrying with next image candidate...`
+        );
+      }
     }
 
     if (outcome?.post?.id) {
