@@ -22,6 +22,24 @@
   "dailyPosts": [
     {
       "date": "2026-11-29",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "mashed-63a56f0237a0",
+      "brandSlug": "starbucks",
+      "crossoverBrandSlugs": [
+        "starbucks",
+        "dunkin"
+      ],
+      "category": "Coffee & Drinks",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "not-starbucks-or-dunkin-consumer-reports-rated-this-coffee-blend-2026-11-29",
+      "imageUrl": "https://www.mashed.com/img/gallery/not-starbucks-or-dunkin-consumer-reports-rated-this-coffee-blend-highest-amongst-major-chains/l-intro-1795189203.jpg",
+      "label": "Starbucks — Not Starbucks Or Dunkin': Consumer Reports Rated This Coffee Blend Highest Amongst Major Chains'",
+      "postedAt": "2026-11-29T20:17:03.651Z"
+    },
+    {
+      "date": "2026-11-29",
       "slot": "morning",
       "kind": "trend",
       "itemId": null,
