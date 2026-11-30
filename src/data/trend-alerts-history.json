@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-11-30",
+      "trendKey": "cyber-monday",
+      "label": "Cyber Monday Fast-Food Deals",
+      "firedAt": "2026-11-30T15:17:41.591Z"
+    },
+    {
       "date": "2026-11-29",
       "trendKey": "category-blitz-cookies-sweets",
       "label": "Cookies & Sweets Blitz (4 brands)",
@@ -20,6 +26,24 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-11-30",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "dominos",
+      "crossoverBrandSlugs": [
+        "industry-wire",
+        "dominos"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "cyber-monday",
+      "originalSlug": "cyber-monday-2026-11-30",
+      "imageUrl": "https://www.qsrmagazine.com/wp-content/uploads/2023/06/qsr-logo-light-on-red.png",
+      "label": "Special Day / Trend — Cyber Monday Fast-Food Deals",
+      "postedAt": "2026-11-30T15:17:41.591Z"
+    },
     {
       "date": "2026-11-29",
       "slot": "afternoon",
