@@ -7,6 +7,12 @@ import {
   pickEligibleTrend,
   todayEasternDate,
 } from "./detect-same-day-trends.mjs";
+import {
+  pickThreadsTopicTag,
+  publishToBlueskyDirect,
+  publishToInstagramDirect,
+  publishToThreadsDirect,
+} from "./direct-social-publishers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEED_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
@@ -386,22 +392,54 @@ const BRAND_SOCIAL_HANDLES = {
 const COMPETITOR_NAMES_REGEX =
   /\b(?:snack\s*wire|brand\s*eating|the\s*impulsive\s*buy|impulsive\s*buy|sporked|guilty\s*eats|chew\s*boom|snackolator|tasting\s*table|mashed|qsr\s*magazine|food\s*dive|nation'?s\s*restaurant\s*news|nosh)\b/gi;
 
-async function loadBufferApiKey() {
-  if (process.env.BUFFER_API_KEY) {
-    return process.env.BUFFER_API_KEY.trim();
-  }
-  try {
-    const raw = await fs.readFile(DOTENV_PATH, "utf8");
-    const match = raw.match(/^BUFFER_API_KEY=(.+)$/m);
-    if (match?.[1]) {
-      return match[1].trim().replace(/^['"]|['"]$/g, "");
+let cachedDotenvRaw = null;
+async function loadEnvVar(name) {
+  if (process.env[name]) return process.env[name].trim();
+  if (cachedDotenvRaw === null) {
+    try {
+      cachedDotenvRaw = await fs.readFile(DOTENV_PATH, "utf8");
+    } catch {
+      cachedDotenvRaw = "";
     }
-  } catch {
-    // Ignore missing .env
   }
-  throw new Error(
-    "Missing BUFFER_API_KEY. Set it in .env (local, gitignored) or GitHub Actions Secrets."
-  );
+  const match = cachedDotenvRaw.match(new RegExp(`^${name}=(.+)$`, "m"));
+  return match?.[1] ? match[1].trim().replace(/^['"]|['"]$/g, "") : null;
+}
+
+async function loadDirectCredentials() {
+  const [
+    igUserId,
+    igAccessToken,
+    threadsUserId,
+    threadsAccessToken,
+    bskyIdentifier,
+    bskyAppPassword,
+    bufferApiKey,
+  ] = await Promise.all([
+    loadEnvVar("IG_USER_ID"),
+    loadEnvVar("IG_ACCESS_TOKEN"),
+    loadEnvVar("THREADS_USER_ID"),
+    loadEnvVar("THREADS_ACCESS_TOKEN"),
+    loadEnvVar("BSKY_IDENTIFIER"),
+    loadEnvVar("BSKY_APP_PASSWORD"),
+    loadEnvVar("BUFFER_API_KEY"),
+  ]);
+
+  return {
+    instagram:
+      igUserId && igAccessToken
+        ? { userId: igUserId, accessToken: igAccessToken }
+        : null,
+    threads:
+      threadsUserId && threadsAccessToken
+        ? { userId: threadsUserId, accessToken: threadsAccessToken }
+        : null,
+    bluesky:
+      bskyIdentifier && bskyAppPassword
+        ? { identifier: bskyIdentifier, appPassword: bskyAppPassword }
+        : null,
+    bufferApiKey: bufferApiKey || null,
+  };
 }
 
 async function bufferGraphQL(apiKey, query, variables = {}) {
@@ -587,6 +625,13 @@ function looksLikeUsableImageUrl(url, usedImageUrls = new Set()) {
     /\.(?:svg|gif|webp|avif|mp4|webm|m3u8)(?:[?#].*)?$/i.test(trimmed)
   ) {
     return false;
+  }
+  // Reject tiny WordPress-style thumbnails (e.g. -150x150.png) that Instagram rejects (< 320px)
+  const thumbMatch = trimmed.match(/-(\d{2,4})x(\d{2,4})\.(?:jpe?g|png)(?:[?#].*)?$/i);
+  if (thumbMatch) {
+    const w = Number.parseInt(thumbMatch[1], 10);
+    const h = Number.parseInt(thumbMatch[2], 10);
+    if (w < 320 || h < 320) return false;
   }
   return true;
 }
@@ -1025,83 +1070,119 @@ async function main() {
     }
   }
 
-  const apiKey = await loadBufferApiKey();
-
-  // 1. Discover organization & connected channels dynamically
-  const orgData = await bufferGraphQL(
-    apiKey,
-    `query { account { organizations { id name } } }`
-  );
-  const orgId = orgData?.account?.organizations?.[0]?.id;
-  if (!orgId) {
-    throw new Error("No Buffer organization found for this API key.");
+  // Short-window local ledger idempotency guard (3 hours) so dual Cloudflare + GitHub triggers
+  // firing within minutes of each other never double-post the same slot.
+  if (!opts.text && !opts.now && !opts.dryRun) {
+    const threeHoursAgo = Date.now() - 3 * 60 * 60 * 1000;
+    const recentLocalHit = history.dailyPosts.find((p) => {
+      const ts = Date.parse(p.postedAt || "");
+      return Number.isFinite(ts) && ts >= threeHoursAgo;
+    });
+    if (recentLocalHit) {
+      console.log(
+        `⏭️  A BrandBite post was already published within the last 3 hours (${recentLocalHit.postedAt}). Skipping redundant cron trigger.`
+      );
+      return;
+    }
   }
 
-  const chanData = await bufferGraphQL(
-    apiKey,
-    `query ($orgId: OrganizationId!) {
-      channels(input: { organizationId: $orgId }) {
-        id
-        name
-        service
-        displayName
-      }
-    }`,
-    { orgId }
+  const creds = await loadDirectCredentials();
+  const directServices = new Set(
+    ["instagram", "threads", "bluesky"].filter((svc) => Boolean(creds[svc]))
+  );
+  const needsBuffer = ["instagram", "threads", "bluesky"].some(
+    (svc) => !directServices.has(svc)
   );
 
-  const channels = (chanData?.channels || []).filter((c) =>
-    ["instagram", "threads", "bluesky"].includes(c.service)
-  );
-  if (channels.length === 0) {
-    throw new Error(
-      "No connected Instagram, Threads, or Bluesky channels found in Buffer."
-    );
-  }
-
-  // 2. Check existing scheduled & recently sent posts in Buffer for dedupe + redundancy safety
+  // 1. Discover Buffer channels ONLY if any platform lacks direct API credentials
+  let apiKey = creds.bufferApiKey;
+  let bufferChannels = [];
   let existingPosts = [];
   let recentPosts = [];
-  try {
-    const postsData = await bufferGraphQL(
-      apiKey,
-      `query ($orgId: OrganizationId!) {
-        scheduled: posts(first: 30, input: { organizationId: $orgId, filter: { status: [scheduled] } }) {
-          edges {
-            node {
+
+  if (needsBuffer && apiKey) {
+    try {
+      const orgData = await bufferGraphQL(
+        apiKey,
+        `query { account { organizations { id name } } }`
+      );
+      const orgId = orgData?.account?.organizations?.[0]?.id;
+      if (orgId) {
+        const chanData = await bufferGraphQL(
+          apiKey,
+          `query ($orgId: OrganizationId!) {
+            channels(input: { organizationId: $orgId }) {
               id
-              channelId
-              text
-              createdAt
+              name
+              service
+              displayName
             }
-          }
-        }
-        sent: posts(first: 15, input: { organizationId: $orgId, filter: { status: [sent] } }) {
-          edges {
-            node {
-              id
-              channelId
-              text
-              createdAt
+          }`,
+          { orgId }
+        );
+        bufferChannels = (chanData?.channels || []).filter(
+          (c) =>
+            ["instagram", "threads", "bluesky"].includes(c.service) &&
+            !directServices.has(c.service)
+        );
+
+        const postsData = await bufferGraphQL(
+          apiKey,
+          `query ($orgId: OrganizationId!) {
+            scheduled: posts(first: 30, input: { organizationId: $orgId, filter: { status: [scheduled] } }) {
+              edges {
+                node {
+                  id
+                  channelId
+                  text
+                  createdAt
+                }
+              }
             }
-          }
-        }
-      }`,
-      { orgId }
-    );
-    existingPosts = (postsData?.scheduled?.edges || []).map((e) => e.node);
-    recentPosts = [
-      ...existingPosts,
-      ...(postsData?.sent?.edges || []).map((e) => e.node),
-    ];
-  } catch (err) {
-    console.warn("Note: Could not fetch existing queue for dedupe:", err.message);
+            sent: posts(first: 15, input: { organizationId: $orgId, filter: { status: [sent] } }) {
+              edges {
+                node {
+                  id
+                  channelId
+                  text
+                  createdAt
+                }
+              }
+            }
+          }`,
+          { orgId }
+        );
+        existingPosts = (postsData?.scheduled?.edges || []).map((e) => e.node);
+        recentPosts = [
+          ...existingPosts,
+          ...(postsData?.sent?.edges || []).map((e) => e.node),
+        ];
+      }
+    } catch (err) {
+      console.warn("Note: Buffer fallback discovery failed:", err.message);
+    }
   }
 
-  // Short-window Buffer idempotency guard (3 hours) so dual Cloudflare + GitHub triggers
-  // firing within minutes of each other never double-queue the same slot, while still allowing
-  // a 10:15 AM morning post + 3:15 PM afternoon post (5 hours apart).
-  if (!opts.text && !opts.now && !opts.dryRun) {
+  const channels = [
+    ...(creds.instagram
+      ? [{ id: creds.instagram.userId, name: "@eat.brand.bite", service: "instagram", mode: "direct" }]
+      : []),
+    ...(creds.threads
+      ? [{ id: creds.threads.userId, name: "@eat.brand.bite", service: "threads", mode: "direct" }]
+      : []),
+    ...(creds.bluesky
+      ? [{ id: creds.bluesky.identifier, name: creds.bluesky.identifier, service: "bluesky", mode: "direct" }]
+      : []),
+    ...bufferChannels.map((c) => ({ ...c, mode: "buffer" })),
+  ];
+
+  if (channels.length === 0) {
+    throw new Error(
+      "No social channels configured. Set direct API secrets (IG_*, THREADS_*, BSKY_*) or BUFFER_API_KEY."
+    );
+  }
+
+  if (!opts.text && !opts.now && !opts.dryRun && recentPosts.length > 0) {
     const threeHoursAgo = Date.now() - 3 * 60 * 60 * 1000;
     const recentHit = recentPosts.find((p) => {
       const ts = Date.parse(p.createdAt || "");
@@ -1109,7 +1190,7 @@ async function main() {
     });
     if (recentHit) {
       console.log(
-        `⏭️  A BrandBite post was already queued/sent within the last 3 hours (${recentHit.createdAt}). Skipping redundant cron trigger.`
+        `⏭️  A BrandBite post was already queued/sent via Buffer within the last 3 hours (${recentHit.createdAt}). Skipping redundant cron trigger.`
       );
       return;
     }
@@ -1338,12 +1419,12 @@ async function main() {
   console.log(`🖼️  Image: ${postPayload.imageUrl}`);
   console.log(
     `📡 Channels: ${channels
-      .map((c) => `${c.service}(${c.name}, queued=${queueCountByChannel.get(c.id) || 0})`)
+      .map((c) => `${c.service}(${c.name}, via=${c.mode})`)
       .join(", ")}`
   );
 
   if (opts.dryRun) {
-    console.log("\n✅ Dry run complete — no Original written and no posts created in Buffer.");
+    console.log("\n✅ Dry run complete — no Original written and no social posts published.");
     return;
   }
 
@@ -1374,7 +1455,7 @@ async function main() {
     return;
   }
 
-  // 4. Queue across each eligible channel
+  // 4. Publish across each eligible channel (Direct APIs first, Buffer fallback only if needed)
   const createMutation = `
     mutation CreateBrandBitePost($input: CreatePostInput!) {
       createPost(input: $input) {
@@ -1391,8 +1472,68 @@ async function main() {
     }
   `;
 
+  const imageAttempts = Array.from(
+    new Set(
+      [
+        postPayload.imageUrl,
+        ...(Array.isArray(postPayload.backupImageUrls) ? postPayload.backupImageUrls : []),
+        DEFAULT_IMAGE_URL,
+      ].filter(Boolean)
+    )
+  );
+  const targetUrl =
+    preparedData?.originalUrl ||
+    (postPayload.originalSlug ? `${SITE_URL}/reviews/${postPayload.originalSlug}` : null);
+  const threadsTopicTag = pickThreadsTopicTag(postPayload.category, postPayload.type);
+
   let queuedCount = 0;
   for (const ch of channels) {
+    const channelText = formatTextForChannel(postPayload.text, ch.service);
+
+    if (ch.mode === "direct") {
+      let result = { ok: false, error: "Unsupported direct service" };
+      if (ch.service === "instagram") {
+        result = await publishToInstagramDirect({
+          userId: creds.instagram.userId,
+          accessToken: creds.instagram.accessToken,
+          caption: channelText,
+          imageAttempts,
+        });
+      } else if (ch.service === "threads") {
+        result = await publishToThreadsDirect({
+          userId: creds.threads.userId,
+          accessToken: creds.threads.accessToken,
+          text: channelText,
+          imageAttempts,
+          topicTag: threadsTopicTag,
+        });
+      } else if (ch.service === "bluesky") {
+        result = await publishToBlueskyDirect({
+          identifier: creds.bluesky.identifier,
+          appPassword: creds.bluesky.appPassword,
+          text: channelText,
+          imageAttempts,
+          linkUrl: targetUrl,
+          linkTitle: postPayload.metaLabel || "BrandBite",
+          linkDescription: "Live fast-food menu drops, limited-time offers, and snack news on BrandBite.",
+          imageAlt: postPayload.metaLabel || "BrandBite food news photo",
+        });
+      }
+
+      if (result.ok) {
+        queuedCount++;
+        console.log(
+          `✅ Published directly on ${ch.service} (${ch.name}) -> id=${result.id}`
+        );
+      } else {
+        console.error(
+          `❌ Direct publish failed on ${ch.service} (${ch.name}): ${result.error}`
+        );
+      }
+      continue;
+    }
+
+    // Optional Buffer fallback (only used for channels without direct credentials)
     const currentCount = queueCountByChannel.get(ch.id) || 0;
     if (currentCount >= MAX_QUEUED_PER_CHANNEL) {
       console.log(
@@ -1403,10 +1544,8 @@ async function main() {
 
     const buildInput = (imgUrl) => ({
       channelId: ch.id,
-      text: formatTextForChannel(postPayload.text, ch.service),
+      text: channelText,
       schedulingType: "automatic",
-      // Cron triggers already fire at exact morning (10:15 AM ET) & afternoon (3:15 PM ET) slots,
-      // so publish immediately rather than letting Buffer's queue push an afternoon post to tomorrow.
       mode: "shareNow",
       needsApproval: false,
       assets: [{ image: { url: imgUrl } }],
@@ -1421,14 +1560,6 @@ async function main() {
           }
         : {}),
     });
-
-    const imageAttempts = Array.from(
-      new Set([
-        postPayload.imageUrl,
-        ...(Array.isArray(postPayload.backupImageUrls) ? postPayload.backupImageUrls : []),
-        DEFAULT_IMAGE_URL,
-      ].filter(Boolean))
-    );
 
     let outcome = null;
     for (let i = 0; i < imageAttempts.length; i++) {
@@ -1448,11 +1579,11 @@ async function main() {
     if (outcome?.post?.id) {
       queuedCount++;
       console.log(
-        `✅ Queued on ${ch.service} (${ch.name}) -> id=${outcome.post.id} dueAt=${outcome.post.dueAt || "now"}`
+        `✅ Queued via Buffer on ${ch.service} (${ch.name}) -> id=${outcome.post.id} dueAt=${outcome.post.dueAt || "now"}`
       );
     } else {
       console.error(
-        `❌ Failed on ${ch.service} (${ch.name}): ${outcome?.message || JSON.stringify(outcome)}`
+        `❌ Failed via Buffer on ${ch.service} (${ch.name}): ${outcome?.message || JSON.stringify(outcome)}`
       );
     }
   }

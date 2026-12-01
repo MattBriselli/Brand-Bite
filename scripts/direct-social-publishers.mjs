@@ -1,0 +1,382 @@
+/**
+ * Direct official API publishers for BrandBite:
+ *   - Instagram Graph API (graph.facebook.com/v22.0) — permanent System User token
+ *   - Threads API (graph.threads.net/v1.0) — 60-day refreshable token + topic tags
+ *   - Bluesky ATProto (bsky.social/xrpc) — App Password + UTF-8 facets + rich link card
+ */
+
+const GRAPH_VERSION = "v22.0";
+const BSKY_SERVICE = "https://bsky.social";
+const BSKY_MAX_BLOB_BYTES = 950_000; // Bluesky enforces a 1,000,000-byte blob limit
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function pickThreadsTopicTag(category = "", type = "") {
+  if (type === "Deal") return "Food Deals";
+  const lower = String(category || "").toLowerCase();
+  if (/burger|sandwich/.test(lower)) return "Burgers";
+  if (/chicken|wing/.test(lower)) return "Fast Food";
+  if (/taco|burrito/.test(lower)) return "Tacos";
+  if (/pizza|italian/.test(lower)) return "Pizza";
+  if (/breakfast|diner/.test(lower)) return "Breakfast";
+  if (/coffee|drink/.test(lower)) return "Coffee";
+  if (/cookie|sweet|dessert/.test(lower)) return "Desserts";
+  if (/chip|crisp|snack/.test(lower)) return "Snacks";
+  if (/grocery|frozen/.test(lower)) return "Grocery Finds";
+  return "Fast Food";
+}
+
+async function pollContainerStatus(url, okValues, failValues, maxAttempts = 14, delayMs = 2500) {
+  for (let i = 0; i < maxAttempts; i++) {
+    const res = await fetch(url);
+    const data = await res.json().catch(() => ({}));
+    const status = String(data.status_code || data.status || "").toUpperCase();
+    if (okValues.includes(status)) return { ok: true, status, data };
+    if (failValues.includes(status) || data.error) {
+      return {
+        ok: false,
+        status: status || "ERROR",
+        error: data.error_message || data.error?.message || `Container status=${status}`,
+      };
+    }
+    await sleep(delayMs);
+  }
+  return { ok: false, status: "TIMEOUT", error: "Timed out waiting for media container" };
+}
+
+/**
+ * Publish a single-photo post directly to Instagram via Meta Graph API.
+ */
+export async function publishToInstagramDirect({
+  userId,
+  accessToken,
+  caption,
+  imageAttempts = [],
+}) {
+  let lastError = "No image URL provided";
+
+  for (let i = 0; i < imageAttempts.length; i++) {
+    const imageUrl = imageAttempts[i];
+    try {
+      // 1. Create media container
+      const createBody = new URLSearchParams({
+        image_url: imageUrl,
+        caption,
+        access_token: accessToken,
+      });
+      const createRes = await fetch(
+        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+        { method: "POST", body: createBody }
+      );
+      const createData = await createRes.json().catch(() => ({}));
+      if (!createRes.ok || !createData.id) {
+        lastError = createData.error?.message || `HTTP ${createRes.status}`;
+        if (i + 1 < imageAttempts.length) {
+          console.warn(`⚠️  Instagram rejected image (${lastError}); retrying next image...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      // 2. Wait for container to finish processing
+      const statusUrl = `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(
+        createData.id
+      )}?fields=status_code&access_token=${encodeURIComponent(accessToken)}`;
+      const poll = await pollContainerStatus(
+        statusUrl,
+        ["FINISHED", "PUBLISHED"],
+        ["ERROR", "EXPIRED"]
+      );
+      if (!poll.ok) {
+        lastError = poll.error;
+        if (i + 1 < imageAttempts.length) {
+          console.warn(`⚠️  Instagram container failed (${lastError}); retrying next image...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      // 3. Publish container
+      const pubBody = new URLSearchParams({
+        creation_id: createData.id,
+        access_token: accessToken,
+      });
+      const pubRes = await fetch(
+        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
+        { method: "POST", body: pubBody }
+      );
+      const pubData = await pubRes.json().catch(() => ({}));
+      if (!pubRes.ok || !pubData.id) {
+        lastError = pubData.error?.message || `HTTP ${pubRes.status}`;
+        if (i + 1 < imageAttempts.length) {
+          console.warn(`⚠️  Instagram publish failed (${lastError}); retrying next image...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      return { ok: true, id: pubData.id, imageUrl };
+    } catch (err) {
+      lastError = err.message;
+      if (i + 1 < imageAttempts.length) {
+        console.warn(`⚠️  Instagram attempt error (${lastError}); retrying next image...`);
+      }
+    }
+  }
+
+  return { ok: false, error: lastError };
+}
+
+/**
+ * Publish a photo + text post directly to Threads via Meta Threads API.
+ */
+export async function publishToThreadsDirect({
+  userId,
+  accessToken,
+  text,
+  imageAttempts = [],
+  topicTag = null,
+}) {
+  let lastError = "No image URL provided";
+
+  for (let i = 0; i < imageAttempts.length; i++) {
+    const imageUrl = imageAttempts[i];
+    try {
+      // 1. Create Threads IMAGE container
+      const createParams = new URLSearchParams({
+        media_type: "IMAGE",
+        image_url: imageUrl,
+        text: text.slice(0, 500),
+        access_token: accessToken,
+      });
+      if (topicTag && !/[.&]/.test(topicTag)) {
+        createParams.set("topic_tag", topicTag.slice(0, 50));
+      }
+
+      const createRes = await fetch(
+        `https://graph.threads.net/v1.0/${encodeURIComponent(userId)}/threads`,
+        { method: "POST", body: createParams }
+      );
+      const createData = await createRes.json().catch(() => ({}));
+      if (!createRes.ok || !createData.id) {
+        lastError = createData.error?.message || `HTTP ${createRes.status}`;
+        if (i + 1 < imageAttempts.length) {
+          console.warn(`⚠️  Threads rejected image (${lastError}); retrying next image...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      // 2. Wait for container to finish processing
+      const statusUrl = `https://graph.threads.net/v1.0/${encodeURIComponent(
+        createData.id
+      )}?fields=status,error_message&access_token=${encodeURIComponent(accessToken)}`;
+      const poll = await pollContainerStatus(
+        statusUrl,
+        ["FINISHED", "PUBLISHED"],
+        ["ERROR", "EXPIRED"]
+      );
+      if (!poll.ok) {
+        lastError = poll.error;
+        if (i + 1 < imageAttempts.length) {
+          console.warn(`⚠️  Threads container failed (${lastError}); retrying next image...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      // 3. Publish Threads container
+      const pubParams = new URLSearchParams({
+        creation_id: createData.id,
+        access_token: accessToken,
+      });
+      const pubRes = await fetch(
+        `https://graph.threads.net/v1.0/${encodeURIComponent(userId)}/threads_publish`,
+        { method: "POST", body: pubParams }
+      );
+      const pubData = await pubRes.json().catch(() => ({}));
+      if (!pubRes.ok || !pubData.id) {
+        lastError = pubData.error?.message || `HTTP ${pubRes.status}`;
+        if (i + 1 < imageAttempts.length) {
+          console.warn(`⚠️  Threads publish failed (${lastError}); retrying next image...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      return { ok: true, id: pubData.id, imageUrl };
+    } catch (err) {
+      lastError = err.message;
+      if (i + 1 < imageAttempts.length) {
+        console.warn(`⚠️  Threads attempt error (${lastError}); retrying next image...`);
+      }
+    }
+  }
+
+  return { ok: false, error: lastError };
+}
+
+function buildBlueskyFacets(text) {
+  const facets = [];
+  const utf8ByteOffset = (charIdx) => Buffer.byteLength(text.slice(0, charIdx), "utf8");
+
+  // Clickable URLs
+  for (const m of text.matchAll(/https?:\/\/[^\s)]+/g)) {
+    const start = m.index;
+    const end = start + m[0].length;
+    facets.push({
+      index: { byteStart: utf8ByteOffset(start), byteEnd: utf8ByteOffset(end) },
+      features: [{ $type: "app.bsky.richtext.facet#link", uri: m[0] }],
+    });
+  }
+
+  // Clickable #hashtags
+  for (const m of text.matchAll(/(^|\s)(#[A-Za-z][A-Za-z0-9_]{1,40})/g)) {
+    const start = m.index + m[1].length;
+    const tagText = m[2];
+    const end = start + tagText.length;
+    facets.push({
+      index: { byteStart: utf8ByteOffset(start), byteEnd: utf8ByteOffset(end) },
+      features: [{ $type: "app.bsky.richtext.facet#tag", tag: tagText.slice(1) }],
+    });
+  }
+
+  return facets;
+}
+
+function clampBlueskyGraphemes(text, maxGraphemes = 298) {
+  const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
+  const graphemes = Array.from(segmenter.segment(text), (s) => s.segment);
+  if (graphemes.length <= maxGraphemes) return text;
+  return graphemes.slice(0, maxGraphemes - 1).join("").trimEnd() + "…";
+}
+
+async function uploadBlueskyBlob(accessJwt, imageAttempts = []) {
+  for (const imageUrl of imageAttempts) {
+    try {
+      const imgRes = await fetch(imageUrl, {
+        redirect: "follow",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; BrandBite-SocialBot/1.0)",
+          Accept: "image/jpeg, image/png;q=0.9, */*;q=0.1",
+        },
+      });
+      if (!imgRes.ok) continue;
+      const rawCt = (imgRes.headers.get("content-type") || "").toLowerCase();
+      const mime = rawCt.includes("image/png")
+        ? "image/png"
+        : rawCt.includes("image/jpeg") || rawCt.includes("image/jpg")
+        ? "image/jpeg"
+        : null;
+      if (!mime) continue;
+
+      const bytes = new Uint8Array(await imgRes.arrayBuffer());
+      if (bytes.byteLength < 1000 || bytes.byteLength > BSKY_MAX_BLOB_BYTES) {
+        console.warn(
+          `⚠️  Bluesky skipping image (${bytes.byteLength} bytes, limit ${BSKY_MAX_BLOB_BYTES}); trying next...`
+        );
+        continue;
+      }
+
+      const upRes = await fetch(`${BSKY_SERVICE}/xrpc/com.atproto.repo.uploadBlob`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessJwt}`,
+          "Content-Type": mime,
+        },
+        body: bytes,
+      });
+      const upData = await upRes.json().catch(() => ({}));
+      if (upRes.ok && upData?.blob) {
+        return { blob: upData.blob, imageUrl };
+      }
+    } catch {
+      // Try next candidate
+    }
+  }
+  return { blob: null, imageUrl: null };
+}
+
+/**
+ * Publish directly to Bluesky via ATProto with clickable URL/hashtag facets
+ * and an external link card (with photo thumbnail) or native image embed.
+ */
+export async function publishToBlueskyDirect({
+  identifier,
+  appPassword,
+  text,
+  imageAttempts = [],
+  linkUrl = null,
+  linkTitle = "BrandBite",
+  linkDescription = "Live fast-food drops, limited-time menus, and snack news.",
+  imageAlt = "BrandBite food news photo",
+}) {
+  const sessionRes = await fetch(`${BSKY_SERVICE}/xrpc/com.atproto.server.createSession`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ identifier, password: appPassword }),
+  });
+  const session = await sessionRes.json().catch(() => ({}));
+  if (!sessionRes.ok || !session.accessJwt || !session.did) {
+    return {
+      ok: false,
+      error: session.message || `Bluesky login failed (HTTP ${sessionRes.status})`,
+    };
+  }
+
+  const finalText = clampBlueskyGraphemes(text, 298);
+  const facets = buildBlueskyFacets(finalText);
+  const { blob, imageUrl } = await uploadBlueskyBlob(session.accessJwt, imageAttempts);
+
+  let embed = undefined;
+  const resolvedLink = linkUrl || (finalText.match(/https?:\/\/[^\s)]+/)?.[0] ?? null);
+  if (resolvedLink) {
+    embed = {
+      $type: "app.bsky.embed.external",
+      external: {
+        uri: resolvedLink,
+        title: String(linkTitle || "BrandBite").slice(0, 120),
+        description: String(linkDescription || "").slice(0, 240),
+        ...(blob ? { thumb: blob } : {}),
+      },
+    };
+  } else if (blob) {
+    embed = {
+      $type: "app.bsky.embed.images",
+      images: [{ alt: String(imageAlt || "BrandBite").slice(0, 300), image: blob }],
+    };
+  }
+
+  const record = {
+    $type: "app.bsky.feed.post",
+    text: finalText,
+    createdAt: new Date().toISOString(),
+    langs: ["en"],
+    ...(facets.length > 0 ? { facets } : {}),
+    ...(embed ? { embed } : {}),
+  };
+
+  const postRes = await fetch(`${BSKY_SERVICE}/xrpc/com.atproto.repo.createRecord`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${session.accessJwt}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      repo: session.did,
+      collection: "app.bsky.feed.post",
+      record,
+    }),
+  });
+  const postData = await postRes.json().catch(() => ({}));
+  if (!postRes.ok || !postData.uri) {
+    return {
+      ok: false,
+      error: postData.message || `Bluesky post failed (HTTP ${postRes.status})`,
+    };
+  }
+
+  return { ok: true, id: postData.uri, imageUrl };
+}

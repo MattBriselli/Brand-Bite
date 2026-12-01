@@ -1,4 +1,4 @@
-name: Queue social posts to Buffer
+name: Publish BrandBite Originals & Socials
 
 on:
   schedule:
@@ -20,7 +20,7 @@ on:
           - "morning"
           - "afternoon"
       dry_run:
-        description: "Preview without writing Original or posting to Buffer"
+        description: "Preview without writing Original or posting to social channels"
         required: false
         default: "false"
         type: choice
@@ -49,6 +49,13 @@ jobs:
     timeout-minutes: 8
     env:
       CF_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+      BSKY_IDENTIFIER: ${{ secrets.BSKY_IDENTIFIER }}
+      BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -60,7 +67,6 @@ jobs:
 
       - name: Stage 1 — Prepare BrandBite Original & social payload
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           CUSTOM_TEXT: ${{ github.event.inputs.custom_text }}
           CUSTOM_IMAGE: ${{ github.event.inputs.custom_image }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
@@ -132,8 +138,6 @@ jobs:
           fi
 
       - name: Stage 3 — Publish social posts linking back to the live Original
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
           if [ ! -f /tmp/brandbite-prepared.json ]; then
             echo "No prepared post to publish."
