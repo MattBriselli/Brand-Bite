@@ -10,21 +10,31 @@ const CF_BEACON_TOKEN =
   process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || "65135ae112da4219a160fd70c7e49f83";
 
 const TELEMETRY_URL = "https://api.eatbrandbite.com/telemetry/pageview";
-const SESSION_KEY = "brandbite:pv-sid";
+const VISITOR_KEY = "brandbite:pv-vid";
 
-function getTabSessionId(): string {
+function getPersistentVisitorId(): string {
+  const makeId = () =>
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID().slice(0, 16)
+      : Math.random().toString(36).slice(2, 14);
   try {
-    let sid = sessionStorage.getItem(SESSION_KEY);
-    if (!sid) {
-      sid =
-        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-          ? crypto.randomUUID().slice(0, 16)
-          : Math.random().toString(36).slice(2, 14);
-      sessionStorage.setItem(SESSION_KEY, sid);
+    let vid = localStorage.getItem(VISITOR_KEY);
+    if (!vid) {
+      vid = makeId();
+      localStorage.setItem(VISITOR_KEY, vid);
     }
-    return sid;
+    return vid;
   } catch {
-    return "";
+    try {
+      let sid = sessionStorage.getItem(VISITOR_KEY);
+      if (!sid) {
+        sid = makeId();
+        sessionStorage.setItem(VISITOR_KEY, sid);
+      }
+      return sid;
+    } catch {
+      return "";
+    }
   }
 }
 
@@ -34,7 +44,7 @@ export function AnalyticsProvider() {
   useEffect(() => {
     if (!pathname) return;
     const authState = readGoogleSession() ? "logged_in" : "logged_out";
-    const sessionId = getTabSessionId();
+    const sessionId = getPersistentVisitorId();
     fetch(TELEMETRY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
