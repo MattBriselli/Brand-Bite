@@ -11,11 +11,12 @@ interface BrandLogoProps {
   slug: string;
   name: string;
   accentColor?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   className?: string;
 }
 
-const SIZE_CLASSES: Record<"sm" | "md" | "lg", string> = {
+const SIZE_CLASSES: Record<"xs" | "sm" | "md" | "lg", string> = {
+  xs: "w-6 h-6 rounded-md p-0.5 text-[10px]",
   sm: "w-8 h-8 rounded-lg p-1 text-[11px]",
   md: "w-10 h-10 rounded-xl p-1.5 text-xs",
   lg: "w-13 h-13 sm:w-14 sm:h-14 rounded-2xl p-1.5 text-sm",

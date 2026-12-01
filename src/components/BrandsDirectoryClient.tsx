@@ -308,7 +308,57 @@ export function BrandsDirectoryClient() {
     const previewHeadline = wireItems[0]?.title || originals[0]?.title || null;
 
     if (!isExpanded) {
-      // Compact card for initial directory scan
+      if (isQuiet) {
+        // Ultra-concise tile for quiet brands (click still expands full profile)
+        return (
+          <section
+            key={brand.slug}
+            data-brand-card="compact"
+            aria-labelledby={`brand-heading-${brand.slug}`}
+            onClick={() => toggleExpanded(brand.slug)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleExpanded(brand.slug);
+              }
+            }}
+            className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-2.5 py-2 flex flex-col justify-between gap-1 opacity-60 grayscale hover:opacity-95 hover:grayscale-0 hover:border-[var(--border-strong)] transition-all cursor-pointer text-left"
+          >
+            <div className="flex items-center justify-between gap-1.5 min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <BrandLogo
+                  slug={brand.slug}
+                  name={brand.name}
+                  accentColor={brand.accentColor}
+                  size="xs"
+                />
+                <h3
+                  id={`brand-heading-${brand.slug}`}
+                  className="text-xs font-extrabold leading-tight text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] truncate"
+                >
+                  {brand.name}
+                </h3>
+              </div>
+              <Link
+                href={`/brands/${brand.slug}`}
+                onClick={(e) => e.stopPropagation()}
+                className="shrink-0 text-[10px] font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-0.5"
+              >
+                Hub
+                <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="flex items-center justify-between gap-1.5 text-[10px] text-[var(--text-secondary)]">
+              <span className="truncate">{brand.segment}</span>
+              <span className="shrink-0 opacity-80 truncate max-w-[48%]">{brand.headquarters}</span>
+            </div>
+          </section>
+        );
+      }
+
+      // Concise, information-dense card for active brands
       return (
         <section
           key={brand.slug}
@@ -323,90 +373,67 @@ export function BrandsDirectoryClient() {
               toggleExpanded(brand.slug);
             }
           }}
-          className={`group rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 transition-all cursor-pointer text-left ${
-            isQuiet
-              ? "border-[var(--border-subtle)] bg-[var(--bg-muted-card)] opacity-55 grayscale hover:opacity-90 hover:grayscale-0 hover:border-[var(--border-strong)]"
-              : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] hover:shadow-sm"
-          }`}
+          className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 flex flex-col justify-between gap-1.5 hover:border-[var(--accent-brand)] hover:shadow-xs transition-all cursor-pointer text-left"
         >
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-secondary)] truncate">
-                {brand.segment}
-              </span>
-              <span
-                className={`shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
-                  isQuiet
-                    ? "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
-                    : "bg-[#c2410c]/12 text-[var(--accent-brand)]"
-                }`}
-              >
-                {totalUpdates === 0
-                  ? "0 updates"
-                  : `${totalUpdates} ${totalUpdates === 1 ? "update" : "updates"}`}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
+          <div className="space-y-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex items-center gap-1.5 min-w-0">
                 <BrandLogo
                   slug={brand.slug}
                   name={brand.name}
                   accentColor={brand.accentColor}
-                  size="sm"
+                  size="xs"
                 />
                 <h3
                   id={`brand-heading-${brand.slug}`}
-                  className={`text-base font-black leading-tight truncate ${
-                    isQuiet
-                      ? "text-[var(--text-secondary)]"
-                      : "text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors"
-                  }`}
+                  className="text-sm font-black leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors truncate"
                 >
                   {brand.name}
                 </h3>
               </div>
-              <ChevronDown
-                className="w-4 h-4 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] transition-colors"
-                aria-hidden="true"
-              />
+              <div className="flex items-center gap-1 shrink-0">
+                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#c2410c]/12 text-[var(--accent-brand)] leading-none">
+                  {totalUpdates} {totalUpdates === 1 ? "upd" : "upds"}
+                </span>
+                <ChevronDown
+                  className="w-3.5 h-3.5 text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] transition-colors"
+                  aria-hidden="true"
+                />
+              </div>
             </div>
 
-            {previewHeadline ? (
-              <p className="text-xs text-[var(--text-secondary)] line-clamp-1">
+            {previewHeadline && (
+              <p className="text-[11px] leading-snug text-[var(--text-secondary)] line-clamp-2">
                 {previewHeadline}
-              </p>
-            ) : (
-              <p className="text-[11px] text-[var(--text-secondary)] italic line-clamp-1">
-                Quiet on the live wire
               </p>
             )}
           </div>
 
-          <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px]">
-            {entry.latestRecency ? (
-              <span
-                className={`inline-flex items-center gap-1 font-semibold truncate ${
-                  entry.latestRecency.isToday
-                    ? "text-emerald-700 dark:text-emerald-400"
-                    : "text-[var(--text-secondary)]"
-                }`}
-              >
-                <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
-                {entry.latestRecency.text}
+          <div className="pt-1.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-1.5 text-[10px]">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-secondary)] truncate max-w-[92px]">
+                {brand.segment}
               </span>
-            ) : (
-              <span className="text-[var(--text-secondary)] truncate">
-                {brand.headquarters}
-              </span>
-            )}
+              {entry.latestRecency && (
+                <span
+                  className={`inline-flex items-center gap-0.5 font-semibold truncate ${
+                    entry.latestRecency.isToday
+                      ? "text-emerald-700 dark:text-emerald-400"
+                      : "text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <Clock className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{entry.latestRecency.text.replace(/^Updated /, "")}</span>
+                </span>
+              )}
+            </div>
             <Link
               href={`/brands/${brand.slug}`}
               onClick={(e) => e.stopPropagation()}
               className="shrink-0 font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-0.5"
             >
               Hub
-              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+              <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -419,29 +446,29 @@ export function BrandsDirectoryClient() {
         key={brand.slug}
         data-brand-card="expanded"
         aria-labelledby={`brand-heading-${brand.slug}`}
-        className={`rounded-2xl border p-6 flex flex-col justify-between gap-5 shadow-sm transition-all ${
+        className={`rounded-xl border p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm transition-all ${
           isSearchMode ? "" : "col-span-full"
         } ${
           isQuiet
-            ? "border-[var(--border-strong)] bg-[var(--bg-muted-card)] opacity-85"
+            ? "border-[var(--border-strong)] bg-[var(--bg-muted-card)] opacity-90"
             : "border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] ring-1 ring-[var(--accent-brand)]/20"
         }`}
       >
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-[var(--text-primary)]">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-primary)]">
                 {brand.segment}
               </span>
               <span className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+                <MapPin className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
                 {brand.headquarters}
               </span>
             </div>
 
             <div className="flex items-center gap-2">
               <span
-                className={`text-xs font-extrabold px-2.5 py-1 rounded-full ${
+                className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
                   isQuiet
                     ? "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
                     : "bg-[#c2410c]/12 text-[var(--accent-brand)]"
@@ -453,7 +480,7 @@ export function BrandsDirectoryClient() {
                 <button
                   type="button"
                   onClick={() => toggleExpanded(brand.slug)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-2.5 py-1 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-2 py-0.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                 >
                   Collapse
                   <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -462,29 +489,29 @@ export function BrandsDirectoryClient() {
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5">
+          <div className="flex items-start gap-3">
             <BrandLogo
               slug={brand.slug}
               name={brand.name}
               accentColor={brand.accentColor}
-              size="lg"
+              size="md"
             />
-            <div className="space-y-1.5 min-w-0">
+            <div className="space-y-1 min-w-0">
               <CopyableTitle
                 as="h3"
                 id={`brand-heading-${brand.slug}`}
                 href={`/brands/${brand.slug}`}
-                className="text-2xl sm:text-3xl font-black text-[var(--text-primary)]"
+                className="text-xl sm:text-2xl font-black text-[var(--text-primary)]"
               >
                 {brand.name}
               </CopyableTitle>
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-snug max-w-4xl">
                 {brand.description}
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] p-3 text-xs">
+          <div className="rounded-lg bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] px-2.5 py-2 text-xs">
             <span className="font-bold text-[var(--text-primary)] inline-flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
               Signature Focus:
@@ -494,20 +521,20 @@ export function BrandsDirectoryClient() {
 
           {/* Original BrandBite Articles with images */}
           {originals.length > 0 && (
-            <div className="space-y-2.5">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)] inline-flex items-center gap-1.5">
+            <div className="space-y-2">
+              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] inline-flex items-center gap-1.5">
                 <Newspaper className="w-3.5 h-3.5" aria-hidden="true" />
                 BrandBite Originals
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {originals.map((art) => (
                   <Link
                     key={art.id}
                     href={`/reviews/${art.slug}`}
-                    className="group flex flex-col sm:flex-row overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] transition-colors"
+                    className="group flex flex-col sm:flex-row overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] transition-colors"
                   >
                     {art.image && (
-                      <div className="sm:w-32 sm:shrink-0 h-32 sm:h-auto overflow-hidden bg-[var(--bg-subtle)]">
+                      <div className="sm:w-24 sm:shrink-0 h-24 sm:h-auto overflow-hidden bg-[var(--bg-subtle)]">
                         <img
                           src={art.image}
                           alt={art.imageAlt}
@@ -516,14 +543,14 @@ export function BrandsDirectoryClient() {
                         />
                       </div>
                     )}
-                    <div className="p-3 flex flex-col justify-between gap-1.5 min-w-0">
+                    <div className="p-2.5 flex flex-col justify-between gap-1 min-w-0">
                       <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
                         {art.type} • {art.publishedDateFormatted}
                       </span>
-                      <p className="text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] line-clamp-2 leading-snug">
+                      <p className="text-xs font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] line-clamp-2 leading-snug">
                         {art.title}
                       </p>
-                      <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
+                      <p className="text-[11px] text-[var(--text-secondary)] line-clamp-2">
                         {art.excerpt}
                       </p>
                     </div>
@@ -535,22 +562,22 @@ export function BrandsDirectoryClient() {
 
           {/* Live Wire Dispatches with article images */}
           {wireItems.length > 0 ? (
-            <div className="space-y-2.5">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)] inline-flex items-center gap-1.5">
+            <div className="space-y-2">
+              <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] inline-flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
                 Latest Live Wire Dispatches ({wireItems.length})
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {wireItems.slice(0, 6).map((wire) => (
                   <a
                     key={wire.id}
                     href={wire.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] transition-colors"
+                    className="group flex flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] transition-colors"
                   >
                     {wire.image ? (
-                      <div className="w-full h-36 overflow-hidden bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)]">
+                      <div className="w-full h-28 overflow-hidden bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)]">
                         <img
                           src={wire.image}
                           alt={`${brand.name} — ${wire.title}`}
@@ -570,9 +597,9 @@ export function BrandsDirectoryClient() {
                         compact
                       />
                     )}
-                    <div className="p-3.5 flex flex-col justify-between flex-1 gap-2">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <div className="p-2.5 flex flex-col justify-between flex-1 gap-1.5">
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-1.5 text-[10px]">
                           <span
                             className="px-1.5 py-0.5 rounded font-bold text-white truncate"
                             style={{ backgroundColor: wire.sourceBadgeColor }}
@@ -583,18 +610,18 @@ export function BrandsDirectoryClient() {
                             {wire.publishedFormatted}
                           </span>
                         </div>
-                        <p className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] line-clamp-2 leading-snug">
+                        <p className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] line-clamp-2 leading-snug">
                           {wire.title}
                         </p>
                         {wire.excerpt && (
-                          <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
+                          <p className="text-[11px] text-[var(--text-secondary)] line-clamp-2">
                             {wire.excerpt}
                           </p>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-brand)] pt-1">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--accent-brand)] pt-0.5">
                         Read Source
-                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        <ExternalLink className="w-2.5 h-2.5" aria-hidden="true" />
                       </span>
                     </div>
                   </a>
@@ -610,7 +637,7 @@ export function BrandsDirectoryClient() {
           )}
         </div>
 
-        <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-2.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/brands/${brand.slug}`}
             className="text-xs font-bold text-[var(--text-primary)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1"
@@ -631,32 +658,46 @@ export function BrandsDirectoryClient() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <header className="space-y-3 border-b border-[var(--border-subtle)] pb-6">
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[var(--accent-brand)] inline-flex items-center gap-1.5">
-          <Building2 className="w-4 h-4" aria-hidden="true" />
-          Complete Index of Chains &amp; CPG Makers
-        </span>
-        <CopyableTitle
-          as="h1"
-          href="/brands"
-          className="hero-headline font-black text-[var(--text-primary)]"
-        >
-          Brands &amp; Chains A–Z Directory
-        </CopyableTitle>
-        <p className="text-base text-[var(--text-secondary)] max-w-2xl">
-          Active brands with live news sit up top; quieter chains rest below. Click any card — or search — to expand full details and article photos.
-        </p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
+        <div className="space-y-1">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent-brand)] inline-flex items-center gap-1.5">
+            <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+            Complete Index of Chains &amp; CPG Makers
+          </span>
+          <CopyableTitle
+            as="h1"
+            href="/brands"
+            className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] leading-tight"
+          >
+            Brands &amp; Chains A–Z Directory
+          </CopyableTitle>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+            Active brands with live news sit up top; quieter chains rest below. Click any card — or search — to expand details &amp; photos.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0 text-[11px] font-bold">
+          <span className="px-2 py-0.5 rounded-md bg-[var(--bg-subtle)] text-[var(--text-primary)]">
+            {BRANDS.length} Brands
+          </span>
+          <span className="px-2 py-0.5 rounded-md bg-[#c2410c]/12 text-[var(--accent-brand)]">
+            {activeEntries.length} Active
+          </span>
+          <span className="px-2 py-0.5 rounded-md bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+            {quietEntries.length} Quiet
+          </span>
+        </div>
       </header>
 
-      <search className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-5 space-y-3 sm:space-y-4 shadow-xs">
-        <form onSubmit={(e) => e.preventDefault()} className="flex flex-wrap items-center gap-2 sm:gap-3">
+      <search className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 sm:p-3 space-y-2.5 shadow-xs">
+        <form onSubmit={(e) => e.preventDefault()} className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[180px]">
             <label htmlFor="brand-dir-search" className="sr-only">
               Search brands by name, specialty, or headquarters
             </label>
             <Search
-              className="w-4 h-4 text-[var(--text-secondary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-3.5 h-3.5 text-[var(--text-secondary)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -665,16 +706,16 @@ export function BrandsDirectoryClient() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search brands (e.g., Taco Bell, Pop-Tarts)..."
-              className="theme-input w-full rounded-xl border pl-9 pr-8 py-2 sm:py-2.5 text-sm focus:outline-none"
+              className="theme-input w-full rounded-lg border pl-8 pr-7 py-1.5 text-xs sm:text-sm focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear brand search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
-                <X className="w-4 h-4" aria-hidden="true" />
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -683,7 +724,7 @@ export function BrandsDirectoryClient() {
             type="button"
             aria-expanded={mobileFiltersOpen}
             onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-3 py-2 text-xs font-bold text-[var(--text-primary)] shrink-0 cursor-pointer"
+            className="md:hidden inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] shrink-0 cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
             Filters
@@ -695,7 +736,7 @@ export function BrandsDirectoryClient() {
           </button>
 
           <div
-            className={`${mobileFiltersOpen ? "flex" : "hidden"} md:flex tag-list w-full md:w-auto`}
+            className={`${mobileFiltersOpen ? "flex" : "hidden"} md:flex flex-wrap items-center gap-1.5 w-full md:w-auto`}
             role="group"
             aria-label="Filter by industry segment"
           >
@@ -710,7 +751,7 @@ export function BrandsDirectoryClient() {
                     setSelectedSegment(seg);
                     trackFeedFilterSelect({ filterKind: "segment", filterValue: seg });
                   }}
-                  className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                     active
                       ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
                       : "bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:opacity-85"
@@ -726,9 +767,9 @@ export function BrandsDirectoryClient() {
         <div
           className={`${
             mobileFiltersOpen ? "flex" : "hidden"
-          } md:flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]`}
+          } md:flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]`}
         >
-          <div className="tag-list" role="group" aria-label="Filter by starting letter">
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter by starting letter">
             {letters.map((letter) => {
               const active = selectedLetter === letter;
               return (
@@ -740,7 +781,7 @@ export function BrandsDirectoryClient() {
                     setSelectedLetter(letter);
                     trackFeedFilterSelect({ filterKind: "letter", filterValue: letter });
                   }}
-                  className={`px-3 py-1 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-extrabold transition-colors cursor-pointer ${
                     active
                       ? "bg-[#c2410c] text-white"
                       : "bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -753,11 +794,11 @@ export function BrandsDirectoryClient() {
           </div>
 
           <div
-            className="flex flex-wrap items-center gap-1 w-full sm:w-auto max-w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-1"
+            className="flex flex-wrap items-center gap-0.5 w-full sm:w-auto max-w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5"
             role="group"
             aria-label="Filter by recent updates"
           >
-            <span className="px-1.5 sm:px-2 text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] inline-flex items-center gap-1">
+            <span className="px-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] inline-flex items-center gap-1">
               <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
               Recency:
             </span>
@@ -772,7 +813,7 @@ export function BrandsDirectoryClient() {
                     setRecencyFilter(opt.id);
                     trackFeedFilterSelect({ filterKind: "time_range", filterValue: opt.id });
                   }}
-                  className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -788,8 +829,8 @@ export function BrandsDirectoryClient() {
       </search>
 
       {filteredEntries.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 text-center space-y-2">
-          <p className="text-base font-bold text-[var(--text-primary)]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center space-y-2">
+          <p className="text-sm font-bold text-[var(--text-primary)]">
             No brands match that filter.
           </p>
           <button
@@ -806,19 +847,19 @@ export function BrandsDirectoryClient() {
           </button>
         </div>
       ) : (
-        <div className="space-y-12">
+        <div className="space-y-7">
           {/* TOP HALF: Brands with live updates */}
           {activeEntries.length > 0 && (
-            <section aria-labelledby="active-brands-heading" className="space-y-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+            <section aria-labelledby="active-brands-heading" className="space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
                 <h2
                   id="active-brands-heading"
-                  className="text-lg sm:text-xl font-black text-[var(--text-primary)] inline-flex items-center gap-2"
+                  className="text-base sm:text-lg font-black text-[var(--text-primary)] inline-flex items-center gap-1.5"
                 >
-                  <Flame className="w-5 h-5 text-[var(--accent-brand)]" aria-hidden="true" />
+                  <Flame className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
                   Active on the Wire ({activeEntries.length})
                 </h2>
-                <span className="text-xs text-[var(--text-secondary)]">
+                <span className="text-[11px] text-[var(--text-secondary)]">
                   {isSearchMode
                     ? "Showing expanded cards with article photos"
                     : "Click any card to expand dispatches & photos"}
@@ -828,8 +869,8 @@ export function BrandsDirectoryClient() {
               <div
                 className={
                   isSearchMode
-                    ? "grid grid-cols-1 gap-6"
-                    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"
+                    ? "grid grid-cols-1 gap-4"
+                    : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5"
                 }
               >
                 {activeEntries.map((entry) => renderBrandCard(entry, false))}
@@ -839,15 +880,15 @@ export function BrandsDirectoryClient() {
 
           {/* BOTTOM HALF: Grayed-out brands with 0 current updates */}
           {quietEntries.length > 0 && (
-            <section aria-labelledby="quiet-brands-heading" className="space-y-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+            <section aria-labelledby="quiet-brands-heading" className="space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
                 <h2
                   id="quiet-brands-heading"
-                  className="text-base sm:text-lg font-extrabold text-[var(--text-secondary)]"
+                  className="text-sm sm:text-base font-extrabold text-[var(--text-secondary)]"
                 >
                   Quiet on the Wire Right Now ({quietEntries.length})
                 </h2>
-                <span className="text-xs text-[var(--text-secondary)]">
+                <span className="text-[11px] text-[var(--text-secondary)]">
                   Watched live — automatically move up top the moment news breaks
                 </span>
               </div>
@@ -855,8 +896,8 @@ export function BrandsDirectoryClient() {
               <div
                 className={
                   isSearchMode
-                    ? "grid grid-cols-1 gap-6"
-                    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"
+                    ? "grid grid-cols-1 gap-4"
+                    : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2"
                 }
               >
                 {quietEntries.map((entry) => renderBrandCard(entry, true))}
