@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { AnalyticsProvider } from "@/components/AnalyticsProvider";
 import { ScrollPositionRestorer } from "@/components/ScrollPositionRestorer";
 import { CopyToastHost } from "@/components/CopyToastHost";
+import { ADSENSE_CLIENT_ID } from "@/data/monetization";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eatbrandbite.com"),
@@ -55,6 +56,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
+        {ADSENSE_CLIENT_ID && (
+          <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
+        )}
         <link
           rel="alternate"
           type="text/markdown"
