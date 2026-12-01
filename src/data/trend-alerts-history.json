@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-01",
+      "trendKey": "sales-wave",
+      "label": "Heavy Fast-Food Deal Wave (6 chains)",
+      "firedAt": "2026-12-01T05:49:08.056Z"
+    },
+    {
       "date": "2026-11-30",
       "trendKey": "cyber-monday",
       "label": "Cyber Monday Fast-Food Deals",
@@ -26,6 +32,28 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-01",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "dominos",
+      "crossoverBrandSlugs": [
+        "dominos",
+        "sams-club",
+        "red-bull",
+        "moes",
+        "taco-bell",
+        "costco"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "sales-wave",
+      "originalSlug": "sales-wave-2026-12-01",
+      "imageUrl": "https://www.qsrmagazine.com/wp-content/uploads/2026/11/giftcardfraud.jpg",
+      "label": "Special Day / Trend — Heavy Fast-Food Deal Wave (6 chains)",
+      "postedAt": "2026-12-01T05:49:08.056Z"
+    },
     {
       "date": "2026-11-30",
       "slot": "afternoon",
