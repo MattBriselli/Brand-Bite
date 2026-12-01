@@ -47,6 +47,7 @@ import { SponsoredFeedCard } from "@/components/SponsoredFeedCard";
 import { SpecialsOnNow } from "@/components/SpecialsOnNow";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
+import { CardArticleBody } from "@/components/CardArticleBody";
 import { BrandLogo } from "@/components/BrandLogo";
 import { showCopyToast } from "@/components/CopyToastHost";
 import {
@@ -1918,8 +1919,10 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 <React.Fragment key={item.id}>
                   <article
                     className={`card ${hasValidImage ? "has-image" : ""} ${
-                      item.isCrossover ? "ring-1 ring-fuchsia-500/35" : ""
-                    }`}
+                      item.kind === "editorial"
+                        ? "border-l-4 border-l-[var(--accent-brand)]"
+                        : ""
+                    } ${item.isCrossover ? "ring-1 ring-fuchsia-500/35" : ""}`}
                   >
                   {/* Region 1: Media (article photo when available; crisp BrandLogo banner fallback so Subgrid never leaves a blank void) */}
                   {hasValidImage && item.image ? (
@@ -1986,11 +1989,14 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                     </h3>
                   </header>
 
-                  {/* Region 3: Content (single <div> grouping excerpt + category badge) */}
+                  {/* Region 3: Content (Option A inline expandable Original body / wire Quick Preview + category bar) */}
                   <div className="px-5 py-2 flex flex-col justify-between gap-3">
-                    <p className="snippet text-sm text-[var(--text-secondary)] leading-relaxed">
-                      {item.excerpt}
-                    </p>
+                    <CardArticleBody
+                      editorialArticle={item.editorialArticle}
+                      excerpt={item.excerpt}
+                      wireUrl={item.kind === "wire" ? item.href : undefined}
+                      sourceName={item.sourceName}
+                    />
 
                     <div className="rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
                       <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
@@ -2078,17 +2084,19 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                         const itemComments = allCommentCounts[discussionKey] || 0;
                         return (
                           <>
-                            {itemComments > 0 && (
-                              <button
-                                type="button"
-                                onClick={() => openArticleModal(item)}
-                                aria-label={`${itemComments} comments on ${item.title}`}
-                                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
-                              >
-                                <MessageSquare className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
-                                <span>{itemComments}</span>
-                              </button>
-                            )}
+                            <button
+                              type="button"
+                              onClick={() => openArticleModal(item)}
+                              aria-label={
+                                itemComments > 0
+                                  ? `${itemComments} comments on ${item.title}`
+                                  : `Comment on ${item.title}`
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-bold text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
+                            >
+                              <MessageSquare className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
+                              <span>{itemComments}</span>
+                            </button>
                             <button
                               type="button"
                               disabled={isUpvoting}
