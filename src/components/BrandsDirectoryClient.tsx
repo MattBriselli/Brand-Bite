@@ -663,7 +663,7 @@ export function BrandsDirectoryClient() {
         <div className="space-y-1">
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent-brand)] inline-flex items-center gap-1.5">
             <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-            Complete Index of Chains &amp; CPG Makers
+            Complete Index of Chains &amp; Snack Brands
           </span>
           <CopyableTitle
             as="h1"
