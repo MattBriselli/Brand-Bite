@@ -258,7 +258,7 @@ async function saveAutoOriginal(article) {
   filtered.unshift(article);
   await fs.writeFile(
     AUTO_ORIGINALS_PATH,
-    JSON.stringify(filtered.slice(0, 180), null, 2) + "\n",
+    JSON.stringify(filtered, null, 2) + "\n",
     "utf8"
   );
   console.log(`📝 Published BrandBite Original -> ${SITE_URL}/reviews/${article.slug}`);

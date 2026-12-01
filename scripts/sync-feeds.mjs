@@ -5,6 +5,14 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
+const ARCHIVE_PATH = path.resolve(__dirname, "../public/archive-feed.json");
+
+const LIVE_RUNWAY_DAYS = 365; // Keep 12 months of history in the live feed
+const MAX_ITEM_AGE_MS = LIVE_RUNWAY_DAYS * 24 * 60 * 60 * 1000;
+const MAX_LIVE_ITEMS = 1200; // Plenty of 6–12mo runway across all 168 brands while staying fast
+const ARCHIVE_RETENTION_DAYS = 365 * 3; // Keep rolled-off items in archive for up to 3 years
+const ARCHIVE_MAX_AGE_MS = ARCHIVE_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+const MAX_ARCHIVE_ITEMS = 10000;
 
 export const FEED_SOURCES = [
   {
@@ -776,7 +784,7 @@ function extractXmlTag(block, tag) {
   return match ? match[1].trim() : "";
 }
 
-const MAX_ITEM_AGE_MS = 30 * 24 * 60 * 60 * 1000; // Drop stale articles older than 30 days
+// Age cutoff is defined at top of file (MAX_ITEM_AGE_MS = 365 days)
 
 function parseRssOrAtom(xml, source) {
   const items = [];
@@ -1026,43 +1034,125 @@ export async function syncAllFeeds({ skipWriteIfUnchanged = false } = {}) {
   const results = FEED_SOURCES.map((s) => resultById.get(s.id));
 
   const sourceStatuses = results.map((r) => r.status);
+  const sourceById = new Map(FEED_SOURCES.map((s) => [s.id, s]));
   for (const r of results) {
     allItems.push(...r.items);
   }
 
-  const seenTitles = new Set();
-  const deduped = [];
-  for (const item of allItems) {
-    const norm = item.title
+  // Merge previously synced items so articles don't disappear the moment they roll off RSS
+  if (Array.isArray(previousPayload?.items)) {
+    for (const prevItem of previousPayload.items) {
+      if (!prevItem?.title || !prevItem?.publishedAt) continue;
+      const src = sourceById.get(prevItem.sourceId) || {};
+      if (isNoiseItem(prevItem.title, prevItem.excerpt || "", src)) continue;
+      allItems.push(prevItem);
+    }
+  }
+
+  const normalizeTitleKey = (title = "") =>
+    String(title)
       .toLowerCase()
       .replace(/\s+-\s+[^-]+$/, "")
       .replace(/[^a-z0-9]/g, "")
       .slice(0, 60);
-    if (!norm || seenTitles.has(norm)) continue;
+
+  const seenIds = new Set();
+  const seenTitles = new Set();
+  const deduped = [];
+  for (const item of allItems) {
+    const norm = normalizeTitleKey(item.title);
+    if (!norm) continue;
+    if ((item.id && seenIds.has(item.id)) || seenTitles.has(norm)) continue;
+    if (item.id) seenIds.add(item.id);
     seenTitles.add(norm);
     deduped.push(item);
   }
 
   deduped.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-  const finalItems = deduped.slice(0, 260);
 
-  if (
-    skipWriteIfUnchanged &&
+  const nowMs = Date.now();
+  const liveCandidates = [];
+  const rolledToArchive = [];
+
+  for (const item of deduped) {
+    const ts = Date.parse(item.publishedAt || "");
+    const ageMs = Number.isFinite(ts) ? Math.max(0, nowMs - ts) : 0;
+    if (ageMs <= MAX_ITEM_AGE_MS && liveCandidates.length < MAX_LIVE_ITEMS) {
+      liveCandidates.push(item);
+    } else if (ageMs <= ARCHIVE_MAX_AGE_MS) {
+      rolledToArchive.push(item);
+    }
+  }
+
+  const finalItems = liveCandidates;
+
+  // Maintain multi-year archive at public/archive-feed.json (loaded on demand, zero homepage bloat)
+  let previousArchive = null;
+  try {
+    previousArchive = JSON.parse(await fs.readFile(ARCHIVE_PATH, "utf8"));
+  } catch {
+    previousArchive = null;
+  }
+
+  const liveIdSet = new Set(finalItems.map((i) => i.id).filter(Boolean));
+  const liveTitleSet = new Set(finalItems.map((i) => normalizeTitleKey(i.title)));
+  const archivePool = [
+    ...rolledToArchive,
+    ...(Array.isArray(previousArchive?.items) ? previousArchive.items : []),
+  ];
+  const archiveSeenIds = new Set();
+  const archiveSeenTitles = new Set();
+  const finalArchiveItems = [];
+
+  for (const item of archivePool) {
+    if (!item?.title || !item?.publishedAt) continue;
+    const ts = Date.parse(item.publishedAt);
+    if (Number.isFinite(ts) && nowMs - ts > ARCHIVE_MAX_AGE_MS) continue;
+    const norm = normalizeTitleKey(item.title);
+    if (!norm || liveTitleSet.has(norm) || (item.id && liveIdSet.has(item.id))) continue;
+    if (archiveSeenTitles.has(norm) || (item.id && archiveSeenIds.has(item.id))) continue;
+    if (item.id) archiveSeenIds.add(item.id);
+    archiveSeenTitles.add(norm);
+    finalArchiveItems.push(item);
+  }
+  finalArchiveItems.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const trimmedArchive = finalArchiveItems.slice(0, MAX_ARCHIVE_ITEMS);
+
+  const liveUnchanged =
     previousPayload &&
-    JSON.stringify(previousPayload.items) === JSON.stringify(finalItems)
-  ) {
+    JSON.stringify(previousPayload.items) === JSON.stringify(finalItems);
+  const archiveUnchanged =
+    previousArchive &&
+    JSON.stringify(previousArchive.items) === JSON.stringify(trimmedArchive);
+
+  if (skipWriteIfUnchanged && liveUnchanged && archiveUnchanged) {
     return { ...previousPayload, unchanged: true };
   }
 
+  const syncedAt = new Date().toISOString();
   const payload = {
-    lastSyncedAt: new Date().toISOString(),
-    totalItems: deduped.length,
+    lastSyncedAt: syncedAt,
+    totalItems: finalItems.length,
+    archivedItems: trimmedArchive.length,
+    liveRunwayDays: LIVE_RUNWAY_DAYS,
     sources: sourceStatuses,
     items: finalItems,
   };
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(payload, null, 2), "utf8");
+
+  if (!archiveUnchanged || !previousArchive) {
+    const archivePayload = {
+      lastUpdatedAt: syncedAt,
+      retentionDays: ARCHIVE_RETENTION_DAYS,
+      totalArchived: trimmedArchive.length,
+      items: trimmedArchive,
+    };
+    await fs.mkdir(path.dirname(ARCHIVE_PATH), { recursive: true });
+    await fs.writeFile(ARCHIVE_PATH, JSON.stringify(archivePayload, null, 2), "utf8");
+  }
+
   return payload;
 }
 

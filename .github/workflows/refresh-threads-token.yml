@@ -1,0 +1,32 @@
+name: Refresh Threads API Token
+
+on:
+  schedule:
+    # Twice a month (1st and 15th at 14:00 UTC) so the 60-day Threads token never expires
+    - cron: "0 14 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh-threads-token:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh Threads long-lived token and update GitHub Secret
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "⚠️  GH_SECRETS_TOKEN secret is not configured yet (requires a GitHub PAT with Actions Secrets write access)."
+            echo "   Run 'node scripts/refresh-threads-token.mjs' locally or add GH_SECRETS_TOKEN to enable fully hands-free renewal."
+            exit 0
+          fi
+          node scripts/refresh-threads-token.mjs
