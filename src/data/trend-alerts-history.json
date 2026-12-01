@@ -34,6 +34,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-01",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "tastingtable-77ebac1e669a",
+      "brandSlug": "dunkin",
+      "crossoverBrandSlugs": [
+        "dunkin",
+        "krispy-kreme",
+        "sheetz"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "the-chocolate-sheetz-bakery-menu-item-that-rivals-dunkin-and-kri-2026-12-01",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/the-chocolate-sheetz-bakery-menu-item-that-rivals-dunkin-and-krispy-kreme/l-intro-1795479367.jpg",
+      "label": "Dunkin' — The Chocolate Sheetz Bakery Menu Item That Rivals Dunkin' And Krispy Kreme",
+      "postedAt": "2026-12-01T09:25:04.902Z"
+    },
+    {
+      "date": "2026-12-01",
       "slot": "morning",
       "kind": "trend",
       "itemId": null,
