@@ -2114,8 +2114,13 @@ export default {
       return;
     }
 
+    const utcHour = new Date(event.scheduledTime || Date.now()).getUTCHours();
     const CRON_TO_WORKFLOW = {
       "17 */3 * * *": { workflow: "sync-feeds.yml" },
+      "15 15,20 * * *": {
+        workflow: "social-queue.yml",
+        inputs: { slot: utcHour < 18 ? "morning" : "afternoon" },
+      },
       "15 15 * * *": { workflow: "social-queue.yml", inputs: { slot: "morning" } },
       "15 20 * * *": { workflow: "social-queue.yml", inputs: { slot: "afternoon" } },
       "0 23 * * 4": { workflow: "weekly-newsletter.yml" },
