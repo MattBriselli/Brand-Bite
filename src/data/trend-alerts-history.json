@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-02",
+      "trendKey": "category-blitz-frozen-grocery",
+      "label": "Frozen & Grocery Blitz (8 brands)",
+      "firedAt": "2026-12-02T13:08:55.271Z"
+    },
+    {
       "date": "2026-12-01",
       "trendKey": "sales-wave",
       "label": "Heavy Fast-Food Deal Wave (6 chains)",
@@ -32,6 +38,30 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-02",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "7-eleven",
+      "crossoverBrandSlugs": [
+        "7-eleven",
+        "trader-joes",
+        "costco",
+        "mcdonalds",
+        "sams-club",
+        "panda-express",
+        "aldi",
+        "subway"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "category-blitz-frozen-grocery",
+      "originalSlug": "category-blitz-frozen-grocery-2026-12-02",
+      "imageUrl": "https://www.qsrmagazine.com/wp-content/uploads/2026/12/pandaexpresscrochet.jpg",
+      "label": "Special Day / Trend — Frozen & Grocery Blitz (8 brands)",
+      "postedAt": "2026-12-02T13:08:55.271Z"
+    },
     {
       "date": "2026-12-01",
       "slot": "afternoon",
