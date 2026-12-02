@@ -45,6 +45,8 @@ import {
 import { SOCIAL_PROFILES } from "@/data/socials";
 import { SponsoredFeedCard } from "@/components/SponsoredFeedCard";
 import { SpecialsOnNow } from "@/components/SpecialsOnNow";
+import { PollCard } from "@/components/PollCard";
+import { getFeaturedWeeklyPoll } from "@/data/polls";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CardArticleBody } from "@/components/CardArticleBody";
@@ -1100,6 +1102,14 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
 
           {/* Glanceable Weekly & Monthly Rotating Specials Strip */}
           <SpecialsOnNow compact />
+
+          {/* Live Weekly Poll Widget */}
+          {(() => {
+            const weeklyPoll = getFeaturedWeeklyPoll(nowMs || undefined);
+            return weeklyPoll ? (
+              <PollCard poll={weeklyPoll} compact showAllPollsLink />
+            ) : null;
+          })()}
 
           {/* Trending Now Strip: Cross-Source Buzz + Live Reader Clicks */}
           {topTrendingItems.length > 0 && (

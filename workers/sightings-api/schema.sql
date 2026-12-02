@@ -155,3 +155,16 @@ CREATE TABLE IF NOT EXISTS auth_pageviews_visitors (
   visitor_hash TEXT NOT NULL,
   PRIMARY KEY (day_bucket, auth_state, visitor_hash)
 );
+
+-- Cloudflare D1 Schema for Site-Wide Community Polls (1 vote per voter per poll, Zero PII)
+CREATE TABLE IF NOT EXISTS poll_votes (
+  poll_id TEXT NOT NULL,
+  option_id TEXT NOT NULL,
+  voter_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (poll_id, voter_hash)
+);
+
+CREATE INDEX IF NOT EXISTS idx_poll_votes_poll_option
+  ON poll_votes (poll_id, option_id);

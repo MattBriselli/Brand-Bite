@@ -1746,6 +1746,182 @@ async function handlePageviewTelemetryRequest(request, env) {
   }
 }
 
+async function handlePollsRequest(request, env, url) {
+  if (request.method === "GET") {
+    try {
+      const idsParam = (url.searchParams.get("ids") || "").trim();
+      const ids = idsParam
+        .split(",")
+        .map((s) => cleanText(s, 80).toLowerCase())
+        .filter((s) => /^[a-z0-9-]{2,80}$/.test(s))
+        .slice(0, 30);
+
+      if (ids.length === 0) {
+        return jsonResponse(request, { ok: true, results: {}, userVotes: {} }, 200);
+      }
+
+      const placeholders = ids.map(() => "?").join(",");
+      const { results: rows } = await env.DB.prepare(
+        `SELECT poll_id, option_id, COUNT(*) AS cnt
+         FROM poll_votes
+         WHERE poll_id IN (${placeholders})
+         GROUP BY poll_id, option_id`
+      )
+        .bind(...ids)
+        .all();
+
+      const results = {};
+      for (const id of ids) {
+        results[id] = { total: 0, counts: {} };
+      }
+      for (const row of rows || []) {
+        const pid = row.poll_id;
+        const oid = row.option_id;
+        const cnt = Number(row.cnt || 0);
+        if (!results[pid]) results[pid] = { total: 0, counts: {} };
+        results[pid].counts[oid] = cnt;
+        results[pid].total += cnt;
+      }
+
+      // Hydrate current voter's picks (supports signed-in Google user OR anonymous clientId)
+      const userVotes = {};
+      const authHeader = request.headers.get("Authorization") || "";
+      const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+      const clientId = cleanText(url.searchParams.get("clientId") || "", 64);
+      const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+      const salt = env.IP_HASH_SALT || "brandbite";
+
+      const candidateHashes = [];
+      if (idToken) {
+        const user = await verifyGoogleIdToken(idToken, env);
+        if (user?.pseudoId) {
+          candidateHashes.push(await sha256Hex(`${salt}:poll:user:${user.pseudoId}`));
+        }
+      }
+      if (clientId) {
+        candidateHashes.push(await sha256Hex(`${salt}:poll:${ip}:${clientId}`));
+      }
+
+      if (candidateHashes.length > 0) {
+        const hashPlaceholders = candidateHashes.map(() => "?").join(",");
+        const { results: voteRows } = await env.DB.prepare(
+          `SELECT poll_id, option_id
+           FROM poll_votes
+           WHERE poll_id IN (${placeholders})
+             AND voter_hash IN (${hashPlaceholders})
+           ORDER BY updated_at ASC`
+        )
+          .bind(...ids, ...candidateHashes)
+          .all();
+
+        for (const row of voteRows || []) {
+          if (row.poll_id && row.option_id) {
+            userVotes[row.poll_id] = row.option_id;
+          }
+        }
+      }
+
+      const isPersonalized = Boolean(idToken || clientId);
+      return jsonResponse(request, { ok: true, results, userVotes }, 200, {
+        "Cache-Control": isPersonalized
+          ? "private, no-store"
+          : "public, max-age=5, stale-while-revalidate=20",
+        Vary: "Origin, Authorization",
+      });
+    } catch (err) {
+      console.error(JSON.stringify({ message: "get_polls_failed", error: String(err) }));
+      return jsonResponse(request, { ok: false, error: "Unable to load poll results." }, 500);
+    }
+  }
+
+  if (request.method === "POST") {
+    const origin = request.headers.get("Origin") || "";
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+    }
+
+    let rawBody;
+    try {
+      const text = await request.text();
+      if (text.length > 1024) {
+        return jsonResponse(request, { ok: false, error: "Payload too large." }, 413);
+      }
+      rawBody = JSON.parse(text);
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Invalid JSON." }, 400);
+    }
+
+    const pollId = cleanText(rawBody?.pollId || "", 80).toLowerCase();
+    const optionId = cleanText(rawBody?.optionId || "", 64).toLowerCase();
+    const clientId = cleanText(rawBody?.clientId || "", 64);
+
+    if (!/^[a-z0-9-]{2,80}$/.test(pollId)) {
+      return jsonResponse(request, { ok: false, error: "Invalid poll ID." }, 400);
+    }
+    if (!/^[a-z0-9-]{1,64}$/.test(optionId)) {
+      return jsonResponse(request, { ok: false, error: "Invalid poll option." }, 400);
+    }
+
+    try {
+      const authHeader = request.headers.get("Authorization") || "";
+      const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+      const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+      const salt = env.IP_HASH_SALT || "brandbite";
+
+      let voterHash = null;
+      if (idToken) {
+        const user = await verifyGoogleIdToken(idToken, env);
+        if (user?.pseudoId) {
+          voterHash = await sha256Hex(`${salt}:poll:user:${user.pseudoId}`);
+        }
+      }
+      if (!voterHash) {
+        voterHash = await sha256Hex(`${salt}:poll:${ip}:${clientId || "anon"}`);
+      }
+
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        `INSERT INTO poll_votes (poll_id, option_id, voter_hash, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(poll_id, voter_hash) DO UPDATE SET
+           option_id = excluded.option_id,
+           updated_at = excluded.updated_at`
+      )
+        .bind(pollId, optionId, voterHash, now, now)
+        .run();
+
+      const { results: rows } = await env.DB.prepare(
+        `SELECT option_id, COUNT(*) AS cnt
+         FROM poll_votes
+         WHERE poll_id = ?
+         GROUP BY option_id`
+      )
+        .bind(pollId)
+        .all();
+
+      const counts = {};
+      let total = 0;
+      for (const row of rows || []) {
+        const cnt = Number(row.cnt || 0);
+        counts[row.option_id] = cnt;
+        total += cnt;
+      }
+
+      return jsonResponse(
+        request,
+        { ok: true, pollId, optionId, total, counts },
+        200,
+        { "Cache-Control": "no-store" }
+      );
+    } catch (err) {
+      console.error(JSON.stringify({ message: "post_poll_vote_failed", error: String(err) }));
+      return jsonResponse(request, { ok: false, error: "Could not save your vote." }, 500);
+    }
+  }
+
+  return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1807,6 +1983,10 @@ export default {
 
     if (url.pathname === "/article-preview") {
       return handleArticlePreviewRequest(request, url);
+    }
+
+    if (url.pathname === "/polls") {
+      return handlePollsRequest(request, env, url);
     }
 
     if (url.pathname !== "/sightings") {

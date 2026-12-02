@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Tag, BookOpen, Radio, Mail, Menu, X, Flame } from "lucide-react";
+import { Sparkles, Tag, BookOpen, Radio, Mail, Menu, X, Flame, BarChart3 } from "lucide-react";
 import { BrandBiteMark } from "@/components/BrandBiteMark";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ARTICLES } from "@/data/articles";
@@ -28,6 +28,7 @@ export function SiteHeader() {
 
   const isLiveActive = pathname === "/live" || pathname.startsWith("/live/");
   const isSpecialsActive = pathname === "/specials" || pathname.startsWith("/specials/");
+  const isPollsActive = pathname === "/polls" || pathname.startsWith("/polls/");
   const isOriginalsActive = pathname === "/reviews" || pathname.startsWith("/reviews/");
   const isBrandsActive = pathname === "/brands" || pathname.startsWith("/brands/");
 
@@ -148,6 +149,17 @@ export function SiteHeader() {
             />
             Brands
           </Link>
+          <Link
+            href="/polls"
+            aria-current={isPollsActive ? "page" : undefined}
+            className={navLinkClass(isPollsActive)}
+          >
+            <BarChart3
+              className={`w-3.5 h-3.5 shrink-0 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+              aria-hidden="true"
+            />
+            Polls
+          </Link>
           <a
             href="#weekly-bite"
             className="px-2 xl:px-2.5 py-1.5 rounded-lg text-sm font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
@@ -228,6 +240,15 @@ export function SiteHeader() {
             >
               <Flame className={`w-4 h-4 ${isSpecialsActive ? "text-white" : "text-[#f59e0b]"}`} aria-hidden="true" />
               Specials On Now
+            </Link>
+            <Link
+              href="/polls"
+              aria-current={isPollsActive ? "page" : undefined}
+              onClick={() => setMobileMenuOpen(false)}
+              className={mobileLinkClass(isPollsActive)}
+            >
+              <BarChart3 className={`w-4 h-4 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`} aria-hidden="true" />
+              Weekly Poll
             </Link>
             <a
               href="#weekly-bite"
