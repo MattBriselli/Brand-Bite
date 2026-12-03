@@ -20,6 +20,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { fetchCommentCounts } from "@/lib/upvotes";
+import { useCardSwipe } from "@/lib/useCardSwipe";
 import {
   AUTH_CHANGED_EVENT,
   type GoogleUserSession,
@@ -113,6 +114,27 @@ export function SpecialsOnNow({
     if (compact || cadenceFilter === "All") return base;
     return base.filter((s) => s.cadence === cadenceFilter);
   }, [compact, cadenceFilter, activeSpecials]);
+
+  const activeModalIdx = renderedModalSpecial
+    ? visibleSpecials.findIndex((s) => s.id === renderedModalSpecial.id)
+    : -1;
+  const modalHasPrev = activeModalIdx > 0;
+  const modalHasNext =
+    activeModalIdx >= 0 && activeModalIdx < visibleSpecials.length - 1;
+  const {
+    swipeHandlers: specialSwipeHandlers,
+    dragOffsetX: specialDragOffsetX,
+    isDragging: specialIsDragging,
+  } = useCardSwipe({
+    hasPrev: modalHasPrev,
+    hasNext: modalHasNext,
+    onPrev: modalHasPrev
+      ? () => setOpenCommentId(visibleSpecials[activeModalIdx - 1].id)
+      : undefined,
+    onNext: modalHasNext
+      ? () => setOpenCommentId(visibleSpecials[activeModalIdx + 1].id)
+      : undefined,
+  });
 
   // Smoothly animate floating special card modal in & out, lock scroll, and handle Escape + ArrowLeft/ArrowRight
   useEffect(() => {
@@ -587,7 +609,17 @@ export function SpecialsOnNow({
             }}
           >
             <div
-              className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] transition-all duration-200 ease-out ${
+              {...specialSwipeHandlers}
+              style={
+                specialDragOffsetX !== 0
+                  ? { transform: `translateX(${specialDragOffsetX}px)` }
+                  : undefined
+              }
+              className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto overscroll-x-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
+                specialIsDragging
+                  ? "transition-none"
+                  : "transition-all duration-200 ease-out"
+              } ${
                 modalVisible
                   ? "opacity-100 scale-100 translate-y-0"
                   : "opacity-0 scale-95 translate-y-3"

@@ -21,6 +21,7 @@ import { ArticleComments } from "@/components/ArticleComments";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { GoogleUserSession } from "@/lib/google-auth";
 import { fetchArticleSubtitle, toDiscussionSlug } from "@/lib/upvotes";
+import { useCardSwipe } from "@/lib/useCardSwipe";
 
 function renderModalRichParagraph(text: string): React.ReactNode[] {
   const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
@@ -152,6 +153,12 @@ export function ArticleActionModal({
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const { swipeHandlers, dragOffsetX, isDragging } = useCardSwipe({
+    hasPrev,
+    hasNext,
+    onPrev,
+    onNext,
+  });
 
   // Smoothly mount/animate in and animate out before unmounting
   useEffect(() => {
@@ -293,11 +300,19 @@ export function ArticleActionModal({
     >
       <div
         ref={scrollRef}
+        {...swipeHandlers}
+        style={
+          dragOffsetX !== 0
+            ? { transform: `translateX(${dragOffsetX}px)` }
+            : undefined
+        }
         className={`w-full ${
           hasFullEditorialBody
             ? "sm:max-w-2xl max-h-[90dvh] sm:max-h-[88dvh]"
             : "sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh]"
-        } overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] transition-all duration-200 ease-out ${
+        } overflow-y-auto overscroll-x-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
+          isDragging ? "transition-none" : "transition-all duration-200 ease-out"
+        } ${
           isVisible
             ? "opacity-100 scale-100 translate-y-0"
             : "opacity-0 scale-95 translate-y-3"
