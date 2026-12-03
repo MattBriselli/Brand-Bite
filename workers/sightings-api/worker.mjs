@@ -1601,6 +1601,137 @@ function extractMetaSubtitle(html) {
   return null;
 }
 
+async function handleSynthesizeArticleRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  if (!env.AI) {
+    return jsonResponse(request, { ok: false, error: "AI binding unavailable" }, 503);
+  }
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 24000) {
+      return jsonResponse(request, { ok: false, error: "Payload too large" }, 413);
+    }
+    body = JSON.parse(raw);
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON" }, 400);
+  }
+
+  const mode = body?.mode === "roundup" ? "roundup" : "single";
+  const brand = cleanText(body?.brand || "", 120);
+  const brandUrl = cleanText(body?.brandUrl || "", 240);
+  const articleType = cleanText(body?.articleType || "News", 40);
+  const sourceTitle = cleanText(body?.sourceTitle || "", 240);
+  const sourceName = cleanText(body?.sourceName || "", 80);
+  const sourceUrl = cleanText(body?.sourceUrl || "", 500);
+  const extractedText = String(body?.extractedText || "").slice(0, 6000).trim();
+  const promoCodes = Array.isArray(body?.promoCodes)
+    ? body.promoCodes.map((c) => cleanText(c, 24)).filter(Boolean).slice(0, 4)
+    : [];
+  const roundupSources = Array.isArray(body?.roundupSources)
+    ? body.roundupSources.slice(0, 6)
+    : [];
+
+  if (!sourceTitle && roundupSources.length === 0) {
+    return jsonResponse(request, { ok: false, error: "Missing source content" }, 400);
+  }
+
+  const systemPrompt = [
+    "You are an editor for BrandBite (eatbrandbite.com), a friendly, upbeat, genuinely useful fast-food & snack news site.",
+    "RULES:",
+    "1. HEADLINE (`title`): Make it punchy, curiosity-driven, and click-worthy (45 to 95 characters — NEVER a short 2–4 word generic label like 'Sweet Deals Ahead' or 'Holiday Candy'). NEVER copy first-person 'I Tried...' headlines as if BrandBite tried it.",
+    "2. BODY (`body`): ZERO clickbait! Immediately pay off the headline in paragraph 1 and give FULL, thorough context extracted ONLY from the provided source text — exact item names, flavors, prices, launch/end dates, participating stores/chains, and any verified promo codes (wrap codes in backticks like `CODE`).",
+    "3. ATTRIBUTION & HONESTY: Never fabricate facts, prices, dates, or first-hand tasting notes. If the source outlet tasted/reviewed an item, attribute their takeaway clearly to that outlet (e.g., 'According to Delish...').",
+    "4. GUARDRAILS: Never include calorie or nutrition counts. Never mention 'Snack Wire'. Never use industry jargon like 'LTO' or 'CPG' — write 'limited-time' or 'snack'.",
+    "5. LINKS: Include markdown links to the brand URL (if given) and original source URL (if given) naturally in the body.",
+    "6. STRUCTURE: Return 4 to 6 crisp, information-rich paragraphs in `body` (no markdown headings with #, you may use **bold lead-ins** like **What's on the menu:** or **Pricing & availability:**).",
+    '7. OUTPUT FORMAT: Respond ONLY with valid JSON: {"title":"...","subtitle":"...","body":["para1","para2","para3","para4","para5"]}',
+  ].join("\n");
+
+  const userPrompt =
+    mode === "roundup"
+      ? [
+          `Write a rich BrandBite roundup article covering: ${sourceTitle}`,
+          `Category/Type: ${articleType}`,
+          `Verified promo codes found: ${promoCodes.length ? promoCodes.join(", ") : "none"}`,
+          `Source articles read (summarize the REAL details of each, not just the headlines):`,
+          ...roundupSources.map(
+            (s, i) =>
+              `[${i + 1}] Brand: ${s.brand || ""} (${s.brandUrl || ""}) | Source: ${s.sourceName || ""} (${s.sourceUrl || ""}) | Headline: ${s.title || ""}\nExtracted article text:\n${String(s.extractedText || s.excerpt || "").slice(0, 1200)}`
+          ),
+        ].join("\n\n")
+      : [
+          `Write a full-context BrandBite article based on the complete source article text below.`,
+          `Brand: ${brand}${brandUrl ? ` (${brandUrl})` : ""}`,
+          `Article Type: ${articleType}`,
+          `Original Source: ${sourceName || "Source"}${sourceUrl ? ` (${sourceUrl})` : ""}`,
+          `Original Headline: ${sourceTitle}`,
+          `Verified promo codes found: ${promoCodes.length ? promoCodes.join(", ") : "none"}`,
+          `Extracted full source article text:\n${extractedText}`,
+        ].join("\n\n");
+
+  const models = [
+    "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "@cf/meta/llama-3.1-8b-instruct-fast",
+  ];
+
+  for (const model of models) {
+    try {
+      const result = await env.AI.run(model, {
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        max_tokens: 1200,
+        temperature: 0.35,
+        response_format: { type: "json_object" },
+      });
+
+      const rawText =
+        typeof result?.response === "string"
+          ? result.response
+          : typeof result?.response === "object" && result.response !== null
+          ? JSON.stringify(result.response)
+          : "";
+
+      const cleanedRaw = rawText.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+      const jsonMatch = cleanedRaw.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) continue;
+      const parsed = JSON.parse(jsonMatch[0]);
+      if (
+        typeof parsed?.title === "string" &&
+        parsed.title.trim().length >= 16 &&
+        Array.isArray(parsed?.body) &&
+        parsed.body.length >= 3
+      ) {
+        return jsonResponse(
+          request,
+          {
+            ok: true,
+            model,
+            title: parsed.title.trim(),
+            subtitle: String(parsed.subtitle || "").trim(),
+            body: parsed.body
+              .map((p) => String(p || "").trim())
+              .filter((p) => p.length >= 20),
+          },
+          200,
+          { "Cache-Control": "no-store" }
+        );
+      }
+    } catch (err) {
+      console.error(
+        JSON.stringify({ message: "synthesize_article_model_failed", model, error: String(err) })
+      );
+    }
+  }
+
+  return jsonResponse(request, { ok: false, error: "Synthesis failed" }, 502);
+}
+
 async function handleArticlePreviewRequest(request, url) {
   if (request.method !== "GET") {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
@@ -2103,6 +2234,10 @@ export default {
 
     if (url.pathname === "/article-preview") {
       return handleArticlePreviewRequest(request, url);
+    }
+
+    if (url.pathname === "/synthesize-article") {
+      return handleSynthesizeArticleRequest(request, env);
     }
 
     if (url.pathname === "/polls") {

@@ -13,6 +13,12 @@ import {
   publishToInstagramDirect,
   publishToThreadsDirect,
 } from "./direct-social-publishers.mjs";
+import {
+  buildExtractiveFallbackBody,
+  fetchFullArticleText,
+  isNonFoodNoise,
+  synthesizeRichArticle,
+} from "./article-reader.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEED_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
@@ -87,69 +93,75 @@ async function loadBrandDomains() {
   return map;
 }
 
-function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
+async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
   const cleanBrand =
     item.brand && !/wire|desk/i.test(item.brand)
       ? scrubCompetitors(item.brand)
       : "Menu Drop";
-  const cleanTitle = scrubCompetitors(item.title || "");
-  const cleanExcerpt = scrubCompetitors(item.excerpt || "");
+  const rawSourceTitle = String(item.title || "").trim();
+  const rawSourceExcerpt = String(item.excerpt || "").trim();
+  const cleanTitle = scrubCompetitors(rawSourceTitle);
   const articleType =
     item.type === "Deal" || item.type === "Limited-Time Offer" || item.type === "News"
       ? item.type
       : "News";
-  const titleHasBrand =
-    cleanBrand !== "Menu Drop" &&
-    cleanTitle.toLowerCase().includes(cleanBrand.toLowerCase());
-  const slugBase = slugify(
-    titleHasBrand || cleanBrand === "Menu Drop"
-      ? cleanTitle
-      : `${cleanBrand} ${cleanTitle}`
-  );
-  const slug = `${slugBase}-${todayEt}`;
   const brandSlug = isRecognizedBrand(item) ? item.brandSlug : "mcdonalds";
   const brandUrl = isRecognizedBrand(item) ? brandDomains.get(item.brandSlug) : null;
-  const brandLinkMd = brandUrl ? `[${cleanBrand}](${brandUrl})` : cleanBrand;
 
-  const subtitle =
-    cleanExcerpt && cleanExcerpt.length >= 24 && !/^reported by/i.test(cleanExcerpt)
-      ? cleanExcerpt
-      : `Everything we know so far about ${cleanBrand}'s latest ${articleType.toLowerCase()} — plus where to check availability.`;
+  // Actually fetch and read the full source article before writing
+  const extracted = await fetchFullArticleText(item.url);
+  if (extracted?.hasRichBody) {
+    console.log(
+      `📖 Read full source article (${extracted.fullText.length} chars, ${extracted.paragraphs.length} paragraphs) from ${item.sourceName || item.url}`
+    );
+  }
 
-  const body = [];
-  if (item.isCrossover && Array.isArray(item.crossoverBrands) && item.crossoverBrands.length >= 2) {
-    const partners = item.crossoverBrands.join(" × ");
-    body.push(
-      `A fun new brand crossover is hitting menus and shelves: ${partners} are teaming up on "${cleanTitle}."`
-    );
-  } else if (articleType === "Deal") {
-    body.push(
-      `${brandLinkMd} has a fresh offer worth knowing about today: "${cleanTitle}."`
-    );
+  let finalTitle = cleanTitle;
+  let finalSubtitle =
+    extracted?.metaDescription ||
+    (rawSourceExcerpt && rawSourceExcerpt.length >= 24 && !/^reported by/i.test(rawSourceExcerpt)
+      ? rawSourceExcerpt
+      : `Everything to know about ${cleanBrand}'s latest ${articleType.toLowerCase()} — including what's included, pricing, and where to find it.`);
+  let body = null;
+
+  const synthesized = await synthesizeRichArticle({
+    mode: "single",
+    brand: cleanBrand,
+    brandUrl,
+    articleType,
+    sourceTitle: rawSourceTitle,
+    sourceName: item.sourceName || "",
+    sourceUrl: item.url || "",
+    extractedText: extracted?.fullText || rawSourceExcerpt || rawSourceTitle,
+    promoCodes: extracted?.promoCodes || [],
+  });
+
+  if (synthesized) {
+    finalTitle = synthesized.title;
+    if (synthesized.subtitle) finalSubtitle = synthesized.subtitle;
+    body = synthesized.body;
+    console.log(`✨ Synthesized full-context article: "${finalTitle}" (${body.length} paragraphs)`);
   } else {
-    body.push(
-      `${brandLinkMd} is rolling out something new for fans to watch for: "${cleanTitle}."`
-    );
+    body = buildExtractiveFallbackBody({
+      brand: cleanBrand,
+      brandUrl,
+      sourceTitle: rawSourceTitle,
+      sourceName: item.sourceName || "",
+      sourceUrl: item.url || "",
+      articleType,
+      extracted,
+    });
   }
 
-  if (cleanExcerpt && cleanExcerpt.length >= 30 && !/^reported by/i.test(cleanExcerpt)) {
-    body.push(cleanExcerpt);
-  }
-
-  const links = [];
-  if (brandUrl) {
-    links.push(`check the latest menu and app offers directly at [${cleanBrand}](${brandUrl})`);
-  }
-  if (item.url && /^https?:\/\//.test(item.url)) {
-    links.push(`read the [original announcement](${item.url})`);
-  }
-  if (links.length > 0) {
-    body.push(`For full participation details and local availability, you can ${links.join(" or ")}.`);
-  }
-
-  body.push(
-    `Spotted this at your local drive-thru or grocery aisle? Drop a comment below and let everyone know if it's worth grabbing!`
+  const titleHasBrand =
+    cleanBrand !== "Menu Drop" &&
+    finalTitle.toLowerCase().includes(cleanBrand.toLowerCase());
+  const slugBase = slugify(
+    titleHasBrand || cleanBrand === "Menu Drop"
+      ? finalTitle
+      : `${cleanBrand} ${finalTitle}`
   );
+  const slug = `${slugBase}-${todayEt}`;
 
   const tags = Array.from(
     new Set([
@@ -163,8 +175,8 @@ function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
   return {
     id: `orig-${slug}`,
     slug,
-    title: cleanTitle,
-    subtitle,
+    title: finalTitle,
+    subtitle: finalSubtitle,
     type: articleType,
     brand: cleanBrand,
     brandSlug,
@@ -173,8 +185,8 @@ function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
     publishedDateFormatted: formatEtDateDisplay(todayEt),
     author: "BrandBite Desk",
     image: imageUrl && imageUrl !== DEFAULT_IMAGE_URL ? imageUrl : null,
-    imageAlt: `${cleanBrand}: ${cleanTitle}`,
-    excerpt: subtitle,
+    imageAlt: `${cleanBrand}: ${finalTitle}`,
+    excerpt: finalSubtitle,
     tags,
     ...(item.isCrossover
       ? {
@@ -187,38 +199,97 @@ function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
   };
 }
 
-function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }) {
+async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }) {
   const slug = `${slugify(trend.trendKey || trend.label)}-${todayEt}`;
   const matched = Array.isArray(trend.matchedItems) ? trend.matchedItems : [];
   const primaryBrandSlug =
     (trend.brandSlugs || []).find((s) => s && s !== "industry-wire") || "mcdonalds";
   const articleType = trend.trendType === "category-blitz" ? "Limited-Time Offer" : "Deal";
-  const title = `${trend.label} (${formatEtDateDisplay(todayEt)})`;
-  const subtitle = `A quick, live roundup of today's standout drops and offers across ${(trend.brandSlugs || []).length || "multiple"} chains and brands.`;
+  let title = `${trend.label} (${formatEtDateDisplay(todayEt)})`;
+  let subtitle = `Full breakdown of today's standout food drops and offers across ${(trend.brandSlugs || []).length || "multiple"} chains and brands.`;
 
-  const body = [
-    `Big day across drive-thrus and snack aisles: ${trend.label} is live right now. Here's a quick look at the standout drops we're tracking today:`,
-  ];
-
+  // Pick distinct-brand food items (excluding non-food noise) and actually read their source pages
   const seenBrands = new Set();
-  let idx = 1;
+  const chosenItems = [];
   for (const m of matched) {
+    if (isNonFoodNoise(m)) continue;
     const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
     if (bSlug && seenBrands.has(bSlug)) continue;
     if (bSlug) seenBrands.add(bSlug);
-    const bName = scrubCompetitors(m.brand || "Featured Drop");
-    const bUrl = bSlug ? brandDomains.get(bSlug) : null;
-    const bMd = bUrl ? `[${bName}](${bUrl})` : bName;
-    const mTitle = scrubCompetitors(m.title || "");
-    const srcMd = m.url && /^https?:\/\//.test(m.url) ? ` ([details](${m.url}))` : "";
-    body.push(`${idx}. ${bMd} — ${mTitle}${srcMd}`);
-    idx++;
-    if (idx > 6) break;
+    chosenItems.push(m);
+    if (chosenItems.length >= 5) break;
   }
 
-  body.push(
-    `Found another great offer or limited-time drop today? Share it in the comments below so fellow BrandBite readers can grab it too!`
+  const readResults = await Promise.all(
+    chosenItems.map(async (m) => {
+      const extracted = await fetchFullArticleText(m.url);
+      return { item: m, extracted };
+    })
   );
+
+  const allPromoCodes = Array.from(
+    new Set(readResults.flatMap((r) => r.extracted?.promoCodes || []))
+  );
+
+  const roundupSources = readResults.map(({ item: m, extracted }) => {
+    const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
+    return {
+      brand: m.brand || "Featured Drop",
+      brandUrl: bSlug ? brandDomains.get(bSlug) || "" : "",
+      sourceName: m.sourceName || "",
+      sourceUrl: m.url || "",
+      title: m.title || "",
+      excerpt: m.excerpt || "",
+      extractedText: extracted?.fullText || m.excerpt || "",
+    };
+  });
+
+  let body = null;
+  const synthesized = await synthesizeRichArticle({
+    mode: "roundup",
+    brand: trend.label,
+    brandUrl: "",
+    articleType,
+    sourceTitle: `${trend.label} — ${formatEtDateDisplay(todayEt)}`,
+    sourceName: "Multiple sources",
+    sourceUrl: "",
+    extractedText: "",
+    promoCodes: allPromoCodes,
+    roundupSources,
+  });
+
+  if (synthesized) {
+    title = synthesized.title;
+    if (synthesized.subtitle) subtitle = synthesized.subtitle;
+    body = synthesized.body;
+    console.log(`✨ Synthesized full-context roundup: "${title}" (${body.length} paragraphs)`);
+  } else {
+    body = [
+      `Big day across drive-thrus and snack aisles: **${trend.label}** is rolling out right now. Here is the full breakdown of each standout drop we read and verified today:`,
+    ];
+    let idx = 1;
+    for (const { item: m, extracted } of readResults) {
+      const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
+      const bName = m.brand || "Featured Drop";
+      const bUrl = bSlug ? brandDomains.get(bSlug) : null;
+      const bMd = bUrl ? `[${bName}](${bUrl})` : bName;
+      const detail =
+        extracted?.paragraphs?.[0] ||
+        extracted?.metaDescription ||
+        (m.excerpt && !/^reported by/i.test(m.excerpt) ? m.excerpt : m.title);
+      const srcMd = m.url && /^https?:\/\//.test(m.url) ? ` ([full report](${m.url}))` : "";
+      body.push(`**${idx}. ${bMd} — ${m.title}:** ${detail}${srcMd}`);
+      idx++;
+    }
+    if (allPromoCodes.length > 0) {
+      body.push(
+        `**Verified promo codes:** ${allPromoCodes.map((c) => `\`${c}\``).join(", ")}.`
+      );
+    }
+    body.push(
+      `Found another great offer or limited-time drop today? Share it in the comments below so fellow BrandBite readers can grab it too!`
+    );
+  }
 
   return {
     id: `orig-${slug}`,
@@ -1269,7 +1340,7 @@ async function main() {
           `🚨 Morning special-day / trend match: ${detectedTrend.label} (${detectedTrend.trendKey})`
         );
         const trendImageUrl = trendImages.imageUrl;
-        originalArticle = buildOriginalFromTrend(detectedTrend, {
+        originalArticle = await buildOriginalFromTrend(detectedTrend, {
           imageUrl: trendImageUrl,
           todayEt,
           brandDomains,
@@ -1301,7 +1372,7 @@ async function main() {
           now,
         });
         if (picked?.item) {
-          originalArticle = buildOriginalFromItem(picked.item, {
+          originalArticle = await buildOriginalFromItem(picked.item, {
             imageUrl: picked.imageUrl,
             todayEt,
             brandDomains,
@@ -1337,7 +1408,7 @@ async function main() {
           `🚨 Afternoon newly-emerged special-day / trend match: ${detectedTrend.label} (${detectedTrend.trendKey})`
         );
         const trendImageUrl = afternoonTrendImages.imageUrl;
-        originalArticle = buildOriginalFromTrend(detectedTrend, {
+        originalArticle = await buildOriginalFromTrend(detectedTrend, {
           imageUrl: trendImageUrl,
           todayEt,
           brandDomains,
@@ -1384,7 +1455,7 @@ async function main() {
           return;
         }
 
-        originalArticle = buildOriginalFromItem(picked.item, {
+        originalArticle = await buildOriginalFromItem(picked.item, {
           imageUrl: picked.imageUrl,
           todayEt,
           brandDomains,

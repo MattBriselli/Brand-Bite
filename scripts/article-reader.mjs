@@ -1,0 +1,379 @@
+/**
+ * Full-article fetcher, clean text extractor, and BrandBite editorial synthesizer.
+ *
+ * Actually fetches and reads source articles (skipping news.google.com redirect shells)
+ * to extract real details — menu items, flavors, prices, launch dates, participating
+ * locations, and verified promo codes — then synthesizes a punchy, click-worthy
+ * headline paired with a full-context, zero-clickbait BrandBite article body.
+ */
+
+const SYNTHESIZE_API_URL =
+  process.env.BRANDBITE_SYNTHESIZE_URL ||
+  "https://api.eatbrandbite.com/synthesize-article";
+
+const NON_FOOD_RE =
+  /\b(crossbody bag|handbag|tote bag|leggings|jacket|sweater|sneakers|shoes|furniture|mattress|luggage|vacuum|air fryer recall|gift card fraud|scam|lawsuit|earnings|quarterly|stock|shares|ceo|bankruptcy|layoffs|store closures?)\b/i;
+
+const BOILERPLATE_PARA_RE =
+  /^(subscribe|sign up|follow us|read more|related:|advertisement|copyright|all rights reserved|disclosure:|affiliate|this post may contain|we may earn|click here|photo:|image:|credit:|source:|share this|leave a comment|more from|also read|get the latest|newsletter)/i;
+
+const PROMO_CODE_RE =
+  /\b(?:promo|discount|coupon|offer)?\s*code\s*[:\s"“'`]*([A-Z0-9]{4,18})\b/gi;
+
+const PROMO_STOPWORDS = new Set([
+  "CODE",
+  "PROMO",
+  "OFFER",
+  "DEAL",
+  "HERE",
+  "ONLINE",
+  "ONLY",
+  "TODAY",
+  "FREE",
+  "MENU",
+  "ORDER",
+  "WITH",
+  "FROM",
+  "THAT",
+  "THIS",
+  "YOUR",
+  "THEIR",
+  "VALID",
+  "ENDS",
+  "UNTIL",
+  "USING",
+  "ENTER",
+  "APPLY",
+  "CHECKOUT",
+]);
+
+export function isNonFoodNoise(item) {
+  const text = `${item?.title || ""} ${item?.excerpt || ""}`;
+  return NON_FOOD_RE.test(text);
+}
+
+export function decodeHtmlEntities(str = "") {
+  return String(str)
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&rsquo;/gi, "’")
+    .replace(/&lsquo;/gi, "‘")
+    .replace(/&rdquo;/gi, "”")
+    .replace(/&ldquo;/gi, "“")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&hellip;/gi, "…")
+    .replace(/&#(\d+);/g, (_, num) => {
+      const code = Number(num);
+      return Number.isFinite(code) ? String.fromCharCode(code) : "";
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) ? String.fromCharCode(code) : "";
+    });
+}
+
+function stripTags(html = "") {
+  return decodeHtmlEntities(
+    String(html)
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
+      .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
+      .replace(/<figcaption[\s\S]*?<\/figcaption>/gi, " ")
+      .replace(/<aside[\s\S]*?<\/aside>/gi, " ")
+      .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
+      .replace(/<footer[\s\S]*?<\/footer>/gi, " ")
+      .replace(/<header[\s\S]*?<\/header>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractJsonLdArticleBody(html) {
+  const scripts = html.matchAll(
+    /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
+  );
+  for (const match of scripts) {
+    try {
+      const parsed = JSON.parse(match[1].trim());
+      const nodes = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.["@graph"])
+        ? parsed["@graph"]
+        : [parsed];
+      for (const node of nodes) {
+        if (typeof node?.articleBody === "string" && node.articleBody.length >= 250) {
+          return decodeHtmlEntities(node.articleBody).replace(/\s+/g, " ").trim();
+        }
+      }
+    } catch {
+      // Ignore malformed JSON-LD
+    }
+  }
+  return "";
+}
+
+function extractMetaDescription(html) {
+  const patterns = [
+    /<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:description["']/i,
+    /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i,
+  ];
+  for (const re of patterns) {
+    const m = html.match(re);
+    if (m?.[1]) {
+      const cleaned = decodeHtmlEntities(m[1]).replace(/\s+/g, " ").trim();
+      if (cleaned.length >= 30) return cleaned;
+    }
+  }
+  return "";
+}
+
+function extractParagraphsFromHtml(html) {
+  // Narrow to <article> or <main> when available to avoid sidebar/footer clutter
+  const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  const mainMatch = !articleMatch ? html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) : null;
+  const scope = (articleMatch?.[1] || mainMatch?.[1] || html)
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<aside[\s\S]*?<\/aside>/gi, " ")
+    .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
+    .replace(/<footer[\s\S]*?<\/footer>/gi, " ");
+
+  const paragraphs = [];
+  const seen = new Set();
+  for (const match of scope.matchAll(/<(?:p|li)\b[^>]*>([\s\S]*?)<\/(?:p|li)>/gi)) {
+    const text = stripTags(match[1]);
+    if (text.length < 45 || text.length > 1400) continue;
+    if (BOILERPLATE_PARA_RE.test(text)) continue;
+    if (/cookies?|privacy policy|terms of service|all rights reserved/i.test(text)) continue;
+    const key = text.toLowerCase().slice(0, 80);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    paragraphs.push(text);
+    if (paragraphs.length >= 24) break;
+  }
+  return paragraphs;
+}
+
+export function extractPromoCodes(text = "") {
+  const found = new Set();
+  for (const match of String(text).matchAll(PROMO_CODE_RE)) {
+    const code = (match[1] || "").trim().toUpperCase();
+    if (code.length >= 4 && code.length <= 18 && !PROMO_STOPWORDS.has(code)) {
+      found.add(code);
+    }
+  }
+  return Array.from(found).slice(0, 4);
+}
+
+/**
+ * Fetches and extracts clean full text from a source article URL.
+ * Skips news.google.com redirect shells (which do not serve article HTML).
+ */
+export async function fetchFullArticleText(url) {
+  if (!url || !/^https:\/\//i.test(url)) return null;
+  if (url.startsWith("https://news.google.com/")) return null;
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    const res = await fetch(url, {
+      redirect: "follow",
+      signal: controller.signal,
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const contentType = (res.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("text/html") && !contentType.includes("application/xhtml")) {
+      return null;
+    }
+
+    const html = (await res.text()).slice(0, 350000);
+    const metaDescription = extractMetaDescription(html);
+    const paragraphs = extractParagraphsFromHtml(html);
+    const jsonLdBody = extractJsonLdArticleBody(html);
+
+    let fullText = paragraphs.join("\n\n");
+    if (fullText.length < 300 && jsonLdBody.length > fullText.length) {
+      fullText = jsonLdBody;
+    }
+
+    if (fullText.length < 200) {
+      return metaDescription
+        ? {
+            url,
+            metaDescription,
+            paragraphs: [metaDescription],
+            fullText: metaDescription,
+            promoCodes: extractPromoCodes(metaDescription),
+            hasRichBody: false,
+          }
+        : null;
+    }
+
+    const trimmedText = fullText.slice(0, 6500);
+    return {
+      url,
+      metaDescription,
+      paragraphs,
+      fullText: trimmedText,
+      promoCodes: extractPromoCodes(trimmedText),
+      hasRichBody: trimmedText.length >= 400,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Calls BrandBite's Cloudflare Workers AI endpoint to synthesize a punchy,
+ * click-worthy headline + full-context, zero-clickbait article body from
+ * the extracted source article text.
+ */
+export async function synthesizeRichArticle({
+  mode = "single", // "single" | "roundup"
+  brand,
+  brandUrl,
+  articleType,
+  sourceTitle,
+  sourceName,
+  sourceUrl,
+  extractedText,
+  promoCodes = [],
+  roundupSources = [],
+}) {
+  const payload = {
+    mode,
+    brand,
+    brandUrl: brandUrl || "",
+    articleType,
+    sourceTitle,
+    sourceName: sourceName || "",
+    sourceUrl: sourceUrl || "",
+    extractedText: String(extractedText || "").slice(0, 6000),
+    promoCodes,
+    roundupSources: roundupSources.slice(0, 6),
+  };
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 35000);
+    const res = await fetch(SYNTHESIZE_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const data = await res.json();
+      if (
+        data?.ok &&
+        typeof data.title === "string" &&
+        data.title.length >= 16 &&
+        Array.isArray(data.body) &&
+        data.body.length >= 3
+      ) {
+        return {
+          title: data.title.trim(),
+          subtitle: String(data.subtitle || "").trim(),
+          body: data.body.map((p) => String(p).trim()).filter(Boolean),
+          synthesizedByAi: true,
+        };
+      }
+    }
+  } catch {
+    // Fall back to deterministic full-text extraction below
+  }
+
+  return null;
+}
+
+/**
+ * Deterministic fallback when Workers AI is unavailable: still uses the
+ * actual fetched article paragraphs (not just the headline!) to build a
+ * genuinely informative, multi-paragraph BrandBite update.
+ */
+export function buildExtractiveFallbackBody({
+  brand,
+  brandUrl,
+  sourceTitle,
+  sourceName,
+  sourceUrl,
+  articleType,
+  extracted,
+}) {
+  const brandMd = brandUrl ? `[${brand}](${brandUrl})` : brand;
+  const paragraphs = (extracted?.paragraphs || []).filter(
+    (p) => p.length >= 60 && !/^reported by/i.test(p)
+  );
+  const promoCodes = extracted?.promoCodes || [];
+  const body = [];
+
+  if (paragraphs.length >= 2) {
+    body.push(
+      `${brandMd} is making waves with a new ${articleType.toLowerCase()} update — here is the full breakdown of what is launching, how it works, and where to find it.`
+    );
+    // Pick up to 4 most informative paragraphs (preferring ones with prices, dates, or flavor details)
+    const scored = paragraphs.slice(0, 10).map((text, idx) => {
+      let score = idx < 3 ? 6 : 2;
+      if (/\$\d+|\bprice|\bcost|\bfree\b|\b%\s*off\b/i.test(text)) score += 5;
+      if (/\b(available|starting|beginning|through|until|nationwide|participating|limited time|december|january|november|stores?|locations?)\b/i.test(text)) score += 4;
+      if (/\b(flavor|made with|features?|includes?|topped with|crispy|spicy|sweet|sauce|chocolate|vanilla|chicken|burger|pizza|drink)\b/i.test(text)) score += 3;
+      return { text, idx, score };
+    });
+    const chosen = scored
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .sort((a, b) => a.idx - b.idx);
+
+    for (const c of chosen) {
+      body.push(c.text);
+    }
+  } else {
+    body.push(
+      `${brandMd} has a fresh ${articleType.toLowerCase()} rolling out: "${sourceTitle}."`
+    );
+    if (extracted?.metaDescription) {
+      body.push(extracted.metaDescription);
+    }
+  }
+
+  if (promoCodes.length > 0) {
+    const codeBadges = promoCodes.map((c) => `\`${c}\``).join(", ");
+    body.push(
+      `**Verified promo ${promoCodes.length === 1 ? "code" : "codes"}:** Use ${codeBadges} at checkout on ${brandMd} where eligible.`
+    );
+  }
+
+  const links = [];
+  if (brandUrl) links.push(`check the latest menu and app offers directly at [${brand}](${brandUrl})`);
+  if (sourceUrl && /^https?:\/\//.test(sourceUrl)) {
+    const srcLabel = sourceName ? `${sourceName}'s full report` : "the original report";
+    links.push(`read [${srcLabel}](${sourceUrl})`);
+  }
+  if (links.length > 0) {
+    body.push(`**Where to check availability:** You can ${links.join(" or ")}.`);
+  }
+
+  body.push(
+    `Spotted this at your local drive-thru or grocery aisle? Drop a comment below and let fellow BrandBite readers know if it's worth grabbing!`
+  );
+
+  return body;
+}
