@@ -158,10 +158,10 @@ export function SpecialsOnNow({
       if (modalScrollRef.current) {
         modalScrollRef.current.scrollTop = 0;
       }
-      // Keep the underlying page smoothly scrolled to the active special card
+      // Keep the underlying page gently scrolled to the active special card only when needed
       const underlyingCard = cardRefs.current[active.id];
       if (underlyingCard) {
-        underlyingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        underlyingCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
       const raf = window.requestAnimationFrame(() => setModalVisible(true));
       const prevOverflow = document.body.style.overflow;
@@ -620,7 +620,7 @@ export function SpecialsOnNow({
             role="dialog"
             aria-modal="true"
             aria-labelledby={`special-modal-${special.id}`}
-            className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/30 backdrop-blur-md p-0 sm:p-6 transition-opacity duration-200 ease-out ${
+            className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-lg p-0 sm:p-6 transition-opacity duration-200 ease-out ${
               modalVisible ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
             onClick={(e) => {
@@ -688,13 +688,13 @@ export function SpecialsOnNow({
               style={
                 specialDragOffsetX !== 0
                   ? {
-                      transform: `translateX(${specialDragOffsetX}px) rotate(${(specialDragOffsetX * 0.025).toFixed(2)}deg)`,
-                      opacity: Math.max(0.82, 1 - specialSwipeProgress * 0.16),
+                      transform: `translateX(${specialDragOffsetX}px) rotate(${(specialDragOffsetX * 0.018).toFixed(2)}deg)`,
+                      opacity: Math.max(0.88, 1 - specialSwipeProgress * 0.11),
                     }
                   : specialDragOffsetY > 0
                   ? {
-                      transform: `translateY(${specialDragOffsetY}px) scale(${(1 - specialDismissProgress * 0.04).toFixed(3)})`,
-                      opacity: Math.max(0.75, 1 - specialDismissProgress * 0.22),
+                      transform: `translateY(${specialDragOffsetY}px) scale(${(1 - specialDismissProgress * 0.03).toFixed(3)})`,
+                      opacity: Math.max(0.82, 1 - specialDismissProgress * 0.16),
                     }
                   : undefined
               }

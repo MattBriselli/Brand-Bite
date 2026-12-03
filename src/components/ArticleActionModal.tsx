@@ -319,7 +319,7 @@ export function ArticleActionModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="article-modal-title"
-      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/30 backdrop-blur-md p-0 sm:p-6 transition-opacity duration-200 ease-out ${
+      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-lg p-0 sm:p-6 transition-opacity duration-200 ease-out ${
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={(e) => {
@@ -375,13 +375,13 @@ export function ArticleActionModal({
         style={
           dragOffsetX !== 0
             ? {
-                transform: `translateX(${dragOffsetX}px) rotate(${(dragOffsetX * 0.025).toFixed(2)}deg)`,
-                opacity: Math.max(0.82, 1 - swipeProgress * 0.16),
+                transform: `translateX(${dragOffsetX}px) rotate(${(dragOffsetX * 0.018).toFixed(2)}deg)`,
+                opacity: Math.max(0.88, 1 - swipeProgress * 0.11),
               }
             : dragOffsetY > 0
             ? {
-                transform: `translateY(${dragOffsetY}px) scale(${(1 - dismissProgress * 0.04).toFixed(3)})`,
-                opacity: Math.max(0.75, 1 - dismissProgress * 0.22),
+                transform: `translateY(${dragOffsetY}px) scale(${(1 - dismissProgress * 0.03).toFixed(3)})`,
+                opacity: Math.max(0.82, 1 - dismissProgress * 0.16),
               }
             : undefined
         }

@@ -136,7 +136,10 @@ export function BrandDispatchesClient({
     });
   };
 
-  const scrollCardIntoView = (cardId: string) => {
+  const scrollCardIntoView = (
+    cardId: string,
+    block: ScrollLogicalPosition = "nearest"
+  ) => {
     if (typeof document === "undefined") return;
     const escaped =
       typeof CSS !== "undefined" && typeof CSS.escape === "function"
@@ -144,7 +147,7 @@ export function BrandDispatchesClient({
         : cardId.replace(/"/g, '\\"');
     const el = document.querySelector<HTMLElement>(`[data-card-id="${escaped}"]`);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.scrollIntoView({ behavior: "smooth", block });
     }
   };
 
@@ -153,7 +156,7 @@ export function BrandDispatchesClient({
     setActiveModalItem(null);
     syncCardParam(null);
     if (lastId) {
-      window.requestAnimationFrame(() => scrollCardIntoView(lastId));
+      window.requestAnimationFrame(() => scrollCardIntoView(lastId, "center"));
     }
   };
 
