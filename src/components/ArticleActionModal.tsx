@@ -93,7 +93,11 @@ export function ArticleActionModal({
     setLiveSubtitle(null);
     setAuthHint(false);
 
-    if (!item.isExternal || !item.href.startsWith("https://")) {
+    if (
+      !item.isExternal ||
+      !item.href.startsWith("https://") ||
+      item.href.startsWith("https://news.google.com/")
+    ) {
       setLoadingSubtitle(false);
       return;
     }
@@ -244,7 +248,7 @@ export function ArticleActionModal({
             </h2>
 
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3.5 sm:p-4 space-y-1.5">
-              {loadingSubtitle && !liveSubtitle ? (
+              {loadingSubtitle && !displayedSubtitle ? (
                 <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--accent-brand)]" aria-hidden="true" />
                   Loading article summary...
