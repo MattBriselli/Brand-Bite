@@ -153,7 +153,14 @@ export function ArticleActionModal({
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const { swipeHandlers, dragOffsetX, isDragging } = useCardSwipe({
+  const {
+    swipeHandlers,
+    dragOffsetX,
+    isDragging,
+    swipeDirection,
+    swipeProgress,
+    swipeReady,
+  } = useCardSwipe({
     hasPrev,
     hasNext,
     onPrev,
@@ -298,12 +305,42 @@ export function ArticleActionModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
+      {/* Live visual swipe indicator pill (left edge for Prev, right edge for Next) */}
+      {swipeDirection && (
+        <div
+          aria-hidden="true"
+          style={{ opacity: Math.min(1, 0.35 + swipeProgress * 0.65) }}
+          className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[60] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+            swipeDirection === "prev" ? "left-3" : "right-3"
+          } ${
+            swipeReady
+              ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
+              : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+          }`}
+        >
+          {swipeDirection === "prev" ? (
+            <>
+              <ChevronLeft className="w-4 h-4 shrink-0" />
+              <span>{hasPrev ? (swipeReady ? "Release for Prev" : "Prev") : "First"}</span>
+            </>
+          ) : (
+            <>
+              <span>{hasNext ? (swipeReady ? "Release for Next" : "Next") : "Last"}</span>
+              <ChevronRight className="w-4 h-4 shrink-0" />
+            </>
+          )}
+        </div>
+      )}
+
       <div
         ref={scrollRef}
         {...swipeHandlers}
         style={
           dragOffsetX !== 0
-            ? { transform: `translateX(${dragOffsetX}px)` }
+            ? {
+                transform: `translateX(${dragOffsetX}px) rotate(${(dragOffsetX * 0.025).toFixed(2)}deg)`,
+                opacity: Math.max(0.82, 1 - swipeProgress * 0.16),
+              }
             : undefined
         }
         className={`w-full ${

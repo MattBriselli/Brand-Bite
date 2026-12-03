@@ -125,6 +125,9 @@ export function SpecialsOnNow({
     swipeHandlers: specialSwipeHandlers,
     dragOffsetX: specialDragOffsetX,
     isDragging: specialIsDragging,
+    swipeDirection: specialSwipeDir,
+    swipeProgress: specialSwipeProgress,
+    swipeReady: specialSwipeReady,
   } = useCardSwipe({
     hasPrev: modalHasPrev,
     hasNext: modalHasNext,
@@ -608,11 +611,52 @@ export function SpecialsOnNow({
               if (e.target === e.currentTarget) setOpenCommentId(null);
             }}
           >
+            {specialSwipeDir && (
+              <div
+                aria-hidden="true"
+                style={{ opacity: Math.min(1, 0.35 + specialSwipeProgress * 0.65) }}
+                className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[60] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+                  specialSwipeDir === "prev" ? "left-3" : "right-3"
+                } ${
+                  specialSwipeReady
+                    ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
+                    : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+                }`}
+              >
+                {specialSwipeDir === "prev" ? (
+                  <>
+                    <ChevronLeft className="w-4 h-4 shrink-0" />
+                    <span>
+                      {modalHasPrev
+                        ? specialSwipeReady
+                          ? "Release for Prev"
+                          : "Prev"
+                        : "First"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      {modalHasNext
+                        ? specialSwipeReady
+                          ? "Release for Next"
+                          : "Next"
+                        : "Last"}
+                    </span>
+                    <ChevronRight className="w-4 h-4 shrink-0" />
+                  </>
+                )}
+              </div>
+            )}
+
             <div
               {...specialSwipeHandlers}
               style={
                 specialDragOffsetX !== 0
-                  ? { transform: `translateX(${specialDragOffsetX}px)` }
+                  ? {
+                      transform: `translateX(${specialDragOffsetX}px) rotate(${(specialDragOffsetX * 0.025).toFixed(2)}deg)`,
+                      opacity: Math.max(0.82, 1 - specialSwipeProgress * 0.16),
+                    }
                   : undefined
               }
               className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto overscroll-x-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${

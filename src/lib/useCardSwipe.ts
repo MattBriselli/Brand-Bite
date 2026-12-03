@@ -24,6 +24,7 @@ export function useCardSwipe({
   onNext,
 }: UseCardSwipeOptions) {
   const [dragOffsetX, setDragOffsetX] = useState(0);
+  const [rawDx, setRawDx] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   const stateRef = useRef<{
@@ -49,6 +50,7 @@ export function useCardSwipe({
     stateRef.current.axis = "none";
     setIsDragging(false);
     setDragOffsetX(0);
+    setRawDx(0);
   };
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -105,8 +107,9 @@ export function useCardSwipe({
 
     if (s.axis === "horizontal") {
       const canGo = dx > 0 ? hasPrev : hasNext;
-      const resistance = canGo ? 0.35 : 0.12;
-      const clamped = Math.max(-52, Math.min(52, dx * resistance));
+      const resistance = canGo ? 0.42 : 0.14;
+      const clamped = Math.max(-68, Math.min(68, dx * resistance));
+      setRawDx(dx);
       setDragOffsetX(clamped);
     }
   };
@@ -139,6 +142,14 @@ export function useCardSwipe({
     reset();
   };
 
+  const swipeDirection: "prev" | "next" | null =
+    isDragging && Math.abs(rawDx) > 10 ? (rawDx > 0 ? "prev" : "next") : null;
+  const swipeProgress = Math.min(1, Math.abs(rawDx) / COMMIT_DISTANCE_PX);
+  const swipeReady =
+    swipeProgress >= 1 &&
+    ((swipeDirection === "prev" && hasPrev) ||
+      (swipeDirection === "next" && hasNext));
+
   return {
     swipeHandlers: {
       onTouchStart,
@@ -148,5 +159,8 @@ export function useCardSwipe({
     },
     dragOffsetX,
     isDragging,
+    swipeDirection,
+    swipeProgress,
+    swipeReady,
   };
 }
