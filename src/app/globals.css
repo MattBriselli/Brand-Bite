@@ -178,23 +178,23 @@ html {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  --snow-far: rgba(130, 160, 195, 0.32);
-  --snow-near: rgba(155, 182, 212, 0.42);
-  --snow-glint: rgba(255, 255, 255, 0.72);
+  --snow-far: rgba(130, 160, 195, 0.38);
+  --snow-near: rgba(150, 178, 210, 0.48);
+  --snow-glint: rgba(255, 255, 255, 0.78);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .snow-backdrop {
-    --snow-far: rgba(255, 255, 255, 0.16);
-    --snow-near: rgba(255, 255, 255, 0.28);
-    --snow-glint: rgba(226, 240, 255, 0.36);
+    --snow-far: rgba(255, 255, 255, 0.22);
+    --snow-near: rgba(255, 255, 255, 0.34);
+    --snow-glint: rgba(226, 240, 255, 0.44);
   }
 }
 
 :root[data-theme="dark"] .snow-backdrop {
-  --snow-far: rgba(255, 255, 255, 0.16);
-  --snow-near: rgba(255, 255, 255, 0.28);
-  --snow-glint: rgba(226, 240, 255, 0.36);
+  --snow-far: rgba(255, 255, 255, 0.22);
+  --snow-near: rgba(255, 255, 255, 0.34);
+  --snow-glint: rgba(226, 240, 255, 0.44);
 }
 
 .snow-backdrop::before,
@@ -203,7 +203,7 @@ html {
   position: absolute;
   left: -40px;
   right: -40px;
-  top: -420px;
+  top: -340px;
   bottom: 0;
   will-change: transform;
 }
@@ -211,27 +211,36 @@ html {
 /* Far layer: smaller, slower flakes */
 .snow-backdrop::before {
   background-image:
-    radial-gradient(2px 2px at 45px 60px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 140px 150px, var(--snow-glint) 50%, transparent 100%),
-    radial-gradient(2px 2px at 260px 95px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 355px 240px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(2px 2px at 95px 310px, var(--snow-glint) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 215px 360px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(2px 2px at 390px 40px, var(--snow-far) 50%, transparent 100%);
-  background-size: 420px 420px;
-  animation: snow-fall-far 26s linear infinite;
+    radial-gradient(2px 2px at 28px 34px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 96px 88px, var(--snow-glint) 50%, transparent 100%),
+    radial-gradient(2px 2px at 172px 44px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 248px 112px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(2px 2px at 312px 26px, var(--snow-glint) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 54px 168px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(2px 2px at 142px 196px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 218px 176px, var(--snow-glint) 50%, transparent 100%),
+    radial-gradient(2px 2px at 294px 214px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78px 282px, var(--snow-glint) 50%, transparent 100%),
+    radial-gradient(2px 2px at 186px 306px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 276px 294px, var(--snow-far) 50%, transparent 100%);
+  background-size: 340px 340px;
+  animation: snow-fall-far 17s linear infinite;
 }
 
 /* Near layer: slightly larger, gentle diagonal drift */
 .snow-backdrop::after {
   background-image:
-    radial-gradient(3px 3px at 80px 90px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 210px 40px, var(--snow-glint) 45%, transparent 100%),
-    radial-gradient(3px 3px at 320px 200px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 150px 290px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(3px 3px at 380px 350px, var(--snow-glint) 45%, transparent 100%);
-  background-size: 420px 420px;
-  animation: snow-fall-near 18s linear infinite;
+    radial-gradient(3px 3px at 42px 58px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 134px 28px, var(--snow-glint) 45%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 224px 86px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 304px 142px, var(--snow-glint) 45%, transparent 100%),
+    radial-gradient(3px 3px at 92px 178px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 194px 208px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(3px 3px at 286px 258px, var(--snow-glint) 45%, transparent 100%),
+    radial-gradient(3px 3px at 128px 296px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 24px 274px, var(--snow-near) 45%, transparent 100%);
+  background-size: 340px 340px;
+  animation: snow-fall-near 11.5s linear infinite;
 }
 
 @keyframes snow-fall-far {
@@ -239,7 +248,7 @@ html {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(18px, 420px, 0);
+    transform: translate3d(16px, 340px, 0);
   }
 }
 
@@ -248,7 +257,7 @@ html {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(-24px, 420px, 0);
+    transform: translate3d(-22px, 340px, 0);
   }
 }
 
