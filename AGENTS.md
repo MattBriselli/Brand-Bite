@@ -6,7 +6,9 @@
 - **Format per channel:** Never send an identical URL-bearing caption verbatim to Instagram; automated scripts (`scripts/queue-buffer.mjs`, `scripts/detect-same-day-trends.mjs`, `scripts/draft-socials.mjs`) must format captions per platform.
 
 ## Brand Voice & Editorial Guardrails
-- **Voice:** Helpful, friendly, upbeat, and concise — warm, genuinely useful, and easy to skim without snark or sardonicism. Highlight what's new, why it's fun or worth knowing, and where to find it (first-hand human taste-test reviews remain 100% honest and fair).
+- **Voice:** Helpful, friendly, upbeat, and concise — warm, genuinely useful, and easy to skim without snark or sardonicism. Highlight what's new, why it's fun or worth knowing, and where to find it (first-hand human taste-test reviews remain 100% honest and fair). Avoid industry jargon (`"LTOs"`, `"CPG"`) in reader-facing copy.
+- **Click-Worthy Headlines, Full-Context Zero-Clickbait Bodies:** Write punchy, curiosity-sparking headlines people want to click, and always deliver the complete, genuinely useful story in the article body (dates, prices, flavors, locations, official brand links, and clear source attribution — never tease and withhold on the site itself).
+- **Real Sourced or Original Photography Only (Zero AI-Generated Images):** Every article photo, social post image, and brand graphic must use real sourced product/food photography, verified official brand assets/logos, or Matt's own photos — never AI-generated food photography or AI-art illustrations.
 - **No Competitor Mentions:** Never mention `"Snack Wire"` or other food-news competitors in social bios, captions, or site headlines.
 - **Zero Fake Reviews & Zero Calorie Counting:** Never fabricate tasting scores or personal tasting notes, and never add calorie/nutrition counts.
 - **Dual Publish Default:** When Matt asks to publish a new post, publish it to the site and immediately push platform-formatted social posts to Bluesky, Threads, and Instagram.
