@@ -700,9 +700,25 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     });
   };
 
+  const scrollCardIntoView = (cardId: string) => {
+    if (typeof document === "undefined") return;
+    const escaped =
+      typeof CSS !== "undefined" && typeof CSS.escape === "function"
+        ? CSS.escape(cardId)
+        : cardId.replace(/"/g, '\\"');
+    const el = document.querySelector<HTMLElement>(`[data-card-id="${escaped}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
   const closeArticleModal = () => {
+    const lastId = activeModalItem?.id || null;
     setActiveModalItem(null);
     syncCardQueryParam(null);
+    if (lastId) {
+      window.requestAnimationFrame(() => scrollCardIntoView(lastId));
+    }
   };
 
   // Restore floating card when returning via browser Back from a standalone Original page (/?card=<id>)
@@ -2037,6 +2053,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
               return (
                 <article
                   key={item.id}
+                  data-card-id={item.id}
                   onClick={() => openArticleModal(item)}
                   className="px-4 sm:px-5 py-3.5 sm:py-4 hover:bg-[var(--bg-muted-card)] transition-colors flex items-start justify-between gap-3 sm:gap-4 cursor-pointer"
                 >
@@ -2145,6 +2162,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
               return (
                 <React.Fragment key={item.id}>
                   <article
+                    data-card-id={item.id}
                     className={`card ${hasValidImage ? "has-image" : ""} ${
                       item.kind === "editorial"
                         ? "border-l-4 border-l-[var(--accent-brand)]"
@@ -2571,10 +2589,28 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
               activeIdx >= 0 ? `${activeIdx + 1} / ${navList.length}` : undefined
             }
             onPrev={
-              hasPrev ? () => openArticleModal(navList[activeIdx - 1]) : undefined
+              hasPrev
+                ? () => {
+                    const target = navList[activeIdx - 1];
+                    openArticleModal(target);
+                    window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                  }
+                : undefined
             }
             onNext={
-              hasNext ? () => openArticleModal(navList[activeIdx + 1]) : undefined
+              hasNext
+                ? () => {
+                    const nextIdx = activeIdx + 1;
+                    const target = navList[nextIdx];
+                    if (nextIdx >= visibleCount) {
+                      setVisibleCount((c) => Math.max(c, nextIdx + 6));
+                    }
+                    openArticleModal(target);
+                    window.requestAnimationFrame(() => {
+                      window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                    });
+                  }
+                : undefined
             }
           />
         );

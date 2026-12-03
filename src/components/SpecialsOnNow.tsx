@@ -158,6 +158,11 @@ export function SpecialsOnNow({
       if (modalScrollRef.current) {
         modalScrollRef.current.scrollTop = 0;
       }
+      // Keep the underlying page smoothly scrolled to the active special card
+      const underlyingCard = cardRefs.current[active.id];
+      if (underlyingCard) {
+        underlyingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       const raf = window.requestAnimationFrame(() => setModalVisible(true));
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";

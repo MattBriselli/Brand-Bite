@@ -136,9 +136,25 @@ export function BrandDispatchesClient({
     });
   };
 
+  const scrollCardIntoView = (cardId: string) => {
+    if (typeof document === "undefined") return;
+    const escaped =
+      typeof CSS !== "undefined" && typeof CSS.escape === "function"
+        ? CSS.escape(cardId)
+        : cardId.replace(/"/g, '\\"');
+    const el = document.querySelector<HTMLElement>(`[data-card-id="${escaped}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
   const closeModal = () => {
+    const lastId = activeModalItem?.id || null;
     setActiveModalItem(null);
     syncCardParam(null);
+    if (lastId) {
+      window.requestAnimationFrame(() => scrollCardIntoView(lastId));
+    }
   };
 
   useEffect(() => {
@@ -211,6 +227,7 @@ export function BrandDispatchesClient({
           return (
             <article
               key={item.id}
+              data-card-id={item.id}
               className={`card ${hasImg ? "has-image" : ""} ${
                 item.isCrossover ? "ring-1 ring-fuchsia-500/35" : ""
               }`}
@@ -422,8 +439,24 @@ export function BrandDispatchesClient({
             positionLabel={
               activeIdx >= 0 ? `${activeIdx + 1} / ${items.length}` : undefined
             }
-            onPrev={hasPrev ? () => openModal(items[activeIdx - 1]) : undefined}
-            onNext={hasNext ? () => openModal(items[activeIdx + 1]) : undefined}
+            onPrev={
+              hasPrev
+                ? () => {
+                    const target = items[activeIdx - 1];
+                    openModal(target);
+                    window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                  }
+                : undefined
+            }
+            onNext={
+              hasNext
+                ? () => {
+                    const target = items[activeIdx + 1];
+                    openModal(target);
+                    window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                  }
+                : undefined
+            }
           />
         );
       })()}
