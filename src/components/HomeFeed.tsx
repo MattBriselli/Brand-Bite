@@ -1447,13 +1447,17 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
           </div>
         </div>
 
-        {/* Trending Now Strip: Cross-Source Buzz + Live Reader Clicks (Live page, New tab only — collapses smoothly when switching to Trending) */}
+        {/* Trending Now Strip: Cross-Source Buzz + Live Reader Clicks (Live page, New tab only — waits for filter hydration so saved Trending tab never flashes) */}
         {liveOnly && topTrendingItems.length > 0 && (() => {
-          const showTrendingStrip = sortBy !== "trending";
+          const showTrendingStrip = filtersHydrated && sortBy !== "trending";
           return (
             <div
               aria-hidden={!showTrendingStrip}
-              className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${
+              className={`grid ${
+                filtersHydrated
+                  ? "transition-[grid-template-rows,opacity,margin] duration-300 ease-out"
+                  : ""
+              } ${
                 showTrendingStrip
                   ? "grid-rows-[1fr] opacity-100"
                   : "grid-rows-[0fr] opacity-0 !mt-0 pointer-events-none"
