@@ -1746,6 +1746,44 @@ async function handlePageviewTelemetryRequest(request, env) {
   }
 }
 
+let cachedPollsManifest = null;
+let cachedPollsFetchedAt = 0;
+const POLLS_MANIFEST_TTL_MS = 60 * 1000;
+
+async function getPollsManifest() {
+  const now = Date.now();
+  if (cachedPollsManifest && now - cachedPollsFetchedAt < POLLS_MANIFEST_TTL_MS) {
+    return cachedPollsManifest;
+  }
+  try {
+    const res = await fetch("https://eatbrandbite.com/polls.json", {
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return cachedPollsManifest;
+    const data = await res.json();
+    const list = Array.isArray(data?.polls) ? data.polls : [];
+    const map = new Map();
+    for (const p of list) {
+      if (p?.id) {
+        map.set(String(p.id).toLowerCase(), {
+          id: String(p.id).toLowerCase(),
+          closesAt: String(p.closesAt || ""),
+          optionIds: Array.isArray(p.optionIds)
+            ? p.optionIds.map((o) => String(o).toLowerCase())
+            : [],
+        });
+      }
+    }
+    if (map.size > 0) {
+      cachedPollsManifest = map;
+      cachedPollsFetchedAt = now;
+    }
+    return cachedPollsManifest;
+  } catch {
+    return cachedPollsManifest;
+  }
+}
+
 async function handlePollsRequest(request, env, url) {
   if (request.method === "GET") {
     try {
@@ -1861,6 +1899,27 @@ async function handlePollsRequest(request, env, url) {
     }
     if (!/^[a-z0-9-]{1,64}$/.test(optionId)) {
       return jsonResponse(request, { ok: false, error: "Invalid poll option." }, 400);
+    }
+
+    // Server-side enforcement: verify poll exists, option is valid, and poll is still open
+    const pollsManifest = await getPollsManifest();
+    if (pollsManifest && pollsManifest.size > 0) {
+      const pollMeta = pollsManifest.get(pollId);
+      if (!pollMeta) {
+        return jsonResponse(request, { ok: false, error: "Poll not found." }, 404);
+      }
+      if (pollMeta.optionIds.length > 0 && !pollMeta.optionIds.includes(optionId)) {
+        return jsonResponse(request, { ok: false, error: "Invalid poll option." }, 400);
+      }
+      const closeTs = Date.parse(pollMeta.closesAt);
+      if (Number.isFinite(closeTs) && Date.now() > closeTs) {
+        return jsonResponse(
+          request,
+          { ok: false, closed: true, error: "This poll is closed." },
+          403,
+          { "Cache-Control": "no-store" }
+        );
+      }
     }
 
     try {

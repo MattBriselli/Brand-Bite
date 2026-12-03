@@ -8,8 +8,43 @@ const FEED_PATH = path.join(ROOT, "src/data/live-feed.json");
 const ARTICLES_PATH = path.join(ROOT, "src/data/articles.ts");
 const AUTO_ORIGINALS_PATH = path.join(ROOT, "src/data/auto-originals.json");
 const SPECIALS_PATH = path.join(ROOT, "src/data/weekly-specials.ts");
+const POLLS_PATH = path.join(ROOT, "src/data/polls.ts");
+const GENERATED_POLLS_PATH = path.join(ROOT, "src/data/generated-polls.json");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const SITE_URL = "https://eatbrandbite.com";
+
+function parseManualPolls(src) {
+  const blockMatch = src.match(
+    /export const MANUAL_POLLS:\s*BrandPoll\[\]\s*=\s*\[([\s\S]*?)\n\];/
+  );
+  if (!blockMatch) return [];
+  const block = blockMatch[1];
+
+  const polls = [];
+  // Match top-level poll objects (2-space indented `{` followed by 4-space `id:`)
+  const pollStartRe = /\n {2}\{\n {4}id:\s*"([^"]+)"/g;
+  let m;
+  const starts = [];
+  while ((m = pollStartRe.exec(block)) !== null) {
+    starts.push({ id: m[1], index: m.index });
+  }
+
+  for (let i = 0; i < starts.length; i++) {
+    const startIdx = starts[i].index;
+    const endIdx = i + 1 < starts.length ? starts[i + 1].index : block.length;
+    const chunk = block.slice(startIdx, endIdx);
+    const id = starts[i].id;
+    const closesAt = chunk.match(/closesAt:\s*"([^"]+)"/)?.[1] || "";
+    const optionsBlock = chunk.match(/options:\s*\[([\s\S]*?)\n {4}\],/)?.[1] || "";
+    const optionIds = Array.from(optionsBlock.matchAll(/id:\s*"([^"]+)"/g)).map(
+      (o) => o[1]
+    );
+    if (id && closesAt && optionIds.length > 0) {
+      polls.push({ id, closesAt, optionIds });
+    }
+  }
+  return polls;
+}
 
 function escapeXml(str = "") {
   return str
@@ -340,8 +375,44 @@ ${liveRssItemsXml}
 `;
 
   await fs.writeFile(path.join(PUBLIC_DIR, "live.xml"), liveXml, "utf8");
+
+  // 5. public/polls.json — authoritative poll schedule & valid options for edge API enforcement
+  const [pollsTsSrc, generatedPollsRaw] = await Promise.all([
+    fs.readFile(POLLS_PATH, "utf8").catch(() => ""),
+    fs.readFile(GENERATED_POLLS_PATH, "utf8").catch(() => "[]"),
+  ]);
+  const manualPolls = parseManualPolls(pollsTsSrc);
+  let generatedPolls = [];
+  try {
+    const parsed = JSON.parse(generatedPollsRaw);
+    if (Array.isArray(parsed)) {
+      generatedPolls = parsed
+        .filter((p) => p && p.id && p.closesAt && Array.isArray(p.options))
+        .map((p) => ({
+          id: String(p.id).toLowerCase(),
+          closesAt: String(p.closesAt),
+          optionIds: p.options.map((o) => String(o.id).toLowerCase()).filter(Boolean),
+        }));
+    }
+  } catch {
+    generatedPolls = [];
+  }
+  const pollMap = new Map();
+  for (const p of generatedPolls) pollMap.set(p.id, p);
+  for (const p of manualPolls) pollMap.set(p.id.toLowerCase(), {
+    id: p.id.toLowerCase(),
+    closesAt: p.closesAt,
+    optionIds: p.optionIds.map((o) => o.toLowerCase()),
+  });
+  const pollsManifest = Array.from(pollMap.values());
+  await fs.writeFile(
+    path.join(PUBLIC_DIR, "polls.json"),
+    JSON.stringify({ polls: pollsManifest }, null, 2) + "\n",
+    "utf8"
+  );
+
   console.log(
-    `✅ Generated public/llms.txt, public/feed.json, public/rss.xml, and public/live.xml (${articles.length} originals, ${Math.min(100, liveItems.length)} live RSS items, ${brands.length} brands, ${activeCodes.length} active codes).`
+    `✅ Generated public/llms.txt, public/feed.json, public/rss.xml, public/live.xml, and public/polls.json (${articles.length} originals, ${Math.min(100, liveItems.length)} live RSS items, ${brands.length} brands, ${activeCodes.length} active codes, ${pollsManifest.length} polls).`
   );
 }
 

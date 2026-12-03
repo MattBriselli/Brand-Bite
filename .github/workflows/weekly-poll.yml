@@ -42,11 +42,12 @@ jobs:
           else
             node scripts/generate-weekly-poll.mjs
           fi
+          node scripts/build-agent-feeds.mjs
 
       - name: Check for poll changes
         id: poll_diff
         run: |
-          if git diff --quiet -- src/data/generated-polls.json; then
+          if git diff --quiet -- src/data/generated-polls.json public/polls.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No poll changes."
           else
@@ -59,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add src/data/generated-polls.json
+          git add src/data/generated-polls.json public/polls.json
           git commit -m "chore: rotate weekly poll ($(date -u +'%Y-%m-%d'))"
           git pull --rebase origin main
           git push origin main

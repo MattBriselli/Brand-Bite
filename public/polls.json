@@ -1,0 +1,25 @@
+{
+  "polls": [
+    {
+      "id": "weekly-2026-12-02-holiday-drop",
+      "closesAt": "2026-12-09T23:59:59Z",
+      "optionIds": [
+        "mcdonalds-home-alone",
+        "krispy-kreme-rudolph",
+        "trader-joes-holiday",
+        "coffee-holiday-drinks"
+      ]
+    },
+    {
+      "id": "matchup-best-fast-food-fries",
+      "closesAt": "2027-01-01T04:59:59Z",
+      "optionIds": [
+        "mcdonalds",
+        "popeyes",
+        "chick-fil-a",
+        "wendys",
+        "culvers"
+      ]
+    }
+  ]
+}
