@@ -16,6 +16,7 @@ export interface WeeklySpecial {
   menuUrl: string;
   linkKind: "menu" | "site"; // Honest button label: "Live Menu" vs "Visit Site"
   accentColor: string;
+  image?: string; // Verified real product/brand photo URL
 }
 
 export const WEEKLY_SPECIALS: WeeklySpecial[] = [
@@ -39,6 +40,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     menuUrl: "https://crumblcookies.com/",
     linkKind: "menu",
     accentColor: "#ec4899",
+    image:
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpMR7j4fsC7ESc8FX_8_tpX7PkD_dQc2pxRj_oFtwnlFuh_XFSsDicOngO1ZPEoT4VCYD2wC82NFnqtPFAedq2CAxqMGtXguOgO3O4fZP7Xl-Vud84TprdaX5LB3nzfrIKUN3BweviKYROZPDGX1jP4Y0HEAesohLta76zLpFkOcEwkeIAj1zI_Za0uqU/s72-w400-h270-c/crumbl-twinkies-cake.jpg",
   },
   {
     id: "popup-bagels-weekly-schmear",
@@ -83,6 +86,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
       "https://www.traderjoes.com/home/products/category/products-2?filters=%7B%22areNewProducts%22%3Atrue%7D",
     linkKind: "menu",
     accentColor: "#047857",
+    image:
+      "https://www.tastingtable.com/img/gallery/14-trader-joes-2026-winter-holiday-items-ranked/l-intro-1796078756.jpg",
   },
   {
     id: "insomnia-ctc-menu",
@@ -116,6 +121,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     menuUrl: "https://www.krispykreme.com/menu/doughnuts",
     linkKind: "menu",
     accentColor: "#15803d",
+    image:
+      "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/11/kkrud01.jpeg?resize=600%2C450&ssl=1",
   },
   {
     id: "jenis-holiday-pints",
@@ -147,6 +154,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     menuUrl: "https://www.dirtydoughcookies.com/menu/",
     linkKind: "menu",
     accentColor: "#b45309",
+    image: "https://www.dirtydoughcookies.com/assets/products/website-header-og.jpg",
   },
   {
     id: "salt-and-straw-monthly",
@@ -161,6 +169,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     menuUrl: "https://saltandstraw.com/",
     linkKind: "site",
     accentColor: "#0f766e",
+    image:
+      "https://saltandstraw.com/cdn/shop/files/Untitled_design_38_ea0394e7-6b8e-4180-93dc-c316cba1cef2.png?v=1616026349",
   },
   {
     id: "magnolia-bakery-monthly",
@@ -175,5 +185,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     menuUrl: "https://www.magnoliabakery.com/",
     linkKind: "site",
     accentColor: "#be185d",
+    image:
+      "https://www.qsrmagazine.com/wp-content/uploads/2026/12/magnoliabakeryribboncutting.jpg",
   },
 ];

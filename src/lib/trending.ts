@@ -95,6 +95,7 @@ export interface TrendingCandidate {
   publishedAt: string;
   type: string;
   kind: "editorial" | "wire" | "sighting";
+  image?: string | null;
   editorialArticle?: { slug: string };
 }
 
@@ -184,9 +185,17 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
         : item.type === "Deal" || item.type === "Limited-Time Offer"
         ? 2
         : 0;
+    // Gentle tiebreaker so photo-backed stories rise naturally above bare text-only stubs
+    const photoPoints = item.image ? 3 : 0;
 
     const score =
-      buzzPoints + commentPoints + upvotePoints + clickPoints + recencyPoints + typePoints;
+      buzzPoints +
+      commentPoints +
+      upvotePoints +
+      clickPoints +
+      recencyPoints +
+      typePoints +
+      photoPoints;
 
     let reasonLabel = "Notable drop";
     if (upvotes >= 1 && comments >= 1) {

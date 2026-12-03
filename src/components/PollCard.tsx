@@ -23,6 +23,7 @@ import {
 } from "@/lib/polls";
 import { AUTH_CHANGED_EVENT, readGoogleSession } from "@/lib/google-auth";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface PollCardProps {
   poll: BrandPoll;
@@ -285,11 +286,17 @@ export function PollCard({
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
-                    {opt.emoji && (
+                    {opt.brandSlug ? (
+                      <BrandLogo
+                        slug={opt.brandSlug}
+                        name={opt.label}
+                        size="sm"
+                      />
+                    ) : opt.emoji ? (
                       <span className="text-base leading-none shrink-0" aria-hidden="true">
                         {opt.emoji}
                       </span>
-                    )}
+                    ) : null}
                     <span
                       className={`font-bold leading-snug ${
                         compact ? "text-xs sm:text-sm" : "text-sm"

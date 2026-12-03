@@ -1084,7 +1084,86 @@ export async function syncAllFeeds({ skipWriteIfUnchanged = false } = {}) {
     }
   }
 
+async function fetchOgImage(url) {
+  if (!url || !url.startsWith("http") || url.includes("news.google.com")) {
+    return null;
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      redirect: "follow",
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+      },
+    });
+    if (!res.ok) return null;
+    const html = (await res.text()).slice(0, 60000);
+    const metaPatterns = [
+      /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::secure_url)?["']/i,
+      /<meta[^>]+name=["']twitter:image(?::src)?["'][^>]+content=["']([^"']+)["']/i,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image(?::src)?["']/i,
+    ];
+    for (const re of metaPatterns) {
+      const m = html.match(re);
+      if (m?.[1]) {
+        const candidate = decodeHtmlEntities(m[1].trim());
+        if (isUsableFeedImageUrl(candidate)) return candidate;
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function enrichMissingDirectImages(items, previousItems = [], maxFetch = 25) {
+  const prevImgById = new Map();
+  for (const p of previousItems || []) {
+    if (p?.id && p?.image) prevImgById.set(p.id, p.image);
+  }
+
+  const toFetch = [];
+  for (const item of items) {
+    if (item.image) continue;
+    const cached = prevImgById.get(item.id);
+    if (cached && isUsableFeedImageUrl(cached)) {
+      item.image = cached;
+      continue;
+    }
+    if (
+      toFetch.length < maxFetch &&
+      item.url &&
+      item.url.startsWith("http") &&
+      !item.url.includes("news.google.com")
+    ) {
+      toFetch.push(item);
+    }
+  }
+
+  let enriched = 0;
+  const BATCH = 6;
+  for (let i = 0; i < toFetch.length; i += BATCH) {
+    const slice = toFetch.slice(i, i + BATCH);
+    const results = await Promise.all(slice.map((item) => fetchOgImage(item.url)));
+    results.forEach((img, idx) => {
+      if (img) {
+        slice[idx].image = img;
+        enriched++;
+      }
+    });
+  }
+  return enriched;
+}
+
   const finalItems = liveCandidates;
+  await enrichMissingDirectImages(finalItems, previousPayload?.items || [], 25);
 
   // Maintain multi-year archive at public/archive-feed.json (loaded on demand, zero homepage bloat)
   let previousArchive = null;

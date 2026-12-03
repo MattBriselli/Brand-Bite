@@ -15,6 +15,7 @@ import {
 import { WEEKLY_SPECIALS, type RotationCadence } from "@/data/weekly-specials";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
+import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { fetchCommentCounts } from "@/lib/upvotes";
 import {
@@ -75,6 +76,7 @@ export function SpecialsOnNow({
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [openCommentId, setOpenCommentId] = useState<string | null>(null);
+  const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
   // Guarantee an expanded special card (and its comments drawer) never opens below the viewport
@@ -424,7 +426,39 @@ export function SpecialsOnNow({
                   : "hover:border-[var(--accent-brand)]/60"
               }`}
             >
-              <div className="space-y-2">
+              <div className="space-y-2.5">
+                {special.image && !brokenImages.has(special.id) ? (
+                  <div
+                    className={`-mx-4 -mt-4 mb-1 overflow-hidden rounded-t-2xl bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] ${
+                      compact ? "h-28" : "h-36"
+                    }`}
+                  >
+                    <img
+                      src={special.image}
+                      alt={`${special.brand} — ${special.headline}`}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setBrokenImages((prev) => {
+                          const next = new Set(prev);
+                          next.add(special.id);
+                          return next;
+                        })
+                      }
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                  </div>
+                ) : (
+                  <div className="-mx-4 -mt-4 mb-1 overflow-hidden rounded-t-2xl border-b border-[var(--border-subtle)]">
+                    <BrandCardBanner
+                      brandSlug={special.brandSlug}
+                      brandName={special.brand}
+                      category={special.cadence}
+                      compact
+                    />
+                  </div>
+                )}
+
                 <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
                   <Link
                     href={`/brands/${special.brandSlug}`}
