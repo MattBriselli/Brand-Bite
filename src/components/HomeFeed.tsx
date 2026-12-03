@@ -1418,28 +1418,30 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
               <button
                 type="button"
                 aria-pressed={viewDensity === "card"}
+                aria-label="Card grid view"
+                title="Card grid view"
                 onClick={() => setViewDensity("card")}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                className={`p-1.5 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center ${
                   viewDensity === "card"
                     ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
-                Card
               </button>
               <button
                 type="button"
                 aria-pressed={viewDensity === "concise"}
+                aria-label="Concise list view"
+                title="Concise list view"
                 onClick={() => setViewDensity("concise")}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                className={`p-1.5 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center ${
                   viewDensity === "concise"
                     ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 <List className="w-3.5 h-3.5" aria-hidden="true" />
-                Concise
               </button>
             </div>
           </div>
@@ -1532,13 +1534,13 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
           </section>
         )}
 
-        <search className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-5 shadow-xs space-y-3 sm:space-y-4">
+        <search className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 sm:p-3.5 shadow-xs space-y-2.5">
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3"
+            className="flex flex-col lg:flex-row lg:items-center gap-2"
           >
-            {/* Keyword Search + Mobile Filters Toggle on a single compact row */}
-            <div className="md:col-span-7 flex items-center gap-2">
+            {/* Keyword Search + Mobile Filters Toggle */}
+            <div className="flex items-center gap-2 flex-1 min-w-0">
               <div className="relative flex-1 min-w-0">
                 <label htmlFor="feed-search" className="sr-only">
                   Search fast food news, brands, or flavors
@@ -1553,7 +1555,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search menu drops, chains, snacks..."
-                  className="theme-input w-full rounded-xl border pl-9 pr-8 py-2 sm:py-2.5 text-sm focus:outline-none"
+                  className="theme-input w-full rounded-xl border pl-9 pr-8 py-2 text-sm focus:outline-none"
                 />
                 {searchQuery && (
                   <button
@@ -1571,7 +1573,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 type="button"
                 aria-expanded={mobileFiltersOpen}
                 onClick={() => setMobileFiltersOpen((prev) => !prev)}
-                className="md:hidden inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-3 py-2 text-xs font-bold text-[var(--text-primary)] shrink-0 cursor-pointer"
+                className="lg:hidden inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-3 py-2 text-xs font-bold text-[var(--text-primary)] shrink-0 cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
                 Filters
@@ -1583,7 +1585,6 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                     timeRange !== "all",
                     selectedCategory !== "All Categories",
                     selectedSourceId !== "all",
-                    sortBy === "brand-asc",
                   ].filter(Boolean).length;
                   return activeCount > 0 ? (
                     <span className="rounded-full bg-[var(--accent-brand)] text-white px-1.5 py-0.5 text-[10px] leading-none">
@@ -1594,67 +1595,98 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
               </button>
             </div>
 
-            {/* Brand Selector (collapsible on mobile, always visible on md+) */}
-            <div className={`${mobileFiltersOpen ? "block" : "hidden"} md:block md:col-span-5`}>
-              <label htmlFor="brand-filter" className="sr-only">
-                Filter by Brand or Chain
-              </label>
-              <select
-                id="brand-filter"
-                value={selectedBrandSlug}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  clearFilterQueryParams();
-                  setSelectedBrandSlug(val);
-                  trackBrandFilter(val);
-                }}
-                className="theme-input w-full rounded-xl border px-3.5 py-2 sm:py-2.5 text-sm font-semibold focus:outline-none cursor-pointer"
-              >
-                <option value="all">All Brands &amp; Chains</option>
-                {brandDropdownOptions.map(([slug, label]) => (
-                  <option key={slug} value={slug}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </form>
+            {/* Unified Compact Controls Row (Brand, Type, Recency, Crossovers, More Filters) */}
+            <div
+              className={`${
+                mobileFiltersOpen ? "grid" : "hidden"
+              } lg:flex grid-cols-2 sm:grid-cols-3 items-center gap-2 shrink-0`}
+            >
+              {/* Brand */}
+              <div className="col-span-2 sm:col-span-1">
+                <label htmlFor="brand-filter" className="sr-only">
+                  Filter by Brand or Chain
+                </label>
+                <select
+                  id="brand-filter"
+                  value={selectedBrandSlug}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    clearFilterQueryParams();
+                    setSelectedBrandSlug(val);
+                    trackBrandFilter(val);
+                  }}
+                  className="theme-input w-full lg:w-44 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                >
+                  <option value="all">All Brands</option>
+                  {brandDropdownOptions.map(([slug, label]) => (
+                    <option key={slug} value={slug}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          {/* Post Type Tabs & Recency (collapsible on mobile, always visible on md+) */}
-          <div
-            className={`${
-              mobileFiltersOpen ? "flex" : "hidden"
-            } md:flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]`}
-          >
-            <div className="tag-list" role="group" aria-label="Filter by post type">
-              {ARTICLE_TYPES.map((type) => {
-                const isActive = selectedType === type;
-                const count =
-                  type === "All"
-                    ? allUnifiedItems.length
-                    : typeCountsMap.get(type) || 0;
-                return (
-                  <button
-                    key={type}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => {
-                      clearFilterQueryParams();
-                      setSelectedType(type);
-                      trackFeedFilterSelect({ filterKind: "type", filterValue: type });
-                    }}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] shadow-xs"
-                        : "bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:opacity-85"
-                    }`}
-                  >
-                    {type === "All" ? "All Dispatches" : type === "News" ? "News" : `${type}s`}{" "}
-                    <span className="opacity-75 font-normal">({count})</span>
-                  </button>
-                );
-              })}
+              {/* Post Type */}
+              <div>
+                <label htmlFor="type-filter" className="sr-only">
+                  Filter by post type
+                </label>
+                <select
+                  id="type-filter"
+                  value={selectedType}
+                  onChange={(e) => {
+                    const val = e.target.value as "All" | ArticleType;
+                    clearFilterQueryParams();
+                    setSelectedType(val);
+                    trackFeedFilterSelect({ filterKind: "type", filterValue: val });
+                  }}
+                  className="theme-input w-full lg:w-40 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                >
+                  {ARTICLE_TYPES.map((type) => {
+                    const count =
+                      type === "All"
+                        ? allUnifiedItems.length
+                        : typeCountsMap.get(type) || 0;
+                    const label =
+                      type === "All"
+                        ? "All Types"
+                        : type === "News"
+                        ? "News"
+                        : `${type}s`;
+                    return (
+                      <option key={type} value={type}>
+                        {label} ({count})
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
 
+              {/* Recency */}
+              <div>
+                <label htmlFor="time-filter" className="sr-only">
+                  Filter by recency
+                </label>
+                <select
+                  id="time-filter"
+                  value={timeRange}
+                  onChange={(e) => {
+                    const val = e.target.value as TimeRange;
+                    setTimeRange(val);
+                    trackFeedFilterSelect({
+                      filterKind: "time_range",
+                      filterValue: val,
+                    });
+                  }}
+                  className="theme-input w-full lg:w-36 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                >
+                  <option value="all">All Time ({timeRangeCounts.all})</option>
+                  <option value="week">Last 7 Days ({timeRangeCounts.week})</option>
+                  <option value="day">Last 24h ({timeRangeCounts.day})</option>
+                </select>
+              </div>
+
+              {/* Crossovers Quick Toggle */}
               {crossoverCount > 0 && (
                 <button
                   type="button"
@@ -1668,100 +1700,133 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                       filterValue: next ? "Crossover" : "All",
                     });
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                     onlyCrossovers
-                      ? "bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-sm"
+                      ? "bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-xs"
                       : "border border-fuchsia-500/35 bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300 hover:bg-fuchsia-500/20"
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Crossovers</span>
-                  <span className="opacity-80 font-normal">({crossoverCount})</span>
                 </button>
               )}
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Compact Time Range Filter: All Time / Last Week / Last Day */}
-              <div
-                className="inline-flex items-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5"
-                role="group"
-                aria-label="Filter by recency"
-              >
-                {(
-                  [
-                    { id: "all", label: "All Time", count: timeRangeCounts.all },
-                    { id: "week", label: "Last Week", count: timeRangeCounts.week },
-                    { id: "day", label: "Last Day", count: timeRangeCounts.day },
-                  ] as const
-                ).map((opt) => {
-                  const isActive = timeRange === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => {
-                        setTimeRange(opt.id);
-                        trackFeedFilterSelect({
-                          filterKind: "time_range",
-                          filterValue: opt.id,
-                        });
-                      }}
-                      className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                        isActive
-                          ? "bg-[var(--accent-brand)] text-white shadow-xs"
-                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                      }`}
-                    >
-                      {opt.label}{" "}
-                      <span className="opacity-75 font-normal">({opt.count})</span>
-                    </button>
-                  );
-                })}
-              </div>
-
+              {/* Categories & Sources Drawer Toggle */}
               <button
                 type="button"
                 aria-expanded={showMoreFilters}
                 onClick={() => setShowMoreFilters((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   showMoreFilters || activeAdvancedFilterCount > 0
                     ? "border-[var(--accent-brand)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
                     : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  Categories &amp; Sources
-                  {activeAdvancedFilterCount > 0 ? ` (${activeAdvancedFilterCount})` : ""}
+                  More{activeAdvancedFilterCount > 0 ? ` (${activeAdvancedFilterCount})` : ""}
                 </span>
                 {showMoreFilters ? (
-                  <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 )}
               </button>
-
-              {(feedMode === "editorial" ||
-                selectedType !== "All" ||
-                onlyCrossovers ||
-                timeRange !== "all" ||
-                selectedCategory !== "All Categories" ||
-                selectedBrandSlug !== "all" ||
-                selectedSourceId !== "all" ||
-                searchQuery.trim() !== "") && (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="text-xs font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  Reset ({filteredItems.length})
-                </button>
-              )}
             </div>
-          </div>
+          </form>
+
+          {/* Active Filter Chips (only shown when a filter is active) */}
+          {(feedMode === "editorial" ||
+            selectedType !== "All" ||
+            onlyCrossovers ||
+            timeRange !== "all" ||
+            selectedCategory !== "All Categories" ||
+            selectedBrandSlug !== "all" ||
+            selectedSourceId !== "all" ||
+            searchQuery.trim() !== "") && (
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-bold text-[var(--text-secondary)]">
+                  {filteredItems.length} {filteredItems.length === 1 ? "result" : "results"}:
+                </span>
+                {selectedBrandSlug !== "all" && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBrandSlug("all")}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] hover:opacity-80 cursor-pointer"
+                  >
+                    <span>
+                      {brandDropdownOptions.find(([s]) => s === selectedBrandSlug)?.[1] ||
+                        selectedBrandSlug}
+                    </span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {selectedType !== "All" && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedType("All")}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] hover:opacity-80 cursor-pointer"
+                  >
+                    <span>{selectedType}</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {onlyCrossovers && (
+                  <button
+                    type="button"
+                    onClick={() => setOnlyCrossovers(false)}
+                    className="inline-flex items-center gap-1 rounded-full bg-fuchsia-500/15 px-2.5 py-0.5 font-bold text-fuchsia-700 dark:text-fuchsia-300 hover:opacity-80 cursor-pointer"
+                  >
+                    <span>Crossovers</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {timeRange !== "all" && (
+                  <button
+                    type="button"
+                    onClick={() => setTimeRange("all")}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] hover:opacity-80 cursor-pointer"
+                  >
+                    <span>{timeRange === "day" ? "Last 24h" : "Last 7 Days"}</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {selectedCategory !== "All Categories" && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory("All Categories")}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] hover:opacity-80 cursor-pointer"
+                  >
+                    <span>{selectedCategory}</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {selectedSourceId !== "all" && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSourceId("all")}
+                    className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] hover:opacity-80 cursor-pointer"
+                  >
+                    <span>
+                      {liveFeed.sources.find((s) => s.id === selectedSourceId)?.name ||
+                        selectedSourceId}
+                    </span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                Reset all
+              </button>
+            </div>
+          )}
 
           {/* Collapsible Advanced Filters: Categories & Live Feed Sources */}
           {showMoreFilters && (
