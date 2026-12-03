@@ -148,6 +148,7 @@ async function runWizard() {
       brandSlug,
       category,
       publishedAt: isoDate,
+      publishedTimestamp: new Date().toISOString(),
       publishedDateFormatted: formattedDate,
       author: "Matt",
       image: imagePublicPath,

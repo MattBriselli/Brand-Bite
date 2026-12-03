@@ -32,6 +32,7 @@ export interface Article {
   brandSlug: string;
   category: FoodCategory;
   publishedAt: string;
+  publishedTimestamp?: string;
   publishedDateFormatted: string;
   author: string;
   image: string | null;
@@ -1762,6 +1763,7 @@ export const ARTICLES: Article[] = [
     brandSlug: "cinnamon-toast-crunch",
     category: "Breakfast & Diners",
     publishedAt: "2026-12-02",
+    publishedTimestamp: "2026-12-03T03:32:57Z",
     publishedDateFormatted: "Dec 2, 2026",
     author: "BrandBite Desk",
     image:
@@ -1800,6 +1802,7 @@ export const ARTICLES: Article[] = [
     brandSlug: "dunkin",
     category: "Burgers & Sandwiches",
     publishedAt: "2026-11-27",
+    publishedTimestamp: "2026-11-27T15:20:17Z",
     publishedDateFormatted: "Nov 27, 2026",
     author: "BrandBite Desk",
     image: "/images/posts/black-friday-2026-deals.jpg",
@@ -1831,6 +1834,7 @@ export const ARTICLES: Article[] = [
     brandSlug: "krispy-kreme",
     category: "Cookies & Sweets",
     publishedAt: "2026-11-27",
+    publishedTimestamp: "2026-11-27T11:36:21Z",
     publishedDateFormatted: "Nov 27, 2026",
     author: "BrandBite Desk",
     image: "/images/posts/christmas-2026-roundup.jpg",
