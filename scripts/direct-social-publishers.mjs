@@ -130,6 +130,111 @@ export async function publishToInstagramDirect({
 }
 
 /**
+ * EXPERIMENTAL (UNTESTED & UNPOLISHED — NOT WIRED INTO AUTOMATED WORKFLOWS):
+ * Publish a 9:16 photo or video directly to Instagram Stories via Meta Graph API
+ * (`media_type=STORIES`).
+ *
+ * Limitations of Meta's official Graph API:
+ *   - Interactive stickers (clickable Link, Poll, Mention, Music) are NOT supported.
+ *   - Media must be hosted at a publicly reachable HTTPS URL (JPEG for images, MP4 for video;
+ *     recommended 1080x1920 / 9:16 vertical aspect ratio).
+ */
+export async function publishToInstagramStoryDirect({
+  userId,
+  accessToken,
+  imageAttempts = [],
+  videoUrl = null,
+}) {
+  const candidates = videoUrl
+    ? [{ kind: "video", url: videoUrl }]
+    : imageAttempts.map((url) => ({ kind: "image", url }));
+
+  if (candidates.length === 0) {
+    return { ok: false, error: "No Story image or video URL provided" };
+  }
+
+  let lastError = "Unknown Instagram Story publish error";
+
+  for (let i = 0; i < candidates.length; i++) {
+    const media = candidates[i];
+    try {
+      // 1. Create STORIES media container
+      const createBody = new URLSearchParams({
+        media_type: "STORIES",
+        access_token: accessToken,
+      });
+      if (media.kind === "video") {
+        createBody.set("video_url", media.url);
+      } else {
+        createBody.set("image_url", media.url);
+      }
+
+      const createRes = await fetch(
+        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+        { method: "POST", body: createBody }
+      );
+      const createData = await createRes.json().catch(() => ({}));
+      if (!createRes.ok || !createData.id) {
+        lastError = createData.error?.message || `HTTP ${createRes.status}`;
+        if (i + 1 < candidates.length) {
+          console.warn(`⚠️  Instagram Story rejected media (${lastError}); retrying next...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      // 2. Poll container status (videos may take longer to transcode than images)
+      const statusUrl = `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(
+        createData.id
+      )}?fields=status_code&access_token=${encodeURIComponent(accessToken)}`;
+      const poll = await pollContainerStatus(
+        statusUrl,
+        ["FINISHED", "PUBLISHED"],
+        ["ERROR", "EXPIRED"],
+        media.kind === "video" ? 24 : 14,
+        media.kind === "video" ? 3000 : 2500
+      );
+      if (!poll.ok) {
+        lastError = poll.error;
+        if (i + 1 < candidates.length) {
+          console.warn(`⚠️  Instagram Story container failed (${lastError}); retrying next...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      // 3. Publish Story container
+      const pubBody = new URLSearchParams({
+        creation_id: createData.id,
+        access_token: accessToken,
+      });
+      const pubRes = await fetch(
+        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
+        { method: "POST", body: pubBody }
+      );
+      const pubData = await pubRes.json().catch(() => ({}));
+      if (!pubRes.ok || !pubData.id) {
+        lastError = pubData.error?.message || `HTTP ${pubRes.status}`;
+        if (i + 1 < candidates.length) {
+          console.warn(`⚠️  Instagram Story publish failed (${lastError}); retrying next...`);
+          continue;
+        }
+        return { ok: false, error: lastError };
+      }
+
+      return { ok: true, id: pubData.id, mediaType: media.kind, mediaUrl: media.url };
+    } catch (err) {
+      lastError = err.message;
+      if (i + 1 < candidates.length) {
+        console.warn(`⚠️  Instagram Story attempt error (${lastError}); retrying next...`);
+      }
+    }
+  }
+
+  return { ok: false, error: lastError };
+}
+
+/**
  * Publish a photo + text post directly to Threads via Meta Threads API.
  */
 export async function publishToThreadsDirect({
