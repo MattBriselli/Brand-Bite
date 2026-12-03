@@ -21,6 +21,7 @@ import {
   readLocalPollVotes,
   submitPollVote,
 } from "@/lib/polls";
+import { AUTH_CHANGED_EVENT, readGoogleSession } from "@/lib/google-auth";
 import { showCopyToast } from "@/components/CopyToastHost";
 
 interface PollCardProps {
@@ -52,14 +53,19 @@ export function PollCard({
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.parse(poll.publishedAt) || 0);
+  const [isSignedIn, setIsSignedIn] = useState(false);
 
-  // Sync real clock + local cached vote after mount
+  // Sync real clock, auth status, and local cached vote after mount
   useEffect(() => {
     setNowMs(Date.now());
+    const syncAuth = () => setIsSignedIn(Boolean(readGoogleSession()?.idToken));
+    syncAuth();
     const localVotes = readLocalPollVotes();
     if (localVotes[poll.id]) {
       setSelectedOption((prev) => prev || localVotes[poll.id]);
     }
+    window.addEventListener(AUTH_CHANGED_EVENT, syncAuth);
+    return () => window.removeEventListener(AUTH_CHANGED_EVENT, syncAuth);
   }, [poll.id]);
 
   // Sync external batch-fetched tallies if provided by parent hub
@@ -95,7 +101,8 @@ export function PollCard({
 
   const closed = isPollClosed(poll, nowMs || Date.parse(poll.publishedAt));
   const status = formatPollStatusLabel(poll, nowMs);
-  const isLocked = closed || Boolean(selectedOption);
+  const canSwitchVote = !closed && isSignedIn;
+  const isLocked = closed || (Boolean(selectedOption) && !canSwitchVote);
   const showBars = Boolean(selectedOption) || peekResults || closed;
 
   const maxVotes = poll.options.reduce(
@@ -104,16 +111,20 @@ export function PollCard({
   );
 
   const handleVote = async (optionId: string) => {
-    if (isLocked || submittingId) return;
+    if (isLocked || submittingId || optionId === selectedOption) return;
 
     setErrorMsg(null);
     setSubmittingId(optionId);
 
-    // Optimistic update
+    // Optimistic update (supports both first vote and signed-in vote switch)
+    const prevSelected = selectedOption;
     const prevTally = tally;
     const nextCounts = { ...tally.counts };
+    if (prevSelected && nextCounts[prevSelected]) {
+      nextCounts[prevSelected] = Math.max(0, nextCounts[prevSelected] - 1);
+    }
     nextCounts[optionId] = (nextCounts[optionId] || 0) + 1;
-    const nextTotal = tally.total + 1;
+    const nextTotal = prevSelected ? tally.total : tally.total + 1;
 
     setSelectedOption(optionId);
     setTally({ total: nextTotal, counts: nextCounts });
@@ -122,7 +133,7 @@ export function PollCard({
     setSubmittingId(null);
 
     if (!res.ok) {
-      setSelectedOption(null);
+      setSelectedOption(prevSelected);
       setTally(prevTally);
       setErrorMsg(res.error || "Could not save your vote.");
       return;
@@ -233,16 +244,18 @@ export function PollCard({
             const isPicked = selectedOption === opt.id;
             const isLeader = showBars && tally.total > 0 && count === maxVotes && count > 0;
 
+            const isOptionDisabled = isLocked || isPicked || Boolean(submittingId);
+
             return (
               <button
                 key={opt.id}
                 type="button"
                 role="radio"
                 aria-checked={isPicked}
-                disabled={isLocked || Boolean(submittingId)}
+                disabled={isOptionDisabled}
                 onClick={() => handleVote(opt.id)}
                 className={`relative w-full text-left rounded-xl border overflow-hidden transition-all ${
-                  isLocked ? "cursor-default" : "cursor-pointer"
+                  isOptionDisabled ? "cursor-default" : "cursor-pointer"
                 } ${
                   isPicked
                     ? "border-[var(--accent-brand)] ring-1 ring-[var(--accent-brand)]/30 bg-[var(--bg-surface)]"
@@ -337,7 +350,9 @@ export function PollCard({
               {closed
                 ? "Poll closed"
                 : selectedOption
-                ? "Your vote is locked in"
+                ? isSignedIn
+                  ? "Signed in · click another option to switch your vote"
+                  : "Vote locked · sign in to change your vote"
                 : "1 vote per poll — no sign-in needed"}
             </span>
           </div>

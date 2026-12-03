@@ -1930,12 +1930,14 @@ async function handlePollsRequest(request, env, url) {
 
       const ipVoterHash = await sha256Hex(`${salt}:poll:ip:${ip}`);
       let primaryVoterHash = ipVoterHash;
+      let isSignedIn = false;
       const checkHashes = [ipVoterHash];
 
       if (idToken) {
         const user = await verifyGoogleIdToken(idToken, env);
         if (user?.pseudoId) {
           primaryVoterHash = await sha256Hex(`${salt}:poll:user:${user.pseudoId}`);
+          isSignedIn = true;
           checkHashes.unshift(primaryVoterHash);
         }
       }
@@ -1943,10 +1945,12 @@ async function handlePollsRequest(request, env, url) {
         checkHashes.push(await sha256Hex(`${salt}:poll:${ip}:${clientId}`));
       }
 
-      // Sticky-vote enforcement: if this user or IP already voted on this poll, lock their original choice
+      // Sticky-vote enforcement:
+      // - Anonymous voters are locked to their first choice per poll.
+      // - Signed-in voters may switch their vote while the poll is still open (strictly 1 vote).
       const checkPlaceholders = checkHashes.map(() => "?").join(",");
       const existingVote = await env.DB.prepare(
-        `SELECT option_id
+        `SELECT option_id, voter_hash
          FROM poll_votes
          WHERE poll_id = ?
            AND voter_hash IN (${checkPlaceholders})
@@ -1958,12 +1962,46 @@ async function handlePollsRequest(request, env, url) {
 
       let lockedOptionId = optionId;
       let alreadyVoted = false;
+      let voteChanged = false;
+      const now = new Date().toISOString();
 
       if (existingVote?.option_id) {
-        lockedOptionId = existingVote.option_id;
-        alreadyVoted = true;
+        if (isSignedIn) {
+          if (existingVote.option_id !== optionId || existingVote.voter_hash !== primaryVoterHash) {
+            if (existingVote.voter_hash === primaryVoterHash) {
+              await env.DB.prepare(
+                `UPDATE poll_votes
+                 SET option_id = ?, updated_at = ?
+                 WHERE poll_id = ? AND voter_hash = ?`
+              )
+                .bind(optionId, now, pollId, primaryVoterHash)
+                .run();
+            } else {
+              // Migrate prior anonymous vote to signed-in user hash so total stays 1
+              await env.DB.prepare(
+                `DELETE FROM poll_votes
+                 WHERE poll_id = ? AND voter_hash = ?`
+              )
+                .bind(pollId, existingVote.voter_hash)
+                .run();
+              await env.DB.prepare(
+                `INSERT INTO poll_votes (poll_id, option_id, voter_hash, created_at, updated_at)
+                 VALUES (?, ?, ?, ?, ?)
+                 ON CONFLICT(poll_id, voter_hash) DO UPDATE SET
+                   option_id = excluded.option_id,
+                   updated_at = excluded.updated_at`
+              )
+                .bind(pollId, optionId, primaryVoterHash, now, now)
+                .run();
+            }
+            voteChanged = existingVote.option_id !== optionId;
+          }
+          lockedOptionId = optionId;
+        } else {
+          lockedOptionId = existingVote.option_id;
+          alreadyVoted = true;
+        }
       } else {
-        const now = new Date().toISOString();
         await env.DB.prepare(
           `INSERT OR IGNORE INTO poll_votes (poll_id, option_id, voter_hash, created_at, updated_at)
            VALUES (?, ?, ?, ?, ?)`
@@ -1991,7 +2029,7 @@ async function handlePollsRequest(request, env, url) {
 
       return jsonResponse(
         request,
-        { ok: true, pollId, optionId: lockedOptionId, alreadyVoted, total, counts },
+        { ok: true, pollId, optionId: lockedOptionId, alreadyVoted, voteChanged, total, counts },
         200,
         { "Cache-Control": "no-store" }
       );
