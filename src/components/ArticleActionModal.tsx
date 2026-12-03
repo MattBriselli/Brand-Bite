@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   X,
@@ -13,6 +13,8 @@ import {
   Tag,
   Copy,
   Check,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ArticleComments } from "@/components/ArticleComments";
@@ -120,6 +122,11 @@ interface ArticleActionModalProps {
   upvoting: boolean;
   onToggleUpvote: (itemId: string) => void;
   onOutboundRead: (item: ArticleModalItem) => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  hasPrev?: boolean;
+  hasNext?: boolean;
+  positionLabel?: string;
 }
 
 export function ArticleActionModal({
@@ -131,6 +138,11 @@ export function ArticleActionModal({
   upvoting,
   onToggleUpvote,
   onOutboundRead,
+  onPrev,
+  onNext,
+  hasPrev = false,
+  hasNext = false,
+  positionLabel,
 }: ArticleActionModalProps) {
   const [renderedItem, setRenderedItem] = useState<ArticleModalItem | null>(item);
   const [isVisible, setIsVisible] = useState(false);
@@ -139,12 +151,16 @@ export function ArticleActionModal({
   const [authHint, setAuthHint] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
   // Smoothly mount/animate in and animate out before unmounting
   useEffect(() => {
     if (item) {
       setRenderedItem(item);
       const raf = requestAnimationFrame(() => setIsVisible(true));
+      if (scrollRef.current) {
+        scrollRef.current.scrollTop = 0;
+      }
       return () => cancelAnimationFrame(raf);
     }
     setIsVisible(false);
@@ -152,20 +168,32 @@ export function ArticleActionModal({
     return () => window.clearTimeout(timer);
   }, [item]);
 
-  // Close on Escape and lock body scroll while open
+  // Close on Escape, navigate Prev/Next on Left/Right arrow keys, and lock body scroll while open
   useEffect(() => {
     if (!item) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowLeft" && hasPrev && onPrev) {
+        e.preventDefault();
+        onPrev();
+      } else if (e.key === "ArrowRight" && hasNext && onNext) {
+        e.preventDefault();
+        onNext();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [item, onClose]);
+  }, [item, onClose, hasPrev, hasNext, onPrev, onNext]);
 
   // Clear auth hint once user signs in
   useEffect(() => {
@@ -264,6 +292,7 @@ export function ArticleActionModal({
       }}
     >
       <div
+        ref={scrollRef}
         className={`w-full ${
           hasFullEditorialBody
             ? "sm:max-w-2xl max-h-[90dvh] sm:max-h-[88dvh]"
@@ -305,14 +334,46 @@ export function ArticleActionModal({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close article preview"
-            className="shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {(onPrev || onNext) && (
+              <div className="inline-flex items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  disabled={!hasPrev}
+                  aria-label="Previous card"
+                  title="Previous card (←)"
+                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                {positionLabel && (
+                  <span className="hidden sm:inline px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                    {positionLabel}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={onNext}
+                  disabled={!hasNext}
+                  aria-label="Next card"
+                  title="Next card (→)"
+                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close article preview"
+              className="shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         {/* Body */}
@@ -472,7 +533,6 @@ export function ArticleActionModal({
               ) : (
                 <Link
                   href={activeItem.href}
-                  onClick={onClose}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 py-2.5 text-xs sm:text-sm font-bold transition-opacity"
                 >
                   {hasFullEditorialBody

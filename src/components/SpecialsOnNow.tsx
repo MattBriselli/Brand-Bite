@@ -11,6 +11,8 @@ import {
   ArrowRight,
   Clock,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { WEEKLY_SPECIALS, type RotationCadence, type WeeklySpecial } from "@/data/weekly-specials";
 import { ArticleComments } from "@/components/ArticleComments";
@@ -81,32 +83,6 @@ export function SpecialsOnNow({
   const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
-  // Smoothly animate floating special card modal in & out, lock scroll, and close on Escape
-  useEffect(() => {
-    const active = openCommentId
-      ? WEEKLY_SPECIALS.find((s) => s.id === openCommentId) || null
-      : null;
-
-    if (active) {
-      setRenderedModalSpecial(active);
-      const raf = window.requestAnimationFrame(() => setModalVisible(true));
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      const onKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") setOpenCommentId(null);
-      };
-      window.addEventListener("keydown", onKeyDown);
-      return () => {
-        window.cancelAnimationFrame(raf);
-        document.body.style.overflow = prevOverflow;
-        window.removeEventListener("keydown", onKeyDown);
-      };
-    }
-
-    setModalVisible(false);
-    const timer = window.setTimeout(() => setRenderedModalSpecial(null), 200);
-    return () => window.clearTimeout(timer);
-  }, [openCommentId]);
   const [nowMs, setNowMs] = useState<number>(() => {
     const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
     return Number.isFinite(parsed) ? parsed : 0;
@@ -137,6 +113,47 @@ export function SpecialsOnNow({
     if (compact || cadenceFilter === "All") return base;
     return base.filter((s) => s.cadence === cadenceFilter);
   }, [compact, cadenceFilter, activeSpecials]);
+
+  // Smoothly animate floating special card modal in & out, lock scroll, and handle Escape + ArrowLeft/ArrowRight
+  useEffect(() => {
+    const active = openCommentId
+      ? WEEKLY_SPECIALS.find((s) => s.id === openCommentId) || null
+      : null;
+
+    if (active) {
+      setRenderedModalSpecial(active);
+      const raf = window.requestAnimationFrame(() => setModalVisible(true));
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setOpenCommentId(null);
+          return;
+        }
+        const tag = (e.target as HTMLElement | null)?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        const idx = visibleSpecials.findIndex((s) => s.id === openCommentId);
+        if (idx < 0) return;
+        if (e.key === "ArrowLeft" && idx > 0) {
+          e.preventDefault();
+          setOpenCommentId(visibleSpecials[idx - 1].id);
+        } else if (e.key === "ArrowRight" && idx < visibleSpecials.length - 1) {
+          e.preventDefault();
+          setOpenCommentId(visibleSpecials[idx + 1].id);
+        }
+      };
+      window.addEventListener("keydown", onKeyDown);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener("keydown", onKeyDown);
+      };
+    }
+
+    setModalVisible(false);
+    const timer = window.setTimeout(() => setRenderedModalSpecial(null), 200);
+    return () => window.clearTimeout(timer);
+  }, [openCommentId, visibleSpecials]);
 
   // Restore user's local vote toggles, auth session, & refresh real clock for expiration guard
   useEffect(() => {
@@ -597,14 +614,49 @@ export function SpecialsOnNow({
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setOpenCommentId(null)}
-                  aria-label="Close special card"
-                  className="shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {(() => {
+                    const idx = visibleSpecials.findIndex((s) => s.id === special.id);
+                    const hasPrev = idx > 0;
+                    const hasNext = idx >= 0 && idx < visibleSpecials.length - 1;
+                    if (idx < 0 || visibleSpecials.length < 2) return null;
+                    return (
+                      <div className="inline-flex items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
+                        <button
+                          type="button"
+                          disabled={!hasPrev}
+                          onClick={() => hasPrev && setOpenCommentId(visibleSpecials[idx - 1].id)}
+                          aria-label="Previous special"
+                          title="Previous special (←)"
+                          className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                        <span className="hidden sm:inline px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                          {idx + 1} / {visibleSpecials.length}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={!hasNext}
+                          onClick={() => hasNext && setOpenCommentId(visibleSpecials[idx + 1].id)}
+                          aria-label="Next special"
+                          title="Next special (→)"
+                          className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    );
+                  })()}
+                  <button
+                    type="button"
+                    onClick={() => setOpenCommentId(null)}
+                    aria-label="Close special card"
+                    className="shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               {/* Body */}

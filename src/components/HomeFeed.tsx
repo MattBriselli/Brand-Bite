@@ -652,8 +652,21 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     [allUnifiedItems, trendingClicks, nowMs, upvoteCounts, trendingComments]
   );
 
+  const syncCardQueryParam = (cardId: string | null) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (cardId) {
+      url.searchParams.set("card", cardId);
+    } else {
+      url.searchParams.delete("card");
+    }
+    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState(window.history.state, "", nextUrl);
+  };
+
   const openArticleModal = (item: UnifiedCardItem) => {
     recordCardClick(item.id, item.brandSlug);
+    syncCardQueryParam(item.id);
     const recency = formatRelativeRecency(
       item.publishedAt,
       nowMs,
@@ -686,6 +699,26 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
       crossoverBrandSlugs: item.crossoverBrandSlugs,
     });
   };
+
+  const closeArticleModal = () => {
+    setActiveModalItem(null);
+    syncCardQueryParam(null);
+  };
+
+  // Restore floating card when returning via browser Back from a standalone Original page (/?card=<id>)
+  const restoredCardRef = useRef<string | null>(null);
+  useEffect(() => {
+    const cardParam = searchParams.get("card");
+    if (!cardParam || restoredCardRef.current === cardParam) return;
+    const found = allUnifiedItems.find(
+      (i) => i.id === cardParam && i.kind !== "sighting"
+    );
+    if (found) {
+      restoredCardRef.current = cardParam;
+      openArticleModal(found);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, allUnifiedItems]);
 
   const handleToggleUpvote = async (itemId: string, fallbackItem?: UnifiedCardItem) => {
     const normalizedId = itemId.toLowerCase();
@@ -2490,36 +2523,62 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
         </>
       )}
 
-      <ArticleActionModal
-        item={activeModalItem}
-        onClose={() => setActiveModalItem(null)}
-        user={googleUser}
-        upvoteCount={
-          activeModalItem
-            ? upvoteCounts[activeModalItem.id.toLowerCase()] || 0
-            : 0
-        }
-        hasUpvoted={
-          activeModalItem
-            ? userUpvotedIds.has(activeModalItem.id.toLowerCase())
-            : false
-        }
-        upvoting={
-          activeModalItem
-            ? upvotingIds.has(activeModalItem.id.toLowerCase())
-            : false
-        }
-        onToggleUpvote={(id) => handleToggleUpvote(id)}
-        onOutboundRead={(modalItem) => {
-          recordCardClick(modalItem.id, modalItem.brandSlug);
-          trackOutboundDispatch({
-            title: modalItem.title,
-            brand: modalItem.brand,
-            sourceName: modalItem.sourceName,
-            url: modalItem.href,
-          });
-        }}
-      />
+      {(() => {
+        const baseNavList = displayItems.filter((i) => i.kind !== "sighting");
+        const navList =
+          activeModalItem && !baseNavList.some((i) => i.id === activeModalItem.id)
+            ? allUnifiedItems.filter((i) => i.kind !== "sighting")
+            : baseNavList;
+        const activeIdx = activeModalItem
+          ? navList.findIndex((i) => i.id === activeModalItem.id)
+          : -1;
+        const hasPrev = activeIdx > 0;
+        const hasNext = activeIdx >= 0 && activeIdx < navList.length - 1;
+
+        return (
+          <ArticleActionModal
+            item={activeModalItem}
+            onClose={closeArticleModal}
+            user={googleUser}
+            upvoteCount={
+              activeModalItem
+                ? upvoteCounts[activeModalItem.id.toLowerCase()] || 0
+                : 0
+            }
+            hasUpvoted={
+              activeModalItem
+                ? userUpvotedIds.has(activeModalItem.id.toLowerCase())
+                : false
+            }
+            upvoting={
+              activeModalItem
+                ? upvotingIds.has(activeModalItem.id.toLowerCase())
+                : false
+            }
+            onToggleUpvote={(id) => handleToggleUpvote(id)}
+            onOutboundRead={(modalItem) => {
+              recordCardClick(modalItem.id, modalItem.brandSlug);
+              trackOutboundDispatch({
+                title: modalItem.title,
+                brand: modalItem.brand,
+                sourceName: modalItem.sourceName,
+                url: modalItem.href,
+              });
+            }}
+            hasPrev={hasPrev}
+            hasNext={hasNext}
+            positionLabel={
+              activeIdx >= 0 ? `${activeIdx + 1} / ${navList.length}` : undefined
+            }
+            onPrev={
+              hasPrev ? () => openArticleModal(navList[activeIdx - 1]) : undefined
+            }
+            onNext={
+              hasNext ? () => openArticleModal(navList[activeIdx + 1]) : undefined
+            }
+          />
+        );
+      })()}
     </div>
   );
 }

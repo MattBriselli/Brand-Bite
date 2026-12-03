@@ -95,8 +95,24 @@ export function BrandDispatchesClient({
     };
   }, []);
 
+  const syncCardParam = (cardId: string | null) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (cardId) {
+      url.searchParams.set("card", cardId);
+    } else {
+      url.searchParams.delete("card");
+    }
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`
+    );
+  };
+
   const openModal = (item: LiveFeedItem) => {
     recordCardClick(item.id, item.brandSlug);
+    syncCardParam(item.id);
     setActiveModalItem({
       id: item.id,
       title: item.title,
@@ -119,6 +135,20 @@ export function BrandDispatchesClient({
       crossoverBrandSlugs: item.crossoverBrandSlugs,
     });
   };
+
+  const closeModal = () => {
+    setActiveModalItem(null);
+    syncCardParam(null);
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const cardParam = new URLSearchParams(window.location.search).get("card");
+    if (!cardParam) return;
+    const found = items.find((i) => i.id === cardParam);
+    if (found) openModal(found);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleToggleUpvote = async (itemId: string, fallbackItem?: LiveFeedItem) => {
     const normalizedId = itemId.toLowerCase();
@@ -350,36 +380,53 @@ export function BrandDispatchesClient({
         })}
       </div>
 
-      <ArticleActionModal
-        item={activeModalItem}
-        onClose={() => setActiveModalItem(null)}
-        user={googleUser}
-        upvoteCount={
-          activeModalItem
-            ? upvoteCounts[activeModalItem.id.toLowerCase()] || 0
-            : 0
-        }
-        hasUpvoted={
-          activeModalItem
-            ? userUpvotedIds.has(activeModalItem.id.toLowerCase())
-            : false
-        }
-        upvoting={
-          activeModalItem
-            ? upvotingIds.has(activeModalItem.id.toLowerCase())
-            : false
-        }
-        onToggleUpvote={(id) => handleToggleUpvote(id)}
-        onOutboundRead={(modalItem) => {
-          recordCardClick(modalItem.id, modalItem.brandSlug);
-          trackOutboundDispatch({
-            title: modalItem.title,
-            brand: modalItem.brand,
-            sourceName: modalItem.sourceName,
-            url: modalItem.href,
-          });
-        }}
-      />
+      {(() => {
+        const activeIdx = activeModalItem
+          ? items.findIndex((i) => i.id === activeModalItem.id)
+          : -1;
+        const hasPrev = activeIdx > 0;
+        const hasNext = activeIdx >= 0 && activeIdx < items.length - 1;
+
+        return (
+          <ArticleActionModal
+            item={activeModalItem}
+            onClose={closeModal}
+            user={googleUser}
+            upvoteCount={
+              activeModalItem
+                ? upvoteCounts[activeModalItem.id.toLowerCase()] || 0
+                : 0
+            }
+            hasUpvoted={
+              activeModalItem
+                ? userUpvotedIds.has(activeModalItem.id.toLowerCase())
+                : false
+            }
+            upvoting={
+              activeModalItem
+                ? upvotingIds.has(activeModalItem.id.toLowerCase())
+                : false
+            }
+            onToggleUpvote={(id) => handleToggleUpvote(id)}
+            onOutboundRead={(modalItem) => {
+              recordCardClick(modalItem.id, modalItem.brandSlug);
+              trackOutboundDispatch({
+                title: modalItem.title,
+                brand: modalItem.brand,
+                sourceName: modalItem.sourceName,
+                url: modalItem.href,
+              });
+            }}
+            hasPrev={hasPrev}
+            hasNext={hasNext}
+            positionLabel={
+              activeIdx >= 0 ? `${activeIdx + 1} / ${items.length}` : undefined
+            }
+            onPrev={hasPrev ? () => openModal(items[activeIdx - 1]) : undefined}
+            onNext={hasNext ? () => openModal(items[activeIdx + 1]) : undefined}
+          />
+        );
+      })()}
     </>
   );
 }
