@@ -235,7 +235,6 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
         }>;
 
         const hasTypeParam = Boolean(searchParams.get("type"));
-        const hasBrandParam = Boolean(searchParams.get("brand"));
         const hasModeParam = Boolean(searchParams.get("mode"));
         const hasCrossoverParam = Boolean(searchParams.get("crossover"));
 
@@ -278,13 +277,6 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
             CATEGORIES.includes(saved.selectedCategory as Article["category"]))
         ) {
           setSelectedCategory(saved.selectedCategory);
-        }
-        if (
-          !hasBrandParam &&
-          typeof saved.selectedBrandSlug === "string" &&
-          saved.selectedBrandSlug
-        ) {
-          setSelectedBrandSlug(saved.selectedBrandSlug);
         }
         const savedSurfaceSort = liveOnly ? saved.liveSortBy : saved.homeSortBy;
         if (
@@ -335,11 +327,11 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
         onlyCrossovers,
         timeRange,
         selectedCategory,
-        selectedBrandSlug,
         viewDensity,
         selectedLetter,
       };
       delete nextPayload.sortBy;
+      delete nextPayload.selectedBrandSlug;
 
       const sortKey = liveOnly ? "liveSortBy" : "homeSortBy";
       if (hasCustomSort) {
@@ -362,7 +354,6 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     onlyCrossovers,
     timeRange,
     selectedCategory,
-    selectedBrandSlug,
     sortBy,
     hasCustomSort,
     viewDensity,
@@ -525,6 +516,8 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
 
     if (brandParam) {
       setSelectedBrandSlug(brandParam);
+    } else if (isSubsequentNav) {
+      setSelectedBrandSlug("all");
     }
 
     if (modeParam === "wire" || modeParam === "editorial" || modeParam === "unified") {
@@ -1320,6 +1313,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                   clearFilterQueryParams();
                   setFeedMode("unified");
                   setSelectedType("All");
+                  setSelectedBrandSlug("all");
                   if (selectedSourceId === "brandbite-editorial") {
                     setSelectedSourceId("all");
                   }
@@ -1339,6 +1333,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                   clearFilterQueryParams();
                   setFeedMode("editorial");
                   setSelectedType("All");
+                  setSelectedBrandSlug("all");
                   setSelectedSourceId("all");
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
