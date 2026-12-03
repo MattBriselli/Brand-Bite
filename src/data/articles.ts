@@ -1750,6 +1750,44 @@ export const BRANDS: BrandInfo[] = [
 // Original BrandBite editorial dispatches & first-hand taste tests.
 // Never add fabricated taste-test scores; roundups omit `review` until tasted in person.
 export const ARTICLES: Article[] = [
+  {
+    id: "orig-cinnamon-toast-crunch-big-squares-2026-12-02",
+    slug: "cinnamon-toast-crunch-big-squares-snack-pouch-2026",
+    title:
+      "Cinnamon Toast Crunch Is Tripling the Size of Its Squares — and Ditching the Cereal Box",
+    subtitle:
+      "General Mills is turning the cult-favorite cereal into handheld Big Squares in resealable snack pouches, launching in Original and S'mores in January 2027.",
+    type: "News",
+    brand: "Cinnamon Toast Crunch",
+    brandSlug: "cinnamon-toast-crunch",
+    category: "Breakfast & Diners",
+    publishedAt: "2026-12-02",
+    publishedDateFormatted: "Dec 2, 2026",
+    author: "BrandBite Desk",
+    image:
+      "https://www.foodbeast.com/wp-content/uploads/2026/12/epub_CinnamonToastCrunch_BigSquares_900_q72_webp_jpg.jpg",
+    imageAlt:
+      "Cinnamon Toast Crunch Big Squares resealable snack pouches in Original and S'mores flavors",
+    excerpt:
+      "Dry-handful cereal snackers, your moment has arrived. General Mills is supersizing Cinnamon Toast Crunch to 3x the original size and moving it into resealable snack pouches in two launch flavors.",
+    tags: [
+      "cinnamon-toast-crunch",
+      "general-mills",
+      "big-squares",
+      "snacks",
+      "cereal",
+      "smores",
+      "grocery",
+    ],
+    isFeatured: true,
+    body: [
+      "If you have ever treated a dry handful of Cinnamon Toast Crunch straight from the box as a legitimate afternoon snack, General Mills just made it official. The company is moving one of its biggest cereal icons straight into the snack aisle with **Cinnamon Toast Crunch Big Squares** — supersized squares that are roughly **three times the size** of the original pieces, packed inside a resealable pouch instead of a cardboard box.",
+      "**Two flavors at launch:** Big Squares are debuting in **Original** (heavily dusted with the brand's signature real-cinnamon CINNADUST) and **S'mores** (layering campfire chocolate and marshmallow notes onto that crispy cinnamon-sugar base). Because each piece is built to be picked up like a chip or cracker, there is no bowl, spoon, or milk required — though nobody is stopping you from pouring a pouch into cold milk anyway.",
+      "**Why General Mills is supersizing it now:** According to [General Mills](https://www.generalmills.com/), **1 in 5 households** already eat Cinnamon Toast Crunch outside of breakfast. \"Everyone loves snacking on Cinnamon Toast Crunch. Fans can't get enough of it, and even our cereal squares are so delicious that they can't resist eating each other. So naturally, we decided to make them three times bigger,\" said Megan Brooks, Business Unit Director for Cinnamon Toast Crunch at General Mills. As [Food Dive](https://www.fooddive.com/news/cinnamon-toast-crunch-snack-cereal-general-mills/875900/) noted, traditional boxed cereal sales have softened across grocery aisles while portable daytime snacks keep surging — making a dedicated grab-and-go format a natural next step for a brand that has already spun CINNADUST into seasoning shakers, creamers, and bakery collabs.",
+      "**Price, bag sizes & when to look for them:** Big Squares are scheduled to roll out nationwide in **January 2027** at [Walmart](https://www.walmart.com/), [Target](https://www.target.com/), and select convenience stores. Look for **5.25 oz resealable snack pouches** (with smaller convenience-store grab bags around 2.65 oz also reported), with retail pricing expected around **$3.29** depending on store and format. You can keep an eye on the brand's full lineup on the [official Cinnamon Toast Crunch site](https://www.cinnamontoastcrunch.com/), alongside early coverage from [Foodbeast](https://www.foodbeast.com/news/cinnamon-toast-crunch-big-squares/) and [Sporked](https://sporked.com/article/cinnamon-toast-crunch-is-about-to-be-bigger-than-ever-literally/).",
+      "Which pouch are you grabbing first once these hit shelves in January — classic Original or S'mores? And be honest: are you strictly a dry-handful snacker, or are you still pouring giant squares into a bowl of milk? Drop your take in the comments below.",
+    ],
+  },
   ...(autoOriginalsJson as Article[]),
   {
     id: "roundup-black-friday-2026-deals",
