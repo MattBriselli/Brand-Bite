@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   X,
@@ -327,12 +328,14 @@ export function ArticleActionModal({
     showCopyToast("Article link copied!");
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="article-modal-title"
-      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-lg p-0 sm:p-6 transition-opacity duration-200 ease-out ${
+      className={`fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-lg p-0 sm:p-6 transition-opacity duration-200 ease-out ${
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={(e) => {
@@ -344,7 +347,7 @@ export function ArticleActionModal({
         <div
           aria-hidden="true"
           style={{ opacity: Math.min(1, 0.35 + swipeProgress * 0.65) }}
-          className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[60] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+          className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
             swipeDirection === "prev" ? "left-3" : "right-3"
           } ${
             swipeReady
@@ -371,7 +374,7 @@ export function ArticleActionModal({
         <div
           aria-hidden="true"
           style={{ opacity: Math.min(1, 0.35 + dismissProgress * 0.65) }}
-          className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+          className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
             dismissReady
               ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
               : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
@@ -528,14 +531,14 @@ export function ArticleActionModal({
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-5">
+        <div className="p-4 sm:p-6 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-5">
           {activeItem.image && !imgFailed && (
-            <div className="w-full max-h-60 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+            <div className="w-full max-h-64 sm:max-h-[300px] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
               <img
                 src={activeItem.image}
                 alt={activeItem.imageAlt}
                 onError={() => setImgFailed(true)}
-                className="w-full h-full max-h-60 object-cover"
+                className="w-full h-full max-h-64 sm:max-h-[300px] object-cover"
               />
             </div>
           )}
@@ -651,7 +654,7 @@ export function ArticleActionModal({
                 disabled={upvoting}
                 aria-pressed={hasUpvoted}
                 onClick={handleUpvoteClick}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer disabled:opacity-60 ${
+                className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-4 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer disabled:opacity-60 ${
                   hasUpvoted
                     ? "bg-[var(--accent-brand)] text-white shadow-xs"
                     : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
@@ -676,7 +679,7 @@ export function ArticleActionModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => onOutboundRead(activeItem)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 py-2.5 text-xs sm:text-sm font-bold transition-opacity"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 text-xs sm:text-sm font-bold transition-opacity"
                 >
                   Read at {activeItem.sourceName}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -684,7 +687,7 @@ export function ArticleActionModal({
               ) : (
                 <Link
                   href={activeItem.href}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 py-2.5 text-xs sm:text-sm font-bold transition-opacity"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 text-xs sm:text-sm font-bold transition-opacity"
                 >
                   {hasFullEditorialBody
                     ? "Open Standalone Page"
@@ -696,7 +699,7 @@ export function ArticleActionModal({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3.5 text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
                 Copy Link
@@ -715,6 +718,12 @@ export function ArticleActionModal({
             <ArticleComments articleSlug={discussionSlug} compact />
           </div>
         </div>
+
+        {/* Soft bottom scroll fade so long articles don't hard-clip mid-line at the card edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none sticky bottom-0 -mt-10 h-10 w-full bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/75 to-transparent"
+        />
       </div>
 
         {/* Desktop Right Floating Next Button (generous 80x176px hit zone so near-misses never dismiss) */}
@@ -743,6 +752,7 @@ export function ArticleActionModal({
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

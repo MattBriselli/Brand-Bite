@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   Flame,
@@ -629,19 +630,19 @@ export function SpecialsOnNow({
       </div>
 
       {/* Smooth Floating Special Card Modal over blurred page background */}
-      {renderedModalSpecial && (() => {
+      {renderedModalSpecial && typeof document !== "undefined" && (() => {
         const special = renderedModalSpecial;
         const itemCounts = counts[special.id] || { tried: 0, want: 0 };
         const triedActive = Boolean(userVotes[special.id]?.tried);
         const wantActive = Boolean(userVotes[special.id]?.want);
         const freshDispatch = latestFreshByBrand.get(special.brandSlug);
 
-        return (
+        return createPortal(
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby={`special-modal-${special.id}`}
-            className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-lg p-0 sm:p-6 transition-opacity duration-200 ease-out ${
+            className={`fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-lg p-0 sm:p-6 transition-opacity duration-200 ease-out ${
               modalVisible ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
             onClick={(e) => {
@@ -652,7 +653,7 @@ export function SpecialsOnNow({
               <div
                 aria-hidden="true"
                 style={{ opacity: Math.min(1, 0.35 + specialSwipeProgress * 0.65) }}
-                className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[60] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+                className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
                   specialSwipeDir === "prev" ? "left-3" : "right-3"
                 } ${
                   specialSwipeReady
@@ -690,7 +691,7 @@ export function SpecialsOnNow({
               <div
                 aria-hidden="true"
                 style={{ opacity: Math.min(1, 0.35 + specialDismissProgress * 0.65) }}
-                className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+                className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
                   specialDismissReady
                     ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
                     : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
@@ -840,13 +841,13 @@ export function SpecialsOnNow({
               </div>
 
               {/* Body */}
-              <div className="p-4 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4">
+              <div className="p-4 sm:p-6 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-4">
                 {special.image && !brokenImages.has(special.id) && (
-                  <div className="w-full max-h-56 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+                  <div className="w-full max-h-64 sm:max-h-72 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
                     <img
                       src={special.image}
                       alt={`${special.brand} — ${special.headline}`}
-                      className="w-full h-full max-h-56 object-cover"
+                      className="w-full h-full max-h-64 sm:max-h-72 object-cover"
                     />
                   </div>
                 )}
@@ -961,6 +962,12 @@ export function SpecialsOnNow({
                   <ArticleComments articleSlug={`special-${special.id}`} compact />
                 </div>
               </div>
+
+              {/* Soft bottom scroll fade */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none sticky bottom-0 -mt-10 h-10 w-full bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/75 to-transparent"
+              />
             </div>
 
               {/* Desktop Right Floating Next Button (generous 80x176px hit zone) */}
@@ -991,7 +998,8 @@ export function SpecialsOnNow({
                 </button>
               )}
             </div>
-          </div>
+          </div>,
+          document.body
         );
       })()}
     </section>
