@@ -8,28 +8,39 @@ interface UseCardSwipeOptions {
   hasNext: boolean;
   onPrev?: () => void;
   onNext?: () => void;
+  onDismiss?: () => void;
+  scrollRef?: React.RefObject<HTMLElement | null>;
 }
 
 const EDGE_GUARD_PX = 36; // Leave browser left/right edge zones untouched for native Back/Forward nav
 const LOCK_THRESHOLD_PX = 14; // Movement before locking axis
 const HORIZONTAL_RATIO = 1.6; // Require clearly horizontal drag so vertical scrolling is never hijacked
-const COMMIT_DISTANCE_PX = 85; // Deliberate swipe distance
-const FLICK_DISTANCE_PX = 55; // Shorter distance allowed for a quick deliberate flick
+const DISMISS_RATIO = 1.4; // Require clearly downward pull when at top of card
+const COMMIT_DISTANCE_PX = 85; // Deliberate horizontal swipe distance
+const FLICK_DISTANCE_PX = 55; // Shorter distance allowed for a quick deliberate horizontal flick
 const FLICK_MAX_MS = 280;
+const DISMISS_DISTANCE_PX = 100; // Deliberate pull-down distance to dismiss
+const DISMISS_FLICK_PX = 68; // Quick downward flick threshold
+const DISMISS_FLICK_MAX_MS = 260;
 
 export function useCardSwipe({
   hasPrev,
   hasNext,
   onPrev,
   onNext,
+  onDismiss,
+  scrollRef,
 }: UseCardSwipeOptions) {
   const [dragOffsetX, setDragOffsetX] = useState(0);
+  const [dragOffsetY, setDragOffsetY] = useState(0);
   const [rawDx, setRawDx] = useState(0);
+  const [rawDy, setRawDy] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   const stateRef = useRef<{
     active: boolean;
-    axis: "none" | "horizontal" | "vertical";
+    axis: "none" | "horizontal" | "dismiss" | "scroll";
+    startedAtTop: boolean;
     startX: number;
     startY: number;
     startTime: number;
@@ -38,6 +49,7 @@ export function useCardSwipe({
   }>({
     active: false,
     axis: "none",
+    startedAtTop: false,
     startX: 0,
     startY: 0,
     startTime: 0,
@@ -50,7 +62,9 @@ export function useCardSwipe({
     stateRef.current.axis = "none";
     setIsDragging(false);
     setDragOffsetX(0);
+    setDragOffsetY(0);
     setRawDx(0);
+    setRawDy(0);
   };
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -69,9 +83,11 @@ export function useCardSwipe({
       return;
     }
 
+    const currentScrollTop = scrollRef?.current?.scrollTop ?? 0;
     stateRef.current = {
       active: true,
       axis: "none",
+      startedAtTop: currentScrollTop <= 2,
       startX: touch.clientX,
       startY: touch.clientY,
       startTime: Date.now(),
@@ -97,9 +113,18 @@ export function useCardSwipe({
       if (Math.abs(dx) > Math.abs(dy) * HORIZONTAL_RATIO) {
         s.axis = "horizontal";
         setIsDragging(true);
+      } else if (
+        onDismiss &&
+        s.startedAtTop &&
+        dy > 0 &&
+        dy > Math.abs(dx) * DISMISS_RATIO &&
+        (scrollRef?.current?.scrollTop ?? 0) <= 2
+      ) {
+        s.axis = "dismiss";
+        setIsDragging(true);
       } else {
-        // Vertical scroll won — ignore the rest of this touch
-        s.axis = "vertical";
+        // Normal vertical scroll — ignore the rest of this touch
+        s.axis = "scroll";
         s.active = false;
         return;
       }
@@ -111,6 +136,10 @@ export function useCardSwipe({
       const clamped = Math.max(-68, Math.min(68, dx * resistance));
       setRawDx(dx);
       setDragOffsetX(clamped);
+    } else if (s.axis === "dismiss") {
+      const clampedY = Math.max(0, Math.min(115, dy * 0.48));
+      setRawDy(Math.max(0, dy));
+      setDragOffsetY(clampedY);
     }
   };
 
@@ -122,19 +151,26 @@ export function useCardSwipe({
     const elapsed = Date.now() - startTime;
     reset();
 
-    if (axis !== "horizontal") return;
-    if (Math.abs(lastDx) <= Math.abs(lastDy) * HORIZONTAL_RATIO) return;
+    if (axis === "horizontal") {
+      if (Math.abs(lastDx) <= Math.abs(lastDy) * HORIZONTAL_RATIO) return;
+      const isDeliberate =
+        Math.abs(lastDx) >= COMMIT_DISTANCE_PX ||
+        (Math.abs(lastDx) >= FLICK_DISTANCE_PX && elapsed <= FLICK_MAX_MS);
+      if (!isDeliberate) return;
 
-    const isDeliberate =
-      Math.abs(lastDx) >= COMMIT_DISTANCE_PX ||
-      (Math.abs(lastDx) >= FLICK_DISTANCE_PX && elapsed <= FLICK_MAX_MS);
-
-    if (!isDeliberate) return;
-
-    if (lastDx > 0 && hasPrev && onPrev) {
-      onPrev();
-    } else if (lastDx < 0 && hasNext && onNext) {
-      onNext();
+      if (lastDx > 0 && hasPrev && onPrev) {
+        onPrev();
+      } else if (lastDx < 0 && hasNext && onNext) {
+        onNext();
+      }
+    } else if (axis === "dismiss" && onDismiss) {
+      if (lastDy <= 0 || lastDy <= Math.abs(lastDx) * DISMISS_RATIO) return;
+      const isDeliberate =
+        lastDy >= DISMISS_DISTANCE_PX ||
+        (lastDy >= DISMISS_FLICK_PX && elapsed <= DISMISS_FLICK_MAX_MS);
+      if (isDeliberate) {
+        onDismiss();
+      }
     }
   };
 
@@ -150,6 +186,10 @@ export function useCardSwipe({
     ((swipeDirection === "prev" && hasPrev) ||
       (swipeDirection === "next" && hasNext));
 
+  const isPullingToDismiss = isDragging && rawDy > 14;
+  const dismissProgress = Math.min(1, rawDy / DISMISS_DISTANCE_PX);
+  const dismissReady = dismissProgress >= 1;
+
   return {
     swipeHandlers: {
       onTouchStart,
@@ -158,9 +198,13 @@ export function useCardSwipe({
       onTouchCancel,
     },
     dragOffsetX,
+    dragOffsetY,
     isDragging,
     swipeDirection,
     swipeProgress,
     swipeReady,
+    isPullingToDismiss,
+    dismissProgress,
+    dismissReady,
   };
 }

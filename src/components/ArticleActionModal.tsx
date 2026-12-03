@@ -15,6 +15,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ArticleComments } from "@/components/ArticleComments";
@@ -156,15 +157,21 @@ export function ArticleActionModal({
   const {
     swipeHandlers,
     dragOffsetX,
+    dragOffsetY,
     isDragging,
     swipeDirection,
     swipeProgress,
     swipeReady,
+    isPullingToDismiss,
+    dismissProgress,
+    dismissReady,
   } = useCardSwipe({
     hasPrev,
     hasNext,
     onPrev,
     onNext,
+    onDismiss: onClose,
+    scrollRef,
   });
 
   // Smoothly mount/animate in and animate out before unmounting
@@ -332,6 +339,22 @@ export function ArticleActionModal({
         </div>
       )}
 
+      {/* Live visual pull-down-to-dismiss pill toast */}
+      {isPullingToDismiss && (
+        <div
+          aria-hidden="true"
+          style={{ opacity: Math.min(1, 0.35 + dismissProgress * 0.65) }}
+          className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+            dismissReady
+              ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
+              : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+          }`}
+        >
+          <ChevronDown className="w-4 h-4 shrink-0" />
+          <span>{dismissReady ? "Release to dismiss" : "Pull to dismiss"}</span>
+        </div>
+      )}
+
       <div
         ref={scrollRef}
         {...swipeHandlers}
@@ -341,13 +364,18 @@ export function ArticleActionModal({
                 transform: `translateX(${dragOffsetX}px) rotate(${(dragOffsetX * 0.025).toFixed(2)}deg)`,
                 opacity: Math.max(0.82, 1 - swipeProgress * 0.16),
               }
+            : dragOffsetY > 0
+            ? {
+                transform: `translateY(${dragOffsetY}px) scale(${(1 - dismissProgress * 0.04).toFixed(3)})`,
+                opacity: Math.max(0.75, 1 - dismissProgress * 0.22),
+              }
             : undefined
         }
         className={`w-full ${
           hasFullEditorialBody
             ? "sm:max-w-2xl max-h-[90dvh] sm:max-h-[88dvh]"
             : "sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh]"
-        } overflow-y-auto overscroll-x-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
+        } overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
           isDragging ? "transition-none" : "transition-all duration-200 ease-out"
         } ${
           isVisible

@@ -13,6 +13,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
 } from "lucide-react";
 import { WEEKLY_SPECIALS, type RotationCadence, type WeeklySpecial } from "@/data/weekly-specials";
 import { ArticleComments } from "@/components/ArticleComments";
@@ -83,6 +84,7 @@ export function SpecialsOnNow({
   const [modalVisible, setModalVisible] = useState(false);
   const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
+  const modalScrollRef = useRef<HTMLDivElement | null>(null);
 
   const [nowMs, setNowMs] = useState<number>(() => {
     const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
@@ -124,10 +126,14 @@ export function SpecialsOnNow({
   const {
     swipeHandlers: specialSwipeHandlers,
     dragOffsetX: specialDragOffsetX,
+    dragOffsetY: specialDragOffsetY,
     isDragging: specialIsDragging,
     swipeDirection: specialSwipeDir,
     swipeProgress: specialSwipeProgress,
     swipeReady: specialSwipeReady,
+    isPullingToDismiss: specialPullingDismiss,
+    dismissProgress: specialDismissProgress,
+    dismissReady: specialDismissReady,
   } = useCardSwipe({
     hasPrev: modalHasPrev,
     hasNext: modalHasNext,
@@ -137,6 +143,8 @@ export function SpecialsOnNow({
     onNext: modalHasNext
       ? () => setOpenCommentId(visibleSpecials[activeModalIdx + 1].id)
       : undefined,
+    onDismiss: () => setOpenCommentId(null),
+    scrollRef: modalScrollRef,
   });
 
   // Smoothly animate floating special card modal in & out, lock scroll, and handle Escape + ArrowLeft/ArrowRight
@@ -147,6 +155,9 @@ export function SpecialsOnNow({
 
     if (active) {
       setRenderedModalSpecial(active);
+      if (modalScrollRef.current) {
+        modalScrollRef.current.scrollTop = 0;
+      }
       const raf = window.requestAnimationFrame(() => setModalVisible(true));
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
@@ -649,7 +660,25 @@ export function SpecialsOnNow({
               </div>
             )}
 
+            {specialPullingDismiss && (
+              <div
+                aria-hidden="true"
+                style={{ opacity: Math.min(1, 0.35 + specialDismissProgress * 0.65) }}
+                className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+                  specialDismissReady
+                    ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
+                    : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+                }`}
+              >
+                <ChevronDown className="w-4 h-4 shrink-0" />
+                <span>
+                  {specialDismissReady ? "Release to dismiss" : "Pull to dismiss"}
+                </span>
+              </div>
+            )}
+
             <div
+              ref={modalScrollRef}
               {...specialSwipeHandlers}
               style={
                 specialDragOffsetX !== 0
@@ -657,9 +686,14 @@ export function SpecialsOnNow({
                       transform: `translateX(${specialDragOffsetX}px) rotate(${(specialDragOffsetX * 0.025).toFixed(2)}deg)`,
                       opacity: Math.max(0.82, 1 - specialSwipeProgress * 0.16),
                     }
+                  : specialDragOffsetY > 0
+                  ? {
+                      transform: `translateY(${specialDragOffsetY}px) scale(${(1 - specialDismissProgress * 0.04).toFixed(3)})`,
+                      opacity: Math.max(0.75, 1 - specialDismissProgress * 0.22),
+                    }
                   : undefined
               }
-              className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto overscroll-x-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
+              className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
                 specialIsDragging
                   ? "transition-none"
                   : "transition-all duration-200 ease-out"
