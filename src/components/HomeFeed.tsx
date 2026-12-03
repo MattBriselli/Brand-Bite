@@ -1141,93 +1141,6 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
               <PollCard poll={weeklyPoll} compact showAllPollsLink />
             ) : null;
           })()}
-
-          {/* Trending Now Strip: Cross-Source Buzz + Live Reader Clicks */}
-          {topTrendingItems.length > 0 && (
-            <section
-              aria-labelledby="trending-now-heading"
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-3.5 shadow-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
-                    <TrendingUp className="w-4 h-4" aria-hidden="true" />
-                    <span id="trending-now-heading">Trending Now</span>
-                  </span>
-                  <span className="text-xs text-[var(--text-secondary)]">
-                    Likes, comments, clicks &amp; multi-source buzz
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    applyUserSort("trending");
-                    trackFeedFilterSelect({ filterKind: "sort", filterValue: "trending" });
-                    document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="text-xs font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  Sort feed by Trending
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {topTrendingItems.map(({ item, metrics }) => {
-                  const recency = formatRelativeRecency(
-                    item.publishedAt,
-                    nowMs,
-                    item.publishedFormatted
-                  );
-                  return (
-                    <button
-                      key={`trend-${item.id}`}
-                      type="button"
-                      onClick={() => openArticleModal(item)}
-                      className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] p-3 flex flex-col justify-between transition-colors cursor-pointer"
-                    >
-                      <div className="space-y-2 w-full">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <BrandLogo
-                              slug={item.brandSlug}
-                              name={item.brand}
-                              size="sm"
-                            />
-                            <span className="text-xs font-extrabold text-[var(--text-primary)] truncate">
-                              {item.brand}
-                            </span>
-                          </div>
-                          <span className="shrink-0 rounded-full bg-[#c2410c]/12 px-2 py-0.5 text-[10px] font-extrabold text-[var(--accent-brand)] whitespace-nowrap">
-                            {metrics.reasonLabel}
-                          </span>
-                        </div>
-                        <p className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug">
-                          {item.isCrossover && (
-                            <span className="inline-flex items-center gap-0.5 mr-1.5 align-middle rounded bg-gradient-to-r from-fuchsia-600 to-violet-600 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
-                              <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
-                              Crossover
-                            </span>
-                          )}
-                          {item.title}
-                        </p>
-                      </div>
-                      <div className="pt-2 mt-2 w-full border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px] text-[var(--text-secondary)]">
-                        <span className="truncate font-medium">{item.sourceName}</span>
-                        <span className="inline-flex items-center gap-1 shrink-0 font-semibold">
-                          <time dateTime={item.publishedAt}>{recency.short}</time>
-                          <MessageSquare className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
-                          {metrics.comments > 0 && (
-                            <span className="text-[var(--text-primary)]">{metrics.comments}</span>
-                          )}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-          )}
         </>
       )}
 
@@ -1438,6 +1351,93 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
             </div>
           </div>
         </div>
+
+        {/* Trending Now Strip: Cross-Source Buzz + Live Reader Clicks (Live page only) */}
+        {liveOnly && topTrendingItems.length > 0 && (
+          <section
+            aria-labelledby="trending-now-heading"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-3.5 shadow-xs"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                  <TrendingUp className="w-4 h-4" aria-hidden="true" />
+                  <span id="trending-now-heading">Trending Now</span>
+                </span>
+                <span className="text-xs text-[var(--text-secondary)]">
+                  Likes, comments, clicks &amp; multi-source buzz
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  applyUserSort("trending");
+                  trackFeedFilterSelect({ filterKind: "sort", filterValue: "trending" });
+                  document.getElementById("feed-search")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="text-xs font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              >
+                Sort feed by Trending
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {topTrendingItems.map(({ item, metrics }) => {
+                const recency = formatRelativeRecency(
+                  item.publishedAt,
+                  nowMs,
+                  item.publishedFormatted
+                );
+                return (
+                  <button
+                    key={`trend-${item.id}`}
+                    type="button"
+                    onClick={() => openArticleModal(item)}
+                    className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] p-3 flex flex-col justify-between transition-colors cursor-pointer"
+                  >
+                    <div className="space-y-2 w-full">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <BrandLogo
+                            slug={item.brandSlug}
+                            name={item.brand}
+                            size="sm"
+                          />
+                          <span className="text-xs font-extrabold text-[var(--text-primary)] truncate">
+                            {item.brand}
+                          </span>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-[#c2410c]/12 px-2 py-0.5 text-[10px] font-extrabold text-[var(--accent-brand)] whitespace-nowrap">
+                          {metrics.reasonLabel}
+                        </span>
+                      </div>
+                      <p className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug">
+                        {item.isCrossover && (
+                          <span className="inline-flex items-center gap-0.5 mr-1.5 align-middle rounded bg-gradient-to-r from-fuchsia-600 to-violet-600 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+                            <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
+                            Crossover
+                          </span>
+                        )}
+                        {item.title}
+                      </p>
+                    </div>
+                    <div className="pt-2 mt-2 w-full border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px] text-[var(--text-secondary)]">
+                      <span className="truncate font-medium">{item.sourceName}</span>
+                      <span className="inline-flex items-center gap-1 shrink-0 font-semibold">
+                        <time dateTime={item.publishedAt}>{recency.short}</time>
+                        <MessageSquare className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
+                        {metrics.comments > 0 && (
+                          <span className="text-[var(--text-primary)]">{metrics.comments}</span>
+                        )}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <search className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 sm:p-5 shadow-xs space-y-3 sm:space-y-4">
           <form
