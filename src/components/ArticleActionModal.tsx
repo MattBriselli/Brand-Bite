@@ -61,10 +61,24 @@ export function ArticleActionModal({
   onToggleUpvote,
   onOutboundRead,
 }: ArticleActionModalProps) {
+  const [renderedItem, setRenderedItem] = useState<ArticleModalItem | null>(item);
+  const [isVisible, setIsVisible] = useState(false);
   const [liveSubtitle, setLiveSubtitle] = useState<string | null>(null);
   const [loadingSubtitle, setLoadingSubtitle] = useState(false);
   const [authHint, setAuthHint] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
+
+  // Smoothly mount/animate in and animate out before unmounting
+  useEffect(() => {
+    if (item) {
+      setRenderedItem(item);
+      const raf = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
+    setIsVisible(false);
+    const timer = window.setTimeout(() => setRenderedItem(null), 200);
+    return () => window.clearTimeout(timer);
+  }, [item]);
 
   // Close on Escape and lock body scroll while open
   useEffect(() => {
@@ -119,23 +133,24 @@ export function ArticleActionModal({
     };
   }, [item]);
 
-  if (!item) return null;
+  if (!renderedItem) return null;
+  const activeItem = renderedItem;
 
-  const discussionSlug = item.editorialSlug || toDiscussionSlug(item.id);
-  const displayedSubtitle = liveSubtitle || item.excerpt;
+  const discussionSlug = activeItem.editorialSlug || toDiscussionSlug(activeItem.id);
+  const displayedSubtitle = liveSubtitle || activeItem.excerpt;
 
   const handleUpvoteClick = () => {
     if (!user) {
       setAuthHint(true);
       return;
     }
-    onToggleUpvote(item.id);
+    onToggleUpvote(activeItem.id);
   };
 
   const handleCopyLink = async () => {
-    const shareUrl = item.isExternal
-      ? item.href
-      : `${window.location.origin}${item.href}`;
+    const shareUrl = activeItem.isExternal
+      ? activeItem.href
+      : `${window.location.origin}${activeItem.href}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {
@@ -149,25 +164,33 @@ export function ArticleActionModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="article-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-[2px] p-0 sm:p-4"
+      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/30 backdrop-blur-md p-0 sm:p-6 transition-opacity duration-200 ease-out ${
+        isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+      <div
+        className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] transition-all duration-200 ease-out ${
+          isVisible
+            ? "opacity-100 scale-100 translate-y-0"
+            : "opacity-0 scale-95 translate-y-3"
+        }`}
+      >
         {/* Sticky modal header */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-4 sm:px-6 py-3.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <BrandLogo slug={item.brandSlug} name={item.brand} size="sm" />
+            <BrandLogo slug={activeItem.brandSlug} name={activeItem.brand} size="sm" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-xs font-extrabold text-[var(--text-primary)] truncate">
-                  {item.brand}
+                  {activeItem.brand}
                 </span>
                 <span className="px-1.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
-                  {item.type}
+                  {activeItem.type}
                 </span>
-                {item.isCrossover && (
+                {activeItem.isCrossover && (
                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider text-[10px] bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-xs">
                     <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
                     Crossover
@@ -175,13 +198,13 @@ export function ArticleActionModal({
                 )}
                 <span
                   className="px-1.5 py-0.5 rounded text-[10px] font-bold text-white"
-                  style={{ backgroundColor: item.sourceBadgeColor }}
+                  style={{ backgroundColor: activeItem.sourceBadgeColor }}
                 >
-                  {item.sourceName}
+                  {activeItem.sourceName}
                 </span>
               </div>
               <p className="text-[11px] text-[var(--text-secondary)]">
-                {item.recencyLabel} • {item.publishedFormatted}
+                {activeItem.recencyLabel} • {activeItem.publishedFormatted}
               </p>
             </div>
           </div>
@@ -198,27 +221,27 @@ export function ArticleActionModal({
 
         {/* Body */}
         <div className="p-4 sm:p-6 space-y-5">
-          {item.image && !imgFailed && (
-            <div className="w-full max-h-64 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+          {activeItem.image && !imgFailed && (
+            <div className="w-full max-h-60 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
               <img
-                src={item.image}
-                alt={item.imageAlt}
+                src={activeItem.image}
+                alt={activeItem.imageAlt}
                 onError={() => setImgFailed(true)}
-                className="w-full h-full max-h-64 object-cover"
+                className="w-full h-full max-h-60 object-cover"
               />
             </div>
           )}
 
           <div className="space-y-2.5">
-            {item.isCrossover && (
+            {activeItem.isCrossover && (
               <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-3 py-1 text-xs font-extrabold text-fuchsia-700 dark:text-fuchsia-300">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Brand Crossover</span>
-                {item.crossoverBrands && item.crossoverBrands.length >= 2 && (
+                {activeItem.crossoverBrands && activeItem.crossoverBrands.length >= 2 && (
                   <span className="inline-flex flex-wrap items-center gap-1 font-bold text-[var(--text-primary)]">
                     <span>•</span>
-                    {item.crossoverBrands.map((brandName, idx) => {
-                      const slug = item.crossoverBrandSlugs?.[idx];
+                    {activeItem.crossoverBrands.map((brandName, idx) => {
+                      const slug = activeItem.crossoverBrandSlugs?.[idx];
                       return (
                         <React.Fragment key={`${brandName}-${idx}`}>
                           {idx > 0 && <span className="text-fuchsia-600 dark:text-fuchsia-400">×</span>}
@@ -244,7 +267,7 @@ export function ArticleActionModal({
               id="article-modal-title"
               className="text-xl sm:text-2xl font-black text-[var(--text-primary)] leading-snug"
             >
-              {item.title}
+              {activeItem.title}
             </h2>
 
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3.5 sm:p-4 space-y-1.5">
@@ -262,7 +285,7 @@ export function ArticleActionModal({
               {liveSubtitle && (
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]/80 inline-flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
-                  Summary from {item.sourceName}
+                  Summary from {activeItem.sourceName}
                 </p>
               )}
             </div>
@@ -295,20 +318,20 @@ export function ArticleActionModal({
                 </span>
               </button>
 
-              {item.isExternal ? (
+              {activeItem.isExternal ? (
                 <a
-                  href={item.href}
+                  href={activeItem.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => onOutboundRead(item)}
+                  onClick={() => onOutboundRead(activeItem)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 py-2.5 text-xs sm:text-sm font-bold transition-opacity"
                 >
-                  Read at {item.sourceName}
+                  Read at {activeItem.sourceName}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               ) : (
                 <Link
-                  href={item.href}
+                  href={activeItem.href}
                   onClick={onClose}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 py-2.5 text-xs sm:text-sm font-bold transition-opacity"
                 >

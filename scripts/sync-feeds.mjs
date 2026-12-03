@@ -905,8 +905,8 @@ function parseBloggerJson(data, source) {
     const tags = isCrossover ? [...baseTags, "Brand Crossover"] : baseTags;
 
     let thumb = entry?.media$thumbnail?.url || extractFirstImage(rawHtml);
-    if (thumb && thumb.includes("/s72-c/")) {
-      thumb = thumb.replace("/s72-c/", "/w800-h500-p-k-no-nu/");
+    if (thumb && /\/s72(?:-[^/]+)?\//.test(thumb)) {
+      thumb = thumb.replace(/\/s72(?:-[^/]+)?\//, "/w800-h500-p-k-no-nu/");
     }
 
     items.push({

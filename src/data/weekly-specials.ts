@@ -41,7 +41,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     linkKind: "menu",
     accentColor: "#ec4899",
     image:
-      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpMR7j4fsC7ESc8FX_8_tpX7PkD_dQc2pxRj_oFtwnlFuh_XFSsDicOngO1ZPEoT4VCYD2wC82NFnqtPFAedq2CAxqMGtXguOgO3O4fZP7Xl-Vud84TprdaX5LB3nzfrIKUN3BweviKYROZPDGX1jP4Y0HEAesohLta76zLpFkOcEwkeIAj1zI_Za0uqU/s72-w400-h270-c/crumbl-twinkies-cake.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpMR7j4fsC7ESc8FX_8_tpX7PkD_dQc2pxRj_oFtwnlFuh_XFSsDicOngO1ZPEoT4VCYD2wC82NFnqtPFAedq2CAxqMGtXguOgO3O4fZP7Xl-Vud84TprdaX5LB3nzfrIKUN3BweviKYROZPDGX1jP4Y0HEAesohLta76zLpFkOcEwkeIAj1zI_Za0uqU/w800-h500-p-k-no-nu/crumbl-twinkies-cake.jpg",
   },
   {
     id: "popup-bagels-weekly-schmear",

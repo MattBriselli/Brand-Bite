@@ -9,10 +9,10 @@ import {
   MessageSquare,
   ExternalLink,
   ArrowRight,
-  ChevronUp,
   Clock,
+  X,
 } from "lucide-react";
-import { WEEKLY_SPECIALS, type RotationCadence } from "@/data/weekly-specials";
+import { WEEKLY_SPECIALS, type RotationCadence, type WeeklySpecial } from "@/data/weekly-specials";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
@@ -76,92 +76,36 @@ export function SpecialsOnNow({
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [openCommentId, setOpenCommentId] = useState<string | null>(null);
+  const [renderedModalSpecial, setRenderedModalSpecial] = useState<WeeklySpecial | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
   const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
-  // Guarantee an expanded special card (and its comments drawer) never opens below the viewport
+  // Smoothly animate floating special card modal in & out, lock scroll, and close on Escape
   useEffect(() => {
-    if (!openCommentId) return;
+    const active = openCommentId
+      ? WEEKLY_SPECIALS.find((s) => s.id === openCommentId) || null
+      : null;
 
-    const ensureInViewport = (behavior: ScrollBehavior) => {
-      const el = cardRefs.current[openCommentId];
-      if (!el) return;
+    if (active) {
+      setRenderedModalSpecial(active);
+      const raf = window.requestAnimationFrame(() => setModalVisible(true));
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setOpenCommentId(null);
+      };
+      window.addEventListener("keydown", onKeyDown);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener("keydown", onKeyDown);
+      };
+    }
 
-      const rect = el.getBoundingClientRect();
-      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-      const topClearance = 84; // Sticky header clearance on mobile & desktop
-      const bottomClearance = 20;
-      const availableHeight = Math.max(200, viewportHeight - topClearance - bottomClearance);
-
-      let deltaY = 0;
-      if (rect.height > availableHeight) {
-        // Card is taller than viewport: align its top cleanly below the sticky header
-        if (rect.top < topClearance || rect.top > topClearance + 24) {
-          deltaY = rect.top - topClearance;
-        }
-      } else if (rect.bottom > viewportHeight - bottomClearance) {
-        // Card expanded below the bottom edge: scroll down just enough to bring it all in
-        deltaY = rect.bottom - (viewportHeight - bottomClearance);
-        // Never push the card's top above the sticky header
-        if (rect.top - deltaY < topClearance) {
-          deltaY = rect.top - topClearance;
-        }
-      } else if (rect.top < topClearance) {
-        deltaY = rect.top - topClearance;
-      }
-
-      if (Math.abs(deltaY) > 6) {
-        window.scrollBy({ top: deltaY, behavior });
-      }
-    };
-
-    let raf2 = 0;
-    const raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() => {
-        ensureInViewport("smooth");
-      });
-    });
-
-    // One follow-up adjustment after comments finish hydrating & expanding height
-    const followUpTimer = window.setTimeout(() => {
-      ensureInViewport("smooth");
-    }, 320);
-
-    return () => {
-      window.cancelAnimationFrame(raf1);
-      window.cancelAnimationFrame(raf2);
-      window.clearTimeout(followUpTimer);
-    };
-  }, [openCommentId]);
-
-  // Close expanded special card on Escape or clicking outside the card
-  useEffect(() => {
-    if (!openCommentId) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpenCommentId(null);
-      }
-    };
-
-    const onPointerDown = (e: MouseEvent | TouchEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const openCard = cardRefs.current[openCommentId];
-      if (openCard && openCard.contains(target)) return;
-      // Let clicking another special card switch directly via its own onClick
-      if (target.closest("[data-special-card]")) return;
-      setOpenCommentId(null);
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("touchstart", onPointerDown, { passive: true });
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("touchstart", onPointerDown);
-    };
+    setModalVisible(false);
+    const timer = window.setTimeout(() => setRenderedModalSpecial(null), 200);
+    return () => window.clearTimeout(timer);
   }, [openCommentId]);
   const [nowMs, setNowMs] = useState<number>(() => {
     const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
@@ -420,11 +364,7 @@ export function SpecialsOnNow({
                 }
                 setOpenCommentId(isCommentsOpen ? null : special.id);
               }}
-              className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3.5 shadow-xs scroll-mt-24 transition-colors cursor-pointer ${
-                isCommentsOpen
-                  ? "sm:col-span-2 lg:col-span-4 border-[var(--accent-brand)]/50"
-                  : "hover:border-[var(--accent-brand)]/60"
-              }`}
+              className="rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3.5 shadow-xs scroll-mt-24 transition-colors cursor-pointer"
             >
               <div className="space-y-2.5">
                 {special.image && !brokenImages.has(special.id) ? (
@@ -589,17 +529,8 @@ export function SpecialsOnNow({
                     }
                     className="inline-flex items-center gap-1 font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
                   >
-                    {isCommentsOpen ? (
-                      <>
-                        <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                        Hide Comments
-                      </>
-                    ) : (
-                      <>
-                        <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                        Comments{specialCommentCount > 0 ? ` (${specialCommentCount})` : ""}
-                      </>
-                    )}
+                    <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                    Comments{specialCommentCount > 0 ? ` (${specialCommentCount})` : ""}
                   </button>
 
                   <a
@@ -613,19 +544,195 @@ export function SpecialsOnNow({
                   </a>
                 </div>
               </div>
-
-              {isCommentsOpen && (
-                <div
-                  data-stop-card-toggle="true"
-                  className="pt-3 border-t border-[var(--border-subtle)] cursor-default"
-                >
-                  <ArticleComments articleSlug={`special-${special.id}`} />
-                </div>
-              )}
             </article>
           );
         })}
       </div>
+
+      {/* Smooth Floating Special Card Modal over blurred page background */}
+      {renderedModalSpecial && (() => {
+        const special = renderedModalSpecial;
+        const itemCounts = counts[special.id] || { tried: 0, want: 0 };
+        const triedActive = Boolean(userVotes[special.id]?.tried);
+        const wantActive = Boolean(userVotes[special.id]?.want);
+        const freshDispatch = latestFreshByBrand.get(special.brandSlug);
+
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`special-modal-${special.id}`}
+            className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/30 backdrop-blur-md p-0 sm:p-6 transition-opacity duration-200 ease-out ${
+              modalVisible ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setOpenCommentId(null);
+            }}
+          >
+            <div
+              className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] transition-all duration-200 ease-out ${
+                modalVisible
+                  ? "opacity-100 scale-100 translate-y-0"
+                  : "opacity-0 scale-95 translate-y-3"
+              }`}
+            >
+              {/* Sticky header */}
+              <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-4 sm:px-6 py-3.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <BrandLogo
+                    slug={special.brandSlug}
+                    name={special.brand}
+                    accentColor={special.accentColor}
+                    size="sm"
+                  />
+                  <div className="min-w-0">
+                    <span
+                      className="inline-block rounded-md px-2 py-0.5 text-[11px] font-bold text-white"
+                      style={{ backgroundColor: special.accentColor }}
+                    >
+                      {special.brand}
+                    </span>
+                    <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                      {special.cadence} • {special.windowLabel}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenCommentId(null)}
+                  aria-label="Close special card"
+                  className="shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="p-4 sm:p-6 space-y-4">
+                {special.image && !brokenImages.has(special.id) && (
+                  <div className="w-full max-h-56 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+                    <img
+                      src={special.image}
+                      alt={`${special.brand} — ${special.headline}`}
+                      className="w-full h-full max-h-56 object-cover"
+                    />
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  <h2
+                    id={`special-modal-${special.id}`}
+                    className="text-xl font-black text-[var(--text-primary)] leading-snug"
+                  >
+                    {special.headline}
+                  </h2>
+
+                  {special.goneByLabel && (
+                    <p className="inline-flex items-start gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs font-extrabold text-[var(--text-primary)] leading-snug">
+                      <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{special.goneByLabel}</span>
+                    </p>
+                  )}
+
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {special.summary}
+                  </p>
+
+                  {special.flavors && special.flavors.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {special.flavors.map((flavor) => (
+                        <span
+                          key={flavor}
+                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-2 py-0.5 text-xs font-semibold text-[var(--text-primary)]"
+                        >
+                          {flavor}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {special.promoCode && (
+                    <div className="pt-1">
+                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--accent-brand)]/60 bg-[var(--bg-muted-card)] px-3 py-1 text-xs font-bold text-[var(--accent-brand)]">
+                        Promo Code:
+                        <code className="font-mono font-extrabold text-[var(--text-primary)]">
+                          {special.promoCode}
+                        </code>
+                      </span>
+                    </div>
+                  )}
+
+                  {freshDispatch && (
+                    <a
+                      href={freshDispatch.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-3 py-2 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent-brand)] transition-colors"
+                    >
+                      <span className="text-[10px] uppercase tracking-wider text-[var(--accent-brand)] block">
+                        Latest Coverage
+                      </span>
+                      {freshDispatch.title}
+                    </a>
+                  )}
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    aria-pressed={triedActive}
+                    onClick={() => toggleReaction(special.id, "tried")}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                      triedActive
+                        ? "border-emerald-600 bg-emerald-600 text-white shadow-xs"
+                        : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                    }`}
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>I Tried It</span>
+                    {itemCounts.tried > 0 && <span>({itemCounts.tried})</span>}
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-pressed={wantActive}
+                    onClick={() => toggleReaction(special.id, "want")}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                      wantActive
+                        ? "border-red-600 bg-red-600 text-white shadow-xs"
+                        : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                    }`}
+                  >
+                    <Bookmark
+                      className="w-3.5 h-3.5 shrink-0"
+                      fill={wantActive ? "currentColor" : "none"}
+                      aria-hidden="true"
+                    />
+                    <span>Want to Try</span>
+                    {itemCounts.want > 0 && <span>({itemCounts.want})</span>}
+                  </button>
+
+                  <a
+                    href={special.menuUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-3.5 py-2 text-xs font-bold transition-opacity ml-auto"
+                  >
+                    {special.linkKind === "menu" ? "Live Menu" : "Visit Site"}
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+
+                {/* Embedded Discussion */}
+                <div className="pt-3 border-t border-[var(--border-subtle)]">
+                  <ArticleComments articleSlug={`special-${special.id}`} compact />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </section>
   );
 }
