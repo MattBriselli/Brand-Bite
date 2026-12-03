@@ -28,6 +28,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 interface PollCardProps {
   poll: BrandPoll;
   compact?: boolean;
+  stackedOptions?: boolean;
   showAllPollsLink?: boolean;
   externalTally?: PollTally;
   externalUserVote?: string | null;
@@ -38,6 +39,7 @@ interface PollCardProps {
 export function PollCard({
   poll,
   compact = false,
+  stackedOptions = false,
   showAllPollsLink = false,
   externalTally,
   externalUserVote,
@@ -164,11 +166,11 @@ export function PollCard({
     <section
       id={poll.id}
       aria-labelledby={`poll-title-${poll.id}`}
-      className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xs overflow-hidden scroll-mt-24 ${
+      className={`h-full flex flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xs overflow-hidden scroll-mt-24 ${
         poll.kind === "weekly" ? "border-l-4 border-l-[var(--accent-brand)]" : ""
       }`}
     >
-      <div className={compact ? "p-3.5 sm:p-4 space-y-2.5" : "p-5 sm:p-6 space-y-4"}>
+      <div className={`flex-1 flex flex-col justify-between ${compact ? "p-3.5 sm:p-4 space-y-2.5" : "p-5 sm:p-6 space-y-4"}`}>
         {/* Top meta row */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -231,7 +233,7 @@ export function PollCard({
         {/* Options list */}
         <div
           className={
-            compact
+            compact && !stackedOptions
               ? "grid grid-cols-1 sm:grid-cols-2 gap-2"
               : "space-y-2"
           }

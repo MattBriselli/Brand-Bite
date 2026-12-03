@@ -152,6 +152,26 @@ export function getFeaturedWeeklyPoll(referenceNowMs = Date.now()): BrandPoll | 
   return POLLS.find((p) => p.kind === "weekly") || POLLS[0] || null;
 }
 
+export function getHomepagePolls(
+  referenceNowMs = Date.now(),
+  limit = 2
+): BrandPoll[] {
+  const openPolls = POLLS.filter((p) => !isPollClosed(p, referenceNowMs));
+  const pool = openPolls.length > 0 ? openPolls : POLLS;
+  const featured = getFeaturedWeeklyPoll(referenceNowMs);
+  const ordered: BrandPoll[] = [];
+  if (featured && pool.some((p) => p.id === featured.id)) {
+    ordered.push(featured);
+  }
+  for (const poll of pool) {
+    if (ordered.length >= limit) break;
+    if (!ordered.some((p) => p.id === poll.id)) {
+      ordered.push(poll);
+    }
+  }
+  return ordered.slice(0, limit);
+}
+
 export function getPollById(id: string): BrandPoll | undefined {
   return POLLS.find((p) => p.id === id);
 }

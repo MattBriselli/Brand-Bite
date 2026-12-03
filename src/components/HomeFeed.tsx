@@ -46,7 +46,7 @@ import { SOCIAL_PROFILES } from "@/data/socials";
 import { SponsoredFeedCard } from "@/components/SponsoredFeedCard";
 import { SpecialsOnNow } from "@/components/SpecialsOnNow";
 import { PollCard } from "@/components/PollCard";
-import { getFeaturedWeeklyPoll } from "@/data/polls";
+import { getHomepagePolls } from "@/data/polls";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CardArticleBody } from "@/components/CardArticleBody";
@@ -1165,12 +1165,29 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
             lastSyncedAt={liveFeed.lastSyncedAt}
           />
 
-          {/* Live Weekly Poll Widget */}
+          {/* Live Weekly Poll & Matchup Side-by-Side Widgets */}
           {(() => {
-            const weeklyPoll = getFeaturedWeeklyPoll(nowMs || undefined);
-            return weeklyPoll ? (
-              <PollCard poll={weeklyPoll} compact showAllPollsLink />
-            ) : null;
+            const homePolls = getHomepagePolls(nowMs || undefined, 2);
+            if (homePolls.length === 0) return null;
+            return (
+              <div
+                className={
+                  homePolls.length >= 2
+                    ? "grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"
+                    : ""
+                }
+              >
+                {homePolls.map((poll) => (
+                  <PollCard
+                    key={poll.id}
+                    poll={poll}
+                    compact
+                    stackedOptions={homePolls.length >= 2}
+                    showAllPollsLink
+                  />
+                ))}
+              </div>
+            );
           })()}
 
           <section
