@@ -532,6 +532,13 @@ ${liveRssItemsXml}
     "utf8"
   );
 
+  // 6. public/live-feed.json — minified full live feed for lazy client hydration (keeps / and /live First Load JS small)
+  await fs.writeFile(
+    path.join(PUBLIC_DIR, "live-feed.json"),
+    JSON.stringify(feed),
+    "utf8"
+  );
+
   console.log(
     `✅ Generated public/llms.txt, public/llms-full.txt, public/feed.json, public/rss.xml, public/live.xml, and public/polls.json (${articles.length} originals, ${Math.min(100, liveItems.length)} live RSS items, ${crossoverItems.length} crossovers, ${brands.length} brands, ${activeCodes.length} active codes, ${pollsManifest.length} polls).`
   );

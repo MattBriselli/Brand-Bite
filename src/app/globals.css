@@ -282,13 +282,26 @@ select.theme-input {
   overflow: clip;
 }
 
-/* Responsive Card Grid with CSS Subgrid track alignment */
+/* Responsive Card Grid with CSS Subgrid track alignment (safe on narrow 320px phones) */
 .card-grid {
   inline-size: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   column-gap: 1.5rem;
   row-gap: 1.75rem;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Card Component Architecture (Direct regions: img, header, content, footer) */

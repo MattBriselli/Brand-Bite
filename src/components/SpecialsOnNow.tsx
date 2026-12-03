@@ -393,7 +393,13 @@ export function SpecialsOnNow({
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div
+        className={
+          compact
+            ? "flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 pb-1 sm:pb-0"
+            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        }
+      >
         {visibleSpecials.map((special) => {
           const itemCounts = counts[special.id] || { tried: 0, want: 0 };
           const triedActive = Boolean(userVotes[special.id]?.tried);
@@ -422,7 +428,11 @@ export function SpecialsOnNow({
                 }
                 setOpenCommentId(isCommentsOpen ? null : special.id);
               }}
-              className="rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3.5 shadow-xs scroll-mt-24 transition-colors cursor-pointer"
+              className={`${
+                compact
+                  ? "w-[82vw] max-w-[300px] sm:w-auto sm:max-w-none shrink-0 snap-start"
+                  : ""
+              } rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3.5 shadow-xs scroll-mt-24 transition-colors cursor-pointer`}
             >
               <div className="space-y-2.5">
                 {special.image && !brokenImages.has(special.id) ? (
@@ -688,7 +698,7 @@ export function SpecialsOnNow({
                 if (e.target === e.currentTarget) setOpenCommentId(null);
               }}
             >
-              {/* Desktop Left Floating Prev Button */}
+              {/* Desktop Left Floating Prev Button (generous 80x176px hit zone) */}
               {visibleSpecials.length >= 2 && (
                 <button
                   type="button"
@@ -698,13 +708,21 @@ export function SpecialsOnNow({
                   }
                   aria-label="Previous special"
                   title="Previous special (←)"
-                  className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+                  className={`group hidden md:flex items-center justify-center w-20 h-44 -mx-3 shrink-0 rounded-2xl focus:outline-none transition-all duration-200 ${
                     modalHasPrev
-                      ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
-                      : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+                      ? "cursor-pointer"
+                      : "opacity-25 cursor-default pointer-events-none"
                   } ${modalVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
                 >
-                  <ChevronLeft className="w-6 h-6" aria-hidden="true" />
+                  <span
+                    className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-150 ${
+                      modalHasPrev
+                        ? "text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] group-hover:border-[var(--accent-brand)]/60 group-hover:scale-110 group-active:scale-95"
+                        : "text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    <ChevronLeft className="w-6 h-6" aria-hidden="true" />
+                  </span>
                 </button>
               )}
 
@@ -734,8 +752,12 @@ export function SpecialsOnNow({
                   : "opacity-0 scale-95 translate-y-3"
               }`}
             >
-              {/* Sticky header */}
-              <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-4 sm:px-6 py-3.5">
+              {/* Sticky header + mobile bottom-sheet grab handle */}
+              <div className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
+                <div className="sm:hidden flex justify-center pt-2 pb-0.5" aria-hidden="true">
+                  <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
+                </div>
+                <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-3.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <BrandLogo
                     slug={special.brandSlug}
@@ -803,10 +825,11 @@ export function SpecialsOnNow({
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
+                </div>
               </div>
 
               {/* Body */}
-              <div className="p-4 sm:p-6 space-y-4">
+              <div className="p-4 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4">
                 {special.image && !brokenImages.has(special.id) && (
                   <div className="w-full max-h-56 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
                     <img
@@ -929,7 +952,7 @@ export function SpecialsOnNow({
               </div>
             </div>
 
-              {/* Desktop Right Floating Next Button */}
+              {/* Desktop Right Floating Next Button (generous 80x176px hit zone) */}
               {visibleSpecials.length >= 2 && (
                 <button
                   type="button"
@@ -939,13 +962,21 @@ export function SpecialsOnNow({
                   }
                   aria-label="Next special"
                   title="Next special (→)"
-                  className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+                  className={`group hidden md:flex items-center justify-center w-20 h-44 -mx-3 shrink-0 rounded-2xl focus:outline-none transition-all duration-200 ${
                     modalHasNext
-                      ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
-                      : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+                      ? "cursor-pointer"
+                      : "opacity-25 cursor-default pointer-events-none"
                   } ${modalVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"}`}
                 >
-                  <ChevronRight className="w-6 h-6" aria-hidden="true" />
+                  <span
+                    className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-150 ${
+                      modalHasNext
+                        ? "text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] group-hover:border-[var(--accent-brand)]/60 group-hover:scale-110 group-active:scale-95"
+                        : "text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    <ChevronRight className="w-6 h-6" aria-hidden="true" />
+                  </span>
                 </button>
               )}
             </div>

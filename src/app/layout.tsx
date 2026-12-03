@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -6,6 +6,12 @@ import { AnalyticsProvider } from "@/components/AnalyticsProvider";
 import { ScrollPositionRestorer } from "@/components/ScrollPositionRestorer";
 import { CopyToastHost } from "@/components/CopyToastHost";
 import { ADSENSE_CLIENT_ID } from "@/data/monetization";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eatbrandbite.com"),

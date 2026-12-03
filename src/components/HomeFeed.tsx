@@ -11,9 +11,9 @@ import {
   Article,
   ArticleType,
 } from "@/data/articles";
-import {
-  INITIAL_LIVE_FEED,
+import type {
   LiveFeedItem,
+  LiveFeedPayload,
 } from "@/data/live-feed-types";
 import {
   Search,
@@ -152,12 +152,36 @@ function formatRelativeRecency(
 
 interface HomeFeedProps {
   liveOnly?: boolean;
+  initialFeed: LiveFeedPayload;
 }
 
-export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
+export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const liveFeed = INITIAL_LIVE_FEED;
+  const [liveFeed, setLiveFeed] = useState<LiveFeedPayload>(initialFeed);
+
+  // Lazy-load the full 900+ item feed in the background after first paint
+  // so mobile devices don't block on downloading 941 KB of JSON inside the JS bundle.
+  useEffect(() => {
+    if (liveFeed.items.length >= (liveFeed.totalItems || 0) && liveFeed.items.length > 60) {
+      return;
+    }
+    let cancelled = false;
+    fetch("/live-feed.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((full: LiveFeedPayload | null) => {
+        if (!cancelled && full && Array.isArray(full.items) && full.items.length > 0) {
+          setLiveFeed(full);
+        }
+      })
+      .catch(() => {
+        // Keep initialFeed slice if offline
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const clearFilterQueryParams = () => {
     if (typeof window === "undefined") return;
@@ -1537,7 +1561,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-1 px-1 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-4 gap-3 pb-1 sm:pb-0">
                     {topTrendingItems.map(({ item, metrics }) => {
                       const recency = formatRelativeRecency(
                         item.publishedAt,
@@ -1550,7 +1574,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                           type="button"
                           tabIndex={showTrendingStrip ? 0 : -1}
                           onClick={() => openArticleModal(item, "trending-strip")}
-                          className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] p-3 flex flex-col justify-between transition-colors cursor-pointer"
+                          className="w-[78vw] max-w-[280px] sm:w-auto sm:max-w-none shrink-0 snap-start group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] p-3 flex flex-col justify-between transition-colors cursor-pointer"
                         >
                           <div className="space-y-2 w-full">
                             <div className="flex items-center justify-between gap-2">

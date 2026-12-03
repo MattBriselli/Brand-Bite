@@ -375,7 +375,7 @@ export function ArticleActionModal({
           if (e.target === e.currentTarget) onClose();
         }}
       >
-        {/* Desktop Left Floating Prev Button */}
+        {/* Desktop Left Floating Prev Button (generous 80x176px hit zone so near-misses never dismiss) */}
         {(onPrev || onNext) && (
           <button
             type="button"
@@ -383,13 +383,21 @@ export function ArticleActionModal({
             disabled={!hasPrev}
             aria-label="Previous card"
             title="Previous card (←)"
-            className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+            className={`group hidden md:flex items-center justify-center w-20 h-44 -mx-3 shrink-0 rounded-2xl focus:outline-none transition-all duration-200 ${
               hasPrev
-                ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
-                : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+                ? "cursor-pointer"
+                : "opacity-25 cursor-default pointer-events-none"
             } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
           >
-            <ChevronLeft className="w-6 h-6" aria-hidden="true" />
+            <span
+              className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-150 ${
+                hasPrev
+                  ? "text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] group-hover:border-[var(--accent-brand)]/60 group-hover:scale-110 group-active:scale-95"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <ChevronLeft className="w-6 h-6" aria-hidden="true" />
+            </span>
           </button>
         )}
 
@@ -421,8 +429,12 @@ export function ArticleActionModal({
             : "opacity-0 scale-95 translate-y-3"
         }`}
       >
-        {/* Sticky modal header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-4 sm:px-6 py-3.5">
+        {/* Sticky modal header + mobile bottom-sheet grab handle */}
+        <div className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
+          <div className="sm:hidden flex justify-center pt-2 pb-0.5" aria-hidden="true">
+            <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
+          </div>
+          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-3.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <BrandLogo slug={activeItem.brandSlug} name={activeItem.brand} size="sm" />
             <div className="min-w-0">
@@ -499,10 +511,11 @@ export function ArticleActionModal({
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
+          </div>
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 space-y-5">
+        <div className="p-4 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-5">
           {activeItem.image && !imgFailed && (
             <div className="w-full max-h-60 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
               <img
@@ -691,7 +704,7 @@ export function ArticleActionModal({
         </div>
       </div>
 
-        {/* Desktop Right Floating Next Button */}
+        {/* Desktop Right Floating Next Button (generous 80x176px hit zone so near-misses never dismiss) */}
         {(onPrev || onNext) && (
           <button
             type="button"
@@ -699,13 +712,21 @@ export function ArticleActionModal({
             disabled={!hasNext}
             aria-label="Next card"
             title="Next card (→)"
-            className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+            className={`group hidden md:flex items-center justify-center w-20 h-44 -mx-3 shrink-0 rounded-2xl focus:outline-none transition-all duration-200 ${
               hasNext
-                ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
-                : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+                ? "cursor-pointer"
+                : "opacity-25 cursor-default pointer-events-none"
             } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"}`}
           >
-            <ChevronRight className="w-6 h-6" aria-hidden="true" />
+            <span
+              className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-150 ${
+                hasNext
+                  ? "text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] group-hover:border-[var(--accent-brand)]/60 group-hover:scale-110 group-active:scale-95"
+                  : "text-[var(--text-secondary)]"
+              }`}
+            >
+              <ChevronRight className="w-6 h-6" aria-hidden="true" />
+            </span>
           </button>
         )}
       </div>

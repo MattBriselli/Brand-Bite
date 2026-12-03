@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { HomeFeed } from "@/components/HomeFeed";
+import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 
 export const metadata: Metadata = {
   title: "Live Fast-Food & Snack Feed + RSS | BrandBite",
@@ -38,6 +39,11 @@ export const metadata: Metadata = {
 };
 
 export default function LiveFeedPage() {
+  const initialFeed = {
+    ...INITIAL_LIVE_FEED,
+    items: (INITIAL_LIVE_FEED.items || []).slice(0, 48),
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -64,7 +70,7 @@ export default function LiveFeedPage() {
           </div>
         }
       >
-        <HomeFeed liveOnly />
+        <HomeFeed liveOnly initialFeed={initialFeed} />
       </Suspense>
     </>
   );

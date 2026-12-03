@@ -1,7 +1,13 @@
 import React, { Suspense } from "react";
 import { HomeFeed } from "@/components/HomeFeed";
+import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 
 export default function HomePage() {
+  const initialFeed = {
+    ...INITIAL_LIVE_FEED,
+    items: (INITIAL_LIVE_FEED.items || []).slice(0, 48),
+  };
+
   return (
     <Suspense
       fallback={
@@ -13,7 +19,7 @@ export default function HomePage() {
         </div>
       }
     >
-      <HomeFeed />
+      <HomeFeed initialFeed={initialFeed} />
     </Suspense>
   );
 }
