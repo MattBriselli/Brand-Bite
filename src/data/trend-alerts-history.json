@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-03",
+      "trendKey": "sales-wave",
+      "label": "Heavy Fast-Food Deal Wave (6 chains)",
+      "firedAt": "2026-12-03T15:17:21.395Z"
+    },
+    {
       "date": "2026-12-02",
       "trendKey": "category-blitz-frozen-grocery",
       "label": "Frozen & Grocery Blitz (8 brands)",
@@ -38,6 +44,28 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-03",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "sheetz",
+      "crossoverBrandSlugs": [
+        "sheetz",
+        "swig",
+        "lays",
+        "shake-shack",
+        "taco-bell",
+        "7-eleven"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "sales-wave",
+      "originalSlug": "sales-wave-2026-12-03",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/we-expected-classic-lays-to-rank-higher-but-these-kettle-cooked-gluten-free-bbq-chips-stole-the-show/l-intro-1795631278.jpg",
+      "label": "Special Day / Trend — Heavy Fast-Food Deal Wave (6 chains)",
+      "postedAt": "2026-12-03T15:17:21.395Z"
+    },
     {
       "date": "2026-12-02",
       "slot": "afternoon",
