@@ -4,120 +4,146 @@ interface BrandBiteMarkProps {
   className?: string;
 }
 
-// Seasonal Christmas Edition Chomp-Ticket Logo (Crimson ticket + Santa hat + snow accents)
+// Seasonal Circular Chomp Emblem (Crimson circle + top-right bite + tightened burger & Santa hat)
 export function BrandBiteMark({ className = "w-11 h-11" }: BrandBiteMarkProps) {
   const uid = useId();
   const gradId = `${uid}-grad`;
+  const clipId = `${uid}-clip`;
   const maskId = `${uid}-chomp`;
 
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 64 64"
+      viewBox="0 0 512 512"
       aria-hidden="true"
       className={className}
     >
       <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#dc2626" />
+        <radialGradient id={gradId} cx="38%" cy="30%" r="72%">
+          <stop offset="0%" stopColor="#ef4444" />
+          <stop offset="55%" stopColor="#dc2626" />
           <stop offset="100%" stopColor="#991b1b" />
-        </linearGradient>
+        </radialGradient>
+        <clipPath id={clipId}>
+          <circle cx="256" cy="256" r="244" />
+        </clipPath>
         <mask id={maskId}>
-          <rect width="64" height="64" fill="white" />
-          <circle cx="57" cy="9" r="10.5" fill="black" />
-          <circle cx="46" cy="4" r="7.5" fill="black" />
-          <circle cx="61" cy="20" r="7.5" fill="black" />
+          <rect width="512" height="512" fill="white" />
+          <circle cx="428" cy="92" r="58" fill="black" />
+          <circle cx="366" cy="52" r="42" fill="black" />
+          <circle cx="464" cy="152" r="42" fill="black" />
         </mask>
       </defs>
-      <g mask={`url(#${maskId})`}>
-        {/* Festive crimson ticket badge */}
-        <rect
-          x="3"
-          y="3"
-          width="58"
-          height="58"
-          rx="15"
-          fill={`url(#${gradId})`}
-          stroke="#181512"
-          strokeWidth="3"
-        />
-        <circle cx="57" cy="9" r="10.5" fill="none" stroke="#181512" strokeWidth="3" />
-        <circle cx="46" cy="4" r="7.5" fill="none" stroke="#181512" strokeWidth="3" />
-        <circle cx="61" cy="20" r="7.5" fill="none" stroke="#181512" strokeWidth="3" />
-
-        {/* Subtle holiday snow dots */}
-        <circle cx="12" cy="13" r="1.8" fill="#fef3c7" opacity="0.9" />
-        <circle cx="52" cy="46" r="1.6" fill="#fef3c7" opacity="0.85" />
-        <circle cx="11" cy="50" r="1.4" fill="#fef3c7" opacity="0.8" />
-
-        {/* Sesame Top Bun */}
-        <path
-          d="M14 31 C14 19, 48 19, 48 31 Z"
-          fill="#fbbf24"
-          stroke="#181512"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        <ellipse cx="26" cy="25" rx="2.1" ry="1.1" transform="rotate(-15 26 25)" fill="#fffbeb" />
-        <ellipse cx="34" cy="23.5" rx="2.1" ry="1.1" transform="rotate(10 34 23.5)" fill="#fffbeb" />
-        <ellipse cx="40.5" cy="26" rx="2" ry="1" transform="rotate(20 40.5 26)" fill="#fffbeb" />
-
-        {/* Festive Santa Hat perched on top-left of bun */}
-        <path
-          d="M16 21 C18 11, 29 8, 36 12 C32 14, 30 17, 30 21 Z"
-          fill="#ef4444"
-          stroke="#181512"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <rect
-          x="14.5"
-          y="18.5"
-          width="17.5"
-          height="4.4"
-          rx="2.2"
-          transform="rotate(-10 23 20.5)"
-          fill="#ffffff"
-          stroke="#181512"
-          strokeWidth="1.6"
-        />
-        <circle cx="37.5" cy="12.5" r="3" fill="#ffffff" stroke="#181512" strokeWidth="1.6" />
-
-        {/* Crisp Lettuce */}
-        <path
-          d="M12.5 34 Q18 31 23 34 T33 34 T43 34 T49.5 34"
+      <g mask={`url(#${maskId})`} clipPath={`url(#${clipId})`}>
+        {/* Circular crimson emblem with signature top-right bite */}
+        <circle cx="256" cy="256" r="244" fill={`url(#${gradId})`} />
+        <circle
+          cx="256"
+          cy="256"
+          r="235"
           fill="none"
-          stroke="#22c55e"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-        />
-        {/* Patty */}
-        <rect
-          x="13"
-          y="36.5"
-          width="36"
-          height="7.2"
-          rx="3.6"
-          fill="#451a03"
           stroke="#181512"
-          strokeWidth="2.2"
+          strokeWidth="18"
         />
-        {/* Melted Cheese Drip */}
-        <path
-          d="M16 36.5 L46 36.5 L35 44.2 L28 38.5 Z"
-          fill="#facc15"
-          stroke="#181512"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        {/* Bottom Bun */}
-        <path
-          d="M15 45 H47 C47 50.5, 43 52.5, 31 52.5 C19 52.5, 15 50.5, 15 45 Z"
-          fill="#f59e0b"
-          stroke="#181512"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
+        <circle cx="428" cy="92" r="58" fill="none" stroke="#181512" strokeWidth="32" />
+        <circle cx="366" cy="52" r="42" fill="none" stroke="#181512" strokeWidth="32" />
+        <circle cx="464" cy="152" r="42" fill="none" stroke="#181512" strokeWidth="32" />
+
+        <g transform="translate(0, 14)">
+          {/* Sesame Top Bun */}
+          <path
+            d="M118 254 C118 144, 394 144, 394 254 Z"
+            fill="#fbbf24"
+            stroke="#181512"
+            strokeWidth="16"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M286 186 C322 192, 348 208, 360 232"
+            fill="none"
+            stroke="#fde68a"
+            strokeWidth="10"
+            strokeLinecap="round"
+            opacity="0.65"
+          />
+          <ellipse cx="272" cy="197" rx="14" ry="7.5" transform="rotate(8 272 197)" fill="#fffbeb" />
+          <ellipse cx="322" cy="213" rx="13.5" ry="7" transform="rotate(20 322 213)" fill="#fffbeb" />
+          <ellipse cx="232" cy="222" rx="13" ry="7" transform="rotate(-12 232 222)" fill="#fffbeb" />
+
+          {/* Smooth Santa Hat perched on top-left of bun */}
+          <path
+            d="M128 182 C136 112, 206 86, 266 106 C284 112, 294 122, 290 130 C266 128, 244 144, 240 174 Z"
+            fill="#ef4444"
+            stroke="#181512"
+            strokeWidth="15"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="114"
+            y="162"
+            width="136"
+            height="34"
+            rx="17"
+            transform="rotate(-11 182 179)"
+            fill="#ffffff"
+            stroke="#181512"
+            strokeWidth="14"
+          />
+          <circle
+            cx="296"
+            cy="126"
+            r="22"
+            fill="#ffffff"
+            stroke="#181512"
+            strokeWidth="14"
+          />
+
+          {/* Crisp Lettuce Wave */}
+          <path
+            d="M110 273 Q146 254 183 273 T256 273 T329 273 T402 273"
+            fill="none"
+            stroke="#181512"
+            strokeWidth="40"
+            strokeLinecap="round"
+          />
+          <path
+            d="M110 273 Q146 254 183 273 T256 273 T329 273 T402 273"
+            fill="none"
+            stroke="#22c55e"
+            strokeWidth="23"
+            strokeLinecap="round"
+          />
+
+          {/* Juicy Patty */}
+          <rect
+            x="114"
+            y="293"
+            width="284"
+            height="52"
+            rx="26"
+            fill="#451a03"
+            stroke="#181512"
+            strokeWidth="16"
+          />
+
+          {/* Melted Cheddar Drip */}
+          <path
+            d="M142 293 L370 293 L310 341 Q298 350 287 340 L244 301 Z"
+            fill="#facc15"
+            stroke="#181512"
+            strokeWidth="14"
+            strokeLinejoin="round"
+          />
+
+          {/* Bottom Bun */}
+          <path
+            d="M128 358 H384 C384 400, 350 416, 256 416 C162 416, 128 400, 128 358 Z"
+            fill="#f59e0b"
+            stroke="#181512"
+            strokeWidth="16"
+            strokeLinejoin="round"
+          />
+        </g>
       </g>
     </svg>
   );
