@@ -504,9 +504,18 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
       setSelectedType("All");
     }
 
-    // Strip a lingering "#feed" hash from the address bar after initial arrival
-    // so refreshing the homepage later doesn't jump below the Featured card.
-    if (typeof window !== "undefined" && window.location.hash === "#feed") {
+    // If arriving from another page with #feed or a filter param, scroll smoothly to the feed
+    // before stripping the lingering "#feed" hash from the address bar.
+    const hasFeedHash = typeof window !== "undefined" && window.location.hash === "#feed";
+    if (
+      hasFeedHash ||
+      (!isSubsequentNav && (typeParam || brandParam || crossoverParam === "1" || crossoverParam === "true"))
+    ) {
+      requestAnimationFrame(() => {
+        document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    if (hasFeedHash) {
       window.history.replaceState(
         null,
         "",
@@ -911,12 +920,49 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     selectedBrandSlug === "all" &&
     searchQuery.trim() === "";
 
+  // Single O(N) memoized maps to avoid re-filtering 900+ items inside render loops
+  const brandCountsMap = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of liveFeed.items || []) {
+      const slugs = new Set<string>([
+        item.brandSlug,
+        ...(item.crossoverBrandSlugs || []),
+      ]);
+      for (const slug of slugs) {
+        if (slug) counts.set(slug, (counts.get(slug) || 0) + 1);
+      }
+    }
+    return counts;
+  }, [liveFeed.items]);
+
+  const typeCountsMap = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of allUnifiedItems) {
+      counts.set(item.type, (counts.get(item.type) || 0) + 1);
+    }
+    return counts;
+  }, [allUnifiedItems]);
+
+  const specialsLatestByBrand = useMemo(() => {
+    const cutoff = (nowMs || Date.now()) - 7 * 24 * 60 * 60 * 1000;
+    const map: Record<string, { title: string; url: string }> = {};
+    for (const item of liveFeed.items || []) {
+      if (!item.brandSlug || map[item.brandSlug]) continue;
+      const ts = Date.parse(item.publishedAt);
+      if (Number.isFinite(ts) && ts >= cutoff) {
+        map[item.brandSlug] = { title: item.title, url: item.url };
+      }
+    }
+    return map;
+  }, [liveFeed.items, nowMs]);
+
   const displayItems = useMemo(() => {
-    if (isDefaultUnfilteredFeed && heroItemId) {
+    // Only hide heroItemId on the homepage where the Hero Spotlight is rendered
+    if (!liveOnly && isDefaultUnfilteredFeed && heroItemId) {
       return filteredItems.filter((item) => item.id !== heroItemId);
     }
     return filteredItems;
-  }, [filteredItems, isDefaultUnfilteredFeed, heroItemId]);
+  }, [filteredItems, liveOnly, isDefaultUnfilteredFeed, heroItemId]);
 
   const visibleItems = useMemo(
     () => displayItems.slice(0, visibleCount),
@@ -1098,7 +1144,11 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
       {!liveOnly && (
         <>
           {/* Glanceable Weekly & Monthly Rotating Specials Strip */}
-          <SpecialsOnNow compact />
+          <SpecialsOnNow
+            compact
+            latestByBrand={specialsLatestByBrand}
+            lastSyncedAt={liveFeed.lastSyncedAt}
+          />
 
           {/* Live Weekly Poll Widget */}
           {(() => {
@@ -1450,7 +1500,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
             className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3"
           >
             {/* Keyword Search + Mobile Filters Toggle on a single compact row */}
-            <div className="md:col-span-5 flex items-center gap-2">
+            <div className="md:col-span-7 flex items-center gap-2">
               <div className="relative flex-1 min-w-0">
                 <label htmlFor="feed-search" className="sr-only">
                   Search fast food news, brands, or flavors
@@ -1507,7 +1557,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
             </div>
 
             {/* Brand Selector (collapsible on mobile, always visible on md+) */}
-            <div className={`${mobileFiltersOpen ? "block" : "hidden"} md:block md:col-span-4`}>
+            <div className={`${mobileFiltersOpen ? "block" : "hidden"} md:block md:col-span-5`}>
               <label htmlFor="brand-filter" className="sr-only">
                 Filter by Brand or Chain
               </label>
@@ -1530,36 +1580,6 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 ))}
               </select>
             </div>
-
-            {/* Sort Selector (collapsible on mobile, always visible on md+) */}
-            <div className={`${mobileFiltersOpen ? "block" : "hidden"} md:block md:col-span-3`}>
-              <label htmlFor="sort-filter" className="sr-only">
-                Sort dispatches
-              </label>
-              <div className="relative">
-                <SlidersHorizontal
-                  className="w-4 h-4 text-[var(--text-secondary)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                  aria-hidden="true"
-                />
-                <select
-                  id="sort-filter"
-                  value={sortBy}
-                  onChange={(e) => {
-                    const val = e.target.value as "latest" | "trending" | "brand-asc";
-                    applyUserSort(val);
-                    trackFeedFilterSelect({ filterKind: "sort", filterValue: val });
-                  }}
-                  className="theme-input w-full rounded-xl border pl-10 pr-3.5 py-2 sm:py-2.5 text-sm font-semibold focus:outline-none cursor-pointer"
-                >
-                  <option value="latest">Sort: Newest Dispatches First</option>
-                  <option value="trending">Sort: Trending Now</option>
-                  <option value="brand-asc">Sort: Brand Name (A–Z)</option>
-                  <option value="rating-desc" disabled>
-                    Sort: Review Score (Coming Soon)
-                  </option>
-                </select>
-              </div>
-            </div>
           </form>
 
           {/* Post Type Tabs & Recency (collapsible on mobile, always visible on md+) */}
@@ -1574,7 +1594,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 const count =
                   type === "All"
                     ? allUnifiedItems.length
-                    : allUnifiedItems.filter((a) => a.type === type).length;
+                    : typeCountsMap.get(type) || 0;
                 return (
                   <button
                     key={type}
@@ -2286,11 +2306,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {visibleBrands.map((brand) => {
-            const count = (liveFeed.items || []).filter(
-              (a) =>
-                a.brandSlug === brand.slug ||
-                (a.crossoverBrandSlugs?.includes(brand.slug) ?? false)
-            ).length;
+            const count = brandCountsMap.get(brand.slug) || 0;
             const isSelected = selectedBrandSlug === brand.slug;
             return (
               <div

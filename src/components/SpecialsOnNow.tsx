@@ -13,7 +13,6 @@ import {
   Clock,
 } from "lucide-react";
 import { WEEKLY_SPECIALS, type RotationCadence } from "@/data/weekly-specials";
-import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
@@ -53,11 +52,22 @@ function getOrCreateClientId(): string {
   }
 }
 
-interface SpecialsOnNowProps {
-  compact?: boolean;
+export interface SpecialBrandDispatch {
+  title: string;
+  url: string;
 }
 
-export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
+interface SpecialsOnNowProps {
+  compact?: boolean;
+  latestByBrand?: Record<string, SpecialBrandDispatch>;
+  lastSyncedAt?: string;
+}
+
+export function SpecialsOnNow({
+  compact = false,
+  latestByBrand,
+  lastSyncedAt,
+}: SpecialsOnNowProps) {
   const [cadenceFilter, setCadenceFilter] = useState<"All" | RotationCadence>("All");
   const [counts, setCounts] = useState<Record<string, ReactionCount>>({});
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
@@ -152,7 +162,7 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
     };
   }, [openCommentId]);
   const [nowMs, setNowMs] = useState<number>(() => {
-    const parsed = Date.parse(INITIAL_LIVE_FEED.lastSyncedAt);
+    const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
     return Number.isFinite(parsed) ? parsed : 0;
   });
 
@@ -165,19 +175,16 @@ export function SpecialsOnNow({ compact = false }: SpecialsOnNowProps) {
     });
   }, [nowMs]);
 
-  // Match any fresh (< 7 day) live dispatch for each rotating brand
+  // Precomputed fresh (< 7 day) live dispatch per rotating brand (passed from server or HomeFeed)
   const latestFreshByBrand = useMemo(() => {
-    const cutoff = nowMs - 7 * 24 * 60 * 60 * 1000;
-    const map = new Map<string, { title: string; url: string }>();
-    for (const item of INITIAL_LIVE_FEED.items || []) {
-      if (!item.brandSlug || map.has(item.brandSlug)) continue;
-      const ts = Date.parse(item.publishedAt);
-      if (Number.isFinite(ts) && ts >= cutoff) {
-        map.set(item.brandSlug, { title: item.title, url: item.url });
+    const map = new Map<string, SpecialBrandDispatch>();
+    if (latestByBrand) {
+      for (const [slug, item] of Object.entries(latestByBrand)) {
+        map.set(slug, item);
       }
     }
     return map;
-  }, [nowMs]);
+  }, [latestByBrand]);
 
   const visibleSpecials = useMemo(() => {
     const base = compact ? activeSpecials.slice(0, 4) : activeSpecials;

@@ -4,7 +4,7 @@ import React, { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ARTICLES, BRANDS, BrandInfo } from "@/data/articles";
-import { INITIAL_LIVE_FEED, LiveFeedItem } from "@/data/live-feed-types";
+import type { LiveFeedItem } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
@@ -47,9 +47,35 @@ const RECENCY_OPTIONS: { id: RecencyFilter; label: string; shortLabel: string }[
 
 const BRANDS_FILTERS_STORAGE_KEY = "brandbite:brands-filters";
 
+export type SlimWireItem = Pick<
+  LiveFeedItem,
+  | "id"
+  | "title"
+  | "excerpt"
+  | "url"
+  | "publishedAt"
+  | "publishedFormatted"
+  | "category"
+  | "image"
+  | "sourceName"
+  | "sourceBadgeColor"
+>;
+
+export interface BrandWireSummary {
+  totalWireCount: number;
+  latestWireTs: number | null;
+  topWireItems: SlimWireItem[];
+}
+
+export interface BrandsDirectoryClientProps {
+  wireByBrand?: Record<string, BrandWireSummary>;
+  lastSyncedAt?: string;
+}
+
 interface BrandEntry {
   brand: BrandInfo;
-  wireItems: LiveFeedItem[];
+  wireItems: SlimWireItem[];
+  totalWireCount: number;
   originals: typeof ARTICLES;
   totalUpdates: number;
   latestTimestamp: number | null;
@@ -92,7 +118,10 @@ function formatRecencyLabel(
   };
 }
 
-export function BrandsDirectoryClient() {
+export function BrandsDirectoryClient({
+  wireByBrand = {},
+  lastSyncedAt,
+}: BrandsDirectoryClientProps) {
   const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
   const [selectedSegment, setSelectedSegment] = useState<"All" | BrandInfo["segment"]>("All");
@@ -102,7 +131,7 @@ export function BrandsDirectoryClient() {
   const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set());
   const [filtersHydrated, setFiltersHydrated] = useState(false);
   const [nowMs, setNowMs] = useState<number>(() => {
-    const parsed = Date.parse(INITIAL_LIVE_FEED.lastSyncedAt);
+    const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
     return Number.isFinite(parsed) ? parsed : 0;
   });
 
@@ -173,26 +202,14 @@ export function BrandsDirectoryClient() {
     return ["ALL", ...Array.from(set).sort()];
   }, []);
 
-  // Precompute live dispatches + originals per brand once
+  // Precompute live dispatches + originals per brand once from server-trimmed summary
   const brandEntries = useMemo<BrandEntry[]>(() => {
-    const wireBySlug = new Map<string, LiveFeedItem[]>();
-    for (const item of INITIAL_LIVE_FEED.items || []) {
-      const slugs = new Set<string>([
-        item.brandSlug,
-        ...(item.crossoverBrandSlugs || []),
-      ]);
-      for (const slug of slugs) {
-        if (!slug) continue;
-        const list = wireBySlug.get(slug) || [];
-        list.push(item);
-        wireBySlug.set(slug, list);
-      }
-    }
-
     return [...BRANDS]
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((brand) => {
-        const wireItems = wireBySlug.get(brand.slug) || [];
+        const summary = wireByBrand[brand.slug];
+        const wireItems = summary?.topWireItems || [];
+        const totalWireCount = summary?.totalWireCount || 0;
         const originals = ARTICLES.filter(
           (art) =>
             art.brandSlug === brand.slug ||
@@ -200,10 +217,7 @@ export function BrandsDirectoryClient() {
             (art.crossoverBrandSlugs?.includes(brand.slug) ?? false)
         );
         const timestamps: number[] = [];
-        for (const w of wireItems) {
-          const t = Date.parse(w.publishedAt);
-          if (Number.isFinite(t)) timestamps.push(t);
-        }
+        if (summary?.latestWireTs) timestamps.push(summary.latestWireTs);
         for (const a of originals) {
           const t = Date.parse(a.publishedAt);
           if (Number.isFinite(t)) timestamps.push(t);
@@ -212,13 +226,14 @@ export function BrandsDirectoryClient() {
         return {
           brand,
           wireItems,
+          totalWireCount,
           originals,
-          totalUpdates: wireItems.length + originals.length,
+          totalUpdates: totalWireCount + originals.length,
           latestTimestamp,
           latestRecency: formatRecencyLabel(latestTimestamp, nowMs),
         };
       });
-  }, [nowMs]);
+  }, [nowMs, wireByBrand]);
 
   const filteredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -565,7 +580,7 @@ export function BrandsDirectoryClient() {
             <div className="space-y-2">
               <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] inline-flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
-                Latest Live Wire Dispatches ({wireItems.length})
+                Latest Live Wire Dispatches ({entry.totalWireCount})
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {wireItems.slice(0, 6).map((wire) => (

@@ -1,7 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
-import { SpecialsOnNow } from "@/components/SpecialsOnNow";
+import { SpecialsOnNow, type SpecialBrandDispatch } from "@/components/SpecialsOnNow";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
+import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 
 export const metadata: Metadata = {
   title: "Specials On Now — Weekly Rotating Cookies, Bagels & Ice Cream | BrandBite",
@@ -36,6 +37,27 @@ export const metadata: Metadata = {
 };
 
 export default function SpecialsPage() {
+  const nowMs = Date.now();
+  const activeSpecials = WEEKLY_SPECIALS.filter((s) => {
+    if (!s.expiresAt) return true;
+    const exp = Date.parse(s.expiresAt);
+    return !Number.isFinite(exp) || exp >= nowMs;
+  });
+
+  // Precompute only the fresh (< 7 day) latest headline for brands in WEEKLY_SPECIALS
+  const specialSlugs = new Set(activeSpecials.map((s) => s.brandSlug));
+  const cutoff = nowMs - 7 * 24 * 60 * 60 * 1000;
+  const latestByBrand: Record<string, SpecialBrandDispatch> = {};
+  for (const item of INITIAL_LIVE_FEED.items || []) {
+    if (!item.brandSlug || !specialSlugs.has(item.brandSlug) || latestByBrand[item.brandSlug]) {
+      continue;
+    }
+    const ts = Date.parse(item.publishedAt);
+    if (Number.isFinite(ts) && ts >= cutoff) {
+      latestByBrand[item.brandSlug] = { title: item.title, url: item.url };
+    }
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -43,8 +65,8 @@ export default function SpecialsPage() {
         "@type": "ItemList",
         name: "BrandBite Specials On Now — Weekly & Monthly Rotating Food Menus",
         url: "https://eatbrandbite.com/specials",
-        numberOfItems: WEEKLY_SPECIALS.length,
-        itemListElement: WEEKLY_SPECIALS.map((s, idx) => ({
+        numberOfItems: activeSpecials.length,
+        itemListElement: activeSpecials.map((s, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
           name: `${s.brand}: ${s.headline}`,
@@ -80,7 +102,10 @@ export default function SpecialsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SpecialsOnNow />
+      <SpecialsOnNow
+        latestByBrand={latestByBrand}
+        lastSyncedAt={INITIAL_LIVE_FEED.lastSyncedAt}
+      />
     </div>
   );
 }

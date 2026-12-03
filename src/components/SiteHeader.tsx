@@ -47,7 +47,10 @@ export function SiteHeader() {
     type: "All" | "Deal" | "News"
   ) => {
     setMobileMenuOpen(false);
-    if (typeof window !== "undefined" && window.location.pathname === "/") {
+    if (
+      typeof window !== "undefined" &&
+      (window.location.pathname === "/" || window.location.pathname === "/live")
+    ) {
       e.preventDefault();
       window.dispatchEvent(
         new CustomEvent("brandbite:apply-filter", { detail: { type } })

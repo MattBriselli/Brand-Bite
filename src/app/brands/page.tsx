@@ -1,7 +1,11 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { BrandsDirectoryClient } from "@/components/BrandsDirectoryClient";
+import {
+  BrandsDirectoryClient,
+  type BrandWireSummary,
+} from "@/components/BrandsDirectoryClient";
 import { BRANDS } from "@/data/articles";
+import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 
 export const metadata: Metadata = {
   title: "Brands A–Z Directory | Hundreds of Fast Food & Snack Chains | BrandBite",
@@ -36,6 +40,43 @@ export const metadata: Metadata = {
 };
 
 export default function BrandsPage() {
+  // Precompute slim per-brand wire summaries on the server so the 941 KB live-feed.json
+  // is never bundled into the /brands client JS chunk.
+  const wireByBrand: Record<string, BrandWireSummary> = {};
+  for (const item of INITIAL_LIVE_FEED.items || []) {
+    const slugs = new Set<string>([
+      item.brandSlug,
+      ...(item.crossoverBrandSlugs || []),
+    ]);
+    const ts = Date.parse(item.publishedAt);
+    for (const slug of slugs) {
+      if (!slug) continue;
+      let summary = wireByBrand[slug];
+      if (!summary) {
+        summary = { totalWireCount: 0, latestWireTs: null, topWireItems: [] };
+        wireByBrand[slug] = summary;
+      }
+      summary.totalWireCount += 1;
+      if (Number.isFinite(ts) && (summary.latestWireTs === null || ts > summary.latestWireTs)) {
+        summary.latestWireTs = ts;
+      }
+      if (summary.topWireItems.length < 6) {
+        summary.topWireItems.push({
+          id: item.id,
+          title: item.title,
+          excerpt: item.excerpt ? item.excerpt.slice(0, 140) : "",
+          url: item.url,
+          publishedAt: item.publishedAt,
+          publishedFormatted: item.publishedFormatted,
+          category: item.category,
+          image: item.image,
+          sourceName: item.sourceName,
+          sourceBadgeColor: item.sourceBadgeColor,
+        });
+      }
+    }
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -90,7 +131,10 @@ export default function BrandsPage() {
           </div>
         }
       >
-        <BrandsDirectoryClient />
+        <BrandsDirectoryClient
+          wireByBrand={wireByBrand}
+          lastSyncedAt={INITIAL_LIVE_FEED.lastSyncedAt}
+        />
       </Suspense>
     </>
   );

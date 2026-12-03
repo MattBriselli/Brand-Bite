@@ -29,7 +29,7 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="text-sm text-[#a8a096] leading-relaxed">
-              Live fast-food menu news, limited-time offer tracking, and packaged snack dispatches across hundreds of chains &amp; brands. Original first-hand taste tests coming soon.
+              Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and full-context BrandBite Originals across 168 chains &amp; snack brands.
             </p>
           </div>
 
@@ -66,6 +66,11 @@ export function SiteFooter() {
               <li>
                 <Link href="/specials" className="hover:text-white transition-colors">
                   Specials On Now (Weekly Drops)
+                </Link>
+              </li>
+              <li>
+                <Link href="/polls" className="hover:text-white transition-colors">
+                  Weekly Polls &amp; Matchups
                 </Link>
               </li>
               <li>
