@@ -652,36 +652,24 @@ export function SpecialsOnNow({
             {specialSwipeDir && (
               <div
                 aria-hidden="true"
-                style={{ opacity: Math.min(1, 0.35 + specialSwipeProgress * 0.65) }}
-                className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+                style={{ opacity: Math.min(1, 0.3 + specialSwipeProgress * 0.7) }}
+                className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border backdrop-blur-md transition-all duration-150 ${
                   specialSwipeDir === "prev" ? "left-3" : "right-3"
                 } ${
-                  specialSwipeReady
+                  specialSwipeReady && (specialSwipeDir === "prev" ? modalHasPrev : modalHasNext)
                     ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
-                    : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+                    : "bg-[var(--bg-surface)]/90 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
                 }`}
               >
                 {specialSwipeDir === "prev" ? (
                   <>
-                    <ChevronLeft className="w-4 h-4 shrink-0" />
-                    <span>
-                      {modalHasPrev
-                        ? specialSwipeReady
-                          ? "Release for Prev"
-                          : "Prev"
-                        : "First"}
-                    </span>
+                    <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+                    <span>{modalHasPrev ? "Prev" : "First"}</span>
                   </>
                 ) : (
                   <>
-                    <span>
-                      {modalHasNext
-                        ? specialSwipeReady
-                          ? "Release for Next"
-                          : "Next"
-                        : "Last"}
-                    </span>
-                    <ChevronRight className="w-4 h-4 shrink-0" />
+                    <span>{modalHasNext ? "Next" : "Last"}</span>
+                    <ChevronRight className="w-3.5 h-3.5 shrink-0" />
                   </>
                 )}
               </div>
@@ -690,17 +678,15 @@ export function SpecialsOnNow({
             {specialPullingDismiss && (
               <div
                 aria-hidden="true"
-                style={{ opacity: Math.min(1, 0.35 + specialDismissProgress * 0.65) }}
-                className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+                style={{ opacity: Math.min(1, 0.3 + specialDismissProgress * 0.7) }}
+                className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border backdrop-blur-md transition-all duration-150 ${
                   specialDismissReady
                     ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
-                    : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+                    : "bg-[var(--bg-surface)]/90 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
                 }`}
               >
-                <ChevronDown className="w-4 h-4 shrink-0" />
-                <span>
-                  {specialDismissReady ? "Release to dismiss" : "Pull to dismiss"}
-                </span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+                <span>Close</span>
               </div>
             )}
 

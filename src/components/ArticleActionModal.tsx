@@ -346,24 +346,24 @@ export function ArticleActionModal({
       {swipeDirection && (
         <div
           aria-hidden="true"
-          style={{ opacity: Math.min(1, 0.35 + swipeProgress * 0.65) }}
-          className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+          style={{ opacity: Math.min(1, 0.3 + swipeProgress * 0.7) }}
+          className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border backdrop-blur-md transition-all duration-150 ${
             swipeDirection === "prev" ? "left-3" : "right-3"
           } ${
-            swipeReady
+            swipeReady && (swipeDirection === "prev" ? hasPrev : hasNext)
               ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
-              : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+              : "bg-[var(--bg-surface)]/90 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
           }`}
         >
           {swipeDirection === "prev" ? (
             <>
-              <ChevronLeft className="w-4 h-4 shrink-0" />
-              <span>{hasPrev ? (swipeReady ? "Release for Prev" : "Prev") : "First"}</span>
+              <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+              <span>{hasPrev ? "Prev" : "First"}</span>
             </>
           ) : (
             <>
-              <span>{hasNext ? (swipeReady ? "Release for Next" : "Next") : "Last"}</span>
-              <ChevronRight className="w-4 h-4 shrink-0" />
+              <span>{hasNext ? "Next" : "Last"}</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
             </>
           )}
         </div>
@@ -373,15 +373,15 @@ export function ArticleActionModal({
       {isPullingToDismiss && (
         <div
           aria-hidden="true"
-          style={{ opacity: Math.min(1, 0.35 + dismissProgress * 0.65) }}
-          className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold shadow-xl border backdrop-blur-md transition-transform duration-100 ${
+          style={{ opacity: Math.min(1, 0.3 + dismissProgress * 0.7) }}
+          className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border backdrop-blur-md transition-all duration-150 ${
             dismissReady
               ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
-              : "bg-[var(--bg-surface)]/95 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+              : "bg-[var(--bg-surface)]/90 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
           }`}
         >
-          <ChevronDown className="w-4 h-4 shrink-0" />
-          <span>{dismissReady ? "Release to dismiss" : "Pull to dismiss"}</span>
+          <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+          <span>Close</span>
         </div>
       )}
 
