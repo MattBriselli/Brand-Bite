@@ -95,6 +95,7 @@ export function PollCard({
 
   const closed = isPollClosed(poll, nowMs || Date.parse(poll.publishedAt));
   const status = formatPollStatusLabel(poll, nowMs);
+  const isLocked = closed || Boolean(selectedOption);
   const showBars = Boolean(selectedOption) || peekResults || closed;
 
   const maxVotes = poll.options.reduce(
@@ -103,23 +104,16 @@ export function PollCard({
   );
 
   const handleVote = async (optionId: string) => {
-    if (closed || submittingId) return;
-    if (selectedOption === optionId) return;
+    if (isLocked || submittingId) return;
 
     setErrorMsg(null);
     setSubmittingId(optionId);
 
     // Optimistic update
-    const prevSelected = selectedOption;
     const prevTally = tally;
     const nextCounts = { ...tally.counts };
-    let nextTotal = tally.total;
-    if (prevSelected && nextCounts[prevSelected]) {
-      nextCounts[prevSelected] = Math.max(0, nextCounts[prevSelected] - 1);
-      nextTotal = Math.max(0, nextTotal - 1);
-    }
     nextCounts[optionId] = (nextCounts[optionId] || 0) + 1;
-    nextTotal += 1;
+    const nextTotal = tally.total + 1;
 
     setSelectedOption(optionId);
     setTally({ total: nextTotal, counts: nextCounts });
@@ -128,18 +122,20 @@ export function PollCard({
     setSubmittingId(null);
 
     if (!res.ok) {
-      setSelectedOption(prevSelected);
+      setSelectedOption(null);
       setTally(prevTally);
       setErrorMsg(res.error || "Could not save your vote.");
       return;
     }
 
+    const lockedOptionId = res.optionId || optionId;
     const freshTally: PollTally = {
       total: res.total ?? nextTotal,
       counts: res.counts ?? nextCounts,
     };
+    setSelectedOption(lockedOptionId);
     setTally(freshTally);
-    onVoted?.(poll.id, optionId, freshTally);
+    onVoted?.(poll.id, lockedOptionId, freshTally);
   };
 
   const handleShare = async () => {
@@ -243,13 +239,15 @@ export function PollCard({
                 type="button"
                 role="radio"
                 aria-checked={isPicked}
-                disabled={closed || Boolean(submittingId)}
+                disabled={isLocked || Boolean(submittingId)}
                 onClick={() => handleVote(opt.id)}
                 className={`relative w-full text-left rounded-xl border overflow-hidden transition-all ${
-                  closed ? "cursor-default" : "cursor-pointer"
+                  isLocked ? "cursor-default" : "cursor-pointer"
                 } ${
                   isPicked
                     ? "border-[var(--accent-brand)] ring-1 ring-[var(--accent-brand)]/30 bg-[var(--bg-surface)]"
+                    : isLocked
+                    ? "border-[var(--border-subtle)] bg-[var(--bg-muted-card)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)]/70"
                 }`}
               >
@@ -339,8 +337,8 @@ export function PollCard({
               {closed
                 ? "Poll closed"
                 : selectedOption
-                ? "Vote counted — tap another option to switch"
-                : "1-click vote, no sign-in needed"}
+                ? "Your vote is locked in"
+                : "1 vote per poll — no sign-in needed"}
             </span>
           </div>
 

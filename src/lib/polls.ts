@@ -98,6 +98,8 @@ export async function submitPollVote(
   optionId: string
 ): Promise<{
   ok: boolean;
+  optionId?: string;
+  alreadyVoted?: boolean;
   total?: number;
   counts?: Record<string, number>;
   error?: string;
@@ -122,9 +124,13 @@ export async function submitPollVote(
     if (!res.ok || !data?.ok) {
       return { ok: false, error: data?.error || "Could not save your vote right now." };
     }
-    saveLocalPollVote(pollId, optionId);
+    const lockedOptionId =
+      typeof data.optionId === "string" && data.optionId ? data.optionId : optionId;
+    saveLocalPollVote(pollId, lockedOptionId);
     return {
       ok: true,
+      optionId: lockedOptionId,
+      alreadyVoted: Boolean(data.alreadyVoted),
       total: Number(data.total || 0),
       counts: (data.counts || {}) as Record<string, number>,
     };

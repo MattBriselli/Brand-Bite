@@ -1783,7 +1783,7 @@ async function handlePollsRequest(request, env, url) {
         results[pid].total += cnt;
       }
 
-      // Hydrate current voter's picks (supports signed-in Google user OR anonymous clientId)
+      // Hydrate current voter's locked pick (by signed-in pseudoId, IP, or legacy clientId)
       const userVotes = {};
       const authHeader = request.headers.get("Authorization") || "";
       const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
@@ -1798,6 +1798,7 @@ async function handlePollsRequest(request, env, url) {
           candidateHashes.push(await sha256Hex(`${salt}:poll:user:${user.pseudoId}`));
         }
       }
+      candidateHashes.push(await sha256Hex(`${salt}:poll:ip:${ip}`));
       if (clientId) {
         candidateHashes.push(await sha256Hex(`${salt}:poll:${ip}:${clientId}`));
       }
@@ -1809,13 +1810,13 @@ async function handlePollsRequest(request, env, url) {
            FROM poll_votes
            WHERE poll_id IN (${placeholders})
              AND voter_hash IN (${hashPlaceholders})
-           ORDER BY updated_at ASC`
+           ORDER BY created_at ASC`
         )
           .bind(...ids, ...candidateHashes)
           .all();
 
         for (const row of voteRows || []) {
-          if (row.poll_id && row.option_id) {
+          if (row.poll_id && row.option_id && !userVotes[row.poll_id]) {
             userVotes[row.poll_id] = row.option_id;
           }
         }
@@ -1868,27 +1869,49 @@ async function handlePollsRequest(request, env, url) {
       const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
       const salt = env.IP_HASH_SALT || "brandbite";
 
-      let voterHash = null;
+      const ipVoterHash = await sha256Hex(`${salt}:poll:ip:${ip}`);
+      let primaryVoterHash = ipVoterHash;
+      const checkHashes = [ipVoterHash];
+
       if (idToken) {
         const user = await verifyGoogleIdToken(idToken, env);
         if (user?.pseudoId) {
-          voterHash = await sha256Hex(`${salt}:poll:user:${user.pseudoId}`);
+          primaryVoterHash = await sha256Hex(`${salt}:poll:user:${user.pseudoId}`);
+          checkHashes.unshift(primaryVoterHash);
         }
       }
-      if (!voterHash) {
-        voterHash = await sha256Hex(`${salt}:poll:${ip}:${clientId || "anon"}`);
+      if (clientId) {
+        checkHashes.push(await sha256Hex(`${salt}:poll:${ip}:${clientId}`));
       }
 
-      const now = new Date().toISOString();
-      await env.DB.prepare(
-        `INSERT INTO poll_votes (poll_id, option_id, voter_hash, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?)
-         ON CONFLICT(poll_id, voter_hash) DO UPDATE SET
-           option_id = excluded.option_id,
-           updated_at = excluded.updated_at`
+      // Sticky-vote enforcement: if this user or IP already voted on this poll, lock their original choice
+      const checkPlaceholders = checkHashes.map(() => "?").join(",");
+      const existingVote = await env.DB.prepare(
+        `SELECT option_id
+         FROM poll_votes
+         WHERE poll_id = ?
+           AND voter_hash IN (${checkPlaceholders})
+         ORDER BY created_at ASC
+         LIMIT 1`
       )
-        .bind(pollId, optionId, voterHash, now, now)
-        .run();
+        .bind(pollId, ...checkHashes)
+        .first();
+
+      let lockedOptionId = optionId;
+      let alreadyVoted = false;
+
+      if (existingVote?.option_id) {
+        lockedOptionId = existingVote.option_id;
+        alreadyVoted = true;
+      } else {
+        const now = new Date().toISOString();
+        await env.DB.prepare(
+          `INSERT OR IGNORE INTO poll_votes (poll_id, option_id, voter_hash, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?)`
+        )
+          .bind(pollId, optionId, primaryVoterHash, now, now)
+          .run();
+      }
 
       const { results: rows } = await env.DB.prepare(
         `SELECT option_id, COUNT(*) AS cnt
@@ -1909,7 +1932,7 @@ async function handlePollsRequest(request, env, url) {
 
       return jsonResponse(
         request,
-        { ok: true, pollId, optionId, total, counts },
+        { ok: true, pollId, optionId: lockedOptionId, alreadyVoted, total, counts },
         200,
         { "Cache-Control": "no-store" }
       );
