@@ -1,3 +1,5 @@
+import generatedPollsData from "./generated-polls.json";
+
 export type PollKind = "weekly" | "matchup" | "flash";
 
 export interface PollOption {
@@ -22,7 +24,7 @@ export interface BrandPoll {
   relatedLabel?: string;
 }
 
-export const POLLS: BrandPoll[] = [
+export const MANUAL_POLLS: BrandPoll[] = [
   {
     id: "weekly-2026-12-02-holiday-drop",
     kind: "weekly",
@@ -109,6 +111,28 @@ export const POLLS: BrandPoll[] = [
     relatedLabel: "Browse Brands A–Z",
   },
 ];
+
+const GENERATED_POLLS: BrandPoll[] = Array.isArray(generatedPollsData)
+  ? (generatedPollsData as BrandPoll[])
+  : [];
+
+/**
+ * Combined registry of hand-crafted polls (`MANUAL_POLLS`) and auto-generated
+ * weekly polls (`generated-polls.json`), deduplicated by id and ordered newest first.
+ */
+export const POLLS: BrandPoll[] = (() => {
+  const byId = new Map<string, BrandPoll>();
+  for (const poll of GENERATED_POLLS) {
+    if (poll && poll.id) byId.set(poll.id, poll);
+  }
+  // Manual polls take precedence if the same id exists
+  for (const poll of MANUAL_POLLS) {
+    if (poll && poll.id) byId.set(poll.id, poll);
+  }
+  return Array.from(byId.values()).sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+  );
+})();
 
 export function isPollClosed(poll: BrandPoll, referenceNowMs = Date.now()): boolean {
   const closeTs = Date.parse(poll.closesAt);
