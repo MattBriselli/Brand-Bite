@@ -148,10 +148,11 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <div className="snow-backdrop" aria-hidden="true" />
         <AnalyticsProvider />
         <ScrollPositionRestorer />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="relative z-10 flex-1">{children}</main>
         <SiteFooter />
         <CopyToastHost />
       </body>

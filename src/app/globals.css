@@ -171,6 +171,94 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Lightweight GPU-composited snowfall background (0 JS, transform-only, respects reduced-motion) */
+.snow-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --snow-far: rgba(130, 160, 195, 0.32);
+  --snow-near: rgba(155, 182, 212, 0.42);
+  --snow-glint: rgba(255, 255, 255, 0.72);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .snow-backdrop {
+    --snow-far: rgba(255, 255, 255, 0.16);
+    --snow-near: rgba(255, 255, 255, 0.28);
+    --snow-glint: rgba(226, 240, 255, 0.36);
+  }
+}
+
+:root[data-theme="dark"] .snow-backdrop {
+  --snow-far: rgba(255, 255, 255, 0.16);
+  --snow-near: rgba(255, 255, 255, 0.28);
+  --snow-glint: rgba(226, 240, 255, 0.36);
+}
+
+.snow-backdrop::before,
+.snow-backdrop::after {
+  content: "";
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  top: -420px;
+  bottom: 0;
+  will-change: transform;
+}
+
+/* Far layer: smaller, slower flakes */
+.snow-backdrop::before {
+  background-image:
+    radial-gradient(2px 2px at 45px 60px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 140px 150px, var(--snow-glint) 50%, transparent 100%),
+    radial-gradient(2px 2px at 260px 95px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 355px 240px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(2px 2px at 95px 310px, var(--snow-glint) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 215px 360px, var(--snow-far) 50%, transparent 100%),
+    radial-gradient(2px 2px at 390px 40px, var(--snow-far) 50%, transparent 100%);
+  background-size: 420px 420px;
+  animation: snow-fall-far 26s linear infinite;
+}
+
+/* Near layer: slightly larger, gentle diagonal drift */
+.snow-backdrop::after {
+  background-image:
+    radial-gradient(3px 3px at 80px 90px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 210px 40px, var(--snow-glint) 45%, transparent 100%),
+    radial-gradient(3px 3px at 320px 200px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 150px 290px, var(--snow-near) 45%, transparent 100%),
+    radial-gradient(3px 3px at 380px 350px, var(--snow-glint) 45%, transparent 100%);
+  background-size: 420px 420px;
+  animation: snow-fall-near 18s linear infinite;
+}
+
+@keyframes snow-fall-far {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(18px, 420px, 0);
+  }
+}
+
+@keyframes snow-fall-near {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-24px, 420px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-backdrop::before,
+  .snow-backdrop::after {
+    animation: none;
+  }
+}
+
 /* Festive Christmas ribbon stripe (crimson, pine green, snow cream) */
 .holiday-ribbon {
   height: 4px;
