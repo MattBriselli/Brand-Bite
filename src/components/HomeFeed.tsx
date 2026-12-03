@@ -759,7 +759,8 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
       if (
         selectedBrandSlug !== "all" &&
         item.brandSlug !== selectedBrandSlug &&
-        !(item.crossoverBrandSlugs?.includes(selectedBrandSlug) ?? false)
+        !(item.crossoverBrandSlugs?.includes(selectedBrandSlug) ?? false) &&
+        !(item.editorialArticle?.tags?.includes(selectedBrandSlug) ?? false)
       ) {
         return false;
       }
@@ -772,6 +773,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
           item.category,
           item.sourceName,
           item.excerpt,
+          ...(item.editorialArticle?.body || []),
           ...(item.crossoverBrands || []),
           item.isCrossover ? "brand crossover collab" : "",
           ...tags,
@@ -783,21 +785,40 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
       return true;
     });
 
-    if (sortBy === "trending" && selectedBrandSlug === "all") {
-      return sortTrendingWithBrandDiversity(list, trendingMetricsMap);
+    const isSearchOrFiltered =
+      Boolean(q) ||
+      selectedBrandSlug !== "all" ||
+      selectedType !== "All" ||
+      onlyCrossovers ||
+      selectedCategory !== "All Categories" ||
+      timeRange !== "all" ||
+      selectedSourceId !== "all";
+
+    const sorted =
+      sortBy === "trending" && selectedBrandSlug === "all"
+        ? sortTrendingWithBrandDiversity(list, trendingMetricsMap)
+        : [...list].sort((a, b) => {
+            if (sortBy === "trending") {
+              const scoreA = trendingMetricsMap.get(a.id)?.score ?? 0;
+              const scoreB = trendingMetricsMap.get(b.id)?.score ?? 0;
+              if (scoreB !== scoreA) return scoreB - scoreA;
+            } else if (sortBy === "brand-asc") {
+              const cmp = a.brand.localeCompare(b.brand);
+              if (cmp !== 0) return cmp;
+            }
+            return b.publishedAt.localeCompare(a.publishedAt);
+          });
+
+    // Bias BrandBite Originals to the top whenever the user searches or filters
+    if (isSearchOrFiltered) {
+      const originals = sorted.filter((item) => item.kind === "editorial");
+      if (originals.length > 0 && originals.length < sorted.length) {
+        const wire = sorted.filter((item) => item.kind !== "editorial");
+        return [...originals, ...wire];
+      }
     }
 
-    return [...list].sort((a, b) => {
-      if (sortBy === "trending") {
-        const scoreA = trendingMetricsMap.get(a.id)?.score ?? 0;
-        const scoreB = trendingMetricsMap.get(b.id)?.score ?? 0;
-        if (scoreB !== scoreA) return scoreB - scoreA;
-      } else if (sortBy === "brand-asc") {
-        const cmp = a.brand.localeCompare(b.brand);
-        if (cmp !== 0) return cmp;
-      }
-      return b.publishedAt.localeCompare(a.publishedAt);
-    });
+    return sorted;
   }, [
     allUnifiedItems,
     timeRange,

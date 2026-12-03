@@ -33,8 +33,8 @@ interface ReviewArticleViewProps {
 }
 
 function renderRichParagraph(text: string): React.ReactNode[] {
-  // Supports inline markdown links [label](https://...) and promo codes `CODE`
-  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`/g;
+  // Supports inline markdown links [label](https://...), promo codes `CODE`, and **bold** spans
+  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -64,6 +64,15 @@ function renderRichParagraph(text: string): React.ReactNode[] {
         >
           {match[3]}
         </code>
+      );
+    } else if (match[4]) {
+      parts.push(
+        <strong
+          key={`bold-${keyIdx++}`}
+          className="font-extrabold text-[var(--text-primary)]"
+        >
+          {match[4]}
+        </strong>
       );
     }
     lastIndex = tokenRegex.lastIndex;
