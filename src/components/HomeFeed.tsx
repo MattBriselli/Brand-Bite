@@ -517,9 +517,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   }, []);
 
   useEffect(() => {
-    const serialized = searchParams.toString();
-    const isSubsequentNav =
-      prevSearchParamsRef.current !== null && prevSearchParamsRef.current !== serialized;
+    // Ignore ?card= modal sync updates so opening/swiping floating cards never resets active filters
+    const filterParams = new URLSearchParams(searchParams.toString());
+    filterParams.delete("card");
+    const serialized = filterParams.toString();
+    if (prevSearchParamsRef.current === serialized) return;
+    const isSubsequentNav = prevSearchParamsRef.current !== null;
     prevSearchParamsRef.current = serialized;
 
     const typeParam = searchParams.get("type");
