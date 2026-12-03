@@ -418,7 +418,6 @@ export function ArticleActionModal({
         )}
 
       <div
-        ref={scrollRef}
         {...swipeHandlers}
         style={
           dragOffsetX !== 0
@@ -433,11 +432,11 @@ export function ArticleActionModal({
               }
             : undefined
         }
-        className={`w-full ${
+        className={`relative flex flex-col w-full ${
           hasFullEditorialBody
             ? "sm:max-w-2xl max-h-[90dvh] sm:max-h-[88dvh]"
             : "sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh]"
-        } overflow-y-auto overscroll-contain touch-pan-y rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
+        } overflow-hidden rounded-t-3xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
           isDragging ? "transition-none" : "transition-all duration-200 ease-out"
         } ${
           isVisible
@@ -445,36 +444,36 @@ export function ArticleActionModal({
             : "opacity-0 scale-95 translate-y-3"
         }`}
       >
-        {/* Sticky modal header + mobile bottom-sheet grab handle */}
-        <div className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
-          <div className="sm:hidden flex justify-center pt-2 pb-0.5" aria-hidden="true">
+        {/* Fixed modal header + mobile bottom-sheet grab handle */}
+        <div className="shrink-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
+          <div className="sm:hidden flex justify-center pt-2.5 pb-1" aria-hidden="true">
             <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
           </div>
-          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-3.5">
+          <div className="flex items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-6 pt-2 pb-3 sm:py-3.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <BrandLogo slug={activeItem.brandSlug} name={activeItem.brand} size="sm" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-xs font-extrabold text-[var(--text-primary)] truncate">
+                <span className="text-sm sm:text-xs font-extrabold text-[var(--text-primary)] truncate">
                   {activeItem.brand}
                 </span>
-                <span className="px-1.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
+                <span className="hidden sm:inline-block px-1.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
                   {activeItem.type}
                 </span>
                 {activeItem.isCrossover && (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider text-[10px] bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-xs">
+                  <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider text-[10px] bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-xs">
                     <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
                     Crossover
                   </span>
                 )}
                 <span
-                  className="px-1.5 py-0.5 rounded text-[10px] font-bold text-white"
+                  className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-bold text-white"
                   style={{ backgroundColor: activeItem.sourceBadgeColor }}
                 >
                   {activeItem.sourceName}
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--text-secondary)]">
+              <p className="text-[11px] text-[var(--text-secondary)] truncate">
                 {activeItem.recencyLabel} • {activeItem.publishedFormatted}
               </p>
             </div>
@@ -483,19 +482,19 @@ export function ArticleActionModal({
           <div className="flex items-center gap-1.5 shrink-0">
             {(onPrev || onNext) && (
               <>
-                <div className="inline-flex md:hidden items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
+                <div className="inline-flex md:hidden items-center h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
                   <button
                     type="button"
                     onClick={onPrev}
                     disabled={!hasPrev}
                     aria-label="Previous card"
                     title="Previous card (←)"
-                    className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
                   {positionLabel && (
-                    <span className="px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                    <span className="px-1 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
                       {positionLabel}
                     </span>
                   )}
@@ -505,7 +504,7 @@ export function ArticleActionModal({
                     disabled={!hasNext}
                     aria-label="Next card"
                     title="Next card (→)"
-                    className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -522,7 +521,7 @@ export function ArticleActionModal({
               type="button"
               onClick={onClose}
               aria-label="Close article preview"
-              className="shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:p-2 shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -530,8 +529,11 @@ export function ArticleActionModal({
           </div>
         </div>
 
-        {/* Body */}
-        <div className="p-4 sm:p-6 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-5">
+        {/* Scrollable Body */}
+        <div
+          ref={scrollRef}
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y no-scrollbar sm:[scrollbar-width:thin] p-4 sm:p-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] space-y-4 sm:space-y-5"
+        >
           {activeItem.image && !imgFailed && (
             <div className="w-full max-h-64 sm:max-h-[300px] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
               <img
@@ -544,6 +546,24 @@ export function ArticleActionModal({
           )}
 
           <div className="space-y-2.5">
+            {/* Mobile-only clean metadata badge row (keeps top sheet header crisp & compact) */}
+            <div className="flex sm:hidden items-center gap-1.5 flex-wrap">
+              <span className="px-2 py-0.5 rounded-md font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
+                {activeItem.type}
+              </span>
+              {activeItem.isCrossover && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-extrabold uppercase tracking-wider text-[10px] bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-xs">
+                  <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
+                  Crossover
+                </span>
+              )}
+              <span
+                className="px-2 py-0.5 rounded-md text-[10px] font-bold text-white"
+                style={{ backgroundColor: activeItem.sourceBadgeColor }}
+              >
+                {activeItem.sourceName}
+              </span>
+            </div>
             {activeItem.isCrossover && (
               <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-3 py-1 text-xs font-extrabold text-fuchsia-700 dark:text-fuchsia-300">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -646,15 +666,38 @@ export function ArticleActionModal({
             )}
           </div>
 
-          {/* Action Bar: Upvote (no downvote), Read Full Story, Copy Link */}
+          {/* Action Bar: Full-width primary CTA + balanced 2-up secondary buttons on mobile; single row on desktop */}
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+              {activeItem.isExternal ? (
+                <a
+                  href={activeItem.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => onOutboundRead(activeItem)}
+                  className="order-1 sm:order-2 w-full sm:w-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 text-xs sm:text-sm font-bold transition-opacity"
+                >
+                  Read at {activeItem.sourceName}
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  href={activeItem.href}
+                  className="order-1 sm:order-2 w-full sm:w-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 text-xs sm:text-sm font-bold transition-opacity"
+                >
+                  {hasFullEditorialBody
+                    ? "Open Standalone Page"
+                    : "Read Full BrandBite Article"}
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              )}
+
               <button
                 type="button"
                 disabled={upvoting}
                 aria-pressed={hasUpvoted}
                 onClick={handleUpvoteClick}
-                className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-4 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer disabled:opacity-60 ${
+                className={`order-2 sm:order-1 flex-1 sm:flex-none inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-4 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer disabled:opacity-60 ${
                   hasUpvoted
                     ? "bg-[var(--accent-brand)] text-white shadow-xs"
                     : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
@@ -673,33 +716,10 @@ export function ArticleActionModal({
                 </span>
               </button>
 
-              {activeItem.isExternal ? (
-                <a
-                  href={activeItem.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => onOutboundRead(activeItem)}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 text-xs sm:text-sm font-bold transition-opacity"
-                >
-                  Read at {activeItem.sourceName}
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <Link
-                  href={activeItem.href}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 text-xs sm:text-sm font-bold transition-opacity"
-                >
-                  {hasFullEditorialBody
-                    ? "Open Standalone Page"
-                    : "Read Full BrandBite Article"}
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              )}
-
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3.5 text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="order-3 flex-1 sm:flex-none inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3.5 text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
                 Copy Link
@@ -719,10 +739,10 @@ export function ArticleActionModal({
           </div>
         </div>
 
-        {/* Soft bottom scroll fade so long articles don't hard-clip mid-line at the card edge */}
+        {/* Soft bottom scroll fade anchored cleanly to the card shell */}
         <div
           aria-hidden="true"
-          className="pointer-events-none sticky bottom-0 -mt-10 h-10 w-full bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/75 to-transparent"
         />
       </div>
 

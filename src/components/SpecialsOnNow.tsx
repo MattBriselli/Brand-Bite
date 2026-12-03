@@ -739,7 +739,6 @@ export function SpecialsOnNow({
               )}
 
             <div
-              ref={modalScrollRef}
               {...specialSwipeHandlers}
               style={
                 specialDragOffsetX !== 0
@@ -754,7 +753,7 @@ export function SpecialsOnNow({
                     }
                   : undefined
               }
-              className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto overscroll-contain touch-pan-y rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
+              className={`relative flex flex-col w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-hidden rounded-t-3xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
                 specialIsDragging
                   ? "transition-none"
                   : "transition-all duration-200 ease-out"
@@ -764,12 +763,12 @@ export function SpecialsOnNow({
                   : "opacity-0 scale-95 translate-y-3"
               }`}
             >
-              {/* Sticky header + mobile bottom-sheet grab handle */}
-              <div className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
-                <div className="sm:hidden flex justify-center pt-2 pb-0.5" aria-hidden="true">
+              {/* Fixed header + mobile bottom-sheet grab handle */}
+              <div className="shrink-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
+                <div className="sm:hidden flex justify-center pt-2.5 pb-1" aria-hidden="true">
                   <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
                 </div>
-                <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-3.5">
+                <div className="flex items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-6 pt-2 pb-3 sm:py-3.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <BrandLogo
                     slug={special.brandSlug}
@@ -784,7 +783,7 @@ export function SpecialsOnNow({
                     >
                       {special.brand}
                     </span>
-                    <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                    <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                       {special.cadence} • {special.windowLabel}
                     </p>
                   </div>
@@ -797,18 +796,18 @@ export function SpecialsOnNow({
                     if (idx < 0 || visibleSpecials.length < 2) return null;
                     return (
                       <>
-                        <div className="inline-flex md:hidden items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
+                        <div className="inline-flex md:hidden items-center h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
                           <button
                             type="button"
                             disabled={!hasPrev}
                             onClick={() => hasPrev && setOpenCommentId(visibleSpecials[idx - 1].id)}
                             aria-label="Previous special"
                             title="Previous special (←)"
-                            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                            className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
                           >
                             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                           </button>
-                          <span className="px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                          <span className="px-1 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
                             {idx + 1} / {visibleSpecials.length}
                           </span>
                           <button
@@ -817,7 +816,7 @@ export function SpecialsOnNow({
                             onClick={() => hasNext && setOpenCommentId(visibleSpecials[idx + 1].id)}
                             aria-label="Next special"
                             title="Next special (→)"
-                            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                            className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
                           >
                             <ChevronRight className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -832,7 +831,7 @@ export function SpecialsOnNow({
                     type="button"
                     onClick={() => setOpenCommentId(null)}
                     aria-label="Close special card"
-                    className="shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:p-2 shrink-0 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -840,8 +839,11 @@ export function SpecialsOnNow({
                 </div>
               </div>
 
-              {/* Body */}
-              <div className="p-4 sm:p-6 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-4">
+              {/* Scrollable Body */}
+              <div
+                ref={modalScrollRef}
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y no-scrollbar sm:[scrollbar-width:thin] p-4 sm:p-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] space-y-4"
+              >
                 {special.image && !brokenImages.has(special.id) && (
                   <div className="w-full max-h-64 sm:max-h-72 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
                     <img
@@ -963,10 +965,10 @@ export function SpecialsOnNow({
                 </div>
               </div>
 
-              {/* Soft bottom scroll fade */}
+              {/* Soft bottom scroll fade anchored cleanly to the card shell */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none sticky bottom-0 -mt-10 h-10 w-full bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/75 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/75 to-transparent"
               />
             </div>
 
