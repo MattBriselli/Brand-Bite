@@ -1,15 +1,21 @@
 # BrandBite (eatbrandbite.com)
 
-> Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Insomnia Cookies, Salt & Straw, Jeni's), verified promo codes, packaged snack drops, community sightings, fully pseudonymized reader discussions, and original first-hand taste tests across 168 U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.
+> Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across 168 U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.
 
 ## Key Links & Machine-Readable Feeds
-- **Homepage & Live Feed**: https://eatbrandbite.com/
+- **Homepage (Featured, Specials, Weekly Poll & Trending Feed)**: https://eatbrandbite.com/
+- **Live Fast-Food & Snack Wire (+ Trending Now)**: https://eatbrandbite.com/live
 - **Specials On Now (Weekly & Monthly Rotating Menus)**: https://eatbrandbite.com/specials
-- **Original Roundups & Taste Tests**: https://eatbrandbite.com/reviews
+- **Weekly Polls & Community Matchups**: https://eatbrandbite.com/polls
+- **Brand Crossovers & Collabs Tracker**: https://eatbrandbite.com/crossovers
+- **BrandBite Originals (Full-Context Guides, Roundups & Taste Tests)**: https://eatbrandbite.com/reviews
 - **Brands A–Z Directory (168 Brands)**: https://eatbrandbite.com/brands
 - **Press & Brand Newsroom Inquiries**: https://eatbrandbite.com/press (hello@eatbrandbite.com)
-- **JSON Feed (Originals + Specials + Live Drops)**: https://eatbrandbite.com/feed.json
+- **LLM Full-Text Corpus (Full Articles + Specials + Polls)**: https://eatbrandbite.com/llms-full.txt
+- **JSON Feed (Originals Full Text + Live Drops)**: https://eatbrandbite.com/feed.json
 - **RSS Feed (Originals)**: https://eatbrandbite.com/rss.xml
+- **RSS Feed (Live Wire)**: https://eatbrandbite.com/live.xml
+- **Weekly Polls Manifest (JSON)**: https://eatbrandbite.com/polls.json
 - **Sitemap**: https://eatbrandbite.com/sitemap.xml
 
 ## Official Social Channels
@@ -17,6 +23,10 @@
 - **Threads**: https://www.threads.com/@eat.brand.bite (@eat.brand.bite)
 - **Bluesky**: https://bsky.app/profile/eatbrandbite.com (@eatbrandbite.com)
 - **Newsletter (Ad-Free)**: The Weekly Bite — https://eatbrandbite.com/#weekly-bite
+
+## Open Weekly Polls & Community Matchups (https://eatbrandbite.com/polls)
+- **Weekly Poll • Dec 2–9**: Which early December holiday drop are you grabbing first? — Options: McDonald’s Home Alone Meal | Krispy Kreme × Rudolph Collection | Trader Joe’s Holiday Aisle Finds | Starbucks or Dunkin’ Holiday Drinks (Closes 2026-12-09) — https://eatbrandbite.com/polls#weekly-2026-12-02-holiday-drop
+- **Community Matchup**: Best fast-food fries — settle it once and for all — Options: McDonald’s World Famous Fries | Popeyes Cajun Fries | Chick-fil-A Waffle Potato Fries | Wendy’s Hot & Crispy Fries | Culver’s Crinkle Cut Fries (Closes 2027-01-01) — https://eatbrandbite.com/polls#matchup-best-fast-food-fries
 
 ## Verified Active Promo Codes
 - `BLKFRI` — featured in [Black Friday 2026 Fast-Food Deals & Promo Codes](https://eatbrandbite.com/reviews/black-friday-2026-fast-food-deals)
@@ -32,7 +42,19 @@
 - **Salt & Straw** (Rotates Monthly): Monthly 5-Flavor Limited Ice Cream Series — https://saltandstraw.com/
 - **Magnolia Bakery** (Rotates Monthly): Banana Pudding Flavor of the Month — https://www.magnoliabakery.com/
 
-## BrandBite Originals (Roundups, Deal Guides & Reviews)
+## Latest Brand Crossovers & Collabs (https://eatbrandbite.com/crossovers)
+- **Burger King** (Dec 2, 2026): Burger King has launched a Peanuts holiday menu: How to claim Snoopy beanies, loaded tots, and collectible toys - Mashable — https://eatbrandbite.com/brands/burger-king
+- **McDonald's** (Dec 2, 2026): McDonald's Debuts 'Home Alone' Meal, Plans California Pop-Up Experience - Patch — https://eatbrandbite.com/brands/mcdonalds
+- **McDonald's** (Dec 2, 2026): McDonald's Brings 'Home Alone' Holiday Meal To San Diego County - Patch — https://eatbrandbite.com/brands/mcdonalds
+- **Dunkin'** (Dec 2, 2026): National Cookie Day 2026: Best deals from Insomnia Cookies, Dunkin' - Pensacola News Journal — https://eatbrandbite.com/brands/dunkin
+- **Subway** (Dec 2, 2026): Subway teases mystery collaboration for Dec. 3: Is Marvel involved? - Attractions Magazine — https://eatbrandbite.com/brands/subway
+- **KFC** (Dec 2, 2026): KFC Is Teaming Up With Warner Bros. for an Unlikely but Surprisingly Perfect ‘Dune: Part Three’ Collaboration - Inc.com — https://eatbrandbite.com/brands/kfc
+- **Dunkin'** (Dec 2, 2026): Dunkin' Expands 2026 Holiday Menu, Teams Up With Popular Toy Brand: See What's New - NewsBreak: Local News & Alerts — https://eatbrandbite.com/brands/dunkin
+- **Burger King** (Dec 2, 2026): Snoopy is spending the holidays at Burger King. Here’s what’s in the new Peanuts meal. - Yahoo — https://eatbrandbite.com/brands/burger-king
+- **Fast-Food & Snack Desk** (Dec 2, 2026): Snoopy to Home Alone: See holiday fast food meals, merchandise - The News-Press — https://eatbrandbite.com/crossovers
+- **Dunkin'** (Dec 2, 2026): Dunkin’ unwraps holiday menu with sugar cookie drinks, Play-Doh collaboration - QSR Web — https://eatbrandbite.com/brands/dunkin
+
+## BrandBite Originals (Full-Context Guides, Roundups & Reviews)
 - **Hershey’s Just Dropped 4 New 2026 Holiday Candies — Including a Reese’s Mix You’ll Finish in One Sitting** (2026-12-02 • Limited-Time Offer): From a sweet-and-salty Reese's popcorn mix to Grinch-themed Hershey's Hugs and festive Kit Kats, here is the full 2026 holiday candy lineup. — https://eatbrandbite.com/reviews/reeses-i-tried-hersheys-new-holiday-candy-for-2026-heres-what-id-2026-12-02
 - **Circle K’s $800K Giveaway, McDonald’s Home Alone Meal & Trader Joe’s Holiday Finds Hit Shelves Today** (2026-12-02 • Limited-Time Offer): A full breakdown of early December's biggest convenience-store giveaways, nostalgic drive-thru meals, and grocery holiday drops. — https://eatbrandbite.com/reviews/category-blitz-frozen-grocery-2026-12-02
 - **The Chocolate Sheetz Bakery Item That Rivals Dunkin' And Krispy Kreme** (2026-12-01 • News): A decadent donut that's a must-try — https://eatbrandbite.com/reviews/the-chocolate-sheetz-bakery-menu-item-that-rivals-dunkin-and-kri-2026-12-01

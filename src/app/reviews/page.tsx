@@ -80,8 +80,54 @@ export default function ReviewsIndexPage() {
     b.publishedAt.localeCompare(a.publishedAt)
   );
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "BrandBite Originals — Fast Food & Snack Guides, Roundups & Taste Tests",
+        description:
+          "Original BrandBite seasonal roundups, full-context fast-food menu guides, verified promo codes, and first-hand taste tests.",
+        url: "https://eatbrandbite.com/reviews",
+        isPartOf: { "@id": "https://eatbrandbite.com/#website" },
+      },
+      {
+        "@type": "ItemList",
+        name: "BrandBite Originals",
+        numberOfItems: sortedReviews.length,
+        itemListElement: sortedReviews.map((art, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: art.title,
+          url: `https://eatbrandbite.com/reviews/${art.slug}`,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://eatbrandbite.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Originals & Reviews",
+            item: "https://eatbrandbite.com/reviews",
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className="space-y-3 border-b border-[var(--border-subtle)] pb-6">
         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[var(--accent-brand)]">
           <Sparkles className="w-4 h-4" aria-hidden="true" />

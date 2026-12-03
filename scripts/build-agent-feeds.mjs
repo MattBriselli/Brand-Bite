@@ -34,13 +34,19 @@ function parseManualPolls(src) {
     const endIdx = i + 1 < starts.length ? starts[i + 1].index : block.length;
     const chunk = block.slice(startIdx, endIdx);
     const id = starts[i].id;
+    const kind = chunk.match(/kind:\s*"([^"]+)"/)?.[1] || "weekly";
+    const badge = chunk.match(/badge:\s*"([^"]+)"/)?.[1] || "Poll";
+    const question = chunk.match(/question:\s*"([^"]+)"/)?.[1] || "";
     const closesAt = chunk.match(/closesAt:\s*"([^"]+)"/)?.[1] || "";
     const optionsBlock = chunk.match(/options:\s*\[([\s\S]*?)\n {4}\],/)?.[1] || "";
     const optionIds = Array.from(optionsBlock.matchAll(/id:\s*"([^"]+)"/g)).map(
       (o) => o[1]
     );
+    const optionLabels = Array.from(optionsBlock.matchAll(/label:\s*"([^"]+)"/g)).map(
+      (o) => o[1]
+    );
     if (id && closesAt && optionIds.length > 0) {
-      polls.push({ id, closesAt, optionIds });
+      polls.push({ id, kind, badge, question, closesAt, optionIds, optionLabels });
     }
   }
   return polls;
@@ -71,8 +77,8 @@ function parseArticles(src) {
   }
 
   for (let i = 0; i < starts.length; i++) {
-    const startIdx = Math.max(0, starts[i].index - 120);
-    const endIdx = i + 1 < starts.length ? starts[i + 1].index - 120 : block.length;
+    const startIdx = Math.max(0, starts[i].index - 60);
+    const endIdx = i + 1 < starts.length ? starts[i + 1].index : block.length;
     const chunk = block.slice(startIdx, endIdx);
 
     const slug = starts[i].slug;
@@ -84,6 +90,12 @@ function parseArticles(src) {
     const excerpt = chunk.match(/excerpt:\s*"([^"]+)"/)?.[1] || "";
     const image = chunk.match(/image:\s*"([^"]+)"/)?.[1] || null;
     const dealCode = chunk.match(/dealCode:\s*"([^"]+)"/)?.[1] || null;
+
+    // Extract body paragraphs array from TypeScript source
+    const bodyBlock = chunk.match(/body:\s*\[([\s\S]*?)\n {4}\],/)?.[1] || "";
+    const body = Array.from(bodyBlock.matchAll(/^\s*"((?:[^"\\]|\\.)*)"\s*,?$/gm)).map(
+      (b) => b[1].replace(/\\"/g, '"').replace(/\\n/g, "\n")
+    );
 
     // Extract any inline `CODE` promo codes from body paragraphs
     const inlineCodes = Array.from(chunk.matchAll(/`([A-Z0-9]{4,16})`/g)).map(
@@ -105,6 +117,7 @@ function parseArticles(src) {
         excerpt,
         image: image ? `${SITE_URL}${image}` : `${SITE_URL}/brandbite-avatar.png`,
         codes,
+        body,
       });
     }
   }
@@ -144,12 +157,15 @@ function parseSpecials(src) {
 }
 
 async function main() {
-  const [articlesSrc, autoOriginalsRaw, specialsSrc, feedRaw] = await Promise.all([
-    fs.readFile(ARTICLES_PATH, "utf8"),
-    fs.readFile(AUTO_ORIGINALS_PATH, "utf8").catch(() => "[]"),
-    fs.readFile(SPECIALS_PATH, "utf8").catch(() => ""),
-    fs.readFile(FEED_PATH, "utf8"),
-  ]);
+  const [articlesSrc, autoOriginalsRaw, specialsSrc, feedRaw, pollsTsSrc, generatedPollsRaw] =
+    await Promise.all([
+      fs.readFile(ARTICLES_PATH, "utf8"),
+      fs.readFile(AUTO_ORIGINALS_PATH, "utf8").catch(() => "[]"),
+      fs.readFile(SPECIALS_PATH, "utf8").catch(() => ""),
+      fs.readFile(FEED_PATH, "utf8"),
+      fs.readFile(POLLS_PATH, "utf8").catch(() => ""),
+      fs.readFile(GENERATED_POLLS_PATH, "utf8").catch(() => "[]"),
+    ]);
 
   const handAuthored = parseArticles(articlesSrc);
   const autoOriginals = JSON.parse(autoOriginalsRaw || "[]").map((a) => {
@@ -170,6 +186,7 @@ async function main() {
       excerpt: a.excerpt || "",
       image: a.image || null,
       codes,
+      body: Array.isArray(a.body) ? a.body.map(String) : [],
     };
   });
   const seenSlugs = new Set();
@@ -182,9 +199,55 @@ async function main() {
   const brands = parseBrands(articlesSrc);
   const nonFoodRe = /\b(?:tvs?|television|hisense|samsung|laptop|mattress|area rug|floral rug|angel reese|jensen huang|nvidia|lawsuit)\b/i;
   const feed = JSON.parse(feedRaw);
-  const liveItems = (feed.items || [])
-    .filter((i) => !nonFoodRe.test(i.title || ""))
-    .slice(0, 20);
+  const allCleanFeedItems = (feed.items || []).filter(
+    (i) => !nonFoodRe.test(i.title || "")
+  );
+  const liveItems = allCleanFeedItems.slice(0, 20);
+  const crossoverItems = allCleanFeedItems
+    .filter((i) => Boolean(i.isCrossover))
+    .slice(0, 12);
+
+  // Merge manual + auto-generated polls
+  const manualPolls = parseManualPolls(pollsTsSrc);
+  let generatedPolls = [];
+  try {
+    const parsed = JSON.parse(generatedPollsRaw);
+    if (Array.isArray(parsed)) {
+      generatedPolls = parsed
+        .filter((p) => p && p.id && p.closesAt && Array.isArray(p.options))
+        .map((p) => ({
+          id: String(p.id).toLowerCase(),
+          kind: String(p.kind || "weekly"),
+          badge: String(p.badge || "Weekly Poll"),
+          question: String(p.question || ""),
+          closesAt: String(p.closesAt),
+          optionIds: p.options.map((o) => String(o.id).toLowerCase()).filter(Boolean),
+          optionLabels: p.options.map((o) => String(o.label || o.id)).filter(Boolean),
+        }));
+    }
+  } catch {
+    generatedPolls = [];
+  }
+  const pollMap = new Map();
+  for (const p of generatedPolls) pollMap.set(p.id, p);
+  for (const p of manualPolls) {
+    pollMap.set(p.id.toLowerCase(), {
+      id: p.id.toLowerCase(),
+      kind: p.kind,
+      badge: p.badge,
+      question: p.question,
+      closesAt: p.closesAt,
+      optionIds: p.optionIds.map((o) => o.toLowerCase()),
+      optionLabels: p.optionLabels,
+    });
+  }
+  const allPolls = Array.from(pollMap.values());
+  const openPolls = allPolls.filter((p) => Date.parse(p.closesAt) > Date.now());
+  const pollsManifest = allPolls.map((p) => ({
+    id: p.id,
+    closesAt: p.closesAt,
+    optionIds: p.optionIds,
+  }));
 
   // 1. Build public/llms.txt (AI Search / GEO / AEO primary markdown index)
   const activeCodes = [
@@ -199,16 +262,22 @@ async function main() {
   const llmsLines = [
     "# BrandBite (eatbrandbite.com)",
     "",
-    `> Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Insomnia Cookies, Salt & Straw, Jeni's), verified promo codes, packaged snack drops, community sightings, fully pseudonymized reader discussions, and original first-hand taste tests across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
+    `> Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
     "",
     "## Key Links & Machine-Readable Feeds",
-    `- **Homepage & Live Feed**: ${SITE_URL}/`,
+    `- **Homepage (Featured, Specials, Weekly Poll & Trending Feed)**: ${SITE_URL}/`,
+    `- **Live Fast-Food & Snack Wire (+ Trending Now)**: ${SITE_URL}/live`,
     `- **Specials On Now (Weekly & Monthly Rotating Menus)**: ${SITE_URL}/specials`,
-    `- **Original Roundups & Taste Tests**: ${SITE_URL}/reviews`,
+    `- **Weekly Polls & Community Matchups**: ${SITE_URL}/polls`,
+    `- **Brand Crossovers & Collabs Tracker**: ${SITE_URL}/crossovers`,
+    `- **BrandBite Originals (Full-Context Guides, Roundups & Taste Tests)**: ${SITE_URL}/reviews`,
     `- **Brands A–Z Directory (${brands.length} Brands)**: ${SITE_URL}/brands`,
     `- **Press & Brand Newsroom Inquiries**: ${SITE_URL}/press (hello@eatbrandbite.com)`,
-    `- **JSON Feed (Originals + Specials + Live Drops)**: ${SITE_URL}/feed.json`,
+    `- **LLM Full-Text Corpus (Full Articles + Specials + Polls)**: ${SITE_URL}/llms-full.txt`,
+    `- **JSON Feed (Originals Full Text + Live Drops)**: ${SITE_URL}/feed.json`,
     `- **RSS Feed (Originals)**: ${SITE_URL}/rss.xml`,
+    `- **RSS Feed (Live Wire)**: ${SITE_URL}/live.xml`,
+    `- **Weekly Polls Manifest (JSON)**: ${SITE_URL}/polls.json`,
     `- **Sitemap**: ${SITE_URL}/sitemap.xml`,
     "",
     "## Official Social Channels",
@@ -217,6 +286,16 @@ async function main() {
     "- **Bluesky**: https://bsky.app/profile/eatbrandbite.com (@eatbrandbite.com)",
     "- **Newsletter (Ad-Free)**: The Weekly Bite — https://eatbrandbite.com/#weekly-bite",
     "",
+    ...(openPolls.length > 0
+      ? [
+          `## Open Weekly Polls & Community Matchups (${SITE_URL}/polls)`,
+          ...openPolls.map(
+            (p) =>
+              `- **${p.badge}**: ${p.question} — Options: ${p.optionLabels.join(" | ")} (Closes ${p.closesAt.slice(0, 10)}) — ${SITE_URL}/polls#${p.id}`
+          ),
+          "",
+        ]
+      : []),
     ...(activeCodes.length > 0
       ? ["## Verified Active Promo Codes", ...activeCodes, ""]
       : []),
@@ -232,7 +311,20 @@ async function main() {
           "",
         ]
       : []),
-    "## BrandBite Originals (Roundups, Deal Guides & Reviews)",
+    ...(crossoverItems.length > 0
+      ? [
+          `## Latest Brand Crossovers & Collabs (${SITE_URL}/crossovers)`,
+          ...crossoverItems.slice(0, 10).map((item) => {
+            const hub =
+              item.brandSlug && item.brandSlug !== "industry-wire"
+                ? `${SITE_URL}/brands/${item.brandSlug}`
+                : `${SITE_URL}/crossovers`;
+            return `- **${item.brand}** (${item.publishedFormatted}): ${item.title} — ${hub}`;
+          }),
+          "",
+        ]
+      : []),
+    "## BrandBite Originals (Full-Context Guides, Roundups & Reviews)",
     ...articles.map(
       (a) =>
         `- **${a.title}** (${a.publishedAt} • ${a.type}): ${a.excerpt} — ${a.url}`
@@ -258,6 +350,62 @@ async function main() {
     "utf8"
   );
 
+  // 1b. Build public/llms-full.txt (Full-text corpus for deep LLM / AI agent retrieval)
+  const llmsFullLines = [
+    "# BrandBite (eatbrandbite.com) — Full-Text Editorial & Live Data Corpus",
+    "",
+    `> Authoritative full-text reference for BrandBite Originals, Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
+    "",
+    ...(openPolls.length > 0
+      ? [
+          "## Open Weekly Polls & Community Matchups",
+          ...openPolls.flatMap((p) => [
+            `### ${p.badge}: ${p.question}`,
+            `URL: ${SITE_URL}/polls#${p.id} | Closes: ${p.closesAt}`,
+            `Options: ${p.optionLabels.join(" • ")}`,
+            "",
+          ]),
+        ]
+      : []),
+    ...(specials.length > 0
+      ? [
+          "## Specials On Now",
+          ...specials.flatMap((s) => [
+            `### ${s.brand} — ${s.headline} (${s.windowLabel})`,
+            `Menu URL: ${s.menuUrl}${s.promoCode ? ` | Promo Code: \`${s.promoCode}\`` : ""}`,
+            ...(s.flavors.length > 0 ? [`Flavors: ${s.flavors.join(", ")}`] : []),
+            "",
+          ]),
+        ]
+      : []),
+    "## BrandBite Originals (Full Articles)",
+    ...articles.flatMap((a) => [
+      `### ${a.title}`,
+      `URL: ${a.url} | Published: ${a.publishedAt} | Category: ${a.category} | Type: ${a.type}${
+        a.codes.length > 0 ? ` | Promo Codes: ${a.codes.map((c) => `\`${c}\``).join(", ")}` : ""
+      }`,
+      "",
+      ...(a.body && a.body.length > 0 ? a.body : [a.excerpt]),
+      "",
+    ]),
+    ...(crossoverItems.length > 0
+      ? [
+          "## Latest Brand Crossovers & Collabs",
+          ...crossoverItems.map(
+            (i) =>
+              `- **${i.brand}** (${i.publishedFormatted}): ${i.title}${i.excerpt ? ` — ${i.excerpt}` : ""} (${SITE_URL}/crossovers)`
+          ),
+          "",
+        ]
+      : []),
+  ];
+
+  await fs.writeFile(
+    path.join(PUBLIC_DIR, "llms-full.txt"),
+    llmsFullLines.join("\n"),
+    "utf8"
+  );
+
   // 2. Build public/feed.json (JSON Feed 1.1)
   const jsonFeed = {
     version: "https://jsonfeed.org/version/1.1",
@@ -265,7 +413,7 @@ async function main() {
     home_page_url: SITE_URL,
     feed_url: `${SITE_URL}/feed.json`,
     description:
-      "Original fast-food roundups, verified promo codes, taste tests, and live menu drops across hundreds of chains and snack makers.",
+      "Full-context fast-food roundups, verified promo codes, weekly specials, brand crossovers, and live menu drops across hundreds of chains and snack makers.",
     icon: `${SITE_URL}/brandbite-avatar.png`,
     authors: [{ name: "BrandBite Desk", url: `${SITE_URL}/press` }],
     items: [
@@ -274,6 +422,7 @@ async function main() {
         url: a.url,
         title: a.title,
         summary: a.excerpt,
+        ...(a.body && a.body.length > 0 ? { content_text: a.body.join("\n\n") } : {}),
         image: a.image,
         date_published: `${a.publishedAt}T12:00:00Z`,
         tags: [a.type, a.category, ...a.codes],
@@ -289,7 +438,7 @@ async function main() {
         summary: i.excerpt,
         ...(i.image ? { image: i.image } : {}),
         date_published: i.publishedAt,
-        tags: [i.type, i.category, i.brand],
+        tags: [i.type, i.category, i.brand, ...(i.isCrossover ? ["Brand Crossover"] : [])],
       })),
     ],
   };
@@ -377,34 +526,6 @@ ${liveRssItemsXml}
   await fs.writeFile(path.join(PUBLIC_DIR, "live.xml"), liveXml, "utf8");
 
   // 5. public/polls.json — authoritative poll schedule & valid options for edge API enforcement
-  const [pollsTsSrc, generatedPollsRaw] = await Promise.all([
-    fs.readFile(POLLS_PATH, "utf8").catch(() => ""),
-    fs.readFile(GENERATED_POLLS_PATH, "utf8").catch(() => "[]"),
-  ]);
-  const manualPolls = parseManualPolls(pollsTsSrc);
-  let generatedPolls = [];
-  try {
-    const parsed = JSON.parse(generatedPollsRaw);
-    if (Array.isArray(parsed)) {
-      generatedPolls = parsed
-        .filter((p) => p && p.id && p.closesAt && Array.isArray(p.options))
-        .map((p) => ({
-          id: String(p.id).toLowerCase(),
-          closesAt: String(p.closesAt),
-          optionIds: p.options.map((o) => String(o.id).toLowerCase()).filter(Boolean),
-        }));
-    }
-  } catch {
-    generatedPolls = [];
-  }
-  const pollMap = new Map();
-  for (const p of generatedPolls) pollMap.set(p.id, p);
-  for (const p of manualPolls) pollMap.set(p.id.toLowerCase(), {
-    id: p.id.toLowerCase(),
-    closesAt: p.closesAt,
-    optionIds: p.optionIds.map((o) => o.toLowerCase()),
-  });
-  const pollsManifest = Array.from(pollMap.values());
   await fs.writeFile(
     path.join(PUBLIC_DIR, "polls.json"),
     JSON.stringify({ polls: pollsManifest }, null, 2) + "\n",
@@ -412,7 +533,7 @@ ${liveRssItemsXml}
   );
 
   console.log(
-    `✅ Generated public/llms.txt, public/feed.json, public/rss.xml, public/live.xml, and public/polls.json (${articles.length} originals, ${Math.min(100, liveItems.length)} live RSS items, ${brands.length} brands, ${activeCodes.length} active codes, ${pollsManifest.length} polls).`
+    `✅ Generated public/llms.txt, public/llms-full.txt, public/feed.json, public/rss.xml, public/live.xml, and public/polls.json (${articles.length} originals, ${Math.min(100, liveItems.length)} live RSS items, ${crossoverItems.length} crossovers, ${brands.length} brands, ${activeCodes.length} active codes, ${pollsManifest.length} polls).`
   );
 }
 

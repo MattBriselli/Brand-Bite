@@ -107,7 +107,7 @@ jobs:
             node scripts/build-agent-feeds.mjs
             git config user.name "github-actions[bot]"
             git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-            git add src/data/auto-originals.json public/llms.txt public/feed.json public/rss.xml public/live.xml
+            git add src/data/auto-originals.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/live.xml public/polls.json
             git commit -m "chore: publish BrandBite Original ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git pull --rebase origin main
             git push origin main

@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { PollsHubClient } from "@/components/PollsHubClient";
+import { POLLS } from "@/data/polls";
 
 export const metadata: Metadata = {
   title: "Weekly Poll & Fast-Food Matchups | BrandBite",
@@ -35,5 +36,56 @@ export const metadata: Metadata = {
 };
 
 export default function PollsPage() {
-  return <PollsHubClient />;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "BrandBite Weekly Poll & Fast-Food Matchups",
+        description:
+          "Vote live in weekly fast-food drop polls and head-to-head community snack matchups on BrandBite.",
+        url: "https://eatbrandbite.com/polls",
+        isPartOf: { "@id": "https://eatbrandbite.com/#website" },
+      },
+      {
+        "@type": "ItemList",
+        name: "BrandBite Polls & Community Matchups",
+        numberOfItems: POLLS.length,
+        itemListElement: POLLS.map((poll, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: poll.question,
+          description: `${poll.badge} — Options: ${poll.options.map((o) => o.label).join(", ")}`,
+          url: `https://eatbrandbite.com/polls#${poll.id}`,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://eatbrandbite.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Weekly Polls & Matchups",
+            item: "https://eatbrandbite.com/polls",
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <PollsHubClient />
+    </>
+  );
 }

@@ -470,6 +470,11 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     const brandParam = searchParams.get("brand");
     const modeParam = searchParams.get("mode");
     const crossoverParam = searchParams.get("crossover");
+    const qParam = searchParams.get("q");
+
+    if (qParam && qParam.trim()) {
+      setSearchQuery(qParam.trim());
+    }
 
     if (crossoverParam === "1" || crossoverParam === "true") {
       setFeedMode("unified");

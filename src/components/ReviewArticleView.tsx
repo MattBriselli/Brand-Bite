@@ -198,6 +198,28 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
             image: [articleImageUrl],
             articleSection: article.category,
             keywords: article.tags.join(", "),
+            isAccessibleForFree: true,
+            wordCount: article.body
+              .join(" ")
+              .trim()
+              .split(/\s+/)
+              .filter(Boolean).length,
+            ...(article.brand && article.brand !== "BrandBite"
+              ? {
+                  about: {
+                    "@type": "Brand",
+                    name: article.brand,
+                  },
+                }
+              : {}),
+            ...(article.crossoverBrands && article.crossoverBrands.length > 0
+              ? {
+                  mentions: article.crossoverBrands.map((name) => ({
+                    "@type": "Brand",
+                    name,
+                  })),
+                }
+              : {}),
             author: {
               "@type": "Organization",
               name: article.author || "BrandBite Desk",

@@ -9,16 +9,16 @@ import { ADSENSE_CLIENT_ID } from "@/data/monetization";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eatbrandbite.com"),
-  title: "BrandBite | Fast Food Menu Drops, Weekly Specials & Snack Feed",
+  title: "BrandBite | Fast Food Menu Drops, Weekly Specials, Polls & Snack Feed",
   description:
-    "Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw), verified promo codes, and snack drops across hundreds of chains and brands.",
+    "Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw), Brand Crossovers, Weekly Polls, verified promo codes, and full-context snack guides across 168 chains and brands.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "BrandBite | Fast Food Menu Drops, Weekly Specials & Snack Feed",
+    title: "BrandBite | Fast Food Menu Drops, Weekly Specials, Polls & Snack Feed",
     description:
-      "Live fast-food menu news, limited-time offers, and packaged snack drops tracked across hundreds of chains.",
+      "Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and packaged snack drops.",
     url: "https://eatbrandbite.com",
     siteName: "BrandBite",
     type: "website",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BrandBite | Fast Food Menu Drops, Weekly Specials & Snack Feed",
+    title: "BrandBite | Fast Food Menu Drops, Weekly Specials, Polls & Snack Feed",
     description:
-      "Live fast-food menu news, limited-time offers, and packaged snack drops tracked across hundreds of chains.",
+      "Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and packaged snack drops.",
     images: ["/brandbite-avatar.png"],
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -64,6 +64,12 @@ export default function RootLayout({
           type="text/markdown"
           title="BrandBite — LLM & AI Agent Feed (llms.txt)"
           href="/llms.txt"
+        />
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title="BrandBite — LLM Full-Text Corpus (llms-full.txt)"
+          href="/llms-full.txt"
         />
         <link
           rel="alternate"
@@ -114,8 +120,16 @@ export default function RootLayout({
                   url: "https://eatbrandbite.com",
                   name: "BrandBite",
                   description:
-                    "Live fast-food menu news, limited-time offer tracking, verified promo codes, and packaged snack drops across hundreds of chains and brands.",
+                    "Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and packaged snack drops across 168 chains and brands.",
                   publisher: { "@id": "https://eatbrandbite.com/#organization" },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: {
+                      "@type": "EntryPoint",
+                      urlTemplate: "https://eatbrandbite.com/live?q={search_term_string}",
+                    },
+                    "query-input": "required name=search_term_string",
+                  },
                 },
               ],
             }),
