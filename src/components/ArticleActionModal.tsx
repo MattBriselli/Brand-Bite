@@ -370,6 +370,30 @@ export function ArticleActionModal({
       )}
 
       <div
+        className="w-full flex items-end sm:items-center justify-center md:gap-4 lg:gap-6"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
+      >
+        {/* Desktop Left Floating Prev Button */}
+        {(onPrev || onNext) && (
+          <button
+            type="button"
+            onClick={onPrev}
+            disabled={!hasPrev}
+            aria-label="Previous card"
+            title="Previous card (←)"
+            className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+              hasPrev
+                ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
+                : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+            } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
+          >
+            <ChevronLeft className="w-6 h-6" aria-hidden="true" />
+          </button>
+        )}
+
+      <div
         ref={scrollRef}
         {...swipeHandlers}
         style={
@@ -430,33 +454,40 @@ export function ArticleActionModal({
 
           <div className="flex items-center gap-1.5 shrink-0">
             {(onPrev || onNext) && (
-              <div className="inline-flex items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
-                <button
-                  type="button"
-                  onClick={onPrev}
-                  disabled={!hasPrev}
-                  aria-label="Previous card"
-                  title="Previous card (←)"
-                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
+              <>
+                <div className="inline-flex md:hidden items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
+                  <button
+                    type="button"
+                    onClick={onPrev}
+                    disabled={!hasPrev}
+                    aria-label="Previous card"
+                    title="Previous card (←)"
+                    className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  {positionLabel && (
+                    <span className="px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                      {positionLabel}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onNext}
+                    disabled={!hasNext}
+                    aria-label="Next card"
+                    title="Next card (→)"
+                    className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
                 {positionLabel && (
-                  <span className="hidden sm:inline px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                  <span className="hidden md:inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-secondary)] tabular-nums">
                     {positionLabel}
                   </span>
                 )}
-                <button
-                  type="button"
-                  onClick={onNext}
-                  disabled={!hasNext}
-                  aria-label="Next card"
-                  title="Next card (→)"
-                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
+              </>
             )}
 
             <button
@@ -658,6 +689,25 @@ export function ArticleActionModal({
             <ArticleComments articleSlug={discussionSlug} compact />
           </div>
         </div>
+      </div>
+
+        {/* Desktop Right Floating Next Button */}
+        {(onPrev || onNext) && (
+          <button
+            type="button"
+            onClick={onNext}
+            disabled={!hasNext}
+            aria-label="Next card"
+            title="Next card (→)"
+            className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+              hasNext
+                ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
+                : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+            } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"}`}
+          >
+            <ChevronRight className="w-6 h-6" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </div>
   );

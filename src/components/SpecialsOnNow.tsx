@@ -683,6 +683,32 @@ export function SpecialsOnNow({
             )}
 
             <div
+              className="w-full flex items-end sm:items-center justify-center md:gap-4 lg:gap-6"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setOpenCommentId(null);
+              }}
+            >
+              {/* Desktop Left Floating Prev Button */}
+              {visibleSpecials.length >= 2 && (
+                <button
+                  type="button"
+                  disabled={!modalHasPrev}
+                  onClick={() =>
+                    modalHasPrev && setOpenCommentId(visibleSpecials[activeModalIdx - 1].id)
+                  }
+                  aria-label="Previous special"
+                  title="Previous special (←)"
+                  className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+                    modalHasPrev
+                      ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
+                      : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+                  } ${modalVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
+                >
+                  <ChevronLeft className="w-6 h-6" aria-hidden="true" />
+                </button>
+              )}
+
+            <div
               ref={modalScrollRef}
               {...specialSwipeHandlers}
               style={
@@ -736,31 +762,36 @@ export function SpecialsOnNow({
                     const hasNext = idx >= 0 && idx < visibleSpecials.length - 1;
                     if (idx < 0 || visibleSpecials.length < 2) return null;
                     return (
-                      <div className="inline-flex items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
-                        <button
-                          type="button"
-                          disabled={!hasPrev}
-                          onClick={() => hasPrev && setOpenCommentId(visibleSpecials[idx - 1].id)}
-                          aria-label="Previous special"
-                          title="Previous special (←)"
-                          className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-                        >
-                          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                        <span className="hidden sm:inline px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                      <>
+                        <div className="inline-flex md:hidden items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
+                          <button
+                            type="button"
+                            disabled={!hasPrev}
+                            onClick={() => hasPrev && setOpenCommentId(visibleSpecials[idx - 1].id)}
+                            aria-label="Previous special"
+                            title="Previous special (←)"
+                            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                          >
+                            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                          <span className="px-1.5 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums">
+                            {idx + 1} / {visibleSpecials.length}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={!hasNext}
+                            onClick={() => hasNext && setOpenCommentId(visibleSpecials[idx + 1].id)}
+                            aria-label="Next special"
+                            title="Next special (→)"
+                            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+                          >
+                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <span className="hidden md:inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-secondary)] tabular-nums">
                           {idx + 1} / {visibleSpecials.length}
                         </span>
-                        <button
-                          type="button"
-                          disabled={!hasNext}
-                          onClick={() => hasNext && setOpenCommentId(visibleSpecials[idx + 1].id)}
-                          aria-label="Next special"
-                          title="Next special (→)"
-                          className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-                        >
-                          <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                      </div>
+                      </>
                     );
                   })()}
                   <button
@@ -896,6 +927,27 @@ export function SpecialsOnNow({
                   <ArticleComments articleSlug={`special-${special.id}`} compact />
                 </div>
               </div>
+            </div>
+
+              {/* Desktop Right Floating Next Button */}
+              {visibleSpecials.length >= 2 && (
+                <button
+                  type="button"
+                  disabled={!modalHasNext}
+                  onClick={() =>
+                    modalHasNext && setOpenCommentId(visibleSpecials[activeModalIdx + 1].id)
+                  }
+                  aria-label="Next special"
+                  title="Next special (→)"
+                  className={`hidden md:flex items-center justify-center w-12 h-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-200 ${
+                    modalHasNext
+                      ? "text-[var(--text-primary)] hover:text-[var(--accent-brand)] hover:border-[var(--accent-brand)]/60 hover:scale-105 active:scale-95 cursor-pointer"
+                      : "opacity-25 text-[var(--text-secondary)] cursor-default pointer-events-none"
+                  } ${modalVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"}`}
+                >
+                  <ChevronRight className="w-6 h-6" aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         );
