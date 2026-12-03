@@ -10,12 +10,79 @@ import {
   Link2,
   Loader2,
   Sparkles,
+  Tag,
+  Copy,
+  Check,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ArticleComments } from "@/components/ArticleComments";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { GoogleUserSession } from "@/lib/google-auth";
 import { fetchArticleSubtitle, toDiscussionSlug } from "@/lib/upvotes";
+
+function renderModalRichParagraph(text: string): React.ReactNode[] {
+  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let keyIdx = 0;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    if (match[1] && match[2]) {
+      parts.push(
+        <a
+          key={`link-${keyIdx++}`}
+          href={match[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80 transition-opacity"
+        >
+          {match[1]}
+        </a>
+      );
+    } else if (match[3]) {
+      parts.push(
+        <code
+          key={`code-${keyIdx++}`}
+          className="mx-0.5 inline-block rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-xs sm:text-sm font-extrabold tracking-wide text-[var(--accent-brand)]"
+        >
+          {match[3]}
+        </code>
+      );
+    } else if (match[4]) {
+      parts.push(
+        <strong
+          key={`bold-${keyIdx++}`}
+          className="font-extrabold text-[var(--text-primary)]"
+        >
+          {match[4]}
+        </strong>
+      );
+    }
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+function extractModalPromoCodes(paragraphs: string[], dealCode?: string): string[] {
+  const codes = new Set<string>();
+  if (dealCode) codes.add(dealCode);
+  const regex = /`([A-Z0-9][A-Z0-9_-]{2,20})`/g;
+  for (const p of paragraphs) {
+    let m: RegExpExecArray | null;
+    while ((m = regex.exec(p)) !== null) {
+      codes.add(m[1]);
+    }
+  }
+  return Array.from(codes);
+}
 
 export interface ArticleModalItem {
   id: string;
@@ -35,6 +102,10 @@ export interface ArticleModalItem {
   sourceName: string;
   sourceBadgeColor: string;
   editorialSlug?: string;
+  editorialSubtitle?: string;
+  editorialAuthor?: string;
+  editorialBody?: string[];
+  dealCode?: string;
   isCrossover?: boolean;
   crossoverBrands?: string[];
   crossoverBrandSlugs?: string[];
@@ -67,6 +138,7 @@ export function ArticleActionModal({
   const [loadingSubtitle, setLoadingSubtitle] = useState(false);
   const [authHint, setAuthHint] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   // Smoothly mount/animate in and animate out before unmounting
   useEffect(() => {
@@ -138,6 +210,26 @@ export function ArticleActionModal({
 
   const discussionSlug = activeItem.editorialSlug || toDiscussionSlug(activeItem.id);
   const displayedSubtitle = liveSubtitle || activeItem.excerpt;
+  const hasFullEditorialBody =
+    !activeItem.isExternal &&
+    Array.isArray(activeItem.editorialBody) &&
+    activeItem.editorialBody.length > 0;
+  const modalPromoCodes = hasFullEditorialBody
+    ? extractModalPromoCodes(activeItem.editorialBody || [], activeItem.dealCode)
+    : [];
+
+  const handleCopyPromoCode = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      // Ignore clipboard errors
+    }
+    setCopiedCode(code);
+    showCopyToast(`Promo code ${code} copied!`);
+    window.setTimeout(() => {
+      setCopiedCode((prev) => (prev === code ? null : prev));
+    }, 1800);
+  };
 
   const handleUpvoteClick = () => {
     if (!user) {
@@ -172,7 +264,11 @@ export function ArticleActionModal({
       }}
     >
       <div
-        className={`w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] transition-all duration-200 ease-out ${
+        className={`w-full ${
+          hasFullEditorialBody
+            ? "sm:max-w-2xl max-h-[90dvh] sm:max-h-[88dvh]"
+            : "sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh]"
+        } overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] transition-all duration-200 ease-out ${
           isVisible
             ? "opacity-100 scale-100 translate-y-0"
             : "opacity-0 scale-95 translate-y-3"
@@ -270,25 +366,69 @@ export function ArticleActionModal({
               {activeItem.title}
             </h2>
 
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3.5 sm:p-4 space-y-1.5">
-              {loadingSubtitle && !displayedSubtitle ? (
-                <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--accent-brand)]" aria-hidden="true" />
-                  Loading article summary...
-                </p>
-              ) : null}
-              {displayedSubtitle && (
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {displayedSubtitle}
-                </p>
-              )}
-              {liveSubtitle && (
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]/80 inline-flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
-                  Summary from {activeItem.sourceName}
-                </p>
-              )}
-            </div>
+            {hasFullEditorialBody ? (
+              <div className="space-y-4 pt-1">
+                {activeItem.editorialSubtitle &&
+                  activeItem.editorialSubtitle !== activeItem.title && (
+                    <p className="text-sm sm:text-base font-medium text-[var(--text-secondary)] leading-relaxed">
+                      {activeItem.editorialSubtitle}
+                    </p>
+                  )}
+
+                {modalPromoCodes.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-[var(--accent-brand)]/60 bg-[var(--bg-muted-card)] px-3.5 py-2.5 text-xs">
+                    <span className="inline-flex items-center gap-1 font-extrabold text-[var(--accent-brand)]">
+                      <Tag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      {modalPromoCodes.length === 1 ? "Promo Code:" : "Promo Codes:"}
+                    </span>
+                    {modalPromoCodes.map((code) => {
+                      const isCopied = copiedCode === code;
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() => handleCopyPromoCode(code)}
+                          className="inline-flex items-center gap-1 rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs font-extrabold tracking-wide text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
+                        >
+                          <span>{code}</span>
+                          {isCopied ? (
+                            <Check className="w-3 h-3 text-emerald-500" aria-hidden="true" />
+                          ) : (
+                            <Copy className="w-3 h-3 opacity-70" aria-hidden="true" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="space-y-3.5 text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed">
+                  {(activeItem.editorialBody || []).map((para, idx) => (
+                    <p key={idx}>{renderModalRichParagraph(para)}</p>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3.5 sm:p-4 space-y-1.5">
+                {loadingSubtitle && !displayedSubtitle ? (
+                  <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--accent-brand)]" aria-hidden="true" />
+                    Loading article summary...
+                  </p>
+                ) : null}
+                {displayedSubtitle && (
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {displayedSubtitle}
+                  </p>
+                )}
+                {liveSubtitle && (
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)]/80 inline-flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
+                    Summary from {activeItem.sourceName}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Action Bar: Upvote (no downvote), Read Full Story, Copy Link */}
@@ -335,7 +475,9 @@ export function ArticleActionModal({
                   onClick={onClose}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] hover:opacity-90 px-4 py-2.5 text-xs sm:text-sm font-bold transition-opacity"
                 >
-                  Read Full BrandBite Article
+                  {hasFullEditorialBody
+                    ? "Open Standalone Page"
+                    : "Read Full BrandBite Article"}
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               )}
