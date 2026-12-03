@@ -1,11 +1,86 @@
 "use client";
 
+import { readGoogleSession } from "@/lib/google-auth";
+
 const API_BASE = (
   process.env.NEXT_PUBLIC_SIGHTINGS_API_URL || "https://api.eatbrandbite.com/sightings"
 ).replace(/\/sightings\/?$/, "");
 
 const CLIENT_ID_STORAGE_KEY = "brandbite:client-id";
+const PV_VISITOR_KEY = "brandbite:pv-vid";
 const recordedClicksThisSession = new Set<string>();
+let lastCardViewKey = "";
+let lastCardViewAt = 0;
+
+function getPersistentVisitorId(): string {
+  if (typeof window === "undefined") return "";
+  const makeId = () =>
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID().slice(0, 16)
+      : Math.random().toString(36).slice(2, 14);
+  try {
+    let vid = localStorage.getItem(PV_VISITOR_KEY);
+    if (!vid) {
+      vid = makeId();
+      localStorage.setItem(PV_VISITOR_KEY, vid);
+    }
+    return vid;
+  } catch {
+    try {
+      let sid = sessionStorage.getItem(PV_VISITOR_KEY);
+      if (!sid) {
+        sid = makeId();
+        sessionStorage.setItem(PV_VISITOR_KEY, sid);
+      }
+      return sid;
+    } catch {
+      return "";
+    }
+  }
+}
+
+export function recordCardView(params: {
+  itemId: string;
+  cardTitle: string;
+  brandSlug?: string;
+  brandName?: string;
+  cardType?: string;
+  idToken?: string | null;
+}): void {
+  if (typeof window === "undefined" || !params.itemId) return;
+  const itemId = params.itemId.trim().toLowerCase().slice(0, 120);
+  if (!itemId) return;
+
+  // Guard against React StrictMode / immediate duplicate mounts within 1.5s
+  const now = Date.now();
+  if (itemId === lastCardViewKey && now - lastCardViewAt < 1500) return;
+  lastCardViewKey = itemId;
+  lastCardViewAt = now;
+
+  const session = readGoogleSession();
+  const idToken = params.idToken || session?.idToken || "";
+  const authState = idToken || session ? "logged_in" : "logged_out";
+
+  const payload = JSON.stringify({
+    itemId,
+    cardTitle: (params.cardTitle || itemId).trim().slice(0, 200),
+    brandSlug: (params.brandSlug || "industry-wire").trim().toLowerCase().slice(0, 64),
+    brandName: (params.brandName || params.brandSlug || "BrandBite").trim().slice(0, 80),
+    cardType: (params.cardType || "live").trim().toLowerCase().slice(0, 32),
+    authState,
+    sessionId: getPersistentVisitorId(),
+    ...(idToken.startsWith("bb1.") ? { idToken } : {}),
+  });
+
+  fetch(`${API_BASE}/telemetry/card-view`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: payload,
+    keepalive: true,
+  }).catch(() => {
+    // Non-blocking telemetry
+  });
+}
 
 function getClientId(): string {
   if (typeof window === "undefined") return "";

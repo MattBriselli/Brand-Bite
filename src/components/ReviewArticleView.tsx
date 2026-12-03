@@ -27,6 +27,7 @@ import {
   type GoogleUserSession,
 } from "@/lib/google-auth";
 import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
+import { recordCardView } from "@/lib/trending";
 
 interface ReviewArticleViewProps {
   article: Article;
@@ -115,6 +116,18 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
       active = false;
     };
   }, [authHydrated, article.id, googleUser?.idToken]);
+
+  useEffect(() => {
+    if (!authHydrated || !article?.id) return;
+    recordCardView({
+      itemId: article.id,
+      cardTitle: article.title,
+      brandSlug: article.brandSlug,
+      brandName: article.brand,
+      cardType: "review",
+      idToken: googleUser?.idToken,
+    });
+  }, [authHydrated, article?.id, article?.title, article?.brandSlug, article?.brand, googleUser?.idToken]);
 
   const handleToggleUpvote = async () => {
     if (upvoting) return;

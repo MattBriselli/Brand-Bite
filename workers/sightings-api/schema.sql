@@ -168,3 +168,32 @@ CREATE TABLE IF NOT EXISTS poll_votes (
 
 CREATE INDEX IF NOT EXISTS idx_poll_votes_poll_option
   ON poll_votes (poll_id, option_id);
+
+-- Cloudflare D1 Schema for Card View Telemetry (By User, By Card, By Brand, Zero PII)
+CREATE TABLE IF NOT EXISTS card_views (
+  day_bucket TEXT NOT NULL,
+  item_id TEXT NOT NULL,
+  card_title TEXT NOT NULL,
+  brand_slug TEXT NOT NULL,
+  brand_name TEXT NOT NULL,
+  card_type TEXT NOT NULL DEFAULT 'live',
+  viewer_key TEXT NOT NULL,
+  pseudo_id TEXT,
+  auth_state TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 1,
+  first_viewed_at TEXT NOT NULL,
+  last_viewed_at TEXT NOT NULL,
+  PRIMARY KEY (day_bucket, item_id, viewer_key)
+);
+
+CREATE INDEX IF NOT EXISTS idx_card_views_day
+  ON card_views (day_bucket DESC);
+
+CREATE INDEX IF NOT EXISTS idx_card_views_item
+  ON card_views (item_id, day_bucket DESC);
+
+CREATE INDEX IF NOT EXISTS idx_card_views_brand
+  ON card_views (brand_slug, day_bucket DESC);
+
+CREATE INDEX IF NOT EXISTS idx_card_views_pseudo
+  ON card_views (pseudo_id, day_bucket DESC);

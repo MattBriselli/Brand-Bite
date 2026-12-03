@@ -21,6 +21,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { ArticleComments } from "@/components/ArticleComments";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { GoogleUserSession } from "@/lib/google-auth";
+import { recordCardView } from "@/lib/trending";
 import { fetchArticleSubtitle, toDiscussionSlug } from "@/lib/upvotes";
 import { useCardSwipe } from "@/lib/useCardSwipe";
 
@@ -188,6 +189,19 @@ export function ArticleActionModal({
     const timer = window.setTimeout(() => setRenderedItem(null), 200);
     return () => window.clearTimeout(timer);
   }, [item]);
+
+  // Track card views by user, card, and brand whenever a card opens or is swiped to
+  useEffect(() => {
+    if (!item?.id) return;
+    recordCardView({
+      itemId: item.id,
+      cardTitle: item.title,
+      brandSlug: item.brandSlug,
+      brandName: item.brand,
+      cardType: item.type,
+      idToken: user?.idToken,
+    });
+  }, [item?.id, item?.title, item?.brandSlug, item?.brand, item?.type, user?.idToken]);
 
   // Close on Escape, navigate Prev/Next on Left/Right arrow keys, and lock body scroll while open
   useEffect(() => {

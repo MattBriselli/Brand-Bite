@@ -1877,6 +1877,91 @@ async function handlePageviewTelemetryRequest(request, env) {
   }
 }
 
+async function handleCardViewTelemetryRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  let raw;
+  try {
+    const text = await request.text();
+    if (text.length > 2048) return jsonResponse(request, { ok: false, error: "Payload too large." }, 413);
+    raw = JSON.parse(text);
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON." }, 400);
+  }
+
+  const itemId = cleanText(raw?.itemId || "", 120).toLowerCase();
+  if (!itemId || !/^[a-z0-9._:/-]+$/.test(itemId)) {
+    return jsonResponse(request, { ok: false, error: "Invalid itemId." }, 400);
+  }
+  const cardTitle = cleanText(raw?.cardTitle || itemId, 200) || itemId;
+  const brandSlug = cleanText(raw?.brandSlug || "industry-wire", 64).toLowerCase().replace(/[^a-z0-9-]/g, "") || "industry-wire";
+  const brandName = cleanText(raw?.brandName || brandSlug, 80) || brandSlug;
+  const cardType = cleanText(raw?.cardType || "live", 32).toLowerCase().replace(/[^a-z0-9_-]/g, "") || "live";
+  const sessionId = cleanText(raw?.sessionId || "", 64);
+
+  const authHeader = request.headers.get("Authorization") || "";
+  const headerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  const rawToken = typeof raw?.idToken === "string" && raw.idToken.startsWith("bb1.") ? raw.idToken : headerToken;
+
+  let pseudoId = null;
+  if (rawToken && rawToken.startsWith("bb1.")) {
+    const verified = await verifySessionToken(rawToken, env).catch(() => null);
+    if (verified?.pseudoId) {
+      pseudoId = verified.pseudoId;
+    }
+  }
+
+  const authState = pseudoId ? "logged_in" : raw?.authState === "logged_in" ? "logged_in" : "logged_out";
+
+  try {
+    const nowIso = new Date().toISOString();
+    const dayBucket = nowIso.slice(0, 10);
+    const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+    const viewerKey = pseudoId
+      ? `u:${pseudoId}`
+      : `a:${await hashIp(`${ip}:${sessionId || "anon"}`, `${env.IP_HASH_SALT || "brandbite"}:cv:${dayBucket}`)}`;
+
+    await env.DB.prepare(
+      `INSERT INTO card_views (
+         day_bucket, item_id, card_title, brand_slug, brand_name, card_type,
+         viewer_key, pseudo_id, auth_state, views, first_viewed_at, last_viewed_at
+       )
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+       ON CONFLICT(day_bucket, item_id, viewer_key) DO UPDATE SET
+         card_title = excluded.card_title,
+         brand_slug = excluded.brand_slug,
+         brand_name = excluded.brand_name,
+         card_type = excluded.card_type,
+         views = card_views.views + 1,
+         last_viewed_at = excluded.last_viewed_at`
+    )
+      .bind(
+        dayBucket,
+        itemId,
+        cardTitle,
+        brandSlug,
+        brandName,
+        cardType,
+        viewerKey,
+        pseudoId,
+        authState,
+        nowIso,
+        nowIso
+      )
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(JSON.stringify({ message: "telemetry_card_view_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
 let cachedPollsManifest = null;
 let cachedPollsFetchedAt = 0;
 const POLLS_MANIFEST_TTL_MS = 60 * 1000;
@@ -2230,6 +2315,10 @@ export default {
 
     if (url.pathname === "/telemetry/pageview") {
       return handlePageviewTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/card-view") {
+      return handleCardViewTelemetryRequest(request, env);
     }
 
     if (url.pathname === "/article-preview") {
