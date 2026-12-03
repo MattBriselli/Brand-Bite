@@ -315,6 +315,8 @@ a {
   border: 1px solid var(--border-subtle);
   border-radius: 1rem;
   overflow: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 

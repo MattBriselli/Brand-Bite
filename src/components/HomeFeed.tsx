@@ -237,7 +237,47 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [brokenImageIds, setBrokenImageIds] = useState<Set<string>>(() => new Set());
   const [filtersHydrated, setFiltersHydrated] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const prevSearchParamsRef = useRef<string | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Desktop keyboard shortcut: "/" or Cmd/Ctrl+K focuses search; scroll listener powers floating Back-to-Top pill
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (activeModalItem) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      const isTyping =
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        Boolean(target?.isContentEditable);
+
+      const isSlash = e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !isTyping;
+      const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+      if (!isSlash && !isCmdK) return;
+
+      e.preventDefault();
+      const input = searchInputRef.current;
+      if (input) {
+        document.getElementById("feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        input.focus({ preventScroll: true });
+        input.select();
+      }
+    };
+
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 700);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [activeModalItem]);
 
   // Restore sticky feed filters & radio selections across reloads
   useEffect(() => {
@@ -1658,14 +1698,15 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   aria-hidden="true"
                 />
                 <input
+                  ref={searchInputRef}
                   id="feed-search"
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search menu drops, chains, snacks..."
-                  className="theme-input w-full rounded-xl border pl-9 pr-8 py-2 text-sm focus:outline-none"
+                  className="theme-input w-full rounded-xl border pl-9 pr-10 py-2 text-sm focus:outline-none"
                 />
-                {searchQuery && (
+                {searchQuery ? (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
@@ -1674,6 +1715,14 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
+                ) : (
+                  <kbd
+                    aria-hidden="true"
+                    title="Press / or ⌘K to search"
+                    className="hidden lg:inline-flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--text-secondary)] pointer-events-none"
+                  >
+                    /
+                  </kbd>
                 )}
               </div>
 
@@ -2625,6 +2674,10 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             positionLabel={
               activeIdx >= 0 ? `${activeIdx + 1} / ${navList.length}` : undefined
             }
+            preloadImages={[
+              hasPrev ? navList[activeIdx - 1]?.image : null,
+              hasNext ? navList[activeIdx + 1]?.image : null,
+            ]}
             onPrev={
               hasPrev
                 ? () => {
@@ -2656,6 +2709,28 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           />
         );
       })()}
+
+      {/* Desktop Floating Back-to-Top Pill */}
+      <button
+        type="button"
+        onClick={() => {
+          const target = liveOnly ? null : document.getElementById("feed");
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }}
+        aria-label="Back to top of feed"
+        className={`hidden md:inline-flex items-center gap-1.5 fixed bottom-6 right-6 z-30 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 backdrop-blur-md px-3.5 py-2 text-xs font-extrabold text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] shadow-lg transition-all duration-200 cursor-pointer ${
+          showBackToTop && !activeModalItem
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-3 pointer-events-none"
+        }`}
+      >
+        <ArrowUp className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+        <span>Top</span>
+      </button>
     </div>
   );
 }

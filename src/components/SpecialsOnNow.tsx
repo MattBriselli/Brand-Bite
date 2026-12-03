@@ -163,6 +163,17 @@ export function SpecialsOnNow({
       if (underlyingCard) {
         underlyingCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
+      // Preload adjacent Prev/Next special photos for instant switching
+      const idx = visibleSpecials.findIndex((s) => s.id === active.id);
+      if (idx >= 0) {
+        const neighbors = [visibleSpecials[idx - 1]?.image, visibleSpecials[idx + 1]?.image];
+        for (const src of neighbors) {
+          if (typeof src === "string" && src.startsWith("http")) {
+            const img = new window.Image();
+            img.src = src;
+          }
+        }
+      }
       const raf = window.requestAnimationFrame(() => setModalVisible(true));
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";

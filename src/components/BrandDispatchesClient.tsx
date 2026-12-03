@@ -442,6 +442,10 @@ export function BrandDispatchesClient({
             positionLabel={
               activeIdx >= 0 ? `${activeIdx + 1} / ${items.length}` : undefined
             }
+            preloadImages={[
+              hasPrev ? items[activeIdx - 1]?.image : null,
+              hasNext ? items[activeIdx + 1]?.image : null,
+            ]}
             onPrev={
               hasPrev
                 ? () => {

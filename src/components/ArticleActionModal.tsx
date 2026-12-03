@@ -130,6 +130,7 @@ interface ArticleActionModalProps {
   hasPrev?: boolean;
   hasNext?: boolean;
   positionLabel?: string;
+  preloadImages?: (string | null | undefined)[];
 }
 
 export function ArticleActionModal({
@@ -146,6 +147,7 @@ export function ArticleActionModal({
   hasPrev = false,
   hasNext = false,
   positionLabel,
+  preloadImages,
 }: ArticleActionModalProps) {
   const [renderedItem, setRenderedItem] = useState<ArticleModalItem | null>(item);
   const [isVisible, setIsVisible] = useState(false);
@@ -229,6 +231,17 @@ export function ArticleActionModal({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [item, onClose, hasPrev, hasNext, onPrev, onNext]);
+
+  // Preload adjacent Prev/Next card photos so stepping through cards feels instant
+  useEffect(() => {
+    if (!item || !preloadImages || preloadImages.length === 0) return;
+    for (const src of preloadImages) {
+      if (typeof src === "string" && src.startsWith("http")) {
+        const img = new window.Image();
+        img.src = src;
+      }
+    }
+  }, [item, preloadImages]);
 
   // Clear auth hint once user signs in
   useEffect(() => {
