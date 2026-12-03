@@ -186,9 +186,16 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     const parsed = Date.parse(liveFeed.lastSyncedAt);
     return Number.isFinite(parsed) ? parsed : 0;
   });
+  const defaultSortBy: "latest" | "trending" = liveOnly ? "latest" : "trending";
   const [selectedCategory, setSelectedCategory] = useState<string>("All Categories");
   const [selectedBrandSlug, setSelectedBrandSlug] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<"latest" | "trending" | "brand-asc">("latest");
+  const [sortBy, setSortBy] = useState<"latest" | "trending" | "brand-asc">(defaultSortBy);
+  const [hasCustomSort, setHasCustomSort] = useState<boolean>(false);
+
+  const applyUserSort = (nextSort: "latest" | "trending" | "brand-asc") => {
+    setSortBy(nextSort);
+    setHasCustomSort(true);
+  };
   const [viewDensity, setViewDensity] = useState<"card" | "concise">("card");
   const [trendingClicks, setTrendingClicks] = useState<Record<string, number>>({});
   const [trendingComments, setTrendingComments] = useState<Record<string, number>>({});
@@ -221,7 +228,8 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
           timeRange: TimeRange;
           selectedCategory: string;
           selectedBrandSlug: string;
-          sortBy: "latest" | "trending" | "brand-asc";
+          homeSortBy: "latest" | "trending" | "brand-asc";
+          liveSortBy: "latest" | "trending" | "brand-asc";
           viewDensity: "card" | "concise";
           selectedLetter: string;
         }>;
@@ -278,12 +286,14 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
         ) {
           setSelectedBrandSlug(saved.selectedBrandSlug);
         }
+        const savedSurfaceSort = liveOnly ? saved.liveSortBy : saved.homeSortBy;
         if (
-          saved.sortBy === "latest" ||
-          saved.sortBy === "trending" ||
-          saved.sortBy === "brand-asc"
+          savedSurfaceSort === "latest" ||
+          savedSurfaceSort === "trending" ||
+          savedSurfaceSort === "brand-asc"
         ) {
-          setSortBy(saved.sortBy);
+          setSortBy(savedSurfaceSort);
+          setHasCustomSort(true);
         }
         if (saved.viewDensity === "card" || saved.viewDensity === "concise") {
           setViewDensity(saved.viewDensity);
@@ -305,27 +315,46 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
   useEffect(() => {
     if (!filtersHydrated) return;
     try {
-      localStorage.setItem(
-        HOME_FILTERS_STORAGE_KEY,
-        JSON.stringify({
-          feedMode,
-          selectedSourceId,
-          searchQuery,
-          selectedType,
-          onlyCrossovers,
-          timeRange,
-          selectedCategory,
-          selectedBrandSlug,
-          sortBy,
-          viewDensity,
-          selectedLetter,
-        })
-      );
+      let prev: Record<string, unknown> = {};
+      try {
+        const rawPrev = localStorage.getItem(HOME_FILTERS_STORAGE_KEY);
+        if (rawPrev) {
+          const parsed = JSON.parse(rawPrev);
+          if (parsed && typeof parsed === "object") prev = parsed;
+        }
+      } catch {
+        // Ignore parse errors
+      }
+
+      const nextPayload: Record<string, unknown> = {
+        ...prev,
+        feedMode,
+        selectedSourceId,
+        searchQuery,
+        selectedType,
+        onlyCrossovers,
+        timeRange,
+        selectedCategory,
+        selectedBrandSlug,
+        viewDensity,
+        selectedLetter,
+      };
+      delete nextPayload.sortBy;
+
+      const sortKey = liveOnly ? "liveSortBy" : "homeSortBy";
+      if (hasCustomSort) {
+        nextPayload[sortKey] = sortBy;
+      } else {
+        delete nextPayload[sortKey];
+      }
+
+      localStorage.setItem(HOME_FILTERS_STORAGE_KEY, JSON.stringify(nextPayload));
     } catch {
       // Ignore storage write errors
     }
   }, [
     filtersHydrated,
+    liveOnly,
     feedMode,
     selectedSourceId,
     searchQuery,
@@ -335,6 +364,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     selectedCategory,
     selectedBrandSlug,
     sortBy,
+    hasCustomSort,
     viewDensity,
     selectedLetter,
   ]);
@@ -807,7 +837,8 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     setSelectedCategory("All Categories");
     setSelectedBrandSlug("all");
     setSelectedSourceId("all");
-    setSortBy("latest");
+    setSortBy(defaultSortBy);
+    setHasCustomSort(false);
   };
 
   const crossoverCount = useMemo(
@@ -1130,7 +1161,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    setSortBy("trending");
+                    applyUserSort("trending");
                     trackFeedFilterSelect({ filterKind: "sort", filterValue: "trending" });
                     document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
                   }}
@@ -1343,7 +1374,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 type="button"
                 aria-pressed={sortBy === "latest"}
                 onClick={() => {
-                  setSortBy("latest");
+                  applyUserSort("latest");
                   trackFeedFilterSelect({ filterKind: "sort", filterValue: "latest" });
                 }}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${
@@ -1359,7 +1390,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 type="button"
                 aria-pressed={sortBy === "trending"}
                 onClick={() => {
-                  setSortBy("trending");
+                  applyUserSort("trending");
                   trackFeedFilterSelect({ filterKind: "sort", filterValue: "trending" });
                 }}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${
@@ -1510,7 +1541,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                   value={sortBy}
                   onChange={(e) => {
                     const val = e.target.value as "latest" | "trending" | "brand-asc";
-                    setSortBy(val);
+                    applyUserSort(val);
                     trackFeedFilterSelect({ filterKind: "sort", filterValue: val });
                   }}
                   className="theme-input w-full rounded-xl border pl-10 pr-3.5 py-2 sm:py-2.5 text-sm font-semibold focus:outline-none cursor-pointer"
