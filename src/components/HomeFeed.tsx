@@ -2338,46 +2338,6 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
           })}
         </div>
       </section>
-
-      {/* Native <details name="editorial-faq"> Exclusive Accordion Section */}
-      <section
-        aria-labelledby="faq-heading"
-        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8"
-      >
-        <h2 id="faq-heading" className="text-xl font-black text-[var(--text-primary)] mb-2">
-          About BrandBite&apos;s Live Wire, Specials &amp; Upcoming Reviews
-        </h2>
-        <p className="text-sm text-[var(--text-secondary)] mb-4">
-          Every card in the feed links directly to real reporting and brand menus, updated live alongside BrandBite Originals and reader comments.
-        </p>
-
-        <div className="divide-y divide-[var(--border-subtle)]">
-          <details name="editorial-faq" className="faq-item" open>
-            <summary>Which live sources power the BrandBite Wire?</summary>
-            <p className="text-sm leading-relaxed">
-              Our feed synthesizer pulls concurrently from {liveFeed.sources.length} active feeds covering hundreds of U.S. chains, cult grocers, and snack makers: <strong>Brand Eating</strong>, <strong>The Impulsive Buy</strong>, <strong>Sporked</strong>, <strong>QSR Magazine</strong>, <strong>Mashed</strong>, <strong>NOSH</strong>, <strong>Tasting Table</strong>, <strong>Nation&apos;s Restaurant News</strong>, <strong>Food Dive</strong>, plus category chain, bakery, and grocery wires.
-            </p>
-          </details>
-          <details name="editorial-faq" className="faq-item">
-            <summary>How do reader comments &amp; reactions work?</summary>
-            <p className="text-sm leading-relaxed">
-              Tap <strong>I Tried It</strong> or <strong>Want to Try</strong> on any rotating drop on <strong>Specials On Now</strong>, or sign in with Google to leave a comment directly on BrandBite articles, weekly specials, and brand hub pages. Comments pass through automated AI spam &amp; safety checks before posting live.
-            </p>
-          </details>
-          <details name="editorial-faq" className="faq-item">
-            <summary>When are original BrandBite reviews launching?</summary>
-            <p className="text-sm leading-relaxed">
-              Original first-hand taste tests, 10-point verdict scores, real table photos, and retail prices paid are <strong>coming soon</strong> — zero calorie counting and zero placeholder or AI-generated food reviews.
-            </p>
-          </details>
-          <details name="editorial-faq" className="faq-item">
-            <summary>How fresh is the live feed?</summary>
-            <p className="text-sm leading-relaxed">
-              Our feed continuously monitors fast-food newsrooms, snack desks, and rotating bakery menus, deduplicating and categorizing new menu drops, deals, and grocery finds live throughout the day.
-            </p>
-          </details>
-        </div>
-      </section>
         </>
       )}
 
