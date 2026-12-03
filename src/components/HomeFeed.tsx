@@ -1307,14 +1307,22 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                     : ""
                 }
               >
-                {homePolls.map((poll) => (
-                  <PollCard
+                {homePolls.map((poll, idx) => (
+                  <div
                     key={poll.id}
-                    poll={poll}
-                    compact
-                    stackedOptions={homePolls.length >= 2}
-                    showAllPollsLink
-                  />
+                    className={
+                      idx > 0
+                        ? "hidden lg:flex lg:flex-col"
+                        : "flex flex-col"
+                    }
+                  >
+                    <PollCard
+                      poll={poll}
+                      compact
+                      stackedOptions={homePolls.length >= 2}
+                      showAllPollsLink
+                    />
+                  </div>
                 ))}
               </div>
             );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type React from "react";
 
 interface UseCardSwipeOptions {
@@ -12,13 +12,13 @@ interface UseCardSwipeOptions {
   scrollRef?: React.RefObject<HTMLElement | null>;
 }
 
-const EDGE_GUARD_PX = 36; // Leave browser left/right edge zones untouched for native Back/Forward nav
-const LOCK_THRESHOLD_PX = 14; // Movement before locking axis
-const HORIZONTAL_RATIO = 1.6; // Require clearly horizontal drag so vertical scrolling is never hijacked
+const EDGE_GUARD_PX = 22; // Leave browser left/right edge zones untouched for native Back/Forward nav
+const LOCK_THRESHOLD_PX = 10; // Movement before locking axis
+const HORIZONTAL_RATIO = 1.2; // Forgive natural thumb arc while never hijacking vertical scrolling
 const DISMISS_RATIO = 1.4; // Require clearly downward pull when at top of card
-const COMMIT_DISTANCE_PX = 85; // Deliberate horizontal swipe distance
-const FLICK_DISTANCE_PX = 55; // Shorter distance allowed for a quick deliberate horizontal flick
-const FLICK_MAX_MS = 280;
+const COMMIT_DISTANCE_PX = 68; // Deliberate horizontal swipe distance
+const FLICK_DISTANCE_PX = 42; // Shorter distance allowed for a quick horizontal flick
+const FLICK_MAX_MS = 320;
 const DISMISS_DISTANCE_PX = 100; // Deliberate pull-down distance to dismiss
 const DISMISS_FLICK_PX = 68; // Quick downward flick threshold
 const DISMISS_FLICK_MAX_MS = 260;
@@ -66,6 +66,21 @@ export function useCardSwipe({
     setRawDx(0);
     setRawDy(0);
   };
+
+  // Prevent vertical scroll jitter only while an active horizontal/dismiss drag is locked
+  useEffect(() => {
+    if (!isDragging) return;
+    const preventNativeScroll = (e: TouchEvent) => {
+      const s = stateRef.current;
+      if (s.active && (s.axis === "horizontal" || s.axis === "dismiss") && e.cancelable) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener("touchmove", preventNativeScroll, { passive: false });
+    return () => {
+      window.removeEventListener("touchmove", preventNativeScroll);
+    };
+  }, [isDragging]);
 
   const onTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length !== 1) {
@@ -152,7 +167,6 @@ export function useCardSwipe({
     reset();
 
     if (axis === "horizontal") {
-      if (Math.abs(lastDx) <= Math.abs(lastDy) * HORIZONTAL_RATIO) return;
       const isDeliberate =
         Math.abs(lastDx) >= COMMIT_DISTANCE_PX ||
         (Math.abs(lastDx) >= FLICK_DISTANCE_PX && elapsed <= FLICK_MAX_MS);

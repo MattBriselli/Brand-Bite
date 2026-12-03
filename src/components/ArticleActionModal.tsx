@@ -437,7 +437,7 @@ export function ArticleActionModal({
           hasFullEditorialBody
             ? "sm:max-w-2xl max-h-[90dvh] sm:max-h-[88dvh]"
             : "sm:max-w-xl max-h-[88dvh] sm:max-h-[84dvh]"
-        } overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
+        } overflow-y-auto overscroll-contain touch-pan-y rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.45)] ${
           isDragging ? "transition-none" : "transition-all duration-200 ease-out"
         } ${
           isVisible
