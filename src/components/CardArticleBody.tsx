@@ -38,8 +38,8 @@ function extractPromoCodes(paragraphs: string[]): string[] {
 }
 
 function renderInlineRichText(text: string): React.ReactNode[] {
-  // Supports inline markdown links [label](https://...) and promo codes `CODE`
-  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`/g;
+  // Supports inline markdown links [label](https://...), promo codes `CODE`, and **bold** spans
+  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -70,6 +70,15 @@ function renderInlineRichText(text: string): React.ReactNode[] {
         >
           {match[3]}
         </code>
+      );
+    } else if (match[4]) {
+      parts.push(
+        <strong
+          key={`bold-${keyIdx++}`}
+          className="font-extrabold text-[var(--text-primary)]"
+        >
+          {match[4]}
+        </strong>
       );
     }
     lastIndex = tokenRegex.lastIndex;
@@ -130,15 +139,12 @@ export function CardArticleBody({
     }
   };
 
-  // --- BrandBite Original: Option A (first 2 paragraphs inline + Continue reading) ---
+  // --- BrandBite Original: Clean 4-line card preview + inline "Continue reading" ---
   if (editorialArticle && Array.isArray(editorialArticle.body) && editorialArticle.body.length > 0) {
     const paragraphs = editorialArticle.body;
-    const initialCount = 2;
-    const hasMore = paragraphs.length > initialCount;
-    const visibleParagraphs = expanded
-      ? paragraphs
-      : paragraphs.slice(0, initialCount);
-    const remainingCount = paragraphs.length - initialCount;
+    const hasMore = paragraphs.length > 1 || (paragraphs[0]?.length || 0) > 220;
+    const visibleParagraphs = expanded ? paragraphs : paragraphs.slice(0, 1);
+    const remainingCount = Math.max(1, paragraphs.length - 1);
 
     return (
       <div className="space-y-2.5">
@@ -177,7 +183,9 @@ export function CardArticleBody({
 
         <div className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
           {visibleParagraphs.map((para, idx) => (
-            <p key={idx}>{renderInlineRichText(para)}</p>
+            <p key={idx} className={expanded ? "" : "snippet"}>
+              {renderInlineRichText(para)}
+            </p>
           ))}
         </div>
 
@@ -212,7 +220,11 @@ export function CardArticleBody({
   }
 
   // --- External Wire Dispatch (or Community Sighting) ---
-  const canQuickPreview = Boolean(wireUrl && wireUrl.startsWith("https://"));
+  const canQuickPreview = Boolean(
+    wireUrl &&
+      wireUrl.startsWith("https://") &&
+      !wireUrl.startsWith("https://news.google.com/")
+  );
   const normalizedExcerpt = excerpt.toLowerCase().replace(/[^a-z0-9]/g, "");
   const normalizedPreview = (previewText || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const previewAddsNewInfo =

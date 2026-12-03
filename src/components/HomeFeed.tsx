@@ -958,7 +958,8 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
   }, [allUnifiedItems]);
 
   const specialsLatestByBrand = useMemo(() => {
-    const cutoff = (nowMs || Date.now()) - 7 * 24 * 60 * 60 * 1000;
+    if (!nowMs) return {};
+    const cutoff = nowMs - 7 * 24 * 60 * 60 * 1000;
     const map: Record<string, { title: string; url: string }> = {};
     for (const item of liveFeed.items || []) {
       if (!item.brandSlug || map[item.brandSlug]) continue;

@@ -562,6 +562,9 @@ function isUsableFeedImageUrl(url = "") {
     lower.includes("youtube.com/embed") ||
     lower.includes("youtu.be/") ||
     lower.includes("vimeo.com/") ||
+    lower.includes("qsr-logo-light-on-red") ||
+    lower.includes("giftcardfraud") ||
+    /-\d{2,3}x\d{2,3}\.(?:png|jpe?g|webp)(?:[?#].*)?$/.test(lower) ||
     /\.(?:mp4|webm|m3u8|mov)(?:[?#].*)?$/.test(lower)
   ) {
     return false;
