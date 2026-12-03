@@ -206,6 +206,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [activeModalItem, setActiveModalItem] = useState<ArticleModalItem | null>(null);
+  const [modalSource, setModalSource] = useState<"feed" | "trending-strip">("feed");
   const [visibleCount, setVisibleCount] = useState<number>(24);
   const [selectedLetter, setSelectedLetter] = useState<string>("ACTIVE");
   const [showMoreFilters, setShowMoreFilters] = useState<boolean>(false);
@@ -664,9 +665,13 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
     window.history.replaceState(window.history.state, "", nextUrl);
   };
 
-  const openArticleModal = (item: UnifiedCardItem) => {
+  const openArticleModal = (
+    item: UnifiedCardItem,
+    source: "feed" | "trending-strip" = "feed"
+  ) => {
     recordCardClick(item.id, item.brandSlug);
     syncCardQueryParam(item.id);
+    setModalSource(source);
     const recency = formatRelativeRecency(
       item.publishedAt,
       nowMs,
@@ -717,9 +722,11 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
 
   const closeArticleModal = () => {
     const lastId = activeModalItem?.id || null;
+    const lastSource = modalSource;
     setActiveModalItem(null);
+    setModalSource("feed");
     syncCardQueryParam(null);
-    if (lastId) {
+    if (lastId && lastSource === "feed") {
       window.requestAnimationFrame(() => scrollCardIntoView(lastId, "center"));
     }
   };
@@ -1542,7 +1549,7 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                           key={`trend-${item.id}`}
                           type="button"
                           tabIndex={showTrendingStrip ? 0 : -1}
-                          onClick={() => openArticleModal(item)}
+                          onClick={() => openArticleModal(item, "trending-strip")}
                           className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] p-3 flex flex-col justify-between transition-colors cursor-pointer"
                         >
                           <div className="space-y-2 w-full">
@@ -2545,7 +2552,10 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
       )}
 
       {(() => {
-        const baseNavList = displayItems.filter((i) => i.kind !== "sighting");
+        const baseNavList =
+          modalSource === "trending-strip"
+            ? topTrendingItems.map((t) => t.item)
+            : displayItems.filter((i) => i.kind !== "sighting");
         const navList =
           activeModalItem && !baseNavList.some((i) => i.id === activeModalItem.id)
             ? allUnifiedItems.filter((i) => i.kind !== "sighting")
@@ -2595,8 +2605,10 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
               hasPrev
                 ? () => {
                     const target = navList[activeIdx - 1];
-                    openArticleModal(target);
-                    window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                    openArticleModal(target, modalSource);
+                    if (modalSource === "feed") {
+                      window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                    }
                   }
                 : undefined
             }
@@ -2605,13 +2617,15 @@ export function HomeFeed({ liveOnly = false }: HomeFeedProps) {
                 ? () => {
                     const nextIdx = activeIdx + 1;
                     const target = navList[nextIdx];
-                    if (nextIdx >= visibleCount) {
+                    if (modalSource === "feed" && nextIdx >= visibleCount) {
                       setVisibleCount((c) => Math.max(c, nextIdx + 6));
                     }
-                    openArticleModal(target);
-                    window.requestAnimationFrame(() => {
-                      window.requestAnimationFrame(() => scrollCardIntoView(target.id));
-                    });
+                    openArticleModal(target, modalSource);
+                    if (modalSource === "feed") {
+                      window.requestAnimationFrame(() => {
+                        window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                      });
+                    }
                   }
                 : undefined
             }
