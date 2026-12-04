@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-04",
+      "trendKey": "category-blitz-breakfast-diners",
+      "label": "Breakfast & Diners Blitz (4 brands)",
+      "firedAt": "2026-12-04T15:18:48.275Z"
+    },
+    {
       "date": "2026-12-03",
       "trendKey": "sales-wave",
       "label": "Heavy Fast-Food Deal Wave (6 chains)",
@@ -44,6 +50,26 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-04",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "first-watch",
+      "crossoverBrandSlugs": [
+        "first-watch",
+        "mcdonalds",
+        "wawa",
+        "einstein-bros"
+      ],
+      "category": "Breakfast & Diners",
+      "type": "Trend",
+      "trendKey": "category-blitz-breakfast-diners",
+      "originalSlug": "category-blitz-breakfast-diners-2026-12-04",
+      "imageUrl": "https://www.eatthis.com/wp-content/uploads/sites/4/2026/12/McDonalds-sausage-mcmuffin-meal.png?strip=all&w=640",
+      "label": "Special Day / Trend — Breakfast & Diners Blitz (4 brands)",
+      "postedAt": "2026-12-04T15:18:48.275Z"
+    },
     {
       "date": "2026-12-03",
       "slot": "afternoon",
