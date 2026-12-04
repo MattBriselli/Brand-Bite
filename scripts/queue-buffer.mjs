@@ -1212,8 +1212,12 @@ async function main() {
     `🗓️  BrandBite Social Scheduler — Date (ET): ${todayEt} | Slot: ${slot} | Posted today: ${todaysPosts.length}/${MAX_POSTS_PER_DAY}`
   );
 
-  // Automated slot & daily cap guard (skipped only for explicit --text / --now manual overrides)
-  if (!opts.text && !opts.now && !opts.dryRun) {
+  const isManualOverride = Boolean(
+    opts.text || opts.now || preparedData?.postPayload?.kind === "custom"
+  );
+
+  // Automated slot & daily cap guard (skipped only for explicit --text / --now / custom prepared overrides)
+  if (!isManualOverride && !opts.dryRun) {
     if (todaysPosts.some((p) => p.slot === slot)) {
       console.log(
         `⏭️  ${slot} post already published today (${todayEt}). Skipping redundant trigger.`
@@ -1230,7 +1234,7 @@ async function main() {
 
   // Short-window local ledger idempotency guard (3 hours) so dual Cloudflare + GitHub triggers
   // firing within minutes of each other never double-post the same slot.
-  if (!opts.text && !opts.now && !opts.dryRun) {
+  if (!isManualOverride && !opts.dryRun) {
     const threeHoursAgo = Date.now() - 3 * 60 * 60 * 1000;
     const recentLocalHit = history.dailyPosts.find((p) => {
       const ts = Date.parse(p.postedAt || "");
@@ -1340,7 +1344,7 @@ async function main() {
     );
   }
 
-  if (!opts.text && !opts.now && !opts.dryRun && recentPosts.length > 0) {
+  if (!isManualOverride && !opts.dryRun && recentPosts.length > 0) {
     const threeHoursAgo = Date.now() - 3 * 60 * 60 * 1000;
     const recentHit = recentPosts.find((p) => {
       const ts = Date.parse(p.createdAt || "");
@@ -1747,7 +1751,7 @@ async function main() {
   }
 
   // 5. Persist ledger so afternoon runs know exactly what morning posted & special days respect cooldown
-  if (queuedCount > 0 && !opts.text) {
+  if (queuedCount > 0 && !opts.text && postPayload.kind !== "custom") {
     if (postPayload.kind === "trend" && detectedTrend) {
       history.firedAlerts.unshift({
         date: todayEt,
