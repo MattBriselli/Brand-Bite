@@ -27,6 +27,11 @@ interface ReviewsIndexClientProps {
   articles: Article[];
 }
 
+function shortArticleTypeLabel(type: Article["type"]): string {
+  if (type === "Limited-Time Offer") return "Limited Time";
+  return type;
+}
+
 export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
@@ -185,7 +190,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
               className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <ShieldCheck
-                className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
+                className="w-3.5 h-3.5 text-[var(--pill-active-bg)] dark:text-emerald-400"
                 aria-hidden="true"
               />
               Tap any upvote arrow — 100% pseudonymized
@@ -206,24 +211,23 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
               key={art.id}
               className={`card ${hasImg ? "has-image" : ""}`}
             >
+              {/* Direct <img> child preserves .card > img CSS subgrid row-1 full-width banner; .card-link::after makes the image clickable */}
               {hasImg && art.image && (
-                <Link href={`/reviews/${art.slug}`} className="block">
-                  <img
-                    src={art.image}
-                    alt={art.imageAlt}
-                    width={800}
-                    height={500}
-                    loading="lazy"
-                  />
-                </Link>
+                <img
+                  src={art.image}
+                  alt={art.imageAlt}
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                />
               )}
 
               <header className="px-5 pt-4 pb-2">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2.5">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between gap-2 text-xs mb-2.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     {art.review ? (
                       <span
-                        className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] inline-flex items-center gap-1 ${verdictBadgeClasses(
+                        className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] whitespace-nowrap inline-flex items-center gap-1 ${verdictBadgeClasses(
                           art.review.verdict
                         )}`}
                       >
@@ -231,20 +235,20 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                         {art.review.rating.toFixed(1)}/10 • {art.review.verdict}
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-md font-extrabold text-[11px] uppercase tracking-wider bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
-                        {art.type}
+                      <span className="px-2 py-0.5 rounded-md font-extrabold text-[11px] uppercase tracking-wider whitespace-nowrap bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
+                        {shortArticleTypeLabel(art.type)}
                       </span>
                     )}
                   </div>
                   <time
                     dateTime={art.publishedAt}
-                    className="text-[var(--text-secondary)] font-medium"
+                    className="text-[var(--text-secondary)] font-medium whitespace-nowrap shrink-0"
                   >
                     {art.publishedDateFormatted}
                   </time>
                 </div>
 
-                {/* Reddit-style headline row with direct one-tap upvote pill */}
+                {/* Reddit-style headline row with direct one-tap upvote button */}
                 <div className="flex items-start gap-3">
                   <button
                     type="button"
@@ -253,10 +257,10 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                     aria-label={`${isUpvoted ? "Remove upvote for" : "Upvote"} ${art.title} (${count} upvotes)`}
                     title={isUpvoted ? "Upvoted — click to remove" : "Upvote this post"}
                     onClick={(e) => void handleToggleUpvote(e, art.id)}
-                    className={`group/up shrink-0 min-w-[46px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-2 text-xs font-black tabular-nums transition-all cursor-pointer disabled:opacity-60 ${
+                    className={`group/up relative z-10 shrink-0 w-11 flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-black tabular-nums transition-all cursor-pointer disabled:opacity-60 ${
                       isUpvoted
                         ? "bg-[var(--accent-brand)] text-white shadow-xs ring-1 ring-[var(--accent-brand)]"
-                        : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/5"
+                        : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
                     <ArrowUp
@@ -266,7 +270,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                     <span className="text-[11px] leading-none">{count}</span>
                   </button>
 
-                  <h2 className="text-lg font-extrabold text-[var(--text-primary)] leading-snug min-w-0 flex-1">
+                  <h2 className="text-[1.05rem] font-extrabold text-[var(--text-primary)] leading-snug min-w-0 flex-1">
                     <Link
                       href={`/reviews/${art.slug}`}
                       className="card-link hover:text-[var(--accent-brand)] transition-colors"
@@ -281,34 +285,34 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                 <p className="snippet text-sm text-[var(--text-secondary)] leading-relaxed">
                   {art.excerpt}
                 </p>
-                <div className="rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                  <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                <div className="rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+                  <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5 truncate">
                     <Flame
-                      className="w-3.5 h-3.5 text-[var(--accent-brand)]"
+                      className="w-3.5 h-3.5 shrink-0 text-[var(--accent-brand)]"
                       aria-hidden="true"
                     />
-                    {art.category}
+                    <span className="truncate">{art.category}</span>
                   </span>
                   {art.review && (
-                    <span className="font-bold text-[var(--text-primary)]">
+                    <span className="font-bold text-[var(--text-primary)] whitespace-nowrap shrink-0">
                       {art.review.pricePaid}
                     </span>
                   )}
                 </div>
               </div>
 
-              <footer className="px-5 py-3.5 mt-2 border-t border-[var(--border-subtle)] bg-[var(--bg-muted-card)] flex items-center justify-between gap-2 text-xs">
+              <footer className="px-5 py-3 mt-2 border-t border-[var(--border-subtle)] bg-[var(--bg-muted-card)] flex items-center justify-between gap-3 text-xs">
                 <Link
                   href={`/brands/${art.brandSlug}`}
-                  className="font-bold text-[var(--text-primary)] bg-[var(--bg-subtle)] hover:opacity-85 px-2.5 py-1 rounded-md transition-opacity"
+                  className="font-bold text-[var(--text-primary)] bg-[var(--bg-subtle)] hover:opacity-85 px-2.5 py-1 rounded-md transition-opacity truncate max-w-[55%]"
                 >
                   {art.brand}
                 </Link>
                 <Link
                   href={`/reviews/${art.slug}`}
-                  className="font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
+                  className="font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
                 >
-                  {art.review ? "Read Full Verdict" : "Read Full Story"}
+                  {art.review ? "Read Verdict" : "Read Story"}
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </footer>

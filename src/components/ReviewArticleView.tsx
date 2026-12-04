@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowUp,
   Calendar,
+  Check,
   CheckCircle2,
   Copy,
   Flame,
@@ -82,7 +83,11 @@ function parsePromoCodes(
     });
 }
 
-function renderRichParagraph(text: string): React.ReactNode[] {
+function renderRichParagraph(
+  text: string,
+  copiedCode: string | null,
+  onCopy: (code: string) => void
+): React.ReactNode[] {
   // Supports inline markdown links [label](https://...), clickable promo codes `CODE`, and **bold** spans
   const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
   const parts: React.ReactNode[] = [];
@@ -108,16 +113,25 @@ function renderRichParagraph(text: string): React.ReactNode[] {
       );
     } else if (match[3]) {
       const codeText = match[3];
+      const isCopied = copiedCode === codeText;
       parts.push(
         <button
           key={`code-${keyIdx++}`}
           type="button"
-          onClick={() => void copyPromoCode(codeText)}
+          onClick={() => onCopy(codeText)}
           title={`Click to copy ${codeText}`}
-          className="mx-0.5 inline-flex items-center gap-1 rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10 transition-colors cursor-pointer align-baseline"
+          className={`mx-0.5 inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide transition-colors cursor-pointer align-baseline ${
+            isCopied
+              ? "border-emerald-500/60 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+              : "border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] text-[var(--accent-brand)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10"
+          }`}
         >
           <span>{codeText}</span>
-          <Copy className="w-3 h-3 opacity-70" aria-hidden="true" />
+          {isCopied ? (
+            <Check className="w-3 h-3" aria-hidden="true" />
+          ) : (
+            <Copy className="w-3 h-3 opacity-70" aria-hidden="true" />
+          )}
         </button>
       );
     } else if (match[4]) {
@@ -145,6 +159,15 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
   const [upvoteCount, setUpvoteCount] = useState(0);
   const [hasUpvoted, setHasUpvoted] = useState(false);
   const [upvoting, setUpvoting] = useState(false);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+
+  const handleCopyPromo = (code: string) => {
+    void copyPromoCode(code);
+    setCopiedCode(code);
+    window.setTimeout(() => {
+      setCopiedCode((prev) => (prev === code ? null : prev));
+    }, 2000);
+  };
 
   useEffect(() => {
     setGoogleUser(readGoogleSession());
@@ -499,42 +522,62 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
                 At a Glance
               </div>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                {quickFactsPromoCodes.map((entry) => (
-                  <div key={`${entry.code}-${entry.label || ""}`}>
-                    <button
-                      type="button"
-                      onClick={() => void copyPromoCode(entry.code)}
-                      title={`Click to copy promo code ${entry.code}`}
-                      className="group/promo w-full h-full flex items-start justify-between gap-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-left hover:border-[var(--accent-brand)] hover:shadow-xs transition-all cursor-pointer"
-                    >
-                      <span className="flex items-start gap-2 min-w-0">
-                        <Tag
-                          className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span className="min-w-0">
-                          <span className="block text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
-                            {entry.label
-                              ? `Verified Promo Code · ${entry.label}`
-                              : "Verified Promo Code"}
-                          </span>
-                          <span className="mt-1 flex items-center gap-2 flex-wrap">
-                            <code className="inline-block rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)] group-hover/promo:bg-[var(--accent-brand)]/10 transition-colors">
-                              {entry.code}
-                            </code>
-                            <span className="text-[11px] font-semibold text-[var(--text-secondary)] group-hover/promo:text-[var(--accent-brand)] transition-colors">
-                              Tap to copy
+                {quickFactsPromoCodes.map((entry) => {
+                  const isCopied = copiedCode === entry.code;
+                  return (
+                    <div key={`${entry.code}-${entry.label || ""}`}>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyPromo(entry.code)}
+                        title={`Click to copy promo code ${entry.code}`}
+                        className={`group/promo w-full h-full flex items-start justify-between gap-3 rounded-xl bg-[var(--bg-surface)] border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                          isCopied
+                            ? "border-emerald-500/70 shadow-xs"
+                            : "border-[var(--border-subtle)] hover:border-[var(--accent-brand)] hover:shadow-xs"
+                        }`}
+                      >
+                        <span className="flex items-start gap-2 min-w-0">
+                          <Tag
+                            className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <span className="min-w-0">
+                            <span className="block text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                              {entry.label
+                                ? `Verified Promo Code · ${entry.label}`
+                                : "Verified Promo Code"}
+                            </span>
+                            <span className="mt-1 flex items-center gap-2 flex-wrap">
+                              <code className="inline-block rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)] group-hover/promo:bg-[var(--accent-brand)]/10 transition-colors">
+                                {entry.code}
+                              </code>
+                              <span
+                                className={`text-[11px] font-bold transition-colors ${
+                                  isCopied
+                                    ? "text-emerald-600 dark:text-emerald-400"
+                                    : "text-[var(--text-secondary)] group-hover/promo:text-[var(--accent-brand)]"
+                                }`}
+                              >
+                                {isCopied ? "Copied!" : "Tap to copy"}
+                              </span>
                             </span>
                           </span>
                         </span>
-                      </span>
-                      <Copy
-                        className="w-4 h-4 text-[var(--text-secondary)] group-hover/promo:text-[var(--accent-brand)] shrink-0 mt-0.5 transition-colors"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </div>
-                ))}
+                        {isCopied ? (
+                          <Check
+                            className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Copy
+                            className="w-4 h-4 text-[var(--text-secondary)] group-hover/promo:text-[var(--accent-brand)] shrink-0 mt-0.5 transition-colors"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
                 {quickFacts.price && (
                   <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
                     <Receipt className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
@@ -673,7 +716,9 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
           {/* Editorial Body */}
           <div className="space-y-5 text-base text-[var(--text-primary)] leading-relaxed">
             {article.body.map((paragraph, idx) => (
-              <p key={idx}>{renderRichParagraph(paragraph)}</p>
+              <p key={idx}>
+                {renderRichParagraph(paragraph, copiedCode, handleCopyPromo)}
+              </p>
             ))}
           </div>
 
