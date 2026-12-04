@@ -267,7 +267,7 @@ async function main() {
   const specials = parseSpecials(specialsSrc);
   const brands = parseBrands(articlesSrc);
   const nonFoodRe =
-    /\b(?:tvs?|television|hisense|samsung|laptop|mattress|area rug|floral rug|angel reese|jensen huang|nvidia|lawsuit|footwear|sneakers?|canvas vamps|hypebeast|franchisees?\s+acquire|acquires?\s+.*\s+units|to open(?: new)? .* store|opens?(?: doors to)? (?:new|".*") (?:store|location)|hiring starts|holiday decor)\b/i;
+    /\b(?:tvs?|television|hisense|samsung|laptop|mattress|area rug|floral rug|angel reese|jensen huang|nvidia|lawsuit|franchisees?\s+acquire|acquires?\s+.*\s+units|to open(?: new)? .* store|opens?(?: doors to)? (?:new|".*") (?:store|location)|hiring starts|holiday decor|same-store sales|appoints?\s+[A-Z]|chief\s+(?:marketing|ai|executive|financial)\s+officer|cpg\s+(?:week|insider))\b/i;
   const feed = JSON.parse(feedRaw);
   const allCleanFeedItems = (feed.items || []).filter(
     (i) => !nonFoodRe.test(i.title || "")

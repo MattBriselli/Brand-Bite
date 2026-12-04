@@ -441,11 +441,41 @@ const NOISE_TITLE_PATTERNS = [
   /[\u0600-\u06FF\u0400-\u04FF\u4E00-\u9FFF]/,
 ];
 
+const CONSUMER_KEEP_GUARD_RE =
+  /\b(?:recall(?:ed|s)?|best\s+new\s+restaurants?|what'?s\s+on\s+the\s+menu|first-of-its-kind|packaging\s+suit)\b/i;
+
+const STORE_OPENING_OR_HIRING_PATTERNS = [
+  /\b(?:to\s+open\b|opens?\s+(?:new|doors|first|second|third|fourth|its\s+(?:first|second|\d+(?:st|nd|rd|th))|flagship|\d+(?:st|nd|rd|th)\b|at\s+|in\s+[A-Z]|"[^"]+")|opening\s+(?:new|soon|next|this|its|a\s+new|in\s+[A-Z])|new\s+(?:location|locations|store|stores|restaurant|restaurants|shop|drive-thru|travel\s+center|club|clubs|cafe|outlet)\b|store\s+opening|grand\s+opening|ribbon\s+cutting|breaks?\s+ground|signs?\s+lease|to\s+enter\s+[A-Z][a-z]+,\s+[A-Z]|plans?\s+to\s+open|expansion\s+(?:with\s+new|into|in\s+[A-Z])|continues?\s+.*\s+expansion|shutter(?:s|ing)\s+\d*\s*(?:stores?|locations?|restaurants?)|closing\s+(?:its|\d+|dozens|hundreds|stores?|locations?)|bankruptcy|chapter\s+11)\b/i,
+  /\b(?:hiring\s+(?:starts|for|\d+)|now\s+hiring|job\s+fair|hires?\s+(?:a\s+|new\s+)?(?:chief|ceo|cfo|cmo|coo|cto|president|vp|director|head\s+of)|recruiting\s+for|employment\s+opportunities|layoffs?|cuts?\s+\d+\s+jobs?|unioniz|workers?\s+strike|joint-employer\s+bill)\b/i,
+];
+
+const CORPORATE_BUSINESS_PATTERNS = [
+  /\b(?:franchisee|franchisees|franchise\s+(?:agreement|deal|group|operator|expansion|growth|partner|units?)|appoints?\s+[A-Z]|names?\s+(?:new\s+)?(?:ceo|cfo|cmo|coo|cto|president|chief|vp|director)|senior\s+marketing\s+director|chief\s+(?:executive|financial|marketing|operating|ai)\s+officer|earnings|quarterly\s+(?:results|sales|revenue)|q[1-4]\s+(?:202\d\s+)?(?:earnings|results|sales|revenue)|same-store\s+sales|stock\s+(?:price|jumps|falls|drops|surges|slides)|shares\s+(?:jump|fall|drop|surge|slide)|wall\s+street|investor\s+day|sec\s+filing|ipo\b|private\s+equity|board\s+of\s+directors|turnaround\s+effort|cpg\s+(?:week|insider|brands)|amuse-bouche|retail\s+media|supply\s+chain|commodity\s+prices?|cocoa\s+volatility|agritalia|private\s+label\s+strategy|m&a\s+table)\b/i,
+];
+
 export function isNoiseItem(title, summary = "", source = {}) {
   const normalizedTitle = normalizeQuotes(title);
   if (NOISE_TITLE_PATTERNS.some((re) => re.test(normalizedTitle))) {
     return true;
   }
+
+  // Keep recalls, major non-franchise brand acquisitions, sneakers/apparel, plush/merch collabs,
+  // and high-interest menu/first-of-its-kind consumer stories.
+  if (!CONSUMER_KEEP_GUARD_RE.test(normalizedTitle)) {
+    if (STORE_OPENING_OR_HIRING_PATTERNS.some((re) => re.test(normalizedTitle))) {
+      return true;
+    }
+    const isFranchisee = /\bfranchisee/i.test(normalizedTitle);
+    const isMajorBrandAcquisition =
+      /\b(?:acquires?|acquisition|to\s+buy|buys?)\b/i.test(normalizedTitle) && !isFranchisee;
+    if (
+      !isMajorBrandAcquisition &&
+      CORPORATE_BUSINESS_PATTERNS.some((re) => re.test(normalizedTitle))
+    ) {
+      return true;
+    }
+  }
+
   // Drop home-cooking DIY recipe how-tos on lifestyle feeds
   if (
     source.id === "tastingtable" &&
