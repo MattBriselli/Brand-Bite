@@ -1,9 +1,12 @@
 # BrandBite Publishing & Social Media Rules
 
 ## Platform-Native Social Formatting
-- **Instagram — NEVER post raw URLs (`https://...`) in captions:** Instagram does not make caption links clickable, and raw URLs look amateurish. Always strip full URLs for Instagram and use a native CTA instead (e.g., *"Full cheat sheet via link in bio 👆"*, *"Live tracker at link in bio"*).
-- **Threads & Bluesky — Clickable URLs allowed:** Keep clean `https://eatbrandbite.com/...` links on Threads and Bluesky (within Bluesky's 300-grapheme limit) so rich OpenGraph cards unfurl cleanly.
-- **Format per channel:** Never send an identical URL-bearing caption verbatim to Instagram; automated scripts (`scripts/queue-buffer.mjs`, `scripts/detect-same-day-trends.mjs`, `scripts/draft-socials.mjs`) must format captions per platform.
+- **Specific, Detail-Rich Captions (Never Vague Teasers):** Give readers real value right in the social post! Include concrete specifics — exact flavor names, key items, prices, launch/end dates, where to find it (stores/apps), dairy-free/oat-milk notes when covering dairy, and 1 verified promo code on deal posts — instead of generic filler hooks (*"New drop is here, check our site!"*). Still give readers a clear reason to tap through to `eatbrandbite.com` (full lineup, official brand links, extra promo codes, or live tracker).
+- **Use Each Platform's Real Character Budget:** Don't squash Instagram and Threads down to Bluesky's 300-grapheme limit!
+  - **Bluesky (≤ 290 graphemes):** Crisp, specific summary naming the concrete item/flavor/price/date or 1 code + clickable `https://eatbrandbite.com/...` URL.
+  - **Threads (≤ 480 chars):** Richer 2–3 sentence breakdown + concrete quick-fact lines (`Price · Dates · Where`) + clickable `https://eatbrandbite.com/...` URL.
+  - **Instagram (450–1,000 chars, URL-free):** Scannable mini-guide right in the caption with concrete flavors, bulleted facts (price, dates, stores, 1 code, oat-milk/dairy-free note), and a native link-in-bio CTA (*"👆 Full breakdown, official brand links & more codes via link in bio!"*). **NEVER post raw URLs (`https://...`) in Instagram captions.**
+- **Format per channel:** Never send an identical URL-bearing or Bluesky-clamped caption verbatim to Instagram; automated scripts (`scripts/queue-buffer.mjs`, `scripts/detect-same-day-trends.mjs`, `scripts/draft-socials.mjs`) and manual dispatches (`custom_text`, `custom_threads_text`, `custom_instagram_text`) must format captions per platform.
 
 ## Brand Voice & Editorial Guardrails
 - **Voice:** Helpful, friendly, upbeat, and concise — warm, genuinely useful, and easy to skim without snark or sardonicism. Highlight what's new, why it's fun or worth knowing, and where to find it (first-hand human taste-test reviews remain 100% honest and fair). Avoid industry jargon (`"LTOs"`, `"CPG"`) in reader-facing copy.

@@ -28,7 +28,15 @@ on:
           - "false"
           - "true"
       custom_text:
-        description: "Optional custom caption to push to all 3 channels"
+        description: "Optional custom caption for Bluesky (<= 290 chars; fallback for Threads/IG if channel overrides omitted)"
+        required: false
+        default: ""
+      custom_threads_text:
+        description: "Optional richer custom caption for Threads (<= 480 chars, clickable URL allowed)"
+        required: false
+        default: ""
+      custom_instagram_text:
+        description: "Optional richer, URL-free custom caption for Instagram (450-1400 chars with specifics + link in bio CTA)"
         required: false
         default: ""
       custom_image:
@@ -72,6 +80,8 @@ jobs:
       - name: Stage 1 — Prepare BrandBite Original & social payload
         env:
           CUSTOM_TEXT: ${{ github.event.inputs.custom_text }}
+          CUSTOM_THREADS_TEXT: ${{ github.event.inputs.custom_threads_text }}
+          CUSTOM_INSTAGRAM_TEXT: ${{ github.event.inputs.custom_instagram_text }}
           CUSTOM_IMAGE: ${{ github.event.inputs.custom_image }}
           CUSTOM_IMAGES: ${{ github.event.inputs.custom_images }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
@@ -95,6 +105,12 @@ jobs:
           fi
           if [ -n "$CUSTOM_TEXT" ]; then
             args+=(--text "$CUSTOM_TEXT")
+          fi
+          if [ -n "$CUSTOM_THREADS_TEXT" ]; then
+            args+=(--threads-text "$CUSTOM_THREADS_TEXT")
+          fi
+          if [ -n "$CUSTOM_INSTAGRAM_TEXT" ]; then
+            args+=(--instagram-text "$CUSTOM_INSTAGRAM_TEXT")
           fi
           if [ -n "$CUSTOM_IMAGE" ]; then
             args+=(--image "$CUSTOM_IMAGE")

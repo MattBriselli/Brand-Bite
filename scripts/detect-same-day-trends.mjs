@@ -11,7 +11,7 @@ export const HOLIDAY_COOLDOWN_DAYS = 7;
 export const WAVE_COOLDOWN_HOURS = 48;
 
 export const NON_FOOD_RETAIL_REGEX =
-  /\b(?:tvs?|television|hisense|samsung|laptop|macbook|iphone|ipad|airpods|mattress|tires?|vacuum|electronics|furniture|appliance|area rug|floral rug|angel reese|holiday hours|open on thanksgiving|bath collection|lawsuit|jensen huang|nvidia)\b/i;
+  /\b(?:tvs?|television|hisense|samsung|laptop|macbook|iphone|ipad|airpods|mattress|tires?|vacuum|electronics|furniture|appliance|area rug|floral rug|angel reese|holiday hours|open on thanksgiving|bath collection|lawsuit|jensen huang|nvidia|holiday decor|christmas decor|tree collars?|gifts?\s+under\s+\$)\b/i;
 
 export const BRAND_HANDLES = {
   "mcdonalds": "@mcdonalds",
@@ -222,6 +222,32 @@ function collectCandidateImages(items) {
   return urls;
 }
 
+function buildSpecificTrendHighlights(items = [], limit = 3) {
+  const seenBrands = new Set();
+  const bullets = [];
+  for (const item of items) {
+    const slug = item.brandSlug || "";
+    if (slug && slug !== "industry-wire" && seenBrands.has(slug)) continue;
+    if (slug) seenBrands.add(slug);
+    const cleanTitle = String(item.title || "")
+      .replace(/\s+[-–—]\s+[A-Za-z0-9 .,'&|]+$/, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleanTitle) continue;
+    const shortTitle =
+      cleanTitle.length > 78 ? `${cleanTitle.slice(0, 77).trimEnd()}…` : cleanTitle;
+    const brand =
+      item.brand && !/wire|desk/i.test(item.brand) ? item.brand.trim() : "";
+    const line =
+      brand && !shortTitle.toLowerCase().includes(brand.toLowerCase())
+        ? `• ${brand}: ${shortTitle}`
+        : `• ${shortTitle}`;
+    bullets.push(line);
+    if (bullets.length >= limit) break;
+  }
+  return bullets;
+}
+
 export function detectSameDayTrends(items = [], now = new Date()) {
   const cutoffMs = now.getTime() - TREND_WINDOW_MS;
   const recentItems = items.filter((item) => {
@@ -238,9 +264,8 @@ export function detectSameDayTrends(items = [], now = new Date()) {
       holiday.re.test(`${i.title || ""} ${i.excerpt || ""}`)
     );
     if (matches.length > 2) {
-      const mentions = formatBrandMentions(matches, 3);
-      const brandStr =
-        mentions.length > 0 ? ` (${mentions.join(", ")} & more)` : "";
+      const highlights = buildSpecificTrendHighlights(matches, 3);
+      const highlightBlock = highlights.length > 0 ? `\n\n${highlights.join("\n")}` : "";
       candidates.push({
         trendKey: holiday.key,
         trendType: "holiday",
@@ -249,7 +274,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
         brandSlugs: [...new Set(matches.map((i) => i.brandSlug).filter(Boolean))],
         candidateImages: collectCandidateImages(matches),
         matchedItems: matches.slice(0, 8),
-        caption: `🎉 ${holiday.label} is live right now${brandStr}! Here's a quick guide to today's best offers and app perks.\n\nLive deal tracker:\nhttps://eatbrandbite.com/?type=Deal#feed`,
+        caption: `🎉 ${holiday.label} deals are live today:${highlightBlock}\n\nFull list, promo codes & direct links:\nhttps://eatbrandbite.com/?type=Deal#feed`,
       });
     }
   }
@@ -262,7 +287,8 @@ export function detectSameDayTrends(items = [], now = new Date()) {
       .filter((s) => s && s !== "industry-wire")
   );
   if (distinctDealBrands.size >= 5) {
-    const mentions = formatBrandMentions(recentDeals, 4);
+    const highlights = buildSpecificTrendHighlights(recentDeals, 3);
+    const highlightBlock = highlights.length > 0 ? `\n\n${highlights.join("\n")}` : "";
     candidates.push({
       trendKey: "sales-wave",
       trendType: "sales-wave",
@@ -271,7 +297,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
       brandSlugs: [...distinctDealBrands],
       candidateImages: collectCandidateImages(recentDeals),
       matchedItems: recentDeals.slice(0, 8),
-      caption: `💸 ${distinctDealBrands.size} chains are running deals right now (${mentions.join(", ")} & more) — great day to grab a bite and save.\n\nEvery live deal:\nhttps://eatbrandbite.com/?type=Deal#feed`,
+      caption: `💸 ${distinctDealBrands.size} chains have live deals today:${highlightBlock}\n\nAll ${distinctDealBrands.size} deals, dates & brand links:\nhttps://eatbrandbite.com/?type=Deal#feed`,
     });
   }
 
@@ -286,7 +312,8 @@ export function detectSameDayTrends(items = [], now = new Date()) {
   for (const [category, list] of byCategory.entries()) {
     const uniqueBrands = new Set(list.map((i) => i.brandSlug));
     if (uniqueBrands.size >= 3) {
-      const mentions = formatBrandMentions(list, 3);
+      const highlights = buildSpecificTrendHighlights(list, 3);
+      const highlightBlock = highlights.length > 0 ? `\n\n${highlights.join("\n")}` : "";
       const catSlug = category.toLowerCase().replace(/[^a-z0-9]+/g, "-");
       candidates.push({
         trendKey: `category-blitz-${catSlug}`,
@@ -296,7 +323,7 @@ export function detectSameDayTrends(items = [], now = new Date()) {
         brandSlugs: [...uniqueBrands],
         candidateImages: collectCandidateImages(list),
         matchedItems: list.slice(0, 8),
-        caption: `✨ Big day for ${category}: ${mentions.join(", ")} all have fresh promos and limited-time items live today.\n\nTrack all of them live:\nhttps://eatbrandbite.com/?type=Deal#feed`,
+        caption: `✨ ${uniqueBrands.size} fresh ${category} drops live today:${highlightBlock}\n\nFull details & live tracker:\nhttps://eatbrandbite.com/?type=Deal#feed`,
       });
     }
   }

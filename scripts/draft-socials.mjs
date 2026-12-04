@@ -191,18 +191,18 @@ async function generateSocialDrafts() {
         : "https://eatbrandbite.com";
 
     const bskyThreadsCopy = clampBlueskyPost(
-      `🍔 ${cleanBrand}: ${cleanHeadline}\n\n${hook}`,
+      `🍔 ${cleanBrand}: ${cleanHeadline}${cleanExcerpt ? `\n\n${cleanExcerpt}` : ""}`,
       link
     );
 
     const igCaption = [
-      `${cleanBrand}: ${cleanHeadline} 👀`,
+      `🍔 ${cleanBrand}: ${cleanHeadline}`,
       "",
-      cleanExcerpt,
+      cleanExcerpt || hook,
       "",
-      `${hook} Track 101 fast-food chains & snack brands on eatbrandbite.com (link in bio).`,
+      `${hook} 👆 Full details, prices & live tracker across 168+ chains and snack brands via link in bio.`,
       "",
-      `#fastfood #foodnews #limitedtimeoffer #snacks #eatbrandbite #${cleanBrand
+      `#fastfood #foodnews #snacks #eatbrandbite #${cleanBrand
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "")}`,
     ].join("\n");
