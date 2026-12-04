@@ -1769,6 +1769,54 @@ export const BRANDS: BrandInfo[] = [
 // Never add fabricated taste-test scores; roundups omit `review` until tasted in person.
 export const ARTICLES: Article[] = [
   {
+    id: "orig-ben-and-jerrys-razz-up-2026",
+    slug: "ben-and-jerrys-razz-up-crackling-fudge-ice-cream-2026",
+    title:
+      "Ben & Jerry's 'Razz Up!' Pairs Black Raspberry Ice Cream With Crackling Fudge Chunks",
+    seoTitle:
+      "Ben & Jerry's Razz Up! Ice Cream: Flavors, Where to Buy & Dairy-Free Note",
+    subtitle:
+      "One of our all-time favorite pint makers dropped a Limited Batch black raspberry ice cream loaded with raspberry swirls and popping crackling fudge chunks — plus our favorite oat-milk dairy-free picks.",
+    type: "Limited-Time Offer",
+    brand: "Ben & Jerry's",
+    brandSlug: "ben-and-jerrys",
+    category: "Cookies & Sweets",
+    publishedAt: "2026-12-03",
+    publishedTimestamp: "2026-12-04T03:26:00Z",
+    publishedDateFormatted: "Dec 3, 2026",
+    author: "BrandBite Desk",
+    image: "/images/posts/ben-and-jerrys-razz-up-2026.jpg",
+    imageAlt:
+      "Ben & Jerry's Limited Batch Razz Up! pint and chocolate-dipped waffle cone filled with black raspberry ice cream, raspberry swirls, and crackling fudge chunks",
+    excerpt:
+      "Ben & Jerry's Limited Batch Razz Up! mixes black raspberry ice cream, raspberry swirls, and popping crackling fudge chunks — plus our oat-milk non-dairy picks.",
+    ltoEndDate: "Limited Batch (while supplies last)",
+    quickFacts: {
+      launchDate: "Available now (Limited Batch)",
+      endDate: "While supplies last",
+      price: "~$5.49–$6.99 per pint (varies by retailer)",
+      whereToGet: "Grocery freezers nationwide & Ben & Jerry's Scoop Shops",
+    },
+    tags: [
+      "ben-and-jerrys",
+      "razz-up",
+      "ice-cream",
+      "limited-batch",
+      "black-raspberry",
+      "gluten-free",
+      "dairy-free-watch",
+      "oat-milk",
+    ],
+    isFeatured: true,
+    body: [
+      "We make zero secret of how much we love **Ben & Jerry's** around here — whenever Vermont's finest drops a fresh Limited Batch pint, our freezer door is basically already open. Their bold Limited Batch release, [Razz Up!](https://www.benjerry.com/flavors/razz-up-ice-cream), brings a genuinely fun textural twist we haven't seen in a pint in a long time: **black raspberry ice cream** layered with bright **raspberry swirls** and **all-new crackling fudge chunks**.",
+      "**What makes those crackling fudge chunks special:** Instead of standard chocolate chips, Ben & Jerry's packed rich cocoa fudge chunks with popping-candy crackle (carbon dioxide bubbles sealed inside the fudge), so each bite gives you tart-sweet black raspberry puree, jammy raspberry ribbons, and a playful little fizz-and-pop as the chocolate melts. Bonus for gluten-free scoopers: Razz Up! is also **Certified Gluten-Free** and Fairtrade certified, wrapped in vibrant \"People Power\" pint artwork created by Chicago-based artist Monica Trinidad.",
+      "**Where to grab a pint (or a cone):** Razz Up! is a **Limited Batch** release, meaning once freezers clear out, it's headed for the Flavor Graveyard. You can hunt down 16 oz pints in grocery store freezers nationwide (typically around **$5.49–$6.99** depending on the store), check local stock through [Ben & Jerry's flavor finder](https://www.benjerry.com/ice-cream-near-me/instant-ice-cream-delivery-near-me), or order it fresh in a chocolate-dipped waffle cone at participating [Ben & Jerry's Scoop Shops](https://www.benjerry.com/scoop-shops/menu).",
+      "**Dairy-Free & Oat Milk Watch:** Since we always keep an eye out for plant-based options on exciting dairy drops — and we are **huge oat milk fans** — here's the scoop: **Razz Up! is currently dairy-only** (made with cream, skim milk, and egg yolks), with no Non-Dairy Razz Up! pint announced yet. That said, Ben & Jerry's upgraded its entire [Non-Dairy lineup](https://www.benjerry.com/flavors/non-dairy) to a super-creamy **oat milk base**, and it's easily one of the best dairy-free bases in the freezer aisle. If you're skipping dairy and craving that berry-and-fudge energy, grab their Oat Milk [Cherry Garcia Non-Dairy](https://www.benjerry.com/flavors/cherry-garcia-non-dairy) (sweet cherries + fudge flakes) or [Strawberry Swirl Non-Dairy](https://www.benjerry.com/flavors/strawberry-swirl-non-dairy) — and fingers crossed Ben & Jerry's brings crackling fudge chunks to an oat milk pint next!",
+      "Have you tracked down a pint of Razz Up! yet — and are you team black raspberry + popping fudge, or holding out for an oat milk non-dairy version? Let us know in the comments below!",
+    ],
+  },
+  {
     id: "roundup-national-cookie-day-2026-deals",
     slug: "national-cookie-day-2026-free-cookies-and-deals",
     title:
