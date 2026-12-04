@@ -19,6 +19,10 @@ import {
   isNonFoodNoise,
   synthesizeRichArticle,
 } from "./article-reader.mjs";
+import {
+  checkSameWeekTopicDuplicate,
+  loadRecentPublishedTopics,
+} from "./topic-dedupe.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEED_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
@@ -1327,6 +1331,7 @@ async function pickBestItem({
   items,
   existingTexts,
   recentDailyPosts = [],
+  recentPublishedTopics = [],
   usedImageUrls = new Set(),
   morningPost = null,
   requireFreshInteresting = false,
@@ -1359,6 +1364,7 @@ async function pickBestItem({
   };
 
   const eligible = [];
+  let sameWeekDupesSkipped = 0;
   for (const item of items) {
     const cleanTitle = scrubCompetitors(item.title || "");
     if (!cleanTitle || cleanTitle.length < 12) continue;
@@ -1393,10 +1399,26 @@ async function pickBestItem({
 
     if (isAlreadyPostedOrQueued(item, cleanTitle, link)) continue;
 
+    // 7-day same-week semantic topic deduplication across ALL BrandBite Originals & daily posts
+    const dupeCheck = checkSameWeekTopicDuplicate(
+      { ...item, title: cleanTitle },
+      recentPublishedTopics
+    );
+    if (dupeCheck.isDuplicate) {
+      sameWeekDupesSkipped++;
+      continue;
+    }
+
     eligible.push({
       item,
       score: scoreItem(item, { morningPost, usedImageUrls, nowMs }),
     });
+  }
+
+  if (sameWeekDupesSkipped > 0) {
+    console.log(
+      `🛡️  7-day topic dedupe skipped ${sameWeekDupesSkipped} candidate(s) overlapping stories published within the last week.`
+    );
   }
 
   eligible.sort((a, b) => b.score - a.score);
@@ -1422,12 +1444,19 @@ async function pickBestItem({
   return buildItemPayload(eligible[0].item, DEFAULT_IMAGE_URL);
 }
 
-function evaluateAfternoonInterest(items, now = new Date()) {
+function evaluateAfternoonInterest(items, now = new Date(), recentPublishedTopics = []) {
   const cutoffMs = now.getTime() - AFTERNOON_FRESH_WINDOW_MS;
   const freshFoodItems = items.filter((item) => {
     if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
     const ts = Date.parse(item.publishedAt || "");
-    return Number.isFinite(ts) && ts >= cutoffMs;
+    if (!Number.isFinite(ts) || ts < cutoffMs) return false;
+    if (
+      recentPublishedTopics.length > 0 &&
+      checkSameWeekTopicDuplicate(item, recentPublishedTopics).isDuplicate
+    ) {
+      return false;
+    }
+    return true;
   });
 
   const freshNotable = freshFoodItems.filter((item) => isInterestingItem(item));
@@ -1691,13 +1720,22 @@ async function main() {
     };
   } else {
     const brandDomains = await loadBrandDomains();
+    const recentPublishedTopics = await loadRecentPublishedTopics({ now });
+    console.log(
+      `🛡️  Loaded ${recentPublishedTopics.length} published topic record(s) from the last 7 days for same-week deduplication.`
+    );
 
     // Check for an eligible special day / food holiday / heavy deal wave / category blitz
+    // while excluding items whose topics were already covered in the last 7 days
     detectedTrend = pickEligibleTrend(
       feedItems,
       history.firedAlerts,
       excludeTrendKeys,
-      now
+      now,
+      {
+        isItemCovered: (item) =>
+          checkSameWeekTopicDuplicate(item, recentPublishedTopics).isDuplicate,
+      }
     );
 
     if (slot === "morning") {
@@ -1756,6 +1794,7 @@ async function main() {
           items: feedItems,
           existingTexts: dedupeTexts,
           recentDailyPosts: history.dailyPosts.slice(0, 30),
+          recentPublishedTopics,
           usedImageUrls,
           morningPost: null,
           requireFreshInteresting: false,
@@ -1838,7 +1877,7 @@ async function main() {
           metaLabel: `Special Day / Trend — ${detectedTrend.label}`,
         };
       } else {
-        const interest = evaluateAfternoonInterest(feedItems, now);
+        const interest = evaluateAfternoonInterest(feedItems, now, recentPublishedTopics);
         if (!interest.qualified) {
           console.log(
             `⏭️  Skipping afternoon post: not enough fresh interesting content today (freshFood=${interest.freshFoodCount}, notableBrands=${interest.notableBrandCount}, freshCrossovers=${interest.freshCrossoverCount}).`
@@ -1850,6 +1889,7 @@ async function main() {
           items: feedItems,
           existingTexts: dedupeTexts,
           recentDailyPosts: history.dailyPosts.slice(0, 30),
+          recentPublishedTopics,
           usedImageUrls,
           morningPost,
           requireFreshInteresting: true,

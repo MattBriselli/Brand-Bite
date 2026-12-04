@@ -312,6 +312,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                       width={192}
                       height={128}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover/row:scale-105 transition-transform duration-200"
                     />
                   </Link>
@@ -395,6 +396,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                     width={800}
                     height={500}
                     loading="lazy"
+                    decoding="async"
                   />
                 )}
 

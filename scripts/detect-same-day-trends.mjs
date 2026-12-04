@@ -8,7 +8,7 @@ const HISTORY_PATH = path.resolve(__dirname, "../src/data/trend-alerts-history.j
 
 export const TREND_WINDOW_MS = 36 * 60 * 60 * 1000; // 36h rolling window for same-day trends
 export const HOLIDAY_COOLDOWN_DAYS = 7;
-export const WAVE_COOLDOWN_HOURS = 48;
+export const WAVE_COOLDOWN_HOURS = 168; // 7-day cooldown so waves/blitzes never repeat in the same week
 
 export const NON_FOOD_RETAIL_REGEX =
   /\b(?:tvs?|television|hisense|samsung|laptop|macbook|iphone|ipad|airpods|mattress|tires?|vacuum|electronics|furniture|appliance|area rug|floral rug|angel reese|holiday hours|open on thanksgiving|bath collection|lawsuit|jensen huang|nvidia|holiday decor|christmas decor|tree collars?|gifts?\s+under\s+\$)\b/i;
@@ -248,12 +248,14 @@ function buildSpecificTrendHighlights(items = [], limit = 3) {
   return bullets;
 }
 
-export function detectSameDayTrends(items = [], now = new Date()) {
+export function detectSameDayTrends(items = [], now = new Date(), { isItemCovered = null } = {}) {
   const cutoffMs = now.getTime() - TREND_WINDOW_MS;
   const recentItems = items.filter((item) => {
     if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
     const ts = Date.parse(item.publishedAt);
-    return Number.isFinite(ts) && ts >= cutoffMs;
+    if (!Number.isFinite(ts) || ts < cutoffMs) return false;
+    if (typeof isItemCovered === "function" && isItemCovered(item)) return false;
+    return true;
   });
 
   const candidates = [];
@@ -331,8 +333,14 @@ export function detectSameDayTrends(items = [], now = new Date()) {
   return candidates;
 }
 
-export function pickEligibleTrend(items = [], firedAlerts = [], excludeTrendKeys = new Set(), now = new Date()) {
-  const candidates = detectSameDayTrends(items, now);
+export function pickEligibleTrend(
+  items = [],
+  firedAlerts = [],
+  excludeTrendKeys = new Set(),
+  now = new Date(),
+  options = {}
+) {
+  const candidates = detectSameDayTrends(items, now, options);
   return (
     candidates.find(
       (c) =>

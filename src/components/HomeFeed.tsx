@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useEffect, useRef } from "react";
+import React, { useDeferredValue, useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -160,25 +160,47 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const searchParams = useSearchParams();
   const [liveFeed, setLiveFeed] = useState<LiveFeedPayload>(initialFeed);
 
-  // Lazy-load the full 900+ item feed in the background after first paint
-  // so mobile devices don't block on downloading 941 KB of JSON inside the JS bundle.
+  // Lazy-load the full feed during browser idle time after first paint
+  // so Firefox & mobile devices don't block initial hydration/scroll on parsing ~1 MB of JSON.
   useEffect(() => {
     if (liveFeed.items.length >= (liveFeed.totalItems || 0) && liveFeed.items.length > 60) {
       return;
     }
     let cancelled = false;
-    fetch("/live-feed.json")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((full: LiveFeedPayload | null) => {
-        if (!cancelled && full && Array.isArray(full.items) && full.items.length > 0) {
-          setLiveFeed(full);
-        }
-      })
-      .catch(() => {
-        // Keep initialFeed slice if offline
-      });
+    const loadFullFeed = () => {
+      if (cancelled) return;
+      fetch("/live-feed.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((full: LiveFeedPayload | null) => {
+          if (!cancelled && full && Array.isArray(full.items) && full.items.length > 0) {
+            setLiveFeed(full);
+          }
+        })
+        .catch(() => {
+          // Keep initialFeed slice if offline
+        });
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | null = null;
+    let timerId: number | null = null;
+    if (typeof win.requestIdleCallback === "function") {
+      idleId = win.requestIdleCallback(loadFullFeed, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(loadFullFeed, 450);
+    }
+
     return () => {
       cancelled = true;
+      if (idleId !== null && typeof win.cancelIdleCallback === "function") {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -237,11 +259,13 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
   const [brokenImageIds, setBrokenImageIds] = useState<Set<string>>(() => new Set());
   const [filtersHydrated, setFiltersHydrated] = useState(false);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const showBackToTopRef = useRef(false);
   const prevSearchParamsRef = useRef<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Desktop keyboard shortcut: "/" or Cmd/Ctrl+K focuses search; scroll listener powers floating Back-to-Top pill
+  // Desktop keyboard shortcut: "/" or Cmd/Ctrl+K focuses search; rAF-gated scroll listener powers floating Back-to-Top pill
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (activeModalItem) return;
@@ -266,14 +290,25 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       }
     };
 
+    let scrollRafId: number | null = null;
+    const syncBackToTop = () => {
+      scrollRafId = null;
+      const shouldShow = window.scrollY > 700;
+      if (shouldShow !== showBackToTopRef.current) {
+        showBackToTopRef.current = shouldShow;
+        setShowBackToTop(shouldShow);
+      }
+    };
     const onScroll = () => {
-      setShowBackToTop(window.scrollY > 700);
+      if (scrollRafId !== null) return;
+      scrollRafId = window.requestAnimationFrame(syncBackToTop);
     };
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    syncBackToTop();
     return () => {
+      if (scrollRafId !== null) window.cancelAnimationFrame(scrollRafId);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
     };
@@ -860,7 +895,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   );
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = deferredSearchQuery.trim().toLowerCase();
     const cutoffMs =
       timeRange === "day"
         ? nowMs - 24 * 60 * 60 * 1000
@@ -956,7 +991,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     onlyCrossovers,
     selectedCategory,
     selectedBrandSlug,
-    searchQuery,
+    deferredSearchQuery,
     sortBy,
     trendingMetricsMap,
   ]);
@@ -1160,6 +1195,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                     alt={leadEditorial.imageAlt}
                     width={480}
                     height={320}
+                    decoding="async"
                     fetchPriority="high"
                     onError={() => markImageBroken(leadEditorial.id)}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
@@ -1230,6 +1266,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                     alt={`${leadWireDispatch.brand} — ${leadWireDispatch.title}`}
                     width={480}
                     height={320}
+                    decoding="async"
                     fetchPriority="high"
                     onError={() => markImageBroken(leadWireDispatch.id)}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
@@ -2302,6 +2339,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                       width={800}
                       height={500}
                       loading="lazy"
+                      decoding="async"
                       onError={() => markImageBroken(item.id)}
                     />
                   ) : (
@@ -2787,7 +2825,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           }
         }}
         aria-label="Back to top of feed"
-        className={`hidden md:inline-flex items-center gap-1.5 fixed bottom-6 right-6 z-30 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 backdrop-blur-md px-3.5 py-2 text-xs font-extrabold text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] shadow-lg transition-all duration-200 cursor-pointer ${
+        className={`hidden md:inline-flex items-center gap-1.5 fixed bottom-6 right-6 z-30 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-extrabold text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] shadow-lg transition-all duration-200 cursor-pointer ${
           showBackToTop && !activeModalItem
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-3 pointer-events-none"

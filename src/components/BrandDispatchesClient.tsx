@@ -34,6 +34,7 @@ import { recordCardClick } from "@/lib/trending";
 import { trackOutboundDispatch } from "@/lib/analytics";
 
 const BRAND_VIEW_STORAGE_KEY = "brandbite:brand-view-mode";
+const INITIAL_VISIBLE_DISPATCHES = 24;
 
 interface BrandDispatchesClientProps {
   brandSlug: string;
@@ -56,6 +57,9 @@ export function BrandDispatchesClient({
   const [activeModalItem, setActiveModalItem] = useState<ArticleModalItem | null>(null);
   const [viewMode, setViewMode] = useState<"card" | "concise">("card");
   const [viewHydrated, setViewHydrated] = useState(false);
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_DISPATCHES);
+  const displayedItems = items.slice(0, visibleCount);
+  const hasMoreItems = items.length > visibleCount;
 
   // Restore sticky Card vs Concise preference (defaulting to Cards)
   useEffect(() => {
@@ -193,8 +197,13 @@ export function BrandDispatchesClient({
     if (typeof window === "undefined") return;
     const cardParam = new URLSearchParams(window.location.search).get("card");
     if (!cardParam) return;
-    const found = items.find((i) => i.id === cardParam);
-    if (found) openModal(found);
+    const foundIdx = items.findIndex((i) => i.id === cardParam);
+    if (foundIdx >= 0) {
+      if (foundIdx >= INITIAL_VISIBLE_DISPATCHES) {
+        setVisibleCount(foundIdx + 12);
+      }
+      openModal(items[foundIdx]);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -305,7 +314,7 @@ export function BrandDispatchesClient({
         </div>
       ) : viewMode === "concise" ? (
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] overflow-hidden shadow-xs">
-          {items.map((item) => {
+          {displayedItems.map((item) => {
             const hasImg = Boolean(item.image && !brokenImages.has(item.id));
             const normalizedId = item.id.toLowerCase();
             const itemUpvotes = upvoteCounts[normalizedId] || 0;
@@ -357,6 +366,7 @@ export function BrandDispatchesClient({
                       width={192}
                       height={128}
                       loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setBrokenImages((prev) => new Set(prev).add(item.id))
                       }
@@ -465,7 +475,7 @@ export function BrandDispatchesClient({
         </div>
       ) : (
         <div className="card-grid">
-        {items.map((item) => {
+        {displayedItems.map((item) => {
           const hasImg = Boolean(item.image && !brokenImages.has(item.id));
           const normalizedId = item.id.toLowerCase();
           const itemUpvotes = upvoteCounts[normalizedId] || 0;
@@ -488,6 +498,7 @@ export function BrandDispatchesClient({
                   width={800}
                   height={500}
                   loading="lazy"
+                  decoding="async"
                   onError={() =>
                     setBrokenImages((prev) => new Set(prev).add(item.id))
                   }
@@ -647,6 +658,18 @@ export function BrandDispatchesClient({
         </div>
       )}
 
+      {hasMoreItems && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + 24)}
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-5 py-2.5 text-sm font-extrabold text-[var(--text-primary)] shadow-2xs transition-colors cursor-pointer"
+          >
+            Show More {brandName} Dispatches ({items.length - visibleCount} remaining)
+          </button>
+        </div>
+      )}
+
       {(() => {
         const activeIdx = activeModalItem
           ? items.findIndex((i) => i.id === activeModalItem.id)
@@ -705,7 +728,11 @@ export function BrandDispatchesClient({
             onNext={
               hasNext
                 ? () => {
-                    const target = items[activeIdx + 1];
+                    const nextIdx = activeIdx + 1;
+                    const target = items[nextIdx];
+                    if (nextIdx >= visibleCount) {
+                      setVisibleCount((prev) => Math.max(prev + 24, nextIdx + 1));
+                    }
                     openModal(target);
                     window.requestAnimationFrame(() => scrollCardIntoView(target.id));
                   }

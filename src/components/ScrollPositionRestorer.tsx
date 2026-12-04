@@ -156,15 +156,18 @@ export function ScrollPositionRestorer() {
       }
     }
 
-    // Continuously save scroll position for the current route
-    let saveRafId: number | null = null;
+    // Save scroll position after scrolling settles (debounced 250ms instead of 60Hz RAF)
+    // to avoid synchronous Firefox sessionStorage IPC writes during active scrolling.
+    let saveTimerId: number | null = null;
     const onScroll = () => {
       if (isRestoring) return;
-      if (saveRafId !== null) return;
-      saveRafId = window.requestAnimationFrame(() => {
-        saveRafId = null;
+      if (saveTimerId !== null) {
+        window.clearTimeout(saveTimerId);
+      }
+      saveTimerId = window.setTimeout(() => {
+        saveTimerId = null;
         saveNow();
-      });
+      }, 250);
     };
 
     const onVisibilityChange = () => {
@@ -181,7 +184,7 @@ export function ScrollPositionRestorer() {
     return () => {
       if (observer) observer.disconnect();
       if (rafRestoreId !== null) window.cancelAnimationFrame(rafRestoreId);
-      if (saveRafId !== null) window.cancelAnimationFrame(saveRafId);
+      if (saveTimerId !== null) window.clearTimeout(saveTimerId);
       for (const id of timeouts) window.clearTimeout(id);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pagehide", saveNow);

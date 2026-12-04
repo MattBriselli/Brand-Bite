@@ -642,7 +642,7 @@ export function SpecialsOnNow({
             role="dialog"
             aria-modal="true"
             aria-labelledby={`special-modal-${special.id}`}
-            className={`fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-lg p-0 sm:p-6 transition-opacity duration-200 ease-out ${
+            className={`fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/65 p-0 sm:p-6 transition-opacity duration-200 ease-out ${
               modalVisible ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
             onClick={(e) => {
@@ -653,12 +653,12 @@ export function SpecialsOnNow({
               <div
                 aria-hidden="true"
                 style={{ opacity: Math.min(1, 0.3 + specialSwipeProgress * 0.7) }}
-                className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border backdrop-blur-md transition-all duration-150 ${
+                className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border transition-all duration-150 ${
                   specialSwipeDir === "prev" ? "left-3" : "right-3"
                 } ${
                   specialSwipeReady && (specialSwipeDir === "prev" ? modalHasPrev : modalHasNext)
                     ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
-                    : "bg-[var(--bg-surface)]/90 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+                    : "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
                 }`}
               >
                 {specialSwipeDir === "prev" ? (
@@ -679,10 +679,10 @@ export function SpecialsOnNow({
               <div
                 aria-hidden="true"
                 style={{ opacity: Math.min(1, 0.3 + specialDismissProgress * 0.7) }}
-                className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border backdrop-blur-md transition-all duration-150 ${
+                className={`pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border transition-all duration-150 ${
                   specialDismissReady
                     ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
-                    : "bg-[var(--bg-surface)]/90 text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+                    : "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
                 }`}
               >
                 <ChevronDown className="w-3.5 h-3.5 shrink-0" />
@@ -713,7 +713,7 @@ export function SpecialsOnNow({
                   } ${modalVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}
                 >
                   <span
-                    className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-150 ${
+                    className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl transition-all duration-150 ${
                       modalHasPrev
                         ? "text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] group-hover:border-[var(--accent-brand)]/60 group-hover:scale-110 group-active:scale-95"
                         : "text-[var(--text-secondary)]"
@@ -750,7 +750,7 @@ export function SpecialsOnNow({
               }`}
             >
               {/* Fixed header + mobile bottom-sheet grab handle */}
-              <div className="shrink-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md">
+              <div className="shrink-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
                 <div className="sm:hidden flex justify-center pt-2.5 pb-1" aria-hidden="true">
                   <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
                 </div>
@@ -975,7 +975,7 @@ export function SpecialsOnNow({
                   } ${modalVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"}`}
                 >
                   <span
-                    className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-xl transition-all duration-150 ${
+                    className={`flex items-center justify-center w-12 h-12 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl transition-all duration-150 ${
                       modalHasNext
                         ? "text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] group-hover:border-[var(--accent-brand)]/60 group-hover:scale-110 group-active:scale-95"
                         : "text-[var(--text-secondary)]"

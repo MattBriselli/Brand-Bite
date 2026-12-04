@@ -81,8 +81,7 @@
   }
 }
 
-/* Map <meta name="color-scheme"> override back onto :root color-scheme */
-:root:has(> head > meta[name="color-scheme"][content="dark"]),
+/* Explicit theme overrides synced onto :root[data-theme] by layout head script & ThemeToggle */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg-page: var(--bg-page-dark);
@@ -103,7 +102,6 @@
   --active-scheme: dark;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]),
 :root[data-theme="light"] {
   color-scheme: light;
   --bg-page: var(--bg-page-light);
@@ -149,20 +147,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-dark {
+  :root:not([data-theme="light"]) .theme-show-when-dark {
     display: inline-flex;
   }
-  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-light {
+  :root:not([data-theme="light"]) .theme-show-when-light {
     display: none;
   }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-dark,
 :root[data-theme="dark"] .theme-show-when-dark {
   display: inline-flex;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-light,
 :root[data-theme="dark"] .theme-show-when-light {
   display: none;
 }
@@ -171,101 +167,25 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Lightweight GPU-composited snowfall background (0 JS, transform-only, respects reduced-motion) */
+/* Ultra-lightweight static winter snow texture (single cached SVG tile, 0 continuous 60fps repaints) */
 .snow-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-  --snow-far: rgba(130, 160, 195, 0.38);
-  --snow-near: rgba(150, 178, 210, 0.48);
-  --snow-glint: rgba(255, 255, 255, 0.78);
+  contain: strict;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2382a0c3' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.72'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 320px 320px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .snow-backdrop {
-    --snow-far: rgba(255, 255, 255, 0.22);
-    --snow-near: rgba(255, 255, 255, 0.34);
-    --snow-glint: rgba(226, 240, 255, 0.44);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.22'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.36'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 
 :root[data-theme="dark"] .snow-backdrop {
-  --snow-far: rgba(255, 255, 255, 0.22);
-  --snow-near: rgba(255, 255, 255, 0.34);
-  --snow-glint: rgba(226, 240, 255, 0.44);
-}
-
-.snow-backdrop::before,
-.snow-backdrop::after {
-  content: "";
-  position: absolute;
-  left: -40px;
-  right: -40px;
-  top: -340px;
-  bottom: 0;
-  will-change: transform;
-}
-
-/* Far layer: smaller, slower flakes */
-.snow-backdrop::before {
-  background-image:
-    radial-gradient(2px 2px at 28px 34px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 96px 88px, var(--snow-glint) 50%, transparent 100%),
-    radial-gradient(2px 2px at 172px 44px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 248px 112px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(2px 2px at 312px 26px, var(--snow-glint) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 54px 168px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(2px 2px at 142px 196px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 218px 176px, var(--snow-glint) 50%, transparent 100%),
-    radial-gradient(2px 2px at 294px 214px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 78px 282px, var(--snow-glint) 50%, transparent 100%),
-    radial-gradient(2px 2px at 186px 306px, var(--snow-far) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 276px 294px, var(--snow-far) 50%, transparent 100%);
-  background-size: 340px 340px;
-  animation: snow-fall-far 17s linear infinite;
-}
-
-/* Near layer: slightly larger, gentle diagonal drift */
-.snow-backdrop::after {
-  background-image:
-    radial-gradient(3px 3px at 42px 58px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 134px 28px, var(--snow-glint) 45%, transparent 100%),
-    radial-gradient(3.5px 3.5px at 224px 86px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 304px 142px, var(--snow-glint) 45%, transparent 100%),
-    radial-gradient(3px 3px at 92px 178px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 194px 208px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(3px 3px at 286px 258px, var(--snow-glint) 45%, transparent 100%),
-    radial-gradient(3px 3px at 128px 296px, var(--snow-near) 45%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 24px 274px, var(--snow-near) 45%, transparent 100%);
-  background-size: 340px 340px;
-  animation: snow-fall-near 11.5s linear infinite;
-}
-
-@keyframes snow-fall-far {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(16px, 340px, 0);
-  }
-}
-
-@keyframes snow-fall-near {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-22px, 340px, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snow-backdrop::before,
-  .snow-backdrop::after {
-    animation: none;
-  }
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.22'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.36'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Festive Christmas ribbon stripe (crimson, pine green, snow cream) */
@@ -403,6 +323,7 @@ a {
 
 /* Card Component Architecture (Direct regions: img, header, content, footer) */
 .card {
+  position: relative;
   grid-row: span 4;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
@@ -447,25 +368,16 @@ a {
   grid-row: 4;
 }
 
-.card:not(:has(> img)):not(:has(> .card-media)) {
-  border-block-start: 4px solid var(--accent-brand);
-  background-color: var(--bg-surface);
-}
-
-/* Stretched primary link/button + elevated independent interactive controls */
-.card:has(.card-link) {
-  position: relative;
-}
-
+/* Stretched primary link/button + elevated independent interactive controls (zero :has() overhead in Gecko) */
 .card .card-link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.card:has(.card-link) a:not(.card-link),
-.card:has(.card-link) button:not(.card-link),
-.card:has(.card-link) input {
+.card a:not(.card-link),
+.card button:not(.card-link),
+.card input {
   position: relative;
   z-index: 1;
 }
@@ -474,15 +386,18 @@ a {
   outline: none;
 }
 
-.card:has(.card-link:focus-visible) {
+.card .card-link:focus-visible::after {
   outline: 3px solid var(--accent-brand);
-  outline-offset: 2px;
+  outline-offset: -3px;
+  border-radius: 1rem;
 }
 
-.card:has(.card-link:hover) {
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.25);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+  }
 }
 
 /* Container query for featured horizontal card adaptation */
@@ -510,49 +425,22 @@ a {
 }
 
 @container featured-card (inline-size > 720px) {
-  .featured-card:has(> img) {
+  .featured-card.has-image {
     grid-template-columns: 1.15fr 1fr;
     grid-template-rows: auto 1fr auto;
   }
 
-  .featured-card:has(> img) > img {
+  .featured-card.has-image > img {
     grid-column: 1;
     grid-row: 1 / -1;
     aspect-ratio: auto;
     min-block-size: 340px;
   }
 
-  .featured-card:has(> img) > header,
-  .featured-card:has(> img) > .featured-card-content,
-  .featured-card:has(> img) > footer {
+  .featured-card.has-image > header,
+  .featured-card.has-image > .featured-card-content,
+  .featured-card.has-image > footer {
     grid-column: 2;
-  }
-}
-
-@supports not selector(:has(*)) {
-  .card:not(.has-image) {
-    border-block-start: 4px solid var(--accent-brand);
-    background-color: var(--bg-surface);
-  }
-
-  @container featured-card (inline-size > 720px) {
-    .featured-card.has-image {
-      grid-template-columns: 1.15fr 1fr;
-      grid-template-rows: auto 1fr auto;
-    }
-
-    .featured-card.has-image > img {
-      grid-column: 1;
-      grid-row: 1 / -1;
-      aspect-ratio: auto;
-      min-block-size: 340px;
-    }
-
-    .featured-card.has-image > header,
-    .featured-card.has-image > .featured-card-content,
-    .featured-card.has-image > footer {
-      grid-column: 2;
-    }
   }
 }
 
@@ -570,8 +458,7 @@ dialog.site-modal {
 }
 
 dialog.site-modal::backdrop {
-  background: rgba(10, 8, 7, 0.65);
-  backdrop-filter: blur(3px);
+  background: rgba(10, 8, 7, 0.72);
 }
 
 /* Native Details Disclosure Styling */
