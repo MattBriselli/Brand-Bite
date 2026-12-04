@@ -52,6 +52,23 @@
   "dailyPosts": [
     {
       "date": "2026-12-04",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "nrn-b4001b145fc4",
+      "brandSlug": "sweetgreen",
+      "crossoverBrandSlugs": [
+        "sweetgreen"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "sweetgreen-parks-rec-menu-nbc-centennial-deal-2026-12-04",
+      "imageUrl": "https://eu-images.contentstack.com/v3/assets/bltea7aee2fca050a19/blt50eee6a6c9fed6e3/6b11ee932ae4ec2af3ea848c/sweetgreenParksandRecCompany.jpg?width=720&quality=80&disable=upscale",
+      "label": "Sweetgreen — Sweetgreen launches ‘Parks and Recreation’ collab for NBC’s centennial",
+      "postedAt": "2026-12-04T20:17:08.228Z"
+    },
+    {
+      "date": "2026-12-04",
       "slot": "morning",
       "kind": "trend",
       "itemId": null,
