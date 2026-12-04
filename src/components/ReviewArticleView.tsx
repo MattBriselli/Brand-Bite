@@ -23,6 +23,7 @@ import { buildArticleMetaDescription } from "@/lib/seo";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import { trackReviewRead } from "@/lib/analytics";
 import { ArticleComments } from "@/components/ArticleComments";
+import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { showCopyToast } from "@/components/CopyToastHost";
 import {
@@ -765,6 +766,12 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
       </div>
 
       <ArticleComments articleSlug={article.slug} />
+
+      <InlinePollsSection
+        brandSlug={article.brandSlug}
+        heading="Vote in This Week’s BrandBite Polls"
+        subtitle="Weigh in on the latest drops and matchups — live results, no sign-in needed."
+      />
     </div>
   );
 }

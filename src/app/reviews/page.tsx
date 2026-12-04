@@ -12,6 +12,7 @@ import {
 import { ARTICLES } from "@/data/articles";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { ReviewsIndexClient } from "@/components/ReviewsIndexClient";
+import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { verdictBadgeClasses } from "@/lib/verdict";
 
 export const metadata: Metadata = {
@@ -222,7 +223,7 @@ export default function ReviewsIndexPage() {
           <div className="text-center pt-2">
             <Link
               href="/#feed"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#c2410c] px-6 py-3 text-sm font-bold text-white hover:bg-[#9a3412] transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-brand)] px-6 py-3 text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] transition-colors"
             >
               Browse Live Fast-Food &amp; Snack Feed
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -232,6 +233,12 @@ export default function ReviewsIndexPage() {
       ) : (
         <ReviewsIndexClient articles={sortedReviews} />
       )}
+
+      {/* Active Weekly Polls & Matchups in Reviews Footer */}
+      <InlinePollsSection
+        heading="Vote in This Week’s BrandBite Polls"
+        subtitle="Weigh in on the latest drops and matchups — live results, no sign-in needed."
+      />
 
       <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-4 sm:px-6 sm:py-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-0.5 max-w-2xl">
@@ -245,7 +252,7 @@ export default function ReviewsIndexPage() {
         <div className="flex flex-wrap items-center gap-2">
           <a
             href="mailto:hello@eatbrandbite.com?subject=BrandBite%20Press%20%2F%20Launch%20Tip"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#c2410c] hover:bg-[#9a3412] px-4 py-2 text-xs font-bold text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-4 py-2 text-xs font-bold text-white transition-colors"
           >
             hello@eatbrandbite.com
           </a>

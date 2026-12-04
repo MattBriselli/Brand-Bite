@@ -6,6 +6,8 @@ import {
   ArrowUp,
   ExternalLink,
   Flame,
+  LayoutGrid,
+  List,
   MessageSquare,
   Sparkles,
 } from "lucide-react";
@@ -31,6 +33,8 @@ import {
 import { recordCardClick } from "@/lib/trending";
 import { trackOutboundDispatch } from "@/lib/analytics";
 
+const BRAND_VIEW_STORAGE_KEY = "brandbite:brand-view-mode";
+
 interface BrandDispatchesClientProps {
   brandSlug: string;
   brandName: string;
@@ -50,6 +54,30 @@ export function BrandDispatchesClient({
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
   const [activeModalItem, setActiveModalItem] = useState<ArticleModalItem | null>(null);
+  const [viewMode, setViewMode] = useState<"card" | "concise">("card");
+  const [viewHydrated, setViewHydrated] = useState(false);
+
+  // Restore sticky Card vs Concise preference (defaulting to Cards)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(BRAND_VIEW_STORAGE_KEY);
+      if (saved === "card" || saved === "concise") {
+        setViewMode(saved);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    setViewHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!viewHydrated) return;
+    try {
+      localStorage.setItem(BRAND_VIEW_STORAGE_KEY, viewMode);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [viewMode, viewHydrated]);
 
   useEffect(() => {
     setGoogleUser(readGoogleSession());
@@ -211,22 +239,232 @@ export function BrandDispatchesClient({
     }
   };
 
-  if (items.length === 0) {
-    return (
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 text-center space-y-2">
-        <p className="text-base font-bold text-[var(--text-primary)]">
-          No {brandName} stories in the current live window yet.
-        </p>
-        <p className="text-sm text-[var(--text-secondary)]">
-          We monitor {brandName} newsrooms and food blogs live — new drops appear here automatically as soon as they break.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <>
-      <div className="card-grid">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+        <div className="space-y-0.5">
+          <h2
+            id="brand-live-wire-heading"
+            className="section-headline font-black text-[var(--text-primary)]"
+          >
+            Live {brandName} Dispatches ({items.length})
+          </h2>
+          <p className="text-xs font-medium text-[var(--text-secondary)]">
+            Live coverage from industry &amp; newsroom feeds
+          </p>
+        </div>
+
+        {items.length > 0 && (
+          <div
+            className="inline-flex rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5 shrink-0"
+            role="group"
+            aria-label="Card or concise view mode"
+          >
+            <button
+              type="button"
+              aria-pressed={viewMode === "card"}
+              aria-label="Card view"
+              title="Card view"
+              onClick={() => setViewMode("card")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-extrabold transition-colors cursor-pointer ${
+                viewMode === "card"
+                  ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] shadow-2xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Cards</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === "concise"}
+              aria-label="Concise list view"
+              title="Concise list view"
+              onClick={() => setViewMode("concise")}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-extrabold transition-colors cursor-pointer ${
+                viewMode === "concise"
+                  ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] shadow-2xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <List className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Concise</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {items.length === 0 ? (
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 text-center space-y-2">
+          <p className="text-base font-bold text-[var(--text-primary)]">
+            No {brandName} stories in the current live window yet.
+          </p>
+          <p className="text-sm text-[var(--text-secondary)]">
+            We monitor {brandName} newsrooms and food blogs live — new drops appear here automatically as soon as they break.
+          </p>
+        </div>
+      ) : viewMode === "concise" ? (
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] overflow-hidden shadow-xs">
+          {items.map((item) => {
+            const hasImg = Boolean(item.image && !brokenImages.has(item.id));
+            const normalizedId = item.id.toLowerCase();
+            const itemUpvotes = upvoteCounts[normalizedId] || 0;
+            const isUpvoted = userUpvotedIds.has(normalizedId);
+            const isUpvoting = upvotingIds.has(normalizedId);
+            const itemComments = commentCounts[toDiscussionSlug(item.id)] || 0;
+
+            return (
+              <article
+                key={item.id}
+                data-card-id={item.id}
+                onClick={() => openModal(item)}
+                className="group/row flex items-center gap-3 sm:gap-4 px-4 py-3.5 hover:bg-[var(--bg-muted-card)]/75 transition-colors cursor-pointer"
+              >
+                {/* Reddit-style one-tap upvote button */}
+                <button
+                  type="button"
+                  disabled={isUpvoting}
+                  aria-pressed={isUpvoted}
+                  aria-label={
+                    isUpvoted
+                      ? `Remove upvote from ${item.title}`
+                      : `Upvote ${item.title}`
+                  }
+                  title={isUpvoted ? "Upvoted — click to remove" : "Upvote this story"}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void handleToggleUpvote(item.id, item);
+                  }}
+                  className={`group/up shrink-0 w-11 flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-xs font-black tabular-nums transition-all cursor-pointer disabled:opacity-60 ${
+                    isUpvoted
+                      ? "bg-[var(--accent-brand)] text-white shadow-xs ring-1 ring-[var(--accent-brand)]"
+                      : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)]"
+                  }`}
+                >
+                  <ArrowUp
+                    className="w-3.5 h-3.5 transition-transform group-hover/up:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                  <span className="text-[11px] leading-none">{itemUpvotes}</span>
+                </button>
+
+                {/* Crisp photo thumbnail when available */}
+                {hasImg && item.image && (
+                  <div className="hidden sm:block shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-muted-card)]">
+                    <img
+                      src={item.image}
+                      alt={`${item.brand} — ${item.title}`}
+                      width={192}
+                      height={128}
+                      loading="lazy"
+                      onError={() =>
+                        setBrokenImages((prev) => new Set(prev).add(item.id))
+                      }
+                      className="w-full h-full object-cover group-hover/row:scale-105 transition-transform duration-200"
+                    />
+                  </div>
+                )}
+
+                {/* Headline + concise metadata */}
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+                    {item.isCrossover && (
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider text-[10px] bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white">
+                        <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
+                        Crossover
+                      </span>
+                    )}
+                    <span
+                      className="px-1.5 py-0.5 rounded font-bold text-[10px] text-white whitespace-nowrap"
+                      style={{ backgroundColor: item.sourceBadgeColor }}
+                    >
+                      {item.sourceName}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)] whitespace-nowrap">
+                      {item.type}
+                    </span>
+                    {item.isCrossover &&
+                      item.crossoverBrands &&
+                      item.crossoverBrands.length >= 2 && (
+                        <span className="font-bold text-fuchsia-700 dark:text-fuchsia-300 truncate max-w-[180px]">
+                          {item.crossoverBrands.join(" × ")}
+                        </span>
+                      )}
+                    <time
+                      dateTime={item.publishedAt}
+                      className="text-[var(--text-secondary)] font-medium whitespace-nowrap"
+                    >
+                      • {item.publishedFormatted}
+                    </time>
+                  </div>
+
+                  <h3 className="text-sm sm:text-[15px] font-extrabold text-[var(--text-primary)] leading-snug line-clamp-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openModal(item);
+                      }}
+                      className="text-left hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
+                    >
+                      {item.title}
+                    </button>
+                  </h3>
+
+                  {item.excerpt && (
+                    <p className="hidden sm:block text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-1">
+                      {item.excerpt}
+                    </p>
+                  )}
+                </div>
+
+                {/* Right actions: comment count + direct source link */}
+                <div className="flex items-center gap-2 shrink-0">
+                  {itemComments > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openModal(item);
+                      }}
+                      aria-label={`${itemComments} comments on ${item.title}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-2 py-1 text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
+                    >
+                      <MessageSquare
+                        className="w-3 h-3 text-[var(--accent-brand)]"
+                        aria-hidden="true"
+                      />
+                      <span>{itemComments}</span>
+                    </button>
+                  )}
+
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      recordCardClick(item.id, item.brandSlug);
+                      trackOutboundDispatch({
+                        title: item.title,
+                        brand: item.brand,
+                        sourceName: item.sourceName,
+                        url: item.url,
+                      });
+                    }}
+                    className="hidden md:inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] group-hover/row:border-[var(--accent-brand)]/40 px-3 py-1.5 text-xs font-bold text-[var(--accent-brand)] hover:underline whitespace-nowrap transition-colors"
+                  >
+                    Source
+                    <span className="sr-only"> for {item.title}</span>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="card-grid">
         {items.map((item) => {
           const hasImg = Boolean(item.image && !brokenImages.has(item.id));
           const normalizedId = item.id.toLowerCase();
@@ -406,7 +644,8 @@ export function BrandDispatchesClient({
             </article>
           );
         })}
-      </div>
+        </div>
+      )}
 
       {(() => {
         const activeIdx = activeModalItem

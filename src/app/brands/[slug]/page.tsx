@@ -10,6 +10,7 @@ import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandDispatchesClient } from "@/components/BrandDispatchesClient";
+import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import {
   ArrowLeft,
@@ -287,18 +288,6 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
 
       {/* Live Wire Dispatches for this Brand */}
       <section aria-labelledby="brand-live-wire-heading" className="space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-          <h2
-            id="brand-live-wire-heading"
-            className="section-headline font-black text-[var(--text-primary)]"
-          >
-            Live {brand.name} Dispatches ({wireItems.length})
-          </h2>
-          <span className="text-xs font-medium text-[var(--text-secondary)]">
-            Live coverage from industry &amp; newsroom feeds
-          </span>
-        </div>
-
         <BrandDispatchesClient
           brandSlug={brand.slug}
           brandName={brand.name}
@@ -411,6 +400,13 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
           </div>
         </section>
       )}
+
+      {/* Active Weekly Polls & Matchups */}
+      <InlinePollsSection
+        brandSlug={brand.slug}
+        heading="Weekly Polls & Community Matchups"
+        subtitle="Vote live before you go — instant results, no sign-in required."
+      />
     </div>
   );
 }
