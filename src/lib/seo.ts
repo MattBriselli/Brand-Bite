@@ -244,3 +244,36 @@ export function buildSpecialsSeoMetadata(
 
   return { title, description };
 }
+
+/**
+ * Builds dynamic, search-intent-matched metadata for `/crossovers` from live collabs.
+ */
+export function buildCrossoversSeoMetadata(
+  crossoverItems: LiveFeedItem[],
+  lastSyncedAt?: string
+): { title: string; description: string } {
+  const monthYear = formatMonthYear(lastSyncedAt);
+  const count = crossoverItems.length;
+  const title = `Fast Food Collabs & Brand Crossovers (${monthYear}) | BrandBite`;
+
+  const pairLabels: string[] = [];
+  for (const item of crossoverItems) {
+    const label =
+      item.crossoverBrands && item.crossoverBrands.length >= 2
+        ? item.crossoverBrands.slice(0, 2).join(" × ")
+        : clampAtWord(item.title, 36);
+    if (label && !pairLabels.includes(label)) {
+      pairLabels.push(label);
+    }
+    if (pairLabels.length >= 3) break;
+  }
+
+  const examples = pairLabels.length > 0 ? ` — including ${pairLabels.join(", ")}` : "";
+  const description = clampAtWord(
+    `${count} live fast-food & snack collabs in ${monthYear}${examples}. Track every limited-time brand crossover and mashup live on BrandBite.`,
+    160,
+    true
+  );
+
+  return { title, description };
+}

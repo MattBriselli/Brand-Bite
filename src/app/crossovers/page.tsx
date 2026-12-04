@@ -5,43 +5,51 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandDispatchesClient } from "@/components/BrandDispatchesClient";
+import { buildCrossoversSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Fast Food & Snack Brand Crossovers & Collabs | BrandBite",
-  description:
-    "Track the latest fast-food and snack aisle brand crossovers, mashups, and limited-time collaborations — from cereal and candy pairings to restaurant pop-culture menus.",
-  alternates: {
-    canonical: "/crossovers",
-  },
-  openGraph: {
-    title: "Fast Food & Snack Brand Crossovers & Collabs | BrandBite",
-    description:
-      "Every live fast-food and snack brand crossover, mashup, and limited-time collaboration tracked in one place on BrandBite.",
-    url: "https://eatbrandbite.com/crossovers",
-    siteName: "BrandBite",
-    type: "website",
-    images: [
-      {
-        url: "/brandbite-avatar.png",
-        width: 1024,
-        height: 1024,
-        alt: "BrandBite Brand Crossovers & Collabs",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Fast Food & Snack Brand Crossovers & Collabs | BrandBite",
-    description:
-      "Every live fast-food and snack brand crossover, mashup, and limited-time collaboration tracked on BrandBite.",
-    images: ["/brandbite-avatar.png"],
-  },
-};
+function getCrossoverItems() {
+  return (INITIAL_LIVE_FEED.items || []).filter((item) => item.isCrossover);
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const crossoverItems = getCrossoverItems();
+  const { title, description } = buildCrossoversSeoMetadata(
+    crossoverItems,
+    INITIAL_LIVE_FEED.lastSyncedAt
+  );
+  const heroImage =
+    crossoverItems.find((item) => Boolean(item.image))?.image || "/brandbite-avatar.png";
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: "/crossovers",
+    },
+    openGraph: {
+      title,
+      description,
+      url: "https://eatbrandbite.com/crossovers",
+      siteName: "BrandBite",
+      type: "website",
+      images: [
+        {
+          url: heroImage,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [heroImage],
+    },
+  };
+}
 
 export default function CrossoversPage() {
-  const crossoverItems = (INITIAL_LIVE_FEED.items || []).filter(
-    (item) => item.isCrossover
-  );
+  const crossoverItems = getCrossoverItems();
 
   const jsonLd = {
     "@context": "https://schema.org",

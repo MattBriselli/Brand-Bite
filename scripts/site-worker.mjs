@@ -1,7 +1,13 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "www.eatbrandbite.com") {
+    const isProductionHost =
+      url.hostname === "eatbrandbite.com" || url.hostname === "www.eatbrandbite.com";
+    const forwardedProto = request.headers.get("x-forwarded-proto");
+    const isHttps = url.protocol === "https:" && (!forwardedProto || forwardedProto === "https");
+
+    if (isProductionHost && (url.hostname === "www.eatbrandbite.com" || !isHttps)) {
+      url.protocol = "https:";
       url.hostname = "eatbrandbite.com";
       return Response.redirect(url.toString(), 301);
     }
@@ -14,6 +20,9 @@ export default {
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     headers.set("X-Frame-Options", "SAMEORIGIN");
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    if (isProductionHost) {
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
 
     // Smart edge caching: immutable static chunks vs fresh machine-readable feeds
     if (url.pathname.startsWith("/_next/static/")) {

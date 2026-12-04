@@ -8,16 +8,14 @@ import { BRANDS } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 
 export const metadata: Metadata = {
-  title: "Brands A–Z Directory | Hundreds of Fast Food & Snack Chains | BrandBite",
-  description:
-    "Browse hundreds of fast-food chains, coffee shops, grocery favorites, and packaged snack makers tracked live on BrandBite.",
+  title: `Fast Food Chains & Snack Brands A–Z (${BRANDS.length} Brands List) | BrandBite`,
+  description: `Complete A–Z list of ${BRANDS.length} fast-food chains, coffee shops, bakeries, and snack brands — browse by letter (A–Z) for live new menu drops, deals, and specials.`,
   alternates: {
     canonical: "/brands",
   },
   openGraph: {
-    title: "Brands A–Z Directory | Hundreds of Fast Food & Snack Chains | BrandBite",
-    description:
-      "Browse hundreds of fast-food chains, coffee shops, grocery favorites, and packaged snack makers tracked live on BrandBite.",
+    title: `Fast Food Chains & Snack Brands A–Z (${BRANDS.length} Brands List) | BrandBite`,
+    description: `Complete A–Z list of ${BRANDS.length} fast-food chains, coffee shops, bakeries, and snack brands — browse by letter (A–Z) for live menu drops and deals.`,
     url: "https://eatbrandbite.com/brands",
     siteName: "BrandBite",
     type: "website",
@@ -32,9 +30,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brands A–Z Directory | Hundreds of Fast Food & Snack Chains | BrandBite",
-    description:
-      "Browse hundreds of fast-food chains, coffee shops, grocery favorites, and packaged snack makers tracked live on BrandBite.",
+    title: `Fast Food Chains & Snack Brands A–Z (${BRANDS.length} Brands List) | BrandBite`,
+    description: `Complete A–Z list of ${BRANDS.length} fast-food chains, coffee shops, bakeries, and snack brands tracked live on BrandBite.`,
     images: ["/brandbite-avatar.png"],
   },
 };
