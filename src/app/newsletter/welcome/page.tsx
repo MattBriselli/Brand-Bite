@@ -33,7 +33,7 @@ export default function NewsletterWelcomePage() {
         <div className="pt-3">
           <Link
             href="/#feed"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#c2410c] px-6 py-3 text-sm font-bold text-white hover:bg-[#9a3412] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-brand)] px-6 py-3 text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] transition-colors"
           >
             Back to the Live Fast-Food Wire
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

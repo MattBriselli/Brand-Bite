@@ -18,14 +18,14 @@ import { SOCIAL_PROFILES } from "@/data/socials";
 export const metadata: Metadata = {
   title: "Press & Brand Newsroom Inquiries | BrandBite",
   description:
-    "Contact the BrandBite editorial desk for fast-food launch announcements, CPG snack releases, press releases, and brand media inquiries.",
+    "Contact the BrandBite editorial desk for fast-food launch announcements, packaged snack launches, press releases, and brand media inquiries.",
   alternates: {
     canonical: "/press",
   },
   openGraph: {
     title: "Press & Brand Newsroom Inquiries | BrandBite",
     description:
-      "Contact the BrandBite editorial desk at hello@eatbrandbite.com for fast-food launch announcements, CPG snack releases, and brand media inquiries.",
+      "Contact the BrandBite editorial desk at hello@eatbrandbite.com for fast-food launch announcements, packaged snack launches, and brand media inquiries.",
     url: "https://eatbrandbite.com/press",
     siteName: "BrandBite",
     type: "website",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Press & Brand Newsroom Inquiries | BrandBite",
     description:
-      "Contact the BrandBite editorial desk at hello@eatbrandbite.com for fast-food launch announcements, CPG snack releases, and brand media inquiries.",
+      "Contact the BrandBite editorial desk at hello@eatbrandbite.com for fast-food launch announcements, packaged snack launches, and brand media inquiries.",
     images: ["/brandbite-avatar.png"],
   },
 };

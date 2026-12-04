@@ -29,12 +29,28 @@ export default {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
     } else if (
       url.pathname === "/llms.txt" ||
+      url.pathname === "/llms-full.txt" ||
       url.pathname === "/feed.json" ||
+      url.pathname === "/polls.json" ||
       url.pathname === "/rss.xml" ||
       url.pathname === "/live.xml" ||
       url.pathname === "/sitemap.xml"
     ) {
       headers.set("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
+    }
+
+    // Serve llms.txt & llms-full.txt with explicit Markdown MIME type per llms.txt spec
+    if (url.pathname === "/llms.txt" || url.pathname === "/llms-full.txt") {
+      headers.set("Content-Type", "text/markdown; charset=utf-8");
+    }
+
+    // Advertise machine-readable AI/agent & JSON feeds via RFC 8288 Link headers on HTML responses
+    const contentType = headers.get("Content-Type") || "";
+    if (contentType.includes("text/html")) {
+      headers.append(
+        "Link",
+        '<https://eatbrandbite.com/llms.txt>; rel="alternate"; type="text/markdown", <https://eatbrandbite.com/feed.json>; rel="alternate"; type="application/feed+json"'
+      );
     }
 
     return new Response(assetResponse.body, {

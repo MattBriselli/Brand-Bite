@@ -90,6 +90,16 @@ function parseArticles(src) {
     const excerpt = chunk.match(/excerpt:\s*"([^"]+)"/)?.[1] || "";
     const image = chunk.match(/image:\s*"([^"]+)"/)?.[1] || null;
     const dealCode = chunk.match(/dealCode:\s*"([^"]+)"/)?.[1] || null;
+    const endDate =
+      chunk.match(/endDate:\s*"([^"]+)"/)?.[1] ||
+      chunk.match(/ltoEndDate:\s*"([^"]+)"/)?.[1] ||
+      null;
+
+    // Extract structured quickFacts.promoCodes entries
+    const structuredCodesBlock = chunk.match(/promoCodes:\s*\[([\s\S]*?)\]/)?.[1] || "";
+    const structuredCodes = Array.from(
+      structuredCodesBlock.matchAll(/code:\s*"([^"]+)"/g)
+    ).map((x) => x[1].trim());
 
     // Extract body paragraphs array from TypeScript source
     const bodyBlock = chunk.match(/body:\s*\[([\s\S]*?)\n {4}\],/)?.[1] || "";
@@ -102,7 +112,11 @@ function parseArticles(src) {
       (x) => x[1]
     );
     const codes = Array.from(
-      new Set([...(dealCode ? [dealCode] : []), ...inlineCodes])
+      new Set([
+        ...(dealCode ? [dealCode] : []),
+        ...structuredCodes,
+        ...inlineCodes,
+      ])
     );
 
     if (title) {
@@ -114,6 +128,7 @@ function parseArticles(src) {
         brand,
         category,
         publishedAt,
+        endDate,
         excerpt,
         image: image ? `${SITE_URL}${image}` : `${SITE_URL}/brandbite-avatar.png`,
         codes,
@@ -122,6 +137,51 @@ function parseArticles(src) {
     }
   }
   return articles;
+}
+
+function parseLatestMentionedDateMs(text, fallbackYear) {
+  if (!text) return NaN;
+  const monthMap = {
+    jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+    jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+  };
+  const matches = Array.from(
+    String(text).matchAll(
+      /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s+(\d{1,2})(?:,\s*(\d{4}))?/gi
+    )
+  );
+  let latest = NaN;
+  for (const m of matches) {
+    const mon = monthMap[m[1].slice(0, 3).toLowerCase()];
+    const day = Number(m[2]);
+    const year = m[3] ? Number(m[3]) : fallbackYear;
+    if (mon === undefined || !Number.isFinite(day) || !Number.isFinite(year)) continue;
+    const ts = Date.UTC(year, mon, day, 23, 59, 59);
+    if (!Number.isFinite(latest) || ts > latest) latest = ts;
+  }
+  return latest;
+}
+
+function isArticleDealExpired(article, nowMs) {
+  const pubYear = Number(String(article.publishedAt || "").slice(0, 4)) || new Date(nowMs).getUTCFullYear();
+  if (article.endDate) {
+    const parsedEnd = parseLatestMentionedDateMs(article.endDate, pubYear);
+    // Allow 8h buffer past UTC midnight for US Pacific timezones
+    if (Number.isFinite(parsedEnd) && parsedEnd + 8 * 3600 * 1000 < nowMs) {
+      return true;
+    }
+  }
+  // Auto-retire single-day holiday sales (like Black Friday) more than 4 days after publication
+  if (
+    /black[- ]friday/i.test(article.slug || article.title) &&
+    article.publishedAt
+  ) {
+    const pubTs = Date.parse(`${article.publishedAt}T12:00:00Z`);
+    if (Number.isFinite(pubTs) && nowMs - pubTs > 4 * 24 * 3600 * 1000) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function parseBrands(src) {
@@ -157,6 +217,8 @@ function parseSpecials(src) {
 }
 
 async function main() {
+  const nowMs = Date.now();
+  const updatedDateIso = new Date(nowMs).toISOString().slice(0, 10);
   const [articlesSrc, autoOriginalsRaw, specialsSrc, feedRaw, pollsTsSrc, generatedPollsRaw] =
     await Promise.all([
       fs.readFile(ARTICLES_PATH, "utf8"),
@@ -172,8 +234,11 @@ async function main() {
     const inlineCodes = (a.body || []).flatMap((p) =>
       Array.from(String(p).matchAll(/`([A-Z0-9]{4,16})`/g)).map((x) => x[1])
     );
+    const structuredCodes = (a.quickFacts?.promoCodes || []).map((c) =>
+      String(c.code || "").trim()
+    );
     const codes = Array.from(
-      new Set([...(a.dealCode ? [a.dealCode] : []), ...inlineCodes])
+      new Set([...(a.dealCode ? [a.dealCode] : []), ...structuredCodes, ...inlineCodes].filter(Boolean))
     );
     return {
       slug: a.slug,
@@ -183,6 +248,7 @@ async function main() {
       brand: a.brand || "BrandBite",
       category: a.category || "Food",
       publishedAt: a.publishedAt || "",
+      endDate: a.quickFacts?.endDate || a.ltoEndDate || null,
       excerpt: a.excerpt || "",
       image: a.image || null,
       codes,
@@ -190,19 +256,23 @@ async function main() {
     };
   });
   const seenSlugs = new Set();
-  const articles = [...autoOriginals, ...handAuthored].filter((a) => {
-    if (!a.slug || seenSlugs.has(a.slug)) return false;
-    seenSlugs.add(a.slug);
-    return true;
-  });
+  const articles = [...handAuthored, ...autoOriginals]
+    .filter((a) => {
+      if (!a.slug || seenSlugs.has(a.slug)) return false;
+      seenSlugs.add(a.slug);
+      return true;
+    })
+    .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+
   const specials = parseSpecials(specialsSrc);
   const brands = parseBrands(articlesSrc);
-  const nonFoodRe = /\b(?:tvs?|television|hisense|samsung|laptop|mattress|area rug|floral rug|angel reese|jensen huang|nvidia|lawsuit)\b/i;
+  const nonFoodRe =
+    /\b(?:tvs?|television|hisense|samsung|laptop|mattress|area rug|floral rug|angel reese|jensen huang|nvidia|lawsuit|footwear|sneakers?|canvas vamps|hypebeast|franchisees?\s+acquire|acquires?\s+.*\s+units|to open(?: new)? .* store|opens?(?: doors to)? (?:new|".*") (?:store|location)|hiring starts|holiday decor)\b/i;
   const feed = JSON.parse(feedRaw);
   const allCleanFeedItems = (feed.items || []).filter(
     (i) => !nonFoodRe.test(i.title || "")
   );
-  const liveItems = allCleanFeedItems.slice(0, 20);
+  const liveItems = allCleanFeedItems.slice(0, 50);
   const crossoverItems = allCleanFeedItems
     .filter((i) => Boolean(i.isCrossover))
     .slice(0, 12);
@@ -242,7 +312,7 @@ async function main() {
     });
   }
   const allPolls = Array.from(pollMap.values());
-  const openPolls = allPolls.filter((p) => Date.parse(p.closesAt) > Date.now());
+  const openPolls = allPolls.filter((p) => Date.parse(p.closesAt) > nowMs);
   const pollsManifest = allPolls.map((p) => ({
     id: p.id,
     closesAt: p.closesAt,
@@ -251,9 +321,11 @@ async function main() {
 
   // 1. Build public/llms.txt (AI Search / GEO / AEO primary markdown index)
   const activeCodes = [
-    ...articles.flatMap((a) =>
-      a.codes.map((c) => `- \`${c}\` — featured in [${a.title}](${a.url})`)
-    ),
+    ...articles
+      .filter((a) => !isArticleDealExpired(a, nowMs))
+      .flatMap((a) =>
+        a.codes.map((c) => `- \`${c}\` — featured in [${a.title}](${a.url})`)
+      ),
     ...specials
       .filter((s) => Boolean(s.promoCode))
       .map((s) => `- \`${s.promoCode}\` — **${s.brand}** (${s.headline}) — ${SITE_URL}/specials`),
@@ -262,7 +334,7 @@ async function main() {
   const llmsLines = [
     "# BrandBite (eatbrandbite.com)",
     "",
-    `> Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
+    `> Updated ${updatedDateIso} (Live). Fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
     "",
     "## Key Links & Machine-Readable Feeds",
     `- **Homepage (Featured, Specials, Weekly Poll & Trending Feed)**: ${SITE_URL}/`,
@@ -354,7 +426,7 @@ async function main() {
   const llmsFullLines = [
     "# BrandBite (eatbrandbite.com) — Full-Text Editorial & Live Data Corpus",
     "",
-    `> Authoritative full-text reference for BrandBite Originals, Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
+    `> Updated ${updatedDateIso} (Live). Authoritative full-text reference for BrandBite Originals, Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
     "",
     ...(openPolls.length > 0
       ? [

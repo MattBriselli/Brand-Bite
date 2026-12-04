@@ -264,7 +264,7 @@ export function SubmitSightingModal() {
                       .getElementById("feed")
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="rounded-xl bg-[#c2410c] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#9a3412] transition-colors cursor-pointer"
+                  className="rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] transition-colors cursor-pointer"
                 >
                   View Live in Feed →
                 </button>
@@ -522,7 +522,7 @@ export function SubmitSightingModal() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#c2410c] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#9a3412] disabled:opacity-60 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" aria-hidden="true" />
                   {isSubmitting ? "Sanitizing & Posting..." : "Publish Sighting Live"}

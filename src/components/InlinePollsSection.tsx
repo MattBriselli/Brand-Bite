@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BarChart3, RefreshCw } from "lucide-react";
 import {
+  POLLS,
   getOpenPolls,
   getPollById,
   selectPollsForVisitor,
@@ -34,6 +35,11 @@ interface InlinePollsSectionProps {
   hideSecondaryOnMobile?: boolean;
 }
 
+const DETERMINISTIC_FALLBACK_NOW_MS = (() => {
+  const latest = POLLS[0]?.publishedAt ? Date.parse(POLLS[0].publishedAt) : 0;
+  return Number.isFinite(latest) ? latest : 0;
+})();
+
 export function InlinePollsSection({
   brandSlug,
   limit = 2,
@@ -43,22 +49,21 @@ export function InlinePollsSection({
   hideHeader = false,
   hideSecondaryOnMobile = false,
 }: InlinePollsSectionProps) {
-  const [nowMs, setNowMs] = useState<number>(0);
+  const [nowMs, setNowMs] = useState<number>(DETERMINISTIC_FALLBACK_NOW_MS);
+  const [hydrated, setHydrated] = useState(false);
   const [tallies, setTallies] = useState<Record<string, PollTally>>({});
   const [userVotes, setUserVotes] = useState<Record<string, string>>({});
   const [displayedIds, setDisplayedIds] = useState<string[] | null>(null);
   const hasInteractedRef = useRef(false);
 
   // Build deterministic SSR fallback before hydration
-  const openPolls = useMemo(
-    () => getOpenPolls(nowMs || Date.now()),
-    [nowMs]
-  );
+  const openPolls = useMemo(() => getOpenPolls(nowMs), [nowMs]);
 
   // On mount, read local votes immediately so unvoted polls show first right away
   useEffect(() => {
     const currentNow = Date.now();
     setNowMs(currentNow);
+    setHydrated(true);
     const localVotes = readLocalPollVotes();
     setUserVotes(localVotes);
 
@@ -84,7 +89,7 @@ export function InlinePollsSection({
   // Single batched fetch across open polls (tiny ~5 IDs) so tallies + cross-device votes are fresh
   const openIdsKey = openPolls.map((p) => p.id).join(",");
   useEffect(() => {
-    if (!nowMs || openPolls.length === 0) return;
+    if (!hydrated || openPolls.length === 0) return;
     let cancelled = false;
 
     fetchPollResults(openPolls.map((p) => p.id)).then(
@@ -115,7 +120,7 @@ export function InlinePollsSection({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nowMs, openIdsKey, brandSlug, limit]);
+  }, [hydrated, nowMs, openIdsKey, brandSlug, limit]);
 
   const polls: BrandPoll[] = useMemo(() => {
     if (displayedIds && displayedIds.length > 0) {
@@ -125,7 +130,7 @@ export function InlinePollsSection({
       if (resolved.length > 0) return resolved;
     }
     return selectPollsForVisitor({
-      referenceNowMs: nowMs || Date.now(),
+      referenceNowMs: nowMs,
       limit,
       brandSlug,
       votedPollIds: userVotes,
@@ -137,7 +142,7 @@ export function InlinePollsSection({
   // Check if there are fresh unvoted open polls waiting off-screen
   const freshUnvotedWaiting = useMemo(() => {
     const { polls: nextCandidates } = selectPollsForVisitor({
-      referenceNowMs: nowMs || Date.now(),
+      referenceNowMs: nowMs,
       limit: openPolls.length || 4,
       brandSlug,
       votedPollIds: userVotes,

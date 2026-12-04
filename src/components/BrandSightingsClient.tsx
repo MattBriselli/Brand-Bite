@@ -65,7 +65,7 @@ export function BrandSightingsClient({
         <button
           type="button"
           onClick={() => openSightingModal({ brandSlug })}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#c2410c] px-4 py-2 text-xs font-bold text-white hover:bg-[#9a3412] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--accent-brand-hover)] transition-colors cursor-pointer"
         >
           <Send className="w-3.5 h-3.5" aria-hidden="true" />
           Report a {brandName} Sighting

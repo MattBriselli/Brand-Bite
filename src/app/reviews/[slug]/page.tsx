@@ -90,7 +90,7 @@ export default async function ReviewDetailPage({ params }: ReviewDetailPageProps
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link
                 href="/reviews"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#c2410c] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#9a3412] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] transition-colors"
               >
                 See Our 10-Point Verdict Scale
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

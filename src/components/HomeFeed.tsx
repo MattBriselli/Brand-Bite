@@ -1997,7 +1997,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                         }}
                         className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           isActive
-                            ? "bg-[#c2410c] text-white"
+                            ? "bg-[var(--accent-brand)] text-white"
                             : "bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                         }`}
                       >
@@ -2047,7 +2047,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                           }}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                             isSelected
-                              ? "bg-[#c2410c] text-white"
+                              ? "bg-[var(--accent-brand)] text-white"
                               : "bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                           }`}
                         >
@@ -2085,7 +2085,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#c2410c] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#9a3412] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] transition-colors cursor-pointer"
               >
                 Browse {liveFeed.items.length} Live Wire Dispatches
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -2103,7 +2103,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[#c2410c] px-4 py-2 text-sm font-bold text-white hover:bg-[#9a3412] cursor-pointer"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] cursor-pointer"
             >
               Show All Dispatches
             </button>

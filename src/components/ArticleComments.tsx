@@ -630,7 +630,7 @@ export function ArticleComments({ articleSlug, compact = false }: ArticleComment
                       onClick={() => void handleToggleLike(c)}
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-60 ${
                         likedByMe
-                          ? "bg-[#c2410c] text-white"
+                          ? "bg-[var(--accent-brand)] text-white"
                           : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
                       }`}
                     >

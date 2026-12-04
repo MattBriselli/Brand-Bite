@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eatbrandbite.com"),
   title: "BrandBite — New Fast Food Menu Drops, Deals & Weekly Specials",
   description:
-    "Live fast-food menu drops, verified promo codes, weekly Crumbl, Trader Joe's & PopUp Bagels specials, brand crossovers, and new grocery snacks across 168 brands.",
+    "Live fast-food menu drops, verified promo codes, weekly Crumbl & Trader Joe's specials, brand crossovers, and new grocery snacks across 168 brands.",
   robots: {
     index: true,
     follow: true,

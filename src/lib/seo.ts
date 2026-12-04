@@ -31,14 +31,28 @@ export function formatMonthYear(dateInput?: string | number | Date | null): stri
   return `${MONTH_ABBR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
+const TRAILING_STOPWORD_RE =
+  /\s+(?:a|an|and|are|as|at|by|for|from|in|into|is|of|on|or|the|to|with|&)$/i;
+
+const NON_MENU_SEO_HOOK_RE =
+  /\b(?:hiring|jobs?|opens?\s+(?:new|doors)|new\s+location|store\s+opening|franchisee|acquire|acquisition|lawsuit|sued|earnings|revenue|quarter|ceo|cfo|stock|shares|footwear|sneakers?|canvas\s+vamps|clothing|apparel|boycott|recall|bankrupt)\b/i;
+
 export function clampAtWord(text: string, maxLen: number, ellipsis = false): string {
   const cleaned = String(text || "").replace(/\s+/g, " ").trim();
   if (cleaned.length <= maxLen) return cleaned;
   const budget = ellipsis ? Math.max(10, maxLen - 1) : maxLen;
   const slice = cleaned.slice(0, budget);
   const lastSpace = slice.lastIndexOf(" ");
-  const cut = lastSpace >= Math.floor(budget * 0.6) ? slice.slice(0, lastSpace) : slice;
-  const trimmed = cut.replace(/[\s,;:–—-]+$/g, "").trim();
+  const cut = lastSpace >= Math.floor(budget * 0.55) ? slice.slice(0, lastSpace) : slice;
+  let trimmed = cut.replace(/[\s,;:–—-]+$/g, "").trim();
+  if (!ellipsis) {
+    // Prevent awkward SERP title cutoffs like "hiring starts for" or "Fast-Food &"
+    let prev = "";
+    while (trimmed !== prev && trimmed.length > 10) {
+      prev = trimmed;
+      trimmed = trimmed.replace(TRAILING_STOPWORD_RE, "").replace(/[\s,;:–—-]+$/g, "").trim();
+    }
+  }
   return ellipsis ? `${trimmed}…` : trimmed;
 }
 
@@ -60,22 +74,22 @@ export function buildArticleSeoTitle(article: Article): string {
   if (article.review) {
     const score = `${article.review.rating.toFixed(1)}/10`;
     const suffix = ` (${score} Review) | BrandBite`;
-    const maxBase = Math.max(28, 65 - suffix.length);
+    const maxBase = Math.max(28, 64 - suffix.length);
     return `${clampAtWord(base, maxBase)}${suffix}`;
   }
 
   const brandSuffix = " | BrandBite";
-  if (base.length + brandSuffix.length <= 66) {
+  if (base.length + brandSuffix.length <= 65) {
     return `${base}${brandSuffix}`;
   }
-  if (base.length <= 65) {
+  if (base.length <= 64) {
     return base;
   }
-  return `${clampAtWord(base, 54)}${brandSuffix}`;
+  return `${clampAtWord(base, 53)}${brandSuffix}`;
 }
 
 /**
- * Builds a 125–160 character meta description front-loading promo codes,
+ * Builds a 125–158 character meta description front-loading promo codes,
  * end dates, or prices when available.
  */
 export function buildArticleMetaDescription(article: Article): string {
@@ -95,19 +109,22 @@ export function buildArticleMetaDescription(article: Article): string {
     extras.push(`Ends ${endDate}`);
   }
 
-  if (extras.length > 0 && raw.length < 130) {
+  if (extras.length > 0 && raw.length < 126) {
     const joined = `${raw.replace(/[.!?]+$/, "")}. ${extras.join(" • ")}.`;
-    return clampAtWord(joined, 160, true);
+    return clampAtWord(joined, 158, true);
   }
 
-  return clampAtWord(raw, 160, true);
+  return clampAtWord(raw, 158, true);
 }
 
 function stripLeadingBrand(headline: string, brandName: string): string {
   const clean = headline.replace(/\s+/g, " ").trim();
-  const escaped = brandName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Match both straight and curly apostrophes/hyphens in brand names (e.g., Buc-ee's / Buc-ee’s)
+  const brandPattern = brandName
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/['’]/g, "['’]");
   const stripped = clean
-    .replace(new RegExp(`^${escaped}(?:['’]s)?\\s*[:\\-–—]?\\s*`, "i"), "")
+    .replace(new RegExp(`^${brandPattern}(?:['’]s)?\\s*[:\\-–—]?\\s*`, "i"), "")
     .replace(/^(?:spotted|new|just dropped|breaking)\s*[:\\-–—]\s*/i, "")
     .trim();
   return stripped.length >= 10 ? stripped : clean;
@@ -115,7 +132,7 @@ function stripLeadingBrand(headline: string, brandName: string): string {
 
 /**
  * Builds a dynamic, fresh SERP `<title>` and `<meta name="description">` for a brand hub page
- * using its latest live dispatches, original articles, and active weekly specials.
+ * using its latest live dispatches, dedicated single-brand Originals, and active weekly specials.
  */
 export function buildBrandSeoMetadata({
   brand,
@@ -131,12 +148,16 @@ export function buildBrandSeoMetadata({
   fallbackSyncDate?: string;
 }): { title: string; description: string; latestIso: string | null } {
   const latestItem = wireItems[0];
-  const latestReview =
-    brandReviews.find((art) => art.brandSlug === brand.slug) || brandReviews[0];
+  // Only use single-brand Originals (matching brandSlug) as title hooks — never multi-brand roundups
+  const dedicatedReview = brandReviews.find((art) => art.brandSlug === brand.slug);
+  const menuWireItem = wireItems.find(
+    (item) =>
+      item.brandSlug === brand.slug && !NON_MENU_SEO_HOOK_RE.test(item.title || "")
+  );
 
   const wireTs = latestItem ? Date.parse(latestItem.publishedAt) : NaN;
-  const reviewTs = latestReview
-    ? Date.parse(latestReview.publishedTimestamp || latestReview.publishedAt)
+  const reviewTs = dedicatedReview
+    ? Date.parse(dedicatedReview.publishedTimestamp || dedicatedReview.publishedAt)
     : NaN;
   const newestTs = Math.max(
     Number.isFinite(wireTs) ? wireTs : 0,
@@ -147,26 +168,45 @@ export function buildBrandSeoMetadata({
 
   const totalCount = wireItems.length + brandReviews.length;
 
-  // Dynamic title: prefer active weekly special or fresh month/year + highlight
-  let title = `${brand.name} New Menu Items & Deals (${monthYear}) | BrandBite`;
+  // Compact base title that stays cleanly <= 65 chars even for long chain names
+  const buildDefaultBrandTitle = () => {
+    const full = `${brand.name} New Menu Items & Deals (${monthYear}) | BrandBite`;
+    if (full.length <= 65) return full;
+    const medium = `${brand.name} Menu & Deals (${monthYear}) | BrandBite`;
+    if (medium.length <= 65) return medium;
+    return `${brand.name} Drops (${monthYear}) | BrandBite`;
+  };
+
+  let title = buildDefaultBrandTitle();
   if (activeSpecial) {
-    const candidate = `${brand.name} Menu & Specials (${monthYear}): ${clampAtWord(
-      activeSpecial.headline,
-      28
-    )} | BrandBite`;
-    title =
-      candidate.length <= 68
-        ? candidate
-        : `${brand.name} Weekly Specials & New Drops (${monthYear}) | BrandBite`;
-  } else if (latestReview || latestItem) {
-    const topHeadline = stripLeadingBrand(
-      latestReview?.seoTitle || latestReview?.title || latestItem?.title || "",
-      brand.name
-    );
-    const shortHook = clampAtWord(topHeadline, 28);
-    const candidate = `${brand.name} New Menu (${monthYear}): ${shortHook} | BrandBite`;
-    if (shortHook.length >= 12 && candidate.length <= 68) {
-      title = candidate;
+    const prefix = `${brand.name} Specials (${monthYear}): `;
+    const suffix = " | BrandBite";
+    const room = 65 - prefix.length - suffix.length;
+    const hook = room >= 14 ? clampAtWord(activeSpecial.headline, Math.min(28, room)) : "";
+    if (hook.length >= 12) {
+      title = `${prefix}${hook}${suffix}`;
+    } else {
+      const compactSpecial = `${brand.name} Weekly Specials (${monthYear}) | BrandBite`;
+      title =
+        compactSpecial.length <= 65
+          ? compactSpecial
+          : `${brand.name} Specials (${monthYear}) | BrandBite`;
+    }
+  } else if (dedicatedReview || menuWireItem) {
+    const rawHeadline = dedicatedReview
+      ? dedicatedReview.seoTitle || dedicatedReview.title
+      : menuWireItem?.title || "";
+    const stripped = stripLeadingBrand(rawHeadline, brand.name);
+    const prefix = `${brand.name} Menu (${monthYear}): `;
+    const suffix = " | BrandBite";
+    const room = 65 - prefix.length - suffix.length;
+    const shortHook = room >= 14 ? clampAtWord(stripped, Math.min(26, room)) : "";
+    if (
+      shortHook.length >= 12 &&
+      !NON_MENU_SEO_HOOK_RE.test(shortHook) &&
+      `${prefix}${shortHook}${suffix}`.length <= 65
+    ) {
+      title = `${prefix}${shortHook}${suffix}`;
     }
   }
 
@@ -177,11 +217,14 @@ export function buildBrandSeoMetadata({
   } else if (activeSpecial?.headline) {
     highlights.push(activeSpecial.headline);
   }
-  if (latestReview) {
-    highlights.push(clampAtWord(latestReview.seoTitle || latestReview.title, 58));
+  if (dedicatedReview) {
+    highlights.push(clampAtWord(dedicatedReview.seoTitle || dedicatedReview.title, 54));
   }
-  for (const item of wireItems.slice(0, 2)) {
-    const clean = clampAtWord(stripLeadingBrand(item.title, brand.name), 54);
+  const cleanWirePool = wireItems.filter(
+    (item) => !NON_MENU_SEO_HOOK_RE.test(item.title || "")
+  );
+  for (const item of (cleanWirePool.length > 0 ? cleanWirePool : wireItems).slice(0, 2)) {
+    const clean = clampAtWord(stripLeadingBrand(item.title, brand.name), 52);
     if (clean && !highlights.some((h) => h.toLowerCase().includes(clean.toLowerCase().slice(0, 18)))) {
       highlights.push(clean);
     }
@@ -191,16 +234,18 @@ export function buildBrandSeoMetadata({
   let description: string;
   if (highlights.length > 0) {
     const countPart =
-      totalCount > 1 ? ` Plus ${totalCount} live ${brand.name} drops, deals & dates.` : ` Live ${brand.name} menu drops, deals & dates on BrandBite.`;
+      totalCount > 1
+        ? ` Plus ${totalCount} live ${brand.name} drops, deals & dates.`
+        : ` Live ${brand.name} menu drops, deals & dates on BrandBite.`;
     description = clampAtWord(
       `${monthYear} ${brand.name} updates: ${highlights.slice(0, 2).join("; ")}.${countPart}`,
-      160,
+      158,
       true
     );
   } else {
     description = clampAtWord(
       `${brand.name} menu drops, limited-time items, and deals tracked live on BrandBite. ${brand.description}`,
-      160,
+      158,
       true
     );
   }

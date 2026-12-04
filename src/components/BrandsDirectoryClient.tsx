@@ -799,7 +799,7 @@ export function BrandsDirectoryClient({
                   }}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-extrabold transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#c2410c] text-white"
+                      ? "bg-[var(--accent-brand)] text-white"
                       : "bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
