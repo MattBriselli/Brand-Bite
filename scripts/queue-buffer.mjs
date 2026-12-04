@@ -710,6 +710,7 @@ function parseCliArgs(argv) {
     slot: "auto",
     text: null,
     image: null,
+    images: [],
     prepareOnly: null,
     publishPrepared: null,
   };
@@ -719,6 +720,13 @@ function parseCliArgs(argv) {
       i++;
     } else if (argv[i] === "--image" && argv[i + 1]) {
       opts.image = argv[i + 1];
+      i++;
+    } else if (argv[i] === "--images" && argv[i + 1]) {
+      const parsed = argv[i + 1]
+        .split(/[\n,]+/)
+        .map((s) => s.trim())
+        .filter((s) => /^https?:\/\//i.test(s));
+      opts.images.push(...parsed);
       i++;
     } else if (argv[i] === "--prepare-only" && argv[i + 1]) {
       opts.prepareOnly = argv[i + 1];
@@ -1386,6 +1394,9 @@ async function main() {
     postPayload = preparedData.postPayload;
     detectedTrend = preparedData.detectedTrend || null;
   } else if (opts.text) {
+    const carouselImages = Array.from(
+      new Set([opts.image, ...(opts.images || [])].filter(Boolean))
+    );
     postPayload = {
       kind: "custom",
       itemId: null,
@@ -1396,7 +1407,8 @@ async function main() {
       trendKey: null,
       originalSlug: null,
       text: scrubCompetitors(opts.text),
-      imageUrl: opts.image || DEFAULT_IMAGE_URL,
+      imageUrl: carouselImages[0] || DEFAULT_IMAGE_URL,
+      ...(carouselImages.length >= 2 ? { carouselImages } : {}),
       metaLabel: "Custom CLI Post",
     };
   } else {
@@ -1660,6 +1672,9 @@ async function main() {
           accessToken: creds.instagram.accessToken,
           caption: channelText,
           imageAttempts,
+          carouselImages: Array.isArray(postPayload.carouselImages)
+            ? postPayload.carouselImages
+            : [],
         });
       } else if (ch.service === "threads") {
         result = await publishToThreadsDirect({
@@ -1684,8 +1699,11 @@ async function main() {
 
       if (result.ok) {
         queuedCount++;
+        const carouselNote = result.carouselCount
+          ? ` (${result.carouselCount}-image carousel)`
+          : "";
         console.log(
-          `✅ Published directly on ${ch.service} (${ch.name}) -> id=${result.id}`
+          `✅ Published directly on ${ch.service} (${ch.name})${carouselNote} -> id=${result.id}`
         );
       } else {
         console.error(

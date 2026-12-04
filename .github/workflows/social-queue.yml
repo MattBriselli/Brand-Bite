@@ -35,6 +35,10 @@ on:
         description: "Optional HTTPS image URL (defaults to BrandBite avatar)"
         required: false
         default: ""
+      custom_images:
+        description: "Optional comma-separated HTTPS JPEG URLs for a multi-image Instagram carousel (2-10 images)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -69,6 +73,7 @@ jobs:
         env:
           CUSTOM_TEXT: ${{ github.event.inputs.custom_text }}
           CUSTOM_IMAGE: ${{ github.event.inputs.custom_image }}
+          CUSTOM_IMAGES: ${{ github.event.inputs.custom_images }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           INPUT_SLOT: ${{ github.event.inputs.slot }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
@@ -93,6 +98,9 @@ jobs:
           fi
           if [ -n "$CUSTOM_IMAGE" ]; then
             args+=(--image "$CUSTOM_IMAGE")
+          fi
+          if [ -n "$CUSTOM_IMAGES" ]; then
+            args+=(--images "$CUSTOM_IMAGES")
           fi
           node scripts/queue-buffer.mjs "${args[@]}"
 

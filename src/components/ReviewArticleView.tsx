@@ -8,6 +8,7 @@ import {
   ArrowUp,
   Calendar,
   CheckCircle2,
+  Copy,
   Flame,
   MapPin,
   Receipt,
@@ -16,12 +17,13 @@ import {
   Tag,
   XCircle,
 } from "lucide-react";
-import type { Article } from "@/data/articles";
+import type { Article, PromoCodeEntry } from "@/data/articles";
 import { buildArticleMetaDescription } from "@/lib/seo";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import { trackReviewRead } from "@/lib/analytics";
 import { ArticleComments } from "@/components/ArticleComments";
 import { CopyableTitle } from "@/components/CopyableTitle";
+import { showCopyToast } from "@/components/CopyToastHost";
 import {
   AUTH_CHANGED_EVENT,
   clearGoogleSession,
@@ -36,8 +38,52 @@ interface ReviewArticleViewProps {
   article: Article;
 }
 
+async function copyPromoCode(code: string) {
+  const cleanCode = code.trim();
+  if (!cleanCode) return;
+  try {
+    await navigator.clipboard.writeText(cleanCode);
+  } catch {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = cleanCode;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch {
+      // Ignore clipboard fallback errors
+    }
+  }
+  showCopyToast(`Copied promo code ${cleanCode}!`);
+}
+
+function parsePromoCodes(
+  structured?: PromoCodeEntry[],
+  rawCode?: string
+): PromoCodeEntry[] {
+  if (Array.isArray(structured) && structured.length > 0) {
+    return structured.filter((entry) => Boolean(entry.code?.trim()));
+  }
+  if (!rawCode?.trim()) return [];
+
+  return rawCode
+    .split(/\s*[·•|;]\s*/)
+    .map((segment) => segment.trim())
+    .filter(Boolean)
+    .map((segment) => {
+      const match = segment.match(/^([A-Za-z0-9_-]+)\s*\(([^)]+)\)$/);
+      if (match) {
+        return { code: match[1].trim(), label: match[2].trim() };
+      }
+      return { code: segment };
+    });
+}
+
 function renderRichParagraph(text: string): React.ReactNode[] {
-  // Supports inline markdown links [label](https://...), promo codes `CODE`, and **bold** spans
+  // Supports inline markdown links [label](https://...), clickable promo codes `CODE`, and **bold** spans
   const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -61,13 +107,18 @@ function renderRichParagraph(text: string): React.ReactNode[] {
         </a>
       );
     } else if (match[3]) {
+      const codeText = match[3];
       parts.push(
-        <code
+        <button
           key={`code-${keyIdx++}`}
-          className="mx-0.5 inline-block rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)]"
+          type="button"
+          onClick={() => void copyPromoCode(codeText)}
+          title={`Click to copy ${codeText}`}
+          className="mx-0.5 inline-flex items-center gap-1 rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10 transition-colors cursor-pointer align-baseline"
         >
-          {match[3]}
-        </code>
+          <span>{codeText}</span>
+          <Copy className="w-3 h-3 opacity-70" aria-hidden="true" />
+        </button>
       );
     } else if (match[4]) {
       parts.push(
@@ -177,6 +228,10 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
   const publishedIso = article.publishedTimestamp || `${article.publishedAt}T12:00:00Z`;
   const cleanDescription = buildArticleMetaDescription(article);
 
+  const quickFactsPromoCodes = parsePromoCodes(
+    article.quickFacts?.promoCodes,
+    article.quickFacts?.promoCode || article.dealCode
+  );
   const quickFacts = {
     launchDate: article.quickFacts?.launchDate,
     endDate: article.quickFacts?.endDate || article.ltoEndDate,
@@ -189,7 +244,7 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
       (quickFacts.launchDate ||
         quickFacts.endDate ||
         quickFacts.price ||
-        quickFacts.promoCode ||
+        quickFactsPromoCodes.length > 0 ||
         quickFacts.whereToGet)
   );
 
@@ -442,21 +497,42 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
                 At a Glance
               </div>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                {quickFacts.promoCode && (
-                  <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
-                    <Tag className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
-                        Verified Promo Code
-                      </dt>
-                      <dd className="mt-0.5">
-                        <code className="inline-block rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)]">
-                          {quickFacts.promoCode}
-                        </code>
-                      </dd>
-                    </div>
+                {quickFactsPromoCodes.map((entry) => (
+                  <div key={`${entry.code}-${entry.label || ""}`}>
+                    <button
+                      type="button"
+                      onClick={() => void copyPromoCode(entry.code)}
+                      title={`Click to copy promo code ${entry.code}`}
+                      className="group/promo w-full h-full flex items-start justify-between gap-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-left hover:border-[var(--accent-brand)] hover:shadow-xs transition-all cursor-pointer"
+                    >
+                      <span className="flex items-start gap-2 min-w-0">
+                        <Tag
+                          className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span className="min-w-0">
+                          <span className="block text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                            {entry.label
+                              ? `Verified Promo Code · ${entry.label}`
+                              : "Verified Promo Code"}
+                          </span>
+                          <span className="mt-1 flex items-center gap-2 flex-wrap">
+                            <code className="inline-block rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)] group-hover/promo:bg-[var(--accent-brand)]/10 transition-colors">
+                              {entry.code}
+                            </code>
+                            <span className="text-[11px] font-semibold text-[var(--text-secondary)] group-hover/promo:text-[var(--accent-brand)] transition-colors">
+                              Tap to copy
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                      <Copy
+                        className="w-4 h-4 text-[var(--text-secondary)] group-hover/promo:text-[var(--accent-brand)] shrink-0 mt-0.5 transition-colors"
+                        aria-hidden="true"
+                      />
+                    </button>
                   </div>
-                )}
+                ))}
                 {quickFacts.price && (
                   <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
                     <Receipt className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />

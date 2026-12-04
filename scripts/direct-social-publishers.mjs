@@ -47,14 +47,152 @@ async function pollContainerStatus(url, okValues, failValues, maxAttempts = 14, 
 }
 
 /**
- * Publish a single-photo post directly to Instagram via Meta Graph API.
+ * Publish a multi-image carousel (2–10 photos) directly to Instagram via Meta Graph API.
+ * Each child photo is uploaded with `is_carousel_item=true`, polled to FINISHED,
+ * then bundled into a `media_type=CAROUSEL` parent container and published.
+ */
+async function publishInstagramCarouselDirect({
+  userId,
+  accessToken,
+  caption,
+  carouselImages = [],
+}) {
+  const uniqueUrls = Array.from(new Set(carouselImages.filter(Boolean))).slice(0, 10);
+  if (uniqueUrls.length < 2) {
+    return { ok: false, error: "Carousel requires at least 2 valid image URLs" };
+  }
+
+  const childIds = [];
+  const succeededUrls = [];
+
+  for (const imageUrl of uniqueUrls) {
+    try {
+      const childBody = new URLSearchParams({
+        image_url: imageUrl,
+        is_carousel_item: "true",
+        access_token: accessToken,
+      });
+      const childRes = await fetch(
+        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+        { method: "POST", body: childBody }
+      );
+      const childData = await childRes.json().catch(() => ({}));
+      if (!childRes.ok || !childData.id) {
+        console.warn(
+          `⚠️  Instagram carousel skipping image (${childData.error?.message || `HTTP ${childRes.status}`}): ${imageUrl}`
+        );
+        continue;
+      }
+
+      const childStatusUrl = `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(
+        childData.id
+      )}?fields=status_code&access_token=${encodeURIComponent(accessToken)}`;
+      const childPoll = await pollContainerStatus(
+        childStatusUrl,
+        ["FINISHED", "PUBLISHED"],
+        ["ERROR", "EXPIRED"]
+      );
+      if (!childPoll.ok) {
+        console.warn(
+          `⚠️  Instagram carousel child container failed (${childPoll.error}): ${imageUrl}`
+        );
+        continue;
+      }
+
+      childIds.push(childData.id);
+      succeededUrls.push(imageUrl);
+    } catch (err) {
+      console.warn(`⚠️  Instagram carousel item error (${err.message}): ${imageUrl}`);
+    }
+  }
+
+  if (childIds.length < 2) {
+    return {
+      ok: false,
+      error: `Only ${childIds.length} carousel image(s) succeeded; need at least 2`,
+    };
+  }
+
+  // Create parent CAROUSEL container
+  const parentBody = new URLSearchParams({
+    media_type: "CAROUSEL",
+    children: childIds.join(","),
+    caption,
+    access_token: accessToken,
+  });
+  const parentRes = await fetch(
+    `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+    { method: "POST", body: parentBody }
+  );
+  const parentData = await parentRes.json().catch(() => ({}));
+  if (!parentRes.ok || !parentData.id) {
+    return {
+      ok: false,
+      error: parentData.error?.message || `HTTP ${parentRes.status}`,
+    };
+  }
+
+  const parentStatusUrl = `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(
+    parentData.id
+  )}?fields=status_code&access_token=${encodeURIComponent(accessToken)}`;
+  const parentPoll = await pollContainerStatus(
+    parentStatusUrl,
+    ["FINISHED", "PUBLISHED"],
+    ["ERROR", "EXPIRED"]
+  );
+  if (!parentPoll.ok) {
+    return { ok: false, error: parentPoll.error };
+  }
+
+  const pubBody = new URLSearchParams({
+    creation_id: parentData.id,
+    access_token: accessToken,
+  });
+  const pubRes = await fetch(
+    `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
+    { method: "POST", body: pubBody }
+  );
+  const pubData = await pubRes.json().catch(() => ({}));
+  if (!pubRes.ok || !pubData.id) {
+    return {
+      ok: false,
+      error: pubData.error?.message || `HTTP ${pubRes.status}`,
+    };
+  }
+
+  return {
+    ok: true,
+    id: pubData.id,
+    imageUrl: succeededUrls[0],
+    carouselCount: childIds.length,
+    imageUrls: succeededUrls,
+  };
+}
+
+/**
+ * Publish a photo post (or 2–10 image carousel when `carouselImages` has 2+ URLs)
+ * directly to Instagram via Meta Graph API.
  */
 export async function publishToInstagramDirect({
   userId,
   accessToken,
   caption,
   imageAttempts = [],
+  carouselImages = [],
 }) {
+  if (Array.isArray(carouselImages) && carouselImages.length >= 2) {
+    const carouselRes = await publishInstagramCarouselDirect({
+      userId,
+      accessToken,
+      caption,
+      carouselImages,
+    });
+    if (carouselRes.ok) return carouselRes;
+    console.warn(
+      `⚠️  Instagram carousel publish failed (${carouselRes.error}); falling back to single-image post...`
+    );
+  }
+
   let lastError = "No image URL provided";
 
   for (let i = 0; i < imageAttempts.length; i++) {

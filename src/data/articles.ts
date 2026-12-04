@@ -22,11 +22,17 @@ export type FoodCategory =
   | "Chips & Crisps"
   | "Frozen & Grocery";
 
+export interface PromoCodeEntry {
+  code: string;
+  label?: string;
+}
+
 export interface ArticleQuickFacts {
   launchDate?: string;
   endDate?: string;
   price?: string;
   promoCode?: string;
+  promoCodes?: PromoCodeEntry[];
   whereToGet?: string;
 }
 
@@ -1789,6 +1795,10 @@ export const ARTICLES: Article[] = [
       launchDate: "Friday, Dec 4, 2026",
       endDate: "Dec 4 (select promos through Dec 23)",
       promoCode: "COOKIE26 (Circle K) · JOY10 (Mrs. Fields)",
+      promoCodes: [
+        { code: "COOKIE26", label: "Circle K" },
+        { code: "JOY10", label: "Mrs. Fields" },
+      ],
       whereToGet:
         "Great American Cookies, Insomnia, Subway, Circle K, Panera, Pepperidge Farm & more",
     },
