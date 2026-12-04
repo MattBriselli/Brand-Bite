@@ -662,6 +662,7 @@ export function BrandsDirectoryClient({
           </Link>
           <Link
             href={`/?brand=${brand.slug}#feed`}
+            rel="nofollow"
             className="text-xs font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
           >
             Filter on Live Feed

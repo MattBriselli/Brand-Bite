@@ -2,6 +2,9 @@
 User-agent: *
 Allow: /
 Disallow: /newsletter/
+Disallow: /*?brand=
+Disallow: /*?q=
+Disallow: /*?category=
 
 User-agent: OAI-SearchBot
 Allow: /

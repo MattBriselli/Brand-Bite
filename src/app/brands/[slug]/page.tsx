@@ -276,6 +276,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
 
           <Link
             href={`/?brand=${brand.slug}#feed`}
+            rel="nofollow"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] px-4 py-2 text-xs font-bold text-[var(--pill-active-text)] hover:opacity-90 transition-opacity"
           >
             Filter {brand.name} in Full Live Wire
