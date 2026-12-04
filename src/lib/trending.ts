@@ -254,12 +254,12 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
         : ageHours > 168
         ? -10
         : 0;
-    // Gently favor BrandBite Originals (stronger for fresh 7-day Originals, lighter tiebreaker older)
+    // Gently favor BrandBite Originals with smooth daily decay:
+    // Day 0: +14, Day 1: +12, Day 2: +10, Day 3: +8, Day 4: +6, Day 5: +4, Day 6: +2, Day 7+: 0
+    const ageDays = Math.floor(ageHours / 24);
     const typePoints =
       item.kind === "editorial"
-        ? ageHours <= 168
-          ? 14
-          : 6
+        ? Math.max(0, 14 - ageDays * 2)
         : item.type === "Deal" || item.type === "Limited-Time Offer"
         ? 2
         : 0;
