@@ -9,7 +9,7 @@ const ARCHIVE_PATH = path.resolve(__dirname, "../public/archive-feed.json");
 
 const LIVE_RUNWAY_DAYS = 365; // Keep 12 months of history in the live feed
 const MAX_ITEM_AGE_MS = LIVE_RUNWAY_DAYS * 24 * 60 * 60 * 1000;
-const MAX_LIVE_ITEMS = 1200; // Plenty of 6–12mo runway across all 168 brands while staying fast
+const MAX_LIVE_ITEMS = 4000; // ~30+ days of runway at current 29-source pace while keeping lazy hydration fast
 const ARCHIVE_RETENTION_DAYS = 365 * 3; // Keep rolled-off items in archive for up to 3 years
 const ARCHIVE_MAX_AGE_MS = ARCHIVE_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 const MAX_ARCHIVE_ITEMS = 10000;
