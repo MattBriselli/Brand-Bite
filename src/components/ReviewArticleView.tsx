@@ -36,8 +36,21 @@ import {
 import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
 import { recordCardView } from "@/lib/trending";
 
+export interface RelatedArticleCard {
+  slug: string;
+  title: string;
+  brand: string;
+  type: Article["type"];
+  publishedDateFormatted: string;
+  image?: string | null;
+  imageAlt?: string;
+  rating?: number;
+  verdict?: NonNullable<Article["review"]>["verdict"];
+}
+
 interface ReviewArticleViewProps {
   article: Article;
+  relatedArticles?: RelatedArticleCard[];
 }
 
 async function copyPromoCode(code: string) {
@@ -154,7 +167,10 @@ function renderRichParagraph(
   return parts;
 }
 
-export function ReviewArticleView({ article }: ReviewArticleViewProps) {
+export function ReviewArticleView({
+  article,
+  relatedArticles = [],
+}: ReviewArticleViewProps) {
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [upvoteCount, setUpvoteCount] = useState(0);
@@ -764,6 +780,87 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </div>
+
+      {relatedArticles.length > 0 && (
+        <section aria-labelledby="keep-reading-heading" className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+            <h2
+              id="keep-reading-heading"
+              className="text-lg sm:text-xl font-black text-[var(--text-primary)] inline-flex items-center gap-2"
+            >
+              <Sparkles
+                className="w-4 h-4 text-[var(--accent-brand)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>Keep Reading — More BrandBite Originals</span>
+            </h2>
+            <Link
+              href="/reviews"
+              className="text-xs font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
+            >
+              All Originals
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {relatedArticles.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={`/reviews/${rel.slug}`}
+                className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition-all flex flex-col"
+              >
+                {rel.image && (
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-muted-card)]">
+                    <img
+                      src={rel.image}
+                      alt={rel.imageAlt || rel.title}
+                      width={480}
+                      height={300}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    />
+                  </div>
+                )}
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                      {rel.verdict && typeof rel.rating === "number" ? (
+                        <span
+                          className={`px-1.5 py-0.5 rounded font-extrabold ${verdictBadgeClasses(
+                            rel.verdict
+                          )}`}
+                        >
+                          {rel.rating.toFixed(1)}/10 • {rel.verdict}
+                        </span>
+                      ) : (
+                        <span className="px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
+                          {rel.type === "Limited-Time Offer" ? "Limited Time" : rel.type}
+                        </span>
+                      )}
+                      <span className="text-[var(--text-secondary)] font-medium">
+                        {rel.publishedDateFormatted}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-3">
+                      {rel.title}
+                    </h3>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+                    <span className="font-bold text-[var(--text-secondary)] truncate">
+                      {rel.brand}
+                    </span>
+                    <span className="font-bold text-[var(--accent-brand)] inline-flex items-center gap-0.5 shrink-0">
+                      Read
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <ArticleComments articleSlug={article.slug} />
 

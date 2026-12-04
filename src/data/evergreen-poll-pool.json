@@ -1,0 +1,616 @@
+[
+  {
+    "slug": "best-drive-thru-chicken-sandwich",
+    "badge": "Community Matchup",
+    "seasonality": "any",
+    "question": "Which chain makes the best crispy chicken sandwich?",
+    "subtitle": "Crunch, seasoning, pickles, and sauce — pick your drive-thru chicken champion.",
+    "relatedHref": "/brands",
+    "relatedLabel": "Browse Chicken Chains",
+    "options": [
+      {
+        "id": "popeyes",
+        "label": "Popeyes Classic or Spicy Chicken Sandwich",
+        "emoji": "🍗",
+        "brandSlug": "popeyes"
+      },
+      {
+        "id": "chick-fil-a",
+        "label": "Chick-fil-A Original or Spicy Deluxe",
+        "emoji": "🥒",
+        "brandSlug": "chick-fil-a"
+      },
+      {
+        "id": "wendys",
+        "label": "Wendy’s Spicy Chicken Sandwich",
+        "emoji": "🌶️",
+        "brandSlug": "wendys"
+      },
+      {
+        "id": "mcdonalds",
+        "label": "McDonald’s McCrispy",
+        "emoji": "🍔",
+        "brandSlug": "mcdonalds"
+      },
+      {
+        "id": "zaxbys",
+        "label": "Zaxby’s Signature Sandwich",
+        "emoji": "✨",
+        "brandSlug": "zaxbys"
+      }
+    ]
+  },
+  {
+    "slug": "favorite-ice-cream-pint-and-scoop",
+    "badge": "Dessert Matchup",
+    "seasonality": "any",
+    "question": "What’s your ultimate ice cream pint or scoop shop?",
+    "subtitle": "Classic dairy or rich oat-milk dairy-free pints — which frozen treat wins your spoon?",
+    "relatedHref": "/brands/ben-and-jerrys",
+    "relatedLabel": "Ben & Jerry’s Coverage",
+    "options": [
+      {
+        "id": "ben-and-jerrys",
+        "label": "Ben & Jerry’s (Classic or Oat-Milk Non-Dairy)",
+        "emoji": "🍨",
+        "brandSlug": "ben-and-jerrys"
+      },
+      {
+        "id": "dairy-queen",
+        "label": "Dairy Queen Blizzard",
+        "emoji": "🍦",
+        "brandSlug": "dairy-queen"
+      },
+      {
+        "id": "culvers",
+        "label": "Culver’s Fresh Frozen Custard",
+        "emoji": "🥄",
+        "brandSlug": "culvers"
+      },
+      {
+        "id": "haagen-dazs",
+        "label": "Häagen-Dazs Pints & Bars",
+        "emoji": "🍫",
+        "brandSlug": "haagen-dazs"
+      },
+      {
+        "id": "talenti",
+        "label": "Talenti Gelato & Dairy-Free Sorbetto",
+        "emoji": "✨",
+        "brandSlug": "talenti"
+      }
+    ]
+  },
+  {
+    "slug": "go-to-coffee-chain-drink",
+    "badge": "Coffee Matchup",
+    "seasonality": "any",
+    "question": "Which drive-thru coffee chain wins your morning order?",
+    "subtitle": "Shaken espressos, oat-milk lattes, cold brews, or sweet seasonal sips — pick your regular stop.",
+    "relatedHref": "/brands/starbucks",
+    "relatedLabel": "Coffee Chain Drops",
+    "options": [
+      {
+        "id": "starbucks",
+        "label": "Starbucks (Oatmilk Shaken Espresso & Lattes)",
+        "emoji": "☕",
+        "brandSlug": "starbucks"
+      },
+      {
+        "id": "dunkin",
+        "label": "Dunkin’ Iced Coffee & Cold Brew",
+        "emoji": "🍩",
+        "brandSlug": "dunkin"
+      },
+      {
+        "id": "dutch-bros",
+        "label": "Dutch Bros Coffee & Rebel Drinks",
+        "emoji": "⚡",
+        "brandSlug": "dutch-bros"
+      },
+      {
+        "id": "7-brew",
+        "label": "7 Brew Drive-Thru Coffee",
+        "emoji": "🥤",
+        "brandSlug": "7-brew"
+      },
+      {
+        "id": "peets-coffee",
+        "label": "Peet’s Coffee (Oat-Milk & Craft Espresso)",
+        "emoji": "🌿",
+        "brandSlug": "peets-coffee"
+      }
+    ]
+  },
+  {
+    "slug": "best-fast-food-breakfast",
+    "badge": "Morning Matchup",
+    "seasonality": "any",
+    "question": "Who rules fast-food breakfast?",
+    "subtitle": "Hash browns, biscuits, burritos, or warm breakfast sandwiches — where are you pulling in at 8 a.m.?",
+    "relatedHref": "/brands/mcdonalds",
+    "relatedLabel": "Breakfast Drops",
+    "options": [
+      {
+        "id": "mcdonalds",
+        "label": "McDonald’s (McMuffins, McGriddles & Hash Browns)",
+        "emoji": "🥞",
+        "brandSlug": "mcdonalds"
+      },
+      {
+        "id": "wendys",
+        "label": "Wendy’s (Breakfast Baconator & Seasoned Potatoes)",
+        "emoji": "🥔",
+        "brandSlug": "wendys"
+      },
+      {
+        "id": "chick-fil-a",
+        "label": "Chick-fil-A (Chicken Minis & Chicken Biscuit)",
+        "emoji": "🐔",
+        "brandSlug": "chick-fil-a"
+      },
+      {
+        "id": "taco-bell",
+        "label": "Taco Bell Breakfast Crunchwrap",
+        "emoji": "🌮",
+        "brandSlug": "taco-bell"
+      },
+      {
+        "id": "bojangles",
+        "label": "Bojangles Scratch-Made Biscuits",
+        "emoji": "🥐",
+        "brandSlug": "bojangles"
+      }
+    ]
+  },
+  {
+    "slug": "best-fast-food-burger",
+    "badge": "Burger Showdown",
+    "seasonality": "any",
+    "question": "You can only eat one chain’s burger for a year — which one?",
+    "subtitle": "Smashed lacey edges, flame-grilled classics, or double-doubles — cast your vote.",
+    "relatedHref": "/brands",
+    "relatedLabel": "Browse Burger Chains",
+    "options": [
+      {
+        "id": "in-n-out",
+        "label": "In-N-Out Double-Double",
+        "emoji": "🍔",
+        "brandSlug": "in-n-out"
+      },
+      {
+        "id": "culvers",
+        "label": "Culver’s ButterBurger",
+        "emoji": "🧈",
+        "brandSlug": "culvers"
+      },
+      {
+        "id": "shake-shack",
+        "label": "Shake Shack ShackBurger",
+        "emoji": "🧀",
+        "brandSlug": "shake-shack"
+      },
+      {
+        "id": "five-guys",
+        "label": "Five Guys Bacon Cheeseburger",
+        "emoji": "🥓",
+        "brandSlug": "five-guys"
+      },
+      {
+        "id": "whataburger",
+        "label": "Whataburger Patty Melt or #1",
+        "emoji": "🧡",
+        "brandSlug": "whataburger"
+      }
+    ]
+  },
+  {
+    "slug": "best-grocery-aisle-treasure-hunt",
+    "badge": "Grocery Matchup",
+    "seasonality": "any",
+    "question": "Which store has the most dangerous seasonal snack aisle?",
+    "subtitle": "Where do you walk in for milk and walk out with $60 of limited-run snacks?",
+    "relatedHref": "/specials",
+    "relatedLabel": "See Specials On Now",
+    "options": [
+      {
+        "id": "trader-joes",
+        "label": "Trader Joe’s What’s New Shelf",
+        "emoji": "🛒",
+        "brandSlug": "trader-joes"
+      },
+      {
+        "id": "aldi",
+        "label": "Aldi Finds Aisle",
+        "emoji": "🏷️",
+        "brandSlug": "aldi"
+      },
+      {
+        "id": "costco",
+        "label": "Costco Bakery & Bulk Snack Finds",
+        "emoji": "📦",
+        "brandSlug": "costco"
+      },
+      {
+        "id": "wawa",
+        "label": "Wawa / Convenience Store Limited Drops",
+        "emoji": "🥨",
+        "brandSlug": "wawa"
+      }
+    ]
+  },
+  {
+    "slug": "best-chain-pizza-night",
+    "badge": "Pizza Matchup",
+    "seasonality": "any",
+    "question": "Friday night delivery — which national pizza chain gets your order?",
+    "subtitle": "Garlic-seasoned crusts, stuffed crust, pan pizza, or hot-and-ready value.",
+    "relatedHref": "/brands/dominos",
+    "relatedLabel": "Pizza Chain News",
+    "options": [
+      {
+        "id": "dominos",
+        "label": "Domino’s",
+        "emoji": "🍕",
+        "brandSlug": "dominos"
+      },
+      {
+        "id": "pizza-hut",
+        "label": "Pizza Hut",
+        "emoji": "🧀",
+        "brandSlug": "pizza-hut"
+      },
+      {
+        "id": "papa-johns",
+        "label": "Papa Johns",
+        "emoji": "🧄",
+        "brandSlug": "papa-johns"
+      },
+      {
+        "id": "little-caesars",
+        "label": "Little Caesars",
+        "emoji": "🔥",
+        "brandSlug": "little-caesars"
+      }
+    ]
+  },
+  {
+    "slug": "best-warm-cookie-or-doughnut-box",
+    "badge": "Sweet Treat Matchup",
+    "seasonality": "any",
+    "question": "Late-night sweet tooth — which box are you picking up?",
+    "subtitle": "Warm cookies, weekly pink-box drops, or hot glazed doughnuts right off the line.",
+    "relatedHref": "/specials",
+    "relatedLabel": "Weekly Dessert Drops",
+    "options": [
+      {
+        "id": "crumbl",
+        "label": "Crumbl Weekly Rotating Lineup",
+        "emoji": "🍪",
+        "brandSlug": "crumbl"
+      },
+      {
+        "id": "insomnia-cookies",
+        "label": "Insomnia Cookies (Warm & Late-Night)",
+        "emoji": "🌙",
+        "brandSlug": "insomnia-cookies"
+      },
+      {
+        "id": "krispy-kreme",
+        "label": "Krispy Kreme Hot Glazed & Limited Boxes",
+        "emoji": "🍩",
+        "brandSlug": "krispy-kreme"
+      },
+      {
+        "id": "dunkin",
+        "label": "Dunkin’ Donuts & Munchkins",
+        "emoji": "✨",
+        "brandSlug": "dunkin"
+      }
+    ]
+  },
+  {
+    "slug": "best-chicken-tenders-and-sauce",
+    "badge": "Sauce & Tenders",
+    "seasonality": "any",
+    "question": "Best drive-thru chicken tenders & dipping sauce combo?",
+    "subtitle": "Be honest: half the decision is the dipping sauce.",
+    "relatedHref": "/brands/raising-canes",
+    "relatedLabel": "Chicken Chain News",
+    "options": [
+      {
+        "id": "raising-canes",
+        "label": "Raising Cane’s + Cane’s Sauce",
+        "emoji": "🍗",
+        "brandSlug": "raising-canes"
+      },
+      {
+        "id": "chick-fil-a",
+        "label": "Chick-fil-A Chick-n-Strips + Chick-fil-A Sauce",
+        "emoji": "💛",
+        "brandSlug": "chick-fil-a"
+      },
+      {
+        "id": "popeyes",
+        "label": "Popeyes Spicy Tenders + Blackened Ranch",
+        "emoji": "🌶️",
+        "brandSlug": "popeyes"
+      },
+      {
+        "id": "zaxbys",
+        "label": "Zaxby’s Chicken Fingerz + Zax Sauce",
+        "emoji": "✨",
+        "brandSlug": "zaxbys"
+      },
+      {
+        "id": "wingstop",
+        "label": "Wingstop Crispy Tenders + Ranch",
+        "emoji": "🔥",
+        "brandSlug": "wingstop"
+      }
+    ]
+  },
+  {
+    "slug": "best-sandwich-and-sub-chain",
+    "badge": "Lunch Matchup",
+    "seasonality": "any",
+    "question": "Best national sub & sandwich shop for a weekday lunch?",
+    "subtitle": "Mike’s Way, steamed subs, freaky-fast cold cuts, or warm bakery sandwiches.",
+    "relatedHref": "/brands/jersey-mikes",
+    "relatedLabel": "Sandwich Shop Drops",
+    "options": [
+      {
+        "id": "jersey-mikes",
+        "label": "Jersey Mike’s Subs",
+        "emoji": "🥖",
+        "brandSlug": "jersey-mikes"
+      },
+      {
+        "id": "firehouse-subs",
+        "label": "Firehouse Subs",
+        "emoji": "🔥",
+        "brandSlug": "firehouse-subs"
+      },
+      {
+        "id": "jimmy-johns",
+        "label": "Jimmy John’s",
+        "emoji": "🥪",
+        "brandSlug": "jimmy-johns"
+      },
+      {
+        "id": "panera-bread",
+        "label": "Panera Bread",
+        "emoji": "🥣",
+        "brandSlug": "panera-bread"
+      },
+      {
+        "id": "subway",
+        "label": "Subway",
+        "emoji": "🥬",
+        "brandSlug": "subway"
+      }
+    ]
+  },
+  {
+    "slug": "best-snack-aisle-mvp",
+    "badge": "Snack Aisle",
+    "seasonality": "any",
+    "question": "Which iconic snack brand drops the best limited-edition flavors?",
+    "subtitle": "Wild flavor collabs, seasonal twists, and grocery-aisle impulse buys.",
+    "relatedHref": "/crossovers",
+    "relatedLabel": "See Crossover Drops",
+    "options": [
+      {
+        "id": "oreo",
+        "label": "Oreo Limited-Edition Cookies",
+        "emoji": "🍪",
+        "brandSlug": "oreo"
+      },
+      {
+        "id": "doritos",
+        "label": "Doritos Bold & Collab Flavors",
+        "emoji": "🔺",
+        "brandSlug": "doritos"
+      },
+      {
+        "id": "lays",
+        "label": "Lay’s Seasonal & Regional Chips",
+        "emoji": "🥔",
+        "brandSlug": "lays"
+      },
+      {
+        "id": "reeses",
+        "label": "Reese’s Limited Shapes & Fillings",
+        "emoji": "🥜",
+        "brandSlug": "reeses"
+      },
+      {
+        "id": "cheez-it",
+        "label": "Cheez-It Crunch & Flavor Twists",
+        "emoji": "🧀",
+        "brandSlug": "cheez-it"
+      }
+    ]
+  },
+  {
+    "slug": "best-fast-casual-tacos-and-burritos",
+    "badge": "Taco Matchup",
+    "seasonality": "any",
+    "question": "Taco or burrito craving hits — where are you headed?",
+    "subtitle": "Late-night Taco Bell innovations vs. loaded fast-casual bowls and burritos.",
+    "relatedHref": "/brands/taco-bell",
+    "relatedLabel": "Taco & Mexican Drops",
+    "options": [
+      {
+        "id": "taco-bell",
+        "label": "Taco Bell",
+        "emoji": "🔔",
+        "brandSlug": "taco-bell"
+      },
+      {
+        "id": "chipotle",
+        "label": "Chipotle",
+        "emoji": "🌯",
+        "brandSlug": "chipotle"
+      },
+      {
+        "id": "del-taco",
+        "label": "Del Taco",
+        "emoji": "🌮",
+        "brandSlug": "del-taco"
+      },
+      {
+        "id": "qdoba",
+        "label": "QDOBA",
+        "emoji": "🥑",
+        "brandSlug": "qdoba"
+      }
+    ]
+  },
+  {
+    "slug": "favorite-drive-thru-drink-stop",
+    "badge": "Drink Stop",
+    "seasonality": "summer",
+    "question": "Afternoon drink run — where are you grabbing a cold cup?",
+    "subtitle": "Dirty sodas, cherry limeades, cold brews, or oat-milk iced matchas.",
+    "relatedHref": "/brands/sonic",
+    "relatedLabel": "Drink Drops",
+    "options": [
+      {
+        "id": "sonic",
+        "label": "Sonic Drive-In Slushes & Limeades",
+        "emoji": "🍒",
+        "brandSlug": "sonic"
+      },
+      {
+        "id": "dutch-bros",
+        "label": "Dutch Bros Rebels & Iced Coffees",
+        "emoji": "🧊",
+        "brandSlug": "dutch-bros"
+      },
+      {
+        "id": "starbucks",
+        "label": "Starbucks Refreshers & Oatmilk Iced Lattes",
+        "emoji": "☕",
+        "brandSlug": "starbucks"
+      },
+      {
+        "id": "mcdonalds",
+        "label": "McDonald’s Crisp Fountain Sprite or Coke",
+        "emoji": "🥤",
+        "brandSlug": "mcdonalds"
+      }
+    ]
+  },
+  {
+    "slug": "best-cozy-winter-menu-ritual",
+    "badge": "Winter Matchup",
+    "seasonality": "winter",
+    "question": "Best cozy winter menu treat to warm up with?",
+    "subtitle": "Peppermint mochas, gingerbread treats, hot soup in a bread bowl, or warm cookies.",
+    "relatedHref": "/specials",
+    "relatedLabel": "Winter Specials On Now",
+    "options": [
+      {
+        "id": "starbucks",
+        "label": "Starbucks Peppermint Mocha (Dairy or Oatmilk)",
+        "emoji": "☕",
+        "brandSlug": "starbucks"
+      },
+      {
+        "id": "panera-bread",
+        "label": "Panera Bread Broccoli Cheddar Bread Bowl",
+        "emoji": "🥣",
+        "brandSlug": "panera-bread"
+      },
+      {
+        "id": "insomnia-cookies",
+        "label": "Insomnia Cookies Warm Box Delivery",
+        "emoji": "🍪",
+        "brandSlug": "insomnia-cookies"
+      },
+      {
+        "id": "trader-joes",
+        "label": "Trader Joe’s Holiday Bakery & Hot Cocoa",
+        "emoji": "🎄",
+        "brandSlug": "trader-joes"
+      }
+    ]
+  },
+  {
+    "slug": "best-road-trip-pit-stop",
+    "badge": "Road Trip",
+    "seasonality": "any",
+    "question": "Ultimate road-trip food & snack pit stop?",
+    "subtitle": "Made-to-order hoagies, fresh snacks, fountain drinks, and late-night fuel.",
+    "relatedHref": "/brands/wawa",
+    "relatedLabel": "Convenience Store Drops",
+    "options": [
+      {
+        "id": "wawa",
+        "label": "Wawa",
+        "emoji": "🥪",
+        "brandSlug": "wawa"
+      },
+      {
+        "id": "sheetz",
+        "label": "Sheetz",
+        "emoji": "🍟",
+        "brandSlug": "sheetz"
+      },
+      {
+        "id": "7-eleven",
+        "label": "7-Eleven",
+        "emoji": "🥤",
+        "brandSlug": "7-eleven"
+      },
+      {
+        "id": "costco",
+        "label": "Costco Food Court ($1.50 Hot Dog Combo)",
+        "emoji": "🌭",
+        "brandSlug": "costco"
+      }
+    ]
+  },
+  {
+    "slug": "best-late-night-drive-thru",
+    "badge": "Late-Night Matchup",
+    "seasonality": "any",
+    "question": "It’s 11:30 p.m. — which drive-thru never lets you down?",
+    "subtitle": "Curly fries, tacos, nuggets, or milkshakes after dark.",
+    "relatedHref": "/live",
+    "relatedLabel": "See Live Drops",
+    "options": [
+      {
+        "id": "taco-bell",
+        "label": "Taco Bell",
+        "emoji": "🌮",
+        "brandSlug": "taco-bell"
+      },
+      {
+        "id": "wendys",
+        "label": "Wendy’s",
+        "emoji": "🍟",
+        "brandSlug": "wendys"
+      },
+      {
+        "id": "mcdonalds",
+        "label": "McDonald’s",
+        "emoji": "🍔",
+        "brandSlug": "mcdonalds"
+      },
+      {
+        "id": "jack-in-the-box",
+        "label": "Jack in the Box",
+        "emoji": "🌙",
+        "brandSlug": "jack-in-the-box"
+      },
+      {
+        "id": "arbys",
+        "label": "Arby’s",
+        "emoji": "🥪",
+        "brandSlug": "arbys"
+      }
+    ]
+  }
+]

@@ -103,5 +103,33 @@ export default async function ReviewDetailPage({ params }: ReviewDetailPageProps
     notFound();
   }
 
-  return <ReviewArticleView article={article} />;
+  const relatedArticles = ARTICLES.filter((a) => a.slug !== article.slug)
+    .map((candidate) => {
+      let score = 0;
+      if (candidate.brandSlug === article.brandSlug) score += 6;
+      if (candidate.category === article.category) score += 3;
+      const sharedTags = candidate.tags.filter((t) => article.tags.includes(t)).length;
+      score += sharedTags * 2;
+      return { candidate, score };
+    })
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return b.candidate.publishedAt.localeCompare(a.candidate.publishedAt);
+    })
+    .slice(0, 3)
+    .map(({ candidate }) => ({
+      slug: candidate.slug,
+      title: candidate.title,
+      brand: candidate.brand,
+      type: candidate.type,
+      publishedDateFormatted: candidate.publishedDateFormatted,
+      image: candidate.image,
+      imageAlt: candidate.imageAlt,
+      rating: candidate.review?.rating,
+      verdict: candidate.review?.verdict,
+    }));
+
+  return (
+    <ReviewArticleView article={article} relatedArticles={relatedArticles} />
+  );
 }

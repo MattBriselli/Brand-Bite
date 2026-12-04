@@ -1,1 +1,128 @@
-[]
+[
+  {
+    "id": "matchup-2026-12-04-best-cozy-winter-menu-ritual",
+    "kind": "matchup",
+    "badge": "Winter Matchup",
+    "question": "Best cozy winter menu treat to warm up with?",
+    "subtitle": "Peppermint mochas, gingerbread treats, hot soup in a bread bowl, or warm cookies.",
+    "options": [
+      {
+        "id": "starbucks",
+        "label": "Starbucks Peppermint Mocha (Dairy or Oatmilk)",
+        "emoji": "☕",
+        "brandSlug": "starbucks"
+      },
+      {
+        "id": "panera-bread",
+        "label": "Panera Bread Broccoli Cheddar Bread Bowl",
+        "emoji": "🥣",
+        "brandSlug": "panera-bread"
+      },
+      {
+        "id": "insomnia-cookies",
+        "label": "Insomnia Cookies Warm Box Delivery",
+        "emoji": "🍪",
+        "brandSlug": "insomnia-cookies"
+      },
+      {
+        "id": "trader-joes",
+        "label": "Trader Joe’s Holiday Bakery & Hot Cocoa",
+        "emoji": "🎄",
+        "brandSlug": "trader-joes"
+      }
+    ],
+    "publishedAt": "2026-12-04T11:38:13.751Z",
+    "publishedFormatted": "Dec 4, 2026",
+    "closesAt": "2026-12-25T23:59:59.000Z",
+    "relatedHref": "/specials",
+    "relatedLabel": "Winter Specials On Now"
+  },
+  {
+    "id": "matchup-2026-12-04-best-drive-thru-chicken-sandwich",
+    "kind": "matchup",
+    "badge": "Community Matchup",
+    "question": "Which chain makes the best crispy chicken sandwich?",
+    "subtitle": "Crunch, seasoning, pickles, and sauce — pick your drive-thru chicken champion.",
+    "options": [
+      {
+        "id": "popeyes",
+        "label": "Popeyes Classic or Spicy Chicken Sandwich",
+        "emoji": "🍗",
+        "brandSlug": "popeyes"
+      },
+      {
+        "id": "chick-fil-a",
+        "label": "Chick-fil-A Original or Spicy Deluxe",
+        "emoji": "🥒",
+        "brandSlug": "chick-fil-a"
+      },
+      {
+        "id": "wendys",
+        "label": "Wendy’s Spicy Chicken Sandwich",
+        "emoji": "🌶️",
+        "brandSlug": "wendys"
+      },
+      {
+        "id": "mcdonalds",
+        "label": "McDonald’s McCrispy",
+        "emoji": "🍔",
+        "brandSlug": "mcdonalds"
+      },
+      {
+        "id": "zaxbys",
+        "label": "Zaxby’s Signature Sandwich",
+        "emoji": "✨",
+        "brandSlug": "zaxbys"
+      }
+    ],
+    "publishedAt": "2026-12-04T11:38:12.751Z",
+    "publishedFormatted": "Dec 4, 2026",
+    "closesAt": "2027-01-01T23:59:59.000Z",
+    "relatedHref": "/brands",
+    "relatedLabel": "Browse Chicken Chains"
+  },
+  {
+    "id": "matchup-2026-12-04-favorite-ice-cream-pint-and-scoop",
+    "kind": "matchup",
+    "badge": "Dessert Matchup",
+    "question": "What’s your ultimate ice cream pint or scoop shop?",
+    "subtitle": "Classic dairy or rich oat-milk dairy-free pints — which frozen treat wins your spoon?",
+    "options": [
+      {
+        "id": "ben-and-jerrys",
+        "label": "Ben & Jerry’s (Classic or Oat-Milk Non-Dairy)",
+        "emoji": "🍨",
+        "brandSlug": "ben-and-jerrys"
+      },
+      {
+        "id": "dairy-queen",
+        "label": "Dairy Queen Blizzard",
+        "emoji": "🍦",
+        "brandSlug": "dairy-queen"
+      },
+      {
+        "id": "culvers",
+        "label": "Culver’s Fresh Frozen Custard",
+        "emoji": "🥄",
+        "brandSlug": "culvers"
+      },
+      {
+        "id": "haagen-dazs",
+        "label": "Häagen-Dazs Pints & Bars",
+        "emoji": "🍫",
+        "brandSlug": "haagen-dazs"
+      },
+      {
+        "id": "talenti",
+        "label": "Talenti Gelato & Dairy-Free Sorbetto",
+        "emoji": "✨",
+        "brandSlug": "talenti"
+      }
+    ],
+    "publishedAt": "2026-12-04T11:38:11.751Z",
+    "publishedFormatted": "Dec 4, 2026",
+    "closesAt": "2027-01-08T23:59:59.000Z",
+    "relatedHref": "/brands/ben-and-jerrys",
+    "relatedLabel": "Ben & Jerry’s Coverage"
+  }
+]

@@ -152,24 +152,106 @@ export function getFeaturedWeeklyPoll(referenceNowMs = Date.now()): BrandPoll | 
   return POLLS.find((p) => p.kind === "weekly") || POLLS[0] || null;
 }
 
+export function getOpenPolls(referenceNowMs = Date.now()): BrandPoll[] {
+  return POLLS.filter((p) => !isPollClosed(p, referenceNowMs));
+}
+
+export function selectPollsForVisitor(options: {
+  referenceNowMs?: number;
+  limit?: number;
+  brandSlug?: string;
+  votedPollIds?: ReadonlySet<string> | Record<string, string>;
+  excludePollIds?: ReadonlySet<string>;
+} = {}): {
+  polls: BrandPoll[];
+  unvotedOpenCount: number;
+  remainingUnvotedIds: string[];
+} {
+  const {
+    referenceNowMs = Date.now(),
+    limit = 2,
+    brandSlug,
+    votedPollIds,
+    excludePollIds,
+  } = options;
+
+  const votedSet =
+    votedPollIds instanceof Set
+      ? votedPollIds
+      : new Set(votedPollIds ? Object.keys(votedPollIds) : []);
+
+  const openPolls = getOpenPolls(referenceNowMs);
+  const pool = openPolls.length > 0 ? openPolls : POLLS;
+  const normalizedBrand = brandSlug ? brandSlug.toLowerCase() : "";
+  const featured = getFeaturedWeeklyPoll(referenceNowMs);
+
+  const rankBucket = (items: BrandPoll[]): BrandPoll[] => {
+    const ordered: BrandPoll[] = [];
+    const pushUnique = (poll: BrandPoll | null | undefined) => {
+      if (!poll) return;
+      if (excludePollIds?.has(poll.id)) return;
+      if (!ordered.some((p) => p.id === poll.id)) {
+        ordered.push(poll);
+      }
+    };
+
+    // 1. Brand-relevant polls first when viewing a specific brand or brand article
+    if (normalizedBrand) {
+      for (const poll of items) {
+        if (
+          poll.options.some(
+            (opt) => opt.brandSlug && opt.brandSlug.toLowerCase() === normalizedBrand
+          )
+        ) {
+          pushUnique(poll);
+        }
+      }
+    }
+
+    // 2. Featured Weekly Poll next
+    if (featured && items.some((p) => p.id === featured.id)) {
+      pushUnique(featured);
+    }
+
+    // 3. Remaining polls newest-first
+    for (const poll of items) {
+      pushUnique(poll);
+    }
+
+    return ordered;
+  };
+
+  const unvotedPool = pool.filter((p) => !votedSet.has(p.id));
+  const votedPool = pool.filter((p) => votedSet.has(p.id));
+
+  const rankedUnvoted = rankBucket(unvotedPool);
+  const rankedVoted = rankBucket(votedPool);
+
+  const selected: BrandPoll[] = [];
+  for (const poll of [...rankedUnvoted, ...rankedVoted]) {
+    if (selected.length >= limit) break;
+    if (!selected.some((p) => p.id === poll.id)) {
+      selected.push(poll);
+    }
+  }
+
+  const selectedIds = new Set(selected.map((p) => p.id));
+  const remainingUnvotedIds = rankedUnvoted
+    .filter((p) => !selectedIds.has(p.id))
+    .map((p) => p.id);
+
+  return {
+    polls: selected,
+    unvotedOpenCount: unvotedPool.length,
+    remainingUnvotedIds,
+  };
+}
+
 export function getHomepagePolls(
   referenceNowMs = Date.now(),
   limit = 2
 ): BrandPoll[] {
-  const openPolls = POLLS.filter((p) => !isPollClosed(p, referenceNowMs));
-  const pool = openPolls.length > 0 ? openPolls : POLLS;
-  const featured = getFeaturedWeeklyPoll(referenceNowMs);
-  const ordered: BrandPoll[] = [];
-  if (featured && pool.some((p) => p.id === featured.id)) {
-    ordered.push(featured);
-  }
-  for (const poll of pool) {
-    if (ordered.length >= limit) break;
-    if (!ordered.some((p) => p.id === poll.id)) {
-      ordered.push(poll);
-    }
-  }
-  return ordered.slice(0, limit);
+  return selectPollsForVisitor({ referenceNowMs, limit }).polls;
 }
 
 export function getPollById(id: string): BrandPoll | undefined {

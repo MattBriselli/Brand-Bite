@@ -45,8 +45,7 @@ import {
 import { SOCIAL_PROFILES } from "@/data/socials";
 import { SponsoredFeedCard } from "@/components/SponsoredFeedCard";
 import { SpecialsOnNow } from "@/components/SpecialsOnNow";
-import { PollCard } from "@/components/PollCard";
-import { getHomepagePolls } from "@/data/polls";
+import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CardArticleBody } from "@/components/CardArticleBody";
@@ -1301,38 +1300,13 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             lastSyncedAt={liveFeed.lastSyncedAt}
           />
 
-          {/* Live Weekly Poll & Matchup Side-by-Side Widgets */}
-          {(() => {
-            const homePolls = getHomepagePolls(nowMs || undefined, 2);
-            if (homePolls.length === 0) return null;
-            return (
-              <div
-                className={
-                  homePolls.length >= 2
-                    ? "grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"
-                    : ""
-                }
-              >
-                {homePolls.map((poll, idx) => (
-                  <div
-                    key={poll.id}
-                    className={
-                      idx > 0
-                        ? "hidden lg:flex lg:flex-col"
-                        : "flex flex-col"
-                    }
-                  >
-                    <PollCard
-                      poll={poll}
-                      compact
-                      stackedOptions={homePolls.length >= 2}
-                      showAllPollsLink
-                    />
-                  </div>
-                ))}
-              </div>
-            );
-          })()}
+          {/* Live Weekly Poll & Matchup Side-by-Side Widgets (unvoted polls prioritized first) */}
+          <InlinePollsSection
+            sectionId="home-polls"
+            limit={2}
+            hideHeader
+            hideSecondaryOnMobile
+          />
 
           <section
             aria-label="Follow BrandBite on social media"
@@ -1814,7 +1788,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                     setSelectedType(val);
                     trackFeedFilterSelect({ filterKind: "type", filterValue: val });
                   }}
-                  className="theme-input w-full lg:w-40 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                  className="theme-input w-full lg:w-auto lg:min-w-[11rem] rounded-xl border pl-3 pr-8 py-2 text-xs font-bold focus:outline-none cursor-pointer"
                 >
                   {ARTICLE_TYPES.map((type) => {
                     const count =
@@ -1852,7 +1826,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                       filterValue: val,
                     });
                   }}
-                  className="theme-input w-full lg:w-36 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                  className="theme-input w-full lg:w-auto lg:min-w-[10.5rem] rounded-xl border pl-3 pr-8 py-2 text-xs font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="all">All Time ({timeRangeCounts.all})</option>
                   <option value="week">Last 7 Days ({timeRangeCounts.week})</option>
@@ -2135,8 +2109,21 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             </button>
           </div>
         ) : viewDensity === "concise" ? (
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] overflow-hidden shadow-xs">
-            {visibleItems.map((item) => {
+          (() => {
+            const chunks = liveOnly
+              ? [
+                  visibleItems.slice(0, 18),
+                  visibleItems.slice(18, 36),
+                  visibleItems.slice(36),
+                ].filter((c) => c.length > 0)
+              : [visibleItems];
+
+            return (
+              <div className="space-y-6">
+                {chunks.map((chunk, chunkIdx) => (
+                  <React.Fragment key={`concise-chunk-${chunkIdx}`}>
+                    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] overflow-hidden shadow-xs">
+                      {chunk.map((item) => {
               const recency = formatRelativeRecency(
                 item.publishedAt,
                 nowMs,
@@ -2252,11 +2239,49 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   </div>
                 </article>
               );
-            })}
-          </div>
+                      })}
+                    </div>
+                    {liveOnly && chunkIdx === 0 && visibleItems.length >= 18 && (
+                      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)]/60 p-4 sm:p-5">
+                        <InlinePollsSection
+                          sectionId="live-infeed-polls-concise"
+                          limit={2}
+                          heading="Quick Break — Vote in This Week’s Polls"
+                          subtitle="Fresh unvoted polls picked for you — instant results, no sign-in needed."
+                        />
+                      </div>
+                    )}
+                    {liveOnly && chunkIdx === 1 && visibleItems.length >= 36 && (
+                      <SpecialsOnNow
+                        compact
+                        latestByBrand={specialsLatestByBrand}
+                        lastSyncedAt={liveFeed.lastSyncedAt}
+                      />
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            );
+          })()
         ) : (
-          <div className="card-grid">
-            {visibleItems.map((item, idx) => {
+          (() => {
+            const chunks = liveOnly
+              ? [
+                  visibleItems.slice(0, 18),
+                  visibleItems.slice(18, 36),
+                  visibleItems.slice(36),
+                ].filter((c) => c.length > 0)
+              : [visibleItems];
+
+            return (
+              <div className="space-y-8">
+                {chunks.map((chunk, chunkIdx) => {
+                  const chunkOffset = chunkIdx === 0 ? 0 : chunkIdx === 1 ? 18 : 36;
+                  return (
+                    <React.Fragment key={`card-chunk-${chunkIdx}`}>
+                      <div className="card-grid">
+                        {chunk.map((item, localIdx) => {
+                          const idx = chunkOffset + localIdx;
               const hasValidImage = Boolean(item.image && !brokenImageIds.has(item.id));
 
               return (
@@ -2502,11 +2527,34 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 {idx === 4 && <SponsoredFeedCard slotId="home_feed_pos_6" />}
               </React.Fragment>
               );
-            })}
-            {filteredItems.length > 0 && filteredItems.length <= 4 && (
-              <SponsoredFeedCard slotId="home_feed_pos_6" />
-            )}
-          </div>
+                        })}
+                        {chunkIdx === 0 && filteredItems.length > 0 && filteredItems.length <= 4 && (
+                          <SponsoredFeedCard slotId="home_feed_pos_6" />
+                        )}
+                      </div>
+                      {liveOnly && chunkIdx === 0 && visibleItems.length >= 18 && (
+                        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)]/60 p-4 sm:p-5">
+                          <InlinePollsSection
+                            sectionId="live-infeed-polls-cards"
+                            limit={2}
+                            heading="Quick Break — Vote in This Week’s Polls"
+                            subtitle="Fresh unvoted polls picked for you — instant results, no sign-in needed."
+                          />
+                        </div>
+                      )}
+                      {liveOnly && chunkIdx === 1 && visibleItems.length >= 36 && (
+                        <SpecialsOnNow
+                          compact
+                          latestByBrand={specialsLatestByBrand}
+                          lastSyncedAt={liveFeed.lastSyncedAt}
+                        />
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            );
+          })()
         )}
 
         {/* Show More Pagination */}

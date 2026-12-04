@@ -13,7 +13,7 @@ import {
   Share2,
 } from "lucide-react";
 import { POLLS, isPollClosed, type BrandPoll, type PollKind } from "@/data/polls";
-import { PollTally, fetchPollResults } from "@/lib/polls";
+import { PollTally, fetchPollResults, readLocalPollVotes } from "@/lib/polls";
 import { PollCard } from "@/components/PollCard";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -246,6 +246,8 @@ function PastPollTrophyCard({
 export function PollsHubClient() {
   const [tallies, setTallies] = useState<Record<string, PollTally>>({});
   const [userVotes, setUserVotes] = useState<Record<string, string>>({});
+  const [initialVotedIds, setInitialVotedIds] = useState<Set<string>>(() => new Set());
+  const hasInteractedRef = React.useRef(false);
   const [archiveFilter, setArchiveFilter] = useState<"all" | PollKind>("all");
   const [visiblePastCount, setVisiblePastCount] = useState(8);
   const [nowMs, setNowMs] = useState<number>(() => {
@@ -255,6 +257,10 @@ export function PollsHubClient() {
 
   useEffect(() => {
     setNowMs(Date.now());
+    const localVotes = readLocalPollVotes();
+    setUserVotes(localVotes);
+    setInitialVotedIds(new Set(Object.keys(localVotes)));
+
     const ids = POLLS.map((p) => p.id);
     if (ids.length === 0) return;
 
@@ -262,7 +268,17 @@ export function PollsHubClient() {
     fetchPollResults(ids).then(({ results, userVotes: votes }) => {
       if (cancelled) return;
       setTallies(results);
-      setUserVotes(votes);
+      if (Object.keys(votes).length > 0) {
+        const merged = { ...readLocalPollVotes(), ...votes };
+        setUserVotes(merged);
+        if (!hasInteractedRef.current) {
+          setInitialVotedIds((prev) => {
+            const next = new Set(prev);
+            for (const k of Object.keys(votes)) next.add(k);
+            return next;
+          });
+        }
+      }
     });
     return () => {
       cancelled = true;
@@ -270,8 +286,8 @@ export function PollsHubClient() {
   }, []);
 
   const { activePolls, pastPolls } = useMemo(() => {
-    const active = [];
-    const past = [];
+    const active: BrandPoll[] = [];
+    const past: BrandPoll[] = [];
     for (const poll of POLLS) {
       if (isPollClosed(poll, nowMs)) {
         past.push(poll);
@@ -279,8 +295,18 @@ export function PollsHubClient() {
         active.push(poll);
       }
     }
-    return { activePolls: active, pastPolls: past };
-  }, [nowMs]);
+    // Surface unvoted open polls first on arrival without re-sorting mid-click
+    const sortedActive = [...active].sort((a, b) => {
+      const aVoted = initialVotedIds.has(a.id) ? 1 : 0;
+      const bVoted = initialVotedIds.has(b.id) ? 1 : 0;
+      if (aVoted !== bVoted) return aVoted - bVoted;
+      const aFeatured = a.featured ? 0 : 1;
+      const bFeatured = b.featured ? 0 : 1;
+      if (aFeatured !== bFeatured) return aFeatured - bFeatured;
+      return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
+    });
+    return { activePolls: sortedActive, pastPolls: past };
+  }, [nowMs, initialVotedIds]);
 
   const totalVotesCast = useMemo(
     () => Object.values(tallies).reduce((sum, t) => sum + (t?.total || 0), 0),
@@ -288,6 +314,7 @@ export function PollsHubClient() {
   );
 
   const handleVoted = (pollId: string, optionId: string, tally: PollTally) => {
+    hasInteractedRef.current = true;
     setTallies((prev) => ({ ...prev, [pollId]: tally }));
     setUserVotes((prev) => ({ ...prev, [pollId]: optionId }));
   };

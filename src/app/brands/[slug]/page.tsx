@@ -10,7 +10,12 @@ import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandDispatchesClient } from "@/components/BrandDispatchesClient";
+import {
+  BrandDealsBanner,
+  type BrandPromoBadge,
+} from "@/components/BrandDealsBanner";
 import { InlinePollsSection } from "@/components/InlinePollsSection";
+import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import {
   ArrowLeft,
@@ -139,6 +144,60 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
     const exp = Date.parse(s.expiresAt);
     return !Number.isFinite(exp) || exp >= nowMs;
   });
+
+  // Collect verified promo codes for this brand from active specials & recent articles
+  const brandPromoCodes: BrandPromoBadge[] = [];
+  const seenPromoCodes = new Set<string>();
+  const normalizedBrandName = brand.name.toLowerCase();
+
+  if (activeSpecial?.promoCode) {
+    const code = activeSpecial.promoCode.trim();
+    if (code && !seenPromoCodes.has(code.toUpperCase())) {
+      seenPromoCodes.add(code.toUpperCase());
+      brandPromoCodes.push({
+        code,
+        label: activeSpecial.headline,
+      });
+    }
+  }
+
+  for (const art of ARTICLES) {
+    const structured = art.quickFacts?.promoCodes || [];
+    for (const entry of structured) {
+      const labelLower = (entry.label || "").toLowerCase();
+      const matchesBrand =
+        art.brandSlug === brand.slug ||
+        (labelLower.length > 0 && labelLower.includes(normalizedBrandName));
+      if (!matchesBrand) continue;
+      const code = entry.code.trim();
+      if (code && !seenPromoCodes.has(code.toUpperCase())) {
+        seenPromoCodes.add(code.toUpperCase());
+        brandPromoCodes.push({
+          code,
+          label: entry.label,
+          articleSlug: art.slug,
+          articleTitle: art.title,
+        });
+      }
+    }
+
+    if (
+      structured.length === 0 &&
+      art.brandSlug === brand.slug &&
+      art.quickFacts?.promoCode
+    ) {
+      const code = art.quickFacts.promoCode.trim();
+      if (code && !code.includes("·") && !seenPromoCodes.has(code.toUpperCase())) {
+        seenPromoCodes.add(code.toUpperCase());
+        brandPromoCodes.push({
+          code,
+          articleSlug: art.slug,
+          articleTitle: art.title,
+        });
+      }
+    }
+  }
+
   const seoMeta = buildBrandSeoMetadata({
     brand,
     wireItems,
@@ -286,54 +345,28 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
         </div>
       </header>
 
-      {/* Live Wire Dispatches for this Brand */}
-      <section aria-labelledby="brand-live-wire-heading" className="space-y-5">
-        <BrandDispatchesClient
-          brandSlug={brand.slug}
-          brandName={brand.name}
-          items={wireItems}
-        />
-      </section>
+      {/* Active Specials & Verified Promo Codes for this Brand */}
+      <BrandDealsBanner
+        brandName={brand.name}
+        activeSpecial={activeSpecial}
+        promoCodes={brandPromoCodes}
+      />
 
-      {/* Reader Discussion for this Brand */}
-      <ArticleComments articleSlug={`brand-${brand.slug}`} />
-
-      {/* Original BrandBite Reviews */}
-      {brandReviews.length === 0 ? (
-        <section className="rounded-2xl border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
-              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              Coming Soon
-            </span>
-            <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)]">
-              Original {brand.name} Taste Tests &amp; Verdicts
-            </h2>
-            <p className="text-sm text-[var(--text-secondary)]">
-              First-hand {brand.name} orders, real table photos, price paid, and honest Must Buy / Skip It calls — zero calorie counting, just whether it tastes great.
-            </p>
-          </div>
-          <Link
-            href="/reviews"
-            className="rounded-xl bg-[var(--accent-brand)] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:opacity-90 transition-opacity"
-          >
-            See Our 10-Point Rubric
-          </Link>
-        </section>
-      ) : (
+      {/* Original BrandBite Coverage elevated above Wire Dispatches when available */}
+      {brandReviews.length > 0 && (
         <section aria-labelledby="brand-reviews-heading" className="space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
             <h2
               id="brand-reviews-heading"
               className="section-headline font-black text-[var(--text-primary)]"
             >
-              Original {brand.name} Reviews ({brandReviews.length})
+              BrandBite Original {brand.name} Stories ({brandReviews.length})
             </h2>
             <Link
               href="/reviews"
               className="text-xs font-bold text-[var(--accent-brand)] hover:underline"
             >
-              All BrandBite Reviews →
+              All BrandBite Originals →
             </Link>
           </div>
           <div className="card-grid">
@@ -353,13 +386,17 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
                 )}
                 <header className="px-5 pt-4 pb-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-                    {art.review && (
+                    {art.review ? (
                       <span
                         className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] ${verdictBadgeClasses(
                           art.review.verdict
                         )}`}
                       >
                         {art.review.rating.toFixed(1)}/10 • {art.review.verdict}
+                      </span>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded-md font-extrabold uppercase tracking-wider text-[11px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
+                        BrandBite Original
                       </span>
                     )}
                     <time
@@ -391,7 +428,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
                     href={`/reviews/${art.slug}`}
                     className="font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
                   >
-                    Read Full Verdict
+                    {art.review ? "Read Full Verdict" : "Read Story"}
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                 </footer>
@@ -401,11 +438,55 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
         </section>
       )}
 
-      {/* Active Weekly Polls & Matchups */}
+      {/* Live Wire Dispatches for this Brand */}
+      <section aria-labelledby="brand-live-wire-heading" className="space-y-5">
+        <BrandDispatchesClient
+          brandSlug={brand.slug}
+          brandName={brand.name}
+          items={wireItems}
+        />
+      </section>
+
+      {/* Reader Discussion for this Brand */}
+      <ArticleComments articleSlug={`brand-${brand.slug}`} />
+
+      {/* Taste Test Rubric Callout (when no Original exists for this brand yet) */}
+      {brandReviews.length === 0 && (
+        <section className="rounded-2xl border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+              Coming Soon
+            </span>
+            <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)]">
+              Original {brand.name} Taste Tests &amp; Verdicts
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)]">
+              First-hand {brand.name} orders, real table photos, price paid, and honest Must Buy / Skip It calls — zero calorie counting, just whether it tastes great.
+            </p>
+          </div>
+          <Link
+            href="/reviews"
+            className="rounded-xl bg-[var(--accent-brand)] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:opacity-90 transition-opacity"
+          >
+            See Our 10-Point Rubric
+          </Link>
+        </section>
+      )}
+
+      {/* Active Weekly Polls & Matchups (unvoted & brand-relevant first) */}
       <InlinePollsSection
         brandSlug={brand.slug}
         heading="Weekly Polls & Community Matchups"
         subtitle="Vote live before you go — instant results, no sign-in required."
+      />
+
+      {/* Brand-Tailored Newsletter Drop Alert CTA */}
+      <WeeklyBiteSignup
+        placement="brand_page"
+        compact
+        surface="light"
+        brandName={brand.name}
       />
     </div>
   );

@@ -1,6 +1,38 @@
 {
   "polls": [
     {
+      "id": "matchup-2026-12-04-best-cozy-winter-menu-ritual",
+      "closesAt": "2026-12-25T23:59:59.000Z",
+      "optionIds": [
+        "starbucks",
+        "panera-bread",
+        "insomnia-cookies",
+        "trader-joes"
+      ]
+    },
+    {
+      "id": "matchup-2026-12-04-best-drive-thru-chicken-sandwich",
+      "closesAt": "2027-01-01T23:59:59.000Z",
+      "optionIds": [
+        "popeyes",
+        "chick-fil-a",
+        "wendys",
+        "mcdonalds",
+        "zaxbys"
+      ]
+    },
+    {
+      "id": "matchup-2026-12-04-favorite-ice-cream-pint-and-scoop",
+      "closesAt": "2027-01-08T23:59:59.000Z",
+      "optionIds": [
+        "ben-and-jerrys",
+        "dairy-queen",
+        "culvers",
+        "haagen-dazs",
+        "talenti"
+      ]
+    },
+    {
       "id": "weekly-2026-12-02-holiday-drop",
       "closesAt": "2026-12-09T23:59:59Z",
       "optionIds": [

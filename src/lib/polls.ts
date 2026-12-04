@@ -8,6 +8,7 @@ const API_BASE = (
 
 const CLIENT_ID_STORAGE_KEY = "brandbite:poll-client-id";
 const LOCAL_VOTES_STORAGE_KEY = "brandbite:poll-votes";
+export const POLL_VOTED_EVENT = "brandbite:poll-voted";
 
 export interface PollTally {
   total: number;
@@ -49,6 +50,9 @@ export function saveLocalPollVote(pollId: string, optionId: string): void {
     const existing = readLocalPollVotes();
     existing[pollId] = optionId;
     localStorage.setItem(LOCAL_VOTES_STORAGE_KEY, JSON.stringify(existing));
+    window.dispatchEvent(
+      new CustomEvent(POLL_VOTED_EVENT, { detail: { pollId, optionId } })
+    );
   } catch {
     // Ignore storage errors
   }
@@ -79,14 +83,26 @@ export async function fetchPollResults(pollIds: string[]): Promise<{
     const data = await res.json();
     if (!data?.ok) return { results: {}, userVotes: {} };
 
+    const serverVotes = (data.userVotes && typeof data.userVotes === "object"
+      ? data.userVotes
+      : {}) as Record<string, string>;
+
+    // Sync any server-known votes (e.g. signed-in across devices) into local cache
+    if (typeof window !== "undefined" && Object.keys(serverVotes).length > 0) {
+      try {
+        const merged = { ...readLocalPollVotes(), ...serverVotes };
+        localStorage.setItem(LOCAL_VOTES_STORAGE_KEY, JSON.stringify(merged));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
     return {
       results: (data.results && typeof data.results === "object" ? data.results : {}) as Record<
         string,
         PollTally
       >,
-      userVotes: (data.userVotes && typeof data.userVotes === "object"
-        ? data.userVotes
-        : {}) as Record<string, string>,
+      userVotes: serverVotes,
     };
   } catch {
     return { results: {}, userVotes: {} };

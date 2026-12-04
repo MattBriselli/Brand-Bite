@@ -1,18 +1,26 @@
 #!/usr/bin/env node
 /**
- * Automated Weekly Poll Generator for BrandBite.
+ * Automated Weekly & Evergreen Poll Generator for BrandBite.
  *
- * Checks if an open `weekly` poll already exists (either hand-crafted in
- * `src/data/polls.ts` or auto-generated in `src/data/generated-polls.json`).
- * If none is open (or `--force` is passed), selects the top 4 distinct-brand
- * menu/snack drops from the past 7 days using `src/data/live-feed.json` plus
- * live reader engagement from `https://api.eatbrandbite.com/trending?hours=168`,
- * and prepends a fresh 7-day Weekly Poll to `src/data/generated-polls.json`.
+ * 1) Weekly Drop Poll:
+ *    Checks if an open `weekly` poll already exists (either hand-crafted in
+ *    `src/data/polls.ts` or auto-generated in `src/data/generated-polls.json`).
+ *    If none is open (or `--force` is passed), selects the top 4 distinct-brand
+ *    menu/snack drops from the past 7 days using `src/data/live-feed.json` plus
+ *    live reader engagement from `https://api.eatbrandbite.com/trending?hours=168`,
+ *    and prepends a fresh 7-day Weekly Poll to `src/data/generated-polls.json`.
+ *
+ * 2) Evergreen Matchup Rotation:
+ *    Ensures at least `TARGET_OPEN_EVERGREEN` (3) open `matchup` polls are live
+ *    at all times by pulling the next unused (or least-recently-used, in-season)
+ *    template from `src/data/evergreen-poll-pool.json` with a 21-day voting window.
+ *    Completed matchups automatically archive into Past Polls trophy cards!
  *
  * Usage:
- *   node scripts/generate-weekly-poll.mjs             # Generate only if no open weekly poll
- *   node scripts/generate-weekly-poll.mjs --dry-run   # Preview without writing
- *   node scripts/generate-weekly-poll.mjs --force     # Generate even if a weekly poll is open
+ *   node scripts/generate-weekly-poll.mjs                    # Keep 1 weekly + 3 evergreen open
+ *   node scripts/generate-weekly-poll.mjs --dry-run          # Preview without writing
+ *   node scripts/generate-weekly-poll.mjs --force            # Force a fresh Weekly Poll
+ *   node scripts/generate-weekly-poll.mjs --rotate-evergreen # Also force-add 1 fresh evergreen matchup
  */
 
 import fs from "node:fs";
@@ -22,11 +30,15 @@ const ROOT = process.cwd();
 const LIVE_FEED_PATH = path.join(ROOT, "src/data/live-feed.json");
 const MANUAL_POLLS_PATH = path.join(ROOT, "src/data/polls.ts");
 const GENERATED_POLLS_PATH = path.join(ROOT, "src/data/generated-polls.json");
+const EVERGREEN_POOL_PATH = path.join(ROOT, "src/data/evergreen-poll-pool.json");
 const TRENDING_API_URL = "https://api.eatbrandbite.com/trending?hours=168";
+const TARGET_OPEN_EVERGREEN = 4;
+const EVERGREEN_DURATION_DAYS = 21;
 
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has("--dry-run");
 const FORCE = args.has("--force");
+const ROTATE_EVERGREEN = args.has("--rotate-evergreen");
 
 const GENERIC_BRAND_SLUGS = new Set([
   "",
@@ -163,23 +175,18 @@ function cleanOptionLabel(item) {
   return title;
 }
 
-function findOpenManualWeeklyPoll(nowMs) {
-  if (!fs.existsSync(MANUAL_POLLS_PATH)) return null;
+function readManualPolls() {
+  if (!fs.existsSync(MANUAL_POLLS_PATH)) return [];
   const src = fs.readFileSync(MANUAL_POLLS_PATH, "utf8");
-  // Parse simple object blocks inside MANUAL_POLLS for id, kind, and closesAt
+  const polls = [];
   const blockRe =
     /id:\s*"([^"]+)"[\s\S]*?kind:\s*"([^"]+)"[\s\S]*?closesAt:\s*"([^"]+)"/g;
   let match;
   while ((match = blockRe.exec(src)) !== null) {
     const [, id, kind, closesAt] = match;
-    if (kind === "weekly") {
-      const closeTs = Date.parse(closesAt);
-      if (Number.isFinite(closeTs) && closeTs > nowMs) {
-        return { id, closesAt, source: "manual" };
-      }
-    }
+    polls.push({ id, kind, closesAt, source: "manual" });
   }
-  return null;
+  return polls;
 }
 
 function readGeneratedPolls() {
@@ -190,6 +197,102 @@ function readGeneratedPolls() {
   } catch {
     return [];
   }
+}
+
+function readEvergreenPool() {
+  if (!fs.existsSync(EVERGREEN_POOL_PATH)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(EVERGREEN_POOL_PATH, "utf8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function getCurrentSeason(date) {
+  const m = date.getUTCMonth(); // 0=Jan .. 11=Dec
+  if (m === 11 || m <= 1) return "winter";
+  if (m >= 2 && m <= 4) return "spring";
+  if (m >= 5 && m <= 7) return "summer";
+  return "fall";
+}
+
+function buildEvergreenMatchups({ now, nowMs, manualPolls, generatedPolls, forceAddOne }) {
+  const pool = readEvergreenPool();
+  if (pool.length === 0) return [];
+
+  const allExisting = [...manualPolls, ...generatedPolls].filter(Boolean);
+  const openMatchups = allExisting.filter(
+    (p) => p.kind === "matchup" && Date.parse(p.closesAt) > nowMs
+  );
+
+  const deficit = Math.max(0, TARGET_OPEN_EVERGREEN - openMatchups.length);
+  const countToAdd = Math.max(deficit, forceAddOne ? 1 : 0);
+  if (countToAdd === 0) {
+    return [];
+  }
+
+  const season = getCurrentSeason(now);
+  const openSlugs = new Set(
+    openMatchups.map((p) => {
+      const id = String(p.id || "");
+      return id.replace(/^matchup-(?:\d{4}-\d{2}-\d{2}-)?/, "");
+    })
+  );
+
+  // Track last-published timestamp per template slug so least-recently-used rotates in first
+  const lastUsedBySlug = new Map();
+  for (const p of allExisting) {
+    if (p.kind !== "matchup") continue;
+    const baseSlug = String(p.id || "").replace(/^matchup-(?:\d{4}-\d{2}-\d{2}-)?/, "");
+    const ts = Date.parse(p.publishedAt || p.closesAt || "") || 0;
+    if (!lastUsedBySlug.has(baseSlug) || ts > lastUsedBySlug.get(baseSlug)) {
+      lastUsedBySlug.set(baseSlug, ts);
+    }
+  }
+
+  const eligible = pool
+    .filter((tpl) => {
+      if (!tpl?.slug || openSlugs.has(tpl.slug)) return false;
+      const s = tpl.seasonality || "any";
+      return s === "any" || s === season;
+    })
+    .sort((a, b) => {
+      // Never-used templates first, then seasonal matches, then oldest-used
+      const aUsed = lastUsedBySlug.get(a.slug) || 0;
+      const bUsed = lastUsedBySlug.get(b.slug) || 0;
+      if (aUsed !== bUsed) return aUsed - bUsed;
+      const aSeasonal = a.seasonality === season ? 0 : 1;
+      const bSeasonal = b.seasonality === season ? 0 : 1;
+      return aSeasonal - bSeasonal;
+    });
+
+  const isoDay = now.toISOString().slice(0, 10);
+  const created = [];
+
+  for (let i = 0; i < Math.min(countToAdd, eligible.length); i++) {
+    const tpl = eligible[i];
+    // Stagger closing dates by +7 days per added poll so a fresh matchup rotates in weekly
+    const durationDays = EVERGREEN_DURATION_DAYS + i * 7;
+    const closeDate = new Date(nowMs + durationDays * 24 * 60 * 60 * 1000);
+    closeDate.setUTCHours(23, 59, 59, 0);
+
+    created.push({
+      id: `matchup-${isoDay}-${tpl.slug}`,
+      kind: "matchup",
+      badge: tpl.badge || "Community Matchup",
+      question: tpl.question,
+      subtitle: tpl.subtitle,
+      options: tpl.options,
+      publishedAt: new Date(nowMs - i * 1000).toISOString(),
+      publishedFormatted: formatFullDate(now),
+      closesAt: closeDate.toISOString(),
+      relatedHref: tpl.relatedHref || "/brands",
+      relatedLabel: tpl.relatedLabel || "Browse Brands A–Z",
+    });
+  }
+
+  return created;
 }
 
 async function fetchTrendingMap() {
@@ -311,92 +414,121 @@ async function main() {
   const now = new Date();
   const nowMs = now.getTime();
 
+  const manualPolls = readManualPolls();
   const generatedPolls = readGeneratedPolls();
-  const openManual = findOpenManualWeeklyPoll(nowMs);
-  const openGenerated = generatedPolls.find(
+
+  const openManualWeekly = manualPolls.find(
+    (p) => p.kind === "weekly" && Date.parse(p.closesAt) > nowMs
+  );
+  const openGeneratedWeekly = generatedPolls.find(
     (p) => p && p.kind === "weekly" && Date.parse(p.closesAt) > nowMs
   );
 
-  if (!FORCE && (openManual || openGenerated)) {
-    const active = openManual || openGenerated;
+  let newWeeklyPoll = null;
+
+  if (!FORCE && (openManualWeekly || openGeneratedWeekly)) {
+    const active = openManualWeekly || openGeneratedWeekly;
     console.log(
-      `✅ Active weekly poll already open (${active.id}, closes ${active.closesAt}). Nothing to generate.`
+      `✅ Active weekly poll already open (${active.id}, closes ${active.closesAt}).`
+    );
+  } else {
+    if (!fs.existsSync(LIVE_FEED_PATH)) {
+      console.error(`❌ Missing ${LIVE_FEED_PATH}`);
+      process.exit(1);
+    }
+
+    const liveFeed = JSON.parse(fs.readFileSync(LIVE_FEED_PATH, "utf8"));
+    const items = Array.isArray(liveFeed.items) ? liveFeed.items : [];
+    const trendingMap = await fetchTrendingMap();
+
+    const lastWeekly = generatedPolls.find((p) => p && p.kind === "weekly");
+    const recentBrandSlugs = new Set(
+      (lastWeekly?.options || [])
+        .map((o) => String(o.brandSlug || "").toLowerCase())
+        .filter(Boolean)
+    );
+
+    const winners = pickTopDrops(items, trendingMap, nowMs, recentBrandSlugs);
+    if (winners.length < 4) {
+      console.error(
+        `❌ Could not find 4 distinct brand drops (found ${winners.length}).`
+      );
+      process.exit(1);
+    }
+
+    const startDate = now;
+    const endDate = new Date(nowMs + 7 * 24 * 60 * 60 * 1000);
+    endDate.setUTCHours(23, 59, 59, 0);
+
+    const isoDay = startDate.toISOString().slice(0, 10);
+    const pollId = `weekly-${isoDay}-drops`;
+    const weekNum = getIsoWeekNumber(startDate);
+    const month = startDate.getUTCMonth(); // 0-indexed
+
+    let question = QUESTION_TEMPLATES[weekNum % QUESTION_TEMPLATES.length];
+    if (month === 11 || (month === 10 && startDate.getUTCDate() >= 20)) {
+      question = "Which holiday drop this week are you grabbing first?";
+    } else if (month === 9) {
+      question = "Which fall or Halloween drop this week wins your vote?";
+    }
+
+    const options = winners.map(({ slug, item }) => ({
+      id: `${slug}-${slugify(item.title).slice(0, 20) || "drop"}`,
+      label: cleanOptionLabel(item),
+      emoji: pickEmoji(item),
+      brandSlug: slug,
+    }));
+
+    newWeeklyPoll = {
+      id: pollId,
+      kind: "weekly",
+      badge: formatDateRangeBadge(startDate, endDate),
+      question,
+      subtitle:
+        "Cast your vote in this week’s BrandBite Weekly Poll — tallies update live right here.",
+      options,
+      publishedAt: startDate.toISOString(),
+      publishedFormatted: formatFullDate(startDate),
+      closesAt: endDate.toISOString(),
+      featured: true,
+      relatedHref: "/live",
+      relatedLabel: "See Live Feed",
+    };
+  }
+
+  // Evergreen matchup rotation: ensure at least TARGET_OPEN_EVERGREEN open matchups
+  const newEvergreenPolls = buildEvergreenMatchups({
+    now,
+    nowMs,
+    manualPolls,
+    generatedPolls,
+    forceAddOne: ROTATE_EVERGREEN,
+  });
+
+  if (!newWeeklyPoll && newEvergreenPolls.length === 0) {
+    console.log(
+      `✅ Weekly poll and ${TARGET_OPEN_EVERGREEN}+ evergreen matchups are all active. Nothing to generate.`
     );
     return;
   }
 
-  if (!fs.existsSync(LIVE_FEED_PATH)) {
-    console.error(`❌ Missing ${LIVE_FEED_PATH}`);
-    process.exit(1);
-  }
-
-  const liveFeed = JSON.parse(fs.readFileSync(LIVE_FEED_PATH, "utf8"));
-  const items = Array.isArray(liveFeed.items) ? liveFeed.items : [];
-  const trendingMap = await fetchTrendingMap();
-
-  const lastPoll = generatedPolls[0];
-  const recentBrandSlugs = new Set(
-    (lastPoll?.options || []).map((o) => String(o.brandSlug || "").toLowerCase()).filter(Boolean)
-  );
-
-  const winners = pickTopDrops(items, trendingMap, nowMs, recentBrandSlugs);
-  if (winners.length < 4) {
-    console.error(`❌ Could not find 4 distinct brand drops (found ${winners.length}).`);
-    process.exit(1);
-  }
-
-  const startDate = now;
-  const endDate = new Date(nowMs + 7 * 24 * 60 * 60 * 1000);
-  endDate.setUTCHours(23, 59, 59, 0);
-
-  const isoDay = startDate.toISOString().slice(0, 10);
-  const pollId = `weekly-${isoDay}-drops`;
-  const weekNum = getIsoWeekNumber(startDate);
-  const month = startDate.getUTCMonth(); // 0-indexed
-
-  let question = QUESTION_TEMPLATES[weekNum % QUESTION_TEMPLATES.length];
-  if (month === 11 || (month === 10 && startDate.getUTCDate() >= 20)) {
-    question = "Which holiday drop this week are you grabbing first?";
-  } else if (month === 9) {
-    question = "Which fall or Halloween drop this week wins your vote?";
-  }
-
-  const options = winners.map(({ slug, item }) => ({
-    id: `${slug}-${slugify(item.title).slice(0, 20) || "drop"}`,
-    label: cleanOptionLabel(item),
-    emoji: pickEmoji(item),
-    brandSlug: slug,
-  }));
-
-  const newPoll = {
-    id: pollId,
-    kind: "weekly",
-    badge: formatDateRangeBadge(startDate, endDate),
-    question,
-    subtitle:
-      "Cast your vote in this week’s BrandBite Weekly Poll — tallies update live right here.",
-    options,
-    publishedAt: startDate.toISOString(),
-    publishedFormatted: formatFullDate(startDate),
-    closesAt: endDate.toISOString(),
-    featured: true,
-    relatedHref: "/live",
-    relatedLabel: "See Live Feed",
-  };
+  const additions = [
+    ...(newWeeklyPoll ? [newWeeklyPoll] : []),
+    ...newEvergreenPolls,
+  ];
 
   if (DRY_RUN) {
-    console.log("🧪 [DRY RUN] Generated Weekly Poll:\n");
-    console.log(JSON.stringify(newPoll, null, 2));
+    console.log(`🧪 [DRY RUN] Would add ${additions.length} poll(s):\n`);
+    console.log(JSON.stringify(additions, null, 2));
     return;
   }
 
-  // Demote `featured` on previously generated polls while preserving full archive history
-  const updatedPolls = [
-    newPoll,
-    ...generatedPolls
-      .filter((p) => p && p.id !== pollId)
-      .map((p) => ({ ...p, featured: false })),
-  ];
+  const addedIds = new Set(additions.map((p) => p.id));
+  const preservedExisting = generatedPolls
+    .filter((p) => p && !addedIds.has(p.id))
+    .map((p) => (newWeeklyPoll && p.kind === "weekly" ? { ...p, featured: false } : p));
+
+  const updatedPolls = [...additions, ...preservedExisting];
 
   fs.writeFileSync(
     GENERATED_POLLS_PATH,
@@ -404,12 +536,14 @@ async function main() {
     "utf8"
   );
 
-  console.log(
-    `🗳️ Generated Weekly Poll "${newPoll.id}" (${newPoll.badge}) with ${options.length} options -> ${path.relative(ROOT, GENERATED_POLLS_PATH)}`
-  );
+  for (const p of additions) {
+    console.log(
+      `🗳️ Generated ${p.kind} poll "${p.id}" (${p.badge}, closes ${p.closesAt.slice(0, 10)}) -> ${path.relative(ROOT, GENERATED_POLLS_PATH)}`
+    );
+  }
 }
 
 main().catch((err) => {
-  console.error("❌ Weekly poll generation failed:", err);
+  console.error("❌ Poll generation failed:", err);
   process.exit(1);
 });

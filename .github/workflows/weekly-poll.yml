@@ -1,13 +1,18 @@
-name: Weekly Poll Rotation
+name: Weekly & Evergreen Poll Rotation
 
 on:
   schedule:
-    # Backup weekly trigger every Thursday at 00:30 UTC (right after Wednesday 23:59 UTC close)
-    - cron: "30 0 * * 4"
+    # Twice weekly (Mon & Thu at 00:30 UTC) to rotate closed Weekly Polls & top up Evergreen Matchups
+    - cron: "30 0 * * 1,4"
   workflow_dispatch:
     inputs:
       force:
         description: "Force-generate a new Weekly Poll even if one is currently open"
+        required: false
+        default: false
+        type: boolean
+      rotate_evergreen:
+        description: "Also rotate in 1 fresh Evergreen Matchup poll right now"
         required: false
         default: false
         type: boolean
@@ -35,13 +40,16 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Generate weekly poll if needed
+      - name: Generate weekly & evergreen polls if needed
         run: |
+          ARGS=""
           if [ "${{ inputs.force }}" = "true" ]; then
-            node scripts/generate-weekly-poll.mjs --force
-          else
-            node scripts/generate-weekly-poll.mjs
+            ARGS="$ARGS --force"
           fi
+          if [ "${{ inputs.rotate_evergreen }}" = "true" ]; then
+            ARGS="$ARGS --rotate-evergreen"
+          fi
+          node scripts/generate-weekly-poll.mjs $ARGS
           node scripts/build-agent-feeds.mjs
 
       - name: Check for poll changes
@@ -52,16 +60,16 @@ jobs:
             echo "No poll changes."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "New Weekly Poll generated!"
+            echo "Polls rotated!"
           fi
 
-      - name: Commit and push new weekly poll
+      - name: Commit and push updated polls
         if: steps.poll_diff.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
           git add src/data/generated-polls.json public/polls.json
-          git commit -m "chore: rotate weekly poll ($(date -u +'%Y-%m-%d'))"
+          git commit -m "chore: rotate weekly & evergreen polls ($(date -u +'%Y-%m-%d'))"
           git pull --rebase origin main
           git push origin main
 

@@ -10,14 +10,19 @@ import {
 } from "@/lib/analytics";
 
 interface WeeklyBiteSignupProps {
-  placement: "home_banner" | "footer";
+  placement: "home_banner" | "footer" | "brand_page";
   compact?: boolean;
+  surface?: "dark" | "light";
+  brandName?: string;
 }
 
 export function WeeklyBiteSignup({
   placement,
   compact = false,
+  surface,
+  brandName,
 }: WeeklyBiteSignupProps) {
+  const isDarkCompact = compact && surface !== "light";
   const uid = useId();
   const headingId = `${uid}-heading`;
   const emailId = `${uid}-email`;
@@ -144,11 +149,13 @@ export function WeeklyBiteSignup({
 
   return (
     <section
-      id="weekly-bite"
+      id={brandName ? undefined : "weekly-bite"}
       aria-labelledby={headingId}
       className={
-        compact
+        isDarkCompact
           ? "rounded-2xl border border-[#2c2621] bg-[#211d19] p-5 space-y-3"
+          : compact
+          ? "rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs space-y-3.5"
           : "rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 shadow-xs space-y-5"
       }
     >
@@ -159,7 +166,7 @@ export function WeeklyBiteSignup({
       <div className="space-y-1.5">
         <span
           className={`inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest ${
-            compact ? "text-[#f97316]" : "text-[var(--accent-brand)]"
+            isDarkCompact ? "text-[#f97316]" : "text-[var(--accent-brand)]"
           }`}
         >
           <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -168,21 +175,42 @@ export function WeeklyBiteSignup({
         <h2
           id={headingId}
           className={
-            compact
+            isDarkCompact
               ? "text-lg font-black text-white"
+              : compact
+              ? "text-lg sm:text-xl font-black text-[var(--text-primary)]"
               : "text-2xl sm:text-3xl font-black text-[var(--text-primary)]"
           }
         >
-          Get <span className={compact ? "text-[#f97316]" : "text-[var(--accent-brand)]"}>The Weekly Bite</span> Every Friday
+          {brandName ? (
+            <>
+              Get {brandName} &amp; Weekly Drops in{" "}
+              <span className={isDarkCompact ? "text-[#f97316]" : "text-[var(--accent-brand)]"}>
+                The Weekly Bite
+              </span>
+            </>
+          ) : (
+            <>
+              Get{" "}
+              <span className={isDarkCompact ? "text-[#f97316]" : "text-[var(--accent-brand)]"}>
+                The Weekly Bite
+              </span>{" "}
+              Every Friday
+            </>
+          )}
         </h2>
         <p
           className={
-            compact
+            isDarkCompact
               ? "text-xs text-[#d6cfc7] leading-relaxed"
+              : compact
+              ? "text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed"
               : "text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed"
           }
         >
-          One skimmable Friday morning roundup of the week&apos;s wildest fast-food drops, weekend deals, and grocery-aisle impulse buys across hundreds of chains &amp; snack makers. Zero ads, zero calorie lectures.
+          {brandName
+            ? `One skimmable Friday morning roundup of new ${brandName} launches, weekend deals, and standout snack drops across hundreds of chains. Zero ads, zero calorie lectures.`
+            : "One skimmable Friday morning roundup of the week's wildest fast-food drops, weekend deals, and grocery-aisle impulse buys across hundreds of chains & snack makers. Zero ads, zero calorie lectures."}
         </p>
       </div>
 
@@ -207,7 +235,7 @@ export function WeeklyBiteSignup({
           <label
             htmlFor={emailId}
             className={`block text-xs font-extrabold uppercase tracking-wider ${
-              compact ? "text-white" : "text-[var(--text-primary)]"
+              isDarkCompact ? "text-white" : "text-[var(--text-primary)]"
             }`}
           >
             Email Address <span aria-hidden="true">*</span>
@@ -217,7 +245,7 @@ export function WeeklyBiteSignup({
           <span
             id={hintId}
             className={`block text-xs ${
-              compact ? "text-[#a8a096]" : "text-[var(--text-secondary)]"
+              isDarkCompact ? "text-[#a8a096]" : "text-[var(--text-secondary)]"
             }`}
           >
             Format: you@example.com • Free forever, 1-click unsubscribe in every issue.
@@ -266,7 +294,7 @@ export function WeeklyBiteSignup({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="newsletter-submit-btn shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#c2410c] hover:bg-[#9a3412] disabled:opacity-60 px-6 py-3 text-sm font-extrabold text-white transition-colors cursor-pointer"
+              className="newsletter-submit-btn shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] disabled:opacity-60 px-6 py-3 text-sm font-extrabold text-white transition-colors cursor-pointer"
             >
               <span>{isSubmitting ? "Subscribing..." : "Join The Weekly Bite"}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -276,13 +304,13 @@ export function WeeklyBiteSignup({
 
         <p
           className={`flex items-center gap-1.5 text-xs ${
-            compact ? "text-[#a8a096]" : "text-[var(--text-secondary)]"
+            isDarkCompact ? "text-[#a8a096]" : "text-[var(--text-secondary)]"
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
           <span>
             Zero spam. Every single Friday mailer has a 1-click{" "}
-            <strong className={compact ? "text-[#d6cfc7]" : "text-[var(--text-primary)]"}>
+            <strong className={isDarkCompact ? "text-[#d6cfc7]" : "text-[var(--text-primary)]"}>
               Unsubscribe
             </strong>{" "}
             button at the top &amp; bottom.

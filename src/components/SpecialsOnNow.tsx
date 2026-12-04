@@ -479,10 +479,10 @@ export function SpecialsOnNow({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-[11px] font-bold">
                   <Link
                     href={`/brands/${special.brandSlug}`}
-                    className="inline-flex items-center gap-2 min-w-0 group"
+                    className="inline-flex items-center gap-2 min-w-0 group shrink-0"
                   >
                     <BrandLogo
                       slug={special.brandSlug}
@@ -491,13 +491,13 @@ export function SpecialsOnNow({
                       size="sm"
                     />
                     <span
-                      className="rounded-md px-2 py-0.5 text-white group-hover:opacity-90 transition-opacity truncate"
+                      className="rounded-md px-2 py-0.5 text-white group-hover:opacity-90 transition-opacity whitespace-nowrap"
                       style={{ backgroundColor: special.accentColor }}
                     >
                       {special.brand}
                     </span>
                   </Link>
-                  <span className="text-[var(--text-secondary)] shrink-0">{special.windowLabel}</span>
+                  <span className="text-[var(--text-secondary)] leading-tight">{special.windowLabel}</span>
                 </div>
 
                 <CopyableTitle
