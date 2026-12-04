@@ -254,9 +254,12 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
         : ageHours > 168
         ? -10
         : 0;
+    // Gently favor BrandBite Originals (stronger for fresh 7-day Originals, lighter tiebreaker older)
     const typePoints =
       item.kind === "editorial"
-        ? 4
+        ? ageHours <= 168
+          ? 14
+          : 6
         : item.type === "Deal" || item.type === "Limited-Time Offer"
         ? 2
         : 0;
@@ -273,18 +276,22 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
       photoPoints;
 
     let reasonLabel = "Notable drop";
-    if (upvotes >= 1 && comments >= 1) {
-      reasonLabel = `${upvotes} ${upvotes === 1 ? "like" : "likes"} · ${comments} ${comments === 1 ? "comment" : "comments"}`;
-    } else if (comments >= 1) {
-      reasonLabel = `${comments} ${comments === 1 ? "comment" : "comments"}`;
-    } else if (upvotes >= 1) {
-      reasonLabel = `${upvotes} ${upvotes === 1 ? "like" : "likes"}`;
-    } else if (clicks >= 3) {
-      reasonLabel = `${clicks} clicks`;
+    if (item.kind === "editorial" && (upvotes >= 1 || comments >= 1 || clicks >= 2)) {
+      reasonLabel = "Trending Original";
+    } else if (upvotes >= 3 || comments >= 2) {
+      reasonLabel = "Community favorite";
+    } else if (upvotes >= 1 || comments >= 1) {
+      reasonLabel = "Reader buzz";
+    } else if (clicks >= 4) {
+      reasonLabel = "Hot right now";
+    } else if (ageHours <= 48 && distinctSources48h >= 3) {
+      reasonLabel = "Major buzz";
     } else if (ageHours <= 48 && distinctSources48h >= 2) {
-      reasonLabel = `${distinctSources48h} sources covering`;
+      reasonLabel = "Trending across feeds";
     } else if (clicks >= 1) {
-      reasonLabel = "Getting clicks";
+      reasonLabel = "Picking up steam";
+    } else if (item.kind === "editorial") {
+      reasonLabel = "BrandBite Original";
     } else if (ageHours < 24) {
       reasonLabel = "Fresh today";
     }

@@ -1614,7 +1614,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                       <span id="trending-now-heading">Trending Now</span>
                     </span>
                     <span className="text-xs text-[var(--text-secondary)]">
-                      Likes, comments, clicks &amp; multi-source buzz
+                      What readers &amp; food feeds are buzzing about right now
                     </span>
                   </div>
 
