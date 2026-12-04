@@ -309,10 +309,7 @@ export function ArticleActionModal({
   };
 
   const handleUpvoteClick = () => {
-    if (!user) {
-      setAuthHint(true);
-      return;
-    }
+    setAuthHint(false);
     onToggleUpvote(activeItem.id);
   };
 

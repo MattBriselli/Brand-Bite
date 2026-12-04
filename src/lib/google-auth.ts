@@ -198,64 +198,128 @@ export async function exchangeAccessTokenForPseudonym(
   }
 }
 
+export interface SignInOptions {
+  /** Short verb phrase explaining why sign-in was triggered (e.g. "upvote posts", "leave a comment"). */
+  actionLabel?: string;
+  /** Internal escape hatch used by the interstitial modal itself after the user clicks Continue. */
+  skipInterstitial?: boolean;
+}
+
+export type SignInResult =
+  | { ok: true; session: GoogleUserSession }
+  | { ok: false; error: string; cancelled?: boolean };
+
+type InterstitialHandler = (options: SignInOptions) => Promise<SignInResult>;
+
+let authInterstitialHandler: InterstitialHandler | null = null;
+
 /**
- * Triggers a minimal-scope Google OAuth2 sign-in (`openid email` ONLY — no name or photo).
+ * Registers the global pre-login pseudonymization interstitial modal host.
+ * Returns an unregister cleanup function.
  */
-export async function signInWithGoogleEmailOnly(): Promise<
-  { ok: true; session: GoogleUserSession } | { ok: false; error: string }
-> {
-  const loaded = await loadGoogleOAuthScript();
-  const oauth2 = window.google?.accounts?.oauth2;
-  if (!loaded || !oauth2) {
-    return {
-      ok: false,
-      error: "Google Sign-In could not load right now. Please try again.",
-    };
+export function registerAuthInterstitialHandler(
+  handler: InterstitialHandler
+): () => void {
+  authInterstitialHandler = handler;
+  return () => {
+    if (authInterstitialHandler === handler) {
+      authInterstitialHandler = null;
+    }
+  };
+}
+
+/**
+ * Directly opens the minimal-scope Google OAuth2 popup (`openid email` ONLY — no name or photo).
+ * Call this synchronously inside a user click event handler (such as the interstitial's Continue button)
+ * so browsers never block the popup.
+ */
+export function launchGoogleOAuthPopup(): Promise<SignInResult> {
+  if (typeof window === "undefined") {
+    return Promise.resolve({ ok: false, error: "Sign-in is only available in the browser." });
   }
 
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (
-      result: { ok: true; session: GoogleUserSession } | { ok: false; error: string }
-    ) => {
-      if (settled) return;
-      settled = true;
-      resolve(result);
-    };
-
-    const client = oauth2.initTokenClient({
-      client_id: GOOGLE_CLIENT_ID,
-      scope: "openid email",
-      include_granted_scopes: false,
-      callback: async (tokenResponse) => {
-        if (!tokenResponse?.access_token || tokenResponse.error) {
-          finish({
-            ok: false,
-            error: "Sign-in was cancelled or could not be completed.",
-          });
-          return;
-        }
-        const session = await exchangeAccessTokenForPseudonym(
-          tokenResponse.access_token,
-          Number(tokenResponse.expires_in || 3600)
-        );
-        if (!session) {
-          finish({
-            ok: false,
-            error: "Could not initialize your pseudonymized session. Please try again.",
-          });
-          return;
-        }
-        finish({ ok: true, session });
-      },
-      error_callback: () => {
-        finish({
+  const runWithOAuth2 = (
+    oauth2: NonNullable<NonNullable<Window["google"]>["accounts"]>["oauth2"]
+  ): Promise<SignInResult> =>
+    new Promise((resolve) => {
+      if (!oauth2) {
+        resolve({
           ok: false,
-          error: "Sign-in popup was closed before completing.",
+          error: "Google Sign-In could not load right now. Please try again.",
         });
-      },
+        return;
+      }
+
+      let settled = false;
+      const finish = (result: SignInResult) => {
+        if (settled) return;
+        settled = true;
+        resolve(result);
+      };
+
+      const client = oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: "openid email",
+        include_granted_scopes: false,
+        callback: async (tokenResponse) => {
+          if (!tokenResponse?.access_token || tokenResponse.error) {
+            finish({
+              ok: false,
+              error: "Sign-in was cancelled or could not be completed.",
+              cancelled: true,
+            });
+            return;
+          }
+          const session = await exchangeAccessTokenForPseudonym(
+            tokenResponse.access_token,
+            Number(tokenResponse.expires_in || 3600)
+          );
+          if (!session) {
+            finish({
+              ok: false,
+              error: "Could not initialize your pseudonymized session. Please try again.",
+            });
+            return;
+          }
+          finish({ ok: true, session });
+        },
+        error_callback: () => {
+          finish({
+            ok: false,
+            error: "Sign-in popup was closed before completing.",
+            cancelled: true,
+          });
+        },
+      });
+
+      client.requestAccessToken();
     });
 
-    client.requestAccessToken();
+  // Fast path: GIS script is already loaded — invoke requestAccessToken() synchronously in the click gesture!
+  if (window.google?.accounts?.oauth2) {
+    return runWithOAuth2(window.google.accounts.oauth2);
+  }
+
+  return loadGoogleOAuthScript().then((loaded) => {
+    if (!loaded || !window.google?.accounts?.oauth2) {
+      return {
+        ok: false,
+        error: "Google Sign-In could not load right now. Please try again.",
+      };
+    }
+    return runWithOAuth2(window.google.accounts.oauth2);
   });
+}
+
+/**
+ * Triggers a minimal-scope Google OAuth2 sign-in (`openid email` ONLY — no name or photo).
+ * When the global pseudonymization interstitial modal is mounted, shows the explainer first.
+ */
+export async function signInWithGoogleEmailOnly(
+  options: SignInOptions = {}
+): Promise<SignInResult> {
+  if (!options.skipInterstitial && authInterstitialHandler) {
+    return authInterstitialHandler(options);
+  }
+  return launchGoogleOAuthPopup();
 }

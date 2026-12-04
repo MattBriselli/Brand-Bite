@@ -1,0 +1,321 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUp,
+  Flame,
+  ShieldCheck,
+  Star,
+  TrendingUp,
+} from "lucide-react";
+import type { Article } from "@/data/articles";
+import { verdictBadgeClasses } from "@/lib/verdict";
+import {
+  AUTH_CHANGED_EVENT,
+  clearGoogleSession,
+  readGoogleSession,
+  signInWithGoogleEmailOnly,
+  type GoogleUserSession,
+} from "@/lib/google-auth";
+import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
+import { PseudonymAvatar } from "@/components/PseudonymAvatar";
+import { showCopyToast } from "@/components/CopyToastHost";
+
+interface ReviewsIndexClientProps {
+  articles: Article[];
+}
+
+export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
+  const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
+  const [authHydrated, setAuthHydrated] = useState(false);
+  const [upvoteCounts, setUpvoteCounts] = useState<Record<string, number>>({});
+  const [userUpvotedIds, setUserUpvotedIds] = useState<Set<string>>(new Set());
+  const [upvotingIds, setUpvotingIds] = useState<Set<string>>(new Set());
+  const [sortBy, setSortBy] = useState<"latest" | "top">("latest");
+
+  useEffect(() => {
+    setGoogleUser(readGoogleSession());
+    setAuthHydrated(true);
+    const onAuthChanged = (e: Event) => {
+      const custom = e as CustomEvent<GoogleUserSession | null>;
+      setGoogleUser(custom.detail ?? readGoogleSession());
+    };
+    window.addEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
+    return () => window.removeEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
+  }, []);
+
+  useEffect(() => {
+    if (!authHydrated) return;
+    let active = true;
+    fetchUpvotes(googleUser?.idToken).then(({ counts, userUpvoted }) => {
+      if (!active) return;
+      setUpvoteCounts(counts);
+      setUserUpvotedIds(userUpvoted);
+    });
+    return () => {
+      active = false;
+    };
+  }, [authHydrated, googleUser?.idToken]);
+
+  const handleToggleUpvote = async (
+    e: React.MouseEvent,
+    articleId: string
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const normalizedId = articleId.toLowerCase();
+    if (upvotingIds.has(normalizedId)) return;
+
+    let activeSession = googleUser;
+    if (!activeSession) {
+      const res = await signInWithGoogleEmailOnly({
+        actionLabel: "upvote BrandBite Originals",
+      });
+      if (!res.ok) return;
+      activeSession = res.session;
+      setGoogleUser(res.session);
+    }
+
+    setUpvotingIds((prev) => new Set(prev).add(normalizedId));
+    try {
+      const result = await toggleUpvote(normalizedId, activeSession.idToken);
+      if (!result.ok) {
+        if (result.status === 401) {
+          clearGoogleSession();
+          setGoogleUser(null);
+        }
+        return;
+      }
+      setUpvoteCounts((prev) => ({ ...prev, [normalizedId]: result.count }));
+      setUserUpvotedIds((prev) => {
+        const next = new Set(prev);
+        if (result.upvoted) next.add(normalizedId);
+        else next.delete(normalizedId);
+        return next;
+      });
+      if (result.upvoted) {
+        showCopyToast("Upvoted!");
+      }
+    } finally {
+      setUpvotingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(normalizedId);
+        return next;
+      });
+    }
+  };
+
+  const handleAnonSignInClick = async () => {
+    const res = await signInWithGoogleEmailOnly({
+      actionLabel: "upvote BrandBite Originals",
+    });
+    if (res.ok) {
+      setGoogleUser(res.session);
+      showCopyToast(`Signed in anonymously as ${res.session.handle}!`);
+    }
+  };
+
+  const displayedArticles = useMemo(() => {
+    if (sortBy === "latest") return articles;
+    return [...articles].sort((a, b) => {
+      const countDiff =
+        (upvoteCounts[b.id.toLowerCase()] || 0) -
+        (upvoteCounts[a.id.toLowerCase()] || 0);
+      if (countDiff !== 0) return countDiff;
+      return b.publishedAt.localeCompare(a.publishedAt);
+    });
+  }, [articles, sortBy, upvoteCounts]);
+
+  return (
+    <div className="space-y-6">
+      {/* Reddit-style quick sort + anonymous voter status bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+            Sort
+          </span>
+          <button
+            type="button"
+            onClick={() => setSortBy("latest")}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+              sortBy === "latest"
+                ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+            Latest
+          </button>
+          <button
+            type="button"
+            onClick={() => setSortBy("top")}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+              sortBy === "top"
+                ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+            Most Upvoted
+          </button>
+        </div>
+
+        {authHydrated &&
+          (googleUser ? (
+            <div className="inline-flex items-center gap-2 rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs">
+              <PseudonymAvatar
+                seed={googleUser.avatarSeed}
+                name={googleUser.handle}
+                size={22}
+              />
+              <span className="text-[var(--text-secondary)]">
+                Voting as{" "}
+                <strong className="text-[var(--text-primary)]">
+                  {googleUser.handle}
+                </strong>
+              </span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void handleAnonSignInClick()}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <ShieldCheck
+                className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
+                aria-hidden="true"
+              />
+              Tap any upvote arrow — 100% pseudonymized
+            </button>
+          ))}
+      </div>
+
+      <div className="card-grid">
+        {displayedArticles.map((art) => {
+          const hasImg = Boolean(art.image);
+          const normId = art.id.toLowerCase();
+          const count = upvoteCounts[normId] || 0;
+          const isUpvoted = userUpvotedIds.has(normId);
+          const isBusy = upvotingIds.has(normId);
+
+          return (
+            <article
+              key={art.id}
+              className={`card ${hasImg ? "has-image" : ""}`}
+            >
+              {hasImg && art.image && (
+                <Link href={`/reviews/${art.slug}`} className="block">
+                  <img
+                    src={art.image}
+                    alt={art.imageAlt}
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                  />
+                </Link>
+              )}
+
+              <header className="px-5 pt-4 pb-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2.5">
+                  <div className="flex items-center gap-1.5">
+                    {art.review ? (
+                      <span
+                        className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] inline-flex items-center gap-1 ${verdictBadgeClasses(
+                          art.review.verdict
+                        )}`}
+                      >
+                        <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+                        {art.review.rating.toFixed(1)}/10 • {art.review.verdict}
+                      </span>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded-md font-extrabold text-[11px] uppercase tracking-wider bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
+                        {art.type}
+                      </span>
+                    )}
+                  </div>
+                  <time
+                    dateTime={art.publishedAt}
+                    className="text-[var(--text-secondary)] font-medium"
+                  >
+                    {art.publishedDateFormatted}
+                  </time>
+                </div>
+
+                {/* Reddit-style headline row with direct one-tap upvote pill */}
+                <div className="flex items-start gap-3">
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    aria-pressed={isUpvoted}
+                    aria-label={`${isUpvoted ? "Remove upvote for" : "Upvote"} ${art.title} (${count} upvotes)`}
+                    title={isUpvoted ? "Upvoted — click to remove" : "Upvote this post"}
+                    onClick={(e) => void handleToggleUpvote(e, art.id)}
+                    className={`group/up shrink-0 min-w-[46px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-2 text-xs font-black tabular-nums transition-all cursor-pointer disabled:opacity-60 ${
+                      isUpvoted
+                        ? "bg-[var(--accent-brand)] text-white shadow-xs ring-1 ring-[var(--accent-brand)]"
+                        : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/5"
+                    }`}
+                  >
+                    <ArrowUp
+                      className="w-4 h-4 transition-transform group-hover/up:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                    <span className="text-[11px] leading-none">{count}</span>
+                  </button>
+
+                  <h2 className="text-lg font-extrabold text-[var(--text-primary)] leading-snug min-w-0 flex-1">
+                    <Link
+                      href={`/reviews/${art.slug}`}
+                      className="card-link hover:text-[var(--accent-brand)] transition-colors"
+                    >
+                      {art.title}
+                    </Link>
+                  </h2>
+                </div>
+              </header>
+
+              <div className="px-5 py-2 flex flex-col justify-between gap-3">
+                <p className="snippet text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {art.excerpt}
+                </p>
+                <div className="rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] p-3 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+                  <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <Flame
+                      className="w-3.5 h-3.5 text-[var(--accent-brand)]"
+                      aria-hidden="true"
+                    />
+                    {art.category}
+                  </span>
+                  {art.review && (
+                    <span className="font-bold text-[var(--text-primary)]">
+                      {art.review.pricePaid}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <footer className="px-5 py-3.5 mt-2 border-t border-[var(--border-subtle)] bg-[var(--bg-muted-card)] flex items-center justify-between gap-2 text-xs">
+                <Link
+                  href={`/brands/${art.brandSlug}`}
+                  className="font-bold text-[var(--text-primary)] bg-[var(--bg-subtle)] hover:opacity-85 px-2.5 py-1 rounded-md transition-opacity"
+                >
+                  {art.brand}
+                </Link>
+                <Link
+                  href={`/reviews/${art.slug}`}
+                  className="font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
+                >
+                  {art.review ? "Read Full Verdict" : "Read Full Story"}
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </footer>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

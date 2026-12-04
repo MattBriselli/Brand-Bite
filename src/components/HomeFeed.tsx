@@ -69,6 +69,7 @@ import {
   type GoogleUserSession,
   clearGoogleSession,
   readGoogleSession,
+  signInWithGoogleEmailOnly,
 } from "@/lib/google-auth";
 import {
   fetchCommentCounts,
@@ -813,19 +814,24 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, allUnifiedItems]);
 
-  const handleToggleUpvote = async (itemId: string, fallbackItem?: UnifiedCardItem) => {
+  const handleToggleUpvote = async (itemId: string, _fallbackItem?: UnifiedCardItem) => {
+    void _fallbackItem;
     const normalizedId = itemId.toLowerCase();
-    if (!googleUser) {
-      if (fallbackItem) {
-        openArticleModal(fallbackItem);
-      }
-      return;
-    }
     if (upvotingIds.has(normalizedId)) return;
+
+    let activeSession = googleUser;
+    if (!activeSession) {
+      const res = await signInWithGoogleEmailOnly({
+        actionLabel: "upvote posts",
+      });
+      if (!res.ok) return;
+      activeSession = res.session;
+      setGoogleUser(res.session);
+    }
 
     setUpvotingIds((prev) => new Set(prev).add(normalizedId));
     try {
-      const result = await toggleUpvote(normalizedId, googleUser.idToken);
+      const result = await toggleUpvote(normalizedId, activeSession.idToken);
       if (!result.ok) {
         if (result.status === 401) {
           clearGoogleSession();

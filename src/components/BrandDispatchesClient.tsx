@@ -19,6 +19,7 @@ import {
   AUTH_CHANGED_EVENT,
   clearGoogleSession,
   readGoogleSession,
+  signInWithGoogleEmailOnly,
   type GoogleUserSession,
 } from "@/lib/google-auth";
 import {
@@ -169,17 +170,24 @@ export function BrandDispatchesClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleToggleUpvote = async (itemId: string, fallbackItem?: LiveFeedItem) => {
+  const handleToggleUpvote = async (itemId: string, _fallbackItem?: LiveFeedItem) => {
+    void _fallbackItem;
     const normalizedId = itemId.toLowerCase();
-    if (!googleUser) {
-      if (fallbackItem) openModal(fallbackItem);
-      return;
-    }
     if (upvotingIds.has(normalizedId)) return;
+
+    let activeSession = googleUser;
+    if (!activeSession) {
+      const res = await signInWithGoogleEmailOnly({
+        actionLabel: "upvote posts",
+      });
+      if (!res.ok) return;
+      activeSession = res.session;
+      setGoogleUser(res.session);
+    }
 
     setUpvotingIds((prev) => new Set(prev).add(normalizedId));
     try {
-      const result = await toggleUpvote(normalizedId, googleUser.idToken);
+      const result = await toggleUpvote(normalizedId, activeSession.idToken);
       if (!result.ok) {
         if (result.status === 401) {
           clearGoogleSession();

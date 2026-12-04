@@ -187,7 +187,9 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
     if (upvoting) return;
     let activeSession = googleUser;
     if (!activeSession) {
-      const res = await signInWithGoogleEmailOnly();
+      const res = await signInWithGoogleEmailOnly({
+        actionLabel: "upvote this article",
+      });
       if (!res.ok) return;
       activeSession = res.session;
       setGoogleUser(res.session);

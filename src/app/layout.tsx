@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { AnalyticsProvider } from "@/components/AnalyticsProvider";
 import { ScrollPositionRestorer } from "@/components/ScrollPositionRestorer";
 import { CopyToastHost } from "@/components/CopyToastHost";
+import { PseudonymAuthModalHost } from "@/components/PseudonymAuthModalHost";
 import { ADSENSE_CLIENT_ID } from "@/data/monetization";
 
 export const viewport: Viewport = {
@@ -166,6 +167,7 @@ export default function RootLayout({
         <main className="relative z-10 flex-1">{children}</main>
         <SiteFooter />
         <CopyToastHost />
+        <PseudonymAuthModalHost />
       </body>
     </html>
   );

@@ -119,9 +119,13 @@ export function ArticleComments({ articleSlug, compact = false }: ArticleComment
     setSigningIn(true);
     setErrorMsg(null);
     try {
-      const result = await signInWithGoogleEmailOnly();
+      const result = await signInWithGoogleEmailOnly({
+        actionLabel: "post comments & like replies",
+      });
       if (!result.ok) {
-        setErrorMsg(result.error);
+        if (!result.cancelled) {
+          setErrorMsg(result.error);
+        }
         return;
       }
       setUser(result.session);
@@ -237,11 +241,18 @@ export function ArticleComments({ articleSlug, compact = false }: ArticleComment
   };
 
   const handleToggleLike = async (comment: ArticleComment) => {
-    if (!user) {
-      setLikeAuthHintId(comment.id);
-      return;
-    }
     if (likingIds.has(comment.id)) return;
+
+    let activeUser = user;
+    if (!activeUser) {
+      setLikeAuthHintId(null);
+      const authRes = await signInWithGoogleEmailOnly({
+        actionLabel: "like comments",
+      });
+      if (!authRes.ok) return;
+      activeUser = authRes.session;
+      setUser(authRes.session);
+    }
 
     const wasLiked = Boolean(comment.likedByMe);
     const prevCount = Number(comment.likeCount || 0);
@@ -265,7 +276,7 @@ export function ArticleComments({ articleSlug, compact = false }: ArticleComment
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${user.idToken}`,
+          Authorization: `Bearer ${activeUser.idToken}`,
         },
         body: JSON.stringify({ commentId: comment.id }),
       });
