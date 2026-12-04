@@ -1,0 +1,246 @@
+import type { Article, BrandInfo } from "@/data/articles";
+import type { LiveFeedItem } from "@/data/live-feed-types";
+import type { WeeklySpecial } from "@/data/weekly-specials";
+
+const MONTH_ABBR = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+const BOILERPLATE_PREFIX_RE =
+  /^(?:this story was originally published on [^.]+\.\s*)?(?:to receive daily news and insights,\s*subscribe to [^.]+\.\s*)?/i;
+
+export function formatMonthYear(dateInput?: string | number | Date | null): string {
+  const parsed =
+    dateInput instanceof Date
+      ? dateInput
+      : dateInput
+      ? new Date(dateInput)
+      : new Date();
+  const d = Number.isFinite(parsed.getTime()) ? parsed : new Date();
+  return `${MONTH_ABBR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+export function clampAtWord(text: string, maxLen: number, ellipsis = false): string {
+  const cleaned = String(text || "").replace(/\s+/g, " ").trim();
+  if (cleaned.length <= maxLen) return cleaned;
+  const budget = ellipsis ? Math.max(10, maxLen - 1) : maxLen;
+  const slice = cleaned.slice(0, budget);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace >= Math.floor(budget * 0.6) ? slice.slice(0, lastSpace) : slice;
+  const trimmed = cut.replace(/[\s,;:–—-]+$/g, "").trim();
+  return ellipsis ? `${trimmed}…` : trimmed;
+}
+
+export function sanitizeMetaText(raw: string): string {
+  return String(raw || "")
+    .replace(BOILERPLATE_PREFIX_RE, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Builds a clean, non-truncated SERP `<title>` for an article:
+ * - Preserves rating badge for real first-hand taste-test reviews (`8.5/10 Review`)
+ * - Drops robotic `(News)` / `(Limited-Time Offer)` / `(Deal)` suffixes
+ * - Prefers explicit concise `seoTitle` when present
+ */
+export function buildArticleSeoTitle(article: Article): string {
+  const base = (article.seoTitle || article.title || "").replace(/\s+/g, " ").trim();
+  if (article.review) {
+    const score = `${article.review.rating.toFixed(1)}/10`;
+    const suffix = ` (${score} Review) | BrandBite`;
+    const maxBase = Math.max(28, 65 - suffix.length);
+    return `${clampAtWord(base, maxBase)}${suffix}`;
+  }
+
+  const brandSuffix = " | BrandBite";
+  if (base.length + brandSuffix.length <= 66) {
+    return `${base}${brandSuffix}`;
+  }
+  if (base.length <= 65) {
+    return base;
+  }
+  return `${clampAtWord(base, 54)}${brandSuffix}`;
+}
+
+/**
+ * Builds a 125–160 character meta description front-loading promo codes,
+ * end dates, or prices when available.
+ */
+export function buildArticleMetaDescription(article: Article): string {
+  const raw = sanitizeMetaText(article.seoDescription || article.excerpt || article.subtitle || "");
+  const code = article.quickFacts?.promoCode || article.dealCode;
+  const endDate = article.quickFacts?.endDate || article.ltoEndDate;
+  const price = article.quickFacts?.price || article.review?.pricePaid;
+
+  const extras: string[] = [];
+  if (code && !raw.toUpperCase().includes(code.toUpperCase())) {
+    extras.push(`Code: ${code}`);
+  }
+  if (price && !raw.includes(price)) {
+    extras.push(`Price: ${price}`);
+  }
+  if (endDate && !raw.toLowerCase().includes(endDate.toLowerCase())) {
+    extras.push(`Ends ${endDate}`);
+  }
+
+  if (extras.length > 0 && raw.length < 130) {
+    const joined = `${raw.replace(/[.!?]+$/, "")}. ${extras.join(" • ")}.`;
+    return clampAtWord(joined, 160, true);
+  }
+
+  return clampAtWord(raw, 160, true);
+}
+
+function stripLeadingBrand(headline: string, brandName: string): string {
+  const clean = headline.replace(/\s+/g, " ").trim();
+  const escaped = brandName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stripped = clean
+    .replace(new RegExp(`^${escaped}(?:['’]s)?\\s*[:\\-–—]?\\s*`, "i"), "")
+    .replace(/^(?:spotted|new|just dropped|breaking)\s*[:\\-–—]\s*/i, "")
+    .trim();
+  return stripped.length >= 10 ? stripped : clean;
+}
+
+/**
+ * Builds a dynamic, fresh SERP `<title>` and `<meta name="description">` for a brand hub page
+ * using its latest live dispatches, original articles, and active weekly specials.
+ */
+export function buildBrandSeoMetadata({
+  brand,
+  wireItems,
+  brandReviews,
+  activeSpecial,
+  fallbackSyncDate,
+}: {
+  brand: BrandInfo;
+  wireItems: LiveFeedItem[];
+  brandReviews: Article[];
+  activeSpecial?: WeeklySpecial;
+  fallbackSyncDate?: string;
+}): { title: string; description: string; latestIso: string | null } {
+  const latestItem = wireItems[0];
+  const latestReview =
+    brandReviews.find((art) => art.brandSlug === brand.slug) || brandReviews[0];
+
+  const wireTs = latestItem ? Date.parse(latestItem.publishedAt) : NaN;
+  const reviewTs = latestReview
+    ? Date.parse(latestReview.publishedTimestamp || latestReview.publishedAt)
+    : NaN;
+  const newestTs = Math.max(
+    Number.isFinite(wireTs) ? wireTs : 0,
+    Number.isFinite(reviewTs) ? reviewTs : 0
+  );
+  const latestIso = newestTs > 0 ? new Date(newestTs).toISOString() : null;
+  const monthYear = formatMonthYear(newestTs > 0 ? newestTs : fallbackSyncDate);
+
+  const totalCount = wireItems.length + brandReviews.length;
+
+  // Dynamic title: prefer active weekly special or fresh month/year + highlight
+  let title = `${brand.name} New Menu Items & Deals (${monthYear}) | BrandBite`;
+  if (activeSpecial) {
+    const candidate = `${brand.name} Menu & Specials (${monthYear}): ${clampAtWord(
+      activeSpecial.headline,
+      28
+    )} | BrandBite`;
+    title =
+      candidate.length <= 68
+        ? candidate
+        : `${brand.name} Weekly Specials & New Drops (${monthYear}) | BrandBite`;
+  } else if (latestReview || latestItem) {
+    const topHeadline = stripLeadingBrand(
+      latestReview?.seoTitle || latestReview?.title || latestItem?.title || "",
+      brand.name
+    );
+    const shortHook = clampAtWord(topHeadline, 28);
+    const candidate = `${brand.name} New Menu (${monthYear}): ${shortHook} | BrandBite`;
+    if (shortHook.length >= 12 && candidate.length <= 68) {
+      title = candidate;
+    }
+  }
+
+  // Dynamic description: surface concrete latest items, flavors, promo codes, and count
+  const highlights: string[] = [];
+  if (activeSpecial?.flavors?.length) {
+    highlights.push(activeSpecial.flavors.slice(0, 2).join(", "));
+  } else if (activeSpecial?.headline) {
+    highlights.push(activeSpecial.headline);
+  }
+  if (latestReview) {
+    highlights.push(clampAtWord(latestReview.seoTitle || latestReview.title, 58));
+  }
+  for (const item of wireItems.slice(0, 2)) {
+    const clean = clampAtWord(stripLeadingBrand(item.title, brand.name), 54);
+    if (clean && !highlights.some((h) => h.toLowerCase().includes(clean.toLowerCase().slice(0, 18)))) {
+      highlights.push(clean);
+    }
+    if (highlights.length >= 2) break;
+  }
+
+  let description: string;
+  if (highlights.length > 0) {
+    const countPart =
+      totalCount > 1 ? ` Plus ${totalCount} live ${brand.name} drops, deals & dates.` : ` Live ${brand.name} menu drops, deals & dates on BrandBite.`;
+    description = clampAtWord(
+      `${monthYear} ${brand.name} updates: ${highlights.slice(0, 2).join("; ")}.${countPart}`,
+      160,
+      true
+    );
+  } else {
+    description = clampAtWord(
+      `${brand.name} menu drops, limited-time items, and deals tracked live on BrandBite. ${brand.description}`,
+      160,
+      true
+    );
+  }
+
+  return { title, description, latestIso };
+}
+
+/**
+ * Builds dynamic, search-intent-matched metadata for `/specials` from the active rotating lineup.
+ */
+export function buildSpecialsSeoMetadata(
+  activeSpecials: WeeklySpecial[],
+  lastSyncedAt?: string
+): { title: string; description: string } {
+  const monthYear = formatMonthYear(lastSyncedAt);
+  const topBrands = activeSpecials.slice(0, 3).map((s) => s.brand);
+  const brandLead =
+    topBrands.length >= 3
+      ? `${topBrands[0]}, ${topBrands[1]} & ${topBrands[2]}`
+      : topBrands.join(" & ") || "Crumbl, Trader Joe's & PopUp Bagels";
+
+  const candidateTitle = `${brandLead} Specials (${monthYear}) | BrandBite`;
+  const title =
+    candidateTitle.length <= 70
+      ? candidateTitle
+      : `${topBrands.slice(0, 2).join(" & ")} Weekly Specials (${monthYear}) | BrandBite`;
+
+  const flavorSnippets = activeSpecials
+    .slice(0, 4)
+    .map((s) => {
+      const highlight = s.flavors?.[0] || s.headline;
+      return `${s.brand} (${clampAtWord(highlight, 28)})`;
+    })
+    .join(", ");
+
+  const description = clampAtWord(
+    `Live ${monthYear} weekly menus & drops: ${flavorSnippets} — updated live with flavors, end dates, and direct menu links on BrandBite.`,
+    160,
+    true
+  );
+
+  return { title, description };
+}

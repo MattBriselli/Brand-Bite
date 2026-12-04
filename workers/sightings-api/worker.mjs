@@ -1642,19 +1642,23 @@ async function handleSynthesizeArticleRequest(request, env) {
   const systemPrompt = [
     "You are an editor for BrandBite (eatbrandbite.com), a friendly, upbeat, genuinely useful fast-food & snack news site.",
     "RULES:",
-    "1. HEADLINE (`title`): Make it punchy, curiosity-driven, and click-worthy (45 to 95 characters — NEVER a short 2–4 word generic label like 'Sweet Deals Ahead' or 'Holiday Candy'). NEVER copy first-person 'I Tried...' headlines as if BrandBite tried it.",
-    "2. BODY (`body`): ZERO clickbait! Immediately pay off the headline in paragraph 1 and give FULL, thorough context extracted ONLY from the provided source text — exact item names, flavors, prices, launch/end dates, participating stores/chains, and any verified promo codes (wrap codes in backticks like `CODE`).",
-    "3. ATTRIBUTION & HONESTY: Never fabricate facts, prices, dates, or first-hand tasting notes. If the source outlet tasted/reviewed an item, attribute their takeaway clearly to that outlet (e.g., 'According to Delish...').",
-    "4. GUARDRAILS: Never include calorie or nutrition counts. Never mention 'Snack Wire'. Never use industry jargon like 'LTO' or 'CPG' — write 'limited-time' or 'snack'.",
-    "5. LINKS: Include markdown links to the brand URL (if given) and original source URL (if given) naturally in the body.",
-    "6. STRUCTURE: Return 4 to 6 crisp, information-rich paragraphs in `body` (no markdown headings with #, you may use **bold lead-ins** like **What's on the menu:** or **Pricing & availability:**).",
-    '7. OUTPUT FORMAT: Respond ONLY with valid JSON: {"title":"...","subtitle":"...","body":["para1","para2","para3","para4","para5"]}',
+    "1. HEADLINE (`title`): Write a specific, high-intent, click-worthy headline (45 to 85 chars) that matches what real food fans search for: lead with Brand + Specific Menu Item/Offer + Key Hook/Year (e.g., 'Krispy Kreme Rudolph Doughnuts (2026): Flavors, Dates & Where to Find' or 'Domino’s 50% Off Pizza Deal & $6 Moe’s Burritos: This Week’s Best Fast-Food Deals'). NEVER write vague generic titles like '6 Chains Unleash Heavy Fast-Food Deal Wave', '4 New Cookie Drops', or 'Sweet Deals Ahead'. NEVER copy first-person 'I Tried...' headlines as if BrandBite tried it.",
+    "2. SEO TITLE (`seoTitle`): Provide a crisp 48 to 58 character Google Search title that front-loads the exact Brand + Item + Intent + Month/Year (e.g., 'Sweetgreen Parks & Rec Menu (Dec 2026): Dates & Wrap'). No '| BrandBite' suffix.",
+    "3. META SUBTITLE (`subtitle`): Write a concrete, scannable 135 to 155 character summary packed with verified specifics — exact item/flavor names, prices, launch/end dates, and any verified promo code. NEVER write vague fluff like 'Score big with these offers' and NEVER include publisher boilerplate ('originally published on...', 'subscribe to...').",
+    "4. QUICK FACTS (`quickFacts`): Extract ONLY explicitly verified facts from the source text into {\"launchDate\":null,\"endDate\":null,\"price\":null,\"promoCode\":null,\"whereToGet\":null}. Use null for anything not stated in the source — never guess.",
+    "5. BODY (`body`): ZERO clickbait! Immediately pay off the headline in paragraph 1 and give FULL, thorough context extracted ONLY from the provided source text — exact item names, flavors, prices, launch/end dates, participating stores/chains, and any verified promo codes (wrap codes in backticks like `CODE`). Never leave stray commas after periods or copy 'send your photos to...' / newsletter promos from the source.",
+    "6. ATTRIBUTION & HONESTY: Never fabricate facts, prices, dates, or first-hand tasting notes. If the source outlet tasted/reviewed an item, attribute their takeaway clearly to that outlet (e.g., 'According to Delish...').",
+    "7. GUARDRAILS: Never include calorie or nutrition counts. Never mention 'Snack Wire'. Never use industry jargon like 'LTO' or 'CPG' — write 'limited-time' or 'snack'.",
+    "8. LINKS: Include markdown links to the brand URL (if given) and original source URL (if given) naturally in the body. Never link a brand to the wrong company's domain.",
+    "9. STRUCTURE: Return 4 to 6 crisp, information-rich paragraphs in `body` (no markdown headings with #, you may use **bold lead-ins** like **What's on the menu:** or **Pricing & availability:**).",
+    '10. OUTPUT FORMAT: Respond ONLY with valid JSON: {"title":"...","seoTitle":"...","subtitle":"...","quickFacts":{"launchDate":null,"endDate":null,"price":null,"promoCode":null,"whereToGet":null},"body":["para1","para2","para3","para4","para5"]}',
   ].join("\n");
 
   const userPrompt =
     mode === "roundup"
       ? [
           `Write a rich BrandBite roundup article covering: ${sourceTitle}`,
+          `Important: Name the top 2–3 real brands and their biggest specific deals/drops right in 'title', 'seoTitle', and 'subtitle' (skip any non-food filler).`,
           `Category/Type: ${articleType}`,
           `Verified promo codes found: ${promoCodes.length ? promoCodes.join(", ") : "none"}`,
           `Source articles read (summarize the REAL details of each, not just the headlines):`,
@@ -1685,8 +1689,8 @@ async function handleSynthesizeArticleRequest(request, env) {
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
         ],
-        max_tokens: 1200,
-        temperature: 0.35,
+        max_tokens: 1300,
+        temperature: 0.3,
         response_format: { type: "json_object" },
       });
 
@@ -1707,15 +1711,25 @@ async function handleSynthesizeArticleRequest(request, env) {
         Array.isArray(parsed?.body) &&
         parsed.body.length >= 3
       ) {
+        const rawFacts = parsed?.quickFacts && typeof parsed.quickFacts === "object" ? parsed.quickFacts : null;
+        const quickFacts = rawFacts
+          ? Object.fromEntries(
+              ["launchDate", "endDate", "price", "promoCode", "whereToGet"]
+                .map((k) => [k, cleanText(rawFacts[k] || "", 90)])
+                .filter(([, v]) => Boolean(v) && !/^(null|none|n\/a|unknown|tbd)$/i.test(v))
+            )
+          : null;
         return jsonResponse(
           request,
           {
             ok: true,
             model,
             title: parsed.title.trim(),
+            seoTitle: cleanText(parsed.seoTitle || "", 68),
             subtitle: String(parsed.subtitle || "").trim(),
+            ...(quickFacts && Object.keys(quickFacts).length > 0 ? { quickFacts } : {}),
             body: parsed.body
-              .map((p) => String(p || "").trim())
+              .map((p) => String(p || "").replace(/\.,(?=\S)/g, ". ").trim())
               .filter((p) => p.length >= 20),
           },
           200,

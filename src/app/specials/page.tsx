@@ -3,46 +3,57 @@ import type { Metadata } from "next";
 import { SpecialsOnNow, type SpecialBrandDispatch } from "@/components/SpecialsOnNow";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
+import { buildSpecialsSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Specials On Now — Weekly Rotating Cookies, Bagels & Ice Cream | BrandBite",
-  description:
-    "Track weekly rotating menus from Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Dirty Dough, Salt & Straw, Jeni's, and Krispy Kreme — vote I Tried It or Want to Try and join the discussion.",
-  alternates: {
-    canonical: "/specials",
-  },
-  openGraph: {
-    title: "Specials On Now — Weekly Rotating Cookies, Bagels & Ice Cream | BrandBite",
-    description:
-      "Glanceable tracker for weekly rotating menus from Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, and more.",
-    url: "https://eatbrandbite.com/specials",
-    siteName: "BrandBite",
-    type: "website",
-    images: [
-      {
-        url: "/brandbite-avatar.png",
-        width: 1024,
-        height: 1024,
-        alt: "BrandBite Specials On Now",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Specials On Now — Weekly Rotating Drops | BrandBite",
-    description:
-      "Weekly cookie drops, rotating bagel schmears, and seasonal scoops on menus right now.",
-    images: ["/brandbite-avatar.png"],
-  },
-};
-
-export default function SpecialsPage() {
+function getActiveSpecials() {
   const nowMs = Date.now();
-  const activeSpecials = WEEKLY_SPECIALS.filter((s) => {
+  return WEEKLY_SPECIALS.filter((s) => {
     if (!s.expiresAt) return true;
     const exp = Date.parse(s.expiresAt);
     return !Number.isFinite(exp) || exp >= nowMs;
   });
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const activeSpecials = getActiveSpecials();
+  const { title, description } = buildSpecialsSeoMetadata(
+    activeSpecials,
+    INITIAL_LIVE_FEED.lastSyncedAt
+  );
+  const heroImage =
+    activeSpecials.find((s) => Boolean(s.image))?.image || "/brandbite-avatar.png";
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: "/specials",
+    },
+    openGraph: {
+      title,
+      description,
+      url: "https://eatbrandbite.com/specials",
+      siteName: "BrandBite",
+      type: "website",
+      images: [
+        {
+          url: heroImage,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [heroImage],
+    },
+  };
+}
+
+export default function SpecialsPage() {
+  const nowMs = Date.now();
+  const activeSpecials = getActiveSpecials();
 
   // Precompute only the fresh (< 7 day) latest headline for brands in WEEKLY_SPECIALS
   const specialSlugs = new Set(activeSpecials.map((s) => s.brandSlug));

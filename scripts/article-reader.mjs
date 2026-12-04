@@ -15,7 +15,10 @@ const NON_FOOD_RE =
   /\b(crossbody bag|handbag|tote bag|leggings|jacket|sweater|sneakers|shoes|furniture|mattress|luggage|vacuum|air fryer recall|gift card fraud|scam|lawsuit|earnings|quarterly|stock|shares|ceo|bankruptcy|layoffs|store closures?)\b/i;
 
 const BOILERPLATE_PARA_RE =
-  /^(subscribe|sign up|follow us|read more|related:|advertisement|copyright|all rights reserved|disclosure:|affiliate|this post may contain|we may earn|click here|photo:|image:|credit:|source:|share this|leave a comment|more from|also read|get the latest|newsletter)/i;
+  /^(subscribe|sign up|follow us|read more|related:|advertisement|copyright|all rights reserved|disclosure:|affiliate|this post may contain|we may earn|click here|photo:|image:|credit:|source:|share this|leave a comment|more from|also read|get the latest|newsletter|this story was originally published|to receive daily news|if you(?:'ve| have) spotted something new)/i;
+
+const SOURCE_REPRINT_PREFIX_RE =
+  /^(?:this story was originally published on [^.]+\.\s*)?(?:to receive daily news and insights,\s*subscribe to [^.]+\.\s*)?/i;
 
 const PROMO_CODE_RE =
   /\b(?:promo|discount|coupon|offer)?\s*code\s*[:\s"“'`]*([A-Z0-9]{4,18})\b/gi;
@@ -127,7 +130,10 @@ function extractMetaDescription(html) {
   for (const re of patterns) {
     const m = html.match(re);
     if (m?.[1]) {
-      const cleaned = decodeHtmlEntities(m[1]).replace(/\s+/g, " ").trim();
+      const cleaned = decodeHtmlEntities(m[1])
+        .replace(SOURCE_REPRINT_PREFIX_RE, "")
+        .replace(/\s+/g, " ")
+        .trim();
       if (cleaned.length >= 30) return cleaned;
     }
   }
@@ -289,10 +295,21 @@ export async function synthesizeRichArticle({
         Array.isArray(data.body) &&
         data.body.length >= 3
       ) {
+        const cleanSubtitle = String(data.subtitle || "")
+          .replace(SOURCE_REPRINT_PREFIX_RE, "")
+          .replace(/\s+/g, " ")
+          .trim();
         return {
           title: data.title.trim(),
-          subtitle: String(data.subtitle || "").trim(),
-          body: data.body.map((p) => String(p).trim()).filter(Boolean),
+          seoTitle: String(data.seoTitle || "").trim() || undefined,
+          subtitle: cleanSubtitle,
+          quickFacts:
+            data.quickFacts && typeof data.quickFacts === "object" && Object.keys(data.quickFacts).length > 0
+              ? data.quickFacts
+              : undefined,
+          body: data.body
+            .map((p) => String(p).replace(/\.,(?=\S)/g, ". ").trim())
+            .filter(Boolean),
           synthesizedByAi: true,
         };
       }

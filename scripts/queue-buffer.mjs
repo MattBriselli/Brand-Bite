@@ -93,6 +93,52 @@ async function loadBrandDomains() {
   return map;
 }
 
+function cleanEditorialMeta(text = "") {
+  return String(text || "")
+    .replace(
+      /^(?:this story was originally published on [^.]+\.\s*)?(?:to receive daily news and insights,\s*subscribe to [^.]+\.\s*)?/i,
+      ""
+    )
+    .replace(/\.,(?=\S)/g, ". ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function clampMetaAtWord(text = "", maxLen = 158) {
+  const clean = cleanEditorialMeta(text);
+  if (clean.length <= maxLen) return clean;
+  const slice = clean.slice(0, maxLen - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[\s,;:–—-]+$/g, "").trim()}…`;
+}
+
+function ensureRichMetaDescription(candidate, { brand, body = [], promoCodes = [], quickFacts = null }) {
+  let desc = cleanEditorialMeta(candidate);
+  if (desc.length < 110 && Array.isArray(body) && body.length > 0) {
+    const firstPlain = String(body[0] || "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (firstPlain.length >= 80) {
+      desc = firstPlain;
+    }
+  }
+  const code = quickFacts?.promoCode || promoCodes[0];
+  if (code && !desc.toUpperCase().includes(String(code).toUpperCase()) && desc.length < 130) {
+    desc = `${desc.replace(/[.!?]+$/, "")}. Verified code: ${code}.`;
+  }
+  if (quickFacts?.endDate && !desc.toLowerCase().includes(quickFacts.endDate.toLowerCase()) && desc.length < 135) {
+    desc = `${desc.replace(/[.!?]+$/, "")}. Ends ${quickFacts.endDate}.`;
+  }
+  if (desc.length < 70 && brand) {
+    desc = `${brand} update: ${desc} Full menu details, prices, dates, and where to find it on BrandBite.`;
+  }
+  return clampMetaAtWord(desc, 158);
+}
+
 async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
   const cleanBrand =
     item.brand && !/wire|desk/i.test(item.brand)
@@ -117,11 +163,13 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) 
   }
 
   let finalTitle = cleanTitle;
+  let seoTitle;
+  let quickFacts;
   let finalSubtitle =
-    extracted?.metaDescription ||
+    cleanEditorialMeta(extracted?.metaDescription) ||
     (rawSourceExcerpt && rawSourceExcerpt.length >= 24 && !/^reported by/i.test(rawSourceExcerpt)
-      ? rawSourceExcerpt
-      : `Everything to know about ${cleanBrand}'s latest ${articleType.toLowerCase()} — including what's included, pricing, and where to find it.`);
+      ? cleanEditorialMeta(rawSourceExcerpt)
+      : `Everything to know about ${cleanBrand}'s latest ${articleType.toLowerCase()} — including what's included, pricing, dates, and where to find it.`);
   let body = null;
 
   const synthesized = await synthesizeRichArticle({
@@ -138,7 +186,9 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) 
 
   if (synthesized) {
     finalTitle = synthesized.title;
-    if (synthesized.subtitle) finalSubtitle = synthesized.subtitle;
+    if (synthesized.seoTitle) seoTitle = synthesized.seoTitle;
+    if (synthesized.subtitle) finalSubtitle = cleanEditorialMeta(synthesized.subtitle);
+    if (synthesized.quickFacts) quickFacts = synthesized.quickFacts;
     body = synthesized.body;
     console.log(`✨ Synthesized full-context article: "${finalTitle}" (${body.length} paragraphs)`);
   } else {
@@ -152,6 +202,14 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) 
       extracted,
     });
   }
+
+  const verifiedCode = quickFacts?.promoCode || extracted?.promoCodes?.[0];
+  finalSubtitle = ensureRichMetaDescription(finalSubtitle, {
+    brand: cleanBrand,
+    body,
+    promoCodes: extracted?.promoCodes || [],
+    quickFacts,
+  });
 
   const titleHasBrand =
     cleanBrand !== "Menu Drop" &&
@@ -176,6 +234,7 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) 
     id: `orig-${slug}`,
     slug,
     title: finalTitle,
+    ...(seoTitle ? { seoTitle } : {}),
     subtitle: finalSubtitle,
     type: articleType,
     brand: cleanBrand,
@@ -189,6 +248,9 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) 
     imageAlt: `${cleanBrand}: ${finalTitle}`,
     excerpt: finalSubtitle,
     tags,
+    ...(verifiedCode ? { dealCode: verifiedCode } : {}),
+    ...(quickFacts?.endDate ? { ltoEndDate: quickFacts.endDate } : {}),
+    ...(quickFacts ? { quickFacts } : {}),
     ...(item.isCrossover
       ? {
           isCrossover: true,
@@ -246,12 +308,21 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
   });
 
   let body = null;
+  let seoTitle;
+  let quickFacts;
+  const topBrandNames = roundupSources
+    .map((s) => s.brand)
+    .filter((b) => b && !/featured drop|wire|desk/i.test(b))
+    .slice(0, 3);
+  if (topBrandNames.length >= 2) {
+    title = `${topBrandNames.join(", ")} Fast-Food ${articleType === "Deal" ? "Deals" : "Drops"} (${formatEtDateDisplay(todayEt)})`;
+  }
   const synthesized = await synthesizeRichArticle({
     mode: "roundup",
     brand: trend.label,
     brandUrl: "",
     articleType,
-    sourceTitle: `${trend.label} — ${formatEtDateDisplay(todayEt)}`,
+    sourceTitle: `${title} — ${trend.label}`,
     sourceName: "Multiple sources",
     sourceUrl: "",
     extractedText: "",
@@ -261,7 +332,9 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
 
   if (synthesized) {
     title = synthesized.title;
-    if (synthesized.subtitle) subtitle = synthesized.subtitle;
+    if (synthesized.seoTitle) seoTitle = synthesized.seoTitle;
+    if (synthesized.subtitle) subtitle = cleanEditorialMeta(synthesized.subtitle);
+    if (synthesized.quickFacts) quickFacts = synthesized.quickFacts;
     body = synthesized.body;
     console.log(`✨ Synthesized full-context roundup: "${title}" (${body.length} paragraphs)`);
   } else {
@@ -292,10 +365,19 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     );
   }
 
+  const verifiedCode = quickFacts?.promoCode || allPromoCodes[0];
+  subtitle = ensureRichMetaDescription(subtitle, {
+    brand: topBrandNames.join(", ") || trend.label,
+    body,
+    promoCodes: allPromoCodes,
+    quickFacts,
+  });
+
   return {
     id: `orig-${slug}`,
     slug,
     title,
+    ...(seoTitle ? { seoTitle } : {}),
     subtitle,
     type: articleType,
     brand: trend.label,
@@ -308,6 +390,9 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     image: imageUrl && imageUrl !== DEFAULT_IMAGE_URL ? imageUrl : null,
     imageAlt: title,
     excerpt: subtitle,
+    ...(verifiedCode ? { dealCode: verifiedCode } : {}),
+    ...(quickFacts?.endDate ? { ltoEndDate: quickFacts.endDate } : {}),
+    ...(quickFacts ? { quickFacts } : {}),
     tags: Array.from(
       new Set([
         trend.trendKey,

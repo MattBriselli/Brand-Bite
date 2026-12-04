@@ -15,16 +15,27 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eatbrandbite.com"),
-  title: "BrandBite | Fast Food Menu Drops, Weekly Specials, Polls & Snack Feed",
+  title: "BrandBite — New Fast Food Menu Drops, Deals & Weekly Specials",
   description:
-    "Live fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw), Brand Crossovers, Weekly Polls, verified promo codes, and full-context snack guides across 168 chains and brands.",
+    "Live fast-food menu drops, verified promo codes, weekly Crumbl, Trader Joe's & PopUp Bagels specials, brand crossovers, and new grocery snacks across 168 brands.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "BrandBite | Fast Food Menu Drops, Weekly Specials, Polls & Snack Feed",
+    title: "BrandBite — New Fast Food Menu Drops, Deals & Weekly Specials",
     description:
-      "Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and packaged snack drops.",
+      "Live fast-food menu drops, verified promo codes, weekly rotating specials, brand crossovers, and new grocery snacks.",
     url: "https://eatbrandbite.com",
     siteName: "BrandBite",
     type: "website",
@@ -39,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BrandBite | Fast Food Menu Drops, Weekly Specials, Polls & Snack Feed",
+    title: "BrandBite — New Fast Food Menu Drops, Deals & Weekly Specials",
     description:
-      "Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and packaged snack drops.",
+      "Live fast-food menu drops, verified promo codes, weekly rotating specials, brand crossovers, and new grocery snacks.",
     images: ["/brandbite-avatar.png"],
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION

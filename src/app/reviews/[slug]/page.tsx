@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Clock } from "lucide-react";
 import { ARTICLES } from "@/data/articles";
 import { ReviewArticleView } from "@/components/ReviewArticleView";
+import { buildArticleMetaDescription, buildArticleSeoTitle } from "@/lib/seo";
 
 interface ReviewDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -34,36 +35,34 @@ export async function generateMetadata({
   }
 
   const previewImage = article.image || "/brandbite-avatar.png";
-  const badgeLabel = article.review
-    ? `${article.review.rating.toFixed(1)}/10`
-    : article.type;
+  const seoTitle = buildArticleSeoTitle(article);
+  const seoDescription = buildArticleMetaDescription(article);
+  const publishedTime = article.publishedTimestamp || `${article.publishedAt}T12:00:00.000Z`;
 
   return {
-    title: `${article.title} (${badgeLabel}) | BrandBite`,
-    description: article.excerpt,
+    title: seoTitle,
+    description: seoDescription,
     alternates: {
       canonical: `/reviews/${article.slug}`,
     },
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      title: article.seoTitle || article.title,
+      description: seoDescription,
       url: `https://eatbrandbite.com/reviews/${article.slug}`,
       siteName: "BrandBite",
       type: "article",
-      publishedTime: `${article.publishedAt}T12:00:00.000Z`,
+      publishedTime,
       images: [
         {
           url: previewImage,
-          width: 1080,
-          height: 1080,
           alt: article.imageAlt || article.title,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
-      description: article.excerpt,
+      title: article.seoTitle || article.title,
+      description: seoDescription,
       images: [previewImage],
     },
   };

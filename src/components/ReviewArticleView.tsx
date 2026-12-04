@@ -6,15 +6,18 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  Calendar,
   CheckCircle2,
   Flame,
   MapPin,
   Receipt,
   Sparkles,
   Star,
+  Tag,
   XCircle,
 } from "lucide-react";
 import type { Article } from "@/data/articles";
+import { buildArticleMetaDescription } from "@/lib/seo";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import { trackReviewRead } from "@/lib/analytics";
 import { ArticleComments } from "@/components/ArticleComments";
@@ -171,6 +174,24 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
     : "https://eatbrandbite.com/brandbite-avatar.png";
 
   const canonicalUrl = `https://eatbrandbite.com/reviews/${article.slug}`;
+  const publishedIso = article.publishedTimestamp || `${article.publishedAt}T12:00:00Z`;
+  const cleanDescription = buildArticleMetaDescription(article);
+
+  const quickFacts = {
+    launchDate: article.quickFacts?.launchDate,
+    endDate: article.quickFacts?.endDate || article.ltoEndDate,
+    price: article.quickFacts?.price || article.review?.pricePaid,
+    promoCode: article.quickFacts?.promoCode || article.dealCode,
+    whereToGet: article.quickFacts?.whereToGet || article.review?.availability,
+  };
+  const hasQuickFacts = Boolean(
+    !article.review &&
+      (quickFacts.launchDate ||
+        quickFacts.endDate ||
+        quickFacts.price ||
+        quickFacts.promoCode ||
+        quickFacts.whereToGet)
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -180,10 +201,14 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
             "@type": "Review",
             name: article.title,
             headline: article.title,
-            description: article.excerpt,
-            datePublished: article.publishedAt,
+            description: cleanDescription,
+            datePublished: publishedIso,
+            dateModified: publishedIso,
             url: canonicalUrl,
-            image: articleImageUrl,
+            image: {
+              "@type": "ImageObject",
+              url: articleImageUrl,
+            },
             author: {
               "@type": "Person",
               name: article.author || "Matt",
@@ -192,7 +217,10 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
               "@type": "Organization",
               name: "BrandBite",
               url: "https://eatbrandbite.com",
-              logo: "https://eatbrandbite.com/brandbite-avatar.png",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://eatbrandbite.com/brandbite-avatar.png",
+              },
             },
             itemReviewed: {
               "@type": "Product",
@@ -212,12 +240,17 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
         : {
             "@type": "NewsArticle",
             headline: article.title,
-            description: article.excerpt,
-            datePublished: `${article.publishedAt}T12:00:00Z`,
-            dateModified: `${article.publishedAt}T12:00:00Z`,
+            description: cleanDescription,
+            datePublished: publishedIso,
+            dateModified: publishedIso,
             mainEntityOfPage: canonicalUrl,
             url: canonicalUrl,
-            image: [articleImageUrl],
+            image: [
+              {
+                "@type": "ImageObject",
+                url: articleImageUrl,
+              },
+            ],
             articleSection: article.category,
             keywords: article.tags.join(", "),
             isAccessibleForFree: true,
@@ -398,6 +431,79 @@ export function ReviewArticleView({ article }: ReviewArticleViewProps) {
               </p>
             )}
           </header>
+
+          {/* Front-loaded Quick Facts (Price, Dates, Promo Code, Where to Get It) */}
+          {hasQuickFacts && (
+            <section
+              aria-label="Quick Facts"
+              className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-4 sm:p-5 space-y-3"
+            >
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                At a Glance
+              </div>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                {quickFacts.promoCode && (
+                  <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
+                    <Tag className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                        Verified Promo Code
+                      </dt>
+                      <dd className="mt-0.5">
+                        <code className="inline-block rounded-md border border-[var(--accent-brand)]/40 bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-sm font-extrabold tracking-wide text-[var(--accent-brand)]">
+                          {quickFacts.promoCode}
+                        </code>
+                      </dd>
+                    </div>
+                  </div>
+                )}
+                {quickFacts.price && (
+                  <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
+                    <Receipt className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                        Price / Offer
+                      </dt>
+                      <dd className="font-bold text-[var(--text-primary)] mt-0.5">
+                        {quickFacts.price}
+                      </dd>
+                    </div>
+                  </div>
+                )}
+                {(quickFacts.launchDate || quickFacts.endDate) && (
+                  <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
+                    <Calendar className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                        {quickFacts.endDate && !quickFacts.launchDate ? "Ends" : "Dates"}
+                      </dt>
+                      <dd className="font-bold text-[var(--text-primary)] mt-0.5">
+                        {[
+                          quickFacts.launchDate ? `Starts ${quickFacts.launchDate}` : null,
+                          quickFacts.endDate ? `Ends ${quickFacts.endDate}` : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" • ")}
+                      </dd>
+                    </div>
+                  </div>
+                )}
+                {quickFacts.whereToGet && (
+                  <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
+                    <MapPin className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                        Where to Get It
+                      </dt>
+                      <dd className="font-bold text-[var(--text-primary)] mt-0.5">
+                        {quickFacts.whereToGet}
+                      </dd>
+                    </div>
+                  </div>
+                )}
+              </dl>
+            </section>
+          )}
 
           {/* 10-Point Craveability Scorecard (Zero Calorie Counting) */}
           {article.review && (

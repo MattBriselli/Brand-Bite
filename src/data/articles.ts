@@ -22,10 +22,20 @@ export type FoodCategory =
   | "Chips & Crisps"
   | "Frozen & Grocery";
 
+export interface ArticleQuickFacts {
+  launchDate?: string;
+  endDate?: string;
+  price?: string;
+  promoCode?: string;
+  whereToGet?: string;
+}
+
 export interface Article {
   id: string;
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   subtitle: string;
   type: ArticleType;
   brand: string;
@@ -45,6 +55,7 @@ export interface Article {
   crossoverBrandSlugs?: string[];
   ltoEndDate?: string;
   dealCode?: string;
+  quickFacts?: ArticleQuickFacts;
   review?: ReviewSpec;
   body: string[];
 }
@@ -1756,6 +1767,7 @@ export const ARTICLES: Article[] = [
     slug: "cinnamon-toast-crunch-big-squares-snack-pouch-2026",
     title:
       "Cinnamon Toast Crunch Is Tripling the Size of Its Squares — and Ditching the Cereal Box",
+    seoTitle: "Cinnamon Toast Crunch Big Squares (2027): Flavors & Price",
     subtitle:
       "General Mills is turning the cult-favorite cereal into handheld Big Squares in resealable snack pouches, launching in Original and S'mores in January 2027.",
     type: "News",
@@ -1771,7 +1783,12 @@ export const ARTICLES: Article[] = [
     imageAlt:
       "Cinnamon Toast Crunch Big Squares resealable snack pouches in Original and S'mores flavors",
     excerpt:
-      "Dry-handful cereal snackers, your moment has arrived. General Mills is supersizing Cinnamon Toast Crunch to 3x the original size and moving it into resealable snack pouches in two launch flavors.",
+      "Cinnamon Toast Crunch Big Squares launch Jan 2027 in Original and S'mores resealable pouches (~$3.29) at Walmart and Target — 3x the original cereal size.",
+    quickFacts: {
+      launchDate: "January 2027",
+      price: "~$3.29 (5.25 oz pouch)",
+      whereToGet: "Walmart, Target & select convenience stores",
+    },
     tags: [
       "cinnamon-toast-crunch",
       "general-mills",
@@ -1795,6 +1812,7 @@ export const ARTICLES: Article[] = [
     id: "roundup-black-friday-2026-deals",
     slug: "black-friday-2026-fast-food-deals",
     title: "Black Friday 2026 Fast-Food Deals & Promo Codes",
+    seoTitle: "Black Friday 2026 Fast-Food Deals & Promo Codes",
     subtitle:
       "A quick, helpful guide to today's best drive-thru and delivery offers — including free Dunkin' donuts, 7NOW promo codes, Carl's Jr. & Hardee's 'Snack Friday', and $1 Arby's fries.",
     type: "Deal",
@@ -1809,10 +1827,17 @@ export const ARTICLES: Article[] = [
     imageAlt:
       "Overhead spread of a stacked double cheeseburger, crispy chicken tenders, curly fries, glazed holiday donut, and iced coffee",
     excerpt:
-      "Out shopping or taking a break from Thanksgiving leftovers? Here's a quick roundup of the best Black Friday 2026 fast-food deals, rewards perks, and verified promo codes live today.",
+      "Verified Black Friday 2026 fast-food deals: 7NOW free pizza (code BLKFRI), Dunkin' Free Donut Fridays through Dec 11, $1 Arby's fries & more.",
     tags: ["black-friday", "deals", "dunkin", "carls-jr", "burger-king", "arbys", "chipotle"],
     isFeatured: true,
     dealCode: "BLKFRI",
+    ltoEndDate: "Dec 11, 2026 (select offers)",
+    quickFacts: {
+      launchDate: "Nov 27, 2026",
+      endDate: "Through Dec 11 (Dunkin' Fridays)",
+      promoCode: "BLKFRI",
+      whereToGet: "7NOW, Dunkin', Arby's, Carl's Jr. & Burger King apps",
+    },
     body: [
       "Whether you're out running Black Friday errands or just ready for a quick break from Thanksgiving leftovers, a bunch of chains are running great app deals and promo codes through the weekend. Here are the best ones live right now:",
       "1. [7-Eleven / 7NOW Delivery](https://www.7-eleven.com/7now) — Free Large Pizza & $25 Off Cyber Monday (Codes Inside): On Black Friday (Nov 27), get a free large pizza with any $30+ 7NOW delivery order using promo code `BLKFRI` at checkout (participating 7-Eleven, Speedway, and Stripes locations). For Cyber Monday (Nov 30), you can also take $25 off delivery orders of $50+ with code `LOADUP`.",
@@ -1827,6 +1852,7 @@ export const ARTICLES: Article[] = [
     id: "roundup-christmas-2026-drops",
     slug: "2026-holiday-fast-food-and-snack-drops",
     title: "2026 Christmas & Holiday Fast-Food Menu Drops and Snack Aisle Guide",
+    seoTitle: "2026 Christmas Fast-Food Menus & Holiday Snack Drops",
     subtitle:
       "From Krispy Kreme's Rudolph Doughnuts and McDonald's Home Alone Meal to Chick-fil-A's Peppermint Cream Cold Brew and Trader Joe's Holiday Ice Cream Sandwiches — everything festive hitting drive-thrus and shelves right now.",
     type: "Limited-Time Offer",
@@ -1841,7 +1867,12 @@ export const ARTICLES: Article[] = [
     imageAlt:
       "Festive holiday spread of reindeer doughnuts, peppermint cream cold brew, holiday burger box, and seasonal cookies",
     excerpt:
-      "Holiday season has officially taken over fast-food menus and grocery aisles. Here are the biggest Christmas 2026 limited-time drops worth putting on your radar across Krispy Kreme, McDonald's, Burger King, Chick-fil-A, Wendy's, Trader Joe's, and Hershey's.",
+      "2026 Christmas fast-food guide: Krispy Kreme Rudolph Doughnuts, McDonald's Home Alone Meal, BK Peanuts Meal, Chick-fil-A Peppermint Cold Brew & Trader Joe's.",
+    quickFacts: {
+      launchDate: "Late Nov / Dec 2026",
+      endDate: "Limited holiday run (while supplies last)",
+      whereToGet: "Krispy Kreme, McDonald's, Burger King, Chick-fil-A & Trader Joe's",
+    },
     tags: ["christmas", "holiday-2026", "lto", "krispy-kreme", "mcdonalds", "chick-fil-a", "snacks"],
     isFeatured: true,
     body: [

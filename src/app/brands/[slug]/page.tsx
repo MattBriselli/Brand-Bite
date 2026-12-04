@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES, BRANDS } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
+import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
+import { buildBrandSeoMetadata } from "@/lib/seo";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
@@ -36,23 +38,60 @@ export async function generateMetadata({
   if (!brand) {
     return { title: "Brand Not Found | BrandBite" };
   }
-  const latestWireImage = (INITIAL_LIVE_FEED.items || []).find(
+
+  const wireItems = (INITIAL_LIVE_FEED.items || []).filter(
     (item) =>
-      (item.brandSlug === brand.slug ||
-        (item.crossoverBrandSlugs?.includes(brand.slug) ?? false)) &&
-      Boolean(item.image)
-  )?.image;
+      item.brandSlug === brand.slug ||
+      (item.crossoverBrandSlugs?.includes(brand.slug) ?? false)
+  );
+  const brandReviews = ARTICLES.filter(
+    (art) =>
+      art.brandSlug === brand.slug ||
+      art.tags.includes(brand.slug) ||
+      (art.crossoverBrandSlugs?.includes(brand.slug) ?? false)
+  );
+  const nowMs = Date.now();
+  const activeSpecial = WEEKLY_SPECIALS.find((s) => {
+    if (s.brandSlug !== brand.slug) return false;
+    if (!s.expiresAt) return true;
+    const exp = Date.parse(s.expiresAt);
+    return !Number.isFinite(exp) || exp >= nowMs;
+  });
+
+  const hasLiveCoverage =
+    wireItems.length > 0 || brandReviews.length > 0 || Boolean(activeSpecial);
+
+  const latestWireImage =
+    activeSpecial?.image ||
+    brandReviews.find((art) => Boolean(art.image))?.image ||
+    wireItems.find((item) => Boolean(item.image))?.image;
   const previewImage = latestWireImage || "/brandbite-avatar.png";
 
+  const { title, description } = buildBrandSeoMetadata({
+    brand,
+    wireItems,
+    brandReviews,
+    activeSpecial,
+    fallbackSyncDate: INITIAL_LIVE_FEED.lastSyncedAt,
+  });
+
   return {
-    title: `${brand.name} New Menu Items, Limited-Time Drops & News | BrandBite`,
-    description: `Track live ${brand.name} limited-time offers, menu launches, and news dispatches on BrandBite. ${brand.description}`,
+    title,
+    description,
+    ...(!hasLiveCoverage
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     alternates: {
       canonical: `/brands/${brand.slug}`,
     },
     openGraph: {
-      title: `${brand.name} Menu News & Limited-Time Drops | BrandBite`,
-      description: brand.description,
+      title,
+      description,
       url: `https://eatbrandbite.com/brands/${brand.slug}`,
       siteName: "BrandBite",
       type: "website",
@@ -65,8 +104,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${brand.name} Menu News & Limited-Time Drops | BrandBite`,
-      description: brand.description,
+      title,
+      description,
       images: [previewImage],
     },
   };
@@ -92,20 +131,62 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
       (art.crossoverBrandSlugs?.includes(brand.slug) ?? false)
   );
 
+  const nowMs = Date.now();
+  const activeSpecial = WEEKLY_SPECIALS.find((s) => {
+    if (s.brandSlug !== brand.slug) return false;
+    if (!s.expiresAt) return true;
+    const exp = Date.parse(s.expiresAt);
+    return !Number.isFinite(exp) || exp >= nowMs;
+  });
+  const seoMeta = buildBrandSeoMetadata({
+    brand,
+    wireItems,
+    brandReviews,
+    activeSpecial,
+    fallbackSyncDate: INITIAL_LIVE_FEED.lastSyncedAt,
+  });
+
   const brandJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: `${brand.name} Menu News & Limited-Time Drops`,
-        description: brand.description,
+        name: seoMeta.title.replace(/\s*\|\s*BrandBite$/, ""),
+        description: seoMeta.description,
         url: `https://eatbrandbite.com/brands/${brand.slug}`,
+        ...(seoMeta.latestIso ? { dateModified: seoMeta.latestIso } : {}),
         about: {
           "@type": "Organization",
           name: brand.name,
         },
         isPartOf: { "@id": "https://eatbrandbite.com/#website" },
       },
+      ...(wireItems.length > 0 || brandReviews.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              name: `Latest ${brand.name} Menu Drops & News`,
+              numberOfItems: Math.min(10, brandReviews.length + wireItems.length),
+              itemListElement: [
+                ...brandReviews.slice(0, 4).map((art) => ({
+                  name: art.title,
+                  url: `https://eatbrandbite.com/reviews/${art.slug}`,
+                })),
+                ...wireItems.slice(0, 6).map((item) => ({
+                  name: item.title,
+                  url: item.url,
+                })),
+              ]
+                .slice(0, 10)
+                .map((entry, idx) => ({
+                  "@type": "ListItem",
+                  position: idx + 1,
+                  name: entry.name,
+                  url: entry.url,
+                })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
