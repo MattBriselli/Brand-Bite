@@ -38,7 +38,7 @@ function shortArticleTypeLabel(type: Article["type"]): string {
 }
 
 export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
-  const { followedBrands } = usePersonalization();
+  const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState(false);
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
@@ -50,12 +50,27 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
   const [viewMode, setViewMode] = useState<"card" | "compact">("card");
   const [viewHydrated, setViewHydrated] = useState(false);
 
-  // Restore sticky Card vs Compact preference (defaulting to Cards)
+  // Restore sticky Originals view mode, sort, and Following filter across reloads & article returns
   useEffect(() => {
     try {
       const saved = localStorage.getItem(ORIGINALS_VIEW_STORAGE_KEY);
       if (saved === "card" || saved === "compact") {
         setViewMode(saved);
+      } else if (saved) {
+        const parsed = JSON.parse(saved) as Partial<{
+          viewMode: "card" | "compact";
+          sortBy: "latest" | "top";
+          onlyFollowing: boolean;
+        }>;
+        if (parsed.viewMode === "card" || parsed.viewMode === "compact") {
+          setViewMode(parsed.viewMode);
+        }
+        if (parsed.sortBy === "latest" || parsed.sortBy === "top") {
+          setSortBy(parsed.sortBy);
+        }
+        if (typeof parsed.onlyFollowing === "boolean") {
+          setOnlyFollowing(parsed.onlyFollowing);
+        }
       }
     } catch {
       // Ignore storage errors
@@ -64,13 +79,23 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
   }, []);
 
   useEffect(() => {
+    if (!viewHydrated || !personalizationHydrated) return;
+    if (followedBrands.length === 0 && onlyFollowing) {
+      setOnlyFollowing(false);
+    }
+  }, [viewHydrated, personalizationHydrated, followedBrands.length, onlyFollowing]);
+
+  useEffect(() => {
     if (!viewHydrated) return;
     try {
-      localStorage.setItem(ORIGINALS_VIEW_STORAGE_KEY, viewMode);
+      localStorage.setItem(
+        ORIGINALS_VIEW_STORAGE_KEY,
+        JSON.stringify({ viewMode, sortBy, onlyFollowing })
+      );
     } catch {
       // Ignore storage errors
     }
-  }, [viewMode, viewHydrated]);
+  }, [viewMode, sortBy, onlyFollowing, viewHydrated]);
 
   useEffect(() => {
     setGoogleUser(readGoogleSession());

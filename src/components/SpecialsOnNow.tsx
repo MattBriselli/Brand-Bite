@@ -70,12 +70,43 @@ interface SpecialsOnNowProps {
   lastSyncedAt?: string;
 }
 
+const SPECIALS_CADENCE_STORAGE_KEY = "brandbite:specials-cadence";
+
 export function SpecialsOnNow({
   compact = false,
   latestByBrand,
   lastSyncedAt,
 }: SpecialsOnNowProps) {
   const [cadenceFilter, setCadenceFilter] = useState<"All" | RotationCadence>("All");
+  const [cadenceHydrated, setCadenceHydrated] = useState(false);
+
+  useEffect(() => {
+    if (!compact) {
+      try {
+        const saved = localStorage.getItem(SPECIALS_CADENCE_STORAGE_KEY);
+        if (
+          saved === "All" ||
+          saved === "Weekly Drop" ||
+          saved === "Monthly Drop" ||
+          saved === "Seasonal"
+        ) {
+          setCadenceFilter(saved);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    setCadenceHydrated(true);
+  }, [compact]);
+
+  useEffect(() => {
+    if (compact || !cadenceHydrated) return;
+    try {
+      localStorage.setItem(SPECIALS_CADENCE_STORAGE_KEY, cadenceFilter);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [compact, cadenceHydrated, cadenceFilter]);
   const [counts, setCounts] = useState<Record<string, ReactionCount>>({});
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   const [userVotes, setUserVotes] = useState<UserVotes>({});

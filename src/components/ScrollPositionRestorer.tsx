@@ -7,7 +7,14 @@ const STORAGE_PREFIX = "brandbite:scroll:";
 let handledInitialDocumentLoad = false;
 
 function getScrollKey(): string {
-  return `${STORAGE_PREFIX}${window.location.pathname}${window.location.search}`;
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("card");
+    const qs = url.searchParams.toString();
+    return `${STORAGE_PREFIX}${url.pathname}${qs ? `?${qs}` : ""}`;
+  } catch {
+    return `${STORAGE_PREFIX}${window.location.pathname}`;
+  }
 }
 
 export function ScrollPositionRestorer() {

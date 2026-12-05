@@ -144,15 +144,15 @@ export function BrandsDirectoryClient({
     setNowMs(Date.now());
     try {
       const raw = localStorage.getItem(BRANDS_FILTERS_STORAGE_KEY);
-      if (raw) {
+      const hasBrandParam = Boolean(searchParams.get("brand"));
+      if (raw && !hasBrandParam) {
         const saved = JSON.parse(raw) as Partial<{
           query: string;
           selectedSegment: "All" | BrandInfo["segment"];
           selectedLetter: string;
           recencyFilter: RecencyFilter;
         }>;
-        const hasBrandParam = Boolean(searchParams.get("brand"));
-        if (!hasBrandParam && typeof saved.query === "string") {
+        if (typeof saved.query === "string") {
           setQuery(saved.query);
         }
         if (saved.selectedSegment && SEGMENTS.includes(saved.selectedSegment)) {
@@ -195,6 +195,9 @@ export function BrandsDirectoryClient({
     if (brandParam) {
       const found = BRANDS.find((b) => b.slug === brandParam);
       if (found) {
+        setSelectedSegment("All");
+        setSelectedLetter("ALL");
+        setRecencyFilter("off");
         setQuery(found.name);
         setExpandedSlugs(new Set([found.slug]));
       }

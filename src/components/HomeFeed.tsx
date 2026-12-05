@@ -241,7 +241,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     }
   };
 
-  const { followedBrands } = usePersonalization();
+  const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState<boolean>(false);
   const [communitySightings, setCommunitySightings] = useState<CommunitySighting[]>([]);
@@ -373,9 +373,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       if (raw) {
         const saved = JSON.parse(raw) as Partial<{
           feedMode: FeedMode;
+          homeFeedMode: FeedMode;
+          liveFeedMode: FeedMode;
           selectedSourceId: string;
           searchQuery: string;
           selectedType: "All" | ArticleType;
+          onlyFollowing: boolean;
           onlyCrossovers: boolean;
           timeRange: TimeRange;
           selectedCategory: string;
@@ -389,20 +392,25 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         const hasTypeParam = Boolean(searchParams.get("type"));
         const hasModeParam = Boolean(searchParams.get("mode"));
         const hasCrossoverParam = Boolean(searchParams.get("crossover"));
+        const hasFollowingParam = Boolean(searchParams.get("following"));
+        const hasQueryParam = Boolean(searchParams.get("q"));
 
+        const savedSurfaceMode = liveOnly
+          ? saved.liveFeedMode ?? saved.feedMode
+          : saved.homeFeedMode ?? saved.feedMode;
         if (
           !hasModeParam &&
-          saved.feedMode &&
-          (saved.feedMode === "unified" ||
-            saved.feedMode === "wire" ||
-            saved.feedMode === "editorial")
+          savedSurfaceMode &&
+          (savedSurfaceMode === "unified" ||
+            savedSurfaceMode === "wire" ||
+            savedSurfaceMode === "editorial")
         ) {
-          setFeedMode(saved.feedMode);
+          setFeedMode(savedSurfaceMode);
         }
         if (typeof saved.selectedSourceId === "string" && saved.selectedSourceId) {
           setSelectedSourceId(saved.selectedSourceId);
         }
-        if (typeof saved.searchQuery === "string") {
+        if (!hasQueryParam && typeof saved.searchQuery === "string") {
           setSearchQuery(saved.searchQuery);
         }
         if (
@@ -412,6 +420,9 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             ARTICLE_TYPES.includes(saved.selectedType as ArticleType))
         ) {
           setSelectedType(saved.selectedType);
+        }
+        if (!hasFollowingParam && typeof saved.onlyFollowing === "boolean") {
+          setOnlyFollowing(saved.onlyFollowing);
         }
         if (!hasCrossoverParam && typeof saved.onlyCrossovers === "boolean") {
           setOnlyCrossovers(saved.onlyCrossovers);
@@ -457,17 +468,31 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   }, []);
 
   // Automatically personalize Homepage feed ranking for followers who haven't pinned a different sort;
-  // fall back cleanly if the user clears all followed brands while on "for-you".
+  // wait for personalizationHydrated so sticky "for-you" / "onlyFollowing" prefs are never wiped on reload!
   useEffect(() => {
-    if (!filtersHydrated) return;
-    if (followedBrands.length === 0 && sortBy === "for-you") {
-      setSortBy(defaultSortBy);
+    if (!filtersHydrated || !personalizationHydrated) return;
+    if (followedBrands.length === 0) {
+      if (sortBy === "for-you") {
+        setSortBy(defaultSortBy);
+      }
+      if (onlyFollowing) {
+        setOnlyFollowing(false);
+      }
       return;
     }
     if (!liveOnly && !hasCustomSort && followedBrands.length > 0 && sortBy !== "for-you") {
       setSortBy("for-you");
     }
-  }, [filtersHydrated, liveOnly, hasCustomSort, followedBrands.length, sortBy, defaultSortBy]);
+  }, [
+    filtersHydrated,
+    personalizationHydrated,
+    liveOnly,
+    hasCustomSort,
+    followedBrands.length,
+    sortBy,
+    onlyFollowing,
+    defaultSortBy,
+  ]);
 
   // Persist sticky feed filters & radio selections whenever they change
   useEffect(() => {
@@ -484,18 +509,21 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         // Ignore parse errors
       }
 
+      const modeKey = liveOnly ? "liveFeedMode" : "homeFeedMode";
       const nextPayload: Record<string, unknown> = {
         ...prev,
-        feedMode,
+        [modeKey]: feedMode,
         selectedSourceId,
         searchQuery,
         selectedType,
+        onlyFollowing,
         onlyCrossovers,
         timeRange,
         selectedCategory,
         viewDensity,
         selectedLetter,
       };
+      delete nextPayload.feedMode;
       delete nextPayload.sortBy;
       delete nextPayload.selectedBrandSlug;
 
@@ -517,6 +545,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     selectedSourceId,
     searchQuery,
     selectedType,
+    onlyFollowing,
     onlyCrossovers,
     timeRange,
     selectedCategory,
