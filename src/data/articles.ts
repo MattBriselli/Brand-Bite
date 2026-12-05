@@ -1437,7 +1437,7 @@ export const BRANDS: BrandInfo[] = [
   {
     "name": "7-Eleven",
     "slug": "7-eleven",
-    "letter": "7",
+    "letter": "0-9",
     "segment": "Casual & Diner",
     "headquarters": "Irving, TX",
     "signatureItem": "Slurpee Flavors, 7NOW Pizza Deals & Exclusive Convenience Snacks",
