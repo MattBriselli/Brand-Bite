@@ -1711,6 +1711,265 @@ async function handleAlertsSubscribeRequest(request, env) {
   }
 }
 
+function slugifyHandle(handle) {
+  return String(handle || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+}
+
+async function handleProfilesRequest(request, env, url) {
+  if (request.method !== "GET") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+
+  const handleParam = slugifyHandle(url.searchParams.get("u") || "");
+  const mode = String(url.searchParams.get("mode") || (handleParam ? "profile" : "directory")).toLowerCase();
+
+  try {
+    // 1. Single public pseudonymous Taste Profile lookup (?u=crispy-waffle)
+    if (handleParam) {
+      const userRow = await env.DB.prepare(
+        `SELECT pseudo_id, handle, avatar_seed, first_seen_at, last_seen_at
+         FROM users
+         WHERE LOWER(REPLACE(handle, ' ', '-')) = ? OR pseudo_id = ?
+         LIMIT 1`
+      )
+        .bind(handleParam, handleParam)
+        .first();
+
+      if (!userRow) {
+        return jsonResponse(request, { ok: false, error: "Taste profile not found." }, 404);
+      }
+
+      const [followedBrands, ratings, watchlist] = await Promise.all([
+        fetchFollowedBrandsForUser(env, userRow.pseudo_id),
+        fetchRatingsForUser(env, userRow.pseudo_id),
+        fetchWatchlistForUser(env, userRow.pseudo_id),
+      ]);
+
+      const ratedCount = ratings.length;
+      const avgRating =
+        ratedCount > 0
+          ? Math.round(
+              (ratings.reduce((sum, r) => sum + Number(r.rating || 0), 0) / ratedCount) * 10
+            ) / 10
+          : 0;
+
+      return jsonResponse(
+        request,
+        {
+          ok: true,
+          profile: {
+            handle: userRow.handle,
+            handleSlug: slugifyHandle(userRow.handle),
+            avatarSeed: userRow.avatar_seed,
+            memberSince: userRow.first_seen_at,
+            followedBrands,
+            ratings: ratings.slice(0, 40),
+            watchlist: watchlist.slice(0, 30),
+            stats: {
+              followedCount: followedBrands.length,
+              ratedCount,
+              avgRating,
+              watchedCount: watchlist.length,
+            },
+          },
+        },
+        200,
+        { "Cache-Control": "public, max-age=30, stale-while-revalidate=120" }
+      );
+    }
+
+    // 2. Taste Twin matching (?mode=twins) OR community tasters directory (?mode=directory)
+    const viewer = await authenticateBearerUser(request, env);
+    const viewerBrands = new Set(
+      (url.searchParams.get("brands") || "")
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter((s) => BRAND_SLUG_RE.test(s))
+        .slice(0, 40)
+    );
+    const viewerLikes = new Set(
+      (url.searchParams.get("likes") || "")
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter((s) => s.length >= 3 && s.length <= 140)
+        .slice(0, 60)
+    );
+
+    if (viewer) {
+      const [myBrands, myRatings, myWatch] = await Promise.all([
+        fetchFollowedBrandsForUser(env, viewer.pseudoId),
+        fetchRatingsForUser(env, viewer.pseudoId),
+        fetchWatchlistForUser(env, viewer.pseudoId),
+      ]);
+      for (const b of myBrands) viewerBrands.add(b);
+      for (const r of myRatings) {
+        if (r.rating >= 4) viewerLikes.add(r.key);
+        if (r.brandSlug && r.rating >= 4) viewerBrands.add(r.brandSlug);
+      }
+      for (const w of myWatch) {
+        viewerLikes.add(w.key);
+        if (w.brandSlug) viewerBrands.add(w.brandSlug);
+      }
+    }
+
+    // Load recent active pseudonymous users + their followed brands & positive ratings
+    const { results: userRows } = await env.DB.prepare(
+      `SELECT pseudo_id, handle, avatar_seed, last_seen_at
+       FROM users
+       ORDER BY last_seen_at DESC
+       LIMIT 60`
+    ).all();
+
+    const candidates = (userRows || []).filter(
+      (u) => !viewer || u.pseudo_id !== viewer.pseudoId
+    );
+    if (candidates.length === 0) {
+      return jsonResponse(request, { ok: true, twins: [], profiles: [] }, 200, {
+        "Cache-Control": "private, no-store",
+      });
+    }
+
+    const pseudoIds = candidates.map((c) => c.pseudo_id);
+    const placeholders = pseudoIds.map(() => "?").join(",");
+
+    const [brandRowsRes, ratingRowsRes, watchRowsRes] = await Promise.all([
+      env.DB.prepare(
+        `SELECT pseudo_id, brand_slug FROM user_followed_brands WHERE pseudo_id IN (${placeholders})`
+      )
+        .bind(...pseudoIds)
+        .all(),
+      env.DB.prepare(
+        `SELECT user_id, item_id, flavor_key, brand_slug, label, rating
+         FROM item_ratings
+         WHERE user_id IN (${placeholders})
+         ORDER BY updated_at DESC
+         LIMIT 500`
+      )
+        .bind(...pseudoIds)
+        .all(),
+      env.DB.prepare(
+        `SELECT pseudo_id, catalog_id, flavor_slug, brand_slug, name
+         FROM user_flavor_watchlist
+         WHERE pseudo_id IN (${placeholders})
+         LIMIT 300`
+      )
+        .bind(...pseudoIds)
+        .all(),
+    ]);
+
+    const brandsByUser = new Map();
+    for (const r of brandRowsRes.results || []) {
+      if (!brandsByUser.has(r.pseudo_id)) brandsByUser.set(r.pseudo_id, new Set());
+      brandsByUser.get(r.pseudo_id).add(String(r.brand_slug || "").toLowerCase());
+    }
+
+    const ratingsByUser = new Map();
+    for (const r of ratingRowsRes.results || []) {
+      if (!r.user_id) continue;
+      if (!ratingsByUser.has(r.user_id)) ratingsByUser.set(r.user_id, []);
+      ratingsByUser.get(r.user_id).push(r);
+    }
+
+    const watchByUser = new Map();
+    for (const r of watchRowsRes.results || []) {
+      if (!watchByUser.has(r.pseudo_id)) watchByUser.set(r.pseudo_id, []);
+      watchByUser.get(r.pseudo_id).push(r);
+    }
+
+    const scored = [];
+    for (const u of candidates) {
+      const uBrands = brandsByUser.get(u.pseudo_id) || new Set();
+      const uRatings = ratingsByUser.get(u.pseudo_id) || [];
+      const uWatch = watchByUser.get(u.pseudo_id) || [];
+      const activity = uBrands.size + uRatings.length + uWatch.length;
+      if (activity === 0) continue;
+
+      const uLikedBrands = new Set(uBrands);
+      const uLikeKeys = new Set();
+      const labelByKey = new Map();
+      for (const r of uRatings) {
+        const k = `${String(r.item_id || "").toLowerCase()}::${String(r.flavor_key || "overall").toLowerCase()}`;
+        if (Number(r.rating) >= 4) {
+          uLikeKeys.add(k);
+          if (r.label) labelByKey.set(k, String(r.label));
+          if (r.brand_slug) uLikedBrands.add(String(r.brand_slug).toLowerCase());
+        }
+      }
+      for (const w of uWatch) {
+        const k = `${String(w.catalog_id || "").toLowerCase()}::${String(w.flavor_slug || "").toLowerCase()}`;
+        uLikeKeys.add(k);
+        if (w.name) labelByKey.set(k, String(w.name));
+        if (w.brand_slug) uLikedBrands.add(String(w.brand_slug).toLowerCase());
+      }
+
+      const sharedBrands = [];
+      for (const b of uLikedBrands) {
+        if (viewerBrands.has(b)) sharedBrands.push(b);
+      }
+      const sharedItems = [];
+      for (const k of uLikeKeys) {
+        if (viewerLikes.has(k)) {
+          sharedItems.push(labelByKey.get(k) || k.split("::")[1] || k);
+        }
+      }
+
+      // Weighted overlap score mapped to a friendly 58%–99% Taste Twin percentage
+      let matchPct = 0;
+      if (sharedBrands.length > 0 || sharedItems.length > 0) {
+        const brandUnion = new Set([...viewerBrands, ...uLikedBrands]).size || 1;
+        const brandJaccard = sharedBrands.length / brandUnion;
+        const raw =
+          58 +
+          Math.min(26, brandJaccard * 34 + sharedBrands.length * 5) +
+          Math.min(15, sharedItems.length * 7);
+        matchPct = Math.min(99, Math.round(raw));
+      }
+
+      scored.push({
+        handle: u.handle,
+        handleSlug: slugifyHandle(u.handle),
+        avatarSeed: u.avatar_seed,
+        matchPct,
+        sharedBrands: sharedBrands.slice(0, 4),
+        sharedItems: sharedItems.slice(0, 3),
+        followedCount: uBrands.size,
+        ratedCount: uRatings.length,
+        watchedCount: uWatch.length,
+        topBrands: Array.from(uLikedBrands).slice(0, 3),
+        activity,
+      });
+    }
+
+    const twins = scored
+      .filter((s) => s.matchPct > 0)
+      .sort((a, b) => b.matchPct - a.matchPct || b.activity - a.activity)
+      .slice(0, 4);
+
+    const directory = scored
+      .sort((a, b) => b.activity - a.activity)
+      .slice(0, 8);
+
+    return jsonResponse(
+      request,
+      {
+        ok: true,
+        twins,
+        profiles: mode === "twins" ? twins : directory,
+      },
+      200,
+      { "Cache-Control": "private, max-age=20" }
+    );
+  } catch (err) {
+    console.error(JSON.stringify({ message: "profiles_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false, error: "Unable to load profiles." }, 500);
+  }
+}
+
 async function handleCommentCountsRequest(request, env, url) {
   if (request.method !== "GET") {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
@@ -3992,6 +4251,10 @@ export default {
 
     if (url.pathname === "/alerts/subscribe") {
       return handleAlertsSubscribeRequest(request, env);
+    }
+
+    if (url.pathname === "/profiles") {
+      return handleProfilesRequest(request, env, url);
     }
 
     if (url.pathname === "/telemetry/pageview") {

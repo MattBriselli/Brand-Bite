@@ -8,10 +8,82 @@ const FEED_PATH = path.join(ROOT, "src/data/live-feed.json");
 const ARTICLES_PATH = path.join(ROOT, "src/data/articles.ts");
 const AUTO_ORIGINALS_PATH = path.join(ROOT, "src/data/auto-originals.json");
 const SPECIALS_PATH = path.join(ROOT, "src/data/weekly-specials.ts");
+const CATALOGS_PATH = path.join(ROOT, "src/data/brand-catalogs.ts");
 const POLLS_PATH = path.join(ROOT, "src/data/polls.ts");
 const GENERATED_POLLS_PATH = path.join(ROOT, "src/data/generated-polls.json");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const SITE_URL = "https://eatbrandbite.com";
+
+function parseBrandCatalogs(src) {
+  const catalogs = [];
+  if (!src) return catalogs;
+  const blocks = src.split(/\n {2}(?:"?[a-z0-9-]+"?:\s*\{\n {4}brandSlug:)/).slice(1);
+  // Simpler robust split directly on `    brandSlug:` markers
+  const rawChunks = src.split(/\n {4}brandSlug:\s*"/).slice(1);
+  void blocks;
+  for (const chunk of rawChunks) {
+    const brandSlug = chunk.match(/^([^"]+)"/)?.[1] || "";
+    const brandName = chunk.match(/brandName:\s*"([^"]+)"/)?.[1] || "";
+    const catalogId = chunk.match(/catalogId:\s*"([^"]+)"/)?.[1] || "";
+    const title = chunk.match(/title:\s*"([^"]+)"/)?.[1] || "";
+    const subtitleMatch = chunk.match(/subtitle:\s*(?:\n\s*)?"((?:[^"\\]|\\.)*)"/);
+    const subtitle = subtitleMatch ? subtitleMatch[1].replace(/\\"/g, '"') : "";
+    const officialMenuUrl = chunk.match(/officialMenuUrl:\s*"([^"]+)"/)?.[1] || "";
+    const dairyMatch = chunk.match(/dairyFreeNote:\s*(?:\n\s*)?"((?:[^"\\]|\\.)*)"/);
+    const dairyFreeNote = dairyMatch ? dairyMatch[1].replace(/\\"/g, '"') : "";
+    const lastVerifiedAt = chunk.match(/lastVerifiedAt:\s*"([^"]+)"/)?.[1] || "";
+
+    const itemsSection = chunk.split(/items:\s*\[/)[1] || "";
+    const itemChunks = itemsSection.split(/\n {6}\{\n {8}slug:\s*"/).slice(1);
+    const readStr = (srcText, field) => {
+      const m = srcText.match(
+        new RegExp(`${field}:\\s*(?:\\n\\s*)?(?:"((?:[^"\\\\]|\\\\.)*)"|'((?:[^'\\\\]|\\\\.)*)')`)
+      );
+      const raw = m ? m[1] ?? m[2] ?? "" : "";
+      return raw.replace(/\\"/g, '"').replace(/\\'/g, "'");
+    };
+    const items = [];
+    for (const ic of itemChunks) {
+      const slug = ic.match(/^([^"]+)"/)?.[1] || "";
+      const name = readStr(ic, "name");
+      const group = readStr(ic, "group");
+      const status = readStr(ic, "status") || "permanent";
+      const windowLabel = readStr(ic, "windowLabel") || null;
+      const summary = readStr(ic, "summary");
+      const dairyFree = /dairyFree:\s*true/.test(ic);
+      const oatMilk = /oatMilk:\s*true/.test(ic);
+      if (slug && name) {
+        items.push({
+          slug,
+          name,
+          group,
+          status,
+          ...(windowLabel ? { windowLabel } : {}),
+          summary,
+          dairyFree,
+          oatMilk,
+        });
+      }
+    }
+
+    if (brandSlug && brandName && items.length > 0) {
+      catalogs.push({
+        brandSlug,
+        brandName,
+        catalogId,
+        url: `${SITE_URL}/brands/${brandSlug}#menu-tracker`,
+        title,
+        subtitle,
+        officialMenuUrl,
+        dairyFreeNote,
+        lastVerifiedAt,
+        itemCount: items.length,
+        items,
+      });
+    }
+  }
+  return catalogs;
+}
 
 function parseManualPolls(src) {
   const blockMatch = src.match(
@@ -219,15 +291,25 @@ function parseSpecials(src) {
 async function main() {
   const nowMs = Date.now();
   const updatedDateIso = new Date(nowMs).toISOString().slice(0, 10);
-  const [articlesSrc, autoOriginalsRaw, specialsSrc, feedRaw, pollsTsSrc, generatedPollsRaw] =
-    await Promise.all([
-      fs.readFile(ARTICLES_PATH, "utf8"),
-      fs.readFile(AUTO_ORIGINALS_PATH, "utf8").catch(() => "[]"),
-      fs.readFile(SPECIALS_PATH, "utf8").catch(() => ""),
-      fs.readFile(FEED_PATH, "utf8"),
-      fs.readFile(POLLS_PATH, "utf8").catch(() => ""),
-      fs.readFile(GENERATED_POLLS_PATH, "utf8").catch(() => "[]"),
-    ]);
+  const [
+    articlesSrc,
+    autoOriginalsRaw,
+    specialsSrc,
+    catalogsSrc,
+    feedRaw,
+    pollsTsSrc,
+    generatedPollsRaw,
+  ] = await Promise.all([
+    fs.readFile(ARTICLES_PATH, "utf8"),
+    fs.readFile(AUTO_ORIGINALS_PATH, "utf8").catch(() => "[]"),
+    fs.readFile(SPECIALS_PATH, "utf8").catch(() => ""),
+    fs.readFile(CATALOGS_PATH, "utf8").catch(() => ""),
+    fs.readFile(FEED_PATH, "utf8"),
+    fs.readFile(POLLS_PATH, "utf8").catch(() => ""),
+    fs.readFile(GENERATED_POLLS_PATH, "utf8").catch(() => "[]"),
+  ]);
+  const brandCatalogs = parseBrandCatalogs(catalogsSrc);
+  const totalCatalogItems = brandCatalogs.reduce((sum, c) => sum + c.itemCount, 0);
 
   const handAuthored = parseArticles(articlesSrc);
   const autoOriginals = JSON.parse(autoOriginalsRaw || "[]").map((a) => {
@@ -334,18 +416,22 @@ async function main() {
   const llmsLines = [
     "# BrandBite (eatbrandbite.com)",
     "",
-    `> Updated ${updatedDateIso} (Live). Fast-food menu news, personalized brand following & drop alerts, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
+    `> Updated ${updatedDateIso} (Live). Fast-food menu news, personalized brand following & drop alerts, ${brandCatalogs.length} interactive Brand Menu Trackers (${totalCatalogItems} verified flavors & dairy-free/oat-milk notes), weekly rotating Specials On Now, verified Deals & Promo Codes, Brand Crossovers & Collabs, Weekly Polls, shareable Taste Profiles & Taste Twins, and full-context BrandBite Originals (including The Daily Bite roundups) across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
     "",
     "## Key Links & Machine-Readable Feeds",
-    `- **Homepage (Featured, Specials, Weekly Poll & Trending Feed)**: ${SITE_URL}/`,
+    `- **Homepage (Personal Brand Hub, Specials, Weekly Poll & Trending Feed)**: ${SITE_URL}/`,
     `- **Live Fast-Food & Snack Wire (+ Trending Now)**: ${SITE_URL}/live`,
+    `- **Deals & Verified Promo Codes**: ${SITE_URL}/deals`,
     `- **Specials On Now (Weekly & Monthly Rotating Menus)**: ${SITE_URL}/specials`,
     `- **Weekly Polls & Community Matchups**: ${SITE_URL}/polls`,
     `- **Brand Crossovers & Collabs Tracker**: ${SITE_URL}/crossovers`,
-    `- **BrandBite Originals (Full-Context Guides, Roundups & Taste Tests)**: ${SITE_URL}/reviews`,
-    `- **Brands A–Z Directory (${brands.length} Brands)**: ${SITE_URL}/brands`,
+    `- **BrandBite Originals (Full-Context Guides, The Daily Bite & Taste Tests)**: ${SITE_URL}/reviews`,
+    `- **Brands A–Z Directory (${brands.length} Brands + ${brandCatalogs.length} Interactive Menu Trackers)**: ${SITE_URL}/brands`,
+    `- **Taste Profiles & Taste Twins**: ${SITE_URL}/taste`,
+    `- **About BrandBite & Editorial Policy**: ${SITE_URL}/about`,
     `- **Press & Brand Newsroom Inquiries**: ${SITE_URL}/press (hello@eatbrandbite.com)`,
-    `- **LLM Full-Text Corpus (Full Articles + Specials + Polls)**: ${SITE_URL}/llms-full.txt`,
+    `- **LLM Full-Text Corpus (Full Articles + Menu Trackers + Specials + Polls)**: ${SITE_URL}/llms-full.txt`,
+    `- **Brand Menu Catalogs (Structured JSON, ${brandCatalogs.length} Brands / ${totalCatalogItems} Items)**: ${SITE_URL}/catalogs.json`,
     `- **JSON Feed (Originals Full Text + Live Drops)**: ${SITE_URL}/feed.json`,
     `- **RSS Feed (Originals)**: ${SITE_URL}/rss.xml`,
     `- **RSS Feed (Live Wire)**: ${SITE_URL}/live.xml`,
@@ -356,8 +442,22 @@ async function main() {
     "- **Instagram**: https://www.instagram.com/eat.brand.bite/ (@eat.brand.bite)",
     "- **Threads**: https://www.threads.com/@eat.brand.bite (@eat.brand.bite)",
     "- **Bluesky**: https://bsky.app/profile/eatbrandbite.com (@eatbrandbite.com)",
-    "- **Newsletter (Ad-Free)**: The Weekly Bite — https://eatbrandbite.com/#weekly-bite",
+    `- **Newsletter (Ad-Free)**: The Weekly Bite — ${SITE_URL}/newsletter`,
     "",
+    ...(brandCatalogs.length > 0
+      ? [
+          `## Interactive Brand Menu Trackers (${brandCatalogs.length} Brands, ${totalCatalogItems} Verified Items)`,
+          ...brandCatalogs.map((c) => {
+            const onNow = c.items
+              .filter((i) => i.status === "new-drop")
+              .slice(0, 3)
+              .map((i) => i.name);
+            const onNowText = onNow.length > 0 ? ` — On Now: ${onNow.join(", ")}` : "";
+            return `- **${c.brandName}** (${c.itemCount} items, verified ${c.lastVerifiedAt}): ${c.title}${onNowText} — ${c.url}`;
+          }),
+          "",
+        ]
+      : []),
     ...(openPolls.length > 0
       ? [
           `## Open Weekly Polls & Community Matchups (${SITE_URL}/polls)`,
@@ -396,7 +496,7 @@ async function main() {
           "",
         ]
       : []),
-    "## BrandBite Originals (Full-Context Guides, Roundups & Reviews)",
+    "## BrandBite Originals (Full-Context Guides, The Daily Bite & Reviews)",
     ...articles.map(
       (a) =>
         `- **${a.title}** (${a.publishedAt} • ${a.type}): ${a.excerpt} — ${a.url}`
@@ -426,8 +526,36 @@ async function main() {
   const llmsFullLines = [
     "# BrandBite (eatbrandbite.com) — Full-Text Editorial & Live Data Corpus",
     "",
-    `> Updated ${updatedDateIso} (Live). Authoritative full-text reference for BrandBite Originals, Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
+    `> Updated ${updatedDateIso} (Live). Authoritative full-text reference for BrandBite Originals, ${brandCatalogs.length} Interactive Brand Menu Trackers (${totalCatalogItems} verified items with dairy-free & oat-milk notes), Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
     "",
+    ...(brandCatalogs.length > 0
+      ? [
+          "## Interactive Brand Menu Trackers (Complete Itemized Rosters)",
+          ...brandCatalogs.flatMap((c) => [
+            `### ${c.brandName} — ${c.title} (${c.itemCount} items, verified ${c.lastVerifiedAt})`,
+            `Tracker URL: ${c.url} | Official Menu: ${c.officialMenuUrl}`,
+            c.dairyFreeNote,
+            ...c.items.map((item) => {
+              const statusTag =
+                item.status === "new-drop"
+                  ? "On Now"
+                  : item.status === "upcoming"
+                  ? "Upcoming"
+                  : item.status === "rotating"
+                  ? "Vault"
+                  : "Classic";
+              const dietTag = item.oatMilk
+                ? " [Oat Milk / Dairy-Free]"
+                : item.dairyFree
+                ? " [Dairy-Free]"
+                : "";
+              const winTag = item.windowLabel ? ` (${item.windowLabel})` : "";
+              return `- **${item.name}** [${statusTag}]${dietTag}${winTag}: ${item.summary}`;
+            }),
+            "",
+          ]),
+        ]
+      : []),
     ...(openPolls.length > 0
       ? [
           "## Open Weekly Polls & Community Matchups",
@@ -611,8 +739,25 @@ ${liveRssItemsXml}
     "utf8"
   );
 
+  // 7. public/catalogs.json — structured machine-readable Brand Menu Trackers for AI agents & search tools
+  await fs.writeFile(
+    path.join(PUBLIC_DIR, "catalogs.json"),
+    JSON.stringify(
+      {
+        updatedAt: new Date(nowMs).toISOString(),
+        siteUrl: SITE_URL,
+        brandCount: brandCatalogs.length,
+        totalItems: totalCatalogItems,
+        catalogs: brandCatalogs,
+      },
+      null,
+      2
+    ) + "\n",
+    "utf8"
+  );
+
   console.log(
-    `✅ Generated public/llms.txt, public/llms-full.txt, public/feed.json, public/rss.xml, public/live.xml, and public/polls.json (${articles.length} originals, ${Math.min(100, liveItems.length)} live RSS items, ${crossoverItems.length} crossovers, ${brands.length} brands, ${activeCodes.length} active codes, ${pollsManifest.length} polls).`
+    `✅ Generated public/llms.txt, public/llms-full.txt, public/catalogs.json, public/feed.json, public/rss.xml, public/live.xml, and public/polls.json (${articles.length} originals, ${brandCatalogs.length} catalogs / ${totalCatalogItems} items, ${Math.min(100, liveItems.length)} live RSS items, ${crossoverItems.length} crossovers, ${brands.length} brands, ${activeCodes.length} active codes, ${pollsManifest.length} polls).`
   );
 }
 

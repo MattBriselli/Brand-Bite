@@ -107,6 +107,12 @@ export default function RootLayout({
           title="BrandBite JSON Feed"
           href="/feed.json"
         />
+        <link
+          rel="alternate"
+          type="application/json"
+          title="BrandBite Brand Menu Catalogs (JSON)"
+          href="/catalogs.json"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

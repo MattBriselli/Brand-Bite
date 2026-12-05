@@ -1415,7 +1415,7 @@ export function computeTasteProfile(params: {
     (tagAff["ice-cream"] || 0) >= 4 ||
     slugSet.has("ben-and-jerrys") ||
     slugSet.has("salt-and-straw") ||
-    slugSet.has("jenis")
+    slugSet.has("jenis-ice-cream")
   ) {
     archetype = {
       emoji: "🍨",
@@ -1482,7 +1482,10 @@ export function computeTasteProfile(params: {
       }`
     );
   }
-  parts.push("Track menus & build yours at https://eatbrandbite.com");
+  const shareUrl = handle
+    ? `https://eatbrandbite.com/taste?u=${slugifyTasteHandle(handle)}`
+    : "https://eatbrandbite.com/taste";
+  parts.push(`Compare our Taste Twin score at ${shareUrl}`);
 
   return {
     unlocked,
@@ -1496,5 +1499,180 @@ export function computeTasteProfile(params: {
     shareText: parts.join("\n"),
   };
 }
+
+// ---------------------------------------------------------------------------
+// 7. Public Shareable Taste Profiles & Taste Twin Matching
+// ---------------------------------------------------------------------------
+
+export function slugifyTasteHandle(handle: string): string {
+  return String(handle || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+}
+
+export interface PublicTasteProfile {
+  handle: string;
+  handleSlug: string;
+  avatarSeed: string;
+  memberSince?: string;
+  followedBrands: string[];
+  ratings: UserFlavorRating[];
+  watchlist: WatchedFlavorItem[];
+  stats: {
+    followedCount: number;
+    ratedCount: number;
+    avgRating: number;
+    watchedCount: number;
+  };
+}
+
+export interface TasteTwinMatch {
+  handle: string;
+  handleSlug: string;
+  avatarSeed: string;
+  matchPct: number;
+  sharedBrands: string[];
+  sharedItems: string[];
+  followedCount: number;
+  ratedCount: number;
+  watchedCount: number;
+  topBrands: string[];
+}
+
+export function computeTasteTwinOverlap(params: {
+  viewerBrands: string[];
+  viewerRatings: UserFlavorRating[];
+  viewerWatchlist: WatchedFlavorItem[];
+  otherProfile: PublicTasteProfile;
+}): { matchPct: number; sharedBrands: string[]; sharedItems: string[] } {
+  const vBrands = new Set(params.viewerBrands.map((s) => s.toLowerCase()));
+  const vLikes = new Set<string>();
+  for (const r of params.viewerRatings) {
+    if (r.rating >= 4) {
+      vLikes.add(r.key.toLowerCase());
+      if (r.brandSlug) vBrands.add(r.brandSlug.toLowerCase());
+    }
+  }
+  for (const w of params.viewerWatchlist) {
+    vLikes.add(w.key.toLowerCase());
+    if (w.brandSlug) vBrands.add(w.brandSlug.toLowerCase());
+  }
+
+  const oBrands = new Set(params.otherProfile.followedBrands.map((s) => s.toLowerCase()));
+  const oLikes = new Map<string, string>();
+  for (const r of params.otherProfile.ratings) {
+    if (r.rating >= 4) {
+      oLikes.set(r.key.toLowerCase(), r.label);
+      if (r.brandSlug) oBrands.add(r.brandSlug.toLowerCase());
+    }
+  }
+  for (const w of params.otherProfile.watchlist) {
+    oLikes.set(w.key.toLowerCase(), w.name);
+    if (w.brandSlug) oBrands.add(w.brandSlug.toLowerCase());
+  }
+
+  const sharedBrands: string[] = [];
+  for (const b of oBrands) {
+    if (vBrands.has(b)) sharedBrands.push(b);
+  }
+  const sharedItems: string[] = [];
+  for (const [k, label] of oLikes.entries()) {
+    if (vLikes.has(k)) sharedItems.push(label);
+  }
+
+  if (sharedBrands.length === 0 && sharedItems.length === 0) {
+    return { matchPct: 0, sharedBrands: [], sharedItems: [] };
+  }
+
+  const brandUnion = new Set([...vBrands, ...oBrands]).size || 1;
+  const brandJaccard = sharedBrands.length / brandUnion;
+  const raw =
+    58 +
+    Math.min(26, brandJaccard * 34 + sharedBrands.length * 5) +
+    Math.min(15, sharedItems.length * 7);
+
+  return {
+    matchPct: Math.min(99, Math.round(raw)),
+    sharedBrands: sharedBrands.slice(0, 5),
+    sharedItems: sharedItems.slice(0, 4),
+  };
+}
+
+export async function fetchPublicTasteProfile(
+  handleSlug: string
+): Promise<PublicTasteProfile | null> {
+  if (typeof window === "undefined") return null;
+  const clean = slugifyTasteHandle(handleSlug);
+  if (!clean) return null;
+  try {
+    const res = await fetch(`${API_BASE}/profiles?u=${encodeURIComponent(clean)}`, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data?.ok || !data.profile) return null;
+    return data.profile as PublicTasteProfile;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchTasteTwins(params: {
+  followedBrands?: string[];
+  ratingsList?: UserFlavorRating[];
+  watchlistList?: WatchedFlavorItem[];
+  mode?: "twins" | "directory";
+}): Promise<{ twins: TasteTwinMatch[]; profiles: TasteTwinMatch[] }> {
+  if (typeof window === "undefined") return { twins: [], profiles: [] };
+  try {
+    const query = new URLSearchParams();
+    query.set("mode", params.mode || "twins");
+
+    const brandSet = new Set<string>(
+      (params.followedBrands || []).map((s) => s.toLowerCase())
+    );
+    const likeSet = new Set<string>();
+    for (const r of params.ratingsList || []) {
+      if (r.rating >= 4) {
+        likeSet.add(r.key.toLowerCase());
+        if (r.brandSlug) brandSet.add(r.brandSlug.toLowerCase());
+      }
+    }
+    for (const w of params.watchlistList || []) {
+      likeSet.add(w.key.toLowerCase());
+      if (w.brandSlug) brandSet.add(w.brandSlug.toLowerCase());
+    }
+
+    if (brandSet.size > 0) {
+      query.set("brands", Array.from(brandSet).slice(0, 30).join(","));
+    }
+    if (likeSet.size > 0) {
+      query.set("likes", Array.from(likeSet).slice(0, 40).join(","));
+    }
+
+    const session = readGoogleSession();
+    const res = await fetch(`${API_BASE}/profiles?${query.toString()}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        ...(session?.idToken ? { Authorization: `Bearer ${session.idToken}` } : {}),
+      },
+    });
+    if (!res.ok) return { twins: [], profiles: [] };
+    const data = await res.json();
+    if (!data?.ok) return { twins: [], profiles: [] };
+    return {
+      twins: Array.isArray(data.twins) ? (data.twins as TasteTwinMatch[]) : [],
+      profiles: Array.isArray(data.profiles) ? (data.profiles as TasteTwinMatch[]) : [],
+    };
+  } catch {
+    return { twins: [], profiles: [] };
+  }
+}
+
 
 

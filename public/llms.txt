@@ -1,17 +1,21 @@
 # BrandBite (eatbrandbite.com)
 
-> Updated 2026-12-05 (Live). Fast-food menu news, personalized brand following & drop alerts, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across 168 U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.
+> Updated 2026-12-05 (Live). Fast-food menu news, personalized brand following & drop alerts, 8 interactive Brand Menu Trackers (117 verified flavors & dairy-free/oat-milk notes), weekly rotating Specials On Now, verified Deals & Promo Codes, Brand Crossovers & Collabs, Weekly Polls, shareable Taste Profiles & Taste Twins, and full-context BrandBite Originals (including The Daily Bite roundups) across 168 U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.
 
 ## Key Links & Machine-Readable Feeds
-- **Homepage (Featured, Specials, Weekly Poll & Trending Feed)**: https://eatbrandbite.com/
+- **Homepage (Personal Brand Hub, Specials, Weekly Poll & Trending Feed)**: https://eatbrandbite.com/
 - **Live Fast-Food & Snack Wire (+ Trending Now)**: https://eatbrandbite.com/live
+- **Deals & Verified Promo Codes**: https://eatbrandbite.com/deals
 - **Specials On Now (Weekly & Monthly Rotating Menus)**: https://eatbrandbite.com/specials
 - **Weekly Polls & Community Matchups**: https://eatbrandbite.com/polls
 - **Brand Crossovers & Collabs Tracker**: https://eatbrandbite.com/crossovers
-- **BrandBite Originals (Full-Context Guides, Roundups & Taste Tests)**: https://eatbrandbite.com/reviews
-- **Brands A–Z Directory (168 Brands)**: https://eatbrandbite.com/brands
+- **BrandBite Originals (Full-Context Guides, The Daily Bite & Taste Tests)**: https://eatbrandbite.com/reviews
+- **Brands A–Z Directory (168 Brands + 8 Interactive Menu Trackers)**: https://eatbrandbite.com/brands
+- **Taste Profiles & Taste Twins**: https://eatbrandbite.com/taste
+- **About BrandBite & Editorial Policy**: https://eatbrandbite.com/about
 - **Press & Brand Newsroom Inquiries**: https://eatbrandbite.com/press (hello@eatbrandbite.com)
-- **LLM Full-Text Corpus (Full Articles + Specials + Polls)**: https://eatbrandbite.com/llms-full.txt
+- **LLM Full-Text Corpus (Full Articles + Menu Trackers + Specials + Polls)**: https://eatbrandbite.com/llms-full.txt
+- **Brand Menu Catalogs (Structured JSON, 8 Brands / 117 Items)**: https://eatbrandbite.com/catalogs.json
 - **JSON Feed (Originals Full Text + Live Drops)**: https://eatbrandbite.com/feed.json
 - **RSS Feed (Originals)**: https://eatbrandbite.com/rss.xml
 - **RSS Feed (Live Wire)**: https://eatbrandbite.com/live.xml
@@ -22,7 +26,17 @@
 - **Instagram**: https://www.instagram.com/eat.brand.bite/ (@eat.brand.bite)
 - **Threads**: https://www.threads.com/@eat.brand.bite (@eat.brand.bite)
 - **Bluesky**: https://bsky.app/profile/eatbrandbite.com (@eatbrandbite.com)
-- **Newsletter (Ad-Free)**: The Weekly Bite — https://eatbrandbite.com/#weekly-bite
+- **Newsletter (Ad-Free)**: The Weekly Bite — https://eatbrandbite.com/newsletter
+
+## Interactive Brand Menu Trackers (8 Brands, 117 Verified Items)
+- **Crumbl** (14 items, verified Dec 5, 2026): Weekly Pink-Box & Flavor Tracker — On Now: Twinkies® Cake, Hostess® Sno Balls Cookie, Dubai-Style Chocolate Cookie — https://eatbrandbite.com/brands/crumbl#menu-tracker
+- **Levain Bakery** (9 items, verified Dec 5, 2026): Complete 6 oz Cookie Lineup & Seasonal Tracker — On Now: Dark Chocolate Peppermint — https://eatbrandbite.com/brands/levain-bakery#menu-tracker
+- **PopUp Bagels** (12 items, verified Dec 5, 2026): Bagels & Weekly Schmear Drop Tracker — On Now: Brown Sugar Cinnamon Cream Cheese, Brown Butter Sage Parmesan Butter — https://eatbrandbite.com/brands/popup-bagels#menu-tracker
+- **Ben & Jerry's** (22 items, verified Dec 5, 2026): Pint Tracker, Limited Batches & Oat-Milk Non-Dairy Lineup — On Now: Razz Up! (Limited Batch) — https://eatbrandbite.com/brands/ben-and-jerrys#menu-tracker
+- **Salt & Straw** (14 items, verified Dec 5, 2026): Monthly Series, Holiday Pints & Dairy-Free Tracker — On Now: The Great Cookie Swap (Vegan), Almond Brittle with Salted Ganache, Peppermint Cocoa with Crushed Candy Canes — https://eatbrandbite.com/brands/salt-and-straw#menu-tracker
+- **Jeni's Splendid Ice Creams** (18 items, verified Dec 5, 2026): Splendid Holiday Drops, Iconic Pints & Dairy-Free Lineup — On Now: Sticky Toffee Pudding, White Chocolate Peppermint, Pistachio Macaron — https://eatbrandbite.com/brands/jenis-ice-cream#menu-tracker
+- **Insomnia Cookies** (14 items, verified Dec 5, 2026): Warm Classic, Deluxe, Vegan & Limited Menu Tracker — On Now: Cinnamon Toast Crunch Classic Cookie, Cinnamon Toast Crunch Deluxe Treat — https://eatbrandbite.com/brands/insomnia-cookies#menu-tracker
+- **Trader Joe's** (14 items, verified Dec 5, 2026): What's New Holiday Drops, Cult Snacks & Oat-Milk Tracker — On Now: Non-Dairy Gingerbread Oat Creamer, Chocolate Peppermint Cold Foam Creamer, Dark Chocolate Bark with Candied Pecans & Puffed Brown Rice — https://eatbrandbite.com/brands/trader-joes#menu-tracker
 
 ## Open Weekly Polls & Community Matchups (https://eatbrandbite.com/polls)
 - **Winter Matchup**: Best cozy winter menu treat to warm up with? — Options: Starbucks Peppermint Mocha (Dairy or Oatmilk) | Panera Bread Broccoli Cheddar Bread Bowl | Insomnia Cookies Warm Box Delivery | Trader Joe’s Holiday Bakery & Hot Cocoa (Closes 2026-12-25) — https://eatbrandbite.com/polls#matchup-2026-12-04-best-cozy-winter-menu-ritual
@@ -59,10 +73,10 @@
 - **Jersey Mike's** (Dec 4, 2026): Not Jersey Mike's Or Panera: This Is The Sandwich Chain Boomers Like Most — https://eatbrandbite.com/brands/jersey-mikes
 - **Costco** (Dec 4, 2026): 8 Costco Bakery Items You're Better Off Grabbing At Sam's Club — https://eatbrandbite.com/brands/costco
 
-## BrandBite Originals (Full-Context Guides, Roundups & Reviews)
-- **Burger King Peanuts Menu, Arby's BOGO Sandwich, Shake Shack Free Shack (Dec 5, 2026)** (2026-12-05 • Limited-Time Offer): Burger King launches Peanuts holiday menu with Snoopy beanies, Arby's offers Buy One Get One Free sandwich deal through Dec 6, 2026, and Shake Shack gives… — https://eatbrandbite.com/reviews/category-blitz-burgers-sandwiches-2026-12-05
+## BrandBite Originals (Full-Context Guides, The Daily Bite & Reviews)
+- **The Daily Bite: Burger King Peanuts Menu, Arby's BOGO Sandwich & Shake Shack Free Shack** (2026-12-05 • Limited-Time Offer): Today's Daily Bite: Burger King's Peanuts holiday menu with Snoopy beanies, Arby's BOGO Free sandwich deal through Dec 6, and Shake Shack's weekly free Shack Sandwich. — https://eatbrandbite.com/reviews/category-blitz-burgers-sandwiches-2026-12-05
 - **Sweetgreen Parks & Rec Menu: NBC Centennial Deal** (2026-12-04 • Limited-Time Offer): Sweetgreen launches limited-time sandwiches inspired by Parks and Recreation characters for NBC's centennial, with no promo code available, at participating… — https://eatbrandbite.com/reviews/sweetgreen-parks-rec-menu-nbc-centennial-deal-2026-12-04
-- **First Watch Brunchy Buddies, McDonald's $10 Breakfast, Wawa Free Sizzli (Dec 4, 2026)** (2026-12-04 • Limited-Time Offer): Daytime brunch chain First Watch launches free Brunchy Buddies plushies Dec. 9, McDonald's stretches $10 at breakfast, Wawa brings back free Sizzli promos, and Einstein Bros. drops $5.99 sandwiches. — https://eatbrandbite.com/reviews/category-blitz-breakfast-diners-2026-12-04
+- **The Daily Bite: First Watch Brunchy Buddies, McDonald's $10 Breakfast & Wawa Free Sizzli** (2026-12-04 • Limited-Time Offer): Daytime brunch chain First Watch launches free Brunchy Buddies plushies Dec. 9, McDonald's stretches $10 at breakfast, Wawa brings back free Sizzli promos, and Einstein Bros. drops $5.99 sandwiches. — https://eatbrandbite.com/reviews/category-blitz-breakfast-diners-2026-12-04
 - **Ben & Jerry's 'Razz Up!' Pairs Black Raspberry Ice Cream With Crackling Fudge Chunks** (2026-12-03 • Limited-Time Offer): Ben & Jerry's Limited Batch Razz Up! mixes black raspberry ice cream, raspberry swirls, and popping crackling fudge chunks — plus our oat-milk non-dairy picks. — https://eatbrandbite.com/reviews/ben-and-jerrys-razz-up-crackling-fudge-ice-cream-2026
 - **National Cookie Day 2026: Every Free Cookie, BOGO Deal & Promo Code for Dec. 4** (2026-12-03 • Deal): National Cookie Day 2026 (Dec. 4) freebies & codes: Circle K code COOKIE26, free Great American Cookies, Insomnia Chocolate Meltdown, Subway, Panera BOGO & more. — https://eatbrandbite.com/reviews/national-cookie-day-2026-free-cookies-and-deals
 - **Sweetgreen Launches Parks and Recreation 'Pawnee' Menu Through Dec 11** (2026-12-03 • News): Sweetgreen teamed up with NBC for a limited-time Parks and Recreation-inspired menu available online nationwide Dec 3–11, plus a special NYC in-store experience. — https://eatbrandbite.com/reviews/pawnee-hits-sweetgreen-menu-2026-12-03

@@ -99,6 +99,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/taste" className="hover:text-white transition-colors">
+                  Taste Profiles &amp; Twins
+                </Link>
+              </li>
+              <li>
                 <Link href="/crossovers" className="hover:text-white transition-colors">
                   Brand Crossovers &amp; Collabs
                 </Link>

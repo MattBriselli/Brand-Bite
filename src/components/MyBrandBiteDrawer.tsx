@@ -43,14 +43,17 @@ import {
 } from "@/lib/personalization";
 import {
   computeTasteProfile,
+  fetchTasteTwins,
   removeFlavorRating,
   removeWatchFlavor,
   resetHubLayout,
+  slugifyTasteHandle,
   updateHubLayout,
   useHubLayout,
   useRatings,
   useTasteSignals,
   useWatchlist,
+  type TasteTwinMatch,
 } from "@/lib/taste-profile";
 
 interface MyBrandBiteDrawerProps {
@@ -74,6 +77,7 @@ export function MyBrandBiteDrawer({
   const savedLogCount = ratingsList.length + watchlistList.length;
   const [tab, setTab] = useState<AccountDrawerTab>(initialTab);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [topTwin, setTopTwin] = useState<TasteTwinMatch | null>(null);
   const drawerRootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -82,6 +86,27 @@ export function MyBrandBiteDrawer({
       setConfirmClear(false);
     }
   }, [open, initialTab]);
+
+  // Fetch top Taste Twin match when viewing Tastes tab
+  useEffect(() => {
+    if (!open || tab !== "ratings") return;
+    if (followedBrands.length === 0 && ratingsList.length === 0 && watchlistList.length === 0) {
+      setTopTwin(null);
+      return;
+    }
+    let active = true;
+    fetchTasteTwins({
+      followedBrands,
+      ratingsList,
+      watchlistList,
+      mode: "twins",
+    }).then(({ twins }) => {
+      if (active) setTopTwin(twins[0] || null);
+    });
+    return () => {
+      active = false;
+    };
+  }, [open, tab, followedBrands, ratingsList, watchlistList]);
 
   useEffect(() => {
     if (!open) return;
@@ -149,12 +174,15 @@ export function MyBrandBiteDrawer({
   });
 
   const handleShareTasteProfile = async () => {
+    const shareUrl = user?.handle
+      ? `https://eatbrandbite.com/taste?u=${slugifyTasteHandle(user.handle)}`
+      : "https://eatbrandbite.com/taste";
     try {
       if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
         await navigator.share({
           title: `${tasteProfile.archetype.emoji} My BrandBite Taste Profile: ${tasteProfile.archetype.title}`,
           text: tasteProfile.shareText,
-          url: "https://eatbrandbite.com",
+          url: shareUrl,
         });
         return;
       }
@@ -599,12 +627,51 @@ export function MyBrandBiteDrawer({
                         ? `Top brands: ${tasteProfile.topBrands.join(" · ")}`
                         : "Rate & follow brands to sharpen your profile"}
                     </span>
-                    {tasteProfile.ratedCount > 0 && (
-                      <span className="tabular-nums shrink-0 text-[var(--text-primary)]">
-                        {tasteProfile.ratedCount} rated • {tasteProfile.avgRating.toFixed(1)}★
-                      </span>
-                    )}
+                    <Link
+                      href={
+                        user?.handle
+                          ? `/taste?u=${encodeURIComponent(slugifyTasteHandle(user.handle))}`
+                          : "/taste"
+                      }
+                      onClick={onClose}
+                      className="shrink-0 font-extrabold text-[var(--accent-brand)] hover:underline"
+                    >
+                      Full Profile →
+                    </Link>
                   </div>
+
+                  {topTwin && (
+                    <Link
+                      href={`/taste?u=${encodeURIComponent(topTwin.handleSlug)}`}
+                      onClick={onClose}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-2 hover:bg-emerald-500/16 transition-colors"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <PseudonymAvatar
+                          seed={topTwin.avatarSeed}
+                          name={topTwin.handle}
+                          size={24}
+                        />
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-extrabold text-emerald-800 dark:text-emerald-200 truncate">
+                            🤝 {topTwin.matchPct}% Taste Twin: {topTwin.handle}
+                          </p>
+                          <p className="text-[10px] text-emerald-700 dark:text-emerald-300 truncate">
+                            {topTwin.sharedBrands.length > 0
+                              ? `Shared: ${topTwin.sharedBrands
+                                  .slice(0, 2)
+                                  .map((s) => brandLookup.get(s)?.name || s)
+                                  .join(", ")}`
+                              : "Compare profiles →"}
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight
+                        className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-300 shrink-0"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  )}
                 </div>
               )}
 

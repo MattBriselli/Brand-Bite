@@ -160,12 +160,17 @@ export function buildBrandSeoMetadata({
   wireItems,
   brandReviews,
   activeSpecial,
+  brandCatalog,
   fallbackSyncDate,
 }: {
   brand: BrandInfo;
   wireItems: LiveFeedItem[];
   brandReviews: Article[];
   activeSpecial?: WeeklySpecial;
+  brandCatalog?: {
+    items: { name: string; status: string; dairyFree?: boolean; oatMilk?: boolean }[];
+    lastVerifiedAt: string;
+  } | null;
   fallbackSyncDate?: string;
 }): { title: string; description: string; latestIso: string | null } {
   const latestItem = wireItems[0];
@@ -180,9 +185,11 @@ export function buildBrandSeoMetadata({
   const reviewTs = dedicatedReview
     ? Date.parse(dedicatedReview.publishedTimestamp || dedicatedReview.publishedAt)
     : NaN;
+  const catalogTs = brandCatalog ? Date.parse(brandCatalog.lastVerifiedAt) : NaN;
   const newestTs = Math.max(
     Number.isFinite(wireTs) ? wireTs : 0,
-    Number.isFinite(reviewTs) ? reviewTs : 0
+    Number.isFinite(reviewTs) ? reviewTs : 0,
+    Number.isFinite(catalogTs) ? catalogTs : 0
   );
   const latestIso = newestTs > 0 ? new Date(newestTs).toISOString() : null;
   const monthYear = formatMonthYear(newestTs > 0 ? newestTs : fallbackSyncDate);
@@ -191,6 +198,10 @@ export function buildBrandSeoMetadata({
 
   // Compact base title that stays cleanly <= 65 chars even for long chain names
   const buildDefaultBrandTitle = () => {
+    if (brandCatalog && brandCatalog.items.length > 0) {
+      const trackerTitle = `${brand.name} Menu Tracker & Drops (${monthYear}) | BrandBite`;
+      if (trackerTitle.length <= 65) return trackerTitle;
+    }
     const full = `${brand.name} New Menu Items & Deals (${monthYear}) | BrandBite`;
     if (full.length <= 65) return full;
     const medium = `${brand.name} Menu & Deals (${monthYear}) | BrandBite`;
@@ -236,12 +247,21 @@ export function buildBrandSeoMetadata({
     }
   }
 
-  // Dynamic description: surface concrete latest items, flavors, promo codes, and count
+  // Dynamic description: surface concrete latest items, flavors, promo codes, and catalog tracker stats
   const highlights: string[] = [];
   if (activeSpecial?.flavors?.length) {
     highlights.push(activeSpecial.flavors.slice(0, 2).join(", "));
   } else if (activeSpecial?.headline) {
     highlights.push(activeSpecial.headline);
+  }
+  if (brandCatalog && brandCatalog.items.length > 0 && highlights.length < 2) {
+    const activeCatalogItems = brandCatalog.items
+      .filter((i) => i.status === "new-drop" || i.status === "upcoming")
+      .slice(0, 2)
+      .map((i) => i.name);
+    if (activeCatalogItems.length > 0) {
+      highlights.push(activeCatalogItems.join(", "));
+    }
   }
   if (dedicatedReview) {
     highlights.push(clampAtWord(dedicatedReview.seoTitle || dedicatedReview.title, 54));
@@ -258,7 +278,22 @@ export function buildBrandSeoMetadata({
   }
 
   let description: string;
-  if (highlights.length > 0) {
+  if (brandCatalog && brandCatalog.items.length > 0) {
+    const hasOat = brandCatalog.items.some((i) => i.oatMilk);
+    const hasDf = brandCatalog.items.some((i) => i.dairyFree);
+    const dietNote = hasOat
+      ? " + oat-milk picks"
+      : hasDf
+      ? " + dairy-free options"
+      : "";
+    const highlightPart =
+      highlights.length > 0 ? ` Featuring ${highlights.slice(0, 2).join("; ")}.` : "";
+    description = clampAtWord(
+      `Track & rate ${brandCatalog.items.length} ${brand.name} menu items${dietNote} (${monthYear}).${highlightPart} Live drops & alerts on BrandBite.`,
+      158,
+      true
+    );
+  } else if (highlights.length > 0) {
     const countPart =
       totalCount > 1
         ? ` Plus ${totalCount} live ${brand.name} drops, deals & dates.`

@@ -85,6 +85,7 @@ export async function generateMetadata({
     wireItems,
     brandReviews,
     activeSpecial,
+    brandCatalog,
     fallbackSyncDate: INITIAL_LIVE_FEED.lastSyncedAt,
   });
 
@@ -211,6 +212,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
     wireItems,
     brandReviews,
     activeSpecial,
+    brandCatalog,
     fallbackSyncDate: INITIAL_LIVE_FEED.lastSyncedAt,
   });
 
@@ -229,6 +231,30 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
         },
         isPartOf: { "@id": "https://eatbrandbite.com/#website" },
       },
+      ...(brandCatalog && brandCatalog.items.length > 0
+        ? [
+            {
+              "@type": "Menu",
+              name: `${brand.name} — ${brandCatalog.title}`,
+              description: brandCatalog.subtitle,
+              url: `https://eatbrandbite.com/brands/${brand.slug}#menu-tracker`,
+              hasMenuSection: [
+                {
+                  "@type": "MenuSection",
+                  name: `${brand.name} Tracked Menu Lineup`,
+                  hasMenuItem: brandCatalog.items.map((item) => ({
+                    "@type": "MenuItem",
+                    name: item.name,
+                    description: item.summary,
+                    ...(item.dairyFree || item.oatMilk
+                      ? { suitableForDiet: "https://schema.org/VeganDiet" }
+                      : {}),
+                  })),
+                },
+              ],
+            },
+          ]
+        : []),
       ...(wireItems.length > 0 || brandReviews.length > 0
         ? [
             {

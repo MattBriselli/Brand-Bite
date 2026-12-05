@@ -1,0 +1,1211 @@
+{
+  "updatedAt": "2026-12-05T19:44:53.878Z",
+  "siteUrl": "https://eatbrandbite.com",
+  "brandCount": 8,
+  "totalItems": 117,
+  "catalogs": [
+    {
+      "brandSlug": "crumbl",
+      "brandName": "Crumbl",
+      "catalogId": "catalog-crumbl",
+      "url": "https://eatbrandbite.com/brands/crumbl#menu-tracker",
+      "title": "Weekly Pink-Box & Flavor Tracker",
+      "subtitle": "Track every cookie and dessert in this week's rotating lineup alongside Crumbl's permanent classics and fan-favorite vault drops.",
+      "officialMenuUrl": "https://crumblcookies.com/",
+      "dairyFreeNote": "Dairy-Free Watch: Crumbl's current cookies and cakes are baked with dairy butter and cream — no dedicated dairy-free cookie line is on the menu yet.",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 14,
+      "items": [
+        {
+          "slug": "twinkies-cake",
+          "name": "Twinkies® Cake",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "Hostess® Collab • Nov 30 – Dec 5",
+          "summary": "Golden sponge cake filled and topped with classic Hostess-inspired vanilla creme.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "hostess-sno-balls-cookie",
+          "name": "Hostess® Sno Balls Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "Hostess® Collab • Nov 30 – Dec 5",
+          "summary": "Rich chocolate cookie topped with fluffy marshmallow frosting and toasted pink coconut.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "dubai-style-chocolate-cookie",
+          "name": "Dubai-Style Chocolate Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "Nov 30 – Dec 5",
+          "summary": "Chocolate cookie layered with crunchy kataifi pastry, creamy pistachio filling, and milk chocolate.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "turtle-cheesecake",
+          "name": "Turtle Cheesecake",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "Nov 30 – Dec 5",
+          "summary": "Cookies-and-cream crust cheesecake drizzled with caramel, fudge, and chopped pecans.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "the-cookie-that-stole-christmas",
+          "name": "The Cookie That Stole Christmas",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "Nov 30 – Dec 5",
+          "summary": "Festive green vanilla sugar cookie finished with sweet frosting and a red candy heart.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "molten-lava-cookie",
+          "name": "Molten Lava Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "Nov 30 – Dec 5",
+          "summary": "Warm dark chocolate cookie stuffed with gooey hot fudge and dusted with powdered sugar.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "frosty-cocoa-cake-candy-cane",
+          "name": "Frosty Cocoa Cake: Candy Cane",
+          "group": "Next Week's Spoilers",
+          "status": "upcoming",
+          "windowLabel": "Drops Dec 7 – Dec 13",
+          "summary": "Chilled chocolate cake finished with whipped peppermint frosting and crushed candy cane.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "holiday-red-velvet-sandwich",
+          "name": "Holiday Red Velvet Sandwich Cookie",
+          "group": "Next Week's Spoilers",
+          "status": "upcoming",
+          "windowLabel": "Drops Dec 7 – Dec 13",
+          "summary": "Two soft red velvet cookies sandwiched around tangy cream cheese frosting and festive sprinkles.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "milk-chocolate-chip",
+          "name": "Milk Chocolate Chip",
+          "group": "Signature & Rotating Vault",
+          "status": "permanent",
+          "summary": "Crumbl's thick, soft-baked OG loaded with oversized milk chocolate chips.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "semi-sweet-chocolate-chunk",
+          "name": "Semi-Sweet Chocolate Chunk",
+          "group": "Signature & Rotating Vault",
+          "status": "permanent",
+          "summary": "Balanced semi-sweet chocolate chunks topped with flaky sea salt.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "classic-pink-sugar",
+          "name": "Classic Pink Sugar",
+          "group": "Signature & Rotating Vault",
+          "status": "rotating",
+          "summary": "Chilled vanilla sugar cookie crowned with sweet almond-scented pink frosting.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "churro-cookie",
+          "name": "Churro Cookie",
+          "group": "Signature & Rotating Vault",
+          "status": "rotating",
+          "summary": "Cinnamon cookie swirled with cinnamon buttercream frosting and dusted in cinnamon sugar.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "biscoff-lava-cookie",
+          "name": "Biscoff Lava Cookie",
+          "group": "Signature & Rotating Vault",
+          "status": "rotating",
+          "summary": "Spiced cookie filled with warm melted Biscoff cookie butter and topped with cookie crumbles.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "tres-leches-cake",
+          "name": "Tres Leches Cake",
+          "group": "Signature & Rotating Vault",
+          "status": "rotating",
+          "summary": "Light vanilla cake soaked in classic tres leches sauce with whipped cream and cinnamon.",
+          "dairyFree": false,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "levain-bakery",
+      "brandName": "Levain Bakery",
+      "catalogId": "catalog-levain-bakery",
+      "url": "https://eatbrandbite.com/brands/levain-bakery#menu-tracker",
+      "title": "Complete 6 oz Cookie Lineup & Seasonal Tracker",
+      "subtitle": "Every signature Levain Bakery cookie plus holiday drops — crisp on the outside, molten in the middle, and ready to rate.",
+      "officialMenuUrl": "https://levainbakery.com/collections/our-cookies",
+      "dairyFreeNote": "Dairy-Free Watch: Levain bakes a dedicated Vegan & Gluten-Free Chocolate Chip Walnut cookie made with creamy cashew butter (shared bakery equipment).",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 9,
+      "items": [
+        {
+          "slug": "dark-chocolate-peppermint",
+          "name": "Dark Chocolate Peppermint",
+          "group": "Seasonal Drop",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 Limited",
+          "summary": "Deep dark chocolate dough packed with semisweet chocolate chips and cool peppermint chips.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chocolate-chip-walnut",
+          "name": "Chocolate Chip Walnut",
+          "group": "Signature 6 oz Cookies",
+          "status": "permanent",
+          "summary": "The 1995 Upper West Side original loaded with semisweet chocolate chips and toasted walnuts.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "two-chip-chocolate-chip",
+          "name": "Two-Chip Chocolate Chip",
+          "group": "Signature 6 oz Cookies",
+          "status": "permanent",
+          "summary": "Nut-free icon packed wall-to-wall with rich semisweet and dark chocolate chips.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "dark-chocolate-chocolate-chip",
+          "name": "Dark Chocolate Chocolate Chip",
+          "group": "Signature 6 oz Cookies",
+          "status": "permanent",
+          "summary": "Fudgy French cocoa dough folded with melty semisweet chocolate chips.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "dark-chocolate-peanut-butter-chip",
+          "name": "Dark Chocolate Peanut Butter Chip",
+          "group": "Signature 6 oz Cookies",
+          "status": "permanent",
+          "summary": "Rich dark chocolate cookie bursting with creamy, sweet-salty peanut butter chips.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "oatmeal-raisin",
+          "name": "Oatmeal Raisin",
+          "group": "Signature 6 oz Cookies",
+          "status": "permanent",
+          "summary": "Hearty rolled oats, warm cinnamon spice, and plump raisins with golden caramelized edges.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "caramel-coconut-chocolate-chip",
+          "name": "Caramel Coconut Chocolate Chip",
+          "group": "Signature 6 oz Cookies",
+          "status": "permanent",
+          "summary": "Sweet caramel chips, toasted shredded coconut, and semisweet chocolate in golden dough.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "vegan-gf-chocolate-chip-walnut",
+          "name": "Vegan & Gluten-Free Chocolate Chip Walnut",
+          "group": "Plant-Based & Bakery Classics",
+          "status": "permanent",
+          "summary": "Plant-based, wheat-free take baked with rich cashew butter, vegan chocolate chips, and walnuts.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "black-and-white-cookie",
+          "name": "Black & White Cookie",
+          "group": "Plant-Based & Bakery Classics",
+          "status": "permanent",
+          "summary": "Bakery-case NYC staple: tender lemon-kissed cake cookie glazed half vanilla, half dark chocolate.",
+          "dairyFree": false,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "popup-bagels",
+      "brandName": "PopUp Bagels",
+      "catalogId": "catalog-popup-bagels",
+      "url": "https://eatbrandbite.com/brands/popup-bagels#menu-tracker",
+      "title": "Bagels & Weekly Schmear Drop Tracker",
+      "subtitle": "Track PopUp Bagels' hot rip-and-dip bagel lineup, always-on classic schmears, and rotating weekly limited schmear drops.",
+      "officialMenuUrl": "https://www.popupbagels.com/menu",
+      "dairyFreeNote": "Dairy-Free Watch: PopUp Bagels' five core bagels are dairy-free by default; schmears and butters are dairy-based (check local shops for seasonal plant-based drops).",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 12,
+      "items": [
+        {
+          "slug": "brown-sugar-cinnamon-cream-cheese",
+          "name": "Brown Sugar Cinnamon Cream Cheese",
+          "group": "Weekly Schmear Drops",
+          "status": "new-drop",
+          "windowLabel": "On Menus Now • Dec 3 Drop",
+          "summary": "Whipped cream cheese swirled with cozy brown sugar and warm cinnamon spice.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "brown-butter-sage-parmesan-butter",
+          "name": "Brown Butter Sage Parmesan Butter",
+          "group": "Weekly Schmear Drops",
+          "status": "new-drop",
+          "windowLabel": "On Menus Now • Dec 3 Drop",
+          "summary": "Savory browned butter whipped with crispy sage notes and nutty aged parmesan.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "gingersnap-cookie-butter",
+          "name": "Gingersnap Cookie Butter",
+          "group": "Weekly Schmear Drops",
+          "status": "upcoming",
+          "windowLabel": "Upcoming • Drops Dec 10",
+          "summary": "Spiced holiday gingersnap cookie butter designed for ripping and dipping hot bagels.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "plain-schmear",
+          "name": "Plain Cream Cheese Schmear",
+          "group": "Classic Schmears",
+          "status": "permanent",
+          "summary": "Light, ultra-whipped classic cream cheese built for dipping warm bagels.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "scallion-schmear",
+          "name": "Scallion Cream Cheese Schmear",
+          "group": "Classic Schmears",
+          "status": "permanent",
+          "summary": "PopUp's signature bright, fresh-chopped scallion whipped cream cheese.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "salted-butter",
+          "name": "Salted Butter",
+          "group": "Classic Schmears",
+          "status": "permanent",
+          "summary": "Rich whipped salted butter that melts right into a fresh-out-of-the-oven crust.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "brown-sugar-cinnamon-butter",
+          "name": "Brown Sugar Cinnamon Butter",
+          "group": "Classic Schmears",
+          "status": "permanent",
+          "summary": "Sweet, whipped cinnamon-sugar compound butter.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "plain-bagel",
+          "name": "Plain Bagel",
+          "group": "Fresh Baked Bagels",
+          "status": "permanent",
+          "summary": "Crisp blistered crust with a chewy, airy crumb — served whole and hot.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "everything-bagel",
+          "name": "Everything Bagel",
+          "group": "Fresh Baked Bagels",
+          "status": "permanent",
+          "summary": "Generously coated in toasted garlic, onion, sesame, poppy seed, and flaky salt.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "sesame-bagel",
+          "name": "Sesame Bagel",
+          "group": "Fresh Baked Bagels",
+          "status": "permanent",
+          "summary": "Nutty toasted sesame crust that shines with scallion schmear or salted butter.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "poppy-seed-bagel",
+          "name": "Poppy Seed Bagel",
+          "group": "Fresh Baked Bagels",
+          "status": "permanent",
+          "summary": "Classic New York poppy seed finish with a crisp golden exterior.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "salt-bagel",
+          "name": "Salt Bagel",
+          "group": "Fresh Baked Bagels",
+          "status": "permanent",
+          "summary": "Coarse sea salt crust — elite pairing with sweet cinnamon butter or plain cream cheese.",
+          "dairyFree": true,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "ben-and-jerrys",
+      "brandName": "Ben & Jerry's",
+      "catalogId": "catalog-ben-and-jerrys",
+      "url": "https://eatbrandbite.com/brands/ben-and-jerrys#menu-tracker",
+      "title": "Pint Tracker, Limited Batches & Oat-Milk Non-Dairy Lineup",
+      "subtitle": "Rate Ben & Jerry's Limited Batch drops, iconic grocery pints, and their upgraded creamy oat-milk Non-Dairy collection.",
+      "officialMenuUrl": "https://www.benjerry.com/flavors",
+      "dairyFreeNote": "Oat-Milk Watch: Ben & Jerry's upgraded its Non-Dairy pint lineup to a super-creamy oat milk base — tap 'Oat Milk' below to filter all dairy-free pints.",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 22,
+      "items": [
+        {
+          "slug": "razz-up-limited-batch",
+          "name": "Razz Up! (Limited Batch)",
+          "group": "Limited Batch Drops",
+          "status": "new-drop",
+          "windowLabel": "Limited Batch • On Shelves Now",
+          "summary": "Black raspberry ice cream packed with jammy raspberry swirls and popping crackling fudge chunks.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "non-dairy-phish-food-oat",
+          "name": "Non-Dairy Phish Food (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Creamy oat-milk chocolate base loaded with gooey marshmallow swirls, caramel, and fudge fish.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-milk-and-cookies-oat",
+          "name": "Non-Dairy \"Milk\" & Cookies (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Vanilla oat-milk frozen dessert packed with chocolate cookie swirls and chocolate chip cookies.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-cherry-garcia-oat",
+          "name": "Non-Dairy Cherry Garcia (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Cherry oat-milk base studded with sweet cherries and rich fudge flakes.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-chocolate-fudge-brownie-oat",
+          "name": "Non-Dairy Chocolate Fudge Brownie (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Decadent oat-milk chocolate base loaded with chewy Greyston Bakery vegan fudge brownies.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-cookie-dough-oat",
+          "name": "Non-Dairy Chocolate Chip Cookie Dough (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Vanilla oat-milk base packed with gobs of plant-based chocolate chip cookie dough and fudge flakes.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-mint-chocolate-cookie-oat",
+          "name": "Non-Dairy Mint Chocolate Cookie (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Cool peppermint oat-milk base loaded with crunchy chocolate sandwich cookies.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-pb-and-cookies-oat",
+          "name": "Non-Dairy Peanut Butter & Cookies (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Vanilla oat-milk base with chocolate sandwich cookies and thick crunchy peanut butter swirls.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-tonight-dough-oat",
+          "name": "Non-Dairy The Tonight Dough (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Caramel and chocolate oat-milk bases with chocolate cookie swirls, cookie dough, and PB cookie dough.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-americone-dream-oat",
+          "name": "Non-Dairy Americone Dream (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Vanilla oat-milk base with fudge-covered waffle cone pieces and salted caramel swirls.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-strawberry-cheezecake-oat",
+          "name": "Non-Dairy Strawberry Cheezecake (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Strawberry cheezecake oat-milk base with sweet strawberries and a thick graham cracker swirl.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "non-dairy-change-the-whirled-oat",
+          "name": "Non-Dairy Change the Whirled (Oat Milk)",
+          "group": "Oat-Milk Non-Dairy Pints",
+          "status": "permanent",
+          "summary": "Caramel oat-milk base loaded with fudge chips, graham cracker swirls, and chocolate cookie swirls.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "half-baked",
+          "name": "Half Baked",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Chocolate and vanilla ice creams loaded with both fudge brownies and chocolate chip cookie dough.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "cherry-garcia",
+          "name": "Cherry Garcia",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Iconic cherry ice cream packed with sweet cherries and crisp fudge flakes.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chocolate-chip-cookie-dough",
+          "name": "Chocolate Chip Cookie Dough",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "The pint that started it all: vanilla ice cream with generous gobs of chocolate chip cookie dough.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "phish-food",
+          "name": "Phish Food",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Chocolate ice cream with gooey marshmallow swirls, caramel ribbons, and fudge fish.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "the-tonight-dough",
+          "name": "The Tonight Dough",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Caramel and chocolate ice creams packed with cookie swirls and two kinds of cookie dough.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "americone-dream",
+          "name": "Americone Dream",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Vanilla ice cream with fudge-covered waffle cone pieces and a thick caramel swirl.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chunky-monkey",
+          "name": "Chunky Monkey",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Banana ice cream packed with dark fudge chunks and crunchy walnuts.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chocolate-fudge-brownie",
+          "name": "Chocolate Fudge Brownie",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Rich chocolate ice cream packed with chewy Greyston Bakery fudge brownies.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "peanut-butter-cup",
+          "name": "Peanut Butter Cup",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Smooth peanut butter ice cream packed with rich, chunky peanut butter cups.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "strawberry-cheesecake",
+          "name": "Strawberry Cheesecake",
+          "group": "Classic Dairy Pints",
+          "status": "permanent",
+          "summary": "Strawberry cheesecake ice cream with real strawberries and a buttery graham cracker swirl.",
+          "dairyFree": false,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "salt-and-straw",
+      "brandName": "Salt & Straw",
+      "catalogId": "catalog-salt-and-straw",
+      "url": "https://eatbrandbite.com/brands/salt-and-straw#menu-tracker",
+      "title": "Monthly Series, Holiday Pints & Dairy-Free Tracker",
+      "subtitle": "Track Salt & Straw's 5-flavor December Holiday Series, NYT Cooking Cookie Week collabs, signature scoop-shop classics, and plant-based pints.",
+      "officialMenuUrl": "https://saltandstraw.com/collections/all-flavors",
+      "dairyFreeNote": "Dairy-Free Watch: Roughly one-fifth of Salt & Straw's menu is vegan year-round — including 'The Great Cookie Swap (v)' for December plus coconut-cream classics.",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 14,
+      "items": [
+        {
+          "slug": "the-great-cookie-swap-v",
+          "name": "The Great Cookie Swap (Vegan)",
+          "group": "December Holiday Series",
+          "status": "new-drop",
+          "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "summary": "Coconut cream ice cream packed with vegan sugar cookies, chocolate crinkles, pecan sandies, and a Biscoff cookie butter swirl.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "almond-brittle-with-salted-ganache",
+          "name": "Almond Brittle with Salted Ganache",
+          "group": "December Holiday Series",
+          "status": "new-drop",
+          "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "summary": "Double Fold Vanilla ice cream folded with buttery almond brittle shards and rich salted chocolate ganache.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "peppermint-cocoa-crushed-candy-canes",
+          "name": "Peppermint Cocoa with Crushed Candy Canes",
+          "group": "December Holiday Series",
+          "status": "new-drop",
+          "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "summary": "Milk chocolate ice cream swirled with peppermint fudge and chocolate-dipped crushed candy canes.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "gingerbread-cookie-dough",
+          "name": "Gingerbread Cookie Dough",
+          "group": "December Holiday Series",
+          "status": "new-drop",
+          "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "summary": "Rum-spiked royal icing ice cream loaded with housemade gingerbread cookies and gooey cookie dough.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "apple-brandy-and-pecan-pie",
+          "name": "Apple Brandy & Pecan Pie",
+          "group": "December Holiday Series",
+          "status": "new-drop",
+          "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "summary": "Spiced apple ice cream with 8-year brandy, Mexican vanilla, cinnamon, and flaky pecan pie pieces.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "nyt-cookie-week-peppermint-pinwheels",
+          "name": "Peppermint Pinwheels (NYT Cookie Week)",
+          "group": "NYT Cooking Collab",
+          "status": "new-drop",
+          "windowLabel": "Limited Collab • Through Dec 6",
+          "summary": "Cool mint cookie ice cream packed with crushed chocolate-mint pinwheel cookies.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "sea-salt-with-caramel-ribbons",
+          "name": "Sea Salt with Caramel Ribbons",
+          "group": "Signature Classics",
+          "status": "permanent",
+          "summary": "Sweet cream ice cream spiked with flaky Guatemalan sea salt and hand-burned ribbons of caramel.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "salted-malted-chocolate-chip-cookie-dough",
+          "name": "Salted, Malted, Chocolate Chip Cookie Dough",
+          "group": "Signature Classics",
+          "status": "permanent",
+          "summary": "Malted vanilla ice cream loaded with chunky housemade chocolate chip cookie dough and fudge.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "arbequina-olive-oil",
+          "name": "Arbequina Olive Oil",
+          "group": "Signature Classics",
+          "status": "permanent",
+          "summary": "Salt & Straw's cult-favorite grassy, buttery California olive oil ice cream.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "honey-lavender",
+          "name": "Honey Lavender",
+          "group": "Signature Classics",
+          "status": "permanent",
+          "summary": "Floral Oregon lavender petals steeped into golden wildflower honey ice cream.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chocolate-gooey-brownie",
+          "name": "Chocolate Gooey Brownie",
+          "group": "Signature Classics",
+          "status": "permanent",
+          "summary": "Dutch-process chocolate ice cream folded with fudgy marshmallow-swirled brownies.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "hazelnut-cookies-and-cream-v",
+          "name": "Hazelnut Cookies & Cream (Vegan)",
+          "group": "Dairy-Free Classics",
+          "status": "permanent",
+          "summary": "Bourbon-vanilla coconut cream loaded with crushed chocolate sandwich cookies and hazelnut butter fudge.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "freckled-mint-chocolate-chip-v",
+          "name": "Freckled Mint Chocolate Chip (Vegan)",
+          "group": "Dairy-Free Classics",
+          "status": "permanent",
+          "summary": "Pure Oregon mint oil and creamy coconut base freckled with crisp dark chocolate flakes.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "strawberry-coconut-water-sherbet-v",
+          "name": "Strawberry & Coconut Water Sherbet (Vegan)",
+          "group": "Dairy-Free Classics",
+          "status": "permanent",
+          "summary": "Bright, refreshing plant-based sherbet spun with sweet strawberries and tropical coconut water.",
+          "dairyFree": true,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "jenis-ice-cream",
+      "brandName": "Jeni's Splendid Ice Creams",
+      "catalogId": "catalog-jenis-ice-cream",
+      "url": "https://eatbrandbite.com/brands/jenis-ice-cream#menu-tracker",
+      "title": "Splendid Holiday Drops, Iconic Pints & Dairy-Free Lineup",
+      "subtitle": "Rate Jeni's 2026 Splendid Holiday Collection (including their first-ever holiday ice cream sandwich & J-Bar), signature pints, and dairy-free favorites.",
+      "officialMenuUrl": "https://jenis.com/pages/all-flavors",
+      "dairyFreeNote": "Dairy-Free Watch: Jeni's stocks 8 dedicated Dairy-Free pints & sorbets (coconut-cream based) — tap 'Dairy-Free' below to browse and rate them.",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 18,
+      "items": [
+        {
+          "slug": "sticky-toffee-pudding",
+          "name": "Sticky Toffee Pudding",
+          "group": "2026 Splendid Holiday Collection",
+          "status": "new-drop",
+          "windowLabel": "New for Holiday 2026",
+          "summary": "Vanilla and date molasses custard layered with brown sugar cake pieces and buttery toffee sauce.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "white-chocolate-peppermint",
+          "name": "White Chocolate Peppermint",
+          "group": "2026 Splendid Holiday Collection",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 Limited",
+          "summary": "Swirls of pink and white peppermint ice cream studded with creamy white chocolate freckles.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "pistachio-macaron",
+          "name": "Pistachio Macaron",
+          "group": "2026 Splendid Holiday Collection",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 Limited",
+          "summary": "Roasted pistachio cream with a savory nut finish and nougat-like honey texture.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "boozy-eggnog",
+          "name": "Boozy Eggnog",
+          "group": "2026 Splendid Holiday Collection",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • Pints Only",
+          "summary": "Velvety salted egg custard spiked with freshly grated nutmeg and Uncle Nearest Whiskey.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "cranberry-panettone",
+          "name": "Cranberry Panettone with Chocolate Sprinkles",
+          "group": "2026 Splendid Holiday Collection",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 Limited",
+          "summary": "Brioche-scented holiday custard swirled with bright cranberry-orange jam and chocolate sprinkles.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "black-tie-tiramisu",
+          "name": "Black Tie Tiramisu",
+          "group": "2026 Splendid Holiday Collection",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 Limited",
+          "summary": "Mocha and mascarpone ice creams layered with ladyfinger cookies and dark chocolate drizzle.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "buttercream-sugar-cookie-sandwich",
+          "name": "Buttercream Sugar Cookie Ice Cream Sandwich",
+          "group": "2026 Holiday Novelties",
+          "status": "new-drop",
+          "windowLabel": "New 2026 Grocery Novelty",
+          "summary": "Buttercream frosting ice cream pressed between soft vanilla sugar cookies with rainbow sprinkles.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "mexican-hot-chocolate-brownie-j-bar",
+          "name": "Mexican Hot Chocolate Brownie J-Bar",
+          "group": "2026 Holiday Novelties",
+          "status": "new-drop",
+          "windowLabel": "New 2026 Grocery Novelty",
+          "summary": "Dark chocolate-cayenne and Mexican vanilla-cinnamon ice creams swirled with chewy brownie pieces.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "brambleberry-crisp",
+          "name": "Brambleberry Crisp",
+          "group": "Iconic Dairy Pints",
+          "status": "permanent",
+          "summary": "Oven-toasted oat streusel and tart blackberry-blackcurrant jam layered in sweet vanilla ice cream.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "gooey-butter-cake",
+          "name": "Gooey Butter Cake",
+          "group": "Iconic Dairy Pints",
+          "status": "permanent",
+          "summary": "Cream cheese ice cream packed with St. Louis-style gooey butter cake crumbles and caramel-butterscotch.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "brown-butter-almond-brittle",
+          "name": "Brown Butter Almond Brittle",
+          "group": "Iconic Dairy Pints",
+          "status": "permanent",
+          "summary": "Buttercream ice cream packed with crunchy brown-butter almond candy.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "salted-peanut-butter-chocolate-flecks",
+          "name": "Salted Peanut Butter with Chocolate Flecks",
+          "group": "Iconic Dairy Pints",
+          "status": "permanent",
+          "summary": "Salty, nutty roasted peanut butter ice cream shattered with crisp dark chocolate flecks.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "salty-caramel",
+          "name": "Salty Caramel",
+          "group": "Iconic Dairy Pints",
+          "status": "permanent",
+          "summary": "Fire-toasted sugar caramel balanced with crisp sea salt and grass-grazed cream.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "peppermint-patty-df",
+          "name": "Peppermint Patty (Dairy-Free)",
+          "group": "Dairy-Free Lineup",
+          "status": "permanent",
+          "summary": "Cool dairy-free peppermint cream layered with snappy dark chocolate fudge.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "texas-sheet-cake-df",
+          "name": "Texas Sheet Cake (Dairy-Free)",
+          "group": "Dairy-Free Lineup",
+          "status": "permanent",
+          "summary": "Decadent plant-based chocolate cake ice cream with fudgy icing and crumbled chocolate cake.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "cold-brew-coconut-cream-df",
+          "name": "Cold Brew with Coconut Cream (Dairy-Free)",
+          "group": "Dairy-Free Lineup",
+          "status": "permanent",
+          "summary": "Smooth Slingshot cold-brewed coffee spun into velvety sweet coconut cream.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "banana-cream-pudding-df",
+          "name": "Banana Cream Pudding (Dairy-Free)",
+          "group": "Dairy-Free Lineup",
+          "status": "permanent",
+          "summary": "Dairy-free sweet banana pudding ice cream studded with vanilla wafer cookies.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "lemon-bar-df",
+          "name": "Lemon Bar (Dairy-Free)",
+          "group": "Dairy-Free Lineup",
+          "status": "permanent",
+          "summary": "Bright, zesty lemon curd swirled into coconut cream with shortbread crust crumbles.",
+          "dairyFree": true,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "insomnia-cookies",
+      "brandName": "Insomnia Cookies",
+      "catalogId": "catalog-insomnia-cookies",
+      "url": "https://eatbrandbite.com/brands/insomnia-cookies#menu-tracker",
+      "title": "Warm Classic, Deluxe, Vegan & Limited Menu Tracker",
+      "subtitle": "Rate Insomnia's limited-time Cinnamon Toast Crunch collab alongside every warm Classic cookie and dedicated Vegan cookie.",
+      "officialMenuUrl": "https://insomniacookies.com/menu",
+      "dairyFreeNote": "Dairy-Free Watch: Insomnia Cookies bakes dedicated Vegan Chocolate Chunk, Vegan Double Chocolate Chunk, and Vegan Gluten-Free Chocolate Chip cookies (shared bakery equipment).",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 14,
+      "items": [
+        {
+          "slug": "cinnamon-toast-crunch-classic",
+          "name": "Cinnamon Toast Crunch Classic Cookie",
+          "group": "Limited Menu Collab",
+          "status": "new-drop",
+          "windowLabel": "Limited Time • On Menus Now",
+          "summary": "Warm cinnamon-sugar cookie loaded with Cinnadust spice and crunchy Cinnamon Toast Crunch pieces.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "cinnamon-toast-crunch-deluxe",
+          "name": "Cinnamon Toast Crunch Deluxe Treat",
+          "group": "Limited Menu Collab",
+          "status": "new-drop",
+          "windowLabel": "Limited Time • On Menus Now",
+          "summary": "Oversized thick-baked Cinnamon Toast Crunch bakery treat with sweet cereal-milk icing notes.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chocolate-chunk",
+          "name": "Chocolate Chunk",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Insomnia's warm, buttery vanilla cookie loaded with melty milk chocolate chunks.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "double-chocolate-chunk",
+          "name": "Double Chocolate Chunk",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Rich dark cocoa dough stuffed with gooey milk chocolate chunks.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "classic-with-mms",
+          "name": "Classic with M&M'S®",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Soft golden cookie packed with crunchy candy-coated M&M'S®.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "snickerdoodle",
+          "name": "Snickerdoodle",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Chewy, buttery dough rolled generously in warm cinnamon sugar.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "peanut-butter-chunk",
+          "name": "Peanut Butter Chunk",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Soft peanut butter cookie packed with creamy, warm peanut butter chunks.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "cookies-n-cream-chunk",
+          "name": "Cookies 'N Cream Chunk",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Permanent fan favorite loaded with crushed chocolate sandwich cookies and sweet white creme.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "white-chocolate-macadamia",
+          "name": "White Chocolate Macadamia",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Buttery cookie studded with roasted macadamia nuts and creamy white chocolate chunks.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "sugar",
+          "name": "Classic Sugar",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Simple, melt-in-your-mouth vanilla butter sugar cookie served warm.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "oatmeal-raisin",
+          "name": "Oatmeal Raisin",
+          "group": "Classic Cookies",
+          "status": "permanent",
+          "summary": "Spiced molasses-cinnamon dough packed with chewy oats and plump raisins.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "vegan-chocolate-chunk",
+          "name": "Vegan Chocolate Chunk",
+          "group": "Dairy-Free & Vegan Cookies",
+          "status": "permanent",
+          "summary": "Warm plant-based take on Insomnia's flagship chocolate chunk cookie.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "vegan-double-chocolate-chunk",
+          "name": "Vegan Double Chocolate Chunk",
+          "group": "Dairy-Free & Vegan Cookies",
+          "status": "permanent",
+          "summary": "Fudgy dairy-free dark chocolate cookie loaded with melty vegan chocolate chunks.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "vegan-gf-chocolate-chip",
+          "name": "Vegan & Gluten-Free Chocolate Chip",
+          "group": "Dairy-Free & Vegan Cookies",
+          "status": "permanent",
+          "summary": "Plant-based and gluten-free classic chocolate chip cookie baked warm.",
+          "dairyFree": true,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "trader-joes",
+      "brandName": "Trader Joe's",
+      "catalogId": "catalog-trader-joes",
+      "url": "https://eatbrandbite.com/brands/trader-joes#menu-tracker",
+      "title": "What's New Holiday Drops, Cult Snacks & Oat-Milk Tracker",
+      "subtitle": "Track Trader Joe's rotating December Fearless Flyer releases alongside year-round snack-aisle legends and oat-milk coffee staples.",
+      "officialMenuUrl": "https://www.traderjoes.com/home/products/category/products-2?filters=%7B%22areNewProducts%22%3Atrue%7D",
+      "dairyFreeNote": "Oat-Milk Watch: Trader Joe's Non-Dairy Gingerbread Oat Creamer ($1.99) is back for December alongside their year-round Brown Sugar Oat Creamer — tap 'Oat Milk' below!",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 14,
+      "items": [
+        {
+          "slug": "non-dairy-gingerbread-oat-creamer",
+          "name": "Non-Dairy Gingerbread Oat Creamer",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • $1.99",
+          "summary": "Silky vegan oat-milk creamer spiced with ginger, cinnamon, nutmeg, clove, and cardamom.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "chocolate-peppermint-cold-foam-creamer",
+          "name": "Chocolate Peppermint Cold Foam Creamer",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • Limited",
+          "summary": "Pressurized spray-can cocoa and cool peppermint cold foam for iced lattes at home.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "dark-chocolate-bark-candied-pecans",
+          "name": "Dark Chocolate Bark with Candied Pecans & Puffed Brown Rice",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "New for Dec 2026 • $5.49",
+          "summary": "Rich dark chocolate bark loaded with crisp puffed brown rice and sugary candied pecans.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "peppermint-bark-tin-2026",
+          "name": "Peppermint Bark (2026 Upgraded Recipe)",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • $12.99 Tin",
+          "summary": "Upgraded 2026 dark-and-white chocolate peppermint bark packed in a red-and-white striped gift tin.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "candy-cane-joe-joes",
+          "name": "Candy Cane Joe-Joe's",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • Limited",
+          "summary": "Crisp chocolate wafer cookies sandwiched around peppermint-flecked vanilla creme.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "gingerbread-mini-sheet-cake",
+          "name": "Gingerbread Mini Sheet Cake",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • Bakery",
+          "summary": "Spiced molasses gingerbread cake finished with thick, tangy cream cheese frosting.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chocolate-caramel-assortment",
+          "name": "Belgian Chocolate Caramel Assortment",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "New for Dec 2026 • $6.99",
+          "summary": "Gold-bar box of dark, milk, and white Belgian chocolates filled with salted and French butter caramels.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "peppermint-pretzel-slims",
+          "name": "Peppermint Pretzel Slims",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • Limited",
+          "summary": "Crunchy flat pretzels dipped in creamy white coating and crushed peppermint candy.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "hazelnut-cherry-dark-chocolate-granola",
+          "name": "Homestyle Hazelnut Cherry Dark Chocolate Granola",
+          "group": "December Holiday Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 • $5.49",
+          "summary": "Gluten-free oat clusters baked with maple syrup, olive oil, tart cherries, hazelnuts, and dark chocolate.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "non-dairy-brown-sugar-oat-creamer",
+          "name": "Non-Dairy Brown Sugar Oat Creamer",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Year-round fan-favorite oat-milk creamer that tastes like a brown-sugar shaken espresso.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "dark-chocolate-peanut-butter-cups",
+          "name": "Dark Chocolate Peanut Butter Cups",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Hall-of-fame snack tub: rich dark chocolate shells stuffed with salty, ultra-creamy peanut butter.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "sublime-ice-cream-sandwiches",
+          "name": "Sublime Ice Cream Sandwiches",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Sweet cream ice cream pressed between soft chocolate chip cookies rolled in mini chocolate chips.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "chili-lime-rolled-corn-tortilla-chips",
+          "name": "Chili & Lime Rolled Corn Tortilla Chips",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Crunchy rolled corn chips dusted in zesty lime and smoky chili seasoning.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "hold-the-cone-mini-cones",
+          "name": "Hold the Cone! Mini Ice Cream Cones",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Bite-sized chocolate-lined sugar cones filled with vanilla, chocolate, or seasonal flavors.",
+          "dairyFree": false,
+          "oatMilk": false
+        }
+      ]
+    }
+  ]
+}
