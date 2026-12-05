@@ -1,4 +1,9 @@
-export type CatalogItemStatus = "new-drop" | "upcoming" | "permanent" | "rotating";
+export type CatalogItemStatus =
+  | "new-drop"
+  | "upcoming"
+  | "permanent"
+  | "rotating"
+  | "archived";
 
 export interface BrandCatalogItem {
   slug: string;
@@ -7,6 +12,7 @@ export interface BrandCatalogItem {
   status: CatalogItemStatus;
   summary: string;
   windowLabel?: string;
+  archivedAt?: string;
   dairyFree?: boolean;
   oatMilk?: boolean;
   image?: string;
@@ -426,6 +432,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         windowLabel: "Limited Batch • On Shelves Now",
         summary: "Black raspberry ice cream packed with jammy raspberry swirls and popping crackling fudge chunks.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/razz_up_ice_cream/45283_US_IC_RazzUp.png",
+        productUrl: "https://www.benjerry.com/flavors/razz-up-ice-cream/pint",
         tags: ["ice-cream", "chocolate", "seasonal"],
       },
       {
@@ -437,6 +444,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Creamy oat-milk chocolate base loaded with gooey marshmallow swirls, caramel, and fudge fish.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Phish%20Food%20Non-Dairy/Oat/40090_US_IC_ND-Phish-Food_473ml_Open_Brand-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/phish-food-non-dairy/pint",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -448,6 +456,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Vanilla oat-milk frozen dessert packed with chocolate cookie swirls and chocolate chip cookies.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/milk_and_cookies_non-dairy/oat/us_nd_milk_and_cookies-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/milk-cookies-non-dairy/pint",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -459,6 +468,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Cherry oat-milk base studded with sweet cherries and rich fudge flakes.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Cherry%20Garcia%20Non-Dairy/Oat/40086_US_IC_ND-Cherry-Garcia_473ml_Open_Brand-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/cherry-garcia-non-dairy/pint",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -470,6 +480,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Decadent oat-milk chocolate base loaded with chewy Greyston Bakery vegan fudge brownies.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chocolate%20Fudge%20Brownie%20Non-Dairy/Oat/40087_US_IC_ND-Chocolate-Fudge-Brownie_473ml_Open_Brand-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/chocolate-fudge-brownie-non-dairy/pint",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -481,6 +492,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Vanilla oat-milk base packed with gobs of plant-based chocolate chip cookie dough and fudge flakes.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chocolate%20Chip%20Cookie%20Dough%20Non-Dairy/Oat/40040_US_IC_ND-Chocolate-Chip-Cookie-Dough_473ml_Open_Brand-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/chocolate-chip-cookie-dough-non-dairy/pint",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -492,6 +504,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Cool peppermint oat-milk base loaded with crunchy chocolate sandwich cookies.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Mint%20Chocolate%20Cookie%20Non-Dairy/Oat/40419_US_IC_ND-Mint-Choc-Cookie_Open_Brand-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/mint-chocolate-cookie-non-dairy/pint",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -514,6 +527,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Caramel and chocolate oat-milk bases with chocolate cookie swirls, cookie dough, and PB cookie dough.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/The%20Tonight%20Dough%20Non-Dairy/Oat/40418_US_IC_ND-Tonight-Dough_473mll_Open_Brand-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/the-tonight-dough-non-dairy/pint",
         tags: ["ice-cream", "cookie", "chocolate", "peanut-butter", "dairy-free"],
       },
       {
@@ -525,6 +539,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Vanilla oat-milk base with fudge-covered waffle cone pieces and salted caramel swirls.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Americone%20Dream%20Ice%20Cream%20Non-Dairy/Oat/46263-AmericoneDreamNonDairy.png",
+        productUrl: "https://www.benjerry.com/flavors/americone-dream-non-dairy/pint",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -536,6 +551,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Strawberry cheezecake oat-milk base with sweet strawberries and a thick graham cracker swirl.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Strawberry%20Cheezecake%20Non-Dairy/39900_US_IC_ND-Strawberry-Cheezecake_Open_Brand-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/strawberry-cheezecake-non-dairy/pint",
         tags: ["ice-cream", "cookie", "dairy-free"],
       },
       {
@@ -547,6 +563,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         oatMilk: true,
         summary: "Caramel oat-milk base loaded with fudge chips, graham cracker swirls, and chocolate cookie swirls.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/colin_kaepernicks_change_the_whirled_non-dairy/oat/us_nd_change_the_whirled-1920px.png",
+        productUrl: "https://www.benjerry.com/flavors/change-the-whirled-non-dairy/pint",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -555,6 +572,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Chocolate and vanilla ice creams loaded with both fudge brownies and chocolate chip cookie dough.",
+        productUrl: "https://www.benjerry.com/flavors/half-baked-ice-cream/pint",
         tags: ["ice-cream", "cookie", "chocolate"],
       },
       {
@@ -564,6 +582,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         summary: "Iconic cherry ice cream packed with sweet cherries and crisp fudge flakes.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Cherry%20Garcia%20Ice%20Cream/35659_US_IC_Cherry-Garcia_473ml-1902px.png",
+        productUrl: "https://www.benjerry.com/flavors/cherry-garcia-ice-cream/pint",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -573,6 +592,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         summary: "The pint that started it all: vanilla ice cream with generous gobs of chocolate chip cookie dough.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chocolate%20Chip%20Cookie%20Dough%20Ice%20Cream/35670_US_Choc-Chip-Cookie-Dough_pint.png",
+        productUrl: "https://www.benjerry.com/flavors/chocolate-chip-cookie-dough-ice-cream/pint",
         tags: ["ice-cream", "cookie", "chocolate"],
       },
       {
@@ -582,6 +602,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         summary: "Chocolate ice cream with gooey marshmallow swirls, caramel ribbons, and fudge fish.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Phish%20Food%20Ice%20Cream/phish-food-2022-detail-open.png",
+        productUrl: "https://www.benjerry.com/flavors/phish-food-ice-cream/pint",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -590,6 +611,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Caramel and chocolate ice creams packed with cookie swirls and two kinds of cookie dough.",
+        productUrl: "https://www.benjerry.com/flavors/the-tonight-dough-ice-cream/pint",
         tags: ["ice-cream", "cookie", "chocolate", "peanut-butter"],
       },
       {
@@ -599,6 +621,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         summary: "Vanilla ice cream with fudge-covered waffle cone pieces and a thick caramel swirl.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Americone%20Dream%20Ice%20Cream/46263-AmericoneDream.png",
+        productUrl: "https://www.benjerry.com/flavors/americone-dream-ice-cream/pint",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -608,6 +631,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         summary: "Banana ice cream packed with dark fudge chunks and crunchy walnuts.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chunky%20Monkey%20Ice%20Cream/35660_US_IC_Chunky-Monkey_473ml_Open_Brand-1902px.png",
+        productUrl: "https://www.benjerry.com/flavors/chunky-monkey-ice-cream/pint",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -616,6 +640,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Rich chocolate ice cream packed with chewy Greyston Bakery fudge brownies.",
+        productUrl: "https://www.benjerry.com/flavors/chocolate-fudge-brownie-ice-cream/pint",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -624,6 +649,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Smooth peanut butter ice cream packed with rich, chunky peanut butter cups.",
+        productUrl: "https://www.benjerry.com/flavors/peanut-butter-cup-ice-cream/pint",
         tags: ["ice-cream", "chocolate", "peanut-butter"],
       },
       {
@@ -856,6 +882,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday 2026 • Pints Only",
         summary: "Velvety salted egg custard spiked with freshly grated nutmeg and Uncle Nearest Whiskey.",
+        productUrl: "https://jenis.com/products/boozy-eggnog",
         tags: ["ice-cream", "seasonal"],
       },
       {
@@ -955,6 +982,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Cool dairy-free peppermint cream layered with snappy dark chocolate fudge.",
+        productUrl: "https://jenis.com/products/peppermint-patty",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -964,6 +992,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Decadent plant-based chocolate cake ice cream with fudgy icing and crumbled chocolate cake.",
+        productUrl: "https://jenis.com/products/texas-sheet-cake",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -973,6 +1002,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Smooth Slingshot cold-brewed coffee spun into velvety sweet coconut cream.",
+        productUrl: "https://jenis.com/products/cold-brew-with-coconut-cream",
         tags: ["ice-cream", "coffee", "dairy-free"],
       },
       {
@@ -982,6 +1012,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Dairy-free sweet banana pudding ice cream studded with vanilla wafer cookies.",
+        productUrl: "https://jenis.com/products/banana-cream-pudding",
         tags: ["ice-cream", "cookie", "dairy-free"],
       },
       {
@@ -991,6 +1022,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Bright, zesty lemon curd swirled into coconut cream with shortbread crust crumbles.",
+        productUrl: "https://jenis.com/products/lemon-bar",
         tags: ["ice-cream", "cookie", "dairy-free"],
       },
     ],

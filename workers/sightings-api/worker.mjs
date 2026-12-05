@@ -4464,6 +4464,10 @@ export default {
       return handleFeedbackRequest(request, env);
     }
 
+    if (url.pathname === "/drop-emails") {
+      return handleDropEmailsRequest(request, env, url);
+    }
+
     if (url.pathname === "/profiles") {
       return handleProfilesRequest(request, env, url);
     }
@@ -4885,4 +4889,280 @@ export default {
       })
     );
   },
+
+  /**
+   * Inbound Cloudflare Email Routing handler for drops@eatbrandbite.com.
+   * Never forwards to Matt's personal Gmail — parses brand newsletters in real time,
+   * extracts official links, real product images, promo codes, and body text into D1
+   * (brand_drop_emails) so our posting pipeline can use them directly.
+   */
+  async email(message, env) {
+    try {
+      const rawText = await new Response(message.raw).text();
+      const fromAddress = cleanText(message.from || message.headers.get("from") || "unknown", 254).toLowerCase();
+      const fromHeader = decodeMimeWord(message.headers.get("from") || fromAddress);
+      const fromName = cleanText(
+        fromHeader.replace(/<[^>]+>/g, "").replace(/["']/g, ""),
+        120
+      ) || null;
+      const senderDomain = fromAddress.includes("@")
+        ? fromAddress.split("@").pop().replace(/[^a-z0-9.-]/g, "")
+        : null;
+      const subject = cleanText(
+        decodeMimeWord(message.headers.get("subject") || "(no subject)"),
+        300
+      );
+
+      const parsed = parseInboundDropEmail(rawText, subject);
+      const id = `drop_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 8)}`;
+      const nowIso = new Date().toISOString();
+
+      await env.DB.prepare(
+        `INSERT INTO brand_drop_emails
+           (id, from_address, from_name, sender_domain, subject, received_at, text_body,
+            extracted_links_json, extracted_images_json, extracted_codes_json, is_confirmation, processed)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`
+      )
+        .bind(
+          id,
+          fromAddress,
+          fromName,
+          senderDomain,
+          subject,
+          nowIso,
+          parsed.textBody.slice(0, 12000),
+          JSON.stringify(parsed.links),
+          JSON.stringify(parsed.images),
+          JSON.stringify(parsed.codes),
+          parsed.isConfirmation ? 1 : 0
+        )
+        .run();
+
+      console.log(
+        JSON.stringify({
+          message: "drop_email_ingested",
+          id,
+          from: fromAddress,
+          subject: subject.slice(0, 100),
+          links: parsed.links.length,
+          images: parsed.images.length,
+          codes: parsed.codes.length,
+          isConfirmation: parsed.isConfirmation,
+        })
+      );
+    } catch (err) {
+      console.error("drop_email_ingest_failed:", err);
+    }
+  },
 };
+
+function decodeMimeWord(input) {
+  return String(input || "").replace(
+    /=\?([^?]+)\?([BQ])\?([^?]+)\?=/gi,
+    (_, _charset, enc, payload) => {
+      try {
+        if (enc.toUpperCase() === "B") {
+          return atob(payload.replace(/\s+/g, ""));
+        }
+        return payload
+          .replace(/_/g, " ")
+          .replace(/=([0-9A-F]{2})/gi, (__, hex) =>
+            String.fromCharCode(parseInt(hex, 16))
+          );
+      } catch {
+        return payload;
+      }
+    }
+  );
+}
+
+function decodeQuotedPrintable(input) {
+  return String(input || "")
+    .replace(/=\r?\n/g, "")
+    .replace(/=([0-9A-F]{2})/gi, (_, hex) => {
+      try {
+        return String.fromCharCode(parseInt(hex, 16));
+      } catch {
+        return "";
+      }
+    });
+}
+
+function decodeHtmlEntities(input) {
+  return String(input || "")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&#(\d+);/g, (_, n) => {
+      const code = Number(n);
+      return Number.isFinite(code) ? String.fromCharCode(code) : "";
+    });
+}
+
+function parseInboundDropEmail(rawMime, subject) {
+  const parts = { text: "", html: "" };
+  const boundaryMatch = rawMime.match(/boundary="?([^"\r\n;]+)"?/i);
+  const chunks = boundaryMatch
+    ? rawMime.split(`--${boundaryMatch[1]}`)
+    : [rawMime];
+
+  for (const chunk of chunks) {
+    const splitIdx = chunk.search(/\r?\n\r?\n/);
+    if (splitIdx === -1) continue;
+    const headers = chunk.slice(0, splitIdx);
+    let body = chunk.slice(splitIdx).trim();
+    const ctMatch = headers.match(/Content-Type:\s*([^\r\n;]+)/i);
+    const cteMatch = headers.match(/Content-Transfer-Encoding:\s*([^\r\n;]+)/i);
+    const ct = (ctMatch?.[1] || "").toLowerCase().trim();
+    const cte = (cteMatch?.[1] || "").toLowerCase().trim();
+
+    if (cte === "base64") {
+      try {
+        body = atob(body.replace(/[^A-Za-z0-9+/=]/g, ""));
+      } catch {
+        // Keep raw if malformed
+      }
+    } else if (cte === "quoted-printable") {
+      body = decodeQuotedPrintable(body);
+    }
+
+    if (ct.includes("text/html")) {
+      parts.html += "\n" + body;
+    } else if (ct.includes("text/plain") || (!ct && !parts.text)) {
+      parts.text += "\n" + body;
+    }
+  }
+
+  const htmlSource = parts.html || (rawMime.includes("<html") ? decodeQuotedPrintable(rawMime) : "");
+  const strippedHtml = decodeHtmlEntities(
+    htmlSource
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+  const textBody = (parts.text.trim() || strippedHtml).replace(/\s+/g, " ").trim();
+
+  // Extract clean HTTPS links (excluding unsubscribe/tracking pixels/social icon links)
+  const linkSet = new Set();
+  const skipLinkRe =
+    /(unsubscribe|opt[-_]?out|manage[-_]?pref|privacy[-_]?policy|terms[-_]?of|facebook\.com|twitter\.com|x\.com|linkedin\.com|pinterest\.com|tiktok\.com|youtube\.com|instagram\.com\/?$|w3\.org|schemas\.|doubleclick|list-manage\.com\/unsubscribe)/i;
+  for (const m of (htmlSource + "\n" + parts.text).matchAll(/https:\/\/[^\s"'<>()]+/gi)) {
+    const u = decodeHtmlEntities(m[0]).replace(/[.,;:!?)]+$/, "");
+    if (u.length < 16 || u.length > 500) continue;
+    if (skipLinkRe.test(u)) continue;
+    if (/\.(png|jpe?g|gif|webp|svg|css|js|ico)(\?|$)/i.test(u)) continue;
+    linkSet.add(u);
+    if (linkSet.size >= 25) break;
+  }
+
+  // Extract real product image URLs (excluding 1x1 pixels, spacers, logos, gifs, svgs)
+  const imgSet = new Set();
+  const skipImgRe =
+    /(pixel|open\.|track|beacon|spacer|transparent|1x1|logo|icon|facebook|twitter|instagram|tiktok|youtube|pinterest|badge|footer|social|unsubscribe|\.svg(\?|$)|\.gif(\?|$))/i;
+  for (const m of htmlSource.matchAll(/<img[^>]+src=["'](https:\/\/[^"']+)["'][^>]*>/gi)) {
+    const tag = m[0];
+    const u = decodeHtmlEntities(m[1]);
+    if (/\b(?:width|height)=["']?(?:0|1|2)["']?/i.test(tag)) continue;
+    if (skipImgRe.test(u) || u.length > 600) continue;
+    imgSet.add(u);
+    if (imgSet.size >= 15) break;
+  }
+
+  // Extract likely verified promo/coupon codes
+  const codeSet = new Set();
+  const stopCodes = new Set([
+    "HERE", "THIS", "MORE", "FREE", "SAVE", "SHOP", "CLICK", "EMAIL", "OFFER",
+    "TODAY", "ORDER", "ONLINE", "STORE", "CODES", "PROMO", "COUPON", "VALID",
+    "APPLY", "USING", "CHECK", "BELOW", "ABOVE", "DEALS", "PERKS", "REWARD",
+  ]);
+  for (const m of (subject + " " + textBody).matchAll(
+    /\b(?:use\s+code|promo\s+code|coupon\s+code|code)\s*(?:is|:|#)?\s*["'*\[]?([A-Z0-9]{4,18})["'*\]]?/g
+  )) {
+    const code = m[1];
+    if (!stopCodes.has(code) && /[A-Z]/.test(code)) {
+      codeSet.add(code);
+      if (codeSet.size >= 5) break;
+    }
+  }
+
+  const isConfirmation =
+    /\b(confirm your subscription|confirm your email|verify your email|confirm subscription|opt[- ]in|activate your subscription)\b/i.test(
+      subject + " " + textBody.slice(0, 1500)
+    );
+
+  return {
+    textBody,
+    links: [...linkSet],
+    images: [...imgSet],
+    codes: [...codeSet],
+    isConfirmation,
+  };
+}
+
+async function handleDropEmailsRequest(request, env, url) {
+  if (request.method !== "GET" && request.method !== "PATCH") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const expected = (env.GH_WORKFLOW_TOKEN || "").trim();
+  const authHeader = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  const adminHeader = (request.headers.get("X-Admin-Token") || "").trim();
+  const provided = authHeader || adminHeader;
+  if (!expected || !provided || provided !== expected) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
+  }
+
+  if (request.method === "PATCH") {
+    const body = await request.json().catch(() => null);
+    const ids = Array.isArray(body?.ids) ? body.ids.filter((x) => typeof x === "string").slice(0, 50) : [];
+    for (const id of ids) {
+      await env.DB.prepare(`UPDATE brand_drop_emails SET processed = 1 WHERE id = ?`)
+        .bind(id)
+        .run();
+    }
+    return jsonResponse(request, { ok: true, marked: ids.length }, 200);
+  }
+
+  const limitRaw = Number.parseInt(url.searchParams.get("limit") || "25", 10);
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 100) : 25;
+  const onlyUnprocessed = url.searchParams.get("unprocessed") === "1";
+
+  const stmt = onlyUnprocessed
+    ? env.DB.prepare(
+        `SELECT id, from_address, from_name, sender_domain, subject, received_at, text_body,
+                extracted_links_json, extracted_images_json, extracted_codes_json, is_confirmation, processed
+         FROM brand_drop_emails
+         WHERE processed = 0
+         ORDER BY received_at DESC
+         LIMIT ?`
+      ).bind(limit)
+    : env.DB.prepare(
+        `SELECT id, from_address, from_name, sender_domain, subject, received_at, text_body,
+                extracted_links_json, extracted_images_json, extracted_codes_json, is_confirmation, processed
+         FROM brand_drop_emails
+         ORDER BY received_at DESC
+         LIMIT ?`
+      ).bind(limit);
+
+  const { results } = await stmt.all();
+  const emails = (results || []).map((row) => ({
+    id: row.id,
+    fromAddress: row.from_address,
+    fromName: row.from_name,
+    senderDomain: row.sender_domain,
+    subject: row.subject,
+    receivedAt: row.received_at,
+    textBody: row.text_body,
+    links: JSON.parse(row.extracted_links_json || "[]"),
+    images: JSON.parse(row.extracted_images_json || "[]"),
+    codes: JSON.parse(row.extracted_codes_json || "[]"),
+    isConfirmation: Boolean(row.is_confirmation),
+    processed: Boolean(row.processed),
+  }));
+
+  return jsonResponse(request, { ok: true, count: emails.length, emails }, 200);
+}

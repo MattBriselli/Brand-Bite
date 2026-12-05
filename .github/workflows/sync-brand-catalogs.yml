@@ -1,0 +1,45 @@
+name: Sync Brand Menu Trackers
+
+on:
+  schedule:
+    # Mondays & Thursdays at 14:30 UTC (right after weekly Crumbl & PopUp Bagels drops)
+    - cron: "30 14 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-catalogs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Run non-destructive brand catalog sync & archiver
+        run: node scripts/sync-brand-catalogs.mjs --write
+
+      - name: Rebuild agent feeds & catalogs.json if changed
+        run: |
+          if ! git diff --quiet src/data/brand-catalogs.ts; then
+            node scripts/build-agent-feeds.mjs
+          fi
+
+      - name: Commit and push catalog updates
+        run: |
+          if git diff --quiet src/data/brand-catalogs.ts; then
+            echo "No catalog changes detected."
+            exit 0
+          fi
+          git config user.name "BrandBite Bot"
+          git config user.email "bot@eatbrandbite.com"
+          git add src/data/brand-catalogs.ts public/catalogs.json public/llms.txt public/llms-full.txt
+          git commit -m "Sync live brand menu trackers & archive expired drops"
+          git pull --rebase origin main
+          git push origin main

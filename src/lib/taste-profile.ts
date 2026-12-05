@@ -900,7 +900,7 @@ export interface WatchedFlavorItem {
   name: string;
   brand: string;
   brandSlug: string;
-  statusAtSave: "new-drop" | "upcoming" | "permanent" | "rotating";
+  statusAtSave: "new-drop" | "upcoming" | "permanent" | "rotating" | "archived";
   windowLabel?: string;
   addedAt: string;
 }
@@ -1014,7 +1014,7 @@ export function toggleWatchFlavor(params: {
   name: string;
   brand: string;
   brandSlug: string;
-  status: "new-drop" | "upcoming" | "permanent" | "rotating";
+  status: "new-drop" | "upcoming" | "permanent" | "rotating" | "archived";
   windowLabel?: string;
   tags?: string[];
 }): { watching: boolean; item?: WatchedFlavorItem } {

@@ -42,7 +42,8 @@ type CatalogFilter =
   | "dairy-free"
   | "watchlist"
   | "untried"
-  | "rated";
+  | "rated"
+  | "archived";
 type CatalogSort = "for-you" | "trending" | "my-top";
 
 interface BrandCatalogSectionProps {
@@ -67,6 +68,12 @@ function statusPill(item: BrandCatalogItem): { label: string; className: string 
     return {
       label: "Vault",
       className: "bg-[var(--bg-subtle)] text-[var(--text-secondary)]",
+    };
+  }
+  if (item.status === "archived") {
+    return {
+      label: "Past Drop",
+      className: "bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[var(--text-secondary)]",
     };
   }
   return null;
@@ -202,6 +209,10 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     () => catalog.items.some((i) => Boolean(i.oatMilk)),
     [catalog.items]
   );
+  const archivedCount = useMemo(
+    () => catalog.items.filter((i) => i.status === "archived").length,
+    [catalog.items]
+  );
 
   // Score every item against the reader's flavor-tag affinity + ratings + community score
   const tasteScoreFor = (item: BrandCatalogItem): number => {
@@ -220,14 +231,17 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     }
     if (item.status === "new-drop") score += 9;
     else if (item.status === "upcoming") score += 4;
+    else if (item.status === "archived") score -= 20;
     return score;
   };
 
-  // Smart "Try Next" pick for anyone with >= 1 rating or browsing signal
+  // Smart "Try Next" pick for anyone with >= 1 rating or browsing signal (never recommends archived drops)
   const nextToTry = useMemo(() => {
     if (!hasPersonalSignals) return null;
     const untried = catalog.items.filter(
-      (item) => !ratings[makeRatingKey(catalog.catalogId, item.slug)]
+      (item) =>
+        item.status !== "archived" &&
+        !ratings[makeRatingKey(catalog.catalogId, item.slug)]
     );
     if (untried.length === 0) return null;
     const ranked = [...untried].sort((a, b) => tasteScoreFor(b) - tasteScoreFor(a));
@@ -241,14 +255,27 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       const key = makeRatingKey(catalog.catalogId, item.slug);
       const isRated = Boolean(ratings[key]);
       const isWatched = Boolean(watchlist[key]);
-      if (filter === "new" && item.status !== "new-drop" && item.status !== "upcoming") {
+      const isArchived = item.status === "archived";
+
+      if (filter === "archived") {
+        if (!isArchived) return false;
+      } else if (filter === "all" && !q) {
+        // Keep active menus crisp: hide archived drops from default All unless the user rated or watched them
+        if (isArchived && !isRated && !isWatched) return false;
+      } else if (filter === "new" && item.status !== "new-drop" && item.status !== "upcoming") {
+        return false;
+      } else if (filter === "permanent" && item.status !== "permanent") {
+        return false;
+      } else if (filter === "dairy-free" && !item.dairyFree && !item.oatMilk) {
+        return false;
+      } else if (filter === "watchlist" && !isWatched) {
+        return false;
+      } else if (filter === "untried" && (isRated || isArchived)) {
+        return false;
+      } else if (filter === "rated" && !isRated) {
         return false;
       }
-      if (filter === "permanent" && item.status !== "permanent") return false;
-      if (filter === "dairy-free" && !item.dairyFree && !item.oatMilk) return false;
-      if (filter === "watchlist" && !isWatched) return false;
-      if (filter === "untried" && isRated) return false;
-      if (filter === "rated" && !isRated) return false;
+
       if (q) {
         const hay = `${item.name} ${item.summary} ${item.group} ${item.windowLabel || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -508,6 +535,11 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                 label: `My Rated (${ratedStats.count})`,
                 show: ratedStats.count > 0,
               },
+              {
+                id: "archived",
+                label: `Past Drops (${archivedCount})`,
+                show: archivedCount > 0,
+              },
             ] as const
           )
             .filter((pill) => pill.show)
@@ -639,7 +671,10 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
             const key = makeRatingKey(catalog.catalogId, item.slug);
             const saved = ratings[key] || null;
             const isWatched = Boolean(watchlist[key]);
-            const isAlertType = item.status === "upcoming" || item.status === "rotating";
+            const isAlertType =
+              item.status === "upcoming" ||
+              item.status === "rotating" ||
+              item.status === "archived";
             const agg = community[key] || null;
             const badge = statusPill(item);
             const activeStars =
