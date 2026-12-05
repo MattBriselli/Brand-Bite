@@ -9,6 +9,7 @@ export interface BrandCatalogItem {
   windowLabel?: string;
   dairyFree?: boolean;
   oatMilk?: boolean;
+  image?: string;
   productUrl?: string;
   tags: string[];
 }
@@ -49,6 +50,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Hostess® Collab • Nov 30 – Dec 5",
         summary: "Golden sponge cake filled and topped with classic Hostess-inspired vanilla creme.",
+        image: "https://crumbl.video/2e95ad63-cd36-4884-8942-d43bd83d92f3_TwinkieCake_FlyingAerial_TECH.png",
         tags: ["cookie", "seasonal", "cake", "vanilla"],
       },
       {
@@ -58,6 +60,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Hostess® Collab • Nov 30 – Dec 5",
         summary: "Rich chocolate cookie topped with fluffy marshmallow frosting and toasted pink coconut.",
+        image: "https://crumbl.video/0230a00b-f092-4309-b4b5-4307ee964b4c_SnoballCookie_FlyingAerial_TECH.png",
         tags: ["cookie", "chocolate", "seasonal"],
       },
       {
@@ -67,6 +70,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Chocolate cookie layered with crunchy kataifi pastry, creamy pistachio filling, and milk chocolate.",
+        image: "https://crumbl.video/bb60d010-6c4b-439f-ba73-8efae85676e0_DubaiChocolateCookie_FlyingAerial_TECH.png",
         tags: ["cookie", "chocolate", "seasonal"],
       },
       {
@@ -76,6 +80,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Cookies-and-cream crust cheesecake drizzled with caramel, fudge, and chopped pecans.",
+        image: "https://crumbl.video/c5e41fb6-1e3f-4810-8f36-f5ae0a10ef50_TurtleCheesecake_LTO_FlyingAerial_TECH.png",
         tags: ["cookie", "chocolate", "seasonal"],
       },
       {
@@ -85,6 +90,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Festive green vanilla sugar cookie finished with sweet frosting and a red candy heart.",
+        image: "https://crumbl.video/bb4621e8-ed89-427c-8a56-2b6739ebaeb9_TheCookieThatStoleChristmas_FlyingAerial_TECH.png",
         tags: ["cookie", "seasonal"],
       },
       {
@@ -94,6 +100,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Warm dark chocolate cookie stuffed with gooey hot fudge and dusted with powdered sugar.",
+        image: "https://crumbl.video/922c94ea-6947-449e-9815-179d9138b881_MoltenLava_FlyingAerial_TECH.png",
         tags: ["cookie", "chocolate"],
       },
       {
@@ -120,6 +127,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature & Rotating Vault",
         status: "permanent",
         summary: "Crumbl's thick, soft-baked OG loaded with oversized milk chocolate chips.",
+        image: "https://crumbl.video/9185df62-6c08-44ab-b164-0c9707864a7f_ChocolateChipCookie_FlyingAerial_TECH.png",
         tags: ["cookie", "chocolate"],
       },
       {
@@ -136,6 +144,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature & Rotating Vault",
         status: "rotating",
         summary: "Chilled vanilla sugar cookie crowned with sweet almond-scented pink frosting.",
+        image: "https://crumbl.video/0a6630d2-00c4-41c1-be24-a0856786ed56_ClassicPinkSugar_FlyingAerial_TECH.png",
         tags: ["cookie"],
       },
       {
@@ -186,6 +195,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday 2026 Limited",
         summary: "Deep dark chocolate dough packed with semisweet chocolate chips and cool peppermint chips.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_DCP_1_e006ee21-a761-46d6-b181-4259c8979f8e.png?width=400",
+        productUrl: "https://levainbakery.com/products/dark-chocolate-peppermint",
         tags: ["cookie", "chocolate", "seasonal"],
       },
       {
@@ -194,6 +205,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature 6 oz Cookies",
         status: "permanent",
         summary: "The 1995 Upper West Side original loaded with semisweet chocolate chips and toasted walnuts.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_CCW_1.png?width=400",
+        productUrl: "https://levainbakery.com/products/chocolate-chip-walnut-cookies",
         tags: ["cookie", "chocolate"],
       },
       {
@@ -202,6 +215,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature 6 oz Cookies",
         status: "permanent",
         summary: "Nut-free icon packed wall-to-wall with rich semisweet and dark chocolate chips.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_TC_1.png?width=400",
+        productUrl: "https://levainbakery.com/products/two-chip-chocolate-chip-cookie-gift-boxes",
         tags: ["cookie", "chocolate"],
       },
       {
@@ -210,6 +225,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature 6 oz Cookies",
         status: "permanent",
         summary: "Fudgy French cocoa dough folded with melty semisweet chocolate chips.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_DCCC_1.png?width=400",
+        productUrl: "https://levainbakery.com/products/dark-chocolate-chocolate-chip-cookies",
         tags: ["cookie", "chocolate"],
       },
       {
@@ -218,6 +235,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature 6 oz Cookies",
         status: "permanent",
         summary: "Rich dark chocolate cookie bursting with creamy, sweet-salty peanut butter chips.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_DCPB_1.png?width=400",
+        productUrl: "https://levainbakery.com/products/dark-chocolate-peanut-butter-chip-cookies",
         tags: ["cookie", "chocolate", "peanut-butter"],
       },
       {
@@ -226,6 +245,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature 6 oz Cookies",
         status: "permanent",
         summary: "Hearty rolled oats, warm cinnamon spice, and plump raisins with golden caramelized edges.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_OR_1.png?width=400",
+        productUrl: "https://levainbakery.com/products/oatmeal-raisin-cookies",
         tags: ["cookie", "breakfast"],
       },
       {
@@ -234,6 +255,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature 6 oz Cookies",
         status: "permanent",
         summary: "Sweet caramel chips, toasted shredded coconut, and semisweet chocolate in golden dough.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Caramel-1.png?width=400",
+        productUrl: "https://levainbakery.com/products/caramel-coconut",
         tags: ["cookie", "chocolate", "seasonal"],
       },
       {
@@ -243,6 +266,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Plant-based, wheat-free take baked with rich cashew butter, vegan chocolate chips, and walnuts.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_VGF_1.png?width=400",
+        productUrl: "https://levainbakery.com/products/vegan-gf-chocolate-chip-walnut-cookie",
         tags: ["cookie", "chocolate", "dairy-free"],
       },
       {
@@ -251,6 +276,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Plant-Based & Bakery Classics",
         status: "permanent",
         summary: "Bakery-case NYC staple: tender lemon-kissed cake cookie glazed half vanilla, half dark chocolate.",
+        image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_B_W_1_ea4f1092-be53-4080-90cc-5a2747226bb5.png?width=400",
+        productUrl: "https://levainbakery.com/products/black-and-white",
         tags: ["cookie", "chocolate"],
       },
     ],
@@ -398,6 +425,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Limited Batch • On Shelves Now",
         summary: "Black raspberry ice cream packed with jammy raspberry swirls and popping crackling fudge chunks.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/razz_up_ice_cream/45283_US_IC_RazzUp.png",
         tags: ["ice-cream", "chocolate", "seasonal"],
       },
       {
@@ -408,6 +436,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Creamy oat-milk chocolate base loaded with gooey marshmallow swirls, caramel, and fudge fish.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Phish%20Food%20Non-Dairy/Oat/40090_US_IC_ND-Phish-Food_473ml_Open_Brand-1920px.png",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -418,6 +447,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Vanilla oat-milk frozen dessert packed with chocolate cookie swirls and chocolate chip cookies.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/milk_and_cookies_non-dairy/oat/us_nd_milk_and_cookies-1920px.png",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -428,6 +458,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Cherry oat-milk base studded with sweet cherries and rich fudge flakes.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Cherry%20Garcia%20Non-Dairy/Oat/40086_US_IC_ND-Cherry-Garcia_473ml_Open_Brand-1920px.png",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -438,6 +469,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Decadent oat-milk chocolate base loaded with chewy Greyston Bakery vegan fudge brownies.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chocolate%20Fudge%20Brownie%20Non-Dairy/Oat/40087_US_IC_ND-Chocolate-Fudge-Brownie_473ml_Open_Brand-1920px.png",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -448,6 +480,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Vanilla oat-milk base packed with gobs of plant-based chocolate chip cookie dough and fudge flakes.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chocolate%20Chip%20Cookie%20Dough%20Non-Dairy/Oat/40040_US_IC_ND-Chocolate-Chip-Cookie-Dough_473ml_Open_Brand-1920px.png",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -458,6 +491,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Cool peppermint oat-milk base loaded with crunchy chocolate sandwich cookies.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Mint%20Chocolate%20Cookie%20Non-Dairy/Oat/40419_US_IC_ND-Mint-Choc-Cookie_Open_Brand-1920px.png",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -468,6 +502,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Vanilla oat-milk base with chocolate sandwich cookies and thick crunchy peanut butter swirls.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/pb_and_cookies_non-dairy/oat/us_nd_peanut_butter_and_cookies-1920px.png",
         tags: ["ice-cream", "cookie", "peanut-butter", "dairy-free"],
       },
       {
@@ -478,6 +513,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Caramel and chocolate oat-milk bases with chocolate cookie swirls, cookie dough, and PB cookie dough.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/The%20Tonight%20Dough%20Non-Dairy/Oat/40418_US_IC_ND-Tonight-Dough_473mll_Open_Brand-1920px.png",
         tags: ["ice-cream", "cookie", "chocolate", "peanut-butter", "dairy-free"],
       },
       {
@@ -488,6 +524,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Vanilla oat-milk base with fudge-covered waffle cone pieces and salted caramel swirls.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Americone%20Dream%20Ice%20Cream%20Non-Dairy/Oat/46263-AmericoneDreamNonDairy.png",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -498,6 +535,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Strawberry cheezecake oat-milk base with sweet strawberries and a thick graham cracker swirl.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Strawberry%20Cheezecake%20Non-Dairy/39900_US_IC_ND-Strawberry-Cheezecake_Open_Brand-1920px.png",
         tags: ["ice-cream", "cookie", "dairy-free"],
       },
       {
@@ -508,6 +546,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         oatMilk: true,
         summary: "Caramel oat-milk base loaded with fudge chips, graham cracker swirls, and chocolate cookie swirls.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/colin_kaepernicks_change_the_whirled_non-dairy/oat/us_nd_change_the_whirled-1920px.png",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -524,6 +563,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Iconic cherry ice cream packed with sweet cherries and crisp fudge flakes.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Cherry%20Garcia%20Ice%20Cream/35659_US_IC_Cherry-Garcia_473ml-1902px.png",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -532,6 +572,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "The pint that started it all: vanilla ice cream with generous gobs of chocolate chip cookie dough.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chocolate%20Chip%20Cookie%20Dough%20Ice%20Cream/35670_US_Choc-Chip-Cookie-Dough_pint.png",
         tags: ["ice-cream", "cookie", "chocolate"],
       },
       {
@@ -540,6 +581,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Chocolate ice cream with gooey marshmallow swirls, caramel ribbons, and fudge fish.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Phish%20Food%20Ice%20Cream/phish-food-2022-detail-open.png",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -556,6 +598,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Vanilla ice cream with fudge-covered waffle cone pieces and a thick caramel swirl.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Americone%20Dream%20Ice%20Cream/46263-AmericoneDream.png",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -564,6 +607,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Classic Dairy Pints",
         status: "permanent",
         summary: "Banana ice cream packed with dark fudge chunks and crunchy walnuts.",
+        image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/Chunky%20Monkey%20Ice%20Cream/35660_US_IC_Chunky-Monkey_473ml_Open_Brand-1902px.png",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -615,6 +659,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         dairyFree: true,
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
         summary: "Coconut cream ice cream packed with vegan sugar cookies, chocolate crinkles, pecan sandies, and a Biscoff cookie butter swirl.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/PDP_Macro-Great.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/the-great-cookie-swap-vegan",
         tags: ["ice-cream", "cookie", "seasonal", "dairy-free"],
       },
       {
@@ -624,6 +670,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
         summary: "Double Fold Vanilla ice cream folded with buttery almond brittle shards and rich salted chocolate ganache.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/PDP_Macro-Almond.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/almond-brittle-with-salted-ganache",
         tags: ["ice-cream", "chocolate", "seasonal"],
       },
       {
@@ -633,6 +681,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
         summary: "Milk chocolate ice cream swirled with peppermint fudge and chocolate-dipped crushed candy canes.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/Salt-and-Straw_DEC25_CRUSHED.png?width=400",
+        productUrl: "https://saltandstraw.com/products/peppermint-cocoa-with-crushed-candy-canes",
         tags: ["ice-cream", "chocolate", "seasonal"],
       },
       {
@@ -642,6 +692,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
         summary: "Rum-spiked royal icing ice cream loaded with housemade gingerbread cookies and gooey cookie dough.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/PDP_Macro-Gingerbread.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/gingerbread-cookie-dough",
         tags: ["ice-cream", "cookie", "seasonal"],
       },
       {
@@ -651,6 +703,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
         summary: "Spiced apple ice cream with 8-year brandy, Mexican vanilla, cinnamon, and flaky pecan pie pieces.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/SS_DEC26_PDP_PECAN_MACRO_1500x1500_11e94ff6-9147-451c-af76-87782c045f41.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/apple-brandy-pecan-pie",
         tags: ["ice-cream", "seasonal"],
       },
       {
@@ -668,6 +722,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature Classics",
         status: "permanent",
         summary: "Sweet cream ice cream spiked with flaky Guatemalan sea salt and hand-burned ribbons of caramel.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/products/salt-and-straw_sea-salt-caramel-ribbons_189fc62b-eaad-4b88-bdfd-34e2196869b2.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/sea-salt-with-caramel-ribbons",
         tags: ["ice-cream"],
       },
       {
@@ -676,6 +732,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature Classics",
         status: "permanent",
         summary: "Malted vanilla ice cream loaded with chunky housemade chocolate chip cookie dough and fudge.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/products/salt-and-straw-salted-malted-chocolate-chip-cookie-dough_04b1c766-7f75-4c0f-8079-9c2d3f07aeee.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/salted-malted-chocolate-chip-cookie-dough",
         tags: ["ice-cream", "cookie", "chocolate"],
       },
       {
@@ -684,6 +742,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature Classics",
         status: "permanent",
         summary: "Salt & Straw's cult-favorite grassy, buttery California olive oil ice cream.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/products/salt-and-straw_arbequina-olive-oil_135859db-6aa1-4d40-8963-1c7ececbf180.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/arbequina-olive-oil",
         tags: ["ice-cream"],
       },
       {
@@ -692,6 +752,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature Classics",
         status: "permanent",
         summary: "Floral Oregon lavender petals steeped into golden wildflower honey ice cream.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/products/salt-and-straw_honey-lavender.png?width=400",
+        productUrl: "https://saltandstraw.com/products/honey-lavender",
         tags: ["ice-cream"],
       },
       {
@@ -700,6 +762,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature Classics",
         status: "permanent",
         summary: "Dutch-process chocolate ice cream folded with fudgy marshmallow-swirled brownies.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/products/salt-and-straw_chocolate-gooey-brownie.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/chocolate-gooey-brownie-ice-cream",
         tags: ["ice-cream", "chocolate"],
       },
       {
@@ -709,6 +773,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Bourbon-vanilla coconut cream loaded with crushed chocolate sandwich cookies and hazelnut butter fudge.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/Salt-and-Straw_HAZEL_Scoop.jpg?width=400",
+        productUrl: "https://saltandstraw.com/products/hazelnut-cookies-and-cream-vegan",
         tags: ["ice-cream", "cookie", "chocolate", "dairy-free"],
       },
       {
@@ -718,6 +784,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Pure Oregon mint oil and creamy coconut base freckled with crisp dark chocolate flakes.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/products/salt-and-straw_mint-chip-theo-chocolate_1.png?width=400",
+        productUrl: "https://saltandstraw.com/products/freckled-mint-chocolate-chip-vegan",
         tags: ["ice-cream", "chocolate", "dairy-free"],
       },
       {
@@ -727,6 +795,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         summary: "Bright, refreshing plant-based sherbet spun with sweet strawberries and tropical coconut water.",
+        image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/products/salt-and-straw_strawberry-coconut-water-sherbert_1.png?width=400",
+        productUrl: "https://saltandstraw.com/products/strawberry-coconut-water-sherbet-v",
         tags: ["ice-cream", "dairy-free"],
       },
     ],
@@ -753,6 +823,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "New for Holiday 2026",
         summary: "Vanilla and date molasses custard layered with brown sugar cake pieces and buttery toffee sauce.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/StickyToffeePudding-2026-StyledPint_21f1ef37-73f1-4722-b1db-023c1342c709.jpg?width=400",
+        productUrl: "https://jenis.com/products/sticky-toffee-pudding",
         tags: ["ice-cream", "seasonal"],
       },
       {
@@ -762,6 +834,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday 2026 Limited",
         summary: "Swirls of pink and white peppermint ice cream studded with creamy white chocolate freckles.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/WhiteChocolatePeppermint-2026-StyledPint.jpg?width=400",
+        productUrl: "https://jenis.com/products/white-chocolate-peppermint",
         tags: ["ice-cream", "chocolate", "seasonal"],
       },
       {
@@ -771,6 +845,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday 2026 Limited",
         summary: "Roasted pistachio cream with a savory nut finish and nougat-like honey texture.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/PistachioMacaron-2026-StyledPint.jpg?width=400",
+        productUrl: "https://jenis.com/products/pistachio-macaron",
         tags: ["ice-cream", "cookie", "seasonal"],
       },
       {
@@ -789,6 +865,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday 2026 Limited",
         summary: "Brioche-scented holiday custard swirled with bright cranberry-orange jam and chocolate sprinkles.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/CranberryPanettonewithChocolateSprinkles-2026-StylePint.psd.jpg?width=400",
+        productUrl: "https://jenis.com/products/cranberry-panettone-with-chocolate-sprinkles",
         tags: ["ice-cream", "chocolate", "seasonal"],
       },
       {
@@ -798,6 +876,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         windowLabel: "Holiday 2026 Limited",
         summary: "Mocha and mascarpone ice creams layered with ladyfinger cookies and dark chocolate drizzle.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/PDP-BlackTieTiramisu-StyledPint-1500px_1.jpg?width=400",
+        productUrl: "https://jenis.com/products/black-tie-tiramisu",
         tags: ["ice-cream", "coffee", "chocolate", "seasonal"],
       },
       {
@@ -824,6 +904,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Iconic Dairy Pints",
         status: "permanent",
         summary: "Oven-toasted oat streusel and tart blackberry-blackcurrant jam layered in sweet vanilla ice cream.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/PDP-2026-BrambleberryCrisp-StyledPint-1500px.jpg?width=400",
+        productUrl: "https://jenis.com/products/brambleberry-crisp",
         tags: ["ice-cream"],
       },
       {
@@ -832,6 +914,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Iconic Dairy Pints",
         status: "permanent",
         summary: "Cream cheese ice cream packed with St. Louis-style gooey butter cake crumbles and caramel-butterscotch.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/PDP-2026-GooeyButterCake-StyledPint-1500px.jpg?width=400",
+        productUrl: "https://jenis.com/products/gooey-butter-cake",
         tags: ["ice-cream"],
       },
       {
@@ -840,6 +924,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Iconic Dairy Pints",
         status: "permanent",
         summary: "Buttercream ice cream packed with crunchy brown-butter almond candy.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/PDP-2026-BrownButterAlmondBrittle-StyledPint-1500px.jpg?width=400",
+        productUrl: "https://jenis.com/products/brown-butter-almond-brittle",
         tags: ["ice-cream"],
       },
       {
@@ -848,6 +934,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Iconic Dairy Pints",
         status: "permanent",
         summary: "Salty, nutty roasted peanut butter ice cream shattered with crisp dark chocolate flecks.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/PDP-SaltedPeanutButterwithChocolateFlecks-StyledPint-1500px.jpg?width=400",
+        productUrl: "https://jenis.com/products/salted-peanut-butter-with-chocolate-flecks",
         tags: ["ice-cream", "peanut-butter", "chocolate"],
       },
       {
@@ -856,6 +944,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Iconic Dairy Pints",
         status: "permanent",
         summary: "Fire-toasted sugar caramel balanced with crisp sea salt and grass-grazed cream.",
+        image: "https://cdn.shopify.com/s/files/1/0592/5476/7822/files/PDP-SaltyCaramel-StyledPint-1500px.jpg?width=400",
+        productUrl: "https://jenis.com/products/salty-caramel",
         tags: ["ice-cream"],
       },
       {

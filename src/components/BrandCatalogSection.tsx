@@ -659,58 +659,86 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                     : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)]/55 hover:border-[var(--border-strong)]"
                 }`}
               >
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                      {badge && (
-                        <span
-                          className={`rounded-md px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${badge.className}`}
-                        >
-                          {badge.label}
-                        </span>
-                      )}
-                      {item.oatMilk ? (
-                        <span className="rounded-md bg-emerald-500/12 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                          Oat Milk
-                        </span>
-                      ) : item.dairyFree ? (
-                        <span className="rounded-md bg-emerald-500/12 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                          Dairy-Free
-                        </span>
-                      ) : null}
-                      <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate">
-                        {item.windowLabel || item.group}
-                      </span>
-                    </div>
-
-                    {agg && agg.count > 0 && (
-                      <span className="text-[10px] font-bold text-[var(--text-secondary)] tabular-nums shrink-0">
-                        Avg {agg.avg.toFixed(1)}★ ({agg.count})
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-sm font-black text-[var(--text-primary)] leading-snug">
+                <div className="flex items-start gap-3">
+                  {item.image && (
                     <a
                       href={getCatalogItemProductUrl(catalog, item)}
                       target="_blank"
                       rel="noopener noreferrer"
                       title={`View ${item.name} on ${catalog.brandName}'s website`}
-                      className="group/item inline-flex items-baseline gap-1.5 hover:text-[var(--accent-brand)] transition-colors"
+                      className="group/thumb w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shrink-0 flex items-center justify-center shadow-2xs"
                     >
-                      <span className="group-hover/item:underline underline-offset-2">
-                        {item.name}
-                      </span>
-                      <ExternalLink
-                        className="w-3 h-3 shrink-0 text-[var(--text-secondary)]/70 group-hover/item:text-[var(--accent-brand)] transition-colors translate-y-[1px]"
-                        aria-hidden="true"
+                      <img
+                        src={item.image}
+                        alt={`${catalog.brandName} ${item.name}`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          const anchor = e.currentTarget.parentElement;
+                          if (anchor) anchor.style.display = "none";
+                        }}
+                        className={`w-full h-full group-hover/thumb:scale-105 transition-transform duration-200 ${
+                          /\.png(\?|$)/i.test(item.image)
+                            ? "object-contain p-1"
+                            : "object-cover"
+                        }`}
                       />
                     </a>
-                  </h3>
+                  )}
 
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {item.summary}
-                  </p>
+                  <div className="space-y-1.5 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        {badge && (
+                          <span
+                            className={`rounded-md px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${badge.className}`}
+                          >
+                            {badge.label}
+                          </span>
+                        )}
+                        {item.oatMilk ? (
+                          <span className="rounded-md bg-emerald-500/12 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                            Oat Milk
+                          </span>
+                        ) : item.dairyFree ? (
+                          <span className="rounded-md bg-emerald-500/12 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                            Dairy-Free
+                          </span>
+                        ) : null}
+                        <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate">
+                          {item.windowLabel || item.group}
+                        </span>
+                      </div>
+
+                      {agg && agg.count > 0 && (
+                        <span className="text-[10px] font-bold text-[var(--text-secondary)] tabular-nums shrink-0">
+                          Avg {agg.avg.toFixed(1)}★ ({agg.count})
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-sm font-black text-[var(--text-primary)] leading-snug">
+                      <a
+                        href={getCatalogItemProductUrl(catalog, item)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`View ${item.name} on ${catalog.brandName}'s website`}
+                        className="group/item inline-flex items-baseline gap-1.5 hover:text-[var(--accent-brand)] transition-colors"
+                      >
+                        <span className="group-hover/item:underline underline-offset-2">
+                          {item.name}
+                        </span>
+                        <ExternalLink
+                          className="w-3 h-3 shrink-0 text-[var(--text-secondary)]/70 group-hover/item:text-[var(--accent-brand)] transition-colors translate-y-[1px]"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </h3>
+
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      {item.summary}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Tactile 1-Tap Rating & Watchlist Bar */}
