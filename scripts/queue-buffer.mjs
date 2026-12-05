@@ -774,6 +774,34 @@ function pickIgConversationPrompt({ isCrossover, type, category }) {
   return "💬 Would you grab this or skip it? Let us know below!";
 }
 
+function appendSocialUtm(rawUrl = "", service = "") {
+  const src = String(service || "").toLowerCase();
+  if (!rawUrl || (src !== "threads" && src !== "bluesky")) return rawUrl;
+  try {
+    const parsed = new URL(rawUrl);
+    if (!/(?:^|\.)eatbrandbite\.com$/i.test(parsed.hostname)) return rawUrl;
+    if (!parsed.searchParams.has("utm_source")) {
+      parsed.searchParams.set("utm_source", src);
+    }
+    if (!parsed.searchParams.has("utm_medium")) {
+      parsed.searchParams.set("utm_medium", "social");
+    }
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
+
+function tagBrandBiteUrlsInText(text = "", service = "", maxChars = 480) {
+  if (!text || (service !== "threads" && service !== "bluesky")) return text;
+  const tagged = String(text).replace(
+    /https:\/\/(?:www\.)?eatbrandbite\.com[^\s)\]}'"<>]*/gi,
+    (match) => appendSocialUtm(match, service)
+  );
+  // Never push a custom/manual post over the platform character cap
+  return tagged.length <= maxChars ? tagged : text;
+}
+
 function clampCaption(body, link, maxChars = 290) {
   const suffix = `\n\n${link}`;
   const budget = Math.max(80, maxChars - suffix.length);
@@ -805,7 +833,14 @@ function getChannelText(postPayload, service) {
     return formatTextForChannel(raw, "instagram");
   }
   if (service === "threads") {
-    return postPayload.threadsText || postPayload.text || "";
+    return tagBrandBiteUrlsInText(
+      postPayload.threadsText || postPayload.text || "",
+      "threads",
+      480
+    );
+  }
+  if (service === "bluesky") {
+    return tagBrandBiteUrlsInText(postPayload.text || "", "bluesky", 290);
   }
   return postPayload.text || "";
 }
@@ -1021,7 +1056,7 @@ function buildRichPlatformCaptions({
     bskyDetailParts.length > 0
       ? `${opener}\n\n${bskyDetailParts.join(" ")}`
       : opener;
-  const text = clampCaption(bskyBody, url, 290);
+  const text = clampCaption(bskyBody, appendSocialUtm(url, "bluesky"), 290);
 
   // 2. THREADS (<= 480 chars including URL): Opener + specific excerpt/bullets + quick facts + site CTA + link
   const threadsParts = [opener];
@@ -1037,12 +1072,16 @@ function buildRichPlatformCaptions({
     threadsParts.push(factBullets.slice(0, 2).join("\n"));
   }
   const threadsCta = primaryCode
-    ? "Full breakdown, brand links & more codes:"
+    ? "Full guide & more codes:"
     : article?.type === "Deal"
-    ? "Full deal list & redemption links:"
-    : "Full details, dates & official links:";
+    ? "All deals & links:"
+    : "Full details & links:";
   threadsParts.push(threadsCta);
-  const threadsText = clampCaption(threadsParts.join("\n\n"), url, 480);
+  const threadsText = clampCaption(
+    threadsParts.join("\n\n"),
+    appendSocialUtm(url, "threads"),
+    480
+  );
 
   // 3. INSTAGRAM (rich, descriptive 450–1100 chars, strictly URL-free!):
   //    Opener + juicy specifics + bulleted highlights & facts + conversation prompt + native link-in-bio CTA + clean tags
@@ -2233,7 +2272,7 @@ async function main() {
           appPassword: creds.bluesky.appPassword,
           text: channelText,
           imageAttempts,
-          linkUrl: targetUrl,
+          linkUrl: targetUrl ? appendSocialUtm(targetUrl, "bluesky") : null,
           linkTitle: postPayload.metaLabel || "BrandBite",
           linkDescription:
             postPayload.linkDescription ||
