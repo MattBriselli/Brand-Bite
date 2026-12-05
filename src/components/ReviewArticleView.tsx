@@ -1188,12 +1188,34 @@ export function ReviewArticleView({
               aria-label={`${matchedCatalog.brandName} Interactive Menu Tracker`}
               className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
-              <div className="flex items-start sm:items-center gap-3 min-w-0">
-                <BrandLogo
-                  slug={matchedCatalog.brandSlug}
-                  name={matchedCatalog.brandName}
-                  size="md"
-                />
+              <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                {matchedCatalog.heroImage ? (
+                  <div className="relative w-20 h-20 sm:w-24 sm:h-20 rounded-xl overflow-hidden bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] shrink-0">
+                    <img
+                      src={matchedCatalog.heroImage}
+                      alt={matchedCatalog.heroImageAlt || `${matchedCatalog.brandName} menu tracker`}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute bottom-1 left-1 rounded-md bg-white/95 dark:bg-zinc-900/95 p-0.5 shadow-xs">
+                      <BrandLogo
+                        slug={matchedCatalog.brandSlug}
+                        name={matchedCatalog.brandName}
+                        size="xs"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <BrandLogo
+                    slug={matchedCatalog.brandSlug}
+                    name={matchedCatalog.brandName}
+                    size="md"
+                  />
+                )}
                 <div className="min-w-0 space-y-0.5">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] flex items-center gap-1">
                     <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />

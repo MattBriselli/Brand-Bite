@@ -83,6 +83,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   const [hoveredStar, setHoveredStar] = useState<{ slug: string; star: number } | null>(
     null
   );
+  const [heroBroken, setHeroBroken] = useState(false);
 
   const brandWatchedItems = useMemo(
     () => watchlistList.filter((w) => w.catalogId === catalog.catalogId),
@@ -339,24 +340,55 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     showCopyToast("Saved tasting note!");
   };
 
+  const showHeroBanner = Boolean(catalog.heroImage && !heroBroken);
+
   return (
     <section
       id="menu-tracker"
       aria-labelledby="brand-catalog-heading"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs space-y-4"
+      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs"
     >
+      {showHeroBanner && (
+        <div className="relative h-32 sm:h-40 w-full overflow-hidden bg-[var(--bg-muted-card)] border-b border-[var(--border-subtle)]">
+          <img
+            src={catalog.heroImage}
+            alt={catalog.heroImageAlt || `${catalog.brandName} interactive menu tracker`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setHeroBroken(true)}
+            className="w-full h-full object-cover"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+            aria-hidden="true"
+          />
+          <div className="absolute bottom-3 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-xs px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+              Interactive Menu Tracker • Verified {catalog.lastVerifiedAt}
+            </span>
+            <span className="rounded-full bg-[var(--accent-brand)] px-2.5 py-0.5 text-[11px] font-extrabold text-white tabular-nums shadow-xs">
+              {catalog.items.length} items tracked
+            </span>
+          </div>
+        </div>
+      )}
+
+      <div className="p-5 sm:p-6 space-y-4">
       {/* Clean Modern Header + Personal Progress */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              Interactive Menu Tracker
-            </span>
-            <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
-              • Verified {catalog.lastVerifiedAt}
-            </span>
-          </div>
+          {!showHeroBanner && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                Interactive Menu Tracker
+              </span>
+              <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
+                • Verified {catalog.lastVerifiedAt}
+              </span>
+            </div>
+          )}
           <h2
             id="brand-catalog-heading"
             className="text-xl sm:text-2xl font-black text-[var(--text-primary)] tracking-tight leading-snug"
@@ -806,6 +838,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
           })}
         </div>
       )}
+      </div>
     </section>
   );
 }

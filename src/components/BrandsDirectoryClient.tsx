@@ -3,7 +3,7 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { ARTICLES, BRANDS, BrandInfo } from "@/data/articles";
-import { hasBrandCatalog } from "@/data/brand-catalogs";
+import { getBrandCatalog, hasBrandCatalog } from "@/data/brand-catalogs";
 import type { LiveFeedItem } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
@@ -473,6 +473,11 @@ export function BrandsDirectoryClient({
     const { brand, wireItems, originals, totalUpdates } = entry;
     const isExpanded = isSearchMode || expandedSlugs.has(brand.slug);
     const previewHeadline = wireItems[0]?.title || originals[0]?.title || null;
+    const previewImage =
+      originals.find((o) => Boolean(o.image))?.image ||
+      getBrandCatalog(brand.slug)?.heroImage ||
+      wireItems.find((w) => Boolean(w.image))?.image ||
+      null;
 
     if (!isExpanded) {
       if (isQuiet) {
@@ -542,7 +547,7 @@ export function BrandsDirectoryClient({
           }}
           className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 flex flex-col justify-between gap-1.5 hover:border-[var(--accent-brand)] hover:shadow-xs transition-all cursor-pointer text-left"
         >
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
                 <BrandLogo
@@ -577,9 +582,23 @@ export function BrandsDirectoryClient({
             </div>
 
             {previewHeadline && (
-              <p className="text-[11px] leading-snug text-[var(--text-secondary)] line-clamp-2">
-                {previewHeadline}
-              </p>
+              <div className="flex items-center gap-2 min-w-0">
+                {previewImage && (
+                  <img
+                    src={previewImage}
+                    alt={`${brand.name} latest drop`}
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                    className="w-11 h-11 rounded-md object-cover border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] shrink-0"
+                  />
+                )}
+                <p className="text-[11px] leading-snug text-[var(--text-secondary)] line-clamp-2 min-w-0">
+                  {previewHeadline}
+                </p>
+              </div>
             )}
           </div>
 

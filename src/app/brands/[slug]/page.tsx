@@ -77,6 +77,7 @@ export async function generateMetadata({
   const latestWireImage =
     activeSpecial?.image ||
     brandReviews.find((art) => Boolean(art.image))?.image ||
+    brandCatalog?.heroImage ||
     wireItems.find((item) => Boolean(item.image))?.image;
   const previewImage = latestWireImage || "/brandbite-avatar.png";
 

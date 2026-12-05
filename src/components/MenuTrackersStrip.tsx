@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ListChecks, Sparkles, Star } from "lucide-react";
 import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { BrandLogo } from "@/components/BrandLogo";
+import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
 
 const FEATURED_TRACKER_SLUGS = [
@@ -22,6 +23,7 @@ interface MenuTrackersStripProps {
 export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps) {
   const { ratings, ratingsList } = useRatings();
   const { watchlistList } = useWatchlist();
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const totalTrackers = Object.keys(BRAND_CATALOGS).length;
   const featured = useMemo(
@@ -118,59 +120,99 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
             cat.items.find((i) => i.status === "new-drop")?.name ||
             cat.items[0]?.name ||
             "";
+          const showPhoto = Boolean(cat.heroImage && !brokenImages[cat.brandSlug]);
 
           return (
             <Link
               key={cat.brandSlug}
               href={`/brands/${cat.brandSlug}#menu-tracker`}
-              className="group w-[68vw] max-w-[235px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] p-3.5 flex flex-col justify-between gap-2.5 shadow-2xs transition-colors"
+              className="group w-[68vw] max-w-[240px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] overflow-hidden flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
             >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="sm" />
-                    <span className="text-sm font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
+              {/* Lush Real-Photo Cover Header */}
+              <div className="relative h-28 w-full overflow-hidden bg-[var(--bg-muted-card)] border-b border-[var(--border-subtle)]">
+                {showPhoto ? (
+                  <>
+                    <img
+                      src={cat.heroImage}
+                      alt={cat.heroImageAlt || `${cat.brandName} menu tracker`}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setBrokenImages((prev) => ({
+                          ...prev,
+                          [cat.brandSlug]: true,
+                        }))
+                      }
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : (
+                  <BrandCardBanner
+                    brandSlug={cat.brandSlug}
+                    brandName={cat.brandName}
+                    compact
+                  />
+                )}
+
+                {/* Floating Top-Left BrandLogo Pill */}
+                <div className="absolute top-2 left-2 rounded-full bg-white/95 dark:bg-zinc-900/95 p-0.5 shadow-sm ring-1 ring-black/10">
+                  <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="sm" />
+                </div>
+
+                {/* Floating Top-Right Status / Rating Badge */}
+                {ratedCount > 0 ? (
+                  <span className="absolute top-2 right-2 inline-flex items-center gap-0.5 rounded-full bg-amber-400 text-zinc-950 px-2 py-0.5 text-[10px] font-black shadow-sm tabular-nums">
+                    <Star className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                    {ratedCount}/{cat.items.length}
+                  </span>
+                ) : onNowCount > 0 ? (
+                  <span className="absolute top-2 right-2 rounded-full bg-[var(--accent-brand)] text-white px-2 py-0.5 text-[10px] font-extrabold shadow-sm tabular-nums">
+                    {onNowCount} On Now
+                  </span>
+                ) : (
+                  <span className="absolute top-2 right-2 rounded-full bg-black/70 text-white backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold tabular-nums">
+                    {cat.items.length} items
+                  </span>
+                )}
+
+                {showPhoto && (
+                  <span className="absolute bottom-2 left-2.5 right-2.5 text-sm font-black text-white drop-shadow-xs truncate">
+                    {cat.brandName}
+                  </span>
+                )}
+              </div>
+
+              <div className="p-3 flex flex-col justify-between flex-1 gap-2">
+                <div className="space-y-1">
+                  {!showPhoto && (
+                    <span className="text-sm font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] truncate block transition-colors">
                       {cat.brandName}
                     </span>
-                  </div>
-                  {ratedCount > 0 ? (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-700 dark:text-amber-300 shrink-0 tabular-nums">
-                      <Star className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
-                      {ratedCount}/{cat.items.length}
+                  )}
+                  <p className="text-[11px] text-[var(--text-secondary)] leading-snug line-clamp-2">
+                    {spotlight}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[10px] font-extrabold">
+                  {hasOatMilk ? (
+                    <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400">
+                      <Leaf className="w-3 h-3" aria-hidden="true" />
+                      Oat Milk
                     </span>
                   ) : (
-                    <span className="text-[10px] font-bold text-[var(--text-secondary)] shrink-0 tabular-nums">
+                    <span className="text-[var(--text-secondary)] tabular-nums">
                       {cat.items.length} items
                     </span>
                   )}
-                </div>
-
-                <p className="text-[11px] text-[var(--text-secondary)] leading-snug line-clamp-2">
-                  {onNowCount > 0 ? (
-                    <>
-                      <span className="font-extrabold text-[var(--accent-brand)]">
-                        {onNowCount} On Now:
-                      </span>{" "}
-                      {spotlight}
-                    </>
-                  ) : (
-                    spotlight
-                  )}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[10px] font-extrabold">
-                {hasOatMilk ? (
-                  <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400">
-                    <Leaf className="w-3 h-3" aria-hidden="true" />
-                    Oat Milk
+                  <span className="text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform">
+                    Track →
                   </span>
-                ) : (
-                  <span className="text-[var(--text-secondary)]">Rate &amp; watch</span>
-                )}
-                <span className="text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform">
-                  Track →
-                </span>
+                </div>
               </div>
             </Link>
           );

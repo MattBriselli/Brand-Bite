@@ -21,6 +21,8 @@ export interface BrandCatalog {
   officialMenuUrl: string;
   dairyFreeNote: string;
   lastVerifiedAt: string;
+  heroImage?: string;
+  heroImageAlt?: string;
   items: BrandCatalogItem[];
 }
 
@@ -36,6 +38,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free Watch: Crumbl's current cookies and cakes are baked with dairy butter and cream — no dedicated dairy-free cookie line is on the menu yet.",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://sporked.com/wp-content/uploads/2026/11/crumbl-sno-ball-collab.jpg",
+    heroImageAlt: "Crumbl Hostess collab cookies and weekly pink-box lineup",
     items: [
       {
         slug: "twinkies-cake",
@@ -171,6 +175,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free Watch: Levain bakes a dedicated Vegan & Gluten-Free Chocolate Chip Walnut cookie made with creamy cashew butter (shared bakery equipment).",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://levainbakery.com/cdn/shop/files/PDP-Gallery-Assortment_Signature_3.png?v=1750092383&width=1200",
+    heroImageAlt: "Levain Bakery signature 6 oz thick-baked cookies assortment",
     items: [
       {
         slug: "dark-chocolate-peppermint",
@@ -260,6 +266,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free Watch: PopUp Bagels' five core bagels are dairy-free by default; schmears and butters are dairy-based (check local shops for seasonal plant-based drops).",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://a.storyblok.com/f/285951749213749/1440x500/dd0fcff019/menu-hero.png",
+    heroImageAlt: "PopUp Bagels fresh hot bagels and weekly schmear lineup",
     items: [
       {
         slug: "brown-sugar-cinnamon-cream-cheese",
@@ -379,6 +387,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Oat-Milk Watch: Ben & Jerry's upgraded its Non-Dairy pint lineup to a super-creamy oat milk base — tap 'Oat Milk' below to filter all dairy-free pints.",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "/images/posts/ben-and-jerrys-razz-up-2026.jpg",
+    heroImageAlt: "Ben & Jerry's Razz Up Limited Batch pint and flavor tracker",
     items: [
       {
         slug: "razz-up-limited-batch",
@@ -593,6 +603,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free Watch: Roughly one-fifth of Salt & Straw's menu is vegan year-round — including 'The Great Cookie Swap (v)' for December plus coconut-cream classics.",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/SS_DEC26_PDP_PECAN_MACRO_1500x1500_11e94ff6-9147-451c-af76-87782c045f41.jpg?v=1795774614",
+    heroImageAlt: "Salt & Straw December Holiday Series scoop and pint",
     items: [
       {
         slug: "the-great-cookie-swap-v",
@@ -730,6 +742,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free Watch: Jeni's stocks 8 dedicated Dairy-Free pints & sorbets (coconut-cream based) — tap 'Dairy-Free' below to browse and rate them.",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://jenis.com/cdn/shop/files/Holiday2026-Collections-GrandHoliday_1500x.jpg?v=1792596244",
+    heroImageAlt: "Jeni's Splendid Ice Creams 2026 Holiday Collection pints",
     items: [
       {
         slug: "sticky-toffee-pudding",
@@ -902,6 +916,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free Watch: Insomnia Cookies bakes dedicated Vegan Chocolate Chunk, Vegan Double Chocolate Chunk, and Vegan Gluten-Free Chocolate Chip cookies (shared bakery equipment).",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://sporked.com/wp-content/uploads/2026/11/NEWS-INSOMNIA-COOKIES-CINNAMON-TOAST-CRUNCH-2026_HEADER.jpg",
+    heroImageAlt: "Insomnia Cookies Cinnamon Toast Crunch collab warm cookies",
     items: [
       {
         slug: "cinnamon-toast-crunch-classic",
@@ -1035,6 +1051,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Oat-Milk Watch: Trader Joe's Non-Dairy Gingerbread Oat Creamer ($1.99) is back for December alongside their year-round Brown Sugar Oat Creamer — tap 'Oat Milk' below!",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://www.tastingtable.com/img/gallery/14-trader-joes-2026-winter-holiday-items-ranked/l-intro-1796078756.jpg",
+    heroImageAlt: "Trader Joe's 2026 winter holiday snack and grocery lineup",
     items: [
       {
         slug: "non-dairy-gingerbread-oat-creamer",
@@ -1177,6 +1195,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free & Oat Milk Watch: Aldi stocks Friendly Farms Original & Extra Creamy Oatmilk year-round alongside dairy-free Earth Grown non-dairy desserts and snacks.",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://www.tastingtable.com/img/gallery/aldis-best-winter-holiday-item-of-2026-is-found-in-the-freezer-aisle/l-intro-1796423618.jpg",
+    heroImageAlt: "Aldi Finds 2026 winter holiday freezer and aisle favorites",
     items: [
       {
         slug: "cinnamon-french-toast-sticks",
@@ -1295,6 +1315,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free & Oat Milk Watch: Costco carries Kirkland Signature Organic Non-Dairy Oat Beverage (6-pack) year-round plus rotating plant-based freezer finds; Food Court soft serve and bakery cookies contain dairy.",
     lastVerifiedAt: "Dec 5, 2026",
+    heroImage: "https://www.tastingtable.com/img/gallery/11-costco-bakery-treats-thatll-make-your-coffee-break-feel-like-a-cafe-visit/l-intro-1795816219.jpg",
+    heroImageAlt: "Costco bakery treats, Food Court icons, and Kirkland finds",
     items: [
       {
         slug: "double-chocolate-chunk-cookie",
