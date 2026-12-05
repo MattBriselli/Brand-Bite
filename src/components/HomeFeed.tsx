@@ -84,6 +84,7 @@ import {
   type CommunitySighting,
 } from "@/lib/sightings";
 import {
+  getSuggestedBrands,
   matchesFollowedBrand,
   openAccountDrawer,
   toggleFollowBrand,
@@ -103,6 +104,7 @@ const HOME_FOLLOW_STARTERS = [
 
 type FeedMode = "unified" | "wire" | "editorial";
 type TimeRange = "all" | "week" | "day";
+type FeedSortMode = "for-you" | "latest" | "trending" | "brand-asc";
 
 interface UnifiedCardItem {
   kind: "editorial" | "wire" | "sighting";
@@ -253,16 +255,36 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     const parsed = Date.parse(liveFeed.lastSyncedAt);
     return Number.isFinite(parsed) ? parsed : 0;
   });
-  const defaultSortBy: "latest" | "trending" = liveOnly ? "latest" : "trending";
+  const defaultSortBy: FeedSortMode = liveOnly ? "latest" : "trending";
   const [selectedCategory, setSelectedCategory] = useState<string>("All Categories");
   const [selectedBrandSlug, setSelectedBrandSlug] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<"latest" | "trending" | "brand-asc">(defaultSortBy);
+  const [sortBy, setSortBy] = useState<FeedSortMode>(defaultSortBy);
   const [hasCustomSort, setHasCustomSort] = useState<boolean>(false);
 
-  const applyUserSort = (nextSort: "latest" | "trending" | "brand-asc") => {
+  const applyUserSort = (nextSort: FeedSortMode) => {
     setSortBy(nextSort);
     setHasCustomSort(true);
   };
+
+  const brandSegmentBySlug = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const b of BRANDS) map.set(b.slug.toLowerCase(), b.segment);
+    return map;
+  }, []);
+
+  const followedSegments = useMemo(() => {
+    const segs = new Set<string>();
+    for (const slug of followedSet) {
+      const seg = brandSegmentBySlug.get(slug);
+      if (seg) segs.add(seg);
+    }
+    return segs;
+  }, [followedSet, brandSegmentBySlug]);
+
+  const suggestedBrands = useMemo(
+    () => getSuggestedBrands(followedBrands, 5),
+    [followedBrands]
+  );
   const [viewDensity, setViewDensity] = useState<"card" | "concise">("card");
   const [trendingClicks, setTrendingClicks] = useState<Record<string, number>>({});
   const [trendingComments, setTrendingComments] = useState<Record<string, number>>({});
@@ -349,8 +371,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           timeRange: TimeRange;
           selectedCategory: string;
           selectedBrandSlug: string;
-          homeSortBy: "latest" | "trending" | "brand-asc";
-          liveSortBy: "latest" | "trending" | "brand-asc";
+          homeSortBy: FeedSortMode;
+          liveSortBy: FeedSortMode;
           viewDensity: "card" | "concise";
           selectedLetter: string;
         }>;
@@ -401,6 +423,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         }
         const savedSurfaceSort = liveOnly ? saved.liveSortBy : saved.homeSortBy;
         if (
+          savedSurfaceSort === "for-you" ||
           savedSurfaceSort === "latest" ||
           savedSurfaceSort === "trending" ||
           savedSurfaceSort === "brand-asc"
@@ -423,6 +446,19 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Automatically personalize Homepage feed ranking for followers who haven't pinned a different sort;
+  // fall back cleanly if the user clears all followed brands while on "for-you".
+  useEffect(() => {
+    if (!filtersHydrated) return;
+    if (followedBrands.length === 0 && sortBy === "for-you") {
+      setSortBy(defaultSortBy);
+      return;
+    }
+    if (!liveOnly && !hasCustomSort && followedBrands.length > 0 && sortBy !== "for-you") {
+      setSortBy("for-you");
+    }
+  }, [filtersHydrated, liveOnly, hasCustomSort, followedBrands.length, sortBy, defaultSortBy]);
 
   // Persist sticky feed filters & radio selections whenever they change
   useEffect(() => {
@@ -1083,8 +1119,49 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       timeRange !== "all" ||
       selectedSourceId !== "all";
 
+    const isFollowedCard = (item: UnifiedCardItem) =>
+      followedSet.size > 0 &&
+      matchesFollowedBrand(
+        {
+          brandSlug: item.brandSlug,
+          crossoverBrandSlugs: item.crossoverBrandSlugs,
+          tags: item.editorialArticle?.tags || item.wireItem?.tags,
+        },
+        followedSet
+      );
+
+    const scoreForYou = (item: UnifiedCardItem): number => {
+      const ts = Date.parse(item.publishedAt);
+      const ageHours = Number.isFinite(ts)
+        ? Math.max(0, (nowMs - ts) / (60 * 60 * 1000))
+        : 24 * 30;
+      const followed = isFollowedCard(item);
+      const seg = brandSegmentBySlug.get(item.brandSlug.toLowerCase());
+      const sameSegment = Boolean(seg && followedSegments.has(seg));
+      const trendingBoost = Math.min(40, (trendingMetricsMap.get(item.id)?.score ?? 0) * 2);
+      const freshnessBoost = Math.max(0, 120 - ageHours * 0.7);
+      const originalBoost = item.kind === "editorial" ? 35 : 0;
+
+      if (followed) {
+        // Fresh drops from followed brands bubble right to the top
+        const tier = ageHours <= 72 ? 1200 : ageHours <= 24 * 14 ? 750 : 250;
+        return tier + freshnessBoost + originalBoost + trendingBoost;
+      }
+      if (sameSegment && ageHours <= 96) {
+        // Peer brands in the reader's favorite segments surface just underneath
+        return 140 + freshnessBoost + originalBoost + trendingBoost;
+      }
+      return freshnessBoost + originalBoost + trendingBoost;
+    };
+
     const sorted =
-      sortBy === "trending" && selectedBrandSlug === "all"
+      sortBy === "for-you" && followedSet.size > 0
+        ? [...list].sort((a, b) => {
+            const diff = scoreForYou(b) - scoreForYou(a);
+            if (Math.abs(diff) > 0.001) return diff;
+            return b.publishedAt.localeCompare(a.publishedAt);
+          })
+        : sortBy === "trending" && selectedBrandSlug === "all"
         ? sortTrendingWithBrandDiversity(list, trendingMetricsMap)
         : [...list].sort((a, b) => {
             if (sortBy === "trending") {
@@ -1115,6 +1192,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     selectedSourceId,
     onlyFollowing,
     followedSet,
+    followedSegments,
+    brandSegmentBySlug,
     selectedType,
     onlyCrossovers,
     selectedCategory,
@@ -1123,6 +1202,51 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     sortBy,
     trendingMetricsMap,
   ]);
+
+  // Top 4 diverse recent drops/Originals from the reader's followed brands for the Homepage "For You" strip
+  const forYouSpotlightItems = useMemo(() => {
+    if (followedSet.size === 0) return [];
+    const matches = allUnifiedItems
+      .filter((item) =>
+        matchesFollowedBrand(
+          {
+            brandSlug: item.brandSlug,
+            crossoverBrandSlugs: item.crossoverBrandSlugs,
+            tags: item.editorialArticle?.tags || item.wireItem?.tags,
+          },
+          followedSet
+        )
+      )
+      .sort((a, b) => {
+        const aOrig = a.kind === "editorial" ? 1 : 0;
+        const bOrig = b.kind === "editorial" ? 1 : 0;
+        const aTs = Date.parse(a.publishedAt) || 0;
+        const bTs = Date.parse(b.publishedAt) || 0;
+        // Prefer recent Originals (within 7d) + freshest wire drops
+        const aScore = aTs + (aOrig && nowMs - aTs < 7 * 86400_000 ? 12 * 3600_000 : 0);
+        const bScore = bTs + (bOrig && nowMs - bTs < 7 * 86400_000 ? 12 * 3600_000 : 0);
+        return bScore - aScore;
+      });
+    // Pick up to 4 items while avoiding showing more than 2 from the exact same brand when variety exists
+    const picked: UnifiedCardItem[] = [];
+    const perBrand = new Map<string, number>();
+    for (const item of matches) {
+      const count = perBrand.get(item.brandSlug) || 0;
+      if (count >= 2 && matches.length > 4) continue;
+      picked.push(item);
+      perBrand.set(item.brandSlug, count + 1);
+      if (picked.length >= 4) break;
+    }
+    if (picked.length < 4) {
+      for (const item of matches) {
+        if (!picked.includes(item)) {
+          picked.push(item);
+          if (picked.length >= 4) break;
+        }
+      }
+    }
+    return picked;
+  }, [allUnifiedItems, followedSet, nowMs]);
 
   useEffect(() => {
     setVisibleCount(24);
@@ -1461,6 +1585,142 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         </section>
       )}
 
+      {/* Personalized "For You" Homepage Strip (shown when reader follows 1+ brands) */}
+      {!liveOnly && filtersHydrated && followedBrands.length > 0 && (
+        <section
+          aria-labelledby="home-for-you-heading"
+          className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shrink-0">
+                <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+                For You
+              </span>
+              <h2
+                id="home-for-you-heading"
+                className="text-sm sm:text-base font-black text-[var(--text-primary)] truncate"
+              >
+                Latest From Your {followedBrands.length}{" "}
+                {followedBrands.length === 1 ? "Followed Brand" : "Followed Brands"}
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs font-bold shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  clearFilterQueryParams();
+                  setOnlyFollowing(true);
+                  setSelectedBrandSlug("all");
+                  window.requestAnimationFrame(() => {
+                    document
+                      .getElementById("feed")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  });
+                }}
+                className="text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              >
+                Following Feed
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => openAccountDrawer("brands")}
+                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                Manage
+              </button>
+            </div>
+          </div>
+
+          {forYouSpotlightItems.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {forYouSpotlightItems.map((item) => {
+                const hasImg = Boolean(item.image && !brokenImageIds.has(item.id));
+                const rec = formatRelativeRecency(
+                  item.publishedAt,
+                  nowMs,
+                  item.publishedFormatted
+                );
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => openArticleModal(item)}
+                    className="group text-left rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-muted-card)] overflow-hidden transition-colors flex flex-row sm:flex-col cursor-pointer"
+                  >
+                    {hasImg && item.image ? (
+                      <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden bg-[var(--bg-subtle)] border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)]">
+                        <img
+                          src={item.image}
+                          alt={item.imageAlt}
+                          width={320}
+                          height={200}
+                          loading="lazy"
+                          decoding="async"
+                          onError={() => markImageBroken(item.id)}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-center p-2">
+                        <BrandLogo slug={item.brandSlug} name={item.brand} size="md" />
+                      </div>
+                    )}
+                    <div className="p-2.5 sm:p-3 flex-1 min-w-0 flex flex-col justify-between gap-1.5">
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-1.5 text-[10px] font-bold">
+                          <span className="text-[var(--accent-brand)] uppercase tracking-wide truncate">
+                            {item.brand}
+                          </span>
+                          <span className="text-[var(--text-secondary)] shrink-0">
+                            {rec.short}
+                          </span>
+                        </div>
+                        <p className="text-xs font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-2">
+                          {item.title}
+                        </p>
+                      </div>
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)]">
+                        {item.kind === "editorial" ? "BrandBite Original" : item.type} →
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--text-secondary)]">
+              Quiet week so far for your followed brands — we&apos;ll spotlight new drops here the moment they land.
+            </p>
+          )}
+
+          {suggestedBrands.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[11px]">
+              <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+                Suggested for you:
+              </span>
+              {suggestedBrands.map((b) => (
+                <button
+                  key={b.slug}
+                  type="button"
+                  onClick={async () => {
+                    const res = await toggleFollowBrand(b.slug);
+                    if (res.following) {
+                      showCopyToast(`Following ${b.name}!`);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <span>+ {b.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Specials On Now, Live Weekly Poll & Social Follow CTA Strip (homepage only) */}
       {!liveOnly && (
         <>
@@ -1660,8 +1920,29 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             <div
               className="inline-flex rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1"
               role="group"
-              aria-label="Sort by New or Trending"
+              aria-label="Sort feed"
             >
+              {filtersHydrated && followedBrands.length > 0 && (
+                <button
+                  type="button"
+                  aria-pressed={sortBy === "for-you"}
+                  onClick={() => {
+                    applyUserSort("for-you");
+                    trackFeedFilterSelect({ filterKind: "sort", filterValue: "for-you" });
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                    sortBy === "for-you"
+                      ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <Star
+                    className={`w-3.5 h-3.5 ${sortBy === "for-you" ? "fill-current" : ""}`}
+                    aria-hidden="true"
+                  />
+                  For You
+                </button>
+              )}
               <button
                 type="button"
                 aria-pressed={sortBy === "latest"}
@@ -1889,6 +2170,31 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 )}
               </div>
 
+              {filtersHydrated && followedBrands.length > 0 && (
+                <button
+                  type="button"
+                  aria-pressed={onlyFollowing}
+                  aria-label="Filter by followed brands"
+                  onClick={() => {
+                    clearFilterQueryParams();
+                    const next = !onlyFollowing;
+                    setOnlyFollowing(next);
+                    if (next) setSelectedBrandSlug("all");
+                  }}
+                  className={`lg:hidden inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-extrabold shrink-0 cursor-pointer transition-colors ${
+                    onlyFollowing
+                      ? "bg-[var(--accent-brand)] text-white shadow-xs"
+                      : "border border-[var(--accent-brand)]/40 bg-[var(--accent-brand)]/8 text-[var(--accent-brand)]"
+                  }`}
+                >
+                  <Star
+                    className={`w-3.5 h-3.5 ${onlyFollowing ? "fill-current" : ""}`}
+                    aria-hidden="true"
+                  />
+                  <span>{followedBrands.length}</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 aria-expanded={mobileFiltersOpen}
@@ -1939,11 +2245,36 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   className="theme-input w-full lg:w-44 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="all">All Brands</option>
-                  {brandDropdownOptions.map(([slug, label]) => (
-                    <option key={slug} value={slug}>
-                      {label}
-                    </option>
-                  ))}
+                  {followedSet.size > 0 &&
+                    brandDropdownOptions.some(([slug]) => followedSet.has(slug)) && (
+                      <optgroup label="★ Following">
+                        {brandDropdownOptions
+                          .filter(([slug]) => followedSet.has(slug))
+                          .map(([slug, label]) => (
+                            <option key={`fol-${slug}`} value={slug}>
+                              ★ {label}
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
+                  {followedSet.size > 0 &&
+                  brandDropdownOptions.some(([slug]) => followedSet.has(slug)) ? (
+                    <optgroup label="All Brands">
+                      {brandDropdownOptions
+                        .filter(([slug]) => !followedSet.has(slug))
+                        .map(([slug, label]) => (
+                          <option key={slug} value={slug}>
+                            {label}
+                          </option>
+                        ))}
+                    </optgroup>
+                  ) : (
+                    brandDropdownOptions.map(([slug, label]) => (
+                      <option key={slug} value={slug}>
+                        {label}
+                      </option>
+                    ))
+                  )}
                 </select>
               </div>
 
@@ -2394,6 +2725,16 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 item.editorialArticle?.slug || toDiscussionSlug(item.id)
               ).toLowerCase();
               const itemComments = allCommentCounts[discussionKey] || 0;
+              const isFollowedRow =
+                followedSet.size > 0 &&
+                matchesFollowedBrand(
+                  {
+                    brandSlug: item.brandSlug,
+                    crossoverBrandSlugs: item.crossoverBrandSlugs,
+                    tags: item.editorialArticle?.tags || item.wireItem?.tags,
+                  },
+                  followedSet
+                );
               return (
                 <article
                   key={item.id}
@@ -2414,6 +2755,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                         <span className="px-1.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
                           {item.type}
                         </span>
+                        {isFollowedRow && (
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider text-[10px] bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] border border-[var(--accent-brand)]/35">
+                            <Star className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                            Following
+                          </span>
+                        )}
                         {item.isCrossover && (
                           <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider text-[10px] bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white">
                             <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
@@ -2540,6 +2887,16 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                         {chunk.map((item, localIdx) => {
                           const idx = chunkOffset + localIdx;
               const hasValidImage = Boolean(item.image && !brokenImageIds.has(item.id));
+              const isFollowedCard =
+                followedSet.size > 0 &&
+                matchesFollowedBrand(
+                  {
+                    brandSlug: item.brandSlug,
+                    crossoverBrandSlugs: item.crossoverBrandSlugs,
+                    tags: item.editorialArticle?.tags || item.wireItem?.tags,
+                  },
+                  followedSet
+                );
 
               return (
                 <React.Fragment key={item.id}>
@@ -2581,6 +2938,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                             ? `${item.editorialArticle.review.rating.toFixed(1)}/10 • ${item.editorialArticle.review.verdict}`
                             : item.type}
                         </span>
+                        {isFollowedCard && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-extrabold uppercase tracking-wider text-[11px] bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] border border-[var(--accent-brand)]/35">
+                            <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+                            Following
+                          </span>
+                        )}
                         {item.isCrossover && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-extrabold uppercase tracking-wider text-[11px] bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white shadow-xs">
                             <Sparkles className="w-3 h-3" aria-hidden="true" />

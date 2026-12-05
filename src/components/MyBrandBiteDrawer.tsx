@@ -27,22 +27,12 @@ import {
 import {
   clearAllPersonalization,
   computeFollowedAlerts,
+  getSuggestedBrands,
   markAlertsSeen,
   MAX_FOLLOWED_BRANDS,
   toggleFollowBrand,
   usePersonalization,
 } from "@/lib/personalization";
-
-const POPULAR_STARTER_SLUGS = [
-  "ben-and-jerrys",
-  "mcdonalds",
-  "taco-bell",
-  "trader-joes",
-  "starbucks",
-  "crumbl",
-  "dunkin",
-  "chick-fil-a",
-];
 
 interface MyBrandBiteDrawerProps {
   open: boolean;
@@ -120,11 +110,7 @@ export function MyBrandBiteDrawer({
     .map((slug) => brandLookup.get(slug))
     .filter((b): b is (typeof BRANDS)[number] => Boolean(b));
 
-  const starterSuggestions = POPULAR_STARTER_SLUGS.filter(
-    (slug) => !followedBrands.includes(slug)
-  )
-    .map((slug) => brandLookup.get(slug))
-    .filter((b): b is (typeof BRANDS)[number] => Boolean(b));
+  const starterSuggestions = getSuggestedBrands(followedBrands, 6);
 
   const handleSignIn = async () => {
     onClose();
@@ -454,7 +440,9 @@ export function MyBrandBiteDrawer({
               {starterSuggestions.length > 0 && (
                 <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
-                    Popular Brands to Follow
+                    {followedBrandObjs.length > 0
+                      ? "Suggested Based on Your Brands"
+                      : "Popular Brands to Follow"}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {starterSuggestions.map((b) => (

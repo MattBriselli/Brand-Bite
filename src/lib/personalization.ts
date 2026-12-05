@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Article } from "@/data/articles";
+import { BRANDS, type Article, type BrandInfo } from "@/data/articles";
 import type { LiveFeedItem } from "@/data/live-feed-types";
 import {
   AUTH_CHANGED_EVENT,
@@ -693,3 +693,85 @@ export function computeFollowedAlerts(
 
   return kept.map(({ _tokens: _t, _ts: _time, ...alert }) => alert);
 }
+
+const POPULAR_BRAND_ORDER: string[] = [
+  "ben-and-jerrys",
+  "mcdonalds",
+  "taco-bell",
+  "trader-joes",
+  "starbucks",
+  "crumbl",
+  "chick-fil-a",
+  "wendys",
+  "dunkin",
+  "burger-king",
+  "chipotle",
+  "costco",
+  "aldi",
+  "popeyes",
+  "krispy-kreme",
+  "dutch-bros",
+  "jenis-ice-cream",
+  "salt-and-straw",
+  "van-leeuwen",
+  "dominos",
+  "oreo",
+  "doritos",
+  "reeses",
+  "dairy-queen",
+  "shake-shack",
+  "culvers",
+  "in-n-out",
+  "raising-canes",
+  "wingstop",
+  "wawa",
+  "bucees",
+  "sheetz",
+  "chilis",
+  "ihop",
+  "sweetgreen",
+  "cava",
+  "mountain-dew",
+  "dr-pepper",
+];
+
+const POPULAR_RANK = new Map(POPULAR_BRAND_ORDER.map((slug, idx) => [slug, idx]));
+
+/**
+ * Recommend unfollowed brands tailored to the segments a reader already follows
+ * (e.g., following Ben & Jerry's surfaces Jeni's, Salt & Straw, Crumbl, Dairy Queen;
+ * following Taco Bell surfaces Chipotle, McDonald's, Wendy's, Chick-fil-A).
+ */
+export function getSuggestedBrands(
+  followedBrands: string[],
+  limit = 6
+): BrandInfo[] {
+  const followedSet = new Set(followedBrands.map(normalizeSlug).filter(Boolean));
+  const brandBySlug = new Map(BRANDS.map((b) => [b.slug.toLowerCase(), b]));
+
+  const segmentWeight = new Map<string, number>();
+  for (const slug of followedSet) {
+    const info = brandBySlug.get(slug);
+    if (!info) continue;
+    segmentWeight.set(info.segment, (segmentWeight.get(info.segment) || 0) + 1);
+  }
+
+  const scored = BRANDS.filter((b) => !followedSet.has(b.slug.toLowerCase())).map(
+    (b) => {
+      const segScore = segmentWeight.get(b.segment) || 0;
+      const popIdx = POPULAR_RANK.get(b.slug.toLowerCase());
+      const popScore = popIdx !== undefined ? 40 - popIdx : 0;
+      // Strongly prefer peer brands in the reader's followed segments, tie-breaking by popularity
+      const score = segScore * 50 + popScore;
+      return { brand: b, score };
+    }
+  );
+
+  scored.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return a.brand.name.localeCompare(b.brand.name);
+  });
+
+  return scored.slice(0, limit).map((entry) => entry.brand);
+}
+

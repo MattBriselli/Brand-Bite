@@ -22,6 +22,7 @@ import {
   type GoogleUserSession,
 } from "@/lib/google-auth";
 import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
+import { matchesFollowedBrand, usePersonalization } from "@/lib/personalization";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { showCopyToast } from "@/components/CopyToastHost";
 
@@ -37,6 +38,9 @@ function shortArticleTypeLabel(type: Article["type"]): string {
 }
 
 export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
+  const { followedBrands } = usePersonalization();
+  const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+  const [onlyFollowing, setOnlyFollowing] = useState(false);
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [upvoteCounts, setUpvoteCounts] = useState<Record<string, number>>({});
@@ -151,20 +155,29 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
     }
   };
 
+  const followedMatchCount = useMemo(() => {
+    if (followedSet.size === 0) return 0;
+    return articles.filter((a) => matchesFollowedBrand(a, followedSet)).length;
+  }, [articles, followedSet]);
+
   const displayedArticles = useMemo(() => {
-    if (sortBy === "latest") return articles;
-    return [...articles].sort((a, b) => {
+    const base =
+      onlyFollowing && followedSet.size > 0
+        ? articles.filter((a) => matchesFollowedBrand(a, followedSet))
+        : articles;
+    if (sortBy === "latest") return base;
+    return [...base].sort((a, b) => {
       const countDiff =
         (upvoteCounts[b.id.toLowerCase()] || 0) -
         (upvoteCounts[a.id.toLowerCase()] || 0);
       if (countDiff !== 0) return countDiff;
       return b.publishedAt.localeCompare(a.publishedAt);
     });
-  }, [articles, sortBy, upvoteCounts]);
+  }, [articles, onlyFollowing, followedSet, sortBy, upvoteCounts]);
 
   return (
     <div className="space-y-6">
-      {/* Reddit-style sort + Card/Compact view toggle + anonymous voter status bar */}
+      {/* Reddit-style sort + Following filter + Card/Compact view toggle + anonymous voter status bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-1.5">
@@ -195,6 +208,26 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
               <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
               Most Upvoted
             </button>
+            {followedSet.size > 0 && (
+              <button
+                type="button"
+                aria-pressed={onlyFollowing}
+                onClick={() => setOnlyFollowing((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+                  onlyFollowing
+                    ? "bg-[var(--accent-brand)] text-white shadow-2xs"
+                    : "border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 text-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/15"
+                }`}
+              >
+                <Star
+                  className={`w-3.5 h-3.5 ${onlyFollowing ? "fill-current" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>
+                  Following{followedMatchCount > 0 ? ` (${followedMatchCount})` : ""}
+                </span>
+              </button>
+            )}
           </div>
 
           {/* Sticky Card vs Compact View Mode Switcher */}
@@ -266,7 +299,31 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
           ))}
       </div>
 
-      {viewMode === "compact" ? (
+      {onlyFollowing && displayedArticles.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center space-y-3">
+          <p className="text-sm font-extrabold text-[var(--text-primary)]">
+            No BrandBite Originals yet for your followed brands
+          </p>
+          <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
+            You can check the Live Feed for real-time news on your followed brands, or view all {articles.length} BrandBite Originals.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setOnlyFollowing(false)}
+              className="rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-white hover:bg-[var(--accent-brand-hover)] transition-colors cursor-pointer"
+            >
+              Show All Originals ({articles.length})
+            </button>
+            <Link
+              href="/live?following=1#feed"
+              className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-4 py-2 text-xs font-extrabold text-[var(--text-primary)] hover:border-[var(--accent-brand)] transition-colors"
+            >
+              Open Live Following Feed →
+            </Link>
+          </div>
+        </div>
+      ) : viewMode === "compact" ? (
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] overflow-hidden shadow-xs">
           {displayedArticles.map((art) => {
             const normId = art.id.toLowerCase();

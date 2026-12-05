@@ -17,6 +17,7 @@ import {
   readLocalPollVotes,
 } from "@/lib/polls";
 import { PollCard } from "@/components/PollCard";
+import { usePersonalization } from "@/lib/personalization";
 
 interface InlinePollsSectionProps {
   /** Optional brand slug to prioritize open polls mentioning that brand */
@@ -49,6 +50,8 @@ export function InlinePollsSection({
   hideHeader = false,
   hideSecondaryOnMobile = false,
 }: InlinePollsSectionProps) {
+  const { followedBrands } = usePersonalization();
+  const followedKey = followedBrands.join(",");
   const [nowMs, setNowMs] = useState<number>(DETERMINISTIC_FALLBACK_NOW_MS);
   const [hydrated, setHydrated] = useState(false);
   const [tallies, setTallies] = useState<Record<string, PollTally>>({});
@@ -59,7 +62,7 @@ export function InlinePollsSection({
   // Build deterministic SSR fallback before hydration
   const openPolls = useMemo(() => getOpenPolls(nowMs), [nowMs]);
 
-  // On mount, read local votes immediately so unvoted polls show first right away
+  // On mount & when followed brands load, pick unvoted polls prioritizing brands the reader follows
   useEffect(() => {
     const currentNow = Date.now();
     setNowMs(currentNow);
@@ -67,13 +70,16 @@ export function InlinePollsSection({
     const localVotes = readLocalPollVotes();
     setUserVotes(localVotes);
 
-    const initialSelection = selectPollsForVisitor({
-      referenceNowMs: currentNow,
-      limit,
-      brandSlug,
-      votedPollIds: localVotes,
-    });
-    setDisplayedIds(initialSelection.polls.map((p) => p.id));
+    if (!hasInteractedRef.current) {
+      const initialSelection = selectPollsForVisitor({
+        referenceNowMs: currentNow,
+        limit,
+        brandSlug,
+        followedBrands,
+        votedPollIds: localVotes,
+      });
+      setDisplayedIds(initialSelection.polls.map((p) => p.id));
+    }
 
     // Keep local votes in sync if user votes in another poll widget on the same page
     const onVotedEvent = (e: Event) => {
@@ -84,7 +90,8 @@ export function InlinePollsSection({
     };
     window.addEventListener(POLL_VOTED_EVENT, onVotedEvent);
     return () => window.removeEventListener(POLL_VOTED_EVENT, onVotedEvent);
-  }, [brandSlug, limit]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [brandSlug, limit, followedKey]);
 
   // Single batched fetch across open polls (tiny ~5 IDs) so tallies + cross-device votes are fresh
   const openIdsKey = openPolls.map((p) => p.id).join(",");
@@ -108,6 +115,7 @@ export function InlinePollsSection({
               referenceNowMs: nowMs,
               limit,
               brandSlug,
+              followedBrands,
               votedPollIds: mergedVotes,
             });
             setDisplayedIds(refreshed.polls.map((p) => p.id));
@@ -120,7 +128,7 @@ export function InlinePollsSection({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hydrated, nowMs, openIdsKey, brandSlug, limit]);
+  }, [hydrated, nowMs, openIdsKey, brandSlug, limit, followedKey]);
 
   const polls: BrandPoll[] = useMemo(() => {
     if (displayedIds && displayedIds.length > 0) {
@@ -133,9 +141,10 @@ export function InlinePollsSection({
       referenceNowMs: nowMs,
       limit,
       brandSlug,
+      followedBrands,
       votedPollIds: userVotes,
     }).polls;
-  }, [displayedIds, nowMs, limit, brandSlug, userVotes]);
+  }, [displayedIds, nowMs, limit, brandSlug, followedBrands, userVotes]);
 
   const displayedIdSet = useMemo(() => new Set(polls.map((p) => p.id)), [polls]);
 
@@ -145,11 +154,12 @@ export function InlinePollsSection({
       referenceNowMs: nowMs,
       limit: openPolls.length || 4,
       brandSlug,
+      followedBrands,
       votedPollIds: userVotes,
       excludePollIds: displayedIdSet,
     });
     return nextCandidates.filter((p) => !userVotes[p.id]);
-  }, [nowMs, openPolls.length, brandSlug, userVotes, displayedIdSet]);
+  }, [nowMs, openPolls.length, brandSlug, followedBrands, userVotes, displayedIdSet]);
 
   const hasVotedInDisplayed = polls.some((p) => Boolean(userVotes[p.id]));
 
@@ -159,6 +169,7 @@ export function InlinePollsSection({
       referenceNowMs: Date.now(),
       limit,
       brandSlug,
+      followedBrands,
       votedPollIds: userVotes,
       excludePollIds: displayedIdSet,
     });

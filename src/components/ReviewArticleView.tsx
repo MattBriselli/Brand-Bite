@@ -42,6 +42,7 @@ import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
 import { recordCardView } from "@/lib/trending";
 import { useCardSwipe } from "@/lib/useCardSwipe";
 import { recordPromoCodeCopy } from "@/lib/telemetry";
+import { matchesFollowedBrand, usePersonalization } from "@/lib/personalization";
 
 const READ_ORIGINALS_KEY = "brandbite:read-originals-v1";
 
@@ -51,6 +52,8 @@ export interface RelatedArticleCard {
   subtitle?: string;
   brand: string;
   brandSlug?: string;
+  crossoverBrandSlugs?: string[];
+  tags?: string[];
   type: Article["type"];
   publishedDateFormatted: string;
   image?: string | null;
@@ -299,6 +302,24 @@ export function ReviewArticleView({
     setFloatingDismissed(false);
   }, [article.slug]);
 
+  const { followedBrands } = usePersonalization();
+  const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+
+  const isFollowedCandidate = useCallback(
+    (item: RelatedArticleCard | null | undefined) => {
+      if (!item || followedSet.size === 0) return false;
+      return matchesFollowedBrand(
+        {
+          brandSlug: item.brandSlug,
+          crossoverBrandSlugs: item.crossoverBrandSlugs,
+          tags: item.tags,
+        },
+        followedSet
+      );
+    },
+    [followedSet]
+  );
+
   const candidatePool = useMemo(() => {
     const out: RelatedArticleCard[] = [];
     const seen = new Set<string>([article.slug]);
@@ -307,8 +328,11 @@ export function ReviewArticleView({
       seen.add(item.slug);
       out.push(item);
     }
-    return out;
-  }, [article.slug, relatedArticles, olderArticle, newerArticle]);
+    if (followedSet.size === 0) return out;
+    const followed = out.filter((item) => isFollowedCandidate(item));
+    const others = out.filter((item) => !isFollowedCandidate(item));
+    return [...followed, ...others];
+  }, [article.slug, relatedArticles, olderArticle, newerArticle, followedSet, isFollowedCandidate]);
 
   const upNextArticle = useMemo(() => {
     if (candidatePool.length === 0) return null;
@@ -1173,6 +1197,12 @@ export function ReviewArticleView({
                           <Sparkles className="w-3 h-3" aria-hidden="true" />
                           Up Next
                         </span>
+                        {isFollowedCandidate(upNextArticle) && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-brand)]/12 border border-[var(--accent-brand)]/35 px-2 py-0.5 text-[var(--accent-brand)]">
+                            <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+                            For You
+                          </span>
+                        )}
                         <span className="text-[var(--text-secondary)]">
                           {upNextArticle.brand} · {upNextArticle.publishedDateFormatted}
                         </span>

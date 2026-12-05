@@ -116,6 +116,8 @@ export default async function ReviewDetailPage({ params }: ReviewDetailPageProps
     subtitle: candidate.subtitle || candidate.excerpt,
     brand: candidate.brand,
     brandSlug: candidate.brandSlug,
+    crossoverBrandSlugs: candidate.crossoverBrandSlugs,
+    tags: candidate.tags,
     type: candidate.type,
     publishedDateFormatted: candidate.publishedDateFormatted,
     image: candidate.image,

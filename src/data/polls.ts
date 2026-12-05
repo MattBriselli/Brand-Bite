@@ -160,6 +160,7 @@ export function selectPollsForVisitor(options: {
   referenceNowMs?: number;
   limit?: number;
   brandSlug?: string;
+  followedBrands?: string[];
   votedPollIds?: ReadonlySet<string> | Record<string, string>;
   excludePollIds?: ReadonlySet<string>;
 } = {}): {
@@ -171,6 +172,7 @@ export function selectPollsForVisitor(options: {
     referenceNowMs = Date.now(),
     limit = 2,
     brandSlug,
+    followedBrands = [],
     votedPollIds,
     excludePollIds,
   } = options;
@@ -179,6 +181,9 @@ export function selectPollsForVisitor(options: {
     votedPollIds instanceof Set
       ? votedPollIds
       : new Set(votedPollIds ? Object.keys(votedPollIds) : []);
+  const followedSet = new Set(
+    followedBrands.map((s) => s.trim().toLowerCase()).filter(Boolean)
+  );
 
   const openPolls = getOpenPolls(referenceNowMs);
   const pool = openPolls.length > 0 ? openPolls : POLLS;
@@ -208,12 +213,28 @@ export function selectPollsForVisitor(options: {
       }
     }
 
-    // 2. Featured Weekly Poll next
+    // 2. Polls mentioning any brand the reader follows (sorted by most followed-brand matches)
+    if (followedSet.size > 0) {
+      const followedMatches = items
+        .map((poll) => {
+          const hits = poll.options.filter(
+            (opt) => opt.brandSlug && followedSet.has(opt.brandSlug.toLowerCase())
+          ).length;
+          return { poll, hits };
+        })
+        .filter((entry) => entry.hits > 0)
+        .sort((a, b) => b.hits - a.hits);
+      for (const entry of followedMatches) {
+        pushUnique(entry.poll);
+      }
+    }
+
+    // 3. Featured Weekly Poll next
     if (featured && items.some((p) => p.id === featured.id)) {
       pushUnique(featured);
     }
 
-    // 3. Remaining polls newest-first
+    // 4. Remaining polls newest-first
     for (const poll of items) {
       pushUnique(poll);
     }
