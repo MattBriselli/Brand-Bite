@@ -66,7 +66,7 @@ export default function NewsletterUnsubscribedPage() {
 
         <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-sm">
           <Link
-            href="/#weekly-bite"
+            href="/newsletter"
             className="font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4"
           >
             Unsubscribed by accident? Re-join here

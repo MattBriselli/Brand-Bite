@@ -122,9 +122,11 @@ export function SiteHeader() {
 
   const isLiveActive = pathname === "/live" || pathname.startsWith("/live/");
   const isSpecialsActive = pathname === "/specials" || pathname.startsWith("/specials/");
+  const isDealsActive = pathname === "/deals" || pathname.startsWith("/deals/");
   const isPollsActive = pathname === "/polls" || pathname.startsWith("/polls/");
   const isOriginalsActive = pathname === "/reviews" || pathname.startsWith("/reviews/");
   const isBrandsActive = pathname === "/brands" || pathname.startsWith("/brands/");
+  const isNewsletterActive = pathname === "/newsletter" || pathname.startsWith("/newsletter/");
 
   const navLinkClass = (active: boolean) =>
     active
@@ -135,23 +137,6 @@ export function SiteHeader() {
     active
       ? "px-3 py-2 rounded-lg font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] inline-flex items-center gap-1.5"
       : "px-3 py-2 rounded-lg text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5";
-
-  const handleFeedFilterNav = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    type: "All" | "Deal" | "News"
-  ) => {
-    setMobileMenuOpen(false);
-    if (
-      typeof window !== "undefined" &&
-      (window.location.pathname === "/" || window.location.pathname === "/live")
-    ) {
-      e.preventDefault();
-      window.dispatchEvent(
-        new CustomEvent("brandbite:apply-filter", { detail: { type } })
-      );
-      document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   const handleAccountClick = () => {
     setMobileMenuOpen(false);
@@ -227,11 +212,14 @@ export function SiteHeader() {
               Specials
             </Link>
             <Link
-              href="/?type=Deal#feed"
-              onClick={(e) => handleFeedFilterNav(e, "Deal")}
-              className={navLinkClass(false)}
+              href="/deals"
+              aria-current={isDealsActive ? "page" : undefined}
+              className={navLinkClass(isDealsActive)}
             >
-              <Tag className="w-3.5 h-3.5 text-[#f59e0b] shrink-0" aria-hidden="true" />
+              <Tag
+                className={`w-3.5 h-3.5 shrink-0 ${isDealsActive ? "text-white" : "text-[#f59e0b]"}`}
+                aria-hidden="true"
+              />
               Deals
             </Link>
             <Link
@@ -278,13 +266,18 @@ export function SiteHeader() {
               />
               Polls
             </Link>
-            <a
-              href="#weekly-bite"
-              className="hidden xl:inline-flex px-2 py-1.5 rounded-lg text-sm font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
+            <Link
+              href="/newsletter"
+              aria-current={isNewsletterActive ? "page" : undefined}
+              className={
+                isNewsletterActive
+                  ? "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
+                  : "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-sm font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
+              }
             >
               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Newsletter
-            </a>
+            </Link>
           </nav>
 
           {/* Right utility controls: Compact Account / Alerts pill + Desktop ThemeToggle + Mobile menu */}
@@ -411,11 +404,15 @@ export function SiteHeader() {
                 Live Feed
               </Link>
               <Link
-                href="/?type=Deal#feed"
-                onClick={(e) => handleFeedFilterNav(e, "Deal")}
-                className={mobileLinkClass(false)}
+                href="/deals"
+                aria-current={isDealsActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isDealsActive)}
               >
-                <Tag className="w-4 h-4 text-[#f59e0b]" aria-hidden="true" />
+                <Tag
+                  className={`w-4 h-4 ${isDealsActive ? "text-white" : "text-[#f59e0b]"}`}
+                  aria-hidden="true"
+                />
                 Deals &amp; Codes
               </Link>
               <Link
@@ -466,14 +463,19 @@ export function SiteHeader() {
                 <Bell className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
                 My Brands &amp; Alerts
               </button>
-              <a
-                href="#weekly-bite"
+              <Link
+                href="/newsletter"
+                aria-current={isNewsletterActive ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5"
+                className={
+                  isNewsletterActive
+                    ? mobileLinkClass(true)
+                    : "px-3 py-2 rounded-lg font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5"
+                }
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 The Weekly Bite
-              </a>
+              </Link>
             </div>
             <div className="pt-2 border-t border-[var(--border-subtle)]">
               <ThemeToggle variant="menu-row" />

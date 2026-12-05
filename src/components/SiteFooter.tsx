@@ -12,7 +12,24 @@ import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 
 export function SiteFooter() {
   const pathname = usePathname();
-  const isNewsletterPage = pathname?.startsWith("/newsletter");
+  const isNewsletterPage = pathname === "/newsletter" || pathname === "/newsletter/";
+
+  const handleLimitedTimeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      (window.location.pathname === "/" ||
+        window.location.pathname === "/live" ||
+        window.location.pathname === "/live/")
+    ) {
+      e.preventDefault();
+      window.dispatchEvent(
+        new CustomEvent("brandbite:apply-filter", {
+          detail: { type: "Limited-Time Offer" },
+        })
+      );
+      document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <footer
@@ -53,18 +70,22 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="#weekly-bite" className="hover:text-white transition-colors">
+                <Link href="/newsletter" className="hover:text-white transition-colors">
                   The Weekly Bite Newsletter
-                </a>
+                </Link>
               </li>
               <li>
-                <Link href="/?type=Limited-Time+Offer#feed" className="hover:text-white transition-colors">
+                <Link
+                  href="/?type=Limited-Time+Offer#feed"
+                  onClick={handleLimitedTimeClick}
+                  className="hover:text-white transition-colors"
+                >
                   Limited-Time Offers
                 </Link>
               </li>
               <li>
-                <Link href="/?type=Deal#feed" className="hover:text-white transition-colors">
-                  Deals &amp; Promotions
+                <Link href="/deals" className="hover:text-white transition-colors">
+                  Deals &amp; Promo Codes
                 </Link>
               </li>
               <li>

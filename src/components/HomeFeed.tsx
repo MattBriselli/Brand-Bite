@@ -183,9 +183,18 @@ function formatRelativeRecency(
 interface HomeFeedProps {
   liveOnly?: boolean;
   initialFeed: LiveFeedPayload;
+  initialType?: ArticleType;
+  pageTitle?: string;
+  pageSubtitle?: string;
 }
 
-export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
+export function HomeFeed({
+  liveOnly = false,
+  initialFeed,
+  initialType,
+  pageTitle,
+  pageSubtitle,
+}: HomeFeedProps) {
   const router = useRouter();
   const [urlSearch, setUrlSearch] = useState("");
   const searchParams = useMemo(() => new URLSearchParams(urlSearch), [urlSearch]);
@@ -268,7 +277,9 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const [feedMode, setFeedMode] = useState<FeedMode>("unified");
   const [selectedSourceId, setSelectedSourceId] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedType, setSelectedType] = useState<"All" | ArticleType>("All");
+  const [selectedType, setSelectedType] = useState<"All" | ArticleType>(
+    initialType || "All"
+  );
   const [onlyCrossovers, setOnlyCrossovers] = useState<boolean>(false);
   const [timeRange, setTimeRange] = useState<TimeRange>("all");
   const [nowMs, setNowMs] = useState<number>(() => {
@@ -451,6 +462,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           setSearchQuery(saved.searchQuery);
         }
         if (
+          !initialType &&
           !hasDirectFilterParam &&
           saved.selectedType &&
           (saved.selectedType === "All" ||
@@ -558,7 +570,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         [densityKey]: viewDensity,
         selectedSourceId,
         searchQuery,
-        selectedType,
+        ...(initialType ? {} : { selectedType }),
         onlyFollowing,
         onlyCrossovers,
         timeRange,
@@ -1568,7 +1580,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     setFeedMode("unified");
     setSearchQuery("");
     setOnlyFollowing(false);
-    setSelectedType("All");
+    setSelectedType(initialType || "All");
     setOnlyCrossovers(false);
     setTimeRange("all");
     setSelectedCategory("All Categories");
@@ -2213,12 +2225,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   <ExternalLink className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
                 </a>
               ))}
-              <a
-                href="#weekly-bite"
+              <Link
+                href="/newsletter"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:opacity-90 px-3 py-1.5 text-xs font-bold text-white transition-opacity"
               >
                 Weekly Newsletter
-              </a>
+              </Link>
             </div>
           </section>
         </>
@@ -2276,14 +2288,14 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
               <CopyableTitle
                 as={liveOnly ? "h1" : "h2"}
                 id="feed-heading"
-                href={liveOnly ? "/live" : "/#feed"}
+                href={liveOnly ? (initialType === "Deal" ? "/deals" : "/live") : "/#feed"}
                 className={
                   liveOnly
                     ? "text-xl sm:text-3xl font-black tracking-tight leading-tight text-[var(--text-primary)]"
                     : "section-headline font-black text-[var(--text-primary)]"
                 }
               >
-                Live Fast Food &amp; Snack Feed
+                {pageTitle || "Live Fast Food & Snack Feed"}
               </CopyableTitle>
               {!liveOnly && (
                 <>
@@ -2307,7 +2319,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
               )}
             </div>
             <p className={liveOnly ? "text-xs sm:text-sm text-[var(--text-secondary)]" : "text-sm text-[var(--text-secondary)]"}>
-              {liveFeed.items.length} real-time dispatches across hundreds of chains &amp; snack makers — updated live.
+              {pageSubtitle ||
+                `${liveFeed.items.length} real-time dispatches across hundreds of chains & snack makers — updated live.`}
             </p>
           </div>
 
