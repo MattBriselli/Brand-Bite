@@ -135,9 +135,9 @@ jobs:
             node scripts/build-agent-feeds.mjs
             git config user.name "github-actions[bot]"
             git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-            git add src/data/auto-originals.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/live.xml public/polls.json
+            git add src/data/auto-originals.json public/llms.txt public/llms-full.txt public/catalogs.json public/feed.json public/rss.xml public/live.xml public/polls.json
             git commit -m "chore: publish BrandBite Original ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push origin main
 
             if [ -n "$CF_HOOK" ]; then
@@ -182,6 +182,6 @@ jobs:
             git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
             git add src/data/trend-alerts-history.json
             git commit -m "chore: record social post ledger ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push origin main
           fi

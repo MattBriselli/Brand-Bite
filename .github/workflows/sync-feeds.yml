@@ -35,7 +35,7 @@ jobs:
       - name: Check for feed changes
         id: feed_diff
         run: |
-          if git diff --quiet -- src/data/live-feed.json src/data/generated-polls.json public/archive-feed.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/live.xml public/polls.json && [ -z "$(git ls-files --others --exclude-standard public/archive-feed.json public/llms-full.txt)" ]; then
+          if git diff --quiet -- src/data/live-feed.json src/data/generated-polls.json public/archive-feed.json public/llms.txt public/llms-full.txt public/catalogs.json public/feed.json public/rss.xml public/live.xml public/polls.json && [ -z "$(git ls-files --others --exclude-standard public/archive-feed.json public/llms-full.txt)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No feed changes."
           else
@@ -48,9 +48,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add src/data/live-feed.json src/data/generated-polls.json public/archive-feed.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/live.xml public/polls.json
+          git add src/data/live-feed.json src/data/generated-polls.json public/archive-feed.json public/llms.txt public/llms-full.txt public/catalogs.json public/feed.json public/rss.xml public/live.xml public/polls.json
           git commit -m "chore: sync live feeds ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin main
 
       - name: Trigger Cloudflare Workers Build
