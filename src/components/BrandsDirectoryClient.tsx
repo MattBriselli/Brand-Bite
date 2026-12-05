@@ -496,19 +496,19 @@ export function BrandsDirectoryClient({
                 toggleExpanded(brand.slug);
               }
             }}
-            className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-2.5 py-2 flex flex-col justify-between gap-1 opacity-60 grayscale hover:opacity-95 hover:grayscale-0 hover:border-[var(--border-strong)] transition-all cursor-pointer text-left"
+            className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-3.5 py-3 flex flex-col justify-between gap-1.5 opacity-80 hover:opacity-100 hover:border-[var(--border-strong)] transition-all cursor-pointer text-left"
           >
-            <div className="flex items-center justify-between gap-1.5 min-w-0">
-              <div className="flex items-center gap-1.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 <BrandLogo
                   slug={brand.slug}
                   name={brand.name}
                   accentColor={brand.accentColor}
-                  size="xs"
+                  size="sm"
                 />
                 <h3
                   id={`brand-heading-${brand.slug}`}
-                  className="text-xs font-extrabold leading-tight text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] truncate"
+                  className="text-sm font-extrabold leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors truncate"
                 >
                   {brand.name}
                 </h3>
@@ -516,13 +516,13 @@ export function BrandsDirectoryClient({
               <Link
                 href={`/brands/${brand.slug}`}
                 onClick={(e) => e.stopPropagation()}
-                className="shrink-0 text-[10px] font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-0.5"
+                className="shrink-0 text-[11px] font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-0.5"
               >
                 Hub
-                <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
+                <ArrowRight className="w-3 h-3" aria-hidden="true" />
               </Link>
             </div>
-            <div className="flex items-center justify-between gap-1.5 text-[10px] text-[var(--text-secondary)]">
+            <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--text-secondary)]">
               <span className="truncate">{brand.segment}</span>
               <span className="shrink-0 opacity-80 truncate max-w-[48%]">{brand.headquarters}</span>
             </div>
@@ -530,7 +530,7 @@ export function BrandsDirectoryClient({
         );
       }
 
-      // Concise, information-dense card for active brands
+      // Clean, legible, modern card for active brands
       return (
         <section
           key={brand.slug}
@@ -545,44 +545,65 @@ export function BrandsDirectoryClient({
               toggleExpanded(brand.slug);
             }
           }}
-          className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 flex flex-col justify-between gap-1.5 hover:border-[var(--accent-brand)] hover:shadow-xs transition-all cursor-pointer text-left"
+          className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3 hover:border-[var(--accent-brand)] hover:shadow-md transition-all cursor-pointer text-left"
         >
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1.5 min-w-0">
+          <div className="space-y-3">
+            {/* Row 1: Full-width Brand Identity — never crushed by badges */}
+            <div className="flex items-start justify-between gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <BrandLogo
                   slug={brand.slug}
                   name={brand.name}
                   accentColor={brand.accentColor}
-                  size="xs"
+                  size="md"
                 />
-                <h3
-                  id={`brand-heading-${brand.slug}`}
-                  className="text-sm font-black leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors truncate"
-                >
-                  {brand.name}
-                </h3>
+                <div className="min-w-0">
+                  <h3
+                    id={`brand-heading-${brand.slug}`}
+                    className="text-base font-black leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors line-clamp-1"
+                  >
+                    {brand.name}
+                  </h3>
+                  <p className="text-[11px] font-semibold text-[var(--text-secondary)] truncate">
+                    {brand.segment}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-1 shrink-0">
-                {hasBrandCatalog(brand.slug) && (
-                  <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 leading-none">
-                    ★ Menu
-                  </span>
-                )}
-                {totalUpdates > 0 && (
-                  <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#c2410c]/12 text-[var(--accent-brand)] leading-none">
-                    {totalUpdates} {totalUpdates === 1 ? "upd" : "upds"}
-                  </span>
-                )}
-                <ChevronDown
-                  className="w-3.5 h-3.5 text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] transition-colors"
-                  aria-hidden="true"
-                />
-              </div>
+              <ChevronDown
+                className="w-4 h-4 mt-1 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] transition-colors"
+                aria-hidden="true"
+              />
             </div>
 
+            {/* Row 2: Clean Metadata Badges */}
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              {hasBrandCatalog(brand.slug) && (
+                <span className="font-extrabold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 leading-tight">
+                  ★ Menu Tracker
+                </span>
+              )}
+              {totalUpdates > 0 && (
+                <span className="font-extrabold px-2 py-0.5 rounded-md bg-[#c2410c]/12 text-[var(--accent-brand)] leading-tight">
+                  {totalUpdates} {totalUpdates === 1 ? "update" : "updates"}
+                </span>
+              )}
+              {entry.latestRecency && (
+                <span
+                  className={`inline-flex items-center gap-1 font-semibold ${
+                    entry.latestRecency.isToday
+                      ? "text-emerald-700 dark:text-emerald-400"
+                      : "text-[var(--text-secondary)]"
+                  }`}
+                >
+                  <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>{entry.latestRecency.text.replace(/^Updated /, "")}</span>
+                </span>
+              )}
+            </div>
+
+            {/* Row 3: Latest Drop Photo + Headline */}
             {previewHeadline && (
-              <div className="flex items-center gap-2 min-w-0">
+              <div className="flex items-center gap-3 min-w-0 rounded-xl bg-[var(--bg-muted-card)]/70 border border-[var(--border-subtle)]/70 p-2.5">
                 {previewImage && (
                   <img
                     src={previewImage}
@@ -592,50 +613,32 @@ export function BrandsDirectoryClient({
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}
-                    className="w-11 h-11 rounded-md object-cover border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] shrink-0"
+                    className="w-14 h-14 rounded-lg object-cover border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] shrink-0"
                   />
                 )}
-                <p className="text-[11px] leading-snug text-[var(--text-secondary)] line-clamp-2 min-w-0">
+                <p className="text-xs leading-snug font-medium text-[var(--text-secondary)] line-clamp-2 min-w-0">
                   {previewHeadline}
                 </p>
               </div>
             )}
           </div>
 
-          <div className="pt-1.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-1.5 text-[10px]">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-secondary)] truncate max-w-[92px]">
-                {brand.segment}
-              </span>
-              {entry.latestRecency && (
-                <span
-                  className={`inline-flex items-center gap-0.5 font-semibold truncate ${
-                    entry.latestRecency.isToday
-                      ? "text-emerald-700 dark:text-emerald-400"
-                      : "text-[var(--text-secondary)]"
-                  }`}
-                >
-                  <Clock className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{entry.latestRecency.text.replace(/^Updated /, "")}</span>
-                </span>
-              )}
-            </div>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <FollowBrandButton
-                brandSlug={brand.slug}
-                brandName={brand.name}
-                size="xs"
-                stopPropagation
-              />
-              <Link
-                href={`/brands/${brand.slug}`}
-                onClick={(e) => e.stopPropagation()}
-                className="shrink-0 font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-0.5"
-              >
-                Hub
-                <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
-              </Link>
-            </div>
+          {/* Row 4: Clean Action Footer */}
+          <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
+            <FollowBrandButton
+              brandSlug={brand.slug}
+              brandName={brand.name}
+              size="xs"
+              stopPropagation
+            />
+            <Link
+              href={`/brands/${brand.slug}`}
+              onClick={(e) => e.stopPropagation()}
+              className="shrink-0 font-extrabold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
+            >
+              Open Brand Hub
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
           </div>
         </section>
       );
@@ -1178,7 +1181,7 @@ export function BrandsDirectoryClient({
                 className={
                   isSearchMode
                     ? "grid grid-cols-1 gap-4"
-                    : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5"
+                    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
                 }
               >
                 {activeEntries.map((entry) => renderBrandCard(entry, false))}
@@ -1188,7 +1191,7 @@ export function BrandsDirectoryClient({
 
           {/* BOTTOM HALF: Grayed-out brands with 0 current updates */}
           {quietEntries.length > 0 && (
-            <section aria-labelledby="quiet-brands-heading" className="space-y-2.5">
+            <section aria-labelledby="quiet-brands-heading" className="space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
                 <h2
                   id="quiet-brands-heading"
@@ -1205,7 +1208,7 @@ export function BrandsDirectoryClient({
                 className={
                   isSearchMode
                     ? "grid grid-cols-1 gap-4"
-                    : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2"
+                    : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
                 }
               >
                 {quietEntries.map((entry) => renderBrandCard(entry, true))}

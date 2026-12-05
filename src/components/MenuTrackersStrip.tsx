@@ -115,7 +115,6 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
             }
           }
           const onNowCount = cat.items.filter((i) => i.status === "new-drop").length;
-          const hasOatMilk = cat.items.some((i) => i.oatMilk);
           const spotlight =
             cat.items.find((i) => i.status === "new-drop")?.name ||
             cat.items[0]?.name ||
@@ -199,17 +198,18 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
                 </div>
 
                 <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[10px] font-extrabold">
-                  {hasOatMilk ? (
-                    <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400">
-                      <Leaf className="w-3 h-3" aria-hidden="true" />
-                      Oat Milk
-                    </span>
-                  ) : (
-                    <span className="text-[var(--text-secondary)] tabular-nums">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="text-[var(--text-secondary)] tabular-nums shrink-0">
                       {cat.items.length} items
                     </span>
-                  )}
-                  <span className="text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform">
+                    {cat.items.filter((i) => i.oatMilk).length >= 2 && (
+                      <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 truncate">
+                        <Leaf className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        Oat Milk
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform shrink-0">
                     Track →
                   </span>
                 </div>

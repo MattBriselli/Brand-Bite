@@ -19,6 +19,7 @@ import {
 import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 import { FollowBrandButton } from "@/components/FollowBrandButton";
+import { getArticleContentTier } from "@/lib/content-tier";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import {
   ArrowLeft,
@@ -432,19 +433,27 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
                 )}
                 <header className="px-5 pt-4 pb-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-                    {art.review ? (
-                      <span
-                        className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] ${verdictBadgeClasses(
-                          art.review.verdict
-                        )}`}
-                      >
-                        {art.review.rating.toFixed(1)}/10 • {art.review.verdict}
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded-md font-extrabold uppercase tracking-wider text-[11px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
-                        BrandBite Original
-                      </span>
-                    )}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {(() => {
+                        const tier = getArticleContentTier(art);
+                        return (
+                          <span
+                            className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] whitespace-nowrap ${tier.pillClasses}`}
+                          >
+                            {tier.shortLabel}
+                          </span>
+                        );
+                      })()}
+                      {art.review && (
+                        <span
+                          className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] ${verdictBadgeClasses(
+                            art.review.verdict
+                          )}`}
+                        >
+                          {art.review.rating.toFixed(1)}/10 • {art.review.verdict}
+                        </span>
+                      )}
+                    </div>
                     <time
                       dateTime={art.publishedAt}
                       className="text-[var(--text-secondary)] font-medium"

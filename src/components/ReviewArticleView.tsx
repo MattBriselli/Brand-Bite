@@ -563,7 +563,8 @@ export function ReviewArticleView({
             },
             itemReviewed: {
               "@type": "Product",
-              name: article.title,
+              name: article.title.replace(/^Review:\s*/i, ""),
+              image: articleImageUrl,
               brand: {
                 "@type": "Brand",
                 name: article.brand,
@@ -575,6 +576,30 @@ export function ReviewArticleView({
               bestRating: 10,
               worstRating: 1,
             },
+            ...(article.review.pros.length > 0
+              ? {
+                  positiveNotes: {
+                    "@type": "ItemList",
+                    itemListElement: article.review.pros.map((pro, idx) => ({
+                      "@type": "ListItem",
+                      position: idx + 1,
+                      name: pro,
+                    })),
+                  },
+                }
+              : {}),
+            ...(article.review.cons.length > 0
+              ? {
+                  negativeNotes: {
+                    "@type": "ItemList",
+                    itemListElement: article.review.cons.map((con, idx) => ({
+                      "@type": "ListItem",
+                      position: idx + 1,
+                      name: con,
+                    })),
+                  },
+                }
+              : {}),
           }
         : {
             "@type": "NewsArticle",
@@ -617,11 +642,18 @@ export function ReviewArticleView({
                   })),
                 }
               : {}),
-            author: {
-              "@type": "Organization",
-              name: article.author || "BrandBite Desk",
-              url: "https://eatbrandbite.com/press",
-            },
+            author:
+              article.author === "Matty B"
+                ? {
+                    "@type": "Person",
+                    name: "Matty B",
+                    url: "https://eatbrandbite.com/about",
+                  }
+                : {
+                    "@type": "Organization",
+                    name: article.author || "BrandBite Desk",
+                    url: "https://eatbrandbite.com/press",
+                  },
             publisher: {
               "@type": "Organization",
               name: "BrandBite",

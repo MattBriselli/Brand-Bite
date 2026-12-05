@@ -1935,16 +1935,22 @@ export function HomeFeed({
               <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col justify-between gap-2.5">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                    <span
-                      id="hero-section-label"
-                      className="inline-flex items-center gap-1 text-[var(--accent-brand)] uppercase tracking-wider font-extrabold"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                      Latest Original
-                    </span>
-                    <span className="rounded bg-[var(--accent-brand)] px-2 py-0.5 text-white uppercase tracking-wider">
-                      {leadEditorial.type}
-                    </span>
+                    {(() => {
+                      const heroTier = getArticleContentTier(leadEditorial);
+                      return (
+                        <span
+                          id="hero-section-label"
+                          className={`rounded-md px-2.5 py-0.5 uppercase tracking-wider font-extrabold ${heroTier.pillClasses}`}
+                        >
+                          {heroTier.shortLabel}
+                        </span>
+                      );
+                    })()}
+                    {leadEditorial.review && (
+                      <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-primary)] font-extrabold tabular-nums">
+                        {leadEditorial.review.rating.toFixed(1)}/10 • {leadEditorial.review.verdict}
+                      </span>
+                    )}
                     <span className="text-[var(--text-secondary)] font-medium">
                       {leadEditorial.publishedDateFormatted}
                     </span>

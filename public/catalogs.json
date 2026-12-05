@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:05:35.118Z",
+  "updatedAt": "2026-12-05T21:31:24.212Z",
   "siteUrl": "https://eatbrandbite.com",
   "brandCount": 10,
   "totalItems": 141,
@@ -170,6 +170,7 @@
           "group": "Seasonal Drop",
           "status": "new-drop",
           "windowLabel": "Holiday 2026 Limited",
+          "productUrl": "https://levainbakery.com/products/dark-chocolate-peppermint",
           "summary": "Deep dark chocolate dough packed with semisweet chocolate chips and cool peppermint chips.",
           "dairyFree": false,
           "oatMilk": false
@@ -179,6 +180,7 @@
           "name": "Chocolate Chip Walnut",
           "group": "Signature 6 oz Cookies",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/chocolate-chip-walnut-cookies",
           "summary": "The 1995 Upper West Side original loaded with semisweet chocolate chips and toasted walnuts.",
           "dairyFree": false,
           "oatMilk": false
@@ -188,6 +190,7 @@
           "name": "Two-Chip Chocolate Chip",
           "group": "Signature 6 oz Cookies",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/two-chip-chocolate-chip-cookie-gift-boxes",
           "summary": "Nut-free icon packed wall-to-wall with rich semisweet and dark chocolate chips.",
           "dairyFree": false,
           "oatMilk": false
@@ -197,6 +200,7 @@
           "name": "Dark Chocolate Chocolate Chip",
           "group": "Signature 6 oz Cookies",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/dark-chocolate-chocolate-chip-cookies",
           "summary": "Fudgy French cocoa dough folded with melty semisweet chocolate chips.",
           "dairyFree": false,
           "oatMilk": false
@@ -206,6 +210,7 @@
           "name": "Dark Chocolate Peanut Butter Chip",
           "group": "Signature 6 oz Cookies",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/dark-chocolate-peanut-butter-chip-cookies",
           "summary": "Rich dark chocolate cookie bursting with creamy, sweet-salty peanut butter chips.",
           "dairyFree": false,
           "oatMilk": false
@@ -215,6 +220,7 @@
           "name": "Oatmeal Raisin",
           "group": "Signature 6 oz Cookies",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/oatmeal-raisin-cookies",
           "summary": "Hearty rolled oats, warm cinnamon spice, and plump raisins with golden caramelized edges.",
           "dairyFree": false,
           "oatMilk": false
@@ -224,6 +230,7 @@
           "name": "Caramel Coconut Chocolate Chip",
           "group": "Signature 6 oz Cookies",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/caramel-coconut",
           "summary": "Sweet caramel chips, toasted shredded coconut, and semisweet chocolate in golden dough.",
           "dairyFree": false,
           "oatMilk": false
@@ -233,6 +240,7 @@
           "name": "Vegan & Gluten-Free Chocolate Chip Walnut",
           "group": "Plant-Based & Bakery Classics",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/vegan-gf-chocolate-chip-walnut-cookie",
           "summary": "Plant-based, wheat-free take baked with rich cashew butter, vegan chocolate chips, and walnuts.",
           "dairyFree": true,
           "oatMilk": false
@@ -242,6 +250,7 @@
           "name": "Black & White Cookie",
           "group": "Plant-Based & Bakery Classics",
           "status": "permanent",
+          "productUrl": "https://levainbakery.com/products/black-and-white",
           "summary": "Bakery-case NYC staple: tender lemon-kissed cake cookie glazed half vanilla, half dark chocolate.",
           "dairyFree": false,
           "oatMilk": false
@@ -391,6 +400,7 @@
           "group": "Limited Batch Drops",
           "status": "new-drop",
           "windowLabel": "Limited Batch • On Shelves Now",
+          "productUrl": "https://www.benjerry.com/flavors/razz-up-ice-cream/pint",
           "summary": "Black raspberry ice cream packed with jammy raspberry swirls and popping crackling fudge chunks.",
           "dairyFree": false,
           "oatMilk": false
@@ -400,6 +410,7 @@
           "name": "Non-Dairy Phish Food (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/phish-food-non-dairy/pint",
           "summary": "Creamy oat-milk chocolate base loaded with gooey marshmallow swirls, caramel, and fudge fish.",
           "dairyFree": true,
           "oatMilk": true
@@ -409,6 +420,7 @@
           "name": "Non-Dairy \"Milk\" & Cookies (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/milk-cookies-non-dairy/pint",
           "summary": "Vanilla oat-milk frozen dessert packed with chocolate cookie swirls and chocolate chip cookies.",
           "dairyFree": true,
           "oatMilk": true
@@ -418,6 +430,7 @@
           "name": "Non-Dairy Cherry Garcia (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/cherry-garcia-non-dairy/pint",
           "summary": "Cherry oat-milk base studded with sweet cherries and rich fudge flakes.",
           "dairyFree": true,
           "oatMilk": true
@@ -427,6 +440,7 @@
           "name": "Non-Dairy Chocolate Fudge Brownie (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/chocolate-fudge-brownie-non-dairy/pint",
           "summary": "Decadent oat-milk chocolate base loaded with chewy Greyston Bakery vegan fudge brownies.",
           "dairyFree": true,
           "oatMilk": true
@@ -436,6 +450,7 @@
           "name": "Non-Dairy Chocolate Chip Cookie Dough (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/chocolate-chip-cookie-dough-non-dairy/pint",
           "summary": "Vanilla oat-milk base packed with gobs of plant-based chocolate chip cookie dough and fudge flakes.",
           "dairyFree": true,
           "oatMilk": true
@@ -445,6 +460,7 @@
           "name": "Non-Dairy Mint Chocolate Cookie (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/mint-chocolate-cookie-non-dairy/pint",
           "summary": "Cool peppermint oat-milk base loaded with crunchy chocolate sandwich cookies.",
           "dairyFree": true,
           "oatMilk": true
@@ -463,6 +479,7 @@
           "name": "Non-Dairy The Tonight Dough (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/the-tonight-dough-non-dairy/pint",
           "summary": "Caramel and chocolate oat-milk bases with chocolate cookie swirls, cookie dough, and PB cookie dough.",
           "dairyFree": true,
           "oatMilk": true
@@ -472,6 +489,7 @@
           "name": "Non-Dairy Americone Dream (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/americone-dream-non-dairy/pint",
           "summary": "Vanilla oat-milk base with fudge-covered waffle cone pieces and salted caramel swirls.",
           "dairyFree": true,
           "oatMilk": true
@@ -481,6 +499,7 @@
           "name": "Non-Dairy Strawberry Cheezecake (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/strawberry-cheezecake-non-dairy/pint",
           "summary": "Strawberry cheezecake oat-milk base with sweet strawberries and a thick graham cracker swirl.",
           "dairyFree": true,
           "oatMilk": true
@@ -490,6 +509,7 @@
           "name": "Non-Dairy Change the Whirled (Oat Milk)",
           "group": "Oat-Milk Non-Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/change-the-whirled-non-dairy/pint",
           "summary": "Caramel oat-milk base loaded with fudge chips, graham cracker swirls, and chocolate cookie swirls.",
           "dairyFree": true,
           "oatMilk": true
@@ -499,6 +519,7 @@
           "name": "Half Baked",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/half-baked-ice-cream/pint",
           "summary": "Chocolate and vanilla ice creams loaded with both fudge brownies and chocolate chip cookie dough.",
           "dairyFree": false,
           "oatMilk": false
@@ -508,6 +529,7 @@
           "name": "Cherry Garcia",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/cherry-garcia-ice-cream/pint",
           "summary": "Iconic cherry ice cream packed with sweet cherries and crisp fudge flakes.",
           "dairyFree": false,
           "oatMilk": false
@@ -517,6 +539,7 @@
           "name": "Chocolate Chip Cookie Dough",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/chocolate-chip-cookie-dough-ice-cream/pint",
           "summary": "The pint that started it all: vanilla ice cream with generous gobs of chocolate chip cookie dough.",
           "dairyFree": false,
           "oatMilk": false
@@ -526,6 +549,7 @@
           "name": "Phish Food",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/phish-food-ice-cream/pint",
           "summary": "Chocolate ice cream with gooey marshmallow swirls, caramel ribbons, and fudge fish.",
           "dairyFree": false,
           "oatMilk": false
@@ -535,6 +559,7 @@
           "name": "The Tonight Dough",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/the-tonight-dough-ice-cream/pint",
           "summary": "Caramel and chocolate ice creams packed with cookie swirls and two kinds of cookie dough.",
           "dairyFree": false,
           "oatMilk": false
@@ -544,6 +569,7 @@
           "name": "Americone Dream",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/americone-dream-ice-cream/pint",
           "summary": "Vanilla ice cream with fudge-covered waffle cone pieces and a thick caramel swirl.",
           "dairyFree": false,
           "oatMilk": false
@@ -553,6 +579,7 @@
           "name": "Chunky Monkey",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/chunky-monkey-ice-cream/pint",
           "summary": "Banana ice cream packed with dark fudge chunks and crunchy walnuts.",
           "dairyFree": false,
           "oatMilk": false
@@ -562,6 +589,7 @@
           "name": "Chocolate Fudge Brownie",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/chocolate-fudge-brownie-ice-cream/pint",
           "summary": "Rich chocolate ice cream packed with chewy Greyston Bakery fudge brownies.",
           "dairyFree": false,
           "oatMilk": false
@@ -571,6 +599,7 @@
           "name": "Peanut Butter Cup",
           "group": "Classic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://www.benjerry.com/flavors/peanut-butter-cup-ice-cream/pint",
           "summary": "Smooth peanut butter ice cream packed with rich, chunky peanut butter cups.",
           "dairyFree": false,
           "oatMilk": false
@@ -604,6 +633,7 @@
           "group": "December Holiday Series",
           "status": "new-drop",
           "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "productUrl": "https://saltandstraw.com/products/the-great-cookie-swap-vegan",
           "summary": "Coconut cream ice cream packed with vegan sugar cookies, chocolate crinkles, pecan sandies, and a Biscoff cookie butter swirl.",
           "dairyFree": true,
           "oatMilk": false
@@ -614,6 +644,7 @@
           "group": "December Holiday Series",
           "status": "new-drop",
           "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "productUrl": "https://saltandstraw.com/products/almond-brittle-with-salted-ganache",
           "summary": "Double Fold Vanilla ice cream folded with buttery almond brittle shards and rich salted chocolate ganache.",
           "dairyFree": false,
           "oatMilk": false
@@ -624,6 +655,7 @@
           "group": "December Holiday Series",
           "status": "new-drop",
           "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "productUrl": "https://saltandstraw.com/products/peppermint-cocoa-with-crushed-candy-canes",
           "summary": "Milk chocolate ice cream swirled with peppermint fudge and chocolate-dipped crushed candy canes.",
           "dairyFree": false,
           "oatMilk": false
@@ -634,6 +666,7 @@
           "group": "December Holiday Series",
           "status": "new-drop",
           "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "productUrl": "https://saltandstraw.com/products/gingerbread-cookie-dough",
           "summary": "Rum-spiked royal icing ice cream loaded with housemade gingerbread cookies and gooey cookie dough.",
           "dairyFree": false,
           "oatMilk": false
@@ -644,6 +677,7 @@
           "group": "December Holiday Series",
           "status": "new-drop",
           "windowLabel": "Holiday Series • Nov 27 – Dec 31",
+          "productUrl": "https://saltandstraw.com/products/apple-brandy-pecan-pie",
           "summary": "Spiced apple ice cream with 8-year brandy, Mexican vanilla, cinnamon, and flaky pecan pie pieces.",
           "dairyFree": false,
           "oatMilk": false
@@ -663,6 +697,7 @@
           "name": "Sea Salt with Caramel Ribbons",
           "group": "Signature Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/sea-salt-with-caramel-ribbons",
           "summary": "Sweet cream ice cream spiked with flaky Guatemalan sea salt and hand-burned ribbons of caramel.",
           "dairyFree": false,
           "oatMilk": false
@@ -672,6 +707,7 @@
           "name": "Salted, Malted, Chocolate Chip Cookie Dough",
           "group": "Signature Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/salted-malted-chocolate-chip-cookie-dough",
           "summary": "Malted vanilla ice cream loaded with chunky housemade chocolate chip cookie dough and fudge.",
           "dairyFree": false,
           "oatMilk": false
@@ -681,6 +717,7 @@
           "name": "Arbequina Olive Oil",
           "group": "Signature Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/arbequina-olive-oil",
           "summary": "Salt & Straw's cult-favorite grassy, buttery California olive oil ice cream.",
           "dairyFree": false,
           "oatMilk": false
@@ -690,6 +727,7 @@
           "name": "Honey Lavender",
           "group": "Signature Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/honey-lavender",
           "summary": "Floral Oregon lavender petals steeped into golden wildflower honey ice cream.",
           "dairyFree": false,
           "oatMilk": false
@@ -699,6 +737,7 @@
           "name": "Chocolate Gooey Brownie",
           "group": "Signature Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/chocolate-gooey-brownie-ice-cream",
           "summary": "Dutch-process chocolate ice cream folded with fudgy marshmallow-swirled brownies.",
           "dairyFree": false,
           "oatMilk": false
@@ -708,6 +747,7 @@
           "name": "Hazelnut Cookies & Cream (Vegan)",
           "group": "Dairy-Free Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/hazelnut-cookies-and-cream-vegan",
           "summary": "Bourbon-vanilla coconut cream loaded with crushed chocolate sandwich cookies and hazelnut butter fudge.",
           "dairyFree": true,
           "oatMilk": false
@@ -717,6 +757,7 @@
           "name": "Freckled Mint Chocolate Chip (Vegan)",
           "group": "Dairy-Free Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/freckled-mint-chocolate-chip-vegan",
           "summary": "Pure Oregon mint oil and creamy coconut base freckled with crisp dark chocolate flakes.",
           "dairyFree": true,
           "oatMilk": false
@@ -726,6 +767,7 @@
           "name": "Strawberry & Coconut Water Sherbet (Vegan)",
           "group": "Dairy-Free Classics",
           "status": "permanent",
+          "productUrl": "https://saltandstraw.com/products/strawberry-coconut-water-sherbet-v",
           "summary": "Bright, refreshing plant-based sherbet spun with sweet strawberries and tropical coconut water.",
           "dairyFree": true,
           "oatMilk": false
@@ -750,6 +792,7 @@
           "group": "2026 Splendid Holiday Collection",
           "status": "new-drop",
           "windowLabel": "New for Holiday 2026",
+          "productUrl": "https://jenis.com/products/sticky-toffee-pudding",
           "summary": "Vanilla and date molasses custard layered with brown sugar cake pieces and buttery toffee sauce.",
           "dairyFree": false,
           "oatMilk": false
@@ -760,6 +803,7 @@
           "group": "2026 Splendid Holiday Collection",
           "status": "new-drop",
           "windowLabel": "Holiday 2026 Limited",
+          "productUrl": "https://jenis.com/products/white-chocolate-peppermint",
           "summary": "Swirls of pink and white peppermint ice cream studded with creamy white chocolate freckles.",
           "dairyFree": false,
           "oatMilk": false
@@ -770,6 +814,7 @@
           "group": "2026 Splendid Holiday Collection",
           "status": "new-drop",
           "windowLabel": "Holiday 2026 Limited",
+          "productUrl": "https://jenis.com/products/pistachio-macaron",
           "summary": "Roasted pistachio cream with a savory nut finish and nougat-like honey texture.",
           "dairyFree": false,
           "oatMilk": false
@@ -780,6 +825,7 @@
           "group": "2026 Splendid Holiday Collection",
           "status": "new-drop",
           "windowLabel": "Holiday 2026 • Pints Only",
+          "productUrl": "https://jenis.com/products/boozy-eggnog",
           "summary": "Velvety salted egg custard spiked with freshly grated nutmeg and Uncle Nearest Whiskey.",
           "dairyFree": false,
           "oatMilk": false
@@ -790,6 +836,7 @@
           "group": "2026 Splendid Holiday Collection",
           "status": "new-drop",
           "windowLabel": "Holiday 2026 Limited",
+          "productUrl": "https://jenis.com/products/cranberry-panettone-with-chocolate-sprinkles",
           "summary": "Brioche-scented holiday custard swirled with bright cranberry-orange jam and chocolate sprinkles.",
           "dairyFree": false,
           "oatMilk": false
@@ -800,6 +847,7 @@
           "group": "2026 Splendid Holiday Collection",
           "status": "new-drop",
           "windowLabel": "Holiday 2026 Limited",
+          "productUrl": "https://jenis.com/products/black-tie-tiramisu",
           "summary": "Mocha and mascarpone ice creams layered with ladyfinger cookies and dark chocolate drizzle.",
           "dairyFree": false,
           "oatMilk": false
@@ -829,6 +877,7 @@
           "name": "Brambleberry Crisp",
           "group": "Iconic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/brambleberry-crisp",
           "summary": "Oven-toasted oat streusel and tart blackberry-blackcurrant jam layered in sweet vanilla ice cream.",
           "dairyFree": false,
           "oatMilk": false
@@ -838,6 +887,7 @@
           "name": "Gooey Butter Cake",
           "group": "Iconic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/gooey-butter-cake",
           "summary": "Cream cheese ice cream packed with St. Louis-style gooey butter cake crumbles and caramel-butterscotch.",
           "dairyFree": false,
           "oatMilk": false
@@ -847,6 +897,7 @@
           "name": "Brown Butter Almond Brittle",
           "group": "Iconic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/brown-butter-almond-brittle",
           "summary": "Buttercream ice cream packed with crunchy brown-butter almond candy.",
           "dairyFree": false,
           "oatMilk": false
@@ -856,6 +907,7 @@
           "name": "Salted Peanut Butter with Chocolate Flecks",
           "group": "Iconic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/salted-peanut-butter-with-chocolate-flecks",
           "summary": "Salty, nutty roasted peanut butter ice cream shattered with crisp dark chocolate flecks.",
           "dairyFree": false,
           "oatMilk": false
@@ -865,6 +917,7 @@
           "name": "Salty Caramel",
           "group": "Iconic Dairy Pints",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/salty-caramel",
           "summary": "Fire-toasted sugar caramel balanced with crisp sea salt and grass-grazed cream.",
           "dairyFree": false,
           "oatMilk": false
@@ -874,6 +927,7 @@
           "name": "Peppermint Patty (Dairy-Free)",
           "group": "Dairy-Free Lineup",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/peppermint-patty",
           "summary": "Cool dairy-free peppermint cream layered with snappy dark chocolate fudge.",
           "dairyFree": true,
           "oatMilk": false
@@ -883,6 +937,7 @@
           "name": "Texas Sheet Cake (Dairy-Free)",
           "group": "Dairy-Free Lineup",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/texas-sheet-cake",
           "summary": "Decadent plant-based chocolate cake ice cream with fudgy icing and crumbled chocolate cake.",
           "dairyFree": true,
           "oatMilk": false
@@ -892,6 +947,7 @@
           "name": "Cold Brew with Coconut Cream (Dairy-Free)",
           "group": "Dairy-Free Lineup",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/cold-brew-with-coconut-cream",
           "summary": "Smooth Slingshot cold-brewed coffee spun into velvety sweet coconut cream.",
           "dairyFree": true,
           "oatMilk": false
@@ -901,6 +957,7 @@
           "name": "Banana Cream Pudding (Dairy-Free)",
           "group": "Dairy-Free Lineup",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/banana-cream-pudding",
           "summary": "Dairy-free sweet banana pudding ice cream studded with vanilla wafer cookies.",
           "dairyFree": true,
           "oatMilk": false
@@ -910,6 +967,7 @@
           "name": "Lemon Bar (Dairy-Free)",
           "group": "Dairy-Free Lineup",
           "status": "permanent",
+          "productUrl": "https://jenis.com/products/lemon-bar",
           "summary": "Bright, zesty lemon curd swirled into coconut cream with shortbread crust crumbles.",
           "dairyFree": true,
           "oatMilk": false

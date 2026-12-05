@@ -52,7 +52,7 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="text-sm text-[#a8a096] leading-relaxed">
-              Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and full-context BrandBite Originals across 168 chains &amp; snack brands.
+              Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and full-context BrandBite Originals across {BRANDS.length} chains &amp; snack brands.
             </p>
             <button
               type="button"

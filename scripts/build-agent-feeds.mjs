@@ -49,6 +49,8 @@ function parseBrandCatalogs(src) {
       const group = readStr(ic, "group");
       const status = readStr(ic, "status") || "permanent";
       const windowLabel = readStr(ic, "windowLabel") || null;
+      const archivedAt = readStr(ic, "archivedAt") || null;
+      const productUrl = readStr(ic, "productUrl") || null;
       const summary = readStr(ic, "summary");
       const dairyFree = /dairyFree:\s*true/.test(ic);
       const oatMilk = /oatMilk:\s*true/.test(ic);
@@ -59,6 +61,8 @@ function parseBrandCatalogs(src) {
           group,
           status,
           ...(windowLabel ? { windowLabel } : {}),
+          ...(archivedAt ? { archivedAt } : {}),
+          ...(productUrl ? { productUrl } : {}),
           summary,
           dairyFree,
           oatMilk,
@@ -154,18 +158,35 @@ function parseArticles(src) {
     const chunk = block.slice(startIdx, endIdx);
 
     const slug = starts[i].slug;
-    const title = chunk.match(/title:\s*"([^"]+)"/)?.[1] || "";
+    const title = chunk.match(/title:\s*(?:\n\s*)?"([^"]+)"/)?.[1] || "";
     const type = chunk.match(/type:\s*"([^"]+)"/)?.[1] || "News";
+    const author = chunk.match(/author:\s*"([^"]+)"/)?.[1] || "BrandBite Desk";
     const brand = chunk.match(/brand:\s*"([^"]+)"/)?.[1] || "BrandBite";
     const category = chunk.match(/category:\s*"([^"]+)"/)?.[1] || "Food";
     const publishedAt = chunk.match(/publishedAt:\s*"([^"]+)"/)?.[1] || "";
-    const excerpt = chunk.match(/excerpt:\s*"([^"]+)"/)?.[1] || "";
+    const excerpt = chunk.match(/excerpt:\s*(?:\n\s*)?"([^"]+)"/)?.[1] || "";
     const image = chunk.match(/image:\s*"([^"]+)"/)?.[1] || null;
     const dealCode = chunk.match(/dealCode:\s*"([^"]+)"/)?.[1] || null;
     const endDate =
       chunk.match(/endDate:\s*"([^"]+)"/)?.[1] ||
       chunk.match(/ltoEndDate:\s*"([^"]+)"/)?.[1] ||
       null;
+    const reviewRatingMatch = chunk.match(/review:\s*\{[\s\S]*?rating:\s*([0-9.]+)/);
+    const reviewVerdictMatch = chunk.match(/review:\s*\{[\s\S]*?verdict:\s*"([^"]+)"/);
+    const reviewPriceMatch = chunk.match(/review:\s*\{[\s\S]*?pricePaid:\s*"([^"]+)"/);
+    const review = reviewRatingMatch
+      ? {
+          rating: Number(reviewRatingMatch[1]),
+          verdict: reviewVerdictMatch?.[1] || "Worth Trying",
+          pricePaid: reviewPriceMatch?.[1] || null,
+        }
+      : null;
+    const tier =
+      type === "Review" || review
+        ? "Matty B Review"
+        : author === "Matty B"
+        ? "Matty B Original"
+        : "BrandBite Original";
 
     // Extract structured quickFacts.promoCodes entries
     const structuredCodesBlock = chunk.match(/promoCodes:\s*\[([\s\S]*?)\]/)?.[1] || "";
@@ -197,6 +218,9 @@ function parseArticles(src) {
         url: `${SITE_URL}/reviews/${slug}`,
         title,
         type,
+        author,
+        tier,
+        ...(review ? { review } : {}),
         brand,
         category,
         publishedAt,
@@ -497,11 +521,27 @@ async function main() {
           "",
         ]
       : []),
-    "## BrandBite Originals (Full-Context Guides, The Daily Bite & Reviews)",
-    ...articles.map(
-      (a) =>
-        `- **${a.title}** (${a.publishedAt} • ${a.type}): ${a.excerpt} — ${a.url}`
-    ),
+    ...(articles.some((a) => a.tier === "Matty B Review")
+      ? [
+          "## ★ First-Hand Reviews by Matty B",
+          ...articles
+            .filter((a) => a.tier === "Matty B Review")
+            .map(
+              (a) =>
+                `- **${a.title}** (${a.publishedAt} • By Matty B${
+                  a.review ? ` • ${a.review.rating.toFixed(1)}/10 ${a.review.verdict}` : ""
+                }): ${a.excerpt} — ${a.url}`
+            ),
+          "",
+        ]
+      : []),
+    "## BrandBite Originals (Full-Context Guides & The Daily Bite)",
+    ...articles
+      .filter((a) => a.tier !== "Matty B Review")
+      .map(
+        (a) =>
+          `- **${a.title}** (${a.publishedAt} • ${a.tier || "BrandBite Original"} • ${a.type}): ${a.excerpt} — ${a.url}`
+      ),
     "",
     "## Latest Live Fast-Food & Snack Drops",
     ...liveItems.slice(0, 15).map((item) => {
@@ -523,11 +563,11 @@ async function main() {
     "utf8"
   );
 
-  // 1b. Build public/llms-full.txt (Full-text corpus for deep LLM / AI agent retrieval)
+  // 1b. Build public/llms-full.txt (Full-text corpus for deep retrieval)
   const llmsFullLines = [
     "# BrandBite (eatbrandbite.com) — Full-Text Editorial & Live Data Corpus",
     "",
-    `> Updated ${updatedDateIso} (Live). Authoritative full-text reference for BrandBite Originals, ${brandCatalogs.length} Interactive Brand Menu Trackers (${totalCatalogItems} verified items with dairy-free & oat-milk notes), Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
+    `> Updated ${updatedDateIso} (Live). Authoritative full-text reference for Matty B First-Hand Reviews, BrandBite Originals, ${brandCatalogs.length} Interactive Brand Menu Trackers (${totalCatalogItems} verified items with dairy-free & oat-milk notes), Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
     "",
     ...(brandCatalogs.length > 0
       ? [
@@ -542,6 +582,8 @@ async function main() {
                   ? "On Now"
                   : item.status === "upcoming"
                   ? "Upcoming"
+                  : item.status === "archived"
+                  ? "Past Drop"
                   : item.status === "rotating"
                   ? "Vault"
                   : "Classic";
@@ -551,7 +593,8 @@ async function main() {
                 ? " [Dairy-Free]"
                 : "";
               const winTag = item.windowLabel ? ` (${item.windowLabel})` : "";
-              return `- **${item.name}** [${statusTag}]${dietTag}${winTag}: ${item.summary}`;
+              const urlTag = item.productUrl ? ` — ${item.productUrl}` : "";
+              return `- **${item.name}** [${statusTag}]${dietTag}${winTag}: ${item.summary}${urlTag}`;
             }),
             "",
           ]),
@@ -579,10 +622,12 @@ async function main() {
           ]),
         ]
       : []),
-    "## BrandBite Originals (Full Articles)",
+    "## BrandBite Originals & First-Hand Reviews (Full Articles)",
     ...articles.flatMap((a) => [
       `### ${a.title}`,
-      `URL: ${a.url} | Published: ${a.publishedAt} | Category: ${a.category} | Type: ${a.type}${
+      `URL: ${a.url} | Tier: ${a.tier || "BrandBite Original"} | Author: ${a.author || "BrandBite Desk"} | Published: ${a.publishedAt} | Category: ${a.category} | Type: ${a.type}${
+        a.review ? ` | Score: ${a.review.rating.toFixed(1)}/10 (${a.review.verdict})` : ""
+      }${
         a.codes.length > 0 ? ` | Promo Codes: ${a.codes.map((c) => `\`${c}\``).join(", ")}` : ""
       }`,
       "",
@@ -614,19 +659,25 @@ async function main() {
     home_page_url: SITE_URL,
     feed_url: `${SITE_URL}/feed.json`,
     description:
-      "Full-context fast-food roundups, verified promo codes, weekly specials, brand crossovers, and live menu drops across hundreds of chains and snack makers.",
+      "First-hand taste-test reviews by Matty B, full-context fast-food roundups, verified promo codes, weekly specials, brand crossovers, and live menu drops across hundreds of chains and snack makers.",
     icon: `${SITE_URL}/brandbite-avatar.png`,
-    authors: [{ name: "BrandBite Desk", url: `${SITE_URL}/press` }],
+    authors: [{ name: "Matty B", url: `${SITE_URL}/about` }, { name: "BrandBite Desk", url: `${SITE_URL}/press` }],
     items: [
       ...articles.map((a) => ({
         id: a.url,
         url: a.url,
         title: a.title,
         summary: a.excerpt,
+        authors: [
+          {
+            name: a.author || "BrandBite Desk",
+            url: a.author === "Matty B" ? `${SITE_URL}/about` : `${SITE_URL}/press`,
+          },
+        ],
         ...(a.body && a.body.length > 0 ? { content_text: a.body.join("\n\n") } : {}),
         image: a.image,
         date_published: `${a.publishedAt}T12:00:00Z`,
-        tags: [a.type, a.category, ...a.codes],
+        tags: [a.tier || "BrandBite Original", a.type, a.category, ...a.codes],
       })),
       ...liveItems.slice(0, 15).map((i) => ({
         id: i.id,

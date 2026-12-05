@@ -112,6 +112,7 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "dutch-bros": "dutchbros.com",
   "eggo": "leggomyeggo.com",
   "einstein-bros": "einsteinbros.com",
+  "entenmanns": "entenmanns.com",
   "el-pollo-loco": "elpolloloco.com",
   "fazolis": "fazolis.com",
   "firehouse-subs": "firehousesubs.com",
