@@ -1098,6 +1098,35 @@ export function ReviewArticleView({
                 <p>
                   {renderRichParagraph(paragraph, copiedCode, handleCopyPromo)}
                 </p>
+                {idx === 0 && article.gallery && article.gallery.length > 0 && (
+                  <div
+                    className={`my-6 grid gap-3 ${
+                      article.gallery.length === 2
+                        ? "grid-cols-1 sm:grid-cols-2"
+                        : "grid-cols-1 sm:grid-cols-3"
+                    }`}
+                  >
+                    {article.gallery.map((photo, pIdx) => (
+                      <figure
+                        key={pIdx}
+                        className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-muted-card)]"
+                      >
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full aspect-square object-cover"
+                        />
+                        {photo.caption && (
+                          <figcaption className="px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] leading-snug">
+                            {photo.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    ))}
+                  </div>
+                )}
                 {idx === 1 && article.body.length >= 4 && midArticlePick && (
                   <aside aria-label="Recommended Original" className="my-6">
                     <Link

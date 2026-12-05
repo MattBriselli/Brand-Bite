@@ -63,6 +63,7 @@ export interface Article {
   dealCode?: string;
   quickFacts?: ArticleQuickFacts;
   review?: ReviewSpec;
+  gallery?: { src: string; alt: string; caption?: string }[];
   body: string[];
 }
 
@@ -1304,6 +1305,16 @@ export const BRANDS: BrandInfo[] = [
     "accentColor": "#eab308"
   },
   {
+    "name": "Entenmann's",
+    "slug": "entenmanns",
+    "letter": "E",
+    "segment": "Packaged Snacks",
+    "headquarters": "Horsham, PA",
+    "signatureItem": "Crumb Topped Donuts, Rich Frosted Donuts & Seasonal Bakery Boxes",
+    "description": "Classic supermarket bakery staple founded in 1898, famous for boxed cake donuts, crumb coffee cakes, Little Bites muffins, and limited-edition seasonal winter drops.",
+    "accentColor": "#1e3a8a"
+  },
+  {
     "name": "La Colombe",
     "slug": "la-colombe",
     "letter": "L",
@@ -1768,6 +1779,88 @@ export const BRANDS: BrandInfo[] = [
 // Original BrandBite editorial dispatches & first-hand taste tests.
 // Never add fabricated taste-test scores; roundups omit `review` until tasted in person.
 export const ARTICLES: Article[] = [
+  {
+    id: "orig-entenmanns-hot-cocoa-marshmallow-donuts-review-2026",
+    slug: "entenmanns-hot-cocoa-marshmallow-donuts-review-2026",
+    title:
+      "Review: Entenmann's Hot Cocoa Marshmallow Donuts Bring Crunchy Lucky Charms-Style Bits to a Nostalgic Aisle Classic",
+    seoTitle:
+      "Entenmann's Hot Cocoa Marshmallow Donuts Review (2026): Taste Test, Price & Verdict",
+    seoDescription:
+      "First-hand BrandBite taste test of Entenmann's limited-edition 2026 Hot Cocoa Marshmallow Donuts (8-count, $6.99 SRP) — honest 3.25/5 score, crunchy marshmallow texture notes, and where to find them.",
+    subtitle:
+      "Our first-hand supermarket taste test of Entenmann's limited-edition winter donuts — classic chocolate coating, surprisingly crunchy marshmallows, and a solid 3.25/5 winter pick.",
+    type: "Review",
+    brand: "Entenmann's",
+    brandSlug: "entenmanns",
+    category: "Cookies & Sweets",
+    publishedAt: "2026-12-05",
+    publishedTimestamp: "2026-12-05T21:05:00Z",
+    publishedDateFormatted: "Dec 5, 2026",
+    author: "Matt Briselli",
+    image: "/images/posts/entenmanns-hot-cocoa-marshmallow-donuts-review-2026.jpg",
+    imageAlt:
+      "Box of limited-edition Entenmann's 8 Hot Cocoa Marshmallow Donuts held up in front of the supermarket bakery aisle",
+    excerpt:
+      "Entenmann's limited-edition Hot Cocoa Marshmallow Donuts are a fun winter shakeup on the classic grocery-aisle box — scoring 3.25/5 (6.5/10) with standard chocolate frosting and crunchy, Lucky Charms-style marshmallow bits.",
+    tags: [
+      "entenmanns",
+      "donuts",
+      "hot-cocoa",
+      "marshmallow",
+      "winter-2026",
+      "taste-test",
+      "grocery",
+    ],
+    isFeatured: true,
+    ltoEndDate: "2027-01-31",
+    quickFacts: {
+      launchDate: "November 2026",
+      endDate: "Through January 2027 (limited edition)",
+      price: "$6.99 SRP (often ~$4.97–$5.99 on sale) • 8-count box",
+      whereToGet: "Supermarkets nationwide (bakery & snack aisle)",
+    },
+    review: {
+      rating: 6.5,
+      verdict: "Worth Trying",
+      pricePaid: "$6.99 SRP (8-count box)",
+      availability: "Supermarkets nationwide through January 2027",
+      pros: [
+        "Fun winter shakeup on Entenmann's nostalgic grocery-aisle donut lineup",
+        "Generous scatter of crunchy marshmallow bits across every chocolate-coated donut",
+        "Easy, snackable 8-count box that holds up well for dunking in coffee or hot cocoa",
+      ],
+      cons: [
+        "Noticeably drier cake texture than fresh donut-shop picks like Dunkin' or Krispy Kreme",
+        "Marshmallow bits are crunchy like Lucky Charms rather than soft, gooey campfire marshmallows",
+        "Still trails Entenmann's all-time Crumb Topped Donuts",
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/posts/entenmanns-hot-cocoa-marshmallow-donuts-review-2026-ig-2.jpg",
+        alt: "Open 8-count holiday box of Entenmann's Hot Cocoa Marshmallow Donuts",
+        caption: "All 8 chocolate-coated donuts inside the limited-edition red holiday box.",
+      },
+      {
+        src: "/images/posts/entenmanns-hot-cocoa-marshmallow-donuts-review-2026-ig-3.jpg",
+        alt: "Close-up of a single Entenmann's Hot Cocoa Marshmallow Donut covered in white crunchy marshmallow bits",
+        caption: "Up close: glossy chocolate shell studded with crisp, Lucky Charms-style marshmallow bits.",
+      },
+      {
+        src: "/images/posts/entenmanns-hot-cocoa-marshmallow-donuts-review-2026-ig-4.jpg",
+        alt: "Cross-section bite of Entenmann's Hot Cocoa Marshmallow Donut showing dark cocoa cake crumb",
+        caption: "Inside the bite: classic Entenmann's chocolate cake crumb — drier than a donut shop, built for dunking.",
+      },
+    ],
+    body: [
+      "**First-hand verdict: 3.25 / 5 (6.5 / 10) — Worth Trying.** [Entenmann's Hot Cocoa Marshmallow Donuts](https://www.entenmanns.com/p/hot-cocoa-marshmallow-donuts) are a fun seasonal winter variety of their classic boxed cake donuts. If you've never had an Entenmann's donut before, you'll notice right away that they're quite a bit drier than fresh-shop offerings from Dunkin' or Krispy Kreme — though if you grew up grabbing that white-and-blue box off the supermarket shelf, there's a built-in nostalgia factor that makes them easy to love.",
+      "If you're reaching for an Entenmann's box on your next supermarket run, the Hot Cocoa Marshmallow Donuts are a genuinely fun shakeup on their usual lineup — even if their [Crumb Topped Donuts](https://www.entenmanns.com/p/8-crumb-donuts) still hold the crown as our personal favorite. The base donut delivers a pretty standard chocolate flavor, while the \"marshmallows\" sprinkled on top are surprisingly **crunchy**. Honestly, you might not even guess they were marshmallows unless someone told you — they lean far closer to **Lucky Charms cereal marshmallows** than soft, melty campfire ones.",
+      "That crunch actually adds a nice bit of texture against the smooth chocolate coating and dense cocoa cake crumb. It's not going to unseat a fresh bakery cruller, but I'll definitely finish the box — and I'd happily pick up another next winter.",
+      "**Where to find them & winter lineup:** [Entenmann's Hot Cocoa Marshmallow Donuts](https://www.entenmanns.com/p/hot-cocoa-marshmallow-donuts) are stocked in supermarkets nationwide through **January 2027** in an **8-count (17 oz) box** at a **$6.99 SRP** (frequently spotted around $4.97–$5.99 on store promo). They arrived alongside two other seasonal releases from Entenmann's and Little Bites: **Snow Puffs Powdered Donut Holes** ($5.69 SRP, through December) and **Little Bites Hot Cocoa Mini Muffins** ($5.69 SRP, through February 2027).",
+      "**Dairy-Free & Oat Milk Watch:** Entenmann's Hot Cocoa Marshmallow Donuts contain milk (nonfat milk, buttermilk, and whey), eggs, wheat, and soy, and there is no dedicated dairy-free version in the winter lineup. That said, because these cake donuts lean slightly on the drier side, they're practically made for dunking into a hot **oat-milk latte** or creamy **oat-milk hot cocoa** on a cold morning.",
+    ],
+  },
   {
     id: "orig-ben-and-jerrys-razz-up-2026",
     slug: "ben-and-jerrys-razz-up-crackling-fudge-ice-cream-2026",
