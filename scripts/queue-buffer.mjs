@@ -113,8 +113,17 @@ function clampMetaAtWord(text = "", maxLen = 158) {
   if (clean.length <= maxLen) return clean;
   const slice = clean.slice(0, maxLen - 1);
   const lastSpace = slice.lastIndexOf(" ");
-  const cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
-  return `${cut.replace(/[\s,;:–—-]+$/g, "").trim()}…`;
+  let cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
+  // Never end awkwardly on a dangling conjunction/preposition like ", and…" or "with…"
+  let prev = "";
+  while (cut !== prev && cut.length > 30) {
+    prev = cut;
+    cut = cut
+      .replace(/\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|the|to|with|&)$/i, "")
+      .replace(/[\s,;:–—-]+$/g, "")
+      .trim();
+  }
+  return `${cut}…`;
 }
 
 function ensureRichMetaDescription(candidate, { brand, body = [], promoCodes = [], quickFacts = null }) {
@@ -143,7 +152,7 @@ function ensureRichMetaDescription(candidate, { brand, body = [], promoCodes = [
   return clampMetaAtWord(desc, 158);
 }
 
-async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) {
+async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, preExtracted = null }) {
   const cleanBrand =
     item.brand && !/wire|desk/i.test(item.brand)
       ? scrubCompetitors(item.brand)
@@ -158,8 +167,8 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) 
   const brandSlug = isRecognizedBrand(item) ? item.brandSlug : "mcdonalds";
   const brandUrl = isRecognizedBrand(item) ? brandDomains.get(item.brandSlug) : null;
 
-  // Actually fetch and read the full source article before writing
-  const extracted = await fetchFullArticleText(item.url);
+  // Actually fetch and read the full source article before writing (reuse preExtracted if already read)
+  const extracted = preExtracted || (await fetchFullArticleText(item.url));
   if (extracted?.hasRichBody) {
     console.log(
       `📖 Read full source article (${extracted.fullText.length} chars, ${extracted.paragraphs.length} paragraphs) from ${item.sourceName || item.url}`
@@ -721,6 +730,50 @@ function clampToBudget(text = "", maxChars = 290) {
   return `${cut.replace(/[\s,;:–—-]+$/g, "").trim()}…`;
 }
 
+function clampAtSentence(text = "", maxChars = 340) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxChars) return clean;
+  const slice = clean.slice(0, maxChars);
+  // Prefer ending cleanly on a complete sentence rather than chopping mid-clause with "…"
+  const matches = [...slice.matchAll(/[.!?](?=\s|$)/g)];
+  if (matches.length > 0) {
+    const lastEnd = matches[matches.length - 1].index + 1;
+    if (lastEnd >= Math.floor(maxChars * 0.45)) {
+      return slice.slice(0, lastEnd).trim();
+    }
+  }
+  return clampToBudget(clean, maxChars);
+}
+
+const VAGUE_FILLER_SENTENCE_RE =
+  /(?:have not been announced|has not been announced|not yet been announced|details are not available|pricing (?:and availability )?(?:details )?(?:are|is) not available|visit [^.]* for more information|for more information[^.]*visit|check out the details on\b|according to recent reports|stay tuned for more details|spotted this at your local)/i;
+
+function stripVagueFillerSentences(text = "") {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const sentences = clean.split(/(?<=[.!?])\s+/);
+  const kept = sentences.filter((s) => s.trim() && !VAGUE_FILLER_SENTENCE_RE.test(s));
+  return kept.join(" ").trim();
+}
+
+function scoreDetailParagraphForSocial(text = "") {
+  let score = 0;
+  if (/\$\d+|\b\d+%\s*off\b|\bfree\b|\bbogo\b/i.test(text)) score += 6;
+  if (/\b(?:oat\s*milk|dairy[- ]free|plant[- ]based|non[- ]dairy)\b/i.test(text)) score += 5;
+  if (/\b(?:through|until|starting|begins?|launches?|december|january|february|march|april|may|june|july|august|september|october|november)\b/i.test(text)) score += 4;
+  if (/\b(?:flavor|made with|features?|includes?|topped with|stuffed with|crispy|spicy|chocolate|caramel|vanilla|berry|raspberry|cinnamon|cheese|sauce|dip)\b/i.test(text)) score += 4;
+  if (text.length >= 90 && text.length <= 320) score += 2;
+  return score;
+}
+
+function pickIgConversationPrompt({ isCrossover, type, category }) {
+  if (isCrossover) return "💬 Would you try this collab or skip it? Tell us below!";
+  if (type === "Deal") return "💬 Are you claiming this deal? Tag a friend who needs it!";
+  if (category === "Cookies & Sweets") return "💬 Trying this or passing? Drop your flavor pick below!";
+  if (category === "Coffee & Drinks") return "💬 Ordering this on your next drink run — hot or iced?";
+  return "💬 Would you grab this or skip it? Let us know below!";
+}
+
 function clampCaption(body, link, maxChars = 290) {
   const suffix = `\n\n${link}`;
   const budget = Math.max(80, maxChars - suffix.length);
@@ -769,17 +822,34 @@ function pickPostEmoji({ isCrossover, type, category }) {
 }
 
 const INTERNAL_LABEL_RE =
-  /\b(?:wire|desk|menu drop|new drop|trend|blitz|wave|chains|brands)\b/i;
+  /\b(?:wire|desk|menu drop|new drop|trend|blitz|wave|roundup|chains|brands)\b/i;
 
 const GENERIC_BOILERPLATE_RE =
-  /^(?:big day across drive-thrus|full breakdown of today'?s standout|everything to know about|here is the full breakdown|for the full announcement|check the official|see our full|originally reported)/i;
+  /^(?:big day across drive-thrus|full breakdown of today'?s standout|everything to know about|here is the full breakdown|for the full announcement|check the official|see our full|originally reported|spotted this at your local)/i;
+
+function normalizeBrandMatchText(text = "") {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[^a-z0-9'\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 function buildTagLineForEntity({ brand, brandSlug, crossoverBrandSlugs }) {
   const handles = [];
+  const brandTags = [];
   if (Array.isArray(crossoverBrandSlugs) && crossoverBrandSlugs.length > 0) {
     for (const slug of crossoverBrandSlugs) {
       if (BRAND_SOCIAL_HANDLES[slug] && !handles.includes(BRAND_SOCIAL_HANDLES[slug])) {
         handles.push(BRAND_SOCIAL_HANDLES[slug]);
+      }
+      if (slug && slug !== "industry-wire" && brandTags.length < 3) {
+        const tag = `#${slug
+          .split("-")
+          .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+          .join("")}`;
+        if (tag.length > 2 && !brandTags.includes(tag)) brandTags.push(tag);
       }
     }
   } else if (brandSlug && BRAND_SOCIAL_HANDLES[brandSlug]) {
@@ -787,13 +857,16 @@ function buildTagLineForEntity({ brand, brandSlug, crossoverBrandSlugs }) {
   }
   const cleanBrand =
     brand && !INTERNAL_LABEL_RE.test(brand) ? scrubCompetitors(brand) : "";
-  const brandTag = cleanBrand
+  const singleBrandTag = cleanBrand
     ? `#${cleanBrand.replace(/[^a-zA-Z0-9]/g, "")}`
     : null;
-  return [...handles.slice(0, 3), brandTag].filter(Boolean).join(" ");
+  if (singleBrandTag && !brandTags.includes(singleBrandTag)) {
+    brandTags.unshift(singleBrandTag);
+  }
+  return [...handles.slice(0, 3), ...brandTags.slice(0, 2)].filter(Boolean).join(" ");
 }
 
-function buildTrendBulletLines(matchedItems = [], maxItems = 3) {
+function buildTrendBulletLines(matchedItems = [], maxItems = 3, maxBulletLen = 120) {
   const seenBrands = new Set();
   const lines = [];
   for (const m of matchedItems) {
@@ -807,9 +880,11 @@ function buildTrendBulletLines(matchedItems = [], maxItems = 3) {
     if (!title) continue;
     const brand =
       m?.brand && !INTERNAL_LABEL_RE.test(m.brand) ? scrubCompetitors(m.brand) : "";
-    const shortTitle = clampToBudget(title, 95);
+    const shortTitle = clampToBudget(title, maxBulletLen);
+    const normTitle = normalizeBrandMatchText(shortTitle);
+    const normBrand = normalizeBrandMatchText(brand);
     const bullet =
-      brand && !shortTitle.toLowerCase().includes(brand.toLowerCase())
+      brand && normBrand && !normTitle.includes(normBrand)
         ? `• ${brand}: ${shortTitle}`
         : `• ${shortTitle}`;
     lines.push(bullet);
@@ -839,36 +914,56 @@ function buildRichPlatformCaptions({
       : "";
   const headline = scrubCompetitors(article?.title || item?.title || trend?.label || "");
   const titleAlreadyMentionsBrand =
-    cleanBrand && headline.toLowerCase().includes(cleanBrand.toLowerCase());
+    cleanBrand &&
+    normalizeBrandMatchText(headline).includes(normalizeBrandMatchText(cleanBrand));
   const opener =
     cleanBrand && !titleAlreadyMentionsBrand
       ? `${emoji} ${cleanBrand}: ${headline}`
       : `${emoji} ${headline}`;
 
-  const rawExcerpt = stripMarkdownForSocial(
-    scrubCompetitors(article?.excerpt || article?.subtitle || item?.excerpt || "")
-  ).replace(/\s*\(full[^)]*$/i, "").trim();
+  const rawExcerpt = stripVagueFillerSentences(
+    stripMarkdownForSocial(
+      scrubCompetitors(article?.excerpt || article?.subtitle || item?.excerpt || "")
+    )
+      .replace(/\s*\(full[^)]*$/i, "")
+      .trim()
+  );
   const excerpt = GENERIC_BOILERPLATE_RE.test(rawExcerpt) ? "" : rawExcerpt;
 
-  // Pull concrete detail paragraphs from synthesized article body (skipping boilerplate)
+  // Pull concrete detail paragraphs from synthesized article body (skipping boilerplate & vague filler)
   const bodyParagraphs = (Array.isArray(article?.body) ? article.body : [])
     .map((p) =>
-      stripMarkdownForSocial(scrubCompetitors(p))
-        .replace(/\s*\(full story[^)]*\)\.?/gi, "")
-        .replace(/\s+/g, " ")
-        .trim()
+      stripVagueFillerSentences(
+        stripMarkdownForSocial(scrubCompetitors(p))
+          .replace(/\s*\(full story[^)]*\)\.?/gi, "")
+          .replace(/\s+/g, " ")
+          .trim()
+      )
     )
-    .filter((p) => p.length >= 40 && !GENERIC_BOILERPLATE_RE.test(p));
+    .filter((p) => p.length >= 45 && !GENERIC_BOILERPLATE_RE.test(p));
 
-  const trendBullets = trend ? buildTrendBulletLines(trend.matchedItems || [], 3) : [];
+  const trendBullets = trend ? buildTrendBulletLines(trend.matchedItems || [], 3, 125) : [];
 
   const excerptHead = excerpt.toLowerCase().slice(0, 36);
+  const rankedDetails = bodyParagraphs
+    .map((text, idx) => ({
+      text,
+      idx,
+      score: scoreDetailParagraphForSocial(text) + (idx === 0 ? 3 : idx === 1 ? 2 : 0),
+    }))
+    .sort((a, b) => b.score - a.score);
+
   const leadDetail =
-    bodyParagraphs.find((p) => !excerptHead || !p.toLowerCase().startsWith(excerptHead)) ||
-    bodyParagraphs[0] ||
+    rankedDetails.find((d) => !excerptHead || !d.text.toLowerCase().startsWith(excerptHead))?.text ||
+    rankedDetails[0]?.text ||
     "";
   const secondDetail =
-    bodyParagraphs.find((p) => p !== leadDetail && p.length >= 45 && p.length <= 320) || "";
+    rankedDetails.find(
+      (d) =>
+        d.text !== leadDetail &&
+        (!excerptHead || !d.text.toLowerCase().startsWith(excerptHead)) &&
+        d.text.length >= 45
+    )?.text || "";
 
   // Extract structured quick facts (price, dates, where to buy, 1 promo code)
   const qf = article?.quickFacts || {};
@@ -933,15 +1028,13 @@ function buildRichPlatformCaptions({
   if (excerpt) {
     threadsParts.push(excerpt);
   }
-  if (trendBullets.length > 0 && !excerpt) {
-    threadsParts.push(trendBullets.join("\n"));
-  } else if (trendBullets.length > 0) {
+  if (trendBullets.length > 0 && excerpt.length < 90) {
     threadsParts.push(trendBullets.slice(0, 2).join("\n"));
   } else if (!excerpt && leadDetail) {
-    threadsParts.push(clampToBudget(leadDetail, 220));
+    threadsParts.push(clampAtSentence(leadDetail, 240));
   }
   if (factBullets.length > 0) {
-    threadsParts.push(factBullets.slice(0, 3).join("\n"));
+    threadsParts.push(factBullets.slice(0, 2).join("\n"));
   }
   const threadsCta = primaryCode
     ? "Full breakdown, brand links & more codes:"
@@ -952,7 +1045,7 @@ function buildRichPlatformCaptions({
   const threadsText = clampCaption(threadsParts.join("\n\n"), url, 480);
 
   // 3. INSTAGRAM (rich, descriptive 450–1100 chars, strictly URL-free!):
-  //    Opener + juicy specifics + bulleted highlights & facts + native link-in-bio CTA + clean tags
+  //    Opener + juicy specifics + bulleted highlights & facts + conversation prompt + native link-in-bio CTA + clean tags
   const igParts = [opener];
   if (excerpt) {
     igParts.push(excerpt);
@@ -961,15 +1054,22 @@ function buildRichPlatformCaptions({
     igParts.push(trendBullets.join("\n"));
   } else {
     if (leadDetail && leadDetail.toLowerCase().slice(0, 36) !== excerpt.toLowerCase().slice(0, 36)) {
-      igParts.push(clampToBudget(leadDetail, 340));
+      igParts.push(clampAtSentence(leadDetail, 360));
     }
-    if (secondDetail && igParts.join("\n\n").length < 520) {
-      igParts.push(clampToBudget(secondDetail, 260));
+    if (secondDetail && igParts.join("\n\n").length < 560) {
+      igParts.push(clampAtSentence(secondDetail, 280));
     }
   }
   if (factBullets.length > 0) {
     igParts.push(factBullets.join("\n"));
   }
+  igParts.push(
+    pickIgConversationPrompt({
+      isCrossover: Boolean(article?.isCrossover || item?.isCrossover),
+      type: article?.type || item?.type,
+      category: article?.category || item?.category,
+    })
+  );
   const igCta = primaryCode
     ? "👆 Tap the link in bio for the full guide, official brand links & more verified promo codes!"
     : article?.type === "Deal"
@@ -980,7 +1080,7 @@ function buildRichPlatformCaptions({
     igParts.push(`${tagLine} #foodnews #fastfood #brandbite`);
   }
   const instagramText = formatTextForChannel(
-    clampToBudget(igParts.join("\n\n"), 1400),
+    clampToBudget(igParts.join("\n\n"), 1450),
     "instagram"
   );
 
@@ -988,7 +1088,7 @@ function buildRichPlatformCaptions({
     text,
     threadsText,
     instagramText,
-    linkDescription: clampToBudget(
+    linkDescription: clampAtSentence(
       excerpt || trendBullets.join(" ") || leadDetail || headline,
       180
     ),
@@ -1247,6 +1347,23 @@ async function pickValidImagesForTrend(trend, usedImageUrls = new Set()) {
   };
 }
 
+const RICH_FULLTEXT_SOURCE_IDS = new Set([
+  "foodbeast",
+  "delish",
+  "thetakeout",
+  "sporked",
+  "impulsivebuy",
+  "tastingtable",
+  "eatthis",
+  "chewboom",
+  "dailymeal",
+  "foodrepublic",
+  "chowhound",
+  "qsrmag",
+  "allrecipes",
+  "mashed",
+]);
+
 function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs = Date.now() } = {}) {
   let score = 0;
   const ts = Date.parse(item.publishedAt || "");
@@ -1267,6 +1384,16 @@ function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs 
   // Strongly prioritize items with a unique, unused food photo
   if (looksLikeUsableImageUrl(item.image, usedImageUrls)) score += 28;
 
+  // Prefer direct full-text food publishers over paywalled/Google News redirect shells
+  if (item.sourceId && RICH_FULLTEXT_SOURCE_IDS.has(item.sourceId)) {
+    score += 10;
+  } else if (typeof item.url === "string" && item.url.startsWith("https://news.google.com/")) {
+    score -= 12;
+  }
+  if (typeof item.excerpt === "string" && item.excerpt.length >= 140) {
+    score += 5;
+  }
+
   // Diversity boost relative to morning post (so afternoon feels genuinely different)
   if (morningPost) {
     if (morningPost.category && item.category && item.category !== morningPost.category) {
@@ -1280,7 +1407,12 @@ function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs 
   return score;
 }
 
-function buildItemPayload(item, verifiedImageUrl = DEFAULT_IMAGE_URL, targetLink = null) {
+function buildItemPayload(
+  item,
+  verifiedImageUrl = DEFAULT_IMAGE_URL,
+  targetLink = null,
+  extracted = null
+) {
   const cleanBrand =
     item.brand && !/wire|desk/i.test(item.brand)
       ? scrubCompetitors(item.brand)
@@ -1333,6 +1465,7 @@ function buildItemPayload(item, verifiedImageUrl = DEFAULT_IMAGE_URL, targetLink
   return {
     kind: "item",
     item,
+    extracted,
     itemId: item.id || null,
     brandSlug: item.brandSlug || null,
     crossoverBrandSlugs: Array.isArray(item.crossoverBrandSlugs)
@@ -1447,18 +1580,45 @@ async function pickBestItem({
   if (eligible.length === 0) return null;
 
   // Pass 1: Prefer the highest-ranked candidate whose direct RSS JPEG/PNG food photo validates
+  // AND whose source article yields rich readable body text (falls back to top photo-backed item
+  // if none yield full text, preserving 100% posting volume & velocity).
+  let firstPhotoFallback = null;
+  let fullTextChecks = 0;
   for (const entry of eligible.slice(0, 25)) {
     const verifiedImg = await validateSocialImageUrl(entry.item.image, usedImageUrls);
-    if (verifiedImg) {
-      return buildItemPayload(entry.item, verifiedImg);
+    if (!verifiedImg) continue;
+    if (fullTextChecks < 8) {
+      fullTextChecks++;
+      const extracted = await fetchFullArticleText(entry.item.url);
+      if (extracted?.hasRichBody) {
+        return buildItemPayload(entry.item, verifiedImg, null, extracted);
+      }
+      if (!firstPhotoFallback) {
+        firstPhotoFallback = { item: entry.item, verifiedImg, extracted };
+      }
+    } else {
+      if (!firstPhotoFallback) {
+        firstPhotoFallback = { item: entry.item, verifiedImg, extracted: null };
+      }
+      break;
     }
+  }
+
+  if (firstPhotoFallback) {
+    return buildItemPayload(
+      firstPhotoFallback.item,
+      firstPhotoFallback.verifiedImg,
+      null,
+      firstPhotoFallback.extracted
+    );
   }
 
   // Pass 2: Try scraping og:image / twitter:image from top candidates' article pages
   for (const entry of eligible.slice(0, 10)) {
     const ogImg = await extractOgImageFromArticle(entry.item.url, usedImageUrls);
     if (ogImg) {
-      return buildItemPayload(entry.item, ogImg);
+      const extracted = await fetchFullArticleText(entry.item.url);
+      return buildItemPayload(entry.item, ogImg, null, extracted);
     }
   }
 
@@ -1827,6 +1987,7 @@ async function main() {
             imageUrl: picked.imageUrl,
             todayEt,
             brandDomains,
+            preExtracted: picked.extracted || null,
           });
           const originalUrl = `${SITE_URL}/reviews/${originalArticle.slug}`;
           const rich = buildRichPlatformCaptions({
@@ -1838,6 +1999,7 @@ async function main() {
           postPayload = {
             ...picked,
             item: undefined,
+            extracted: undefined,
             originalSlug: originalArticle.slug,
             text: rich.text,
             threadsText: rich.threadsText,
@@ -1929,6 +2091,7 @@ async function main() {
           imageUrl: picked.imageUrl,
           todayEt,
           brandDomains,
+          preExtracted: picked.extracted || null,
         });
         const originalUrl = `${SITE_URL}/reviews/${originalArticle.slug}`;
         const rich = buildRichPlatformCaptions({
@@ -1940,6 +2103,7 @@ async function main() {
         postPayload = {
           ...picked,
           item: undefined,
+          extracted: undefined,
           originalSlug: originalArticle.slug,
           text: rich.text,
           threadsText: rich.threadsText,
