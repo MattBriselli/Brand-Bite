@@ -37,7 +37,6 @@ import {
   computeFollowedAlerts,
   getSuggestedBrands,
   markAlertsSeen,
-  MAX_FOLLOWED_BRANDS,
   toggleFollowBrand,
   usePersonalization,
 } from "@/lib/personalization";
@@ -496,7 +495,8 @@ export function MyBrandBiteDrawer({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--text-secondary)]">
                     <span>
-                      Following {followedBrandObjs.length} / {MAX_FOLLOWED_BRANDS} brands
+                      Following {followedBrandObjs.length}{" "}
+                      {followedBrandObjs.length === 1 ? "brand" : "brands"}
                     </span>
                     <Link
                       href="/?following=1#feed"

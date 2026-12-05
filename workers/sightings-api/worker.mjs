@@ -580,7 +580,7 @@ async function handleAuthSessionRequest(request, env) {
   );
 }
 
-const MAX_FOLLOWED_BRANDS = 50;
+const MAX_FOLLOWED_BRANDS = 250;
 const BRAND_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const STRICT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMAIL_CODE_TTL_MS = 10 * 60 * 1000; // 10 minutes
@@ -1231,14 +1231,17 @@ async function handleMeBrandsRequest(request, env) {
         toInsert.push(slug);
       }
       if (toInsert.length > 0) {
-        await env.DB.batch(
-          toInsert.map((slug) =>
-            env.DB.prepare(
-              `INSERT OR IGNORE INTO user_followed_brands (pseudo_id, brand_slug, created_at)
-               VALUES (?, ?, ?)`
-            ).bind(user.pseudoId, slug, nowIso)
-          )
-        );
+        for (let i = 0; i < toInsert.length; i += 50) {
+          const chunk = toInsert.slice(i, i + 50);
+          await env.DB.batch(
+            chunk.map((slug) =>
+              env.DB.prepare(
+                `INSERT OR IGNORE INTO user_followed_brands (pseudo_id, brand_slug, created_at)
+                 VALUES (?, ?, ?)`
+              ).bind(user.pseudoId, slug, nowIso)
+            )
+          );
+        }
       }
       const updated = await fetchFollowedBrandsForUser(env, user.pseudoId);
       return jsonResponse(

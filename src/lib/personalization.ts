@@ -15,7 +15,7 @@ const LOCAL_FOLLOWED_KEY = "brandbite:followed-brands-v1";
 const LOCAL_ALERTS_SEEN_KEY = "brandbite:alerts-seen-at-v1";
 const LOCAL_FOLLOWED_AT_KEY = "brandbite:followed-at-v1";
 
-export const MAX_FOLLOWED_BRANDS = 50;
+export const MAX_FOLLOWED_BRANDS = 250;
 export const PREFS_CHANGED_EVENT = "brandbite:prefs-changed";
 export const OPEN_ACCOUNT_DRAWER_EVENT = "brandbite:open-account-drawer";
 

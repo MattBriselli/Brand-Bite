@@ -361,7 +361,7 @@ export async function fetchAuthConfig(): Promise<AuthConfig> {
       const cfg: AuthConfig = {
         googleEnabled: data?.googleEnabled !== false,
         emailCodeEnabled: Boolean(data?.emailCodeEnabled),
-        maxFollowedBrands: Number(data?.maxFollowedBrands || 50),
+        maxFollowedBrands: Number(data?.maxFollowedBrands || 250),
       };
       cachedAuthConfig = cfg;
       return cfg;
@@ -369,7 +369,7 @@ export async function fetchAuthConfig(): Promise<AuthConfig> {
     .catch(() => ({
       googleEnabled: true,
       emailCodeEnabled: false,
-      maxFollowedBrands: 50,
+      maxFollowedBrands: 250,
     }))
     .finally(() => {
       authConfigPromise = null;
