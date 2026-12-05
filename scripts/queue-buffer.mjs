@@ -281,17 +281,19 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
   const matched = Array.isArray(trend.matchedItems) ? trend.matchedItems : [];
   const articleType = trend.trendType === "category-blitz" ? "Limited-Time Offer" : "Deal";
   const foodCategory = mapToFoodCategory(trend.category);
-  const cleanRoundupBrand =
-    trend.trendType === "category-blitz"
-      ? `${foodCategory} Roundup`
-      : trend.trendType === "sales-wave"
-      ? "Fast-Food Deals Roundup"
-      : String(trend.label || "BrandBite Roundup")
-          .replace(/\s*\(\d+\s+(?:brands?|chains?)\)/i, "")
-          .replace(/\bBlitz\b/i, "Roundup")
-          .trim();
-  let title = `${cleanRoundupBrand} (${formatEtDateDisplay(todayEt)})`;
-  let subtitle = `Full breakdown of today's standout food drops and offers across ${(trend.brandSlugs || []).length || "multiple"} chains and brands.`;
+  const isDailyRoundupSeries =
+    trend.trendType === "category-blitz" || trend.trendType === "sales-wave";
+  const seriesBrand = isDailyRoundupSeries
+    ? "The Daily Bite"
+    : String(trend.label || "The Daily Bite")
+        .replace(/\s*\(\d+\s+(?:brands?|chains?)\)/i, "")
+        .replace(/\bBlitz\b/i, "Roundup")
+        .trim();
+  const cleanRoundupBrand = seriesBrand;
+  let title = isDailyRoundupSeries
+    ? `The Daily Bite: ${foodCategory} Drops & Deals`
+    : `${seriesBrand} (${formatEtDateDisplay(todayEt)})`;
+  let subtitle = `Today's edition of The Daily Bite: verified drops, deals, and menu news across ${(trend.brandSlugs || []).length || "multiple"} chains and brands.`;
 
   // Pick distinct-brand food items (excluding non-food noise) and actually read their source pages
   const seenBrands = new Set();
@@ -345,14 +347,20 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     .filter((b) => b && !/featured drop|wire|desk/i.test(b))
     .slice(0, 3);
   if (topBrandNames.length >= 2) {
-    title = `${topBrandNames.join(", ")} Fast-Food ${articleType === "Deal" ? "Deals" : "Drops"} (${formatEtDateDisplay(todayEt)})`;
+    const brandList =
+      topBrandNames.length === 2
+        ? `${topBrandNames[0]} & ${topBrandNames[1]}`
+        : `${topBrandNames.slice(0, -1).join(", ")} & ${topBrandNames[topBrandNames.length - 1]}`;
+    title = isDailyRoundupSeries
+      ? `The Daily Bite: ${brandList} ${articleType === "Deal" ? "Deals" : "Drops"}`
+      : `${brandList} ${seriesBrand}`;
   }
   const synthesized = await synthesizeRichArticle({
     mode: "roundup",
     brand: cleanRoundupBrand,
     brandUrl: "",
     articleType,
-    sourceTitle: `${title} — ${cleanRoundupBrand}`,
+    sourceTitle: `${title} — ${foodCategory}`,
     sourceName: "Multiple sources",
     sourceUrl: "",
     extractedText: "",
@@ -360,8 +368,16 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     roundupSources,
   });
 
+  const formatDailyBiteTitle = (rawTitle) => {
+    const stripped = String(rawTitle || "")
+      .replace(/\s*\((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s*\d{4}\)\s*$/i, "")
+      .replace(/^The\s+Daily\s+Bite\s*[:\-–—]\s*/i, "")
+      .trim();
+    return isDailyRoundupSeries ? `The Daily Bite: ${stripped}` : stripped || title;
+  };
+
   if (synthesized) {
-    title = synthesized.title;
+    title = formatDailyBiteTitle(synthesized.title);
     if (synthesized.seoTitle) {
       seoTitle = synthesized.seoTitle.replace(/\s*\([^)]*$/, "").replace(/[,;:\-–—\s]+$/, "").trim();
     }
@@ -371,7 +387,7 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     console.log(`✨ Synthesized full-context roundup: "${title}" (${body.length} paragraphs)`);
   } else {
     body = [
-      `Big day across drive-thrus and snack aisles: **${cleanRoundupBrand}** is rolling out right now. Here is the full breakdown of each standout drop we read and verified today:`,
+      `**The Daily Bite:** Here is today's verified roundup of standout ${foodCategory.toLowerCase()} drops and offers rolling out right now:`,
     ];
     let idx = 1;
     for (const { item: m, extracted } of readResults) {

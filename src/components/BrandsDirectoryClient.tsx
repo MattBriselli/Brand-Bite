@@ -314,6 +314,12 @@ export function BrandsDirectoryClient({
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState(false);
+  const [onlyWithCatalog, setOnlyWithCatalog] = useState(false);
+
+  const catalogBrandCount = useMemo(
+    () => BRANDS.filter((b) => hasBrandCatalog(b.slug)).length,
+    []
+  );
 
   useEffect(() => {
     if (!filtersHydrated || !personalizationHydrated) return;
@@ -341,6 +347,7 @@ export function BrandsDirectoryClient({
 
     const filtered = brandEntries.filter(({ brand, latestTimestamp }) => {
       if (onlyFollowing && !followedSet.has(brand.slug.toLowerCase())) return false;
+      if (onlyWithCatalog && !hasBrandCatalog(brand.slug)) return false;
       if (selectedSegment !== "All" && brand.segment !== selectedSegment) return false;
       if (selectedLetter !== "ALL" && brand.letter !== selectedLetter) return false;
       if (recencyFilter === "today") {
@@ -386,6 +393,7 @@ export function BrandsDirectoryClient({
     recencyFilter,
     nowMs,
     onlyFollowing,
+    onlyWithCatalog,
     followedSet,
     sortBy,
   ]);
@@ -1067,6 +1075,23 @@ export function BrandsDirectoryClient({
               );
             })}
           </div>
+
+          <button
+            type="button"
+            aria-pressed={onlyWithCatalog}
+            onClick={() => setOnlyWithCatalog((prev) => !prev)}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+              onlyWithCatalog
+                ? "border-amber-500 bg-amber-500 text-white"
+                : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400"
+            }`}
+          >
+            <Sparkles
+              className={`w-3 h-3 shrink-0 ${onlyWithCatalog ? "" : "text-amber-500"}`}
+              aria-hidden="true"
+            />
+            <span>Menu Trackers ({catalogBrandCount})</span>
+          </button>
 
           <button
             type="button"

@@ -21,6 +21,7 @@
 - **No Competitor Mentions:** Never mention `"Snack Wire"` or other food-news competitors in social bios, captions, or site headlines.
 - **Original Brand-First Rewrites (Never Cite Social Curators/Aggregators):** When turning an Instagram post, social roundup, or third-party deal list into a BrandBite post, independently research and verify every offer directly from official brand announcements/pages, write fresh original BrandBite copy, link directly to the official brands, and **never mention or credit the original social post, curator account, or aggregator article**.
 - **Zero Fake Reviews & Zero Calorie Counting:** Never fabricate tasting scores or personal tasting notes, and never add calorie/nutrition counts.
+- **Branded Daily Roundups ("The Daily Bite"):** Never publish sporadic-feeling `"Brand A, Brand B, Brand C (Date)"` titles. All multi-brand daily roundups use the recurring series name **`The Daily Bite:`** (pairing naturally with *The Weekly Bite* newsletter) — e.g. `The Daily Bite: Burger King Peanuts Menu, Arby's BOGO & Shake Shack Free Shack` — with brand badge `"The Daily Bite"`.
 - **Dual Publish Default:** When Matt asks to publish a new post, publish it to the site and immediately push platform-formatted social posts to Bluesky, Threads, and Instagram.
 
 ## Discounts, Promo Codes & Outbound Links
