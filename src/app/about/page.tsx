@@ -41,7 +41,7 @@ export default function AboutPage() {
           Your Personal Hub for Fast-Food Drops, Grocery Finds &amp; Flavor Ratings
         </h1>
         <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-          BrandBite is an independent food-discovery site built by Matt Briselli for people who genuinely love spotting new drive-thru releases, limited-time grocery snacks, rotating bakery menus, and deals worth claiming — without wading through pop-up clutter or rage-bait.
+          BrandBite is an independent food-discovery site built by Matty B for people who genuinely love spotting new drive-thru releases, limited-time grocery snacks, rotating bakery menus, and deals worth claiming — without wading through pop-up clutter or rage-bait.
         </p>
       </header>
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" aria-hidden="true" />
             <span>
               <strong className="text-[var(--text-primary)]">Track Live Menu Drops &amp; Weekly Specials:</strong>{" "}
-              Follow rotating lineups like Crumbl&apos;s weekly cookies, Salt &amp; Straw, Jeni&apos;s, Insomnia Cookies, PopUp Bagels, and 168 national chains &amp; snack brands in one clean feed.
+              Follow rotating lineups like Crumbl&apos;s weekly cookies, Salt &amp; Straw, Jeni&apos;s, Insomnia Cookies, PopUp Bagels, and 169 national chains &amp; snack brands in one clean feed.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
@@ -87,7 +87,7 @@ export default function AboutPage() {
           </p>
           <p>
             <strong className="text-[var(--text-primary)]">Real Photography &amp; Honest Reviews:</strong>{" "}
-            We never use AI-generated food photography and never fabricate tasting scores. First-hand reviews are tasted and photographed directly by our team; news dispatches clearly attribute their original reporting.
+            Every review is tasted and photographed directly by Matty B with honest scores and zero calorie counting. Original posts from Matty B and the BrandBite Desk are clearly labeled alongside our live news wire.
           </p>
           <p>
             <strong className="text-[var(--text-primary)]">Dairy-Free &amp; Oat-Milk Watch:</strong>{" "}

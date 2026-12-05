@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { Article } from "@/data/articles";
+import { getArticleContentTier, type ContentTierId } from "@/lib/content-tier";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import {
   AUTH_CHANGED_EVENT,
@@ -41,6 +42,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState(false);
+  const [tierFilter, setTierFilter] = useState<"all" | Exclude<ContentTierId, "wire">>("all");
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [upvoteCounts, setUpvoteCounts] = useState<Record<string, number>>({});
@@ -210,21 +212,38 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
     return articles.filter((a) => matchesFollowedBrand(a, followedSet)).length;
   }, [articles, followedSet]);
 
+  const tierCounts = useMemo(() => {
+    const counts = { "matty-review": 0, "matty-original": 0, "brandbite-original": 0 };
+    for (const a of articles) {
+      const id = getArticleContentTier(a).id;
+      if (id !== "wire") counts[id] += 1;
+    }
+    return counts;
+  }, [articles]);
+
   const displayedArticles = useMemo(() => {
-    const base =
+    let base =
       onlyFollowing && followedSet.size > 0
         ? articles.filter((a) => matchesFollowedBrand(a, followedSet))
         : articles;
+    if (tierFilter !== "all") {
+      base = base.filter((a) => getArticleContentTier(a).id === tierFilter);
+    }
     const byDateDesc = (a: Article, b: Article) =>
       (b.publishedTimestamp || b.publishedAt).localeCompare(
         a.publishedTimestamp || a.publishedAt
       );
+    const byTierDesc = (a: Article, b: Article) =>
+      getArticleContentTier(b).rank - getArticleContentTier(a).rank;
+
     if (sortBy === "latest") return [...base].sort(byDateDesc);
     if (sortBy === "for-you" && followedSet.size > 0) {
       return [...base].sort((a, b) => {
         const aFol = matchesFollowedBrand(a, followedSet) ? 1 : 0;
         const bFol = matchesFollowedBrand(b, followedSet) ? 1 : 0;
         if (bFol !== aFol) return bFol - aFol;
+        const tierDiff = byTierDesc(a, b);
+        if (tierDiff !== 0) return tierDiff;
         const countDiff =
           (upvoteCounts[b.id.toLowerCase()] || 0) -
           (upvoteCounts[a.id.toLowerCase()] || 0);
@@ -233,16 +252,65 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
       });
     }
     return [...base].sort((a, b) => {
+      const tierDiff = byTierDesc(a, b);
+      if (tierDiff !== 0) return tierDiff;
       const countDiff =
         (upvoteCounts[b.id.toLowerCase()] || 0) -
         (upvoteCounts[a.id.toLowerCase()] || 0);
       if (countDiff !== 0) return countDiff;
       return byDateDesc(a, b);
     });
-  }, [articles, onlyFollowing, followedSet, sortBy, upvoteCounts]);
+  }, [articles, onlyFollowing, followedSet, tierFilter, sortBy, upvoteCounts]);
 
   return (
     <div className="space-y-6">
+      {/* Editorial Tier Filter Bar: Matty B Reviews > Matty B Originals > BrandBite Desk */}
+      <div
+        className="flex flex-wrap items-center gap-1.5"
+        role="group"
+        aria-label="Filter by editorial tier"
+      >
+        {(
+          [
+            { id: "all", label: `All Originals & Reviews (${articles.length})`, show: true },
+            {
+              id: "matty-review",
+              label: `★ Matty B Reviews (${tierCounts["matty-review"]})`,
+              show: tierCounts["matty-review"] > 0,
+            },
+            {
+              id: "matty-original",
+              label: `✦ Matty B Originals (${tierCounts["matty-original"]})`,
+              show: tierCounts["matty-original"] > 0,
+            },
+            {
+              id: "brandbite-original",
+              label: `BrandBite Desk (${tierCounts["brandbite-original"]})`,
+              show: tierCounts["brandbite-original"] > 0,
+            },
+          ] as const
+        )
+          .filter((p) => p.show)
+          .map((pill) => {
+            const active = tierFilter === pill.id;
+            return (
+              <button
+                key={pill.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setTierFilter(pill.id)}
+                className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                    : "bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {pill.label}
+              </button>
+            );
+          })}
+      </div>
+
       {/* Reddit-style sort + Following filter + Card/Compact view toggle + anonymous voter status bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -464,6 +532,16 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                 {/* Headline + single-line metadata */}
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+                    {(() => {
+                      const tier = getArticleContentTier(art);
+                      return (
+                        <span
+                          className={`px-2 py-0.5 rounded-md font-extrabold whitespace-nowrap ${tier.pillClasses}`}
+                        >
+                          {tier.shortLabel}
+                        </span>
+                      );
+                    })()}
                     {art.review ? (
                       <span
                         className={`px-2 py-0.5 rounded-md font-extrabold whitespace-nowrap inline-flex items-center gap-1 ${verdictBadgeClasses(
@@ -529,6 +607,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
             const count = upvoteCounts[normId] || 0;
             const isUpvoted = userUpvotedIds.has(normId);
             const isBusy = upvotingIds.has(normId);
+            const tier = getArticleContentTier(art);
 
             return (
               <article
@@ -549,7 +628,12 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
 
                 <header className="px-5 pt-4 pb-2">
                   <div className="flex items-center justify-between gap-2 text-xs mb-2.5">
-                    <div className="flex items-center gap-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                      <span
+                        className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] whitespace-nowrap ${tier.pillClasses}`}
+                      >
+                        {tier.shortLabel}
+                      </span>
                       {art.review ? (
                         <span
                           className={`px-2 py-0.5 rounded-md font-extrabold text-[11px] whitespace-nowrap inline-flex items-center gap-1 ${verdictBadgeClasses(

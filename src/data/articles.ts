@@ -1797,7 +1797,7 @@ export const ARTICLES: Article[] = [
     publishedAt: "2026-12-05",
     publishedTimestamp: "2026-12-05T21:05:00Z",
     publishedDateFormatted: "Dec 5, 2026",
-    author: "Matt Briselli",
+    author: "Matty B",
     image: "/images/posts/entenmanns-hot-cocoa-marshmallow-donuts-review-2026.jpg",
     imageAlt:
       "Box of limited-edition Entenmann's 8 Hot Cocoa Marshmallow Donuts held up in front of the supermarket bakery aisle",

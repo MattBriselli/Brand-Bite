@@ -3,15 +3,15 @@ name: Publish BrandBite Originals & Socials
 on:
   schedule:
     # Daily morning post (7 days/week) at 15:15 UTC (10:15 AM EST / 11:15 AM EDT)
-    # Publishes a BrandBite Original to the site FIRST, then links socials back to it
     - cron: "15 15 * * *"
-    # Optional daily afternoon post (7 days/week) at 20:15 UTC (3:15 PM EST / 4:15 PM EDT)
-    # Fires ONLY if there is enough fresh interesting content today & it differs from morning
-    - cron: "15 20 * * *"
+    # Daily afternoon post (7 days/week) at 19:15 UTC (2:15 PM EST / 3:15 PM EDT)
+    - cron: "15 19 * * *"
+    # Daily evening post (7 days/week) at 23:15 UTC (6:15 PM EST / 7:15 PM EDT)
+    - cron: "15 23 * * *"
   workflow_dispatch:
     inputs:
       slot:
-        description: "Posting slot (auto infers morning vs afternoon from Eastern time)"
+        description: "Posting slot (auto infers morning/afternoon/evening from Eastern time)"
         required: false
         default: "auto"
         type: choice
@@ -19,6 +19,7 @@ on:
           - "auto"
           - "morning"
           - "afternoon"
+          - "evening"
       dry_run:
         description: "Preview without writing Original or posting to social channels"
         required: false
@@ -91,7 +92,9 @@ jobs:
           args=()
           if [ -n "$INPUT_SLOT" ]; then
             args+=(--slot "$INPUT_SLOT")
-          elif [ "$EVENT_SCHEDULE" = "15 20 * * *" ]; then
+          elif [ "$EVENT_SCHEDULE" = "15 23 * * *" ]; then
+            args+=(--slot evening)
+          elif [ "$EVENT_SCHEDULE" = "15 19 * * *" ]; then
             args+=(--slot afternoon)
           elif [ "$EVENT_SCHEDULE" = "15 15 * * *" ]; then
             args+=(--slot morning)

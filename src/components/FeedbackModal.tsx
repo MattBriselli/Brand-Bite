@@ -139,7 +139,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                   Feedback sent — thank you!
                 </p>
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Your note went straight to Matt&apos;s inbox. We read every single one.
+                  Your note went straight to Matty B&apos;s inbox. We read every single one.
                 </p>
               </div>
               <button

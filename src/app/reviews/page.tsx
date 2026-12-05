@@ -141,7 +141,7 @@ export default function ReviewsIndexPage() {
           BrandBite Original Reviews &amp; Verdicts
         </CopyableTitle>
         <p className="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-          Unedited photos of what actually comes out of the bag, exact prices paid, and honest 10-point Craveability Verdicts — never AI-fabricated and zero calorie counting.
+          Unedited photos of what actually comes out of the bag, exact prices paid, and honest Craveability Verdicts from Matty B — alongside original roundups and BrandBite Desk dispatches, with zero calorie counting.
         </p>
       </header>
 

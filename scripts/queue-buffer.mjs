@@ -36,7 +36,7 @@ const SITE_URL = "https://eatbrandbite.com";
 const BUFFER_ENDPOINT = "https://api.buffer.com";
 const DEFAULT_IMAGE_URL = "https://eatbrandbite.com/brandbite-avatar.png";
 const MAX_QUEUED_PER_CHANNEL = 8; // Safely under Buffer Free's 10-post-per-channel limit
-const MAX_POSTS_PER_DAY = 2; // Daily morning post + at most 1 conditional afternoon post
+const MAX_POSTS_PER_DAY = 3; // Daily morning, afternoon & evening slots
 const AFTERNOON_FRESH_WINDOW_MS = 24 * 60 * 60 * 1000; // 24h window for same-day momentum check
 
 const VALID_FOOD_CATEGORIES = new Set([
@@ -1192,7 +1192,7 @@ function parseCliArgs(argv) {
       i++;
     } else if (argv[i] === "--slot" && argv[i + 1]) {
       const val = argv[i + 1].toLowerCase();
-      if (val === "morning" || val === "afternoon" || val === "auto") {
+      if (val === "morning" || val === "afternoon" || val === "evening" || val === "auto") {
         opts.slot = val;
       }
       i++;
@@ -1202,11 +1202,13 @@ function parseCliArgs(argv) {
 }
 
 function resolveSlot(requestedSlot, now = new Date()) {
-  if (requestedSlot === "morning" || requestedSlot === "afternoon") {
+  if (requestedSlot === "morning" || requestedSlot === "afternoon" || requestedSlot === "evening") {
     return requestedSlot;
   }
-  // Morning window: before 1:00 PM Eastern; Afternoon window: 1:00 PM Eastern or later
-  return currentEasternHour(now) < 13 ? "morning" : "afternoon";
+  const hr = currentEasternHour(now);
+  if (hr < 13) return "morning";
+  if (hr < 17) return "afternoon";
+  return "evening";
 }
 
 function isRecognizedBrand(item) {

@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import type { Article, PromoCodeEntry } from "@/data/articles";
 import { BRAND_CATALOGS } from "@/data/brand-catalogs";
+import { getArticleContentTier } from "@/lib/content-tier";
 import { buildArticleMetaDescription } from "@/lib/seo";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import { trackReviewRead } from "@/lib/analytics";
@@ -549,7 +550,7 @@ export function ReviewArticleView({
             },
             author: {
               "@type": "Person",
-              name: article.author || "Matt",
+              name: article.author || "Matty B",
             },
             publisher: {
               "@type": "Organization",
@@ -814,9 +815,16 @@ export function ReviewArticleView({
           <header className="space-y-4 border-b border-[var(--border-subtle)] pb-6">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[var(--accent-brand)] px-2.5 py-1 text-white uppercase tracking-wider">
-                  BrandBite Original {article.type}
-                </span>
+                {(() => {
+                  const tier = getArticleContentTier(article);
+                  return (
+                    <span
+                      className={`rounded-md px-2.5 py-1 uppercase tracking-wider ${tier.pillClasses}`}
+                    >
+                      {tier.shortLabel}
+                    </span>
+                  );
+                })()}
                 {article.isCrossover && (
                   <span className="inline-flex items-center gap-1 rounded-md bg-gradient-to-r from-fuchsia-600 to-violet-600 px-2.5 py-1 text-white uppercase tracking-wider">
                     <Sparkles className="w-3 h-3" aria-hidden="true" />

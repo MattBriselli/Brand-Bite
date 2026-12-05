@@ -12,6 +12,7 @@ import {
   Article,
   ArticleType,
 } from "@/data/articles";
+import { getArticleContentTier } from "@/lib/content-tier";
 import type {
   LiveFeedItem,
   LiveFeedPayload,
@@ -867,29 +868,32 @@ export function HomeFeed({
 
   // Merge Editorial (currently empty — Coming Soon) + Live Wire
   const allUnifiedItems: UnifiedCardItem[] = useMemo(() => {
-    const editorialMapped: UnifiedCardItem[] = ARTICLES.map((art) => ({
-      kind: "editorial",
-      id: art.id,
-      title: art.title,
-      href: `/reviews/${art.slug}`,
-      isExternal: false,
-      type: art.type,
-      brand: art.brand,
-      brandSlug: art.brandSlug,
-      category: art.category,
-      publishedAt: art.publishedTimestamp || `${art.publishedAt}T12:00:00.000Z`,
-      publishedFormatted: art.publishedDateFormatted,
-      image: art.image,
-      imageAlt: art.imageAlt,
-      excerpt: art.excerpt,
-      sourceId: "brandbite-editorial",
-      sourceName: "BrandBite Original",
-      sourceBadgeColor: "#181512",
-      isCrossover: art.isCrossover,
-      crossoverBrands: art.crossoverBrands,
-      crossoverBrandSlugs: art.crossoverBrandSlugs,
-      editorialArticle: art,
-    }));
+    const editorialMapped: UnifiedCardItem[] = ARTICLES.map((art) => {
+      const tier = getArticleContentTier(art);
+      return {
+        kind: "editorial",
+        id: art.id,
+        title: art.title,
+        href: `/reviews/${art.slug}`,
+        isExternal: false,
+        type: art.type,
+        brand: art.brand,
+        brandSlug: art.brandSlug,
+        category: art.category,
+        publishedAt: art.publishedTimestamp || `${art.publishedAt}T12:00:00.000Z`,
+        publishedFormatted: art.publishedDateFormatted,
+        image: art.image,
+        imageAlt: art.imageAlt,
+        excerpt: art.excerpt,
+        sourceId: "brandbite-editorial",
+        sourceName: tier.shortLabel,
+        sourceBadgeColor: tier.badgeHex,
+        isCrossover: art.isCrossover,
+        crossoverBrands: art.crossoverBrands,
+        crossoverBrandSlugs: art.crossoverBrandSlugs,
+        editorialArticle: art,
+      };
+    });
 
     const sightingsMapped: UnifiedCardItem[] = communitySightings.map((s) => ({
       kind: "sighting",
@@ -1147,6 +1151,7 @@ export function HomeFeed({
     }
     const art = ARTICLES.find((a) => a.id === cardId);
     if (art) {
+      const modalTier = getArticleContentTier(art);
       openArticleModal(
         {
           kind: "editorial",
@@ -1164,8 +1169,8 @@ export function HomeFeed({
           imageAlt: art.imageAlt,
           excerpt: art.excerpt,
           sourceId: "brandbite-editorial",
-          sourceName: "BrandBite Original",
-          sourceBadgeColor: "#181512",
+          sourceName: modalTier.shortLabel,
+          sourceBadgeColor: modalTier.badgeHex,
           isCrossover: art.isCrossover,
           crossoverBrands: art.crossoverBrands,
           crossoverBrandSlugs: art.crossoverBrandSlugs,
@@ -1446,9 +1451,16 @@ export function HomeFeed({
             return b.publishedAt.localeCompare(a.publishedAt);
           });
 
-    // Bias BrandBite Originals to the top whenever the user searches or filters
+    // Bias Originals to the top in strict editorial hierarchy:
+    // Matty B Review > Matty B Original > BrandBite Original > Aggregated Wire
     if (isSearchOrFiltered) {
-      const originals = sorted.filter((item) => item.kind === "editorial");
+      const originals = sorted
+        .filter((item) => item.kind === "editorial")
+        .sort((a, b) => {
+          const rA = a.editorialArticle ? getArticleContentTier(a.editorialArticle).rank : 2;
+          const rB = b.editorialArticle ? getArticleContentTier(b.editorialArticle).rank : 2;
+          return rB - rA;
+        });
       if (originals.length > 0 && originals.length < sorted.length) {
         const wire = sorted.filter((item) => item.kind !== "editorial");
         return [...originals, ...wire];

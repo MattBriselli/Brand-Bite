@@ -80,7 +80,7 @@ export default function RootLayout({
         <link
           rel="alternate"
           type="text/markdown"
-          title="BrandBite — LLM & AI Agent Feed (llms.txt)"
+          title="BrandBite — Structured Site Directory (llms.txt)"
           href="/llms.txt"
         />
         <link
