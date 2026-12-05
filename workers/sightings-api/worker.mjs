@@ -579,6 +579,553 @@ async function handleAuthSessionRequest(request, env) {
   );
 }
 
+const MAX_FOLLOWED_BRANDS = 50;
+const BRAND_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const STRICT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_CODE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const EMAIL_CODE_RESEND_COOLDOWN_MS = 45 * 1000; // 45s resend cooldown
+const EMAIL_CODE_MAX_ATTEMPTS = 5;
+
+function isEmailCodeDeliveryConfigured(env) {
+  return Boolean(
+    (env?.RESEND_API_KEY || "").trim() ||
+      (env?.EMAIL && String(env?.EMAIL_SENDING_ENABLED || "").toLowerCase() === "true")
+  );
+}
+
+async function hmacSha256Hex(secret, message) {
+  const bytes = await hmacSha256Bytes(secret, message);
+  return Array.from(bytes)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function constantTimeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function generateSixDigitCode() {
+  const arr = new Uint32Array(1);
+  crypto.getRandomValues(arr);
+  return String(arr[0] % 1_000_000).padStart(6, "0");
+}
+
+async function sendLoginCodeEmail(env, toEmail, code) {
+  const fromEmail = (env?.EMAIL_FROM || "").trim() || "login@eatbrandbite.com";
+  const subject = `${code} is your BrandBite sign-in code`;
+  const text = [
+    `Your BrandBite sign-in code is: ${code}`,
+    "",
+    "This code expires in 10 minutes.",
+    "BrandBite never displays or stores your email address — once verified, your account stays 100% pseudonymized.",
+    "",
+    "If you didn't request this code, you can safely ignore this email.",
+  ].join("\n");
+  const html = `
+    <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:480px;margin:0 auto;padding:24px;background:#faf7f2;border-radius:16px;border:1px solid #e5dcd0;color:#181512;">
+      <p style="margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#b91c1c;">BrandBite Sign-In</p>
+      <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:900;">Your 6-digit sign-in code</h1>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.5;color:#575049;">Enter this code on eatbrandbite.com to sync your followed brands, alerts, upvotes, and comments:</p>
+      <div style="background:#ffffff;border:2px solid #d2c5b5;border-radius:12px;padding:18px;text-align:center;font-size:32px;font-weight:900;letter-spacing:0.22em;color:#181512;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${code}</div>
+      <p style="margin:18px 0 0;font-size:12px;line-height:1.5;color:#575049;">Expires in 10 minutes. We discard your email address right after verification — your public profile always stays a fun pseudonym.</p>
+    </div>
+  `.trim();
+
+  const resendKey = (env?.RESEND_API_KEY || "").trim();
+  if (resendKey) {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: `BrandBite <${fromEmail}>`,
+        to: [toEmail],
+        subject,
+        html,
+        text,
+      }),
+    });
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => "");
+      throw new Error(`Resend API error (${res.status}): ${errBody.slice(0, 180)}`);
+    }
+    return true;
+  }
+
+  if (env?.EMAIL && String(env?.EMAIL_SENDING_ENABLED || "").toLowerCase() === "true") {
+    await env.EMAIL.send({
+      from: { email: fromEmail, name: "BrandBite" },
+      to: toEmail,
+      subject,
+      html,
+      text,
+    });
+    return true;
+  }
+
+  return false;
+}
+
+async function handleAuthConfigRequest(request, env) {
+  if (request.method !== "GET") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  return jsonResponse(
+    request,
+    {
+      ok: true,
+      googleEnabled: true,
+      emailCodeEnabled: isEmailCodeDeliveryConfigured(env),
+      maxFollowedBrands: MAX_FOLLOWED_BRANDS,
+    },
+    200,
+    { "Cache-Control": "public, max-age=120" }
+  );
+}
+
+async function handleEmailCodeRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  if (!isEmailCodeDeliveryConfigured(env)) {
+    return jsonResponse(
+      request,
+      {
+        ok: false,
+        code: "EMAIL_NOT_CONFIGURED",
+        error: "Email code sign-in is being activated right now — please use Google Sign-In in Safari or Chrome.",
+      },
+      503,
+      { "Cache-Control": "no-store" }
+    );
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const normalizedEmail = String(body?.email || "").trim().toLowerCase();
+  if (!normalizedEmail || normalizedEmail.length > 254 || !STRICT_EMAIL_RE.test(normalizedEmail)) {
+    return jsonResponse(request, { ok: false, error: "Please enter a valid email address." }, 400);
+  }
+
+  try {
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const secret = getSessionSecret(env);
+    const emailHmac = await hmacSha256Hex(secret, `brandbite:otp-email:v1:${normalizedEmail}`);
+    const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+    const ipHash = await hashIp(ip, `${env?.IP_HASH_SALT || "brandbite"}:otp`);
+
+    // Best-effort cleanup of expired OTP rows
+    await env.DB.prepare(`DELETE FROM email_login_codes WHERE expires_at < ?`).bind(nowIso).run();
+
+    // Per-IP burst limit (max 6 codes per 15 min)
+    const fifteenMinAgo = new Date(nowMs - 15 * 60 * 1000).toISOString();
+    const ipCountRow = await env.DB.prepare(
+      `SELECT COUNT(*) AS cnt FROM email_login_codes WHERE ip_hash = ? AND created_at >= ?`
+    )
+      .bind(ipHash, fifteenMinAgo)
+      .first();
+    if (Number(ipCountRow?.cnt || 0) >= 6) {
+      return jsonResponse(
+        request,
+        { ok: false, error: "Too many sign-in code requests. Please wait a few minutes and try again." },
+        429,
+        { "Cache-Control": "no-store" }
+      );
+    }
+
+    // Per-email resend cooldown (45 seconds)
+    const existing = await env.DB.prepare(
+      `SELECT created_at FROM email_login_codes WHERE email_hmac = ?`
+    )
+      .bind(emailHmac)
+      .first();
+    if (existing?.created_at) {
+      const prevMs = Date.parse(existing.created_at);
+      if (Number.isFinite(prevMs) && nowMs - prevMs < EMAIL_CODE_RESEND_COOLDOWN_MS) {
+        const waitSec = Math.ceil((EMAIL_CODE_RESEND_COOLDOWN_MS - (nowMs - prevMs)) / 1000);
+        return jsonResponse(
+          request,
+          { ok: false, error: `Please wait ${waitSec}s before requesting another code.` },
+          429,
+          { "Cache-Control": "no-store" }
+        );
+      }
+    }
+
+    const code = generateSixDigitCode();
+    const codeHash = await hmacSha256Hex(secret, `brandbite:otp-code:v1:${emailHmac}:${code}`);
+    const expiresAt = new Date(nowMs + EMAIL_CODE_TTL_MS).toISOString();
+
+    await env.DB.prepare(
+      `INSERT INTO email_login_codes (email_hmac, code_hash, ip_hash, expires_at, attempts, created_at)
+       VALUES (?, ?, ?, ?, 0, ?)
+       ON CONFLICT(email_hmac) DO UPDATE SET
+         code_hash = excluded.code_hash,
+         ip_hash = excluded.ip_hash,
+         expires_at = excluded.expires_at,
+         attempts = 0,
+         created_at = excluded.created_at`
+    )
+      .bind(emailHmac, codeHash, ipHash, expiresAt, nowIso)
+      .run();
+
+    await sendLoginCodeEmail(env, normalizedEmail, code);
+
+    return jsonResponse(
+      request,
+      { ok: true, expiresInSeconds: Math.floor(EMAIL_CODE_TTL_MS / 1000) },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  } catch (err) {
+    console.error("email_code_request_error", err instanceof Error ? err.message : String(err));
+    return jsonResponse(
+      request,
+      { ok: false, error: "Could not send sign-in code right now. Please try again or use Google Sign-In." },
+      500,
+      { "Cache-Control": "no-store" }
+    );
+  }
+}
+
+async function handleEmailCodeVerify(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const normalizedEmail = String(body?.email || "").trim().toLowerCase();
+  const code = String(body?.code || "").replace(/\D/g, "").slice(0, 6);
+  if (!STRICT_EMAIL_RE.test(normalizedEmail) || code.length !== 6) {
+    return jsonResponse(request, { ok: false, error: "Please enter the 6-digit code from your email." }, 400);
+  }
+
+  try {
+    const secret = getSessionSecret(env);
+    const emailHmac = await hmacSha256Hex(secret, `brandbite:otp-email:v1:${normalizedEmail}`);
+    const row = await env.DB.prepare(
+      `SELECT code_hash, expires_at, attempts FROM email_login_codes WHERE email_hmac = ?`
+    )
+      .bind(emailHmac)
+      .first();
+
+    if (!row) {
+      return jsonResponse(request, { ok: false, error: "Code expired or not found. Please request a new code." }, 400);
+    }
+
+    const expMs = Date.parse(row.expires_at || "");
+    if (!Number.isFinite(expMs) || expMs < Date.now()) {
+      await env.DB.prepare(`DELETE FROM email_login_codes WHERE email_hmac = ?`).bind(emailHmac).run();
+      return jsonResponse(request, { ok: false, error: "That code has expired. Please request a fresh code." }, 400);
+    }
+
+    if (Number(row.attempts || 0) >= EMAIL_CODE_MAX_ATTEMPTS) {
+      await env.DB.prepare(`DELETE FROM email_login_codes WHERE email_hmac = ?`).bind(emailHmac).run();
+      return jsonResponse(request, { ok: false, error: "Too many incorrect attempts. Please request a new code." }, 429);
+    }
+
+    const expectedHash = await hmacSha256Hex(secret, `brandbite:otp-code:v1:${emailHmac}:${code}`);
+    if (!constantTimeEqual(String(row.code_hash || ""), expectedHash)) {
+      await env.DB.prepare(
+        `UPDATE email_login_codes SET attempts = attempts + 1 WHERE email_hmac = ?`
+      )
+        .bind(emailHmac)
+        .run();
+      return jsonResponse(request, { ok: false, error: "Incorrect code. Please check your email and try again." }, 400);
+    }
+
+    // Valid code! Immediately wipe OTP row and discard raw email after deriving one-way pseudonym.
+    await env.DB.prepare(`DELETE FROM email_login_codes WHERE email_hmac = ?`).bind(emailHmac).run();
+
+    const isAuthor = AUTHOR_EMAILS.has(normalizedEmail);
+    const { pseudoId, handle, avatarSeed } = await derivePseudonym(
+      env,
+      `email:${normalizedEmail}`
+    );
+    const user = { pseudoId, handle, avatarSeed, isAuthor };
+
+    await recordUserActivity(env, user, { isExplicitLogin: true });
+    const { sessionToken, expiresAt } = await mintSessionToken(env, user);
+
+    return jsonResponse(
+      request,
+      {
+        ok: true,
+        sessionToken,
+        expiresAt,
+        profile: {
+          pseudoId: user.pseudoId,
+          handle: user.handle,
+          avatarSeed: user.avatarSeed,
+          isAuthor: user.isAuthor,
+        },
+      },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  } catch (err) {
+    console.error("email_code_verify_error", err instanceof Error ? err.message : String(err));
+    return jsonResponse(request, { ok: false, error: "Verification failed. Please try again." }, 500);
+  }
+}
+
+async function authenticateBearerUser(request, env) {
+  const authHeader = request.headers.get("Authorization") || "";
+  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  if (!token) return null;
+  return verifyGoogleIdToken(token, env);
+}
+
+async function fetchFollowedBrandsForUser(env, pseudoId) {
+  const { results } = await env.DB.prepare(
+    `SELECT brand_slug FROM user_followed_brands WHERE pseudo_id = ? ORDER BY created_at DESC LIMIT ?`
+  )
+    .bind(pseudoId, MAX_FOLLOWED_BRANDS)
+    .all();
+  return (results || [])
+    .map((r) => String(r.brand_slug || "").trim().toLowerCase())
+    .filter((s) => BRAND_SLUG_RE.test(s));
+}
+
+async function handleMePreferencesRequest(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  const user = await authenticateBearerUser(request, env);
+  if (!user) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized." }, 401);
+  }
+
+  if (request.method === "GET") {
+    try {
+      const [followedBrands, prefRow] = await Promise.all([
+        fetchFollowedBrandsForUser(env, user.pseudoId),
+        env.DB.prepare(
+          `SELECT last_alerts_seen_at FROM user_preferences WHERE pseudo_id = ?`
+        )
+          .bind(user.pseudoId)
+          .first(),
+      ]);
+      return jsonResponse(
+        request,
+        {
+          ok: true,
+          followedBrands,
+          lastAlertsSeenAt: prefRow?.last_alerts_seen_at || null,
+          maxFollowedBrands: MAX_FOLLOWED_BRANDS,
+        },
+        200,
+        { "Cache-Control": "no-store" }
+      );
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Failed to load preferences." }, 500);
+    }
+  }
+
+  if (request.method === "DELETE") {
+    try {
+      await env.DB.batch([
+        env.DB.prepare(`DELETE FROM user_followed_brands WHERE pseudo_id = ?`).bind(user.pseudoId),
+        env.DB.prepare(`DELETE FROM user_preferences WHERE pseudo_id = ?`).bind(user.pseudoId),
+      ]);
+      return jsonResponse(
+        request,
+        { ok: true, followedBrands: [], lastAlertsSeenAt: null },
+        200,
+        { "Cache-Control": "no-store" }
+      );
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Failed to clear preferences." }, 500);
+    }
+  }
+
+  return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+}
+
+async function handleMeBrandsRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  const user = await authenticateBearerUser(request, env);
+  if (!user) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized." }, 401);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const action = String(body?.action || "toggle").toLowerCase();
+  const nowIso = new Date().toISOString();
+
+  try {
+    const existingList = await fetchFollowedBrandsForUser(env, user.pseudoId);
+    const existingSet = new Set(existingList);
+
+    if (action === "merge") {
+      const incoming = Array.isArray(body?.brandSlugs) ? body.brandSlugs : [];
+      const toInsert = [];
+      let capped = false;
+      for (const raw of incoming) {
+        const slug = String(raw || "").trim().toLowerCase();
+        if (!BRAND_SLUG_RE.test(slug) || existingSet.has(slug)) continue;
+        if (existingSet.size + toInsert.length >= MAX_FOLLOWED_BRANDS) {
+          capped = true;
+          break;
+        }
+        toInsert.push(slug);
+      }
+      if (toInsert.length > 0) {
+        await env.DB.batch(
+          toInsert.map((slug) =>
+            env.DB.prepare(
+              `INSERT OR IGNORE INTO user_followed_brands (pseudo_id, brand_slug, created_at)
+               VALUES (?, ?, ?)`
+            ).bind(user.pseudoId, slug, nowIso)
+          )
+        );
+      }
+      const updated = await fetchFollowedBrandsForUser(env, user.pseudoId);
+      return jsonResponse(
+        request,
+        { ok: true, followedBrands: updated, capped },
+        200,
+        { "Cache-Control": "no-store" }
+      );
+    }
+
+    const brandSlug = String(body?.brandSlug || "").trim().toLowerCase();
+    if (!BRAND_SLUG_RE.test(brandSlug)) {
+      return jsonResponse(request, { ok: false, error: "Invalid brand slug." }, 400);
+    }
+
+    const currentlyFollowing = existingSet.has(brandSlug);
+    const shouldFollow =
+      action === "follow" ? true : action === "unfollow" ? false : !currentlyFollowing;
+
+    if (shouldFollow && !currentlyFollowing) {
+      if (existingSet.size >= MAX_FOLLOWED_BRANDS) {
+        return jsonResponse(
+          request,
+          {
+            ok: false,
+            capped: true,
+            followedBrands: existingList,
+            error: `You can follow up to ${MAX_FOLLOWED_BRANDS} brands at a time.`,
+          },
+          400,
+          { "Cache-Control": "no-store" }
+        );
+      }
+      await env.DB.prepare(
+        `INSERT OR IGNORE INTO user_followed_brands (pseudo_id, brand_slug, created_at)
+         VALUES (?, ?, ?)`
+      )
+        .bind(user.pseudoId, brandSlug, nowIso)
+        .run();
+    } else if (!shouldFollow && currentlyFollowing) {
+      await env.DB.prepare(
+        `DELETE FROM user_followed_brands WHERE pseudo_id = ? AND brand_slug = ?`
+      )
+        .bind(user.pseudoId, brandSlug)
+        .run();
+    }
+
+    const updated = await fetchFollowedBrandsForUser(env, user.pseudoId);
+    return jsonResponse(
+      request,
+      { ok: true, following: shouldFollow, followedBrands: updated },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Failed to update followed brands." }, 500);
+  }
+}
+
+async function handleMeAlertsSeenRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  const user = await authenticateBearerUser(request, env);
+  if (!user) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized." }, 401);
+  }
+
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    body = {};
+  }
+
+  const nowIso = new Date().toISOString();
+  const parsed = body?.seenAt ? Date.parse(String(body.seenAt)) : NaN;
+  const seenAt = Number.isFinite(parsed) ? new Date(parsed).toISOString() : nowIso;
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO user_preferences (pseudo_id, last_alerts_seen_at, updated_at)
+       VALUES (?, ?, ?)
+       ON CONFLICT(pseudo_id) DO UPDATE SET
+         last_alerts_seen_at = excluded.last_alerts_seen_at,
+         updated_at = excluded.updated_at`
+    )
+      .bind(user.pseudoId, seenAt, nowIso)
+      .run();
+
+    return jsonResponse(
+      request,
+      { ok: true, lastAlertsSeenAt: seenAt },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Failed to update alert watermark." }, 500);
+  }
+}
+
 async function handleCommentCountsRequest(request, env, url) {
   if (request.method !== "GET") {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
@@ -2325,6 +2872,30 @@ export default {
 
     if (url.pathname === "/auth/session") {
       return handleAuthSessionRequest(request, env);
+    }
+
+    if (url.pathname === "/auth/config") {
+      return handleAuthConfigRequest(request, env);
+    }
+
+    if (url.pathname === "/auth/email/request") {
+      return handleEmailCodeRequest(request, env);
+    }
+
+    if (url.pathname === "/auth/email/verify") {
+      return handleEmailCodeVerify(request, env);
+    }
+
+    if (url.pathname === "/me/preferences") {
+      return handleMePreferencesRequest(request, env);
+    }
+
+    if (url.pathname === "/me/brands") {
+      return handleMeBrandsRequest(request, env);
+    }
+
+    if (url.pathname === "/me/alerts-seen") {
+      return handleMeAlertsSeenRequest(request, env);
     }
 
     if (url.pathname === "/telemetry/pageview") {

@@ -4,9 +4,14 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Check,
+  Copy,
+  ExternalLink,
   EyeOff,
+  KeyRound,
   Loader2,
   Lock,
+  Mail,
   RefreshCw,
   ShieldCheck,
   Sparkles,
@@ -14,9 +19,13 @@ import {
 } from "lucide-react";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import {
+  detectInAppBrowser,
+  fetchAuthConfig,
   launchGoogleOAuthPopup,
   loadGoogleOAuthScript,
   registerAuthInterstitialHandler,
+  requestEmailLoginCode,
+  verifyEmailLoginCode,
   type SignInOptions,
   type SignInResult,
 } from "@/lib/google-auth";
@@ -61,25 +70,47 @@ export function PseudonymAuthModalHost() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [launching, setLaunching] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [inAppBrowser, setInAppBrowser] = useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  // 6-Digit Email Code sign-in state
+  const [emailCodeEnabled, setEmailCodeEnabled] = useState(false);
+  const [emailFlowOpen, setEmailFlowOpen] = useState(false);
+  const [emailStep, setEmailStep] = useState<"email" | "code">("email");
+  const [emailInput, setEmailInput] = useState("");
+  const [codeInput, setCodeInput] = useState("");
+  const [emailBusy, setEmailBusy] = useState(false);
+  const [emailInfo, setEmailInfo] = useState<string | null>(null);
 
   useEffect(() => {
     return registerAuthInterstitialHandler((options) => {
       return new Promise<SignInResult>((resolve) => {
         setErrorMsg(null);
         setLaunching(false);
+        setCopiedLink(false);
+        setEmailStep("email");
+        setCodeInput("");
+        setEmailInfo(null);
+        setEmailBusy(false);
+        const detectedApp = detectInAppBrowser();
+        setInAppBrowser(detectedApp);
+        setEmailFlowOpen(Boolean(detectedApp));
         setPending({ options, resolve });
       });
     });
   }, []);
 
-  // Preload Google Identity Services as soon as the interstitial opens so clicking
-  // "Continue with Google" triggers requestAccessToken() synchronously in the click gesture.
+  // Preload Google Identity Services + check whether Email Code delivery is active on the Worker
   useEffect(() => {
     if (!pending) return;
     void loadGoogleOAuthScript();
+    let active = true;
+    void fetchAuthConfig().then((cfg) => {
+      if (active) setEmailCodeEnabled(cfg.emailCodeEnabled);
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !launching) {
+      if (e.key === "Escape" && !launching && !emailBusy) {
         pending.resolve({ ok: false, error: "Sign-in cancelled.", cancelled: true });
         setPending(null);
       }
@@ -88,25 +119,36 @@ export function PseudonymAuthModalHost() {
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      active = false;
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [pending, launching]);
+  }, [pending, launching, emailBusy]);
 
   if (!pending) return null;
 
   const personas = SAMPLE_PERSONA_SETS[setIdx % SAMPLE_PERSONA_SETS.length];
   const featured = personas[selectedIdx % personas.length];
-  const actionLabel = pending.options.actionLabel || "upvote posts & join in";
+  const actionLabel = pending.options.actionLabel || "follow brands, get alerts & join in";
 
   const handleCancel = () => {
-    if (launching) return;
+    if (launching || emailBusy) return;
     pending.resolve({ ok: false, error: "Sign-in cancelled.", cancelled: true });
     setPending(null);
   };
 
+  const handleCopyCurrentUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      // Fallback ignored
+    }
+  };
+
   const handleContinueWithGoogle = () => {
-    if (launching) return;
+    if (launching || emailBusy) return;
     setLaunching(true);
     setErrorMsg(null);
 
@@ -121,6 +163,54 @@ export function PseudonymAuthModalHost() {
         setErrorMsg(result.error || "Sign-in could not be completed. Please try again.");
       }
     });
+  };
+
+  const handleRequestEmailCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (emailBusy) return;
+    const trimmed = emailInput.trim().toLowerCase();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
+    setEmailBusy(true);
+    setErrorMsg(null);
+    setEmailInfo(null);
+    try {
+      const res = await requestEmailLoginCode(trimmed);
+      if (!res.ok) {
+        setErrorMsg(res.error || "Could not send sign-in code right now.");
+        return;
+      }
+      setEmailStep("code");
+      setCodeInput("");
+      setEmailInfo(`We sent a 6-digit code to ${trimmed}. Check your inbox (and spam folder).`);
+    } finally {
+      setEmailBusy(false);
+    }
+  };
+
+  const handleVerifyEmailCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (emailBusy) return;
+    const digits = codeInput.replace(/\D/g, "").slice(0, 6);
+    if (digits.length !== 6) {
+      setErrorMsg("Enter all 6 digits from your email.");
+      return;
+    }
+    setEmailBusy(true);
+    setErrorMsg(null);
+    try {
+      const result = await verifyEmailLoginCode(emailInput.trim().toLowerCase(), digits);
+      if (result.ok) {
+        pending.resolve(result);
+        setPending(null);
+      } else {
+        setErrorMsg(result.error || "Incorrect or expired code. Please try again.");
+      }
+    } finally {
+      setEmailBusy(false);
+    }
   };
 
   const handleShuffleExamples = () => {
@@ -153,7 +243,7 @@ export function PseudonymAuthModalHost() {
             <button
               type="button"
               onClick={handleCancel}
-              disabled={launching}
+              disabled={launching || emailBusy}
               aria-label="Close sign-in privacy notice"
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer disabled:opacity-50"
             >
@@ -166,15 +256,15 @@ export function PseudonymAuthModalHost() {
               id="pseudonym-auth-title"
               className="text-lg sm:text-xl font-black tracking-tight text-[var(--text-primary)] leading-snug"
             >
-              You stay totally anonymous when you {actionLabel}
+              Stay anonymous while you {actionLabel}
             </h2>
             <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] leading-relaxed">
-              Google only confirms you&apos;re human — we assign you a random foodie handle &amp; illustrated avatar instead.
+              Follow favorite brands, sync across devices, and get drop alerts under a random foodie handle — never your real name or email.
             </p>
           </div>
 
           {/* Balanced Account Visual Showcase */}
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-3">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] inline-flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
@@ -190,7 +280,6 @@ export function PseudonymAuthModalHost() {
               </button>
             </div>
 
-            {/* Evenly distributed 5-avatar strip */}
             <div className="grid grid-cols-5 gap-2 justify-items-center">
               {personas.map((persona, idx) => {
                 const isActive = idx === selectedIdx;
@@ -209,26 +298,25 @@ export function PseudonymAuthModalHost() {
                     <PseudonymAvatar
                       seed={persona.seed}
                       name={persona.handle}
-                      size={44}
+                      size={40}
                     />
                   </button>
                 );
               })}
             </div>
 
-            {/* Selected persona bar */}
-            <div className="rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
+            <div className="rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] px-3 py-1.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <PseudonymAvatar
                   seed={featured.seed}
                   name={featured.handle}
-                  size={32}
+                  size={28}
                 />
                 <div className="min-w-0">
-                  <div className="text-sm font-black text-[var(--text-primary)] truncate leading-tight">
+                  <div className="text-xs sm:text-sm font-black text-[var(--text-primary)] truncate leading-tight">
                     {featured.handle}
                   </div>
-                  <div className="text-[11px] text-[var(--text-secondary)] truncate">
+                  <div className="text-[10px] text-[var(--text-secondary)] truncate">
                     Real name &amp; email never shown
                   </div>
                 </div>
@@ -241,25 +329,57 @@ export function PseudonymAuthModalHost() {
           </div>
         </div>
 
-        {/* Concise Privacy Promises + CTA (scrollable only on tiny phones) */}
-        <div className="px-5 py-4 space-y-4 overflow-y-auto">
-          <ul className="space-y-2.5 text-xs sm:text-[13px]">
-            <li className="flex items-start gap-2.5">
+        {/* Body & Sign-In Actions */}
+        <div className="px-5 py-4 space-y-3.5 overflow-y-auto">
+          {/* In-App Browser Banner (Instagram, Threads, TikTok, Facebook block Google OAuth popups) */}
+          {inAppBrowser && (
+            <div className="rounded-2xl border border-amber-500/45 bg-amber-500/10 p-3.5 space-y-2">
+              <div className="flex items-start gap-2">
+                <ExternalLink
+                  className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div className="space-y-1 text-xs leading-snug">
+                  <p className="font-extrabold text-amber-900 dark:text-amber-200">
+                    Viewing inside {inAppBrowser}? Open in Safari or Chrome for Google Sign-In
+                  </p>
+                  <p className="text-amber-800/90 dark:text-amber-300/90">
+                    Tap the <strong>•••</strong> or share menu in {inAppBrowser} and choose{" "}
+                    <strong>Open in Safari / Chrome</strong>
+                    {emailCodeEnabled
+                      ? " — or use the 6-digit email code below right here!"
+                      : " (your followed brands are already saved on this device)."}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyCurrentUrl}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-600/35 bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-extrabold text-[var(--text-primary)] hover:border-[var(--accent-brand)] transition-colors cursor-pointer"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                    Link copied! Paste in Safari or Chrome
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+                    Copy page link to open in Safari / Chrome
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+
+          <ul className="space-y-2 text-xs">
+            <li className="flex items-start gap-2">
               <EyeOff
-                className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5"
+                className="w-3.5 h-3.5 text-[var(--accent-brand)] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <p className="text-[var(--text-secondary)] leading-snug">
-                <strong className="text-[var(--text-primary)]">Email-only check:</strong> We never ask for your real name or Google photo, and we never store or display your email.
-              </p>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Lock
-                className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <p className="text-[var(--text-secondary)] leading-snug">
-                <strong className="text-[var(--text-primary)]">True pseudonymization:</strong> Your sign-in is immediately converted via a one-way cryptographic hash into a private random persona that can&apos;t be traced back.
+                <strong className="text-[var(--text-primary)]">Zero-PII sign-in:</strong> We never ask for your real name or photo, and we discard your email immediately after deriving your private random handle.
               </p>
             </li>
           </ul>
@@ -270,11 +390,18 @@ export function PseudonymAuthModalHost() {
             </div>
           )}
 
+          {emailInfo && (
+            <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+              {emailInfo}
+            </div>
+          )}
+
           <div className="space-y-2.5">
+            {/* Primary Google Sign-In */}
             <button
               type="button"
               onClick={handleContinueWithGoogle}
-              disabled={launching}
+              disabled={launching || emailBusy}
               className="w-full inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-5 py-3 text-sm font-extrabold text-white shadow-xs transition-colors cursor-pointer disabled:opacity-65"
             >
               {launching ? (
@@ -310,11 +437,131 @@ export function PseudonymAuthModalHost() {
               )}
             </button>
 
-            <div className="flex items-center justify-between gap-3 pt-0.5">
+            {/* 6-Digit Email Code Sign-In (auto-enabled as soon as transactional email delivery is active) */}
+            {emailCodeEnabled && (
+              <div className="pt-1">
+                {!emailFlowOpen ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEmailFlowOpen(true);
+                      setErrorMsg(null);
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
+                    <span>Or sign in with a 6-digit email code</span>
+                  </button>
+                ) : emailStep === "email" ? (
+                  <form
+                    onSubmit={handleRequestEmailCode}
+                    className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-3.5 space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="brandbite-otp-email"
+                        className="text-xs font-extrabold text-[var(--text-primary)] inline-flex items-center gap-1.5"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+                        Sign in with 6-digit email code
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setEmailFlowOpen(false)}
+                        className="text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                      >
+                        Hide
+                      </button>
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        id="brandbite-otp-email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        value={emailInput}
+                        onChange={(e) => setEmailInput(e.target.value)}
+                        placeholder="you@example.com"
+                        className="theme-input flex-1 min-w-0 rounded-xl border px-3 py-2 text-sm font-medium focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        disabled={emailBusy}
+                        className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] px-3.5 py-2 text-xs font-extrabold hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-60"
+                      >
+                        {emailBusy ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          "Send Code"
+                        )}
+                      </button>
+                    </div>
+                    <p className="text-[11px] text-[var(--text-secondary)]">
+                      Works inside Instagram, Threads, Safari &amp; any inbox — we discard your email immediately after verifying.
+                    </p>
+                  </form>
+                ) : (
+                  <form
+                    onSubmit={handleVerifyEmailCode}
+                    className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-3.5 space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="brandbite-otp-code"
+                        className="text-xs font-extrabold text-[var(--text-primary)] inline-flex items-center gap-1.5"
+                      >
+                        <KeyRound className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+                        Enter 6-digit code
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmailStep("email");
+                          setErrorMsg(null);
+                          setEmailInfo(null);
+                        }}
+                        className="text-[11px] font-bold text-[var(--accent-brand)] hover:underline cursor-pointer"
+                      >
+                        Change email
+                      </button>
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        id="brandbite-otp-code"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={6}
+                        required
+                        value={codeInput}
+                        onChange={(e) =>
+                          setCodeInput(e.target.value.replace(/\D/g, "").slice(0, 6))
+                        }
+                        placeholder="123456"
+                        className="theme-input flex-1 min-w-0 rounded-xl border px-3 py-2 text-center font-mono text-base font-black tracking-[0.3em] focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        disabled={emailBusy || codeInput.length !== 6}
+                        className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] text-white px-4 py-2 text-xs font-extrabold hover:bg-[var(--accent-brand-hover)] transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        {emailBusy ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          "Verify"
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between gap-3 pt-1">
               <button
                 type="button"
                 onClick={handleCancel}
-                disabled={launching}
+                disabled={launching || emailBusy}
                 className="text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer disabled:opacity-50"
               >
                 Not now

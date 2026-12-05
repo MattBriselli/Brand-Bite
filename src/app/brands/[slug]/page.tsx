@@ -16,6 +16,7 @@ import {
 } from "@/components/BrandDealsBanner";
 import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
+import { FollowBrandButton } from "@/components/FollowBrandButton";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import {
   ArrowLeft,
@@ -334,14 +335,21 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
             {brand.signatureItem}
           </div>
 
-          <Link
-            href={`/?brand=${brand.slug}#feed`}
-            rel="nofollow"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] px-4 py-2 text-xs font-bold text-[var(--pill-active-text)] hover:opacity-90 transition-opacity"
-          >
-            Filter {brand.name} in Full Live Wire
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <FollowBrandButton
+              brandSlug={brand.slug}
+              brandName={brand.name}
+              size="md"
+            />
+            <Link
+              href={`/?brand=${brand.slug}#feed`}
+              rel="nofollow"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] px-4 py-2 text-xs font-bold text-[var(--pill-active-text)] hover:opacity-90 transition-opacity"
+            >
+              Filter {brand.name} in Full Live Wire
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </header>
 

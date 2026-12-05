@@ -1,16 +1,69 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Tag, BookOpen, Radio, Mail, Menu, X, Flame, BarChart3 } from "lucide-react";
+import {
+  Sparkles,
+  Tag,
+  BookOpen,
+  Radio,
+  Mail,
+  Menu,
+  X,
+  Flame,
+  BarChart3,
+  Bell,
+  Star,
+  User,
+} from "lucide-react";
 import { BrandBiteMark } from "@/components/BrandBiteMark";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { PseudonymAvatar } from "@/components/PseudonymAvatar";
+import { MyBrandBiteDrawer } from "@/components/MyBrandBiteDrawer";
 import { ARTICLES } from "@/data/articles";
+import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
+import {
+  AUTH_CHANGED_EVENT,
+  readGoogleSession,
+  signInWithGoogleEmailOnly,
+  type GoogleUserSession,
+} from "@/lib/google-auth";
+import {
+  computeFollowedAlerts,
+  OPEN_ACCOUNT_DRAWER_EVENT,
+  usePersonalization,
+} from "@/lib/personalization";
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [user, setUser] = useState<GoogleUserSession | null>(null);
+  const [authHydrated, setAuthHydrated] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTab, setDrawerTab] = useState<"alerts" | "brands">("alerts");
+  const { followedBrands, lastAlertsSeenAt } = usePersonalization();
+
+  // Hydrate auth state & listen for sign-in / sign-out across components and tabs
+  useEffect(() => {
+    setUser(readGoogleSession());
+    setAuthHydrated(true);
+    const onAuthChanged = (e: Event) => {
+      const custom = e as CustomEvent<GoogleUserSession | null>;
+      setUser(custom.detail ?? readGoogleSession());
+    };
+    const onOpenDrawer = (e: Event) => {
+      const detail = (e as CustomEvent<{ tab?: "alerts" | "brands" }>).detail;
+      setDrawerTab(detail?.tab === "brands" ? "brands" : "alerts");
+      setDrawerOpen(true);
+    };
+    window.addEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
+    window.addEventListener(OPEN_ACCOUNT_DRAWER_EVENT, onOpenDrawer);
+    return () => {
+      window.removeEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
+      window.removeEventListener(OPEN_ACCOUNT_DRAWER_EVENT, onOpenDrawer);
+    };
+  }, []);
 
   // Always collapse the expanded navigation drawer on route change or Escape
   useEffect(() => {
@@ -25,6 +78,17 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileMenuOpen]);
+
+  const unreadAlertsCount = useMemo(() => {
+    if (!authHydrated || followedBrands.length === 0) return 0;
+    const alerts = computeFollowedAlerts(
+      INITIAL_LIVE_FEED.items || [],
+      ARTICLES,
+      followedBrands,
+      lastAlertsSeenAt
+    );
+    return alerts.filter((a) => a.isUnread).length;
+  }, [authHydrated, followedBrands, lastAlertsSeenAt]);
 
   const isLiveActive = pathname === "/live" || pathname.startsWith("/live/");
   const isSpecialsActive = pathname === "/specials" || pathname.startsWith("/specials/");
@@ -59,211 +123,312 @@ export function SiteHeader() {
     }
   };
 
+  const handleAccountClick = () => {
+    setMobileMenuOpen(false);
+    if (user || followedBrands.length > 0) {
+      setDrawerTab(unreadAlertsCount > 0 ? "alerts" : "brands");
+      setDrawerOpen(true);
+    } else {
+      void signInWithGoogleEmailOnly({
+        actionLabel: "follow brands & get drop alerts",
+      });
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-header)] shadow-2xs">
-      {/* Festive Christmas ribbon along the top edge */}
-      <div className="holiday-ribbon" aria-hidden="true" />
+    <>
+      <header className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-header)] shadow-2xs">
+        {/* Festive Christmas ribbon along the top edge */}
+        <div className="holiday-ribbon" aria-hidden="true" />
 
-      {/* Single clean masthead bar on both mobile and desktop */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="group flex items-center gap-2.5 focus:outline-none"
-          >
-            <BrandBiteMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 drop-shadow-xs group-hover:scale-105 transition-transform" />
-            <span className="text-xl sm:text-2xl font-black tracking-tight leading-none text-[var(--text-primary)] whitespace-nowrap">
-              BRAND<span className="text-[var(--accent-brand)]">BITE</span>
-            </span>
-          </Link>
-          <Link
-            href="/live"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Go to Live Feed"
-            className="inline-flex items-center gap-1 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap transition-colors"
-          >
-            🎄 Live
-          </Link>
-        </div>
-
-        {/* Desktop inline nav — strictly single-line with active route state */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
-          <Link
-            href="/live"
-            aria-current={isLiveActive ? "page" : undefined}
-            className={navLinkClass(isLiveActive)}
-          >
-            <Radio
-              className={`w-3.5 h-3.5 shrink-0 ${isLiveActive ? "text-white" : "text-emerald-600"}`}
-              aria-hidden="true"
-            />
-            Live Feed
-          </Link>
-          <Link
-            href="/specials"
-            aria-current={isSpecialsActive ? "page" : undefined}
-            className={navLinkClass(isSpecialsActive)}
-          >
-            <Flame
-              className={`w-3.5 h-3.5 shrink-0 ${isSpecialsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
-              aria-hidden="true"
-            />
-            Specials
-          </Link>
-          <Link
-            href="/?type=Deal#feed"
-            onClick={(e) => handleFeedFilterNav(e, "Deal")}
-            className={navLinkClass(false)}
-          >
-            <Tag className="w-3.5 h-3.5 text-[#f59e0b] shrink-0" aria-hidden="true" />
-            Deals
-          </Link>
-          <Link
-            href="/reviews"
-            aria-current={isOriginalsActive ? "page" : undefined}
-            className={navLinkClass(isOriginalsActive)}
-          >
-            <Sparkles
-              className={`w-3.5 h-3.5 shrink-0 ${isOriginalsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
-              aria-hidden="true"
-            />
-            Originals
-            {ARTICLES.length > 0 && (
-              <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
-                  isOriginalsActive
-                    ? "bg-white/25 text-white"
-                    : "bg-[var(--accent-brand)] text-white"
-                }`}
-              >
-                {ARTICLES.length}
+        {/* Single clean masthead bar on both mobile and desktop */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="group flex items-center gap-2 focus:outline-none"
+            >
+              <BrandBiteMark className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 drop-shadow-xs group-hover:scale-105 transition-transform" />
+              <span className="text-lg sm:text-2xl font-black tracking-tight leading-none text-[var(--text-primary)] whitespace-nowrap">
+                BRAND<span className="text-[var(--accent-brand)]">BITE</span>
               </span>
-            )}
-          </Link>
-          <Link
-            href="/brands"
-            aria-current={isBrandsActive ? "page" : undefined}
-            className={navLinkClass(isBrandsActive)}
-          >
-            <BookOpen
-              className={`w-3.5 h-3.5 shrink-0 ${isBrandsActive ? "text-white" : "text-[var(--text-secondary)]"}`}
-              aria-hidden="true"
-            />
-            Brands
-          </Link>
-          <Link
-            href="/polls"
-            aria-current={isPollsActive ? "page" : undefined}
-            className={navLinkClass(isPollsActive)}
-          >
-            <BarChart3
-              className={`w-3.5 h-3.5 shrink-0 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
-              aria-hidden="true"
-            />
-            Polls
-          </Link>
-          <a
-            href="#weekly-bite"
-            className="px-2 xl:px-2.5 py-1.5 rounded-lg text-sm font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
-          >
-            <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            Newsletter
-          </a>
-        </nav>
+            </Link>
+            <Link
+              href="/live"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Go to Live Feed"
+              className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap transition-colors"
+            >
+              🎄 Live
+            </Link>
+          </div>
 
-        {/* Right utility controls (single row on mobile + desktop) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <ThemeToggle />
-          <button
-            type="button"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <Menu className="w-4 h-4" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Collapsible compact mobile menu drawer */}
-      {mobileMenuOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
-          className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5"
-        >
-          <div className="grid grid-cols-2 gap-1.5 text-sm font-semibold">
+          {/* Desktop inline nav — strictly single-line with active route state */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 shrink-0">
             <Link
               href="/live"
               aria-current={isLiveActive ? "page" : undefined}
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileLinkClass(isLiveActive)}
+              className={navLinkClass(isLiveActive)}
             >
-              <Radio className={`w-4 h-4 ${isLiveActive ? "text-white" : "text-emerald-600"}`} aria-hidden="true" />
+              <Radio
+                className={`w-3.5 h-3.5 shrink-0 ${isLiveActive ? "text-white" : "text-emerald-600"}`}
+                aria-hidden="true"
+              />
               Live Feed
-            </Link>
-            <Link
-              href="/?type=Deal#feed"
-              onClick={(e) => handleFeedFilterNav(e, "Deal")}
-              className={mobileLinkClass(false)}
-            >
-              <Tag className="w-4 h-4 text-[#f59e0b]" aria-hidden="true" />
-              Deals &amp; Codes
-            </Link>
-            <Link
-              href="/reviews"
-              aria-current={isOriginalsActive ? "page" : undefined}
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileLinkClass(isOriginalsActive)}
-            >
-              <Sparkles className={`w-4 h-4 ${isOriginalsActive ? "text-white" : "text-[var(--accent-brand)]"}`} aria-hidden="true" />
-              Originals {ARTICLES.length > 0 ? `(${ARTICLES.length})` : ""}
-            </Link>
-            <Link
-              href="/brands"
-              aria-current={isBrandsActive ? "page" : undefined}
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileLinkClass(isBrandsActive)}
-            >
-              <BookOpen className={`w-4 h-4 ${isBrandsActive ? "text-white" : "text-[var(--text-secondary)]"}`} aria-hidden="true" />
-              Brands A–Z Directory
             </Link>
             <Link
               href="/specials"
               aria-current={isSpecialsActive ? "page" : undefined}
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileLinkClass(isSpecialsActive)}
+              className={navLinkClass(isSpecialsActive)}
             >
-              <Flame className={`w-4 h-4 ${isSpecialsActive ? "text-white" : "text-[#f59e0b]"}`} aria-hidden="true" />
-              Specials On Now
+              <Flame
+                className={`w-3.5 h-3.5 shrink-0 ${isSpecialsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                aria-hidden="true"
+              />
+              Specials
+            </Link>
+            <Link
+              href="/?type=Deal#feed"
+              onClick={(e) => handleFeedFilterNav(e, "Deal")}
+              className={navLinkClass(false)}
+            >
+              <Tag className="w-3.5 h-3.5 text-[#f59e0b] shrink-0" aria-hidden="true" />
+              Deals
+            </Link>
+            <Link
+              href="/reviews"
+              aria-current={isOriginalsActive ? "page" : undefined}
+              className={navLinkClass(isOriginalsActive)}
+            >
+              <Sparkles
+                className={`w-3.5 h-3.5 shrink-0 ${isOriginalsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                aria-hidden="true"
+              />
+              Originals
+              {ARTICLES.length > 0 && (
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
+                    isOriginalsActive
+                      ? "bg-white/25 text-white"
+                      : "bg-[var(--accent-brand)] text-white"
+                  }`}
+                >
+                  {ARTICLES.length}
+                </span>
+              )}
+            </Link>
+            <Link
+              href="/brands"
+              aria-current={isBrandsActive ? "page" : undefined}
+              className={navLinkClass(isBrandsActive)}
+            >
+              <BookOpen
+                className={`w-3.5 h-3.5 shrink-0 ${isBrandsActive ? "text-white" : "text-[var(--text-secondary)]"}`}
+                aria-hidden="true"
+              />
+              Brands
             </Link>
             <Link
               href="/polls"
               aria-current={isPollsActive ? "page" : undefined}
-              onClick={() => setMobileMenuOpen(false)}
-              className={mobileLinkClass(isPollsActive)}
+              className={navLinkClass(isPollsActive)}
             >
-              <BarChart3 className={`w-4 h-4 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`} aria-hidden="true" />
-              Weekly Poll
+              <BarChart3
+                className={`w-3.5 h-3.5 shrink-0 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                aria-hidden="true"
+              />
+              Polls
             </Link>
             <a
               href="#weekly-bite"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-lg font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5"
+              className="hidden xl:inline-flex px-2 py-1.5 rounded-lg text-sm font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
             >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              The Weekly Bite
+              <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              Newsletter
             </a>
+          </nav>
+
+          {/* Right utility controls: Compact Account / Alerts pill + ThemeToggle + Mobile menu */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleAccountClick}
+              aria-label={
+                user
+                  ? `Open My BrandBite (${user.handle})${unreadAlertsCount > 0 ? `, ${unreadAlertsCount} unread drop alerts` : ""}`
+                  : followedBrands.length > 0
+                  ? `Open My BrandBite (${followedBrands.length} followed brands)`
+                  : "Sign in to follow brands and get drop alerts"
+              }
+              className={`relative inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+                user
+                  ? "border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
+                  : followedBrands.length > 0
+                  ? "border-[var(--accent-brand)]/50 bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
+                  : "border-[var(--accent-brand)] bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] text-white shadow-2xs"
+              }`}
+            >
+              {!authHydrated ? (
+                <>
+                  <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Sign In</span>
+                </>
+              ) : user ? (
+                <>
+                  <PseudonymAvatar
+                    seed={user.avatarSeed}
+                    name={user.handle}
+                    size={22}
+                  />
+                  <Bell
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      unreadAlertsCount > 0
+                        ? "text-[var(--accent-brand)]"
+                        : "text-[var(--text-secondary)]"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {unreadAlertsCount > 0 && (
+                    <span className="inline-flex items-center justify-center min-w-[16px] h-4 rounded-full bg-[var(--accent-brand)] px-1 text-[10px] font-black leading-none text-white">
+                      {unreadAlertsCount > 9 ? "9+" : unreadAlertsCount}
+                    </span>
+                  )}
+                </>
+              ) : followedBrands.length > 0 ? (
+                <>
+                  <Star
+                    className="w-3.5 h-3.5 text-[var(--accent-brand)] fill-current shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="hidden sm:inline">Saved</span>
+                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--accent-brand)] px-1 text-[10px] font-black leading-none text-white">
+                    {unreadAlertsCount > 0
+                      ? unreadAlertsCount > 9
+                        ? "9+"
+                        : unreadAlertsCount
+                      : followedBrands.length}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Sign In</span>
+                </>
+              )}
+            </button>
+
+            <ThemeToggle />
+
+            <button
+              type="button"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Menu className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
-        </nav>
-      )}
-    </header>
+        </div>
+
+        {/* Collapsible compact mobile menu drawer */}
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-nav-drawer"
+            aria-label="Mobile navigation"
+            className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5"
+          >
+            <div className="grid grid-cols-2 gap-1.5 text-sm font-semibold">
+              <Link
+                href="/live"
+                aria-current={isLiveActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isLiveActive)}
+              >
+                <Radio className={`w-4 h-4 ${isLiveActive ? "text-white" : "text-emerald-600"}`} aria-hidden="true" />
+                Live Feed
+              </Link>
+              <Link
+                href="/?type=Deal#feed"
+                onClick={(e) => handleFeedFilterNav(e, "Deal")}
+                className={mobileLinkClass(false)}
+              >
+                <Tag className="w-4 h-4 text-[#f59e0b]" aria-hidden="true" />
+                Deals &amp; Codes
+              </Link>
+              <Link
+                href="/reviews"
+                aria-current={isOriginalsActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isOriginalsActive)}
+              >
+                <Sparkles className={`w-4 h-4 ${isOriginalsActive ? "text-white" : "text-[var(--accent-brand)]"}`} aria-hidden="true" />
+                Originals {ARTICLES.length > 0 ? `(${ARTICLES.length})` : ""}
+              </Link>
+              <Link
+                href="/brands"
+                aria-current={isBrandsActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isBrandsActive)}
+              >
+                <BookOpen className={`w-4 h-4 ${isBrandsActive ? "text-white" : "text-[var(--text-secondary)]"}`} aria-hidden="true" />
+                Brands A–Z Directory
+              </Link>
+              <Link
+                href="/specials"
+                aria-current={isSpecialsActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isSpecialsActive)}
+              >
+                <Flame className={`w-4 h-4 ${isSpecialsActive ? "text-white" : "text-[#f59e0b]"}`} aria-hidden="true" />
+                Specials On Now
+              </Link>
+              <Link
+                href="/polls"
+                aria-current={isPollsActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isPollsActive)}
+              >
+                <BarChart3 className={`w-4 h-4 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`} aria-hidden="true" />
+                Weekly Poll
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setDrawerTab("alerts");
+                  setDrawerOpen(true);
+                }}
+                className="px-3 py-2 rounded-lg font-bold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5 text-left cursor-pointer"
+              >
+                <Bell className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
+                My Brands &amp; Alerts
+              </button>
+              <a
+                href="#weekly-bite"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-lg font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                The Weekly Bite
+              </a>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      <MyBrandBiteDrawer
+        open={drawerOpen}
+        initialTab={drawerTab}
+        user={user}
+        onClose={() => setDrawerOpen(false)}
+      />
+    </>
   );
 }

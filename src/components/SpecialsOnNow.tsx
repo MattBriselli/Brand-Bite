@@ -21,6 +21,7 @@ import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CopyableTitle } from "@/components/CopyableTitle";
+import { usePersonalization } from "@/lib/personalization";
 import { fetchCommentCounts } from "@/lib/upvotes";
 import { useCardSwipe } from "@/lib/useCardSwipe";
 import {
@@ -112,11 +113,22 @@ export function SpecialsOnNow({
     return map;
   }, [latestByBrand]);
 
+  const { followedBrands } = usePersonalization();
+  const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+
   const visibleSpecials = useMemo(() => {
-    const base = compact ? activeSpecials.slice(0, 4) : activeSpecials;
+    const ordered =
+      followedSet.size > 0
+        ? [...activeSpecials].sort((a, b) => {
+            const aFol = followedSet.has(a.brandSlug.toLowerCase()) ? 1 : 0;
+            const bFol = followedSet.has(b.brandSlug.toLowerCase()) ? 1 : 0;
+            return bFol - aFol;
+          })
+        : activeSpecials;
+    const base = compact ? ordered.slice(0, 4) : ordered;
     if (compact || cadenceFilter === "All") return base;
     return base.filter((s) => s.cadence === cadenceFilter);
-  }, [compact, cadenceFilter, activeSpecials]);
+  }, [compact, cadenceFilter, activeSpecials, followedSet]);
 
   const activeModalIdx = renderedModalSpecial
     ? visibleSpecials.findIndex((s) => s.id === renderedModalSpecial.id)
@@ -496,6 +508,11 @@ export function SpecialsOnNow({
                     >
                       {special.brand}
                     </span>
+                    {followedSet.has(special.brandSlug.toLowerCase()) && (
+                      <span className="rounded-md bg-[var(--accent-brand)]/12 px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--accent-brand)] whitespace-nowrap">
+                        ★ Following
+                      </span>
+                    )}
                   </Link>
                   <span className="text-[var(--text-secondary)] leading-tight">{special.windowLabel}</span>
                 </div>

@@ -323,3 +323,119 @@ export async function signInWithGoogleEmailOnly(
   }
   return launchGoogleOAuthPopup();
 }
+
+/**
+ * Detects embedded social in-app WebViews (Instagram, Threads, Facebook, TikTok, etc.)
+ * where Google OAuth blocks popups (`disallowed_useragent`). Returns the host app name or null.
+ */
+export function detectInAppBrowser(): string | null {
+  if (typeof navigator === "undefined") return null;
+  const ua = navigator.userAgent || "";
+  if (/Instagram/i.test(ua)) return "Instagram";
+  if (/Barcelona/i.test(ua)) return "Threads";
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return "Facebook";
+  if (/BytedanceWebview|Musical_ly|TikTok/i.test(ua)) return "TikTok";
+  if (/LinkedInApp/i.test(ua)) return "LinkedIn";
+  if (/Snapchat/i.test(ua)) return "Snapchat";
+  if (/Line\//i.test(ua)) return "LINE";
+  return null;
+}
+
+export interface AuthConfig {
+  googleEnabled: boolean;
+  emailCodeEnabled: boolean;
+  maxFollowedBrands: number;
+}
+
+let cachedAuthConfig: AuthConfig | null = null;
+let authConfigPromise: Promise<AuthConfig> | null = null;
+
+export async function fetchAuthConfig(): Promise<AuthConfig> {
+  if (cachedAuthConfig) return cachedAuthConfig;
+  if (authConfigPromise) return authConfigPromise;
+  authConfigPromise = fetch("https://api.eatbrandbite.com/auth/config")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      const cfg: AuthConfig = {
+        googleEnabled: data?.googleEnabled !== false,
+        emailCodeEnabled: Boolean(data?.emailCodeEnabled),
+        maxFollowedBrands: Number(data?.maxFollowedBrands || 50),
+      };
+      cachedAuthConfig = cfg;
+      return cfg;
+    })
+    .catch(() => ({
+      googleEnabled: true,
+      emailCodeEnabled: false,
+      maxFollowedBrands: 50,
+    }))
+    .finally(() => {
+      authConfigPromise = null;
+    });
+  return authConfigPromise;
+}
+
+export async function requestEmailLoginCode(
+  email: string
+): Promise<{ ok: boolean; error?: string; code?: string }> {
+  try {
+    const res = await fetch("https://api.eatbrandbite.com/auth/email/request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim().toLowerCase() }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.ok) {
+      return {
+        ok: false,
+        code: data?.code,
+        error: data?.error || "Could not send sign-in code. Please try again.",
+      };
+    }
+    return { ok: true };
+  } catch {
+    return {
+      ok: false,
+      error: "Network error — please check your connection and try again.",
+    };
+  }
+}
+
+export async function verifyEmailLoginCode(
+  email: string,
+  code: string
+): Promise<SignInResult> {
+  try {
+    const res = await fetch("https://api.eatbrandbite.com/auth/email/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email.trim().toLowerCase(),
+        code: code.replace(/\D/g, "").slice(0, 6),
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.ok || !data?.profile?.pseudoId || !data?.sessionToken) {
+      return {
+        ok: false,
+        error: data?.error || "Invalid or expired code. Please try again.",
+      };
+    }
+    const session: GoogleUserSession = {
+      idToken: String(data.sessionToken),
+      pseudoId: String(data.profile.pseudoId),
+      handle: String(data.profile.handle),
+      avatarSeed: String(data.profile.avatarSeed || data.profile.pseudoId),
+      isAuthor: Boolean(data.profile.isAuthor),
+      exp: Number(data.expiresAt || Math.floor(Date.now() / 1000) + 180 * 86400),
+    };
+    saveGoogleSession(session);
+    return { ok: true, session };
+  } catch {
+    return {
+      ok: false,
+      error: "Network error — please try again.",
+    };
+  }
+}
+

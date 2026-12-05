@@ -54,10 +54,10 @@ export default function PrivacyPage() {
 
         <section className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
           <h2 className="text-lg font-black text-[var(--text-primary)]">
-            2. Fully Pseudonymized Comments, Upvotes &amp; Anti-Spam Protection
+            2. Fully Pseudonymized Accounts, Followed Brands, Comments &amp; Upvotes
           </h2>
           <p>
-            When you sign in with Google to upvote articles or post comments on BrandBite — or tap <strong>I Tried It</strong> / <strong>Want to Try</strong> reactions — we request only minimal <strong>email-only</strong> Google verification (never your name or profile photo) strictly to prevent anonymous bot spam. We <strong>never store or display your email address or raw Google account ID</strong>. Instead, our Cloudflare Worker immediately derives a one-way cryptographic pseudonym (keyed HMAC-SHA256 using an isolated server secret) paired with a randomized &ldquo;Adjective Noun&rdquo; handle and illustrated avatar, and passes comments through automated AI safety checks.
+            When you sign in with Google or a 6-digit email code to follow brands, sync drop alerts, upvote stories, or post comments on BrandBite — or tap <strong>I Tried It</strong> / <strong>Want to Try</strong> reactions — we verify your email strictly to prevent anonymous bot spam and keep your preferences synced across devices. We <strong>never store or display your email address or raw Google account ID</strong>. Instead, our Cloudflare Worker immediately derives a one-way cryptographic pseudonym (keyed HMAC-SHA256 using an isolated server secret) paired with a randomized &ldquo;Adjective Noun&rdquo; handle and illustrated avatar, stores only your followed brand slugs and read-alert timestamp under that anonymous ID, and passes comments through automated AI safety checks. You can clear your saved brands or sign out anytime from the <strong>My BrandBite</strong> drawer.
           </p>
         </section>
 

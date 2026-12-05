@@ -8,6 +8,8 @@ import type { LiveFeedItem } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
+import { FollowBrandButton } from "@/components/FollowBrandButton";
+import { usePersonalization } from "@/lib/personalization";
 import {
   trackFeedFilterSelect,
   trackFeedSearch,
@@ -26,6 +28,7 @@ import {
   Newspaper,
   Clock,
   SlidersHorizontal,
+  Star,
 } from "lucide-react";
 
 const SEGMENTS: ("All" | BrandInfo["segment"])[] = [
@@ -235,12 +238,17 @@ export function BrandsDirectoryClient({
       });
   }, [nowMs, wireByBrand]);
 
+  const { followedBrands } = usePersonalization();
+  const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+  const [onlyFollowing, setOnlyFollowing] = useState(false);
+
   const filteredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();
     const todayCutoff = nowMs - 24 * 60 * 60 * 1000;
     const weekCutoff = nowMs - 7 * 24 * 60 * 60 * 1000;
 
     return brandEntries.filter(({ brand, latestTimestamp }) => {
+      if (onlyFollowing && !followedSet.has(brand.slug.toLowerCase())) return false;
       if (selectedSegment !== "All" && brand.segment !== selectedSegment) return false;
       if (selectedLetter !== "ALL" && brand.letter !== selectedLetter) return false;
       if (recencyFilter === "today") {
@@ -254,7 +262,7 @@ export function BrandsDirectoryClient({
       }
       return true;
     });
-  }, [brandEntries, query, selectedSegment, selectedLetter, recencyFilter, nowMs]);
+  }, [brandEntries, query, selectedSegment, selectedLetter, recencyFilter, nowMs, onlyFollowing, followedSet]);
 
   const activeEntries = useMemo(
     () => filteredEntries.filter((e) => e.totalUpdates > 0),
@@ -442,14 +450,22 @@ export function BrandsDirectoryClient({
                 </span>
               )}
             </div>
-            <Link
-              href={`/brands/${brand.slug}`}
-              onClick={(e) => e.stopPropagation()}
-              className="shrink-0 font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-0.5"
-            >
-              Hub
-              <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <FollowBrandButton
+                brandSlug={brand.slug}
+                brandName={brand.name}
+                size="xs"
+                stopPropagation
+              />
+              <Link
+                href={`/brands/${brand.slug}`}
+                onClick={(e) => e.stopPropagation()}
+                className="shrink-0 font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-0.5"
+              >
+                Hub
+                <ArrowRight className="w-2.5 h-2.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
       );
@@ -482,6 +498,11 @@ export function BrandsDirectoryClient({
             </div>
 
             <div className="flex items-center gap-2">
+              <FollowBrandButton
+                brandSlug={brand.slug}
+                brandName={brand.name}
+                size="xs"
+              />
               <span
                 className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
                   isQuiet
@@ -841,13 +862,34 @@ export function BrandsDirectoryClient({
               );
             })}
           </div>
+
+          <button
+            type="button"
+            aria-pressed={onlyFollowing}
+            onClick={() => setOnlyFollowing((prev) => !prev)}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+              onlyFollowing
+                ? "border-[var(--accent-brand)] bg-[var(--accent-brand)] text-white"
+                : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
+            }`}
+          >
+            <Star
+              className={`w-3 h-3 shrink-0 ${onlyFollowing ? "fill-current" : "text-[var(--accent-brand)]"}`}
+              aria-hidden="true"
+            />
+            <span>
+              Following{followedBrands.length > 0 ? ` (${followedBrands.length})` : ""}
+            </span>
+          </button>
         </div>
       </search>
 
       {filteredEntries.length === 0 ? (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center space-y-2">
           <p className="text-sm font-bold text-[var(--text-primary)]">
-            No brands match that filter.
+            {onlyFollowing && followedBrands.length === 0
+              ? "You aren't following any brands yet."
+              : "No brands match that filter."}
           </p>
           <button
             type="button"
@@ -856,6 +898,7 @@ export function BrandsDirectoryClient({
               setSelectedSegment("All");
               setSelectedLetter("ALL");
               setRecencyFilter("off");
+              setOnlyFollowing(false);
             }}
             className="text-xs font-bold text-[var(--accent-brand)] hover:underline cursor-pointer"
           >

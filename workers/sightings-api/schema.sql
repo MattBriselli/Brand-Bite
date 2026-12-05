@@ -197,3 +197,39 @@ CREATE INDEX IF NOT EXISTS idx_card_views_brand
 
 CREATE INDEX IF NOT EXISTS idx_card_views_pseudo
   ON card_views (pseudo_id, day_bucket DESC);
+
+-- Cloudflare D1 Schema for User Followed Brands (Zero PII, keyed by pseudo_id)
+CREATE TABLE IF NOT EXISTS user_followed_brands (
+  pseudo_id TEXT NOT NULL,
+  brand_slug TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (pseudo_id, brand_slug)
+);
+
+CREATE INDEX IF NOT EXISTS idx_followed_brands_pseudo
+  ON user_followed_brands (pseudo_id, created_at DESC);
+
+-- Cloudflare D1 Schema for User Personalization & Alert Watermark (Zero PII)
+CREATE TABLE IF NOT EXISTS user_preferences (
+  pseudo_id TEXT PRIMARY KEY,
+  last_alerts_seen_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+-- Cloudflare D1 Schema for Ephemeral 6-Digit Email Login Codes (Zero raw email stored!)
+-- Stores only a keyed HMAC of the email + HMAC of the 6-digit code, deleted immediately on verify.
+CREATE TABLE IF NOT EXISTS email_login_codes (
+  email_hmac TEXT PRIMARY KEY,
+  code_hash TEXT NOT NULL,
+  ip_hash TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_email_codes_expires
+  ON email_login_codes (expires_at);
+
+CREATE INDEX IF NOT EXISTS idx_email_codes_ip_created
+  ON email_login_codes (ip_hash, created_at DESC);
+

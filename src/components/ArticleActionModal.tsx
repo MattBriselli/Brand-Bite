@@ -19,6 +19,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { FollowBrandButton } from "@/components/FollowBrandButton";
 import { ArticleComments } from "@/components/ArticleComments";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { GoogleUserSession } from "@/lib/google-auth";
@@ -454,6 +455,11 @@ export function ArticleActionModal({
                 <span className="text-sm sm:text-xs font-extrabold text-[var(--text-primary)] truncate">
                   {activeItem.brand}
                 </span>
+                <FollowBrandButton
+                  brandSlug={activeItem.brandSlug}
+                  brandName={activeItem.brand}
+                  size="xs"
+                />
                 <span className="hidden sm:inline-block px-1.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
                   {activeItem.type}
                 </span>

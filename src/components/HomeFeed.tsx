@@ -82,6 +82,23 @@ import {
   SIGHTING_CREATED_EVENT,
   type CommunitySighting,
 } from "@/lib/sightings";
+import {
+  matchesFollowedBrand,
+  openAccountDrawer,
+  toggleFollowBrand,
+  usePersonalization,
+} from "@/lib/personalization";
+
+const HOME_FOLLOW_STARTERS = [
+  { slug: "ben-and-jerrys", name: "Ben & Jerry's" },
+  { slug: "mcdonalds", name: "McDonald's" },
+  { slug: "taco-bell", name: "Taco Bell" },
+  { slug: "trader-joes", name: "Trader Joe's" },
+  { slug: "starbucks", name: "Starbucks" },
+  { slug: "crumbl", name: "Crumbl" },
+  { slug: "dunkin", name: "Dunkin'" },
+  { slug: "chick-fil-a", name: "Chick-fil-A" },
+];
 
 type FeedMode = "unified" | "wire" | "editorial";
 type TimeRange = "all" | "week" | "day";
@@ -209,7 +226,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
     let changed = false;
-    for (const param of ["type", "mode", "brand", "crossover"]) {
+    for (const param of ["type", "mode", "brand", "crossover", "following"]) {
       if (url.searchParams.has(param)) {
         url.searchParams.delete(param);
         changed = true;
@@ -221,6 +238,9 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     }
   };
 
+  const { followedBrands } = usePersonalization();
+  const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+  const [onlyFollowing, setOnlyFollowing] = useState<boolean>(false);
   const [communitySightings, setCommunitySightings] = useState<CommunitySighting[]>([]);
   const [feedMode, setFeedMode] = useState<FeedMode>("unified");
   const [selectedSourceId, setSelectedSourceId] = useState<string>("all");
@@ -564,10 +584,22 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     const brandParam = searchParams.get("brand");
     const modeParam = searchParams.get("mode");
     const crossoverParam = searchParams.get("crossover");
+    const followingParam = searchParams.get("following");
     const qParam = searchParams.get("q");
 
     if (qParam && qParam.trim()) {
       setSearchQuery(qParam.trim());
+    }
+
+    if (followingParam === "1" || followingParam === "true") {
+      setFeedMode("unified");
+      setOnlyFollowing(true);
+      setSelectedBrandSlug("all");
+      if (isSubsequentNav) {
+        document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
+      }
+    } else if (followingParam === null && isSubsequentNav) {
+      setOnlyFollowing(false);
     }
 
     if (crossoverParam === "1" || crossoverParam === "true") {
@@ -603,7 +635,13 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     const hasFeedHash = typeof window !== "undefined" && window.location.hash === "#feed";
     if (
       hasFeedHash ||
-      (!isSubsequentNav && (typeParam || brandParam || crossoverParam === "1" || crossoverParam === "true"))
+      (!isSubsequentNav &&
+        (typeParam ||
+          brandParam ||
+          crossoverParam === "1" ||
+          crossoverParam === "true" ||
+          followingParam === "1" ||
+          followingParam === "true"))
     ) {
       requestAnimationFrame(() => {
         document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
@@ -629,7 +667,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       setFeedMode("unified");
     }
 
-    if (typeParam || brandParam || modeParam || crossoverParam) {
+    if (typeParam || brandParam || modeParam || crossoverParam || followingParam) {
       clearFilterQueryParams();
     }
   }, [searchParams]);
@@ -911,6 +949,17 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       if (selectedSourceId !== "all" && item.sourceId !== selectedSourceId) {
         return false;
       }
+      if (onlyFollowing) {
+        const matched = matchesFollowedBrand(
+          {
+            brandSlug: item.brandSlug,
+            crossoverBrandSlugs: item.crossoverBrandSlugs,
+            tags: item.editorialArticle?.tags || item.wireItem?.tags,
+          },
+          followedSet
+        );
+        if (!matched) return false;
+      }
       if (selectedType !== "All" && item.type !== selectedType) return false;
       if (onlyCrossovers && !item.isCrossover) return false;
       if (
@@ -950,6 +999,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
 
     const isSearchOrFiltered =
       Boolean(q) ||
+      onlyFollowing ||
       selectedBrandSlug !== "all" ||
       selectedType !== "All" ||
       onlyCrossovers ||
@@ -987,6 +1037,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     timeRange,
     nowMs,
     selectedSourceId,
+    onlyFollowing,
+    followedSet,
     selectedType,
     onlyCrossovers,
     selectedCategory,
@@ -1002,6 +1054,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     feedMode,
     timeRange,
     selectedSourceId,
+    onlyFollowing,
     selectedType,
     onlyCrossovers,
     selectedCategory,
@@ -1029,6 +1082,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     clearFilterQueryParams();
     setFeedMode("unified");
     setSearchQuery("");
+    setOnlyFollowing(false);
     setSelectedType("All");
     setOnlyCrossovers(false);
     setTimeRange("all");
@@ -1764,6 +1818,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 Filters
                 {(() => {
                   const activeCount = [
+                    onlyFollowing,
                     selectedBrandSlug !== "all",
                     selectedType !== "All",
                     onlyCrossovers,
@@ -1870,6 +1925,31 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   <option value="day">Last 24h ({timeRangeCounts.day})</option>
                 </select>
               </div>
+
+              {/* Following Quick Toggle */}
+              <button
+                type="button"
+                aria-pressed={onlyFollowing}
+                onClick={() => {
+                  clearFilterQueryParams();
+                  const next = !onlyFollowing;
+                  setOnlyFollowing(next);
+                  if (next) setSelectedBrandSlug("all");
+                }}
+                className={`inline-flex items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap ${
+                  onlyFollowing
+                    ? "bg-[var(--accent-brand)] text-white shadow-xs"
+                    : "border border-[var(--accent-brand)]/40 bg-[var(--accent-brand)]/8 text-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/15"
+                }`}
+              >
+                <Star
+                  className={`w-3.5 h-3.5 shrink-0 ${onlyFollowing ? "fill-current" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>
+                  Following{followedBrands.length > 0 ? ` (${followedBrands.length})` : ""}
+                </span>
+              </button>
 
               {/* Crossovers Quick Toggle */}
               {crossoverCount > 0 && (
@@ -2130,21 +2210,80 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             </div>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-12 text-center space-y-3">
-            <p className="text-lg font-bold text-[var(--text-primary)]">
-              No matching fast-food posts or snack dispatches found.
-            </p>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Try clearing one of your active source, brand, category, or search filters.
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] cursor-pointer"
-            >
-              Show All Dispatches
-            </button>
-          </div>
+          onlyFollowing ? (
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 sm:p-10 text-center space-y-4">
+              <div className="w-11 h-11 mx-auto rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] flex items-center justify-center">
+                <Star className="w-5 h-5 fill-current" aria-hidden="true" />
+              </div>
+              <div className="space-y-1.5 max-w-lg mx-auto">
+                <h3 className="text-lg sm:text-xl font-black text-[var(--text-primary)]">
+                  {followedBrands.length === 0
+                    ? "Build your personal BrandBite feed"
+                    : "Quiet stretch for your followed brands"}
+                </h3>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {followedBrands.length === 0
+                    ? "Tap a few favorites below to see their menu drops, deals, and crossovers in one place — no sign-in required to start!"
+                    : "None of your followed brands match the current filters right now. Follow a few more favorites below or hop back to the full Live Feed."}
+                </p>
+              </div>
+              <div className="flex flex-wrap justify-center gap-2 pt-1 max-w-xl mx-auto">
+                {HOME_FOLLOW_STARTERS.filter(
+                  (b) => !followedSet.has(b.slug)
+                ).map((b) => (
+                  <button
+                    key={b.slug}
+                    type="button"
+                    onClick={() => void toggleFollowBrand(b.slug)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-3 py-1.5 text-xs font-extrabold text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <Star className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+                    Follow {b.name}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                {followedBrands.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => openAccountDrawer("brands")}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-[var(--text-primary)] cursor-pointer"
+                  >
+                    Manage My Brands ({followedBrands.length})
+                  </button>
+                )}
+                <Link
+                  href="/brands"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-[var(--text-primary)]"
+                >
+                  Browse All 168 Brands →
+                </Link>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-white hover:bg-[var(--accent-brand-hover)] cursor-pointer"
+                >
+                  Show Full Live Feed
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-12 text-center space-y-3">
+              <p className="text-lg font-bold text-[var(--text-primary)]">
+                No matching fast-food posts or snack dispatches found.
+              </p>
+              <p className="text-sm text-[var(--text-secondary)]">
+                Try clearing one of your active source, brand, category, or search filters.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--accent-brand-hover)] cursor-pointer"
+              >
+                Show All Dispatches
+              </button>
+            </div>
+          )
         ) : viewDensity === "concise" ? (
           (() => {
             const chunks = liveOnly
