@@ -496,7 +496,7 @@ const BRAND_SOCIAL_HANDLES = {
   "little-caesars": "@littlecaesars",
   "papa-johns": "@papajohns",
   "krispy-kreme": "@krispykreme",
-  "crumbl": "@crumblcookies",
+  "crumbl": "@crumbl",
   "shake-shack": "@shakeshack",
   "culvers": "@culvers",
   "raising-canes": "@raisingcanes",
@@ -562,6 +562,7 @@ const BRAND_SOCIAL_HANDLES = {
   "goldfish": "@goldfishsmiles",
   "ritz": "@ritzcrackers",
   "little-debbie": "@littledebbie",
+  "entenmanns": "@entenmanns",
   "hostess": "@hostess_snacks",
   "pillsbury": "@pillsbury",
   "kit-kat": "@kitkat",
@@ -584,7 +585,7 @@ const BRAND_SOCIAL_HANDLES = {
   "scooters-coffee": "@scooterscoffee",
   "peets-coffee": "@peetscoffee",
   "blue-bottle": "@bluebottle",
-  "jamba": "@jambajuice",
+  "jamba": "@jamba",
   "haagen-dazs": "@haagendazs_us",
   "talenti": "@talenti",
   "red-bull": "@redbull",
@@ -599,8 +600,17 @@ const BRAND_SOCIAL_HANDLES = {
   "tostitos": "@tostitos",
   "cinnamon-toast-crunch": "@cinnamontoastcrunch",
   "chobani": "@chobani",
+  "panera-bread": "@panerabread",
+  "tim-hortons": "@timhortons",
+  "spindrift": "@drinkspindrift",
+  "lacroix": "@lacroixwater",
   "target": "@target",
   "sams-club": "@samsclub",
+};
+
+// Strictly verified official Bluesky accounts only (never guess or emit dead handles!)
+const BLUESKY_VERIFIED_BRAND_HANDLES = {
+  "ben-and-jerrys": "@benandjerrys.bsky.social",
 };
 
 const COMPETITOR_NAMES_REGEX =
@@ -949,6 +959,51 @@ function buildTrendBulletLines(matchedItems = [], maxItems = 3, maxBulletLen = 1
   return lines;
 }
 
+const VERIFIED_IG_USERNAME_SET = new Set(
+  Object.values(BRAND_SOCIAL_HANDLES).map((h) => h.replace(/^@+/, "").toLowerCase())
+);
+
+function resolveVerifiedInstagramUserTags({
+  brandSlug,
+  crossoverBrandSlugs = [],
+  caption = "",
+} = {}) {
+  const tags = [];
+  const addSlug = (slug) => {
+    const h = slug ? BRAND_SOCIAL_HANDLES[slug] : null;
+    if (!h) return;
+    const u = h.replace(/^@+/, "").toLowerCase();
+    if (u && !tags.includes(u)) tags.push(u);
+  };
+  if (Array.isArray(crossoverBrandSlugs) && crossoverBrandSlugs.length > 0) {
+    for (const s of crossoverBrandSlugs) addSlug(s);
+  }
+  addSlug(brandSlug);
+  // For manual/custom posts, also pick up verified handles explicitly written in the IG caption
+  if (tags.length === 0 && caption) {
+    for (const m of String(caption).matchAll(/@([a-z0-9._]{2,30})/gi)) {
+      const u = m[1].toLowerCase();
+      if (VERIFIED_IG_USERNAME_SET.has(u) && !tags.includes(u)) {
+        tags.push(u);
+      }
+    }
+  }
+  return tags.slice(0, 3);
+}
+
+function resolveVerifiedBlueskyHandles({ brandSlug, crossoverBrandSlugs = [] } = {}) {
+  const out = [];
+  const addSlug = (slug) => {
+    const h = slug ? BLUESKY_VERIFIED_BRAND_HANDLES[slug] : null;
+    if (h && !out.includes(h)) out.push(h);
+  };
+  if (Array.isArray(crossoverBrandSlugs) && crossoverBrandSlugs.length > 0) {
+    for (const s of crossoverBrandSlugs) addSlug(s);
+  }
+  addSlug(brandSlug);
+  return out.slice(0, 2);
+}
+
 function buildRichPlatformCaptions({
   article,
   item = null,
@@ -1051,13 +1106,26 @@ function buildRichPlatformCaptions({
     );
   }
 
+  const entityBrandSlug = article?.brandSlug || item?.brandSlug;
+  const entityCrossoverSlugs =
+    article?.crossoverBrandSlugs || item?.crossoverBrandSlugs || trend?.brandSlugs;
+
   const tagLine = buildTagLineForEntity({
     brand: cleanBrand,
-    brandSlug: article?.brandSlug || item?.brandSlug,
-    crossoverBrandSlugs: article?.crossoverBrandSlugs || item?.crossoverBrandSlugs || trend?.brandSlugs,
+    brandSlug: entityBrandSlug,
+    crossoverBrandSlugs: entityCrossoverSlugs,
+  });
+  const verifiedIgTags = resolveVerifiedInstagramUserTags({
+    brandSlug: entityBrandSlug,
+    crossoverBrandSlugs: entityCrossoverSlugs,
+  });
+  const verifiedBskyHandles = resolveVerifiedBlueskyHandles({
+    brandSlug: entityBrandSlug,
+    crossoverBrandSlugs: entityCrossoverSlugs,
   });
 
-  // 1. BLUESKY (<= 290 graphemes including URL): Opener + concrete specifics/bullets + link
+  // 1. BLUESKY (<= 290 graphemes including URL):
+  //    Never paste IG-only handles; only tag live-verified official Bluesky accounts!
   const bskyDetailParts = [];
   if (excerpt && !headline.toLowerCase().includes(excerpt.toLowerCase().slice(0, 28))) {
     bskyDetailParts.push(excerpt);
@@ -1066,20 +1134,31 @@ function buildRichPlatformCaptions({
   } else if (leadDetail) {
     bskyDetailParts.push(leadDetail);
   } else if (fallbackBody && !GENERIC_BOILERPLATE_RE.test(fallbackBody)) {
-    bskyDetailParts.push(fallbackBody);
+    bskyDetailParts.push(
+      fallbackBody
+        .replace(/(^|\s)@[a-z0-9_]{2,30}(?=\s|$)/gi, " ")
+        .replace(/\s{2,}/g, " ")
+        .trim()
+    );
   }
   if (primaryCode && !bskyDetailParts.join(" ").toUpperCase().includes(primaryCode.toUpperCase())) {
     bskyDetailParts.push(
       `Code ${primaryCode}${hasMultipleCodes ? " (+ more codes on site)" : ""}.`
     );
   }
-  const bskyBody =
+  const bskyMentionSuffix =
+    verifiedBskyHandles.length > 0 ? ` ${verifiedBskyHandles.join(" ")}` : "";
+  const bskyBodyBase =
     bskyDetailParts.length > 0
       ? `${opener}\n\n${bskyDetailParts.join(" ")}`
       : opener;
-  const text = clampCaption(bskyBody, appendSocialUtm(url, "bluesky"), 290);
+  const text = clampCaption(
+    `${bskyBodyBase}${bskyMentionSuffix}`.trim(),
+    appendSocialUtm(url, "bluesky"),
+    290
+  );
 
-  // 2. THREADS (<= 480 chars including URL): Opener + specific excerpt/bullets + quick facts + site CTA + link
+  // 2. THREADS (<= 480 chars including URL): Opener + specific excerpt/bullets + quick facts + verified @handles + site CTA + link
   const threadsParts = [opener];
   if (excerpt) {
     threadsParts.push(excerpt);
@@ -1092,11 +1171,15 @@ function buildRichPlatformCaptions({
   if (factBullets.length > 0) {
     threadsParts.push(factBullets.slice(0, 2).join("\n"));
   }
+  const threadsHandlesPrefix =
+    verifiedIgTags.length > 0
+      ? `${verifiedIgTags.map((u) => `@${u}`).join(" ")} · `
+      : "";
   const threadsCta = primaryCode
-    ? "Full guide & more codes:"
+    ? `${threadsHandlesPrefix}Full guide & more codes:`
     : article?.type === "Deal"
-    ? "All deals & links:"
-    : "Full details & links:";
+    ? `${threadsHandlesPrefix}All deals & links:`
+    : `${threadsHandlesPrefix}Full details & links:`;
   threadsParts.push(threadsCta);
   const threadsText = clampCaption(
     threadsParts.join("\n\n"),
@@ -2293,6 +2376,16 @@ async function main() {
     if (ch.mode === "direct") {
       let result = { ok: false, error: "Unsupported direct service" };
       if (ch.service === "instagram") {
+        const verifiedUserTags = resolveVerifiedInstagramUserTags({
+          brandSlug: postPayload.brandSlug,
+          crossoverBrandSlugs: postPayload.crossoverBrandSlugs,
+          caption: channelText,
+        });
+        if (verifiedUserTags.length > 0) {
+          console.log(
+            `🏷️  Tagging verified Instagram brand account(s) on photo: ${verifiedUserTags.map((u) => `@${u}`).join(", ")}`
+          );
+        }
         result = await publishToInstagramDirect({
           userId: creds.instagram.userId,
           accessToken: creds.instagram.accessToken,
@@ -2301,6 +2394,7 @@ async function main() {
           carouselImages: Array.isArray(postPayload.carouselImages)
             ? postPayload.carouselImages
             : [],
+          userTags: verifiedUserTags,
         });
       } else if (ch.service === "threads") {
         result = await publishToThreadsDirect({

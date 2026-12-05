@@ -51,39 +51,80 @@ async function pollContainerStatus(url, okValues, failValues, maxAttempts = 14, 
  * Each child photo is uploaded with `is_carousel_item=true`, polled to FINISHED,
  * then bundled into a `media_type=CAROUSEL` parent container and published.
  */
+function buildInstagramUserTagsParam(userTags = []) {
+  const clean = Array.from(
+    new Set(
+      (Array.isArray(userTags) ? userTags : [])
+        .map((h) => String(h || "").trim().replace(/^@+/, "").toLowerCase())
+        .filter((h) => /^[a-z0-9._]{1,30}$/.test(h))
+    )
+  ).slice(0, 3);
+  if (clean.length === 0) return null;
+  const xs =
+    clean.length === 1
+      ? [0.5]
+      : clean.length === 2
+      ? [0.34, 0.66]
+      : [0.24, 0.5, 0.76];
+  return JSON.stringify(
+    clean.map((username, idx) => ({
+      username,
+      x: xs[idx] ?? 0.5,
+      y: 0.86,
+    }))
+  );
+}
+
 async function publishInstagramCarouselDirect({
   userId,
   accessToken,
   caption,
   carouselImages = [],
+  userTags = [],
 }) {
   const uniqueUrls = Array.from(new Set(carouselImages.filter(Boolean))).slice(0, 10);
   if (uniqueUrls.length < 2) {
     return { ok: false, error: "Carousel requires at least 2 valid image URLs" };
   }
 
+  const userTagsJson = buildInstagramUserTagsParam(userTags);
   const childIds = [];
   const succeededUrls = [];
 
-  for (const imageUrl of uniqueUrls) {
+  for (let idx = 0; idx < uniqueUrls.length; idx++) {
+    const imageUrl = uniqueUrls[idx];
+    const attachTags = idx === 0 && Boolean(userTagsJson);
     try {
-      const childBody = new URLSearchParams({
-        image_url: imageUrl,
-        is_carousel_item: "true",
-        access_token: accessToken,
-      });
-      const childRes = await fetch(
-        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
-        { method: "POST", body: childBody }
-      );
-      const childData = await childRes.json().catch(() => ({}));
-      if (!childRes.ok || !childData.id) {
+      const createChild = async (withTags) => {
+        const childBody = new URLSearchParams({
+          image_url: imageUrl,
+          is_carousel_item: "true",
+          access_token: accessToken,
+          ...(withTags && userTagsJson ? { user_tags: userTagsJson } : {}),
+        });
+        const childRes = await fetch(
+          `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+          { method: "POST", body: childBody }
+        );
+        const childData = await childRes.json().catch(() => ({}));
+        return { ok: childRes.ok && Boolean(childData.id), data: childData, status: childRes.status };
+      };
+
+      let childAttempt = await createChild(attachTags);
+      if (!childAttempt.ok && attachTags) {
         console.warn(
-          `⚠️  Instagram carousel skipping image (${childData.error?.message || `HTTP ${childRes.status}`}): ${imageUrl}`
+          `⚠️  Instagram carousel rejected user_tags (${childAttempt.data.error?.message || `HTTP ${childAttempt.status}`}); retrying slide 1 without photo tags...`
+        );
+        childAttempt = await createChild(false);
+      }
+      if (!childAttempt.ok) {
+        console.warn(
+          `⚠️  Instagram carousel skipping image (${childAttempt.data.error?.message || `HTTP ${childAttempt.status}`}): ${imageUrl}`
         );
         continue;
       }
 
+      const childData = childAttempt.data;
       const childStatusUrl = `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(
         childData.id
       )}?fields=status_code&access_token=${encodeURIComponent(accessToken)}`;
@@ -171,7 +212,7 @@ async function publishInstagramCarouselDirect({
 
 /**
  * Publish a photo post (or 2–10 image carousel when `carouselImages` has 2+ URLs)
- * directly to Instagram via Meta Graph API.
+ * directly to Instagram via Meta Graph API, with optional verified brand photo `user_tags`.
  */
 export async function publishToInstagramDirect({
   userId,
@@ -179,6 +220,7 @@ export async function publishToInstagramDirect({
   caption,
   imageAttempts = [],
   carouselImages = [],
+  userTags = [],
 }) {
   if (Array.isArray(carouselImages) && carouselImages.length >= 2) {
     const carouselRes = await publishInstagramCarouselDirect({
@@ -186,6 +228,7 @@ export async function publishToInstagramDirect({
       accessToken,
       caption,
       carouselImages,
+      userTags,
     });
     if (carouselRes.ok) return carouselRes;
     console.warn(
@@ -193,24 +236,43 @@ export async function publishToInstagramDirect({
     );
   }
 
+  const userTagsJson = buildInstagramUserTagsParam(userTags);
   let lastError = "No image URL provided";
 
   for (let i = 0; i < imageAttempts.length; i++) {
     const imageUrl = imageAttempts[i];
     try {
-      // 1. Create media container
-      const createBody = new URLSearchParams({
-        image_url: imageUrl,
-        caption,
-        access_token: accessToken,
-      });
-      const createRes = await fetch(
-        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
-        { method: "POST", body: createBody }
-      );
-      const createData = await createRes.json().catch(() => ({}));
-      if (!createRes.ok || !createData.id) {
-        lastError = createData.error?.message || `HTTP ${createRes.status}`;
+      // 1. Create media container (with optional verified photo user_tags + safe fallback)
+      const createContainer = async (withTags) => {
+        const createBody = new URLSearchParams({
+          image_url: imageUrl,
+          caption,
+          access_token: accessToken,
+          ...(withTags && userTagsJson ? { user_tags: userTagsJson } : {}),
+        });
+        const createRes = await fetch(
+          `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+          { method: "POST", body: createBody }
+        );
+        const createData = await createRes.json().catch(() => ({}));
+        return {
+          ok: createRes.ok && Boolean(createData.id),
+          data: createData,
+          status: createRes.status,
+        };
+      };
+
+      let createAttempt = await createContainer(Boolean(userTagsJson));
+      if (!createAttempt.ok && userTagsJson) {
+        console.warn(
+          `⚠️  Instagram rejected user_tags (${createAttempt.data.error?.message || `HTTP ${createAttempt.status}`}); retrying without photo tags...`
+        );
+        createAttempt = await createContainer(false);
+      }
+
+      const createData = createAttempt.data;
+      if (!createAttempt.ok) {
+        lastError = createData.error?.message || `HTTP ${createAttempt.status}`;
         if (i + 1 < imageAttempts.length) {
           console.warn(`⚠️  Instagram rejected image (${lastError}); retrying next image...`);
           continue;
@@ -461,7 +523,21 @@ export async function publishToThreadsDirect({
   return { ok: false, error: lastError };
 }
 
-function buildBlueskyFacets(text) {
+async function resolveBlueskyDid(handle) {
+  try {
+    const res = await fetch(
+      `https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=${encodeURIComponent(handle)}`,
+      { signal: AbortSignal.timeout(5000) }
+    );
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    return typeof data?.did === "string" && data.did.startsWith("did:") ? data.did : null;
+  } catch {
+    return null;
+  }
+}
+
+async function buildBlueskyFacets(text) {
   const facets = [];
   const utf8ByteOffset = (charIdx) => Buffer.byteLength(text.slice(0, charIdx), "utf8");
 
@@ -483,6 +559,20 @@ function buildBlueskyFacets(text) {
     facets.push({
       index: { byteStart: utf8ByteOffset(start), byteEnd: utf8ByteOffset(end) },
       features: [{ $type: "app.bsky.richtext.facet#tag", tag: tagText.slice(1) }],
+    });
+  }
+
+  // Clickable @mentions (strictly real domain-style Bluesky handles resolved to live DIDs)
+  for (const m of text.matchAll(/(^|\s)(@([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+))/gi)) {
+    const start = m.index + m[1].length;
+    const mentionText = m[2];
+    const handle = m[3].toLowerCase();
+    const did = await resolveBlueskyDid(handle);
+    if (!did) continue;
+    const end = start + mentionText.length;
+    facets.push({
+      index: { byteStart: utf8ByteOffset(start), byteEnd: utf8ByteOffset(end) },
+      features: [{ $type: "app.bsky.richtext.facet#mention", did }],
     });
   }
 
@@ -570,7 +660,7 @@ export async function publishToBlueskyDirect({
   }
 
   const finalText = clampBlueskyGraphemes(text, 298);
-  const facets = buildBlueskyFacets(finalText);
+  const facets = await buildBlueskyFacets(finalText);
   const { blob, imageUrl } = await uploadBlueskyBlob(session.accessJwt, imageAttempts);
 
   let embed = undefined;
