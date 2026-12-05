@@ -336,7 +336,11 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                       </span>
                     )}
                     <Link
-                      href={`/brands/${art.brandSlug}`}
+                      href={
+                        art.brandSlug && art.brandSlug !== "industry-wire"
+                          ? `/brands/${art.brandSlug}`
+                          : "/brands"
+                      }
                       className="font-bold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors truncate max-w-[200px] sm:max-w-none"
                     >
                       {art.brand}
@@ -481,7 +485,11 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
 
                 <footer className="px-5 py-3 mt-2 border-t border-[var(--border-subtle)] bg-[var(--bg-muted-card)] flex items-center justify-between gap-3 text-xs">
                   <Link
-                    href={`/brands/${art.brandSlug}`}
+                    href={
+                      art.brandSlug && art.brandSlug !== "industry-wire"
+                        ? `/brands/${art.brandSlug}`
+                        : "/brands"
+                    }
                     className="font-bold text-[var(--text-primary)] bg-[var(--bg-subtle)] hover:opacity-85 px-2.5 py-1 rounded-md transition-opacity truncate max-w-[55%]"
                   >
                     {art.brand}

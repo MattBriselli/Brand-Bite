@@ -269,10 +269,18 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains }) 
 async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }) {
   const slug = `${slugify(trend.trendKey || trend.label)}-${todayEt}`;
   const matched = Array.isArray(trend.matchedItems) ? trend.matchedItems : [];
-  const primaryBrandSlug =
-    (trend.brandSlugs || []).find((s) => s && s !== "industry-wire") || "mcdonalds";
   const articleType = trend.trendType === "category-blitz" ? "Limited-Time Offer" : "Deal";
-  let title = `${trend.label} (${formatEtDateDisplay(todayEt)})`;
+  const foodCategory = mapToFoodCategory(trend.category);
+  const cleanRoundupBrand =
+    trend.trendType === "category-blitz"
+      ? `${foodCategory} Roundup`
+      : trend.trendType === "sales-wave"
+      ? "Fast-Food Deals Roundup"
+      : String(trend.label || "BrandBite Roundup")
+          .replace(/\s*\(\d+\s+(?:brands?|chains?)\)/i, "")
+          .replace(/\bBlitz\b/i, "Roundup")
+          .trim();
+  let title = `${cleanRoundupBrand} (${formatEtDateDisplay(todayEt)})`;
   let subtitle = `Full breakdown of today's standout food drops and offers across ${(trend.brandSlugs || []).length || "multiple"} chains and brands.`;
 
   // Pick distinct-brand food items (excluding non-food noise) and actually read their source pages
@@ -287,6 +295,10 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     if (chosenItems.length >= 5) break;
   }
 
+  // Only attach a single brandSlug if the trend genuinely covers just 1 brand; multi-brand roundups use "industry-wire"
+  const primaryBrandSlug =
+    seenBrands.size === 1 ? [...seenBrands][0] : "industry-wire";
+
   const readResults = await Promise.all(
     chosenItems.map(async (m) => {
       const extracted = await fetchFullArticleText(m.url);
@@ -300,11 +312,15 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
 
   const roundupSources = readResults.map(({ item: m, extracted }) => {
     const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
+    const isGoogleNewsRedirect = /^https?:\/\/news\.google\.com\//i.test(m.url || "");
+    const isInternalWireName = /\b(?:wire|snack drops|menu drops|new product drops)\b/i.test(
+      m.sourceName || ""
+    );
     return {
       brand: m.brand || "Featured Drop",
       brandUrl: bSlug ? brandDomains.get(bSlug) || "" : "",
-      sourceName: m.sourceName || "",
-      sourceUrl: m.url || "",
+      sourceName: isInternalWireName ? "" : m.sourceName || "",
+      sourceUrl: isGoogleNewsRedirect ? "" : m.url || "",
       title: m.title || "",
       excerpt: m.excerpt || "",
       extractedText: extracted?.fullText || m.excerpt || "",
@@ -323,10 +339,10 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
   }
   const synthesized = await synthesizeRichArticle({
     mode: "roundup",
-    brand: trend.label,
+    brand: cleanRoundupBrand,
     brandUrl: "",
     articleType,
-    sourceTitle: `${title} — ${trend.label}`,
+    sourceTitle: `${title} — ${cleanRoundupBrand}`,
     sourceName: "Multiple sources",
     sourceUrl: "",
     extractedText: "",
@@ -336,14 +352,16 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
 
   if (synthesized) {
     title = synthesized.title;
-    if (synthesized.seoTitle) seoTitle = synthesized.seoTitle;
+    if (synthesized.seoTitle) {
+      seoTitle = synthesized.seoTitle.replace(/\s*\([^)]*$/, "").replace(/[,;:\-–—\s]+$/, "").trim();
+    }
     if (synthesized.subtitle) subtitle = cleanEditorialMeta(synthesized.subtitle);
     if (synthesized.quickFacts) quickFacts = synthesized.quickFacts;
     body = synthesized.body;
     console.log(`✨ Synthesized full-context roundup: "${title}" (${body.length} paragraphs)`);
   } else {
     body = [
-      `Big day across drive-thrus and snack aisles: **${trend.label}** is rolling out right now. Here is the full breakdown of each standout drop we read and verified today:`,
+      `Big day across drive-thrus and snack aisles: **${cleanRoundupBrand}** is rolling out right now. Here is the full breakdown of each standout drop we read and verified today:`,
     ];
     let idx = 1;
     for (const { item: m, extracted } of readResults) {
@@ -355,7 +373,11 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
         extracted?.paragraphs?.[0] ||
         extracted?.metaDescription ||
         (m.excerpt && !/^reported by/i.test(m.excerpt) ? m.excerpt : m.title);
-      const srcMd = m.url && /^https?:\/\//.test(m.url) ? ` ([full report](${m.url}))` : "";
+      const isGoogleNewsRedirect = /^https?:\/\/news\.google\.com\//i.test(m.url || "");
+      const srcMd =
+        m.url && /^https?:\/\//.test(m.url) && !isGoogleNewsRedirect
+          ? ` ([full report](${m.url}))`
+          : "";
       body.push(`**${idx}. ${bMd} — ${m.title}:** ${detail}${srcMd}`);
       idx++;
     }
@@ -371,7 +393,7 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
 
   const verifiedCode = quickFacts?.promoCode || allPromoCodes[0];
   subtitle = ensureRichMetaDescription(subtitle, {
-    brand: topBrandNames.join(", ") || trend.label,
+    brand: topBrandNames.join(", ") || cleanRoundupBrand,
     body,
     promoCodes: allPromoCodes,
     quickFacts,
@@ -384,9 +406,9 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     ...(seoTitle ? { seoTitle } : {}),
     subtitle,
     type: articleType,
-    brand: trend.label,
+    brand: seenBrands.size === 1 ? topBrandNames[0] || cleanRoundupBrand : cleanRoundupBrand,
     brandSlug: primaryBrandSlug,
-    category: mapToFoodCategory(trend.category),
+    category: foodCategory,
     publishedAt: todayEt,
     publishedTimestamp: new Date().toISOString(),
     publishedDateFormatted: formatEtDateDisplay(todayEt),

@@ -567,7 +567,10 @@ export function ReviewArticleView({
               .trim()
               .split(/\s+/)
               .filter(Boolean).length,
-            ...(article.brand && article.brand !== "BrandBite"
+            ...(article.brand &&
+            article.brand !== "BrandBite" &&
+            article.brandSlug &&
+            article.brandSlug !== "industry-wire"
               ? {
                   about: {
                     "@type": "Brand",
@@ -685,7 +688,11 @@ export function ReviewArticleView({
           </Link>
           <span aria-hidden="true">/</span>
           <Link
-            href={`/brands/${article.brandSlug}`}
+            href={
+              article.brandSlug && article.brandSlug !== "industry-wire"
+                ? `/brands/${article.brandSlug}`
+                : "/brands"
+            }
             className="hover:text-[var(--accent-brand)]"
           >
             {article.brand}
@@ -787,7 +794,11 @@ export function ReviewArticleView({
                   </span>
                 )}
                 <Link
-                  href={`/brands/${article.brandSlug}`}
+                  href={
+                    article.brandSlug && article.brandSlug !== "industry-wire"
+                      ? `/brands/${article.brandSlug}`
+                      : "/brands"
+                  }
                   className="rounded-md bg-[var(--bg-subtle)] px-2.5 py-1 text-[var(--text-primary)] hover:opacity-85 transition-opacity"
                 >
                   {article.brand}
@@ -1111,10 +1122,16 @@ export function ReviewArticleView({
               </div>
 
               <Link
-                href={`/brands/${article.brandSlug}`}
+                href={
+                  article.brandSlug && article.brandSlug !== "industry-wire"
+                    ? `/brands/${article.brandSlug}`
+                    : "/brands"
+                }
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--accent-brand)] hover:underline"
               >
-                More {article.brand} Coverage
+                {article.brandSlug && article.brandSlug !== "industry-wire"
+                  ? `More ${article.brand} Coverage`
+                  : "Browse All Tracked Brands"}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </footer>
