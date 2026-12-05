@@ -30,6 +30,7 @@ import {
   type GoogleUserSession,
 } from "@/lib/google-auth";
 import {
+  type AccountDrawerTab,
   computeFollowedAlerts,
   OPEN_ACCOUNT_DRAWER_EVENT,
   usePersonalization,
@@ -45,7 +46,7 @@ export function SiteHeader() {
   const [user, setUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerTab, setDrawerTab] = useState<"alerts" | "brands">("alerts");
+  const [drawerTab, setDrawerTab] = useState<AccountDrawerTab>("alerts");
   const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
 
   // Hydrate auth state synchronously before paint & listen for sign-in / sign-out across tabs
@@ -57,8 +58,12 @@ export function SiteHeader() {
       setUser(custom.detail ?? readGoogleSession());
     };
     const onOpenDrawer = (e: Event) => {
-      const detail = (e as CustomEvent<{ tab?: "alerts" | "brands" }>).detail;
-      setDrawerTab(detail?.tab === "brands" ? "brands" : "alerts");
+      const detail = (e as CustomEvent<{ tab?: AccountDrawerTab }>).detail;
+      const nextTab =
+        detail?.tab === "brands" || detail?.tab === "ratings" || detail?.tab === "hub"
+          ? detail.tab
+          : "alerts";
+      setDrawerTab(nextTab);
       setDrawerOpen(true);
     };
     window.addEventListener(AUTH_CHANGED_EVENT, onAuthChanged);

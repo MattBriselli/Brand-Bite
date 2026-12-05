@@ -21,6 +21,7 @@ import {
 import { BrandLogo } from "@/components/BrandLogo";
 import { FollowBrandButton } from "@/components/FollowBrandButton";
 import { ArticleComments } from "@/components/ArticleComments";
+import { FlavorStarRater } from "@/components/FlavorStarRater";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { GoogleUserSession } from "@/lib/google-auth";
 import { recordCardView } from "@/lib/trending";
@@ -761,6 +762,16 @@ export function ArticleActionModal({
               </p>
             )}
           </div>
+
+          {/* Personal 1–5 Star Tasting Score (powers Tasting Log & recommendations) */}
+          <FlavorStarRater
+            itemId={activeItem.id}
+            flavorKey="overall"
+            label={activeItem.title}
+            brand={activeItem.brand}
+            brandSlug={activeItem.brandSlug}
+            category={activeItem.category}
+          />
 
           {/* Embedded Google-Verified Discussion */}
           <div className="pt-2 border-t border-[var(--border-subtle)]">

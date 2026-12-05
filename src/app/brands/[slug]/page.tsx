@@ -65,8 +65,8 @@ export async function generateMetadata({
     return !Number.isFinite(exp) || exp >= nowMs;
   });
 
-  const hasLiveCoverage =
-    wireItems.length > 0 || brandReviews.length > 0 || Boolean(activeSpecial);
+  const hasSubstantiveCoverage =
+    wireItems.length >= 3 || brandReviews.length > 0 || Boolean(activeSpecial);
 
   const latestWireImage =
     activeSpecial?.image ||
@@ -85,7 +85,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    ...(!hasLiveCoverage
+    ...(!hasSubstantiveCoverage
       ? {
           robots: {
             index: false,

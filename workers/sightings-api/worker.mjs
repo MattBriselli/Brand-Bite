@@ -1644,6 +1644,269 @@ async function handleCommentLikesRequest(request, env) {
   }
 }
 
+async function resolveRatingVoter(request, env, bodyOrUrl) {
+  const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+  const salt = env.IP_HASH_SALT || "brandbite";
+  const authHeader = request.headers.get("Authorization") || "";
+  const tokenFromHeader = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+  const idToken = cleanText(
+    (typeof bodyOrUrl?.idToken === "string" ? bodyOrUrl.idToken : "") || tokenFromHeader,
+    4000
+  );
+  const clientId = cleanText(
+    typeof bodyOrUrl?.clientId === "string"
+      ? bodyOrUrl.clientId
+      : bodyOrUrl instanceof URL
+      ? bodyOrUrl.searchParams.get("clientId") || ""
+      : "",
+    64
+  );
+
+  let userId = null;
+  if (idToken) {
+    const user = await verifyGoogleIdToken(idToken, env);
+    if (user?.pseudoId) {
+      userId = user.pseudoId;
+      return {
+        voterHash: await sha256Hex(`${salt}:rating:user:${user.pseudoId}`),
+        userId,
+      };
+    }
+  }
+  if (clientId) {
+    return {
+      voterHash: await sha256Hex(`${salt}:rating:${ip}:${clientId}`),
+      userId: null,
+    };
+  }
+  return { voterHash: null, userId: null };
+}
+
+async function handleRatingsRequest(request, env, url) {
+  if (request.method === "GET") {
+    try {
+      const itemIdsParam = (url.searchParams.get("itemIds") || "").trim();
+      const itemIds = itemIdsParam
+        .split(",")
+        .map((s) => cleanText(s, 120).toLowerCase())
+        .filter((s) => /^[a-z0-9._-]+$/.test(s))
+        .slice(0, 60);
+
+      const aggregates = {};
+      if (itemIds.length > 0) {
+        const placeholders = itemIds.map(() => "?").join(",");
+        const { results } = await env.DB.prepare(
+          `SELECT item_id, flavor_key, AVG(rating) AS avg_rating, COUNT(*) AS cnt
+           FROM item_ratings
+           WHERE item_id IN (${placeholders})
+           GROUP BY item_id, flavor_key`
+        )
+          .bind(...itemIds)
+          .all();
+
+        for (const row of results || []) {
+          const key = `${row.item_id}::${row.flavor_key || "overall"}`;
+          aggregates[key] = {
+            avg: Math.round(Number(row.avg_rating || 0) * 10) / 10,
+            count: Number(row.cnt || 0),
+          };
+        }
+      }
+
+      // Compute lightweight collaborative similarity recommendations when this visitor has rated items
+      const recommendations = [];
+      const { voterHash } = await resolveRatingVoter(request, env, url);
+      if (voterHash) {
+        const { results: myRows } = await env.DB.prepare(
+          `SELECT item_id, flavor_key, brand_slug, rating
+           FROM item_ratings
+           WHERE voter_hash = ?
+           ORDER BY updated_at DESC
+           LIMIT 50`
+        )
+          .bind(voterHash)
+          .all();
+
+        if (myRows && myRows.length > 0) {
+          const myMap = new Map();
+          const myItemIds = new Set();
+          for (const r of myRows) {
+            myMap.set(`${r.item_id}::${r.flavor_key}`, Number(r.rating));
+            myItemIds.add(r.item_id);
+          }
+
+          // Pull recent ratings from other tasters (bounded for fast edge execution)
+          const { results: otherRows } = await env.DB.prepare(
+            `SELECT voter_hash, item_id, flavor_key, brand_slug, rating
+             FROM item_ratings
+             WHERE voter_hash != ?
+             ORDER BY updated_at DESC
+             LIMIT 600`
+          )
+            .bind(voterHash)
+            .all();
+
+          const byVoter = new Map();
+          for (const r of otherRows || []) {
+            if (!byVoter.has(r.voter_hash)) byVoter.set(r.voter_hash, []);
+            byVoter.get(r.voter_hash).push(r);
+          }
+
+          // Mean-centered cosine similarity across overlapping rated flavors/items
+          const recScoreByItem = new Map();
+          for (const [, rows] of byVoter.entries()) {
+            let dot = 0;
+            let normA = 0;
+            let normB = 0;
+            let overlap = 0;
+            for (const r of rows) {
+              const k = `${r.item_id}::${r.flavor_key}`;
+              if (myMap.has(k)) {
+                const a = myMap.get(k) - 3;
+                const b = Number(r.rating) - 3;
+                dot += a * b;
+                normA += a * a;
+                normB += b * b;
+                overlap += 1;
+              }
+            }
+            if (overlap === 0) continue;
+            const sim =
+              normA > 0 && normB > 0
+                ? dot / (Math.sqrt(normA) * Math.sqrt(normB))
+                : 0.4;
+            if (sim <= 0.05) continue;
+
+            for (const r of rows) {
+              if (myItemIds.has(r.item_id) || Number(r.rating) < 4) continue;
+              const prev = recScoreByItem.get(r.item_id) || {
+                itemId: r.item_id,
+                brandSlug: r.brand_slug,
+                score: 0,
+                similarRaters: 0,
+              };
+              prev.score += sim * (Number(r.rating) - 2.5);
+              prev.similarRaters += 1;
+              recScoreByItem.set(r.item_id, prev);
+            }
+          }
+
+          const ranked = Array.from(recScoreByItem.values())
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 12)
+            .map((r) => ({
+              ...r,
+              score: Math.round(r.score * 100) / 100,
+            }));
+          recommendations.push(...ranked);
+        }
+      }
+
+      return jsonResponse(request, { ok: true, aggregates, recommendations }, 200, {
+        "Cache-Control": voterHash
+          ? "private, no-store"
+          : "public, max-age=10, stale-while-revalidate=30",
+        Vary: "Origin, Authorization",
+      });
+    } catch (err) {
+      console.error(
+        JSON.stringify({
+          message: "get_ratings_failed",
+          error: err instanceof Error ? err.message : String(err),
+        })
+      );
+      return jsonResponse(request, { ok: false, error: "Unable to load ratings." }, 500);
+    }
+  }
+
+  if (request.method === "POST" || request.method === "DELETE") {
+    const origin = request.headers.get("Origin") || "";
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+    }
+
+    let payload;
+    try {
+      payload = await request.json();
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Invalid JSON." }, 400);
+    }
+
+    const itemId = cleanText(payload?.itemId || "", 120).toLowerCase();
+    const flavorKey =
+      cleanText(payload?.flavorKey || "overall", 64).toLowerCase() || "overall";
+    const brandSlug =
+      cleanText(payload?.brandSlug || "industry-wire", 64).toLowerCase() ||
+      "industry-wire";
+
+    if (!itemId || !/^[a-z0-9._-]+$/.test(itemId)) {
+      return jsonResponse(request, { ok: false, error: "Invalid itemId." }, 400);
+    }
+
+    const { voterHash, userId } = await resolveRatingVoter(request, env, payload);
+    if (!voterHash) {
+      return jsonResponse(request, { ok: false, error: "Missing client identity." }, 400);
+    }
+
+    if (request.method === "DELETE") {
+      try {
+        await env.DB.prepare(
+          `DELETE FROM item_ratings WHERE item_id = ? AND flavor_key = ? AND voter_hash = ?`
+        )
+          .bind(itemId, flavorKey, voterHash)
+          .run();
+        return jsonResponse(request, { ok: true }, 200);
+      } catch (err) {
+        console.error(JSON.stringify({ message: "delete_rating_failed", error: String(err) }));
+        return jsonResponse(request, { ok: false, error: "Unable to delete rating." }, 500);
+      }
+    }
+
+    const rating = Math.round(Number(payload?.rating));
+    if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
+      return jsonResponse(request, { ok: false, error: "Rating must be 1..5." }, 400);
+    }
+    const note = cleanText(payload?.note || "", 200);
+    const nowIso = new Date().toISOString();
+
+    try {
+      await env.DB.prepare(
+        `INSERT INTO item_ratings (item_id, flavor_key, brand_slug, voter_hash, user_id, rating, note, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (item_id, flavor_key, voter_hash)
+         DO UPDATE SET rating = excluded.rating, note = excluded.note, user_id = COALESCE(excluded.user_id, item_ratings.user_id), updated_at = excluded.updated_at`
+      )
+        .bind(itemId, flavorKey, brandSlug, voterHash, userId, rating, note, nowIso)
+        .run();
+
+      const agg = await env.DB.prepare(
+        `SELECT AVG(rating) AS avg_rating, COUNT(*) AS cnt
+         FROM item_ratings
+         WHERE item_id = ? AND flavor_key = ?`
+      )
+        .bind(itemId, flavorKey)
+        .first();
+
+      return jsonResponse(
+        request,
+        {
+          ok: true,
+          aggregate: {
+            avg: Math.round(Number(agg?.avg_rating || rating) * 10) / 10,
+            count: Number(agg?.cnt || 1),
+          },
+        },
+        200
+      );
+    } catch (err) {
+      console.error(JSON.stringify({ message: "save_rating_failed", error: String(err) }));
+      return jsonResponse(request, { ok: false, error: "Unable to save rating." }, 500);
+    }
+  }
+
+  return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+}
+
 async function handleReactionsRequest(request, env, url) {
   if (request.method === "GET") {
     try {
@@ -3138,6 +3401,10 @@ export default {
 
     if (url.pathname === "/polls") {
       return handlePollsRequest(request, env, url);
+    }
+
+    if (url.pathname === "/ratings") {
+      return handleRatingsRequest(request, env, url);
     }
 
     if (url.pathname !== "/sightings") {

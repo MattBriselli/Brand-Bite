@@ -91,6 +91,15 @@ import {
   toggleFollowBrand,
   usePersonalization,
 } from "@/lib/personalization";
+import {
+  fetchCommunityRatings,
+  pickRecommendedItems,
+  recordTasteSignal,
+  useHubLayout,
+  useRatings,
+  useTasteSignals,
+  type CollaborativeRec,
+} from "@/lib/taste-profile";
 
 const HOME_FOLLOW_STARTERS = [
   { slug: "ben-and-jerrys", name: "Ben & Jerry's" },
@@ -249,6 +258,10 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   };
 
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
+  const { signals: tasteSignals } = useTasteSignals();
+  const { ratings: userRatings, ratingsList } = useRatings();
+  const { layout: hubLayout } = useHubLayout();
+  const [collaborativeRecs, setCollaborativeRecs] = useState<CollaborativeRec[]>([]);
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState<boolean>(false);
   const [communitySightings, setCommunitySightings] = useState<CommunitySighting[]>([]);
@@ -609,6 +622,22 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       active = false;
     };
   }, [authHydrated, googleUser?.idToken]);
+
+  useEffect(() => {
+    if (ratingsList.length === 0) {
+      setCollaborativeRecs([]);
+      return;
+    }
+    let active = true;
+    fetchCommunityRatings([]).then(({ recommendations }) => {
+      if (active && recommendations.length > 0) {
+        setCollaborativeRecs(recommendations);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [ratingsList.length]);
 
   useEffect(() => {
     let active = true;
@@ -981,6 +1010,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     dismissedCardRef.current = null;
     restoredCardRef.current = item.id;
     recordCardClick(item.id, item.brandSlug);
+    recordTasteSignal({
+      itemId: item.id,
+      brandSlug: item.brandSlug,
+      category: item.category,
+      text: `${item.brand} ${item.title} ${item.excerpt || ""}`,
+    });
     if (wasClosed) {
       openedCardIdRef.current = item.id;
     }
@@ -1472,6 +1507,29 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     return picked;
   }, [allUnifiedItems, followedSet, nowMs, brokenImageIds]);
 
+  const recommendedPicks = useMemo(
+    () =>
+      pickRecommendedItems({
+        items: allUnifiedItems,
+        signals: tasteSignals,
+        ratings: userRatings,
+        followedSlugs: followedSet,
+        collaborativeRecs,
+        brokenImageIds,
+        nowMs,
+        limit: 4,
+      }),
+    [
+      allUnifiedItems,
+      tasteSignals,
+      userRatings,
+      followedSet,
+      collaborativeRecs,
+      brokenImageIds,
+      nowMs,
+    ]
+  );
+
   useEffect(() => {
     setVisibleCount(24);
   }, [
@@ -1635,7 +1693,10 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   latestNavPoolsRef.current = {
     feed: displayItems.filter((i) => i.kind !== "sighting"),
     "trending-strip": topTrendingItems.map((t) => t.item),
-    "for-you-strip": forYouSpotlightItems,
+    "for-you-strip":
+      followedBrands.length > 0
+        ? forYouSpotlightItems
+        : recommendedPicks.map((p) => p.item),
   };
 
   const visibleItems = useMemo(
@@ -1817,58 +1878,212 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         </section>
       )}
 
-      {/* Personalized "For You" Homepage Strip (shown when reader follows 1+ brands) */}
-      {!liveOnly && filtersHydrated && followedBrands.length > 0 && (
-        <section
-          aria-labelledby="home-for-you-heading"
-          className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3.5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shrink-0">
-                <Star className="w-3 h-3 fill-current" aria-hidden="true" />
-                For You
-              </span>
-              <h2
-                id="home-for-you-heading"
-                className="text-sm sm:text-base font-black text-[var(--text-primary)] truncate"
-              >
-                Latest From Your {followedBrands.length}{" "}
-                {followedBrands.length === 1 ? "Followed Brand" : "Followed Brands"}
-              </h2>
+      {/* 2-Tier Personal Brand Hub Strip: Power-User "For You" OR Casual-Visitor "Picked For You" */}
+      {!liveOnly && hubLayout.showRecommended && (
+        filtersHydrated && followedBrands.length > 0 ? (
+          <section
+            aria-labelledby="home-for-you-heading"
+            className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shrink-0">
+                  <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+                  For You
+                </span>
+                <h2
+                  id="home-for-you-heading"
+                  className="text-sm sm:text-base font-black text-[var(--text-primary)] truncate"
+                >
+                  Latest From Your {followedBrands.length}{" "}
+                  {followedBrands.length === 1 ? "Followed Brand" : "Followed Brands"}
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearFilterQueryParams();
+                    setOnlyFollowing(true);
+                    setSelectedBrandSlug("all");
+                    window.requestAnimationFrame(() => {
+                      document
+                        .getElementById("feed")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    });
+                  }}
+                  className="text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  Following Feed
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+                {ratingsList.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => openAccountDrawer("ratings")}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" aria-hidden="true" />
+                    My Ratings ({ratingsList.length})
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => openAccountDrawer("brands")}
+                  className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  Brands
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAccountDrawer("hub")}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
+                  Customize
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-bold shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  clearFilterQueryParams();
-                  setOnlyFollowing(true);
-                  setSelectedBrandSlug("all");
-                  window.requestAnimationFrame(() => {
-                    document
-                      .getElementById("feed")
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  });
-                }}
-                className="text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer"
-              >
-                Following Feed
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => openAccountDrawer("brands")}
-                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                Manage
-              </button>
-            </div>
-          </div>
+            {forYouSpotlightItems.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {forYouSpotlightItems.map((item) => {
+                  const hasImg = Boolean(item.image && !brokenImageIds.has(item.id));
+                  const rec = formatRelativeRecency(
+                    item.publishedAt,
+                    nowMs,
+                    item.publishedFormatted
+                  );
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => openArticleModal(item, "for-you-strip")}
+                      className="group text-left rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-muted-card)] overflow-hidden transition-colors flex flex-row sm:flex-col cursor-pointer"
+                    >
+                      {hasImg && item.image ? (
+                        <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden bg-[var(--bg-subtle)] border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)]">
+                          <img
+                            src={item.image}
+                            alt={item.imageAlt}
+                            width={320}
+                            height={200}
+                            loading="lazy"
+                            decoding="async"
+                            onError={() => markImageBroken(item.id)}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          />
+                        </div>
+                      ) : (
+                        <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-center p-2">
+                          <BrandLogo slug={item.brandSlug} name={item.brand} size="md" />
+                        </div>
+                      )}
+                      <div className="p-2.5 sm:p-3 flex-1 min-w-0 flex flex-col justify-between gap-1.5">
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between gap-1.5 text-[10px] font-bold">
+                            <span className="text-[var(--accent-brand)] uppercase tracking-wide truncate">
+                              {item.brand}
+                            </span>
+                            <span className="text-[var(--text-secondary)] shrink-0">
+                              {rec.short}
+                            </span>
+                          </div>
+                          <p className="text-xs font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-2">
+                            {item.title}
+                          </p>
+                        </div>
+                        <span className="text-[10px] font-bold text-[var(--text-secondary)]">
+                          {item.kind === "editorial" ? "BrandBite Original" : item.type} →
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-xs text-[var(--text-secondary)]">
+                Quiet week so far for your followed brands — we&apos;ll spotlight new drops here the moment they land.
+              </p>
+            )}
 
-          {forYouSpotlightItems.length > 0 ? (
+            {suggestedBrands.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[11px]">
+                <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+                  Suggested for you:
+                </span>
+                {suggestedBrands.map((b) => (
+                  <button
+                    key={b.slug}
+                    type="button"
+                    onClick={async () => {
+                      const res = await toggleFollowBrand(b.slug);
+                      if (res.following) {
+                        showCopyToast(`Following ${b.name}!`);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <span>+ {b.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+        ) : recommendedPicks.length > 0 ? (
+          <section
+            aria-labelledby="home-picked-for-you-heading"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)]/12 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] shrink-0">
+                  <Sparkles className="w-3 h-3" aria-hidden="true" />
+                  Picked For You
+                </span>
+                <h2
+                  id="home-picked-for-you-heading"
+                  className="text-sm sm:text-base font-black text-[var(--text-primary)] truncate"
+                >
+                  {tasteSignals.totalInteractions > 0 || ratingsList.length > 0
+                    ? "Tailored to Your Recent Tastes"
+                    : "Fresh Picks to Get You Started"}
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
+                {ratingsList.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => openAccountDrawer("ratings")}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" aria-hidden="true" />
+                    My Ratings ({ratingsList.length})
+                  </button>
+                ) : (
+                  <Link
+                    href="/specials"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-brand)] hover:underline"
+                  >
+                    <Star className="w-3 h-3" aria-hidden="true" />
+                    Rate Specials
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => openAccountDrawer("hub")}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
+                  Customize
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {forYouSpotlightItems.map((item) => {
+              {recommendedPicks.map(({ item, reason }) => {
                 const hasImg = Boolean(item.image && !brokenImageIds.has(item.id));
                 const rec = formatRelativeRecency(
                   item.publishedAt,
@@ -1914,26 +2129,20 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                           {item.title}
                         </p>
                       </div>
-                      <span className="text-[10px] font-bold text-[var(--text-secondary)]">
-                        {item.kind === "editorial" ? "BrandBite Original" : item.type} →
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate">
+                        {reason}
                       </span>
                     </div>
                   </button>
                 );
               })}
             </div>
-          ) : (
-            <p className="text-xs text-[var(--text-secondary)]">
-              Quiet week so far for your followed brands — we&apos;ll spotlight new drops here the moment they land.
-            </p>
-          )}
 
-          {suggestedBrands.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[11px]">
               <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
-                Suggested for you:
+                Follow brands for your hub:
               </span>
-              {suggestedBrands.map((b) => (
+              {HOME_FOLLOW_STARTERS.slice(0, 6).map((b) => (
                 <button
                   key={b.slug}
                   type="button"
@@ -1949,27 +2158,31 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 </button>
               ))}
             </div>
-          )}
-        </section>
+          </section>
+        ) : null
       )}
 
       {/* Specials On Now, Live Weekly Poll & Social Follow CTA Strip (homepage only) */}
       {!liveOnly && (
         <>
           {/* Glanceable Weekly & Monthly Rotating Specials Strip */}
-          <SpecialsOnNow
-            compact
-            latestByBrand={specialsLatestByBrand}
-            lastSyncedAt={liveFeed.lastSyncedAt}
-          />
+          {hubLayout.showSpecials && (
+            <SpecialsOnNow
+              compact
+              latestByBrand={specialsLatestByBrand}
+              lastSyncedAt={liveFeed.lastSyncedAt}
+            />
+          )}
 
           {/* Live Weekly Poll & Matchup Side-by-Side Widgets (unvoted polls prioritized first) */}
-          <InlinePollsSection
-            sectionId="home-polls"
-            limit={2}
-            hideHeader
-            hideSecondaryOnMobile
-          />
+          {hubLayout.showPolls && (
+            <InlinePollsSection
+              sectionId="home-polls"
+              limit={2}
+              hideHeader
+              hideSecondaryOnMobile
+            />
+          )}
 
           <section
             aria-label="Follow BrandBite on social media"
@@ -2243,11 +2456,23 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 <List className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
+
+            {!liveOnly && (
+              <button
+                type="button"
+                onClick={() => openAccountDrawer("hub")}
+                title="Customize homepage modules"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-2.5 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+                <span>Hub</span>
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Trending Now Strip: Cross-Source Buzz + Live Reader Clicks (Live page, New tab only — waits for filter hydration so saved Trending tab never flashes) */}
-        {liveOnly && topTrendingItems.length > 0 && (() => {
+        {/* Trending Now Strip: Cross-Source Buzz + Live Reader Clicks (respects Customize Hub toggle) */}
+        {hubLayout.showTrending && topTrendingItems.length > 0 && (() => {
           const showTrendingStrip = filtersHydrated && sortBy !== "trending";
           return (
             <div

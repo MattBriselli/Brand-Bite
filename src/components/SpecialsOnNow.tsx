@@ -15,13 +15,22 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  Star,
 } from "lucide-react";
 import { WEEKLY_SPECIALS, type RotationCadence, type WeeklySpecial } from "@/data/weekly-specials";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CopyableTitle } from "@/components/CopyableTitle";
+import { FlavorStarRater } from "@/components/FlavorStarRater";
 import { usePersonalization } from "@/lib/personalization";
+import {
+  fetchCommunityRatings,
+  makeFlavorKey,
+  makeRatingKey,
+  useRatings,
+  type CommunityRatingAggregate,
+} from "@/lib/taste-profile";
 import { fetchCommentCounts } from "@/lib/upvotes";
 import { useCardSwipe } from "@/lib/useCardSwipe";
 import { isTopmostDialog, lockBodyScroll } from "@/lib/modal-layer";
@@ -151,7 +160,25 @@ export function SpecialsOnNow({
   }, [latestByBrand]);
 
   const { followedBrands } = usePersonalization();
+  const { ratings } = useRatings();
+  const [communityRatings, setCommunityRatings] = useState<
+    Record<string, CommunityRatingAggregate>
+  >({});
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+
+  useEffect(() => {
+    let active = true;
+    const ids = activeSpecials.map((s) => s.id);
+    if (ids.length === 0) return;
+    fetchCommunityRatings(ids).then(({ aggregates }) => {
+      if (active && aggregates) {
+        setCommunityRatings(aggregates);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeSpecials]);
 
   const visibleSpecials = useMemo(() => {
     const ordered =
@@ -496,6 +523,9 @@ export function SpecialsOnNow({
           const wantActive = Boolean(userVotes[special.id]?.want);
           const isCommentsOpen = openCommentId === special.id;
           const specialCommentCount = commentCounts[`special-${special.id}`.toLowerCase()] || 0;
+          const ratedCount = Object.values(ratings).filter(
+            (r) => r.itemId === special.id.toLowerCase()
+          ).length;
 
           return (
             <article
@@ -684,23 +714,41 @@ export function SpecialsOnNow({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <button
-                    type="button"
-                    aria-expanded={isCommentsOpen}
-                    onClick={() =>
-                      setOpenCommentId(isCommentsOpen ? null : special.id)
-                    }
-                    className="inline-flex items-center gap-1 font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                    Comments{specialCommentCount > 0 ? ` (${specialCommentCount})` : ""}
-                  </button>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <button
+                      type="button"
+                      aria-expanded={isCommentsOpen}
+                      onClick={() =>
+                        setOpenCommentId(isCommentsOpen ? null : special.id)
+                      }
+                      className="inline-flex items-center gap-1 font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Star
+                        className={`w-3.5 h-3.5 ${
+                          ratedCount > 0 ? "fill-amber-400 text-amber-400" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {ratedCount > 0 ? `${ratedCount} rated` : "Rate"}
+                    </button>
+                    <button
+                      type="button"
+                      aria-expanded={isCommentsOpen}
+                      onClick={() =>
+                        setOpenCommentId(isCommentsOpen ? null : special.id)
+                      }
+                      className="inline-flex items-center gap-1 font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                      {specialCommentCount > 0 ? specialCommentCount : "Discuss"}
+                    </button>
+                  </div>
 
                   <a
                     href={special.menuUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
+                    className="font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 shrink-0"
                   >
                     {special.linkKind === "menu" ? "Live Menu" : "Visit Site"}
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -947,16 +995,45 @@ export function SpecialsOnNow({
                     {special.summary}
                   </p>
 
-                  {special.flavors && special.flavors.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {special.flavors.map((flavor) => (
-                        <span
-                          key={flavor}
-                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-2 py-0.5 text-xs font-semibold text-[var(--text-primary)]"
-                        >
-                          {flavor}
-                        </span>
-                      ))}
+                  {special.flavors && special.flavors.length > 0 ? (
+                    <div className="space-y-2 pt-1.5">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                        Rate Individual Flavors (Saves to My Ratings)
+                      </p>
+                      <div className="grid grid-cols-1 gap-1.5">
+                        {special.flavors.map((flavor) => {
+                          const fKey = makeFlavorKey(flavor);
+                          const aggKey = makeRatingKey(special.id, fKey);
+                          return (
+                            <FlavorStarRater
+                              key={flavor}
+                              compact
+                              itemId={special.id}
+                              flavorKey={fKey}
+                              label={flavor}
+                              brand={special.brand}
+                              brandSlug={special.brandSlug}
+                              category={special.cadence}
+                              community={communityRatings[aggKey] || null}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="pt-1.5">
+                      <FlavorStarRater
+                        compact
+                        itemId={special.id}
+                        flavorKey="overall"
+                        label={special.headline}
+                        brand={special.brand}
+                        brandSlug={special.brandSlug}
+                        category={special.cadence}
+                        community={
+                          communityRatings[makeRatingKey(special.id, "overall")] || null
+                        }
+                      />
                     </div>
                   )}
 

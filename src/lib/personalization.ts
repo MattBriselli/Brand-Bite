@@ -172,7 +172,9 @@ function setStoreState(patch: Partial<PersonalizationState>): void {
   emitPrefsChanged();
 }
 
-export function openAccountDrawer(tab: "alerts" | "brands" = "alerts"): void {
+export type AccountDrawerTab = "alerts" | "brands" | "ratings" | "hub";
+
+export function openAccountDrawer(tab: AccountDrawerTab = "alerts"): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new CustomEvent(OPEN_ACCOUNT_DRAWER_EVENT, { detail: { tab } }));
 }

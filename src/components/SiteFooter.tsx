@@ -89,6 +89,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About BrandBite &amp; Editorial Standards
+                </Link>
+              </li>
+              <li>
                 <Link href="/press" className="hover:text-white transition-colors">
                   Press &amp; Brand Inquiries
                 </Link>
@@ -171,6 +176,10 @@ export function SiteFooter() {
           &copy; {new Date().getFullYear()} BrandBite. Syndicated headlines and thumbnails belong to their respective publishers and restaurant chains.
         </p>
         <p className="flex flex-wrap items-center justify-center gap-3">
+          <Link href="/about" className="hover:text-white underline underline-offset-4 transition-colors">
+            About BrandBite
+          </Link>
+          <span aria-hidden="true">•</span>
           <Link href="/privacy" className="hover:text-white underline underline-offset-4 transition-colors">
             Privacy &amp; Advertising Disclosure
           </Link>

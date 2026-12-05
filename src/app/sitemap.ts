@@ -11,9 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const nowMs = now.getTime();
 
-  // Compute each brand's true latest dispatch/article/special timestamp so Google gets accurate
-  // freshness signals and we only index brand hubs that actually have live coverage.
+  // Compute each brand's true latest timestamp + richness count so Google/AdSense only indexes
+  // substantive brand hubs (Original article, active Special, or >= 3 live dispatches).
   const latestByBrand = new Map<string, number>();
+  const wireCountByBrand = new Map<string, number>();
+  const richBrands = new Set<string>();
+
   for (const item of INITIAL_LIVE_FEED.items || []) {
     const ts = Date.parse(item.publishedAt);
     if (!Number.isFinite(ts)) continue;
@@ -21,6 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of slugs) {
       const prev = latestByBrand.get(slug) || 0;
       if (ts > prev) latestByBrand.set(slug, ts);
+      const nextCount = (wireCountByBrand.get(slug) || 0) + 1;
+      wireCountByBrand.set(slug, nextCount);
+      if (nextCount >= 3) richBrands.add(slug);
     }
   }
   for (const art of ARTICLES) {
@@ -30,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of slugs) {
       const prev = latestByBrand.get(slug) || 0;
       if (ts > prev) latestByBrand.set(slug, ts);
+      richBrands.add(slug);
     }
   }
   for (const special of WEEKLY_SPECIALS) {
@@ -41,12 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const prev = latestByBrand.get(special.brandSlug) || 0;
     const nextTs = Number.isFinite(ts) ? ts : nowMs;
     if (nextTs > prev) latestByBrand.set(special.brandSlug, nextTs);
+    richBrands.add(special.brandSlug);
   }
 
-  // Only include brands with active dispatches, original articles, or rotating weekly specials
-  // (empty brand hubs are marked noindex,follow until live coverage lands).
-  const brandRoutes: MetadataRoute.Sitemap = BRANDS.filter((brand) =>
-    latestByBrand.has(brand.slug)
+  // Only include brands with substantial coverage (thin/empty brand hubs stay noindex,follow).
+  const brandRoutes: MetadataRoute.Sitemap = BRANDS.filter(
+    (brand) => latestByBrand.has(brand.slug) && richBrands.has(brand.slug)
   ).map((brand) => {
     const latestTs = latestByBrand.get(brand.slug)!;
     return {
@@ -106,6 +113,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/newsletter`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     {
       url: `${SITE_URL}/press`,

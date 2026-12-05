@@ -9,6 +9,8 @@ import {
   ChevronRight,
   LogIn,
   LogOut,
+  RotateCcw,
+  SlidersHorizontal,
   Sparkles,
   Star,
   Trash2,
@@ -27,6 +29,7 @@ import {
   type GoogleUserSession,
 } from "@/lib/google-auth";
 import {
+  type AccountDrawerTab,
   clearAllPersonalization,
   computeFollowedAlerts,
   getSuggestedBrands,
@@ -35,10 +38,17 @@ import {
   toggleFollowBrand,
   usePersonalization,
 } from "@/lib/personalization";
+import {
+  removeFlavorRating,
+  resetHubLayout,
+  updateHubLayout,
+  useHubLayout,
+  useRatings,
+} from "@/lib/taste-profile";
 
 interface MyBrandBiteDrawerProps {
   open: boolean;
-  initialTab?: "alerts" | "brands";
+  initialTab?: AccountDrawerTab;
   user: GoogleUserSession | null;
   onClose: () => void;
 }
@@ -50,7 +60,9 @@ export function MyBrandBiteDrawer({
   onClose,
 }: MyBrandBiteDrawerProps) {
   const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
-  const [tab, setTab] = useState<"alerts" | "brands">(initialTab);
+  const { ratingsList } = useRatings();
+  const { layout: hubLayout } = useHubLayout();
+  const [tab, setTab] = useState<AccountDrawerTab>(initialTab);
   const [confirmClear, setConfirmClear] = useState(false);
   const drawerRootRef = useRef<HTMLDivElement | null>(null);
 
@@ -172,13 +184,11 @@ export function MyBrandBiteDrawer({
                 {user ? user.handle : "My BrandBite"}
               </h2>
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] truncate">
-                {user
-                  ? `Synced pseudonym account • ${followedBrands.length} ${
-                      followedBrands.length === 1 ? "brand" : "brands"
-                    }`
-                  : `Saved on this device • ${followedBrands.length} ${
-                      followedBrands.length === 1 ? "brand" : "brands"
-                    }`}
+                {user ? "Synced account" : "Saved on this device"} • {followedBrands.length}{" "}
+                {followedBrands.length === 1 ? "brand" : "brands"}
+                {ratingsList.length > 0
+                  ? ` • ${ratingsList.length} ${ratingsList.length === 1 ? "rating" : "ratings"}`
+                  : ""}
               </p>
             </div>
           </div>
@@ -200,7 +210,7 @@ export function MyBrandBiteDrawer({
         {!user && (
           <div className="shrink-0 bg-[var(--bg-muted-card)] border-b border-[var(--border-subtle)] px-5 py-3 flex items-center justify-between gap-3">
             <p className="text-xs text-[var(--text-secondary)] leading-snug">
-              Sign in to sync your followed brands across devices &amp; keep your alerts up to date.
+              Sign in to sync your followed brands, ratings &amp; alerts across devices.
             </p>
             <button
               type="button"
@@ -214,18 +224,18 @@ export function MyBrandBiteDrawer({
         )}
 
         {/* Tabs */}
-        <div className="shrink-0 border-b border-[var(--border-subtle)] px-5 pt-3 pb-2.5 flex items-center gap-2 bg-[var(--bg-surface)]">
+        <div className="shrink-0 border-b border-[var(--border-subtle)] px-4 sm:px-5 pt-3 pb-2.5 flex flex-wrap items-center gap-1.5 bg-[var(--bg-surface)]">
           <button
             type="button"
             onClick={() => setTab("alerts")}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
               tab === "alerts"
                 ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
                 : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
             <Bell className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Drop Alerts</span>
+            <span>Alerts</span>
             {unreadCount > 0 && (
               <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[10px] leading-none font-black">
                 {unreadCount}
@@ -236,14 +246,43 @@ export function MyBrandBiteDrawer({
           <button
             type="button"
             onClick={() => setTab("brands")}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
               tab === "brands"
                 ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
                 : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
             <Star className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>My Brands ({followedBrands.length})</span>
+            <span>Brands ({followedBrands.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab("ratings")}
+            className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+              tab === "ratings"
+                ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <Star
+              className={`w-3.5 h-3.5 ${ratingsList.length > 0 ? "fill-amber-400 text-amber-400" : ""}`}
+              aria-hidden="true"
+            />
+            <span>Ratings ({ratingsList.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab("hub")}
+            className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+              tab === "hub"
+                ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Customize</span>
           </button>
         </div>
 
@@ -387,7 +426,7 @@ export function MyBrandBiteDrawer({
                 })}
               </div>
             )
-          ) : (
+          ) : tab === "brands" ? (
             <div className="space-y-4">
               {followedBrandObjs.length > 0 ? (
                 <div className="space-y-2">
@@ -470,6 +509,185 @@ export function MyBrandBiteDrawer({
                   </div>
                 </div>
               )}
+            </div>
+          ) : tab === "ratings" ? (
+            <div className="space-y-3">
+              <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
+                Your personal tasting log — your 1–5★ scores tune your{" "}
+                <span className="font-bold text-[var(--text-primary)]">Picked For You</span>{" "}
+                recommendations alongside similar tasters.
+              </p>
+
+              {ratingsList.length === 0 ? (
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-5 text-center space-y-3">
+                  <Star
+                    className="w-7 h-7 mx-auto text-amber-400 fill-amber-400/25"
+                    aria-hidden="true"
+                  />
+                  <div className="space-y-1">
+                    <p className="text-sm font-black text-[var(--text-primary)]">
+                      Start your tasting log
+                    </p>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      Rate this week&apos;s Crumbl cookies, rotating specials, or any drop card from 1 to 5 stars and add a quick note.
+                    </p>
+                  </div>
+                  <Link
+                    href="/specials"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-3.5 py-2 text-xs font-extrabold text-white transition-colors"
+                  >
+                    Rate This Week&apos;s Specials →
+                  </Link>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {ratingsList.map((r) => (
+                    <div
+                      key={r.key}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3 space-y-1.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <Link
+                            href={`/brands/${r.brandSlug}`}
+                            onClick={onClose}
+                            className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] hover:underline"
+                          >
+                            {r.brand}
+                          </Link>
+                          <p className="text-xs font-extrabold text-[var(--text-primary)] leading-snug">
+                            {r.label}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            removeFlavorRating(r.key);
+                            showCopyToast("Rating removed.");
+                          }}
+                          aria-label={`Remove rating for ${r.label}`}
+                          className="p-1 text-[var(--text-secondary)] hover:text-red-600 transition-colors cursor-pointer shrink-0"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-1">
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <Star
+                            key={n}
+                            className={`w-3.5 h-3.5 ${
+                              n <= r.rating
+                                ? "fill-amber-400 text-amber-400"
+                                : "text-[var(--border-strong)]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                        ))}
+                        <span className="ml-1 text-[11px] font-black text-[var(--text-primary)] tabular-nums">
+                          {r.rating}/5
+                        </span>
+                      </div>
+
+                      {r.note && (
+                        <p className="text-xs text-[var(--text-secondary)] italic leading-snug">
+                          &ldquo;{r.note}&rdquo;
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
+                Make BrandBite your personal brand hub — choose which sections appear on your homepage. Changes save instantly.
+              </p>
+
+              <div className="space-y-2">
+                {(
+                  [
+                    {
+                      key: "showRecommended",
+                      title: "Picked For You / For You",
+                      desc: "Personalized drops from your followed brands, star ratings & viewing habits",
+                    },
+                    {
+                      key: "showSpecials",
+                      title: "Specials On Now",
+                      desc: "Weekly Crumbl cookies, rotating bagel schmears & flavor star ratings",
+                    },
+                    {
+                      key: "showPolls",
+                      title: "Weekly Polls",
+                      desc: "Fun live matchups & community food votes",
+                    },
+                    {
+                      key: "showTrending",
+                      title: "Trending Now Strip",
+                      desc: "Cross-source buzz & trending drops spotlight",
+                    },
+                  ] as const
+                ).map((mod) => {
+                  const enabled = hubLayout[mod.key];
+                  return (
+                    <button
+                      key={mod.key}
+                      type="button"
+                      role="switch"
+                      aria-checked={enabled}
+                      onClick={() => {
+                        updateHubLayout({ [mod.key]: !enabled });
+                      }}
+                      className="w-full text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)]/60 px-3.5 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-extrabold text-[var(--text-primary)]">
+                          {mod.title}
+                        </p>
+                        <p className="text-[11px] text-[var(--text-secondary)] leading-snug mt-0.5">
+                          {mod.desc}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                          enabled ? "bg-[var(--accent-brand)]" : "bg-[var(--border-strong)]"
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${
+                            enabled ? "translate-x-4.5" : "translate-x-1"
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pt-1 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetHubLayout();
+                    showCopyToast("Homepage layout reset to default.");
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  Reset to default
+                </button>
+                <Link
+                  href="/#feed"
+                  onClick={onClose}
+                  className="text-xs font-bold text-[var(--accent-brand)] hover:underline"
+                >
+                  View Homepage →
+                </Link>
+              </div>
             </div>
           )}
         </div>
