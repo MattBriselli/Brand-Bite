@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-05T12:17:48.936Z",
-  "totalItems": 1140,
+  "lastSyncedAt": "2026-12-05T15:17:49.173Z",
+  "totalItems": 1150,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 17
+      "count": 16
     },
     {
       "id": "coffee-sweets-wire",
@@ -162,7 +162,7 @@
       "url": "https://news.google.com/rss/search?q=site:businesswire.com+(restaurant+OR+snack+OR+coffee+OR+pizza+OR+ice+cream)+(limited-time+OR+flavor+OR+menu+OR+launches)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.businesswire.com",
       "status": "ok",
-      "count": 6
+      "count": 5
     },
     {
       "id": "cpg-breakfast-snacks-bevs-wire",
@@ -234,7 +234,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 17
+      "count": 16
     },
     {
       "id": "thetakeout",
@@ -242,7 +242,7 @@
       "url": "https://www.thetakeout.com/feed/",
       "homepage": "https://www.thetakeout.com",
       "status": "ok",
-      "count": 11
+      "count": 12
     },
     {
       "id": "dailymeal",
@@ -270,6 +270,173 @@
     }
   ],
   "items": [
+    {
+      "id": "thetakeout-f03cce1e77d8",
+      "title": "10 Trader Joe's Dinners That Are Way Cheaper Than Takeout In 2026",
+      "url": "https://www.thetakeout.com/2332933/trader-joes-dinners-cost/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-05T15:00:00.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Takeout is convenient but isn't always your cheapest option for dinner. But at Trader Joe's, you'll find 10 great meals at a fraction of takeout costs.",
+      "image": "https://www.thetakeout.com/img/gallery/10-trader-joes-dinners-that-are-way-cheaper-than-takeout-in-2026/l-intro-1795805917.jpg",
+      "tags": [
+        "Grocery"
+      ]
+    },
+    {
+      "id": "thetakeout-fa8743fd7b72",
+      "title": "Trader Joe's Peppermint Bark Vs Williams-Sonoma: Who Makes The Better Peppermint Bark",
+      "url": "https://www.thetakeout.com/2335278/trader-joes-vs-william-sonoma-peppermint-bark-review/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-05T14:40:00.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "William Sonoma's peppermint bark has been a holiday staple since the late '90s, but can the Christmas candy hold its own against the Trader Joe's version?",
+      "image": "https://www.thetakeout.com/img/gallery/trader-joes-peppermint-bark-vs-williams-sonoma-who-makes-the-better-peppermint-bark/l-intro-1796325185.jpg",
+      "tags": [
+        "News",
+        "Grocery Products"
+      ]
+    },
+    {
+      "id": "tastingtable-dbb1f49fcd86",
+      "title": "Don't Bother Melting Chocolate — Coat Pretzels In Another Sweet Hershey's Product For An Easier Snack",
+      "url": "https://www.tastingtable.com/2330540/easy-chocolate-covered-pretzels-hersheys-syrup/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-05T14:30:00.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Hershey's",
+      "brandSlug": "hersheys",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Looking for a quick and simple way to make chocolate-covered pretzels? Forget about melting bits of chocolate and opt for this liquified Hershey's product.",
+      "image": "https://www.tastingtable.com/img/gallery/dont-bother-melting-chocolate-coat-pretzels-in-another-sweet-hersheys-product-for-an-easier-snack/l-intro-1796043258.jpg",
+      "tags": [
+        "Baking Tips",
+        "How-Tos"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-765231a28184",
+      "title": "9 Culver's Chicken Items, Ranked Worst To Best - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0zUGpoZVhZNm1HTFd1QmdMbXZXRkttQnc2ZEtkNmhJdEJVRTlad1NaVlZqZnlrUFV4eS1tZThJREJnaGk1MVBVamRCRHk1eWlOZ0JIeHc2bkNwc2lhQ24xRGQ1bUozSUV5cXZvSld4Z0dTMXM?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-05T14:23:00.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Culver's",
+      "brandSlug": "culvers",
+      "type": "Review",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Mashed • Filed under Culver's (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "tastingtable-0fab9a177d1a",
+      "title": "10 Baking Staples You Should Always Buy At Aldi",
+      "url": "https://www.tastingtable.com/2331670/baking-staples-buy-aldi/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-05T14:20:00.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Aldi has a lot of fantastic, well-made items for all your baking needs. We compiled a list of the staples that people really enjoy.",
+      "image": "https://www.tastingtable.com/img/gallery/10-baking-staples-you-should-always-buy-at-aldi/l-intro-1796076225.jpg",
+      "tags": [
+        "Stores And Chains",
+        "Baking Tips"
+      ]
+    },
+    {
+      "id": "tastingtable-a77a1e945daa",
+      "title": "Transform Yellow Cake Mix And Mini Reese's Cups Into Rich And Easy Banana Bread (Just 5 Ingredients)",
+      "url": "https://www.tastingtable.com/2327888/yellow-cake-mix-banana-bread-reeses/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-05T14:00:00.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Reese's",
+      "brandSlug": "reeses",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "If you've got cake mix, bananas, and Reese's, you're well on your way to enjoying this easy bread (you probably have the other two ingredients in the fridge).",
+      "image": "https://www.tastingtable.com/img/gallery/transform-yellow-cake-mix-and-mini-reeses-cups-into-rich-and-easy-banana-bread-just-5-ingredients/l-intro-1795615332.jpg",
+      "tags": [
+        "Baking Tips",
+        "How-Tos"
+      ]
+    },
+    {
+      "id": "eatthis-b21a23c293fd",
+      "title": "What $10 Gets You for a Burger Meal at McDonald’s, Wendy’s and Burger King",
+      "url": "https://www.eatthis.com/best-burger-meals-under-10-mcdonalds-wendys-burger-king/",
+      "sourceId": "eatthis",
+      "sourceName": "Eat This, Not That!",
+      "sourceBadgeColor": "#059669",
+      "publishedAt": "2026-12-05T13:00:02.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "Deal",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Fast food used to be not only, well, fast, but also a much more budget-friendly alternative to dining at sit-down restaurants. One of the biggest gripes diners have expressed over the past few years is that fast food has become prohibitively expensive. Many chains have listened and started adding value meals and deals to their menus.",
+      "image": "https://www.eatthis.com/wp-content/uploads/sites/4/2026/12/Wendys-6-Biggie-Bag.png?strip=all&w=640",
+      "tags": [
+        "Restaurants",
+        "Burger King",
+        "Fast Food",
+        "McDonald's",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Burger King",
+        "McDonald's",
+        "Wendy's"
+      ],
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "mcdonalds",
+        "wendys"
+      ]
+    },
+    {
+      "id": "diners-casual-wire-b1fa2032810b",
+      "title": "Kentucky Woman Says a Cracker Barrel Manager Asked for the $11.89 Dinner Price After Her Mother’s Lunch Special Plate Came With 2 Sides - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQMEt1eWo5emhLdXpzbkpnaEpMWG51SFl4SmR5QnVzbm4zanlhTmdBbFVDRS1Id1lqajl1UkVmSGdtdmV2UGlUUlMwZzhkNDlPbW51Qkp1SW9GYlJhNjA5WFB1dkdBZkotd3YtWHJCRjdndFBkYV8tNnpIYUFWSU5EaElYUzhCWjRsa2tTbmJVUFZGRUYyVW81N09wY211M2RQdHBRTlMxUGxCWHlTMUcxaU1jcFNZRy1hM3p3Q1FMNmEyUm1aOWhUdm9tQWJETENVVDJ6M0NVRzZRc1ZjYkRRU2k3aFlkOGFNN29XUllNMTYxTkYxSHBJeEZkbUE5VHdLa0ZNcjM2aHVGRnhhc25HNnluUWVpMDRrVWhOU0NxZC1zcUREZW9R?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-05T12:21:11.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "Deal",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Cracker Barrel (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
     {
       "id": "chowhound-48db9d9665e5",
       "title": "These 2 Texas Roadhouse Appetizers Make A Saucy, Spicy Meal When Combined",
@@ -354,6 +521,25 @@
       ]
     },
     {
+      "id": "tastingtable-9aef37b35117",
+      "title": "Five Guys Sources Some Of Its High-Quality Beef From This Family-Owned Supplier",
+      "url": "https://www.tastingtable.com/2330350/five-guys-high-quality-beef-burgers-family-owned-supplier/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-05T11:30:00.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "Five Guys",
+      "brandSlug": "five-guys",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Five Guys is known for serving high-quality, and highly expensive, fast food burgers - but what exactly makes the beef special? That'd be its supplier.",
+      "image": "https://www.tastingtable.com/img/gallery/five-guys-sources-some-of-its-high-quality-beef-from-this-family-owned-supplier/l-intro-1795997563.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
       "id": "eatthis-af028c0b58eb",
       "title": "7 Denny’s Dinners That Give You the Most Food for Your Money",
       "url": "https://www.eatthis.com/dennys-dinners-most-food-for-your-money/",
@@ -373,23 +559,6 @@
         "Dinner",
         "Restaurant Chains"
       ]
-    },
-    {
-      "id": "burger-taco-wire-4b0e4da363c2",
-      "title": "McDonald’s Is Releasing an All-New Holiday Meal for a Limited Time - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZUGxjNVNXb0VlZXh2S29PMmtjX1NiaWR6WW9MWnlpM040OVdnVUZtR01BeTc1UURHTGZsbDYyRnQyRG1LLXZwZTJBMk9nZWpJSTBLeWxVUmVwQ2xKc0xRM3h4U2N5dlhhQzFiN3VR?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-05T09:55:51.000Z",
-      "publishedFormatted": "Dec 5, 2026",
-      "brand": "McDonald's",
-      "brandSlug": "mcdonalds",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "burger-taco-wire-83c4332c2eca",
@@ -2546,6 +2715,23 @@
       "tags": []
     },
     {
+      "id": "burger-taco-wire-4b0e4da363c2",
+      "title": "McDonald’s Is Releasing an All-New Holiday Meal for a Limited Time - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZUGxjNVNXb0VlZXh2S29PMmtjX1NiaWR6WW9MWnlpM040OVdnVUZtR01BeTc1UURHTGZsbDYyRnQyRG1LLXZwZTJBMk9nZWpJSTBLeWxVUmVwQ2xKc0xRM3h4U2N5dlhhQzFiN3VR?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-04T08:00:00.000Z",
+      "publishedFormatted": "Dec 4, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "trader-joes-new-drops-0a61c55e3325",
       "title": "Trader Joe's Italian Chocolate Chip Sfogliatelle Are the Holiday Freezer Find Nobody Can Pronounce - stupidDOPE",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbnhOeHFSMkVXWkU0TmpPX1l5OF9oME1xMEtrSS03cWg3UFg5Nl9EX25VLXE4eVZhbldRY1JkUU15VFJ5OWNwd0VuemxmbWpSdkRVQjhqVzhpSm1zQzRuQWdaSWNmZTEtN3NaZTFTZkVRcGRrTklwNFkxRnlSRVVPQjlpNkg0d1k3aW84aVBYNjJ3Uzl4YkpDd2NTcnMyNHdxYU1fdDd3TXB2bjEwTHhoSERiNlpFTXpib3l2Y2Y0S1NsN1A4OEdiQg?oc=5",
@@ -2922,9 +3108,9 @@
       ]
     },
     {
-      "id": "burger-taco-wire-d425ee7e6fa0",
-      "title": "Fan-favorite Taco Bell international menu item to debut in the US next week - wtol.com",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPc2dldzgzTUhLSHVBQWNpX0NKalhUWlhvbjR2cGJOaldmRnN1UHpuSnhqLS1MS3FpYTZnMmlnQVNVN0JQZC1wOWhEdk1nMDJ3aHI2NHlnMGU4dGQ3cVdtX0VPYy01dUZwTzZ3cUF4Smk2dk5UajRsendjTDFaRXhoaUt5Y0VMeENsQjI4eGxOblNQVUpsTTN4bXhGRWkzaExjQ1pCZHNGOWc5dWR0cDYxOE1TekZHZkJYYzhaZlhUTFU0T0pKTkl3VWxWWlRMY1RmQmFYSzBNc1UwNmFTZEU4?oc=5",
+      "id": "burger-taco-wire-1ac37623adff",
+      "title": "Fan-favorite Taco Bell international menu item to debut in the US next week - KING5.com",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPM29KS3BvcG9sekY4S1pLMlVsUWxkVWlNTkNlYTA4cHJONE9CWEVWeVZiSXVIbkh4WGcxQ1pwSUM1UlV1bFRVQTFWRWJXdDJ2UGFTdDBNbU9PVVotamZHeXFaR09vbGc1U3dNNmUtT1BWZ3FiNmk1WUJxM1JHMkp6eEQzRXFzMDMwWVRHWVZhLWd2cHNQZEUyWlh1VHhYX2VzeGYtU24tUlFGanJLYkZJdFM5Q1VIV1FhZTJXWkVQQWZnNGRnU3FCV1pwd0tWdUpvZ3EycHRfRG82SHBwX2ZWbA?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -2934,7 +3120,7 @@
       "brandSlug": "taco-bell",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by wtol.com • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by KING5.com • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -4768,9 +4954,9 @@
       ]
     },
     {
-      "id": "trader-joes-new-drops-cb18bf5e3998",
-      "title": "Trader Joe’s Has a Nostalgic New Dessert, and Shoppers Are ‘Buying 5’ - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNd19JMWtIZGg5LU55V3h1Q1pzOHFWRTljb2ZTR01OLUlPM2VBOVpMR2FjWk5iYXdPY3JmaGlSWnlqOXA3UHRPWkRmWDFRclVrR2Z2ZEdSUVZKdENDU3hULXBoZ0J1VWp0a2Q2ODBFOV9iak1qeGJfeC1aLTV1ZnlqUV91SQ?oc=5",
+      "id": "trader-joes-new-drops-ca4771d7e014",
+      "title": "Trader Joe’s Has a Nostalgic New Dessert, and Shoppers Are ‘Buying 5’ - AOL.com",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQ3ZoSmtxVlV4SXpSWTJUQ2h3d284aFVMc0lXUVFPaGRubUtvNGxXSEloSl94T3RUYVJoNGZhcXk3anVpOW5pUXdLU2gyRkwtVWs1THdaYWd1SVZ0SVI2a1lsakY1V0pRSzVGNkwwdllHeHhGUkkwWjNaREVLcmtLR1p4d20yUWN6?oc=5",
       "sourceId": "trader-joes-new-drops",
       "sourceName": "Trader Joe's New Product Drops",
       "sourceBadgeColor": "#047857",
@@ -4780,7 +4966,7 @@
       "brandSlug": "trader-joes",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by AOL.com • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -13952,23 +14138,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-21ff0417700d",
-      "title": "Trader Joe’s Brings Back Beloved Ice Cream Treat After Years-Long Disappearance - Parade Magazine",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGt2MXhyQ1k1b1duemltRTJEVGQ3X3NBaW9WSjhhRlNhRzI2QWRQaExNVjhlZGZ0VWNyTW95R3I5WVQ1SW45Uzc5UGowN3Zid1JFbGJKMFcyRXdCcjZLU0c1SXlpWFI3N1VqdzRJbmNJaWxZUU1JN0RtTjBNWWhIM0E4Tm5wbjV4V2dFRXNHTjBoNndfNllfZXBRZWZINHhrV3JhcQ?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-11-25T19:13:03.000Z",
-      "publishedFormatted": "Nov 25, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Parade Magazine • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "impulsivebuy-e56323342c7d",
       "title": "SPOTTED: M&M’s Holiday Blend Holiday Movie-Inspired Packaging",
       "url": "https://www.theimpulsivebuy.com/wordpress/2026/11/25/spotted-mms-holiday-blend-holiday-movie-inspired-packaging/",
@@ -14201,6 +14370,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Tasting Table • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-21ff0417700d",
+      "title": "Trader Joe’s Brings Back Beloved Ice Cream Treat After Years-Long Disappearance - parade.com",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGt2MXhyQ1k1b1duemltRTJEVGQ3X3NBaW9WSjhhRlNhRzI2QWRQaExNVjhlZGZ0VWNyTW95R3I5WVQ1SW45Uzc5UGowN3Zid1JFbGJKMFcyRXdCcjZLU0c1SXlpWFI3N1VqdzRJbmNJaWxZUU1JN0RtTjBNWWhIM0E4Tm5wbjV4V2dFRXNHTjBoNndfNllfZXBRZWZINHhrV3JhcQ?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "publishedFormatted": "Nov 25, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by parade.com • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -16434,23 +16620,6 @@
       "tags": []
     },
     {
-      "id": "prnewswire-food-drops-9d0488f8913f",
-      "title": "Corner Bakery Cafe Launches New Coffee Lineup with Java City - PR Newswire",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQXzNra0RLbDNJZzFXY0VCdVp2NDF1WU5ZZ2tYNFRqX1ZFVFZTamNFclREY0c2QnVrRWxaYWliRjZ1VktnN3YtMVVIcDF1VzlGY0l4ZkFTTGdhTWJrMDJfbXh1a3FTUjdDV0xiWWExaUhNd2NjMEQwSXl1ejZqd3hPaC1VZmh1QTUwWDJxdVJ4M3FnWjhaV0xGTF8yMzJKSkRkelBNSFdEeC0xSVVTWlhEaGVrQzhZWGM?oc=5",
-      "sourceId": "prnewswire-food-drops",
-      "sourceName": "PR Newswire Food & Beverage",
-      "sourceBadgeColor": "#0284c7",
-      "publishedAt": "2026-11-11T15:08:00.000Z",
-      "publishedFormatted": "Nov 11, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by PR Newswire • Filed under Fast-Food & Snack Desk (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-e44c13432579",
       "title": "I Tried Panera's New Holiday Menu, And One Item Was a Major Miss - Food Network",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSmRlUW1VenJWR29uVURMOUtBOTZUMm4xczdMY3JUWXdaVjM1dEtyUXZ1aWRiRENuRlpSdFlra1plZjlySlNrNDQtWGVBYWxLT3ZQQXhsVXQxYl91VnlGcEU4SVNJRDFkVXZjQjk4aHljQXlQeHZkeFc0M3NhTjF3MHpUM2pjUQ?oc=5",
@@ -16481,6 +16650,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Restaurant Dive • Filed under Applebee's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "prnewswire-food-drops-9d0488f8913f",
+      "title": "Corner Bakery Cafe Launches New Coffee Lineup with Java City - PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQXzNra0RLbDNJZzFXY0VCdVp2NDF1WU5ZZ2tYNFRqX1ZFVFZTamNFclREY0c2QnVrRWxaYWliRjZ1VktnN3YtMVVIcDF1VzlGY0l4ZkFTTGdhTWJrMDJfbXh1a3FTUjdDV0xiWWExaUhNd2NjMEQwSXl1ejZqd3hPaC1VZmh1QTUwWDJxdVJ4M3FnWjhaV0xGTF8yMzJKSkRkelBNSFdEeC0xSVVTWlhEaGVrQzhZWGM?oc=5",
+      "sourceId": "prnewswire-food-drops",
+      "sourceName": "PR Newswire Food & Beverage",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-11-11T08:00:00.000Z",
+      "publishedFormatted": "Nov 11, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by PR Newswire • Filed under Fast-Food & Snack Desk (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -17671,6 +17857,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-30T03:45:34.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-a0bb16f16b91",
+      "title": "Fried Chicken & Biscuits in Myrtle Beach - Renee Dr, SC | Bojangles 3710 Renee Dr, Myrtle Beach, SC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNGJpVzgzX1pnd0F1dGVvaTBrVjUxejJJbjdES0F1RjF4V2Yxd1hWWGFUR1pHcnZDc1N6MkpQSWx6UFBiWkxLcnZsMnBXQ2pIcndqLU91ckRQcTNhVW5XMDVmTlNVenBfWkdEUW1Ta09SSi1vTk9KNk8zMkUySFZLUVNrMlJ5X3B3aFk1bVpqT200dks5WE81dEQzNkRfekJj?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T03:41:11.000Z",
       "publishedFormatted": "Oct 30, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
