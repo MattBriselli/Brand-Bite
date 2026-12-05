@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Tag, ExternalLink, Sparkles } from "lucide-react";
 import { HomeFeed } from "@/components/HomeFeed";
+import { OutboundLink } from "@/components/OutboundLink";
 import { ARTICLES } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
@@ -166,15 +167,18 @@ export default function DealsPage() {
                 );
 
                 return item.isExternal ? (
-                  <a
+                  <OutboundLink
                     key={item.code}
                     href={item.href}
+                    surface="deals"
+                    brandSlug={item.brandSlug || item.brand.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+                    itemSlug={item.code.toLowerCase()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block"
                   >
                     {content}
-                  </a>
+                  </OutboundLink>
                 ) : (
                   <Link key={item.code} href={item.href} className="block">
                     {content}

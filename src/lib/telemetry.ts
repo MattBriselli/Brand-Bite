@@ -107,3 +107,42 @@ export function recordShareClick(params: {
 
   sendTelemetryBeacon("/telemetry/share", { path, channel });
 }
+
+export type OutboundSurface =
+  | "tracker_product"
+  | "tracker_menu"
+  | "deals"
+  | "specials"
+  | "review"
+  | "brand_hub"
+  | "other";
+
+export function recordOutboundClick(params: {
+  surface: OutboundSurface;
+  brandSlug?: string;
+  itemSlug?: string;
+  targetUrl: string;
+}): void {
+  if (!params.targetUrl) return;
+  const brandSlug = (params.brandSlug || "unknown")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "")
+    .slice(0, 64);
+  const itemSlug = (params.itemSlug || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "")
+    .slice(0, 96);
+
+  sendTelemetryBeacon(
+    "/telemetry/outbound-click",
+    {
+      surface: params.surface,
+      brandSlug: brandSlug || "unknown",
+      itemSlug,
+      targetUrl: params.targetUrl.slice(0, 260),
+    },
+    { preferSendBeacon: true }
+  );
+}

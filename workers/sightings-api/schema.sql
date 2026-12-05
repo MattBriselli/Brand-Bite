@@ -283,6 +283,19 @@ CREATE TABLE IF NOT EXISTS share_clicks_daily (
 CREATE INDEX IF NOT EXISTS idx_share_clicks_daily_day
   ON share_clicks_daily (day_bucket DESC);
 
+CREATE TABLE IF NOT EXISTS outbound_clicks_daily (
+  day_bucket TEXT NOT NULL,
+  surface TEXT NOT NULL,
+  brand_slug TEXT NOT NULL,
+  item_slug TEXT NOT NULL DEFAULT '',
+  target_host TEXT NOT NULL DEFAULT '',
+  clicks INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day_bucket, surface, brand_slug, item_slug, target_host)
+);
+
+CREATE INDEX IF NOT EXISTS idx_outbound_clicks_daily_day
+  ON outbound_clicks_daily (day_bucket DESC);
+
 -- Cloudflare D1 Schema for 1-5 Star Flavor / Drop Ratings (Collaborative Filtering, Zero PII)
 CREATE TABLE IF NOT EXISTS item_ratings (
   item_id TEXT NOT NULL,

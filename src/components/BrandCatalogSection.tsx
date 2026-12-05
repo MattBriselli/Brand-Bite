@@ -32,6 +32,7 @@ import {
 } from "@/lib/taste-profile";
 import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { recordOutboundClick } from "@/lib/telemetry";
 
 const CATALOG_SORT_STORAGE_KEY = "brandbite:catalog-sort";
 
@@ -459,6 +460,14 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
             href={catalog.officialMenuUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              recordOutboundClick({
+                surface: "tracker_menu",
+                brandSlug: catalog.brandSlug,
+                itemSlug: "official-menu",
+                targetUrl: catalog.officialMenuUrl,
+              })
+            }
             className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent-brand)] hover:underline"
           >
             Official {catalog.brandName} Menu
@@ -700,6 +709,14 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                       href={getCatalogItemProductUrl(catalog, item)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        recordOutboundClick({
+                          surface: "tracker_product",
+                          brandSlug: catalog.brandSlug,
+                          itemSlug: item.slug,
+                          targetUrl: getCatalogItemProductUrl(catalog, item),
+                        })
+                      }
                       title={`View ${item.name} on ${catalog.brandName}'s website`}
                       className="group/thumb w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shrink-0 flex items-center justify-center shadow-2xs"
                     >
@@ -757,6 +774,14 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                         href={getCatalogItemProductUrl(catalog, item)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          recordOutboundClick({
+                            surface: "tracker_product",
+                            brandSlug: catalog.brandSlug,
+                            itemSlug: item.slug,
+                            targetUrl: getCatalogItemProductUrl(catalog, item),
+                          })
+                        }
                         title={`View ${item.name} on ${catalog.brandName}'s website`}
                         className="group/item inline-flex items-baseline gap-1.5 hover:text-[var(--accent-brand)] transition-colors"
                       >

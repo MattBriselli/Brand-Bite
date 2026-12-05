@@ -3773,6 +3773,9 @@ async function handlePageviewTelemetryRequest(request, env) {
   const authState = raw?.authState === "logged_in" ? "logged_in" : "logged_out";
   const rawPath = typeof raw?.path === "string" ? raw.path.split("?")[0].split("#")[0].trim() : "/";
   const path = (rawPath.startsWith("/") ? rawPath : `/${rawPath}`).slice(0, 120) || "/";
+  if (path === "/drops-inbox" || path.startsWith("/drops-inbox/")) {
+    return noContentTelemetryResponse(request);
+  }
   const sessionId = cleanText(raw?.sessionId || "", 64);
   const country = String(request.cf?.country || "XX").toUpperCase().slice(0, 2);
 
@@ -4066,6 +4069,72 @@ async function handleShareTelemetryRequest(request, env) {
     return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
   } catch (err) {
     console.error(JSON.stringify({ message: "telemetry_share_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
+const VALID_OUTBOUND_SURFACES = new Set([
+  "tracker_product",
+  "tracker_menu",
+  "deals",
+  "specials",
+  "review",
+  "brand_hub",
+  "other",
+]);
+
+async function handleOutboundClickTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 512);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
+
+  const rawSurface = cleanText(raw?.surface || "other", 32)
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, "");
+  const surface = VALID_OUTBOUND_SURFACES.has(rawSurface) ? rawSurface : "other";
+
+  const brandSlug =
+    cleanText(raw?.brandSlug || "unknown", 64)
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "") || "unknown";
+
+  const itemSlug = cleanText(raw?.itemSlug || "", 96)
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "");
+
+  let targetHost = "";
+  const rawTarget = typeof raw?.targetUrl === "string" ? raw.targetUrl.trim() : "";
+  const rawHost = typeof raw?.targetHost === "string" ? raw.targetHost.trim() : "";
+  if (rawTarget && /^https?:\/\//i.test(rawTarget)) {
+    try {
+      targetHost = new URL(rawTarget).hostname.toLowerCase().replace(/^www\./, "").slice(0, 100);
+    } catch {
+      targetHost = "";
+    }
+  } else if (rawHost) {
+    targetHost = rawHost
+      .toLowerCase()
+      .replace(/^www\./, "")
+      .replace(/[^a-z0-9.-]/g, "")
+      .slice(0, 100);
+  }
+
+  try {
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      `INSERT INTO outbound_clicks_daily (day_bucket, surface, brand_slug, item_slug, target_host, clicks)
+       VALUES (?, ?, ?, ?, ?, 1)
+       ON CONFLICT(day_bucket, surface, brand_slug, item_slug, target_host) DO UPDATE SET
+         clicks = outbound_clicks_daily.clicks + 1`
+    )
+      .bind(dayBucket, surface, brandSlug, itemSlug, targetHost)
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(
+      JSON.stringify({ message: "telemetry_outbound_click_failed", error: String(err) })
+    );
     return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
   }
 }
@@ -4499,6 +4568,10 @@ export default {
 
     if (url.pathname === "/telemetry/share") {
       return handleShareTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/outbound-click") {
+      return handleOutboundClickTelemetryRequest(request, env);
     }
 
     if (url.pathname === "/article-preview") {
@@ -5231,17 +5304,56 @@ async function handleDropEmailsRequest(request, env, url) {
   const adminHeader = (request.headers.get("X-Admin-Token") || "").trim();
   const provided = authHeader || adminHeader;
 
+  const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+  const ipHash = await hashIp(ip, `${env.IP_HASH_SALT || "brandbite"}:drop-emails`);
+  const country = String(request.cf?.country || "XX").toUpperCase().slice(0, 2);
+  const ua = cleanText(request.headers.get("User-Agent") || "", 120);
+
   if (!provided) {
+    console.warn(
+      JSON.stringify({
+        message: "drop_emails_auth_denied",
+        status: 401,
+        reason: "missing_credentials",
+        method: request.method,
+        ipHash,
+        country,
+        ua,
+      })
+    );
     return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
   }
 
   let authorized = Boolean(expected && provided === expected);
+  let actor = authorized ? "admin_token" : "unknown";
   if (!authorized) {
     const user = await verifyGoogleIdToken(provided, env);
     if (!user) {
+      console.warn(
+        JSON.stringify({
+          message: "drop_emails_auth_denied",
+          status: 401,
+          reason: "invalid_token",
+          method: request.method,
+          ipHash,
+          country,
+          ua,
+        })
+      );
       return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
     }
     if (!user.isAuthor) {
+      console.warn(
+        JSON.stringify({
+          message: "drop_emails_auth_denied",
+          status: 403,
+          reason: "not_owner",
+          method: request.method,
+          pseudoId: user.pseudoId || null,
+          ipHash,
+          country,
+        })
+      );
       return jsonResponse(
         request,
         { ok: false, error: "Forbidden — owner account required" },
@@ -5249,6 +5361,7 @@ async function handleDropEmailsRequest(request, env, url) {
       );
     }
     authorized = true;
+    actor = `owner:${user.pseudoId || "author"}`;
   }
 
   if (request.method === "DELETE") {
@@ -5259,6 +5372,15 @@ async function handleDropEmailsRequest(request, env, url) {
     await env.DB.prepare(`DELETE FROM brand_drop_emails WHERE id = ?`)
       .bind(id)
       .run();
+    console.log(
+      JSON.stringify({
+        message: "drop_emails_mutation",
+        method: "DELETE",
+        actor,
+        id,
+        ipHash,
+      })
+    );
     return jsonResponse(request, { ok: true, deleted: id }, 200);
   }
 
@@ -5275,6 +5397,16 @@ async function handleDropEmailsRequest(request, env, url) {
         .bind(nextProcessed, id)
         .run();
     }
+    console.log(
+      JSON.stringify({
+        message: "drop_emails_mutation",
+        method: "PATCH",
+        actor,
+        processed: Boolean(nextProcessed),
+        marked: ids.length,
+        ipHash,
+      })
+    );
     return jsonResponse(request, { ok: true, marked: ids.length }, 200);
   }
 

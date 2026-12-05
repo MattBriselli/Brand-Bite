@@ -20,6 +20,7 @@ import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { SearchParamsSync } from "@/components/SearchParamsSync";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { recordShareClick } from "@/lib/telemetry";
 import {
   AUTH_CHANGED_EVENT,
   readGoogleSession,
@@ -218,6 +219,7 @@ export function TasteProfilePageClient() {
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(shareUrl);
+        recordShareClick({ path: "/taste", channel: "taste_copy_link" });
         setCopiedLink(true);
         showCopyToast("Copied Taste Profile link!");
         window.setTimeout(() => setCopiedLink(false), 2000);
@@ -235,10 +237,12 @@ export function TasteProfilePageClient() {
           text: profileSummary.shareText,
           url: shareUrl,
         });
+        recordShareClick({ path: "/taste", channel: "taste_web_share" });
         return;
       }
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(profileSummary.shareText);
+        recordShareClick({ path: "/taste", channel: "taste_copy_card" });
         showCopyToast("Copied Taste Profile card!");
       }
     } catch {

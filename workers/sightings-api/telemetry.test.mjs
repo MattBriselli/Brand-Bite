@@ -86,6 +86,15 @@ const TELEMETRY_SAMPLES = [
   ["/telemetry/search", { query: "taco bell", zeroResults: false }],
   ["/telemetry/newsletter-signup", { placement: "footer" }],
   ["/telemetry/share", { path: "/polls#weekly-1", channel: "poll_share" }],
+  [
+    "/telemetry/outbound-click",
+    {
+      surface: "tracker_product",
+      brandSlug: "crumbl",
+      itemSlug: "milk-chocolate-chip",
+      targetUrl: "https://www.crumblcookies.com/menu?ref=brandbite",
+    },
+  ],
 ];
 
 test("Bot and empty User-Agents return 204 with zero D1 writes across all telemetry endpoints", async () => {
@@ -170,4 +179,47 @@ test("Share telemetry strips query strings and preserves clean path + fragment",
   assert.equal(res.status, 202);
   assert.equal(db.calls[0].bound[1], "/polls#weekly-cookie");
   assert.equal(db.calls[0].bound[2], "poll_share");
+});
+
+test("Outbound click normalizes surface, slugs, and extracts clean target host without query params", async () => {
+  const db = createMockDb();
+  const res = await worker.fetch(
+    makeReq("/telemetry/outbound-click", {
+      surface: "tracker_product",
+      brandSlug: "Ben & Jerry's!",
+      itemSlug: "Chubby-Hubby!!",
+      targetUrl: "https://www.benjerry.com/flavors/chubby-hubby?utm_source=brandbite&token=secret",
+    }),
+    { DB: db }
+  );
+  assert.equal(res.status, 202);
+  assert.equal(db.calls.length, 1);
+  assert.match(db.calls[0].sql, /INSERT INTO outbound_clicks_daily/);
+  assert.equal(db.calls[0].bound[1], "tracker_product");
+  assert.equal(db.calls[0].bound[2], "benjerrys");
+  assert.equal(db.calls[0].bound[3], "chubby-hubby");
+  assert.equal(db.calls[0].bound[4], "benjerry.com");
+});
+
+test("Pageview telemetry ignores private /drops-inbox path", async () => {
+  const db = createMockDb();
+  const res = await worker.fetch(
+    makeReq("/telemetry/pageview", { path: "/drops-inbox", authState: "logged_in", sessionId: "owner" }),
+    { DB: db }
+  );
+  assert.equal(res.status, 204);
+  assert.equal(db.calls.length, 0);
+});
+
+test("Drop emails endpoint rejects missing credentials with 401 and logs audit warning", async () => {
+  const db = createMockDb();
+  const res = await worker.fetch(
+    new Request("https://api.eatbrandbite.com/drop-emails", {
+      method: "GET",
+      headers: { "CF-Connecting-IP": "203.0.113.55", "User-Agent": "Mozilla/5.0" },
+    }),
+    { DB: db, GH_WORKFLOW_TOKEN: "secret-token" }
+  );
+  assert.equal(res.status, 401);
+  assert.equal(db.calls.length, 0);
 });

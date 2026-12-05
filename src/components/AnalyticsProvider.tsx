@@ -44,6 +44,7 @@ export function AnalyticsProvider() {
 
   useEffect(() => {
     if (!pathname || isAutomatedBrowser()) return;
+    if (pathname === "/drops-inbox" || pathname.startsWith("/drops-inbox/")) return;
     const authState = readGoogleSession() ? "logged_in" : "logged_out";
     const sessionId = getPersistentVisitorId();
     fetch(TELEMETRY_URL, {
