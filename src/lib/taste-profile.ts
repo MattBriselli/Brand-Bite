@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { readGoogleSession } from "@/lib/google-auth";
+import {
+  AUTH_CHANGED_EVENT,
+  clearGoogleSession,
+  readGoogleSession,
+  type GoogleUserSession,
+} from "@/lib/google-auth";
 
 const API_BASE = "https://api.eatbrandbite.com";
 const RATINGS_STORAGE_KEY = "brandbite:item-ratings-v1";
@@ -737,6 +742,86 @@ function writeWatchlist(map: Record<string, WatchedFlavorItem>): void {
   }
 }
 
+let watchlistSyncedPseudoId: string | null = null;
+let watchlistSyncInFlight: Promise<void> | null = null;
+let watchlistAuthListenerBound = false;
+
+function indexWatchlistArray(items: WatchedFlavorItem[]): Record<string, WatchedFlavorItem> {
+  const map: Record<string, WatchedFlavorItem> = {};
+  for (const item of items) {
+    if (item && item.key && item.catalogId && item.flavorSlug) {
+      map[item.key] = item;
+    }
+  }
+  return map;
+}
+
+async function syncWatchlistForSession(session: GoogleUserSession | null): Promise<void> {
+  if (typeof window === "undefined") return;
+
+  if (!session) {
+    if (watchlistSyncedPseudoId !== null) {
+      watchlistSyncedPseudoId = null;
+      writeWatchlist({});
+    }
+    return;
+  }
+
+  if (watchlistSyncedPseudoId === session.pseudoId) {
+    return;
+  }
+  if (watchlistSyncInFlight) return watchlistSyncInFlight;
+
+  watchlistSyncInFlight = (async () => {
+    try {
+      const localItems = Object.values(readWatchlist());
+      const res =
+        localItems.length > 0
+          ? await fetch(`${API_BASE}/me/watchlist`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${session.idToken}`,
+              },
+              body: JSON.stringify({ action: "merge", items: localItems }),
+            })
+          : await fetch(`${API_BASE}/me/watchlist`, {
+              method: "GET",
+              headers: {
+                Accept: "application/json",
+                Authorization: `Bearer ${session.idToken}`,
+              },
+            });
+
+      if (res.status === 401) {
+        clearGoogleSession();
+        return;
+      }
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data?.ok || !Array.isArray(data.items)) return;
+
+      watchlistSyncedPseudoId = session.pseudoId;
+      writeWatchlist(indexWatchlistArray(data.items as WatchedFlavorItem[]));
+    } catch {
+      // Keep local watchlist intact when offline or before Worker deploy
+    } finally {
+      watchlistSyncInFlight = null;
+    }
+  })();
+
+  return watchlistSyncInFlight;
+}
+
+function ensureWatchlistAuthListener(): void {
+  if (typeof window === "undefined" || watchlistAuthListenerBound) return;
+  watchlistAuthListenerBound = true;
+  window.addEventListener(AUTH_CHANGED_EVENT, (e: Event) => {
+    const detail = (e as CustomEvent<GoogleUserSession | null>).detail;
+    void syncWatchlistForSession(detail ?? readGoogleSession());
+  });
+}
+
 export function toggleWatchFlavor(params: {
   catalogId: string;
   flavorSlug: string;
@@ -749,10 +834,29 @@ export function toggleWatchFlavor(params: {
 }): { watching: boolean; item?: WatchedFlavorItem } {
   const key = makeRatingKey(params.catalogId, params.flavorSlug);
   const current = readWatchlist();
+  const session = typeof window !== "undefined" ? readGoogleSession() : null;
 
   if (current[key]) {
+    const removed = current[key];
     delete current[key];
     writeWatchlist(current);
+    if (session?.idToken) {
+      fetch(`${API_BASE}/me/watchlist`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.idToken}`,
+        },
+        body: JSON.stringify({
+          action: "remove",
+          catalogId: removed.catalogId,
+          flavorSlug: removed.flavorSlug,
+        }),
+        keepalive: true,
+      }).catch(() => {
+        // Optimistic local removal already applied
+      });
+    }
     return { watching: false };
   }
 
@@ -771,6 +875,20 @@ export function toggleWatchFlavor(params: {
   current[key] = entry;
   writeWatchlist(current);
 
+  if (session?.idToken) {
+    fetch(`${API_BASE}/me/watchlist`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.idToken}`,
+      },
+      body: JSON.stringify({ action: "add", item: entry }),
+      keepalive: true,
+    }).catch(() => {
+      // Optimistic local save already applied
+    });
+  }
+
   // Feed watched flavors straight into local taste affinity (+4)
   recordTasteSignal({
     itemId: params.catalogId,
@@ -784,9 +902,31 @@ export function toggleWatchFlavor(params: {
 
 export function removeWatchFlavor(key: string): void {
   const current = readWatchlist();
-  if (!current[key]) return;
+  const target = current[key];
+  if (!target) return;
   delete current[key];
   writeWatchlist(current);
+
+  if (typeof window !== "undefined") {
+    const session = readGoogleSession();
+    if (session?.idToken) {
+      fetch(`${API_BASE}/me/watchlist`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.idToken}`,
+        },
+        body: JSON.stringify({
+          action: "remove",
+          catalogId: target.catalogId,
+          flavorSlug: target.flavorSlug,
+        }),
+        keepalive: true,
+      }).catch(() => {
+        // Ignore offline errors
+      });
+    }
+  }
 }
 
 export function useWatchlist(): {
@@ -798,11 +938,13 @@ export function useWatchlist(): {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    ensureWatchlistAuthListener();
     const sync = () => {
       setWatchlist(readWatchlist());
       setHydrated(true);
     };
     sync();
+    void syncWatchlistForSession(readGoogleSession());
     const onStorage = (e: StorageEvent) => {
       if (e.key === WATCHLIST_STORAGE_KEY) sync();
     };

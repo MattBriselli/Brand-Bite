@@ -282,4 +282,41 @@ CREATE TABLE IF NOT EXISTS share_clicks_daily (
 CREATE INDEX IF NOT EXISTS idx_share_clicks_daily_day
   ON share_clicks_daily (day_bucket DESC);
 
+-- Cloudflare D1 Schema for 1-5 Star Flavor / Drop Ratings (Collaborative Filtering, Zero PII)
+CREATE TABLE IF NOT EXISTS item_ratings (
+  item_id TEXT NOT NULL,
+  flavor_key TEXT NOT NULL DEFAULT 'overall',
+  brand_slug TEXT NOT NULL,
+  voter_hash TEXT NOT NULL,
+  user_id TEXT,
+  rating INTEGER NOT NULL,
+  note TEXT,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (item_id, flavor_key, voter_hash)
+);
+
+CREATE INDEX IF NOT EXISTS idx_item_ratings_item
+  ON item_ratings (item_id, flavor_key);
+
+CREATE INDEX IF NOT EXISTS idx_item_ratings_voter
+  ON item_ratings (voter_hash, updated_at DESC);
+
+-- Cloudflare D1 Schema for Cross-Device Flavor Watchlist (Zero PII, keyed by pseudo_id)
+CREATE TABLE IF NOT EXISTS user_flavor_watchlist (
+  pseudo_id TEXT NOT NULL,
+  catalog_id TEXT NOT NULL,
+  flavor_slug TEXT NOT NULL,
+  name TEXT NOT NULL,
+  brand TEXT NOT NULL,
+  brand_slug TEXT NOT NULL,
+  status_at_save TEXT NOT NULL DEFAULT 'upcoming',
+  window_label TEXT,
+  added_at TEXT NOT NULL,
+  PRIMARY KEY (pseudo_id, catalog_id, flavor_slug)
+);
+
+CREATE INDEX IF NOT EXISTS idx_watchlist_pseudo
+  ON user_flavor_watchlist (pseudo_id, added_at DESC);
+
+
 

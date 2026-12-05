@@ -1126,6 +1126,252 @@ async function handleMeAlertsSeenRequest(request, env) {
   }
 }
 
+const MAX_WATCHED_FLAVORS = 100;
+const WATCH_ID_RE = /^[a-z0-9._-]{1,80}$/;
+const ALLOWED_WATCH_STATUSES = new Set(["new-drop", "upcoming", "permanent", "rotating"]);
+
+function normalizeWatchRow(row) {
+  const catalogId = String(row.catalog_id || "").trim().toLowerCase();
+  const flavorSlug = String(row.flavor_slug || "").trim().toLowerCase();
+  return {
+    key: `${catalogId}::${flavorSlug}`,
+    catalogId,
+    flavorSlug,
+    name: String(row.name || "").trim(),
+    brand: String(row.brand || "").trim(),
+    brandSlug: String(row.brand_slug || "").trim().toLowerCase(),
+    statusAtSave: ALLOWED_WATCH_STATUSES.has(row.status_at_save)
+      ? row.status_at_save
+      : "upcoming",
+    ...(row.window_label ? { windowLabel: String(row.window_label).trim() } : {}),
+    addedAt: String(row.added_at || new Date().toISOString()),
+  };
+}
+
+function sanitizeIncomingWatchItem(raw, fallbackIso) {
+  if (!raw || typeof raw !== "object") return null;
+  const catalogId = cleanText(raw.catalogId || "", 80).toLowerCase();
+  const flavorSlug = cleanText(raw.flavorSlug || "", 80).toLowerCase();
+  const brandSlug = cleanText(raw.brandSlug || "", 64).toLowerCase();
+  const name = cleanText(raw.name || "", 140);
+  const brand = cleanText(raw.brand || "", 80);
+  if (!WATCH_ID_RE.test(catalogId) || !WATCH_ID_RE.test(flavorSlug) || !name || !brand || !brandSlug) {
+    return null;
+  }
+  const statusRaw = String(raw.statusAtSave || raw.status || "upcoming").trim().toLowerCase();
+  const statusAtSave = ALLOWED_WATCH_STATUSES.has(statusRaw) ? statusRaw : "upcoming";
+  const windowLabel = raw.windowLabel ? cleanText(String(raw.windowLabel), 120) : null;
+  const parsedAdded = raw.addedAt ? Date.parse(String(raw.addedAt)) : NaN;
+  const addedAt = Number.isFinite(parsedAdded)
+    ? new Date(parsedAdded).toISOString()
+    : fallbackIso;
+  return { catalogId, flavorSlug, name, brand, brandSlug, statusAtSave, windowLabel, addedAt };
+}
+
+async function fetchWatchlistForUser(env, pseudoId) {
+  const { results } = await env.DB.prepare(
+    `SELECT catalog_id, flavor_slug, name, brand, brand_slug, status_at_save, window_label, added_at
+     FROM user_flavor_watchlist
+     WHERE pseudo_id = ?
+     ORDER BY added_at DESC
+     LIMIT ?`
+  )
+    .bind(pseudoId, MAX_WATCHED_FLAVORS)
+    .all();
+  return (results || []).map(normalizeWatchRow);
+}
+
+async function handleMeWatchlistRequest(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  const user = await authenticateBearerUser(request, env);
+  if (!user) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized." }, 401);
+  }
+
+  if (request.method === "GET") {
+    try {
+      const items = await fetchWatchlistForUser(env, user.pseudoId);
+      return jsonResponse(
+        request,
+        { ok: true, items, maxWatchedFlavors: MAX_WATCHED_FLAVORS },
+        200,
+        { "Cache-Control": "no-store" }
+      );
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Failed to load watchlist." }, 500);
+    }
+  }
+
+  if (request.method === "DELETE") {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+    try {
+      if (body?.clearAll) {
+        await env.DB.prepare(`DELETE FROM user_flavor_watchlist WHERE pseudo_id = ?`)
+          .bind(user.pseudoId)
+          .run();
+      } else {
+        const catalogId = cleanText(body?.catalogId || "", 80).toLowerCase();
+        const flavorSlug = cleanText(body?.flavorSlug || "", 80).toLowerCase();
+        if (!WATCH_ID_RE.test(catalogId) || !WATCH_ID_RE.test(flavorSlug)) {
+          return jsonResponse(request, { ok: false, error: "Invalid watchlist key." }, 400);
+        }
+        await env.DB.prepare(
+          `DELETE FROM user_flavor_watchlist WHERE pseudo_id = ? AND catalog_id = ? AND flavor_slug = ?`
+        )
+          .bind(user.pseudoId, catalogId, flavorSlug)
+          .run();
+      }
+      const items = await fetchWatchlistForUser(env, user.pseudoId);
+      return jsonResponse(request, { ok: true, items }, 200, { "Cache-Control": "no-store" });
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Failed to update watchlist." }, 500);
+    }
+  }
+
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const action = String(body?.action || "add").toLowerCase();
+  const nowIso = new Date().toISOString();
+
+  try {
+    const existingList = await fetchWatchlistForUser(env, user.pseudoId);
+    const existingKeys = new Set(existingList.map((i) => i.key));
+
+    if (action === "merge") {
+      const incoming = Array.isArray(body?.items) ? body.items : [];
+      const toInsert = [];
+      for (const raw of incoming) {
+        const clean = sanitizeIncomingWatchItem(raw, nowIso);
+        if (!clean) continue;
+        const key = `${clean.catalogId}::${clean.flavorSlug}`;
+        if (existingKeys.has(key)) continue;
+        if (existingKeys.size + toInsert.length >= MAX_WATCHED_FLAVORS) break;
+        existingKeys.add(key);
+        toInsert.push(clean);
+      }
+      if (toInsert.length > 0) {
+        await env.DB.batch(
+          toInsert.map((item) =>
+            env.DB.prepare(
+              `INSERT OR IGNORE INTO user_flavor_watchlist
+                (pseudo_id, catalog_id, flavor_slug, name, brand, brand_slug, status_at_save, window_label, added_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            ).bind(
+              user.pseudoId,
+              item.catalogId,
+              item.flavorSlug,
+              item.name,
+              item.brand,
+              item.brandSlug,
+              item.statusAtSave,
+              item.windowLabel,
+              item.addedAt
+            )
+          )
+        );
+      }
+      const items = await fetchWatchlistForUser(env, user.pseudoId);
+      return jsonResponse(request, { ok: true, items }, 200, { "Cache-Control": "no-store" });
+    }
+
+    if (action === "remove") {
+      const catalogId = cleanText(body?.catalogId || body?.item?.catalogId || "", 80).toLowerCase();
+      const flavorSlug = cleanText(body?.flavorSlug || body?.item?.flavorSlug || "", 80).toLowerCase();
+      if (!WATCH_ID_RE.test(catalogId) || !WATCH_ID_RE.test(flavorSlug)) {
+        return jsonResponse(request, { ok: false, error: "Invalid watchlist key." }, 400);
+      }
+      await env.DB.prepare(
+        `DELETE FROM user_flavor_watchlist WHERE pseudo_id = ? AND catalog_id = ? AND flavor_slug = ?`
+      )
+        .bind(user.pseudoId, catalogId, flavorSlug)
+        .run();
+      const items = await fetchWatchlistForUser(env, user.pseudoId);
+      return jsonResponse(request, { ok: true, watching: false, items }, 200, {
+        "Cache-Control": "no-store",
+      });
+    }
+
+    const clean = sanitizeIncomingWatchItem(body?.item || body, nowIso);
+    if (!clean) {
+      return jsonResponse(request, { ok: false, error: "Invalid watchlist item." }, 400);
+    }
+    const key = `${clean.catalogId}::${clean.flavorSlug}`;
+    const alreadyWatching = existingKeys.has(key);
+
+    if (action === "toggle" && alreadyWatching) {
+      await env.DB.prepare(
+        `DELETE FROM user_flavor_watchlist WHERE pseudo_id = ? AND catalog_id = ? AND flavor_slug = ?`
+      )
+        .bind(user.pseudoId, clean.catalogId, clean.flavorSlug)
+        .run();
+      const items = await fetchWatchlistForUser(env, user.pseudoId);
+      return jsonResponse(request, { ok: true, watching: false, items }, 200, {
+        "Cache-Control": "no-store",
+      });
+    }
+
+    if (!alreadyWatching && existingKeys.size >= MAX_WATCHED_FLAVORS) {
+      return jsonResponse(
+        request,
+        {
+          ok: false,
+          capped: true,
+          items: existingList,
+          error: `You can watch up to ${MAX_WATCHED_FLAVORS} flavors at a time.`,
+        },
+        400,
+        { "Cache-Control": "no-store" }
+      );
+    }
+
+    await env.DB.prepare(
+      `INSERT INTO user_flavor_watchlist
+        (pseudo_id, catalog_id, flavor_slug, name, brand, brand_slug, status_at_save, window_label, added_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (pseudo_id, catalog_id, flavor_slug) DO UPDATE SET
+         name = excluded.name,
+         status_at_save = excluded.status_at_save,
+         window_label = excluded.window_label`
+    )
+      .bind(
+        user.pseudoId,
+        clean.catalogId,
+        clean.flavorSlug,
+        clean.name,
+        clean.brand,
+        clean.brandSlug,
+        clean.statusAtSave,
+        clean.windowLabel,
+        clean.addedAt
+      )
+      .run();
+
+    const items = await fetchWatchlistForUser(env, user.pseudoId);
+    return jsonResponse(request, { ok: true, watching: true, items }, 200, {
+      "Cache-Control": "no-store",
+    });
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Failed to update watchlist." }, 500);
+  }
+}
+
 async function handleCommentCountsRequest(request, env, url) {
   if (request.method !== "GET") {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
@@ -3361,6 +3607,10 @@ export default {
 
     if (url.pathname === "/me/alerts-seen") {
       return handleMeAlertsSeenRequest(request, env);
+    }
+
+    if (url.pathname === "/me/watchlist") {
+      return handleMeWatchlistRequest(request, env);
     }
 
     if (url.pathname === "/telemetry/pageview") {

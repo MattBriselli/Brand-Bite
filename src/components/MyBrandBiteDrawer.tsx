@@ -221,7 +221,7 @@ export function MyBrandBiteDrawer({
         {!user && (
           <div className="shrink-0 bg-[var(--bg-muted-card)] border-b border-[var(--border-subtle)] px-5 py-3 flex items-center justify-between gap-3">
             <p className="text-xs text-[var(--text-secondary)] leading-snug">
-              Sign in to sync your followed brands, ratings &amp; alerts across devices.
+              Sign in to sync your followed brands, watchlist &amp; ratings across devices.
             </p>
             <button
               type="button"
