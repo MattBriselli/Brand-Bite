@@ -46,9 +46,15 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
   const [upvoteCounts, setUpvoteCounts] = useState<Record<string, number>>({});
   const [userUpvotedIds, setUserUpvotedIds] = useState<Set<string>>(new Set());
   const [upvotingIds, setUpvotingIds] = useState<Set<string>>(new Set());
-  const [sortBy, setSortBy] = useState<"latest" | "top">("latest");
+  const [sortBy, setSortBy] = useState<"for-you" | "top" | "latest">("top");
+  const [hasCustomSort, setHasCustomSort] = useState(false);
   const [viewMode, setViewMode] = useState<"card" | "compact">("card");
   const [viewHydrated, setViewHydrated] = useState(false);
+
+  const applyUserSort = (next: "for-you" | "top" | "latest") => {
+    setSortBy(next);
+    setHasCustomSort(true);
+  };
 
   // Restore sticky Originals view mode, sort, and Following filter across reloads & article returns
   useEffect(() => {
@@ -59,14 +65,21 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
       } else if (saved) {
         const parsed = JSON.parse(saved) as Partial<{
           viewMode: "card" | "compact";
-          sortBy: "latest" | "top";
+          sortBy: "for-you" | "top" | "latest";
+          hasCustomSort: boolean;
           onlyFollowing: boolean;
         }>;
         if (parsed.viewMode === "card" || parsed.viewMode === "compact") {
           setViewMode(parsed.viewMode);
         }
-        if (parsed.sortBy === "latest" || parsed.sortBy === "top") {
+        if (
+          parsed.hasCustomSort &&
+          (parsed.sortBy === "for-you" ||
+            parsed.sortBy === "top" ||
+            parsed.sortBy === "latest")
+        ) {
           setSortBy(parsed.sortBy);
+          setHasCustomSort(true);
         }
         if (typeof parsed.onlyFollowing === "boolean") {
           setOnlyFollowing(parsed.onlyFollowing);
@@ -80,22 +93,34 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
 
   useEffect(() => {
     if (!viewHydrated || !personalizationHydrated) return;
-    if (followedBrands.length === 0 && onlyFollowing) {
-      setOnlyFollowing(false);
+    if (followedBrands.length === 0) {
+      if (onlyFollowing) setOnlyFollowing(false);
+      if (sortBy === "for-you") setSortBy("top");
+      return;
     }
-  }, [viewHydrated, personalizationHydrated, followedBrands.length, onlyFollowing]);
+    if (!hasCustomSort && followedBrands.length > 0 && sortBy !== "for-you") {
+      setSortBy("for-you");
+    }
+  }, [
+    viewHydrated,
+    personalizationHydrated,
+    followedBrands.length,
+    onlyFollowing,
+    hasCustomSort,
+    sortBy,
+  ]);
 
   useEffect(() => {
     if (!viewHydrated) return;
     try {
       localStorage.setItem(
         ORIGINALS_VIEW_STORAGE_KEY,
-        JSON.stringify({ viewMode, sortBy, onlyFollowing })
+        JSON.stringify({ viewMode, sortBy, hasCustomSort, onlyFollowing })
       );
     } catch {
       // Ignore storage errors
     }
-  }, [viewMode, sortBy, onlyFollowing, viewHydrated]);
+  }, [viewMode, sortBy, hasCustomSort, onlyFollowing, viewHydrated]);
 
   useEffect(() => {
     setGoogleUser(readGoogleSession());
@@ -190,13 +215,29 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
       onlyFollowing && followedSet.size > 0
         ? articles.filter((a) => matchesFollowedBrand(a, followedSet))
         : articles;
-    if (sortBy === "latest") return base;
+    const byDateDesc = (a: Article, b: Article) =>
+      (b.publishedTimestamp || b.publishedAt).localeCompare(
+        a.publishedTimestamp || a.publishedAt
+      );
+    if (sortBy === "latest") return [...base].sort(byDateDesc);
+    if (sortBy === "for-you" && followedSet.size > 0) {
+      return [...base].sort((a, b) => {
+        const aFol = matchesFollowedBrand(a, followedSet) ? 1 : 0;
+        const bFol = matchesFollowedBrand(b, followedSet) ? 1 : 0;
+        if (bFol !== aFol) return bFol - aFol;
+        const countDiff =
+          (upvoteCounts[b.id.toLowerCase()] || 0) -
+          (upvoteCounts[a.id.toLowerCase()] || 0);
+        if (countDiff !== 0) return countDiff;
+        return byDateDesc(a, b);
+      });
+    }
     return [...base].sort((a, b) => {
       const countDiff =
         (upvoteCounts[b.id.toLowerCase()] || 0) -
         (upvoteCounts[a.id.toLowerCase()] || 0);
       if (countDiff !== 0) return countDiff;
-      return b.publishedAt.localeCompare(a.publishedAt);
+      return byDateDesc(a, b);
     });
   }, [articles, onlyFollowing, followedSet, sortBy, upvoteCounts]);
 
@@ -209,10 +250,41 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
             <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
               Sort
             </span>
+            {viewHydrated && followedSet.size > 0 && (
+              <button
+                type="button"
+                aria-pressed={sortBy === "for-you"}
+                onClick={() => applyUserSort("for-you")}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+                  sortBy === "for-you"
+                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                    : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Star
+                  className={`w-3.5 h-3.5 ${sortBy === "for-you" ? "fill-current" : ""}`}
+                  aria-hidden="true"
+                />
+                For You
+              </button>
+            )}
+            <button
+              type="button"
+              aria-pressed={sortBy === "top"}
+              onClick={() => applyUserSort("top")}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+                sortBy === "top"
+                  ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                  : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+              Trending
+            </button>
             <button
               type="button"
               aria-pressed={sortBy === "latest"}
-              onClick={() => setSortBy("latest")}
+              onClick={() => applyUserSort("latest")}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
                 sortBy === "latest"
                   ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
@@ -221,19 +293,6 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
             >
               <Flame className="w-3.5 h-3.5" aria-hidden="true" />
               Latest
-            </button>
-            <button
-              type="button"
-              aria-pressed={sortBy === "top"}
-              onClick={() => setSortBy("top")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
-                sortBy === "top"
-                  ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
-                  : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
-              Most Upvoted
             </button>
             {followedSet.size > 0 && (
               <button

@@ -339,6 +339,8 @@ a {
 /* Card Component Architecture (Direct regions: img, header, content, footer) */
 .card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   grid-row: span 4;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
@@ -349,6 +351,10 @@ a {
   border-radius: 1rem;
   overflow: clip;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card > * {
+  min-width: 0;
 }
 
 .card > img,

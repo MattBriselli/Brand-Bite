@@ -2004,6 +2004,14 @@ export const ARTICLES: Article[] = [
   },
 ];
 
+// Sort in place strictly newest-first so ARTICLES[0] is always the true Latest Original
+// while preserving the exact `export const ARTICLES: Article[] = [` literal for build scripts.
+ARTICLES.sort((a, b) => {
+  const aTs = Date.parse(a.publishedTimestamp || `${a.publishedAt}T12:00:00Z`) || 0;
+  const bTs = Date.parse(b.publishedTimestamp || `${b.publishedAt}T12:00:00Z`) || 0;
+  return bTs - aTs;
+});
+
 export const CATEGORIES = [
   "All Categories",
   "Burgers & Sandwiches",

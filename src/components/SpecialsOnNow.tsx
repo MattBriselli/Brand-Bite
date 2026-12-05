@@ -16,6 +16,7 @@ import {
   ChevronRight,
   ChevronDown,
   Star,
+  TrendingUp,
 } from "lucide-react";
 import { WEEKLY_SPECIALS, type RotationCadence, type WeeklySpecial } from "@/data/weekly-specials";
 import { ArticleComments } from "@/components/ArticleComments";
@@ -81,6 +82,7 @@ interface SpecialsOnNowProps {
 }
 
 const SPECIALS_CADENCE_STORAGE_KEY = "brandbite:specials-cadence";
+const SPECIALS_SORT_STORAGE_KEY = "brandbite:specials-sort";
 
 export function SpecialsOnNow({
   compact = false,
@@ -88,11 +90,18 @@ export function SpecialsOnNow({
   lastSyncedAt,
 }: SpecialsOnNowProps) {
   const [cadenceFilter, setCadenceFilter] = useState<"All" | RotationCadence>("All");
+  const [sortBy, setSortBy] = useState<"for-you" | "trending" | "expiring">("trending");
+  const [hasCustomSort, setHasCustomSort] = useState(false);
   const [cadenceHydrated, setCadenceHydrated] = useState(false);
 
+  const applyUserSort = (next: "for-you" | "trending" | "expiring") => {
+    setSortBy(next);
+    setHasCustomSort(true);
+  };
+
   useEffect(() => {
-    if (!compact) {
-      try {
+    try {
+      if (!compact) {
         const saved = localStorage.getItem(SPECIALS_CADENCE_STORAGE_KEY);
         if (
           saved === "All" ||
@@ -102,21 +111,43 @@ export function SpecialsOnNow({
         ) {
           setCadenceFilter(saved);
         }
-      } catch {
-        // Ignore storage errors
       }
+      const rawSort = localStorage.getItem(SPECIALS_SORT_STORAGE_KEY);
+      if (rawSort) {
+        const parsed = JSON.parse(rawSort) as Partial<{
+          sortBy: "for-you" | "trending" | "expiring";
+          hasCustomSort: boolean;
+        }>;
+        if (
+          parsed.hasCustomSort &&
+          (parsed.sortBy === "for-you" ||
+            parsed.sortBy === "trending" ||
+            parsed.sortBy === "expiring")
+        ) {
+          setSortBy(parsed.sortBy);
+          setHasCustomSort(true);
+        }
+      }
+    } catch {
+      // Ignore storage errors
     }
     setCadenceHydrated(true);
   }, [compact]);
 
   useEffect(() => {
-    if (compact || !cadenceHydrated) return;
+    if (!cadenceHydrated) return;
     try {
-      localStorage.setItem(SPECIALS_CADENCE_STORAGE_KEY, cadenceFilter);
+      if (!compact) {
+        localStorage.setItem(SPECIALS_CADENCE_STORAGE_KEY, cadenceFilter);
+      }
+      localStorage.setItem(
+        SPECIALS_SORT_STORAGE_KEY,
+        JSON.stringify({ sortBy, hasCustomSort })
+      );
     } catch {
       // Ignore storage errors
     }
-  }, [compact, cadenceHydrated, cadenceFilter]);
+  }, [compact, cadenceHydrated, cadenceFilter, sortBy, hasCustomSort]);
   const [counts, setCounts] = useState<Record<string, ReactionCount>>({});
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   const [userVotes, setUserVotes] = useState<UserVotes>({});
@@ -159,12 +190,29 @@ export function SpecialsOnNow({
     return map;
   }, [latestByBrand]);
 
-  const { followedBrands } = usePersonalization();
+  const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const { ratings } = useRatings();
   const [communityRatings, setCommunityRatings] = useState<
     Record<string, CommunityRatingAggregate>
   >({});
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+
+  useEffect(() => {
+    if (!cadenceHydrated || !personalizationHydrated) return;
+    if (followedBrands.length === 0) {
+      if (sortBy === "for-you") setSortBy("trending");
+      return;
+    }
+    if (!hasCustomSort && followedBrands.length > 0 && sortBy !== "for-you") {
+      setSortBy("for-you");
+    }
+  }, [
+    cadenceHydrated,
+    personalizationHydrated,
+    followedBrands.length,
+    hasCustomSort,
+    sortBy,
+  ]);
 
   useEffect(() => {
     let active = true;
@@ -181,18 +229,34 @@ export function SpecialsOnNow({
   }, [activeSpecials]);
 
   const visibleSpecials = useMemo(() => {
-    const ordered =
-      followedSet.size > 0
-        ? [...activeSpecials].sort((a, b) => {
-            const aFol = followedSet.has(a.brandSlug.toLowerCase()) ? 1 : 0;
-            const bFol = followedSet.has(b.brandSlug.toLowerCase()) ? 1 : 0;
-            return bFol - aFol;
-          })
-        : activeSpecials;
+    const reactionScore = (s: WeeklySpecial) => {
+      const c = counts[s.id];
+      return (c?.tried || 0) * 1.4 + (c?.want || 0);
+    };
+    const ordered = [...activeSpecials].sort((a, b) => {
+      if (sortBy === "for-you" && followedSet.size > 0) {
+        const aFol = followedSet.has(a.brandSlug.toLowerCase()) ? 1 : 0;
+        const bFol = followedSet.has(b.brandSlug.toLowerCase()) ? 1 : 0;
+        if (bFol !== aFol) return bFol - aFol;
+        const diff = reactionScore(b) - reactionScore(a);
+        if (Math.abs(diff) > 0.01) return diff;
+        return 0;
+      }
+      if (sortBy === "expiring") {
+        const aExp = a.expiresAt ? Date.parse(a.expiresAt) : Number.MAX_SAFE_INTEGER;
+        const bExp = b.expiresAt ? Date.parse(b.expiresAt) : Number.MAX_SAFE_INTEGER;
+        if (aExp !== bExp) return aExp - bExp;
+        return 0;
+      }
+      // Trending: live community reactions first, keeping curated order on tie
+      const diff = reactionScore(b) - reactionScore(a);
+      if (Math.abs(diff) > 0.01) return diff;
+      return 0;
+    });
     const base = compact ? ordered.slice(0, 4) : ordered;
     if (compact || cadenceFilter === "All") return base;
     return base.filter((s) => s.cadence === cadenceFilter);
-  }, [compact, cadenceFilter, activeSpecials, followedSet]);
+  }, [compact, cadenceFilter, activeSpecials, followedSet, sortBy, counts]);
 
   latestVisibleSpecialsRef.current = visibleSpecials;
 
@@ -483,29 +547,82 @@ export function SpecialsOnNow({
             <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
           </Link>
         ) : (
-          <div
-            className="inline-flex rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1"
-            role="group"
-            aria-label="Filter rotating specials by cadence"
-          >
-            {(["All", "Weekly Drop", "Monthly Drop", "Seasonal"] as const).map((opt) => {
-              const active = cadenceFilter === opt;
-              return (
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="inline-flex flex-wrap rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1"
+              role="group"
+              aria-label="Sort rotating specials"
+            >
+              {cadenceHydrated && followedSet.size > 0 && (
                 <button
-                  key={opt}
                   type="button"
-                  aria-pressed={active}
-                  onClick={() => setCadenceFilter(opt)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                    active
+                  aria-pressed={sortBy === "for-you"}
+                  onClick={() => applyUserSort("for-you")}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    sortBy === "for-you"
                       ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  {opt}
+                  <Star
+                    className={`w-3 h-3 ${sortBy === "for-you" ? "fill-current" : ""}`}
+                    aria-hidden="true"
+                  />
+                  For You
                 </button>
-              );
-            })}
+              )}
+              <button
+                type="button"
+                aria-pressed={sortBy === "trending"}
+                onClick={() => applyUserSort("trending")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  sortBy === "trending"
+                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <TrendingUp className="w-3 h-3" aria-hidden="true" />
+                Trending
+              </button>
+              <button
+                type="button"
+                aria-pressed={sortBy === "expiring"}
+                onClick={() => applyUserSort("expiring")}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  sortBy === "expiring"
+                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Clock className="w-3 h-3" aria-hidden="true" />
+                Ending Soon
+              </button>
+            </div>
+
+            <div
+              className="inline-flex flex-wrap rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1"
+              role="group"
+              aria-label="Filter rotating specials by cadence"
+            >
+              {(["All", "Weekly Drop", "Monthly Drop", "Seasonal"] as const).map((opt) => {
+                const active = cadenceFilter === opt;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setCadenceFilter(opt)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

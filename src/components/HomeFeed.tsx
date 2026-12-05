@@ -275,7 +275,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     const parsed = Date.parse(liveFeed.lastSyncedAt);
     return Number.isFinite(parsed) ? parsed : 0;
   });
-  const defaultSortBy: FeedSortMode = liveOnly ? "latest" : "trending";
+  const defaultSortBy: FeedSortMode = "trending";
   const [selectedCategory, setSelectedCategory] = useState<string>("All Categories");
   const [selectedBrandSlug, setSelectedBrandSlug] = useState<string>("all");
   const [sortBy, setSortBy] = useState<FeedSortMode>(defaultSortBy);
@@ -522,13 +522,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       }
       return;
     }
-    if (!liveOnly && !hasCustomSort && followedBrands.length > 0 && sortBy !== "for-you") {
+    if (!hasCustomSort && followedBrands.length > 0 && sortBy !== "for-you") {
       setSortBy("for-you");
     }
   }, [
     filtersHydrated,
     personalizationHydrated,
-    liveOnly,
     hasCustomSort,
     followedBrands.length,
     sortBy,
@@ -858,7 +857,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       brand: art.brand,
       brandSlug: art.brandSlug,
       category: art.category,
-      publishedAt: `${art.publishedAt}T12:00:00.000Z`,
+      publishedAt: art.publishedTimestamp || `${art.publishedAt}T12:00:00.000Z`,
       publishedFormatted: art.publishedDateFormatted,
       image: art.image,
       imageAlt: art.imageAlt,
@@ -1139,7 +1138,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           brand: art.brand,
           brandSlug: art.brandSlug,
           category: art.category,
-          publishedAt: `${art.publishedAt}T12:00:00.000Z`,
+          publishedAt: art.publishedTimestamp || `${art.publishedAt}T12:00:00.000Z`,
           publishedFormatted: art.publishedDateFormatted,
           image: art.image,
           imageAlt: art.imageAlt,

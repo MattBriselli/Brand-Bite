@@ -30,6 +30,7 @@ import {
   Clock,
   SlidersHorizontal,
   Star,
+  TrendingUp,
 } from "lucide-react";
 
 const SEGMENTS: ("All" | BrandInfo["segment"])[] = [
@@ -132,6 +133,8 @@ export function BrandsDirectoryClient({
   const [selectedSegment, setSelectedSegment] = useState<"All" | BrandInfo["segment"]>("All");
   const [selectedLetter, setSelectedLetter] = useState<string>("ALL");
   const [recencyFilter, setRecencyFilter] = useState<RecencyFilter>("off");
+  const [sortBy, setSortBy] = useState<"for-you" | "trending" | "az">("trending");
+  const [hasCustomSort, setHasCustomSort] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set());
   const [filtersHydrated, setFiltersHydrated] = useState(false);
@@ -141,6 +144,12 @@ export function BrandsDirectoryClient({
     const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
     return Number.isFinite(parsed) ? parsed : 0;
   });
+
+  const applyUserSort = (next: "for-you" | "trending" | "az") => {
+    setSortBy(next);
+    setHasCustomSort(true);
+    trackFeedFilterSelect({ filterKind: "sort", filterValue: next });
+  };
 
   // Sync real clock after mount & restore sticky directory filters across reloads
   useEffect(() => {
@@ -163,6 +172,8 @@ export function BrandsDirectoryClient({
           selectedSegment: "All" | BrandInfo["segment"];
           selectedLetter: string;
           recencyFilter: RecencyFilter;
+          sortBy: "for-you" | "trending" | "az";
+          hasCustomSort: boolean;
         }>;
         if (typeof saved.query === "string") {
           setQuery(saved.query);
@@ -179,6 +190,15 @@ export function BrandsDirectoryClient({
           saved.recencyFilter === "week"
         ) {
           setRecencyFilter(saved.recencyFilter);
+        }
+        if (
+          saved.hasCustomSort &&
+          (saved.sortBy === "for-you" ||
+            saved.sortBy === "trending" ||
+            saved.sortBy === "az")
+        ) {
+          setSortBy(saved.sortBy);
+          setHasCustomSort(true);
         }
       }
     } catch {
@@ -199,12 +219,27 @@ export function BrandsDirectoryClient({
     try {
       localStorage.setItem(
         BRANDS_FILTERS_STORAGE_KEY,
-        JSON.stringify({ query, selectedSegment, selectedLetter, recencyFilter })
+        JSON.stringify({
+          query,
+          selectedSegment,
+          selectedLetter,
+          recencyFilter,
+          sortBy,
+          hasCustomSort,
+        })
       );
     } catch {
       // Ignore storage write errors
     }
-  }, [filtersHydrated, query, selectedSegment, selectedLetter, recencyFilter]);
+  }, [
+    filtersHydrated,
+    query,
+    selectedSegment,
+    selectedLetter,
+    recencyFilter,
+    sortBy,
+    hasCustomSort,
+  ]);
 
   useEffect(() => {
     const brandParam = searchParams.get("brand");
@@ -275,16 +310,35 @@ export function BrandsDirectoryClient({
       });
   }, [nowMs, wireByBrand]);
 
-  const { followedBrands } = usePersonalization();
+  const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState(false);
+
+  useEffect(() => {
+    if (!filtersHydrated || !personalizationHydrated) return;
+    if (followedBrands.length === 0) {
+      if (onlyFollowing) setOnlyFollowing(false);
+      if (sortBy === "for-you") setSortBy("trending");
+      return;
+    }
+    if (!hasCustomSort && followedBrands.length > 0 && sortBy !== "for-you") {
+      setSortBy("for-you");
+    }
+  }, [
+    filtersHydrated,
+    personalizationHydrated,
+    followedBrands.length,
+    onlyFollowing,
+    hasCustomSort,
+    sortBy,
+  ]);
 
   const filteredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();
     const todayCutoff = nowMs - 24 * 60 * 60 * 1000;
     const weekCutoff = nowMs - 7 * 24 * 60 * 60 * 1000;
 
-    return brandEntries.filter(({ brand, latestTimestamp }) => {
+    const filtered = brandEntries.filter(({ brand, latestTimestamp }) => {
       if (onlyFollowing && !followedSet.has(brand.slug.toLowerCase())) return false;
       if (selectedSegment !== "All" && brand.segment !== selectedSegment) return false;
       if (selectedLetter !== "ALL" && brand.letter !== selectedLetter) return false;
@@ -299,7 +353,40 @@ export function BrandsDirectoryClient({
       }
       return true;
     });
-  }, [brandEntries, query, selectedSegment, selectedLetter, recencyFilter, nowMs, onlyFollowing, followedSet]);
+
+    if (sortBy === "az") {
+      return [...filtered].sort((a, b) => a.brand.name.localeCompare(b.brand.name));
+    }
+
+    const trendingScore = (entry: BrandEntry) => {
+      const recencyBonus =
+        entry.latestTimestamp && nowMs
+          ? Math.max(0, 60 - (nowMs - entry.latestTimestamp) / (1000 * 60 * 60 * 8))
+          : 0;
+      return entry.totalUpdates * 12 + entry.originals.length * 25 + recencyBonus;
+    };
+
+    return [...filtered].sort((a, b) => {
+      if (sortBy === "for-you" && followedSet.size > 0) {
+        const aFol = followedSet.has(a.brand.slug.toLowerCase()) ? 1 : 0;
+        const bFol = followedSet.has(b.brand.slug.toLowerCase()) ? 1 : 0;
+        if (bFol !== aFol) return bFol - aFol;
+      }
+      const scoreDiff = trendingScore(b) - trendingScore(a);
+      if (Math.abs(scoreDiff) > 0.01) return scoreDiff;
+      return a.brand.name.localeCompare(b.brand.name);
+    });
+  }, [
+    brandEntries,
+    query,
+    selectedSegment,
+    selectedLetter,
+    recencyFilter,
+    nowMs,
+    onlyFollowing,
+    followedSet,
+    sortBy,
+  ]);
 
   const activeEntries = useMemo(
     () => filteredEntries.filter((e) => e.totalUpdates > 0),
@@ -878,6 +965,59 @@ export function BrandsDirectoryClient({
                 </button>
               );
             })}
+          </div>
+
+          <div
+            className="flex flex-wrap items-center gap-0.5 w-full sm:w-auto max-w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5"
+            role="group"
+            aria-label="Sort brands"
+          >
+            <span className="px-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+              Sort:
+            </span>
+            {filtersHydrated && followedSet.size > 0 && (
+              <button
+                type="button"
+                aria-pressed={sortBy === "for-you"}
+                onClick={() => applyUserSort("for-you")}
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  sortBy === "for-you"
+                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Star
+                  className={`w-3 h-3 ${sortBy === "for-you" ? "fill-current" : ""}`}
+                  aria-hidden="true"
+                />
+                For You
+              </button>
+            )}
+            <button
+              type="button"
+              aria-pressed={sortBy === "trending"}
+              onClick={() => applyUserSort("trending")}
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                sortBy === "trending"
+                  ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <TrendingUp className="w-3 h-3" aria-hidden="true" />
+              Trending
+            </button>
+            <button
+              type="button"
+              aria-pressed={sortBy === "az"}
+              onClick={() => applyUserSort("az")}
+              className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                sortBy === "az"
+                  ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              A–Z
+            </button>
           </div>
 
           <div
