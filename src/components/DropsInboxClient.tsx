@@ -45,7 +45,49 @@ interface DropEmailItem {
 type InboxFilter = "all" | "confirm" | "codes" | "unread";
 
 function isConfirmUrl(url: string): boolean {
-  return /(confirm|verify|opt[-_]?in|activate|subscribe|validate|token|click)/i.test(
+  return /(confirm|verify|opt[-_]?in|activate|subscribe|validate|token)/i.test(
+    url
+  );
+}
+
+/**
+ * Repairs legacy Latin-1-decoded UTF-8 mojibake (e.g. "â­" -> "⭐", "ï»¿Í" spacers)
+ * and strips invisible email preheader characters so messages always render cleanly.
+ */
+function cleanEmailDisplayText(input: string): string {
+  let s = String(input || "");
+  if (/[ÃÂâðï]/.test(s)) {
+    try {
+      const bytes = new Uint8Array(s.length);
+      let allByte = true;
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        if (c > 0xff) {
+          allByte = false;
+          break;
+        }
+        bytes[i] = c;
+      }
+      if (allByte) {
+        const decoded = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+        if (!decoded.includes("\uFFFD")) {
+          s = decoded;
+        }
+      }
+    } catch {
+      // Keep original on error
+    }
+  }
+  return s
+    .replace(/(?:ï»¿|Í|\uFEFF|\u034F|\u200B|\u200C|\u200D|\u2060|\u00AD|\u2800)+/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function isDisplayableLink(url: string): boolean {
+  return !/\.(ttf|woff2?|eot|otf|css|js|ico)(\?|$)|fonts\.gstatic\.com|fonts\.googleapis\.com|\/wf\/open\b/i.test(
     url
   );
 }
@@ -428,11 +470,15 @@ export function DropsInboxClient() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-4 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] gap-4 items-start">
           {/* Left Message List */}
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] max-h-[72vh] overflow-y-auto">
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] max-h-[72vh] overflow-y-auto overflow-x-hidden">
             {visibleEmails.map((item) => {
               const active = selected?.id === item.id;
+              const displaySubject = cleanEmailDisplayText(item.subject);
+              const displayFrom = cleanEmailDisplayText(
+                item.fromName || item.senderDomain || item.fromAddress
+              );
               return (
                 <button
                   key={item.id}
@@ -444,16 +490,16 @@ export function DropsInboxClient() {
                       : "hover:bg-[var(--bg-muted-card)]/70"
                   } ${item.processed ? "opacity-75" : ""}`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-2 text-[11px] min-w-0">
                     <span className="font-black text-[var(--text-primary)] truncate">
-                      {item.fromName || item.senderDomain || item.fromAddress}
+                      {displayFrom}
                     </span>
                     <span className="text-[var(--text-secondary)] shrink-0 tabular-nums">
                       {formatRelative(item.receivedAt)}
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-[var(--text-primary)] line-clamp-2 leading-snug">
-                    {item.subject}
+                  <p className="text-xs font-bold text-[var(--text-primary)] line-clamp-2 leading-snug break-words">
+                    {displaySubject}
                   </p>
                   <div className="flex flex-wrap items-center gap-1 text-[10px] font-extrabold">
                     {item.isConfirmation && (
@@ -483,171 +529,182 @@ export function DropsInboxClient() {
           </div>
 
           {/* Right Reader Pane */}
-          {selected && (
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5 shadow-xs">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
-                <div className="space-y-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                    {selected.isConfirmation && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 text-white px-2 py-0.5 text-[11px] font-extrabold">
-                        <Sparkles className="w-3 h-3" aria-hidden="true" />
-                        Confirmation Email
+          {selected && (() => {
+            const cleanSubject = cleanEmailDisplayText(selected.subject);
+            const cleanFrom = cleanEmailDisplayText(
+              selected.fromName || selected.senderDomain || ""
+            );
+            const cleanBody = cleanEmailDisplayText(selected.textBody);
+            const cleanLinks = selected.links.filter(isDisplayableLink);
+            return (
+              <div className="min-w-0 w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5 shadow-xs">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4 min-w-0">
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs min-w-0">
+                      {selected.isConfirmation && (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 text-white px-2 py-0.5 text-[11px] font-extrabold shrink-0">
+                          <Sparkles className="w-3 h-3" aria-hidden="true" />
+                          Confirmation Email
+                        </span>
+                      )}
+                      <span className="font-bold text-[var(--text-primary)] break-words">
+                        {cleanFrom}
                       </span>
-                    )}
-                    <span className="font-bold text-[var(--text-primary)]">
-                      {selected.fromName || selected.senderDomain}
-                    </span>
-                    <span className="text-[var(--text-secondary)] text-[11px]">
-                      &lt;{selected.fromAddress}&gt;
-                    </span>
-                    <span className="text-[var(--text-secondary)] text-[11px]">
-                      • {formatRelative(selected.receivedAt)}
-                    </span>
+                      <span className="text-[var(--text-secondary)] text-[11px] break-all">
+                        &lt;{selected.fromAddress}&gt;
+                      </span>
+                      <span className="text-[var(--text-secondary)] text-[11px] shrink-0">
+                        • {formatRelative(selected.receivedAt)}
+                      </span>
+                    </div>
+                    <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)] leading-snug break-words [overflow-wrap:anywhere]">
+                      {cleanSubject}
+                    </h2>
                   </div>
-                  <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)] leading-snug">
-                    {selected.subject}
-                  </h2>
-                </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      void handleMarkProcessed(selected.id, !selected.processed)
-                    }
-                    className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
-                      selected.processed
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                        : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)]"
-                    }`}
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    {selected.processed ? "Done" : "Mark Done"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleDelete(selected.id)}
-                    aria-label="Delete email"
-                    className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-red-500 hover:text-red-600 px-2.5 py-1.5 text-xs font-bold text-[var(--text-secondary)] transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Quick Action: Promo Codes */}
-              {selected.codes.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-extrabold text-[var(--text-secondary)] inline-flex items-center gap-1">
-                    <Tag className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
-                    Extracted Codes:
-                  </span>
-                  {selected.codes.map((code) => (
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
-                      key={code}
                       type="button"
-                      onClick={() => {
-                        void navigator.clipboard?.writeText(code);
-                        showCopyToast(`Copied ${code}!`);
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-mono font-black text-amber-800 dark:text-amber-300 cursor-pointer hover:bg-amber-500/20"
+                      onClick={() =>
+                        void handleMarkProcessed(selected.id, !selected.processed)
+                      }
+                      className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
+                        selected.processed
+                          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                          : "border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)]"
+                      }`}
                     >
-                      {code}
-                      <Copy className="w-3 h-3" aria-hidden="true" />
+                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      {selected.processed ? "Done" : "Mark Done"}
                     </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Quick Action: Extracted Links (Confirmation links highlighted first!) */}
-              {selected.links.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
-                    Extracted Links ({selected.links.length})
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {[...selected.links]
-                      .sort(
-                        (a, b) =>
-                          Number(isConfirmUrl(b)) - Number(isConfirmUrl(a))
-                      )
-                      .slice(0, 12)
-                      .map((link, idx) => {
-                        const confirm = selected.isConfirmation && isConfirmUrl(link);
-                        let hostLabel = link;
-                        try {
-                          const u = new URL(link);
-                          hostLabel = `${u.hostname.replace(/^www\./, "")}${
-                            u.pathname.length > 26
-                              ? u.pathname.slice(0, 26) + "…"
-                              : u.pathname
-                          }`;
-                        } catch {
-                          // fallback
-                        }
-                        return (
-                          <a
-                            key={idx}
-                            href={link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
-                              confirm
-                                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
-                                : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
-                            }`}
-                          >
-                            <span>{confirm ? "Confirm Link:" : ""} {hostLabel}</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                          </a>
-                        );
-                      })}
+                    <button
+                      type="button"
+                      onClick={() => void handleDelete(selected.id)}
+                      aria-label="Delete email"
+                      className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-red-500 hover:text-red-600 px-2.5 py-1.5 text-xs font-bold text-[var(--text-secondary)] transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
-              )}
 
-              {/* Extracted Product Images */}
-              {selected.images.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
-                    Extracted Photos ({selected.images.length})
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {selected.images.slice(0, 8).map((img, idx) => (
-                      <a
-                        key={idx}
-                        href={img}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] aspect-square block hover:border-[var(--accent-brand)] transition-colors"
+                {/* Quick Action: Promo Codes */}
+                {selected.codes.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-extrabold text-[var(--text-secondary)] inline-flex items-center gap-1">
+                      <Tag className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
+                      Extracted Codes:
+                    </span>
+                    {selected.codes.map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => {
+                          void navigator.clipboard?.writeText(code);
+                          showCopyToast(`Copied ${code}!`);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-mono font-black text-amber-800 dark:text-amber-300 cursor-pointer hover:bg-amber-500/20"
                       >
-                        <img
-                          src={img}
-                          alt={`Email photo ${idx + 1}`}
-                          loading="lazy"
-                          onError={(e) => {
-                            const a = e.currentTarget.parentElement;
-                            if (a) a.style.display = "none";
-                          }}
-                          className="w-full h-full object-cover"
-                        />
-                      </a>
+                        {code}
+                        <Copy className="w-3 h-3" aria-hidden="true" />
+                      </button>
                     ))}
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Readable Email Text */}
-              <div className="space-y-1.5">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
-                  Message Text
-                </p>
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)]/60 p-4 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed whitespace-pre-wrap break-words max-h-[420px] overflow-y-auto">
-                  {selected.textBody || "(No plain text content)"}
+                {/* Quick Action: Extracted Links (Confirmation links highlighted first!) */}
+                {cleanLinks.length > 0 && (
+                  <div className="space-y-2 min-w-0">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                      Extracted Links ({cleanLinks.length})
+                    </p>
+                    <div className="flex flex-wrap gap-2 min-w-0">
+                      {[...cleanLinks]
+                        .sort(
+                          (a, b) =>
+                            Number(isConfirmUrl(b)) - Number(isConfirmUrl(a))
+                        )
+                        .slice(0, 12)
+                        .map((link, idx) => {
+                          const confirm = selected.isConfirmation && isConfirmUrl(link);
+                          let hostLabel = link;
+                          try {
+                            const u = new URL(link);
+                            hostLabel = `${u.hostname.replace(/^www\./, "")}${
+                              u.pathname.length > 26
+                                ? u.pathname.slice(0, 26) + "…"
+                                : u.pathname
+                            }`;
+                          } catch {
+                            // fallback
+                          }
+                          return (
+                            <a
+                              key={idx}
+                              href={link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`max-w-full inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
+                                confirm
+                                  ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
+                                  : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
+                              }`}
+                            >
+                              <span className="truncate">
+                                {confirm ? "Confirm Link: " : ""}
+                                {hostLabel}
+                              </span>
+                              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            </a>
+                          );
+                        })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Extracted Product Images */}
+                {selected.images.length > 0 && (
+                  <div className="space-y-2 min-w-0">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                      Extracted Photos ({selected.images.length})
+                    </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {selected.images.slice(0, 8).map((img, idx) => (
+                        <a
+                          key={idx}
+                          href={img}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] aspect-square block hover:border-[var(--accent-brand)] transition-colors"
+                        >
+                          <img
+                            src={img}
+                            alt={`Email photo ${idx + 1}`}
+                            loading="lazy"
+                            onError={(e) => {
+                              const a = e.currentTarget.parentElement;
+                              if (a) a.style.display = "none";
+                            }}
+                            className="w-full h-full object-cover"
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Readable Email Text */}
+                <div className="space-y-1.5 min-w-0">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                    Message Text
+                  </p>
+                  <div className="w-full max-w-full overflow-x-hidden overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)]/60 p-4 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] max-h-[420px]">
+                    {cleanBody || "(No plain text content)"}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
       )}
     </div>

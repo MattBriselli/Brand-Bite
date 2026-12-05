@@ -4960,19 +4960,70 @@ export default {
   },
 };
 
+function decodeBytesWithCharset(bytes, charset = "utf-8") {
+  const normalized = String(charset || "utf-8").trim().toLowerCase();
+  const label =
+    normalized === "utf8" || normalized === "utf-8"
+      ? "utf-8"
+      : normalized === "iso-8859-1" || normalized === "latin1" || normalized === "windows-1252"
+        ? "windows-1252"
+        : "utf-8";
+  try {
+    return new TextDecoder(label, { fatal: false }).decode(bytes);
+  } catch {
+    return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+  }
+}
+
+function decodeBase64ToText(b64, charset = "utf-8") {
+  try {
+    const clean = String(b64 || "").replace(/[^A-Za-z0-9+/=]/g, "");
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return decodeBytesWithCharset(bytes, charset);
+  } catch {
+    return String(b64 || "");
+  }
+}
+
+function decodeQuotedPrintable(input, charset = "utf-8") {
+  const unfolded = String(input || "").replace(/=\r?\n/g, "");
+  const bytes = [];
+  for (let i = 0; i < unfolded.length; i++) {
+    if (
+      unfolded[i] === "=" &&
+      i + 2 < unfolded.length &&
+      /^[0-9A-Fa-f]{2}$/.test(unfolded.slice(i + 1, i + 3))
+    ) {
+      bytes.push(parseInt(unfolded.slice(i + 1, i + 3), 16));
+      i += 2;
+    } else {
+      const code = unfolded.charCodeAt(i);
+      if (code <= 0xff) {
+        bytes.push(code);
+      } else {
+        const encoded = new TextEncoder().encode(unfolded[i]);
+        for (const b of encoded) bytes.push(b);
+      }
+    }
+  }
+  return decodeBytesWithCharset(new Uint8Array(bytes), charset);
+}
+
 function decodeMimeWord(input) {
-  return String(input || "").replace(
+  // Collapse RFC 2047 linear whitespace between adjacent encoded words
+  const collapsed = String(input || "").replace(/\?=\s+=\?/g, "?==?");
+  return collapsed.replace(
     /=\?([^?]+)\?([BQ])\?([^?]+)\?=/gi,
-    (_, _charset, enc, payload) => {
+    (_, charset, enc, payload) => {
       try {
         if (enc.toUpperCase() === "B") {
-          return atob(payload.replace(/\s+/g, ""));
+          return decodeBase64ToText(payload, charset);
         }
-        return payload
-          .replace(/_/g, " ")
-          .replace(/=([0-9A-F]{2})/gi, (__, hex) =>
-            String.fromCharCode(parseInt(hex, 16))
-          );
+        return decodeQuotedPrintable(payload.replace(/_/g, " "), charset);
       } catch {
         return payload;
       }
@@ -4980,86 +5031,143 @@ function decodeMimeWord(input) {
   );
 }
 
-function decodeQuotedPrintable(input) {
+function decodeHtmlEntities(input) {
+  const named = {
+    amp: "&",
+    quot: '"',
+    apos: "'",
+    lt: "<",
+    gt: ">",
+    nbsp: " ",
+    mdash: "—",
+    ndash: "–",
+    rsquo: "’",
+    lsquo: "‘",
+    rdquo: "”",
+    ldquo: "“",
+    hellip: "…",
+    bull: "•",
+    copy: "©",
+    reg: "®",
+    trade: "™",
+    zwnj: "",
+    zwj: "",
+    shy: "",
+    ensp: " ",
+    emsp: " ",
+    thinsp: " ",
+  };
   return String(input || "")
-    .replace(/=\r?\n/g, "")
-    .replace(/=([0-9A-F]{2})/gi, (_, hex) => {
+    .replace(/&([a-z]+);/gi, (m, name) => {
+      const hit = named[name.toLowerCase()];
+      return hit !== undefined ? hit : m;
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = parseInt(hex, 16);
       try {
-        return String.fromCharCode(parseInt(hex, 16));
+        return Number.isFinite(code) ? String.fromCodePoint(code) : "";
+      } catch {
+        return "";
+      }
+    })
+    .replace(/&#(\d+);/g, (_, n) => {
+      const code = Number(n);
+      try {
+        return Number.isFinite(code) ? String.fromCodePoint(code) : "";
       } catch {
         return "";
       }
     });
 }
 
-function decodeHtmlEntities(input) {
+function stripInvisibleEmailArtifacts(input) {
   return String(input || "")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&#(\d+);/g, (_, n) => {
-      const code = Number(n);
-      return Number.isFinite(code) ? String.fromCharCode(code) : "";
-    });
+    // Strip zero-width & email preheader spacer glyphs (\uFEFF, \u034F, \u200B-\u200F, \u2060, \u00AD, \u2800, \u180E)
+    .replace(/[\uFEFF\u034F\u200B-\u200F\u2060\u00AD\u2800\u180E\u061C\u115F\u1160]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\r\n/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n[ \t]+/g, "\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function splitMimeHeaderAndBody(rawEntity) {
+  const match = rawEntity.match(/\r?\n\r?\n/);
+  if (!match || match.index === undefined) {
+    return { headers: "", body: rawEntity };
+  }
+  const headers = rawEntity.slice(0, match.index).replace(/\r?\n[ \t]+/g, " ");
+  const body = rawEntity.slice(match.index + match[0].length);
+  return { headers, body };
+}
+
+function parseMimeEntity(rawEntity, parts, depth = 0) {
+  if (depth > 6 || !rawEntity) return;
+  const { headers, body } = splitMimeHeaderAndBody(rawEntity);
+  const ctHeader = headers.match(/^Content-Type:\s*([^\r\n]+)/im)?.[1] || "";
+  const cteHeader = headers.match(/^Content-Transfer-Encoding:\s*([^\r\n]+)/im)?.[1] || "";
+  const ct = ctHeader.split(";")[0].toLowerCase().trim();
+  const cte = cteHeader.split(";")[0].toLowerCase().trim();
+  const charset =
+    ctHeader.match(/charset=["']?([^"';\s]+)["']?/i)?.[1]?.trim() || "utf-8";
+  const boundary =
+    ctHeader.match(/boundary=["']?([^"';\r\n]+)["']?/i)?.[1]?.trim() || "";
+
+  if (ct.startsWith("multipart/") && boundary) {
+    const delimiter = `--${boundary}`;
+    const segments = body.split(delimiter);
+    // Skip segment 0 (MIME preamble) and any closing epilogue starting with "--"
+    for (let i = 1; i < segments.length; i++) {
+      const seg = segments[i];
+      if (!seg || seg.startsWith("--")) continue;
+      parseMimeEntity(seg.replace(/^\r?\n/, ""), parts, depth + 1);
+    }
+    return;
+  }
+
+  let decoded = body;
+  if (cte === "base64") {
+    decoded = decodeBase64ToText(body, charset);
+  } else if (cte === "quoted-printable") {
+    decoded = decodeQuotedPrintable(body, charset);
+  }
+
+  if (ct === "text/html") {
+    parts.html += "\n" + decoded;
+  } else if (ct === "text/plain" || (!ct && depth === 0)) {
+    parts.text += "\n" + decoded;
+  }
 }
 
 function parseInboundDropEmail(rawMime, subject) {
   const parts = { text: "", html: "" };
-  const boundaryMatch = rawMime.match(/boundary="?([^"\r\n;]+)"?/i);
-  const chunks = boundaryMatch
-    ? rawMime.split(`--${boundaryMatch[1]}`)
-    : [rawMime];
+  parseMimeEntity(rawMime, parts, 0);
 
-  for (const chunk of chunks) {
-    const splitIdx = chunk.search(/\r?\n\r?\n/);
-    if (splitIdx === -1) continue;
-    const headers = chunk.slice(0, splitIdx);
-    let body = chunk.slice(splitIdx).trim();
-    const ctMatch = headers.match(/Content-Type:\s*([^\r\n;]+)/i);
-    const cteMatch = headers.match(/Content-Transfer-Encoding:\s*([^\r\n;]+)/i);
-    const ct = (ctMatch?.[1] || "").toLowerCase().trim();
-    const cte = (cteMatch?.[1] || "").toLowerCase().trim();
-
-    if (cte === "base64") {
-      try {
-        body = atob(body.replace(/[^A-Za-z0-9+/=]/g, ""));
-      } catch {
-        // Keep raw if malformed
-      }
-    } else if (cte === "quoted-printable") {
-      body = decodeQuotedPrintable(body);
-    }
-
-    if (ct.includes("text/html")) {
-      parts.html += "\n" + body;
-    } else if (ct.includes("text/plain") || (!ct && !parts.text)) {
-      parts.text += "\n" + body;
-    }
-  }
-
-  const htmlSource = parts.html || (rawMime.includes("<html") ? decodeQuotedPrintable(rawMime) : "");
-  const strippedHtml = decodeHtmlEntities(
-    htmlSource
-      .replace(/<style[\s\S]*?<\/style>/gi, " ")
-      .replace(/<script[\s\S]*?<\/script>/gi, " ")
-      .replace(/<[^>]+>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
+  const htmlSource = parts.html || "";
+  const strippedHtml = stripInvisibleEmailArtifacts(
+    decodeHtmlEntities(
+      htmlSource
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<!--[\s\S]*?-->/g, " ")
+        .replace(/<(?:br|\/p|\/div|\/tr|\/li|\/h[1-6])\b[^>]*>/gi, "\n")
+        .replace(/<[^>]+>/g, " ")
+    )
   );
-  const textBody = (parts.text.trim() || strippedHtml).replace(/\s+/g, " ").trim();
+  const cleanPlain = stripInvisibleEmailArtifacts(decodeHtmlEntities(parts.text));
+  const textBody = cleanPlain.length >= 20 ? cleanPlain : strippedHtml || cleanPlain;
 
-  // Extract clean HTTPS links (excluding unsubscribe/tracking pixels/social icon links)
+  // Extract clean HTTPS links (excluding unsubscribe/tracking pixels/fonts/social icon links)
   const linkSet = new Set();
   const skipLinkRe =
-    /(unsubscribe|opt[-_]?out|manage[-_]?pref|privacy[-_]?policy|terms[-_]?of|facebook\.com|twitter\.com|x\.com|linkedin\.com|pinterest\.com|tiktok\.com|youtube\.com|instagram\.com\/?$|w3\.org|schemas\.|doubleclick|list-manage\.com\/unsubscribe)/i;
-  for (const m of (htmlSource + "\n" + parts.text).matchAll(/https:\/\/[^\s"'<>()]+/gi)) {
+    /(unsubscribe|opt[-_]?out|manage[-_]?pref|privacy[-_]?policy|terms[-_]?of|facebook\.com|twitter\.com|x\.com|linkedin\.com|pinterest\.com|tiktok\.com|youtube\.com|instagram\.com\/?$|w3\.org|schemas\.|doubleclick|list-manage\.com\/unsubscribe|fonts\.gstatic\.com|fonts\.googleapis\.com|\/wf\/open\b)/i;
+  for (const m of (htmlSource + "\n" + cleanPlain).matchAll(/https:\/\/[^\s"'<>()]+/gi)) {
     const u = decodeHtmlEntities(m[0]).replace(/[.,;:!?)]+$/, "");
     if (u.length < 16 || u.length > 500) continue;
     if (skipLinkRe.test(u)) continue;
-    if (/\.(png|jpe?g|gif|webp|svg|css|js|ico)(\?|$)/i.test(u)) continue;
+    if (/\.(png|jpe?g|gif|webp|svg|css|js|ico|ttf|woff2?|eot|otf)(\?|$)/i.test(u)) continue;
     linkSet.add(u);
     if (linkSet.size >= 25) break;
   }
