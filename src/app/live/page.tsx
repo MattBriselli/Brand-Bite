@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { HomeFeed } from "@/components/HomeFeed";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
@@ -60,18 +60,7 @@ export default function LiveFeedPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Suspense
-        fallback={
-          <div
-            data-loading-fallback="true"
-            className="max-w-7xl mx-auto px-4 py-12 min-h-screen text-sm text-[var(--text-secondary)]"
-          >
-            Loading Live Feed...
-          </div>
-        }
-      >
-        <HomeFeed liveOnly initialFeed={initialFeed} />
-      </Suspense>
+      <HomeFeed liveOnly initialFeed={initialFeed} />
     </>
   );
 }

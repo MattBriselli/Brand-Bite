@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import {
   BrandsDirectoryClient,
@@ -121,18 +121,10 @@ export default function BrandsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Suspense
-        fallback={
-          <div className="max-w-7xl mx-auto px-4 py-12 text-sm text-[var(--text-secondary)]">
-            Loading Brands A–Z Directory...
-          </div>
-        }
-      >
-        <BrandsDirectoryClient
-          wireByBrand={wireByBrand}
-          lastSyncedAt={INITIAL_LIVE_FEED.lastSyncedAt}
-        />
-      </Suspense>
+      <BrandsDirectoryClient
+        wireByBrand={wireByBrand}
+        lastSyncedAt={INITIAL_LIVE_FEED.lastSyncedAt}
+      />
     </>
   );
 }

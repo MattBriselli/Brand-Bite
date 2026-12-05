@@ -38,6 +38,15 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
 Sitemap: https://eatbrandbite.com/sitemap.xml
 # LLM & AI Agent Index: https://eatbrandbite.com/llms.txt
 # LLM Full-Text Corpus: https://eatbrandbite.com/llms-full.txt

@@ -2,7 +2,8 @@
 
 import React, { useDeferredValue, useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { SearchParamsSync } from "@/components/SearchParamsSync";
 import {
   ARTICLES,
   ARTICLE_TYPES,
@@ -177,7 +178,8 @@ interface HomeFeedProps {
 
 export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [urlSearch, setUrlSearch] = useState("");
+  const searchParams = useMemo(() => new URLSearchParams(urlSearch), [urlSearch]);
   const [liveFeed, setLiveFeed] = useState<LiveFeedPayload>(initialFeed);
 
   // Lazy-load the full feed during browser idle time after first paint
@@ -225,6 +227,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const clearingQueryParamsRef = useRef(false);
+
   const clearFilterQueryParams = () => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
@@ -236,6 +240,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       }
     }
     if (changed) {
+      clearingQueryParamsRef.current = true;
       const nextUrl = `${url.pathname}${url.search}${url.hash}`;
       router.replace(nextUrl, { scroll: false });
     }
@@ -389,11 +394,15 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           selectedLetter: string;
         }>;
 
-        const hasTypeParam = Boolean(searchParams.get("type"));
-        const hasModeParam = Boolean(searchParams.get("mode"));
-        const hasCrossoverParam = Boolean(searchParams.get("crossover"));
-        const hasFollowingParam = Boolean(searchParams.get("following"));
-        const hasQueryParam = Boolean(searchParams.get("q"));
+        const initialParams =
+          typeof window !== "undefined"
+            ? new URLSearchParams(window.location.search)
+            : searchParams;
+        const hasTypeParam = Boolean(initialParams.get("type"));
+        const hasModeParam = Boolean(initialParams.get("mode"));
+        const hasCrossoverParam = Boolean(initialParams.get("crossover"));
+        const hasFollowingParam = Boolean(initialParams.get("following"));
+        const hasQueryParam = Boolean(initialParams.get("q"));
 
         const savedSurfaceMode = liveOnly
           ? saved.liveFeedMode ?? saved.feedMode
@@ -652,6 +661,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     filterParams.delete("card");
     const serialized = filterParams.toString();
     if (prevSearchParamsRef.current === serialized) return;
+    if (clearingQueryParamsRef.current && serialized === "") {
+      clearingQueryParamsRef.current = false;
+      prevSearchParamsRef.current = serialized;
+      return;
+    }
+    clearingQueryParamsRef.current = false;
     const isSubsequentNav = prevSearchParamsRef.current !== null;
     prevSearchParamsRef.current = serialized;
 
@@ -1609,6 +1624,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           : "py-6 sm:py-8 space-y-6 sm:space-y-8"
       }`}
     >
+      <SearchParamsSync onChange={setUrlSearch} />
       {/* Compact Latest Original / Lead Dispatch Spotlight (homepage only) */}
       {!liveOnly && (leadEditorial || leadWireDispatch) && (
         <section aria-labelledby="hero-section-label">

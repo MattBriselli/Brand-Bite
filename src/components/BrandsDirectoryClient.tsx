@@ -2,13 +2,13 @@
 
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { ARTICLES, BRANDS, BrandInfo } from "@/data/articles";
 import type { LiveFeedItem } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { FollowBrandButton } from "@/components/FollowBrandButton";
+import { SearchParamsSync } from "@/components/SearchParamsSync";
 import { usePersonalization } from "@/lib/personalization";
 import {
   trackFeedFilterSelect,
@@ -126,7 +126,8 @@ export function BrandsDirectoryClient({
   wireByBrand = {},
   lastSyncedAt,
 }: BrandsDirectoryClientProps) {
-  const searchParams = useSearchParams();
+  const [urlSearch, setUrlSearch] = useState("");
+  const searchParams = useMemo(() => new URLSearchParams(urlSearch), [urlSearch]);
   const [query, setQuery] = useState("");
   const [selectedSegment, setSelectedSegment] = useState<"All" | BrandInfo["segment"]>("All");
   const [selectedLetter, setSelectedLetter] = useState<string>("ALL");
@@ -143,8 +144,11 @@ export function BrandsDirectoryClient({
   useEffect(() => {
     setNowMs(Date.now());
     try {
+      const initialSearch =
+        typeof window !== "undefined" ? window.location.search : "";
+      const initialParams = new URLSearchParams(initialSearch);
       const raw = localStorage.getItem(BRANDS_FILTERS_STORAGE_KEY);
-      const hasBrandParam = Boolean(searchParams.get("brand"));
+      const hasBrandParam = Boolean(initialParams.get("brand"));
       if (raw && !hasBrandParam) {
         const saved = JSON.parse(raw) as Partial<{
           query: string;
@@ -704,6 +708,7 @@ export function BrandsDirectoryClient({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+      <SearchParamsSync onChange={setUrlSearch} />
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
         <div className="space-y-1">
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent-brand)] inline-flex items-center gap-1.5">

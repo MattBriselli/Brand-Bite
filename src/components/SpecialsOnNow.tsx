@@ -432,7 +432,7 @@ export function SpecialsOnNow({
             Glanceable Menu Radar
           </p>
           <CopyableTitle
-            as="h2"
+            as={compact ? "h2" : "h1"}
             id="specials-on-now-heading"
             href="/specials"
             className={
