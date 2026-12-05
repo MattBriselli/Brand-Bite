@@ -9,6 +9,7 @@ export interface BrandCatalogItem {
   windowLabel?: string;
   dairyFree?: boolean;
   oatMilk?: boolean;
+  productUrl?: string;
   tags: string[];
 }
 
@@ -1429,4 +1430,40 @@ export function getBrandCatalog(slug: string): BrandCatalog | null {
 
 export function hasBrandCatalog(slug: string): boolean {
   return Boolean(BRAND_CATALOGS[slug.toLowerCase()]);
+}
+
+export function getCatalogItemProductUrl(
+  catalog: BrandCatalog,
+  item: BrandCatalogItem
+): string {
+  if (item.productUrl) return item.productUrl;
+  const cleanName = item.name
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[®™"]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const q = encodeURIComponent(cleanName);
+
+  switch (catalog.brandSlug) {
+    case "levain-bakery":
+      return `https://levainbakery.com/search?q=${q}`;
+    case "salt-and-straw":
+      return `https://saltandstraw.com/search?q=${q}`;
+    case "jenis-ice-cream":
+      return `https://jenis.com/search?q=${q}`;
+    case "trader-joes":
+      return `https://www.traderjoes.com/home/search?q=${q}&section=products`;
+    case "costco":
+      return `https://www.costco.com/s?keyword=${q}`;
+    case "ben-and-jerrys":
+      return item.dairyFree || item.oatMilk
+        ? "https://www.benjerry.com/flavors/non-dairy"
+        : "https://www.benjerry.com/flavors";
+    case "aldi":
+    case "crumbl":
+    case "insomnia-cookies":
+    case "popup-bagels":
+    default:
+      return catalog.officialMenuUrl;
+  }
 }

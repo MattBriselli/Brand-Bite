@@ -325,5 +325,20 @@ CREATE TABLE IF NOT EXISTS user_flavor_watchlist (
 CREATE INDEX IF NOT EXISTS idx_watchlist_pseudo
   ON user_flavor_watchlist (pseudo_id, added_at DESC);
 
+-- Site Feedback Submissions (footer Send Feedback modal -> emailed to owner)
+CREATE TABLE IF NOT EXISTS site_feedback (
+  id TEXT PRIMARY KEY,
+  topic TEXT NOT NULL DEFAULT 'general',
+  message TEXT NOT NULL,
+  reply_email TEXT,
+  page_path TEXT,
+  ip_hash TEXT,
+  emailed INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_site_feedback_created
+  ON site_feedback (created_at DESC);
+
 
 

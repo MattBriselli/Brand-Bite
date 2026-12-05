@@ -14,7 +14,11 @@ import {
   TrendingUp,
   X,
 } from "lucide-react";
-import type { BrandCatalog, BrandCatalogItem } from "@/data/brand-catalogs";
+import {
+  getCatalogItemProductUrl,
+  type BrandCatalog,
+  type BrandCatalogItem,
+} from "@/data/brand-catalogs";
 import {
   fetchCommunityRatings,
   makeRatingKey,
@@ -687,7 +691,21 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                   </div>
 
                   <h3 className="text-sm font-black text-[var(--text-primary)] leading-snug">
-                    {item.name}
+                    <a
+                      href={getCatalogItemProductUrl(catalog, item)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`View ${item.name} on ${catalog.brandName}'s website`}
+                      className="group/item inline-flex items-baseline gap-1.5 hover:text-[var(--accent-brand)] transition-colors"
+                    >
+                      <span className="group-hover/item:underline underline-offset-2">
+                        {item.name}
+                      </span>
+                      <ExternalLink
+                        className="w-3 h-3 shrink-0 text-[var(--text-secondary)]/70 group-hover/item:text-[var(--accent-brand)] transition-colors translate-y-[1px]"
+                        aria-hidden="true"
+                      />
+                    </a>
                   </h3>
 
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">

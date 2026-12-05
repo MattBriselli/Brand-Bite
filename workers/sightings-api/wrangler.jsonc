@@ -29,6 +29,12 @@
   "ai": {
     "binding": "AI"
   },
+  "send_email": [
+    {
+      "name": "FEEDBACK_EMAIL",
+      "destination_address": "mattbriselli@gmail.com"
+    }
+  ],
   "triggers": {
     "crons": [
       "17 */3 * * *",

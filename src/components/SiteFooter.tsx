@@ -1,18 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, MessageSquarePlus } from "lucide-react";
 import { BrandBiteMark } from "@/components/BrandBiteMark";
 import { SOCIAL_PROFILES } from "@/data/socials";
 import { BRANDS } from "@/data/articles";
 import { trackSocialClick } from "@/lib/analytics";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
+import { FeedbackModal } from "@/components/FeedbackModal";
 
 export function SiteFooter() {
   const pathname = usePathname();
   const isNewsletterPage = pathname === "/newsletter" || pathname === "/newsletter/";
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const handleLimitedTimeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -52,6 +54,14 @@ export function SiteFooter() {
             <p className="text-sm text-[#a8a096] leading-relaxed">
               Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and full-context BrandBite Originals across 168 chains &amp; snack brands.
             </p>
+            <button
+              type="button"
+              onClick={() => setFeedbackOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#2f523d] bg-[#1b2f23] hover:border-[#f97316] hover:text-white px-3.5 py-2 text-xs font-extrabold text-[#f3ece4] transition-colors cursor-pointer"
+            >
+              <MessageSquarePlus className="w-3.5 h-3.5 text-[#f97316]" aria-hidden="true" />
+              Send Feedback
+            </button>
           </div>
 
           <div>
@@ -219,11 +229,20 @@ export function SiteFooter() {
             Privacy &amp; Advertising Disclosure
           </Link>
           <span aria-hidden="true">•</span>
+          <button
+            type="button"
+            onClick={() => setFeedbackOpen(true)}
+            className="hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Send Feedback
+          </button>
+          <span aria-hidden="true">•</span>
           <a href="mailto:hello@eatbrandbite.com" className="hover:text-white underline underline-offset-4 transition-colors">
             Press &amp; Newsroom Tips: hello@eatbrandbite.com
           </a>
         </p>
       </div>
+      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </footer>
   );
 }

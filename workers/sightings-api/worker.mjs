@@ -675,6 +675,213 @@ async function sendLoginCodeEmail(env, toEmail, code) {
   return false;
 }
 
+const FEEDBACK_TOPICS = new Set(["idea", "brand-request", "bug", "general"]);
+
+function sanitizeHeaderValue(raw) {
+  return String(raw || "")
+    .replace(/[\r\n]+/g, " ")
+    .trim()
+    .slice(0, 180);
+}
+
+function buildFeedbackMime({ from, to, replyTo, subject, text, messageId }) {
+  const headers = [
+    `From: BrandBite Feedback <${from}>`,
+    `To: ${to}`,
+    ...(replyTo ? [`Reply-To: ${sanitizeHeaderValue(replyTo)}`] : []),
+    `Subject: ${sanitizeHeaderValue(subject)}`,
+    `Date: ${new Date().toUTCString()}`,
+    `Message-ID: <${messageId}@eatbrandbite.com>`,
+    `MIME-Version: 1.0`,
+    `Content-Type: text/plain; charset=UTF-8`,
+    `Content-Transfer-Encoding: 8bit`,
+  ];
+  return `${headers.join("\r\n")}\r\n\r\n${text.replace(/\r?\n/g, "\r\n")}\r\n`;
+}
+
+async function sendFeedbackEmail(env, { id, topic, message, replyEmail, pagePath, createdAt }) {
+  const toEmail = (env?.FEEDBACK_TO_EMAIL || "").trim() || "mattbriselli@gmail.com";
+  const fromEmail = (env?.FEEDBACK_FROM_EMAIL || "").trim() || "feedback@eatbrandbite.com";
+  const topicLabel =
+    topic === "brand-request"
+      ? "Missing Brand / Item"
+      : topic === "bug"
+      ? "Bug Report"
+      : topic === "idea"
+      ? "Suggestion"
+      : "General Feedback";
+  const subject = `[BrandBite Feedback] ${topicLabel}${pagePath ? ` (${pagePath})` : ""}`;
+  const text = [
+    `New BrandBite feedback received!`,
+    ``,
+    `Topic: ${topicLabel}`,
+    `Page: https://eatbrandbite.com${pagePath || "/"}`,
+    `Reply Email: ${replyEmail || "(not provided)"}`,
+    `Submitted: ${createdAt}`,
+    `ID: ${id}`,
+    ``,
+    `Message:`,
+    message,
+  ].join("\n");
+
+  if (env?.FEEDBACK_EMAIL && typeof env.FEEDBACK_EMAIL.send === "function") {
+    try {
+      const { EmailMessage } = await import("cloudflare:email");
+      const raw = buildFeedbackMime({
+        from: fromEmail,
+        to: toEmail,
+        replyTo: replyEmail || undefined,
+        subject,
+        text,
+        messageId: id,
+      });
+      await env.FEEDBACK_EMAIL.send(new EmailMessage(fromEmail, toEmail, raw));
+      return true;
+    } catch (mimeErr) {
+      // Fallback to structured Cloudflare Email Service API if enabled
+      try {
+        await env.FEEDBACK_EMAIL.send({
+          from: { email: fromEmail, name: "BrandBite Feedback" },
+          to: toEmail,
+          ...(replyEmail ? { replyTo: replyEmail } : {}),
+          subject,
+          text,
+        });
+        return true;
+      } catch (structErr) {
+        console.error("FEEDBACK_EMAIL send failed:", mimeErr, structErr);
+      }
+    }
+  }
+
+  const resendKey = (env?.RESEND_API_KEY || "").trim();
+  if (resendKey) {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: `BrandBite Feedback <${fromEmail}>`,
+        to: [toEmail],
+        ...(replyEmail ? { reply_to: replyEmail } : {}),
+        subject,
+        text,
+      }),
+    });
+    if (res.ok) return true;
+  }
+
+  return false;
+}
+
+async function handleFeedbackRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const contentLength = Number.parseInt(request.headers.get("Content-Length") || "0", 10);
+  if (Number.isFinite(contentLength) && contentLength > 8192) {
+    return jsonResponse(request, { ok: false, error: "Payload too large" }, 413);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body" }, 400);
+  }
+
+  // Honeypot trap for bots
+  if (typeof body?.website === "string" && body.website.trim().length > 0) {
+    return jsonResponse(request, { ok: true, id: "ok" }, 200);
+  }
+
+  const message = cleanText(body?.message || "", 2000);
+  if (message.length < 4) {
+    return jsonResponse(
+      request,
+      { ok: false, error: "Please write a quick note (at least 4 characters)." },
+      400
+    );
+  }
+
+  const rawTopic = cleanText(body?.topic || "general", 32).toLowerCase();
+  const topic = FEEDBACK_TOPICS.has(rawTopic) ? rawTopic : "general";
+  const rawEmail = cleanText(body?.email || "", 254).toLowerCase();
+  const replyEmail = rawEmail && STRICT_EMAIL_RE.test(rawEmail) ? rawEmail : null;
+  if (rawEmail && !replyEmail) {
+    return jsonResponse(
+      request,
+      { ok: false, error: "That email address doesn't look quite right." },
+      400
+    );
+  }
+
+  const rawPath = cleanText(body?.pagePath || "/", 180);
+  const pagePath = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+  const nowIso = new Date().toISOString();
+  const ip =
+    request.headers.get("CF-Connecting-IP") ||
+    request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
+    "unknown";
+  const ipHash = await hashIp(ip, env.IP_HASH_SALT || "brandbite-feedback-salt");
+
+  // Rate limit: max 5 feedback notes per 15 minutes per IP hash
+  const cutoffIso = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+  try {
+    const recent = await env.DB.prepare(
+      `SELECT COUNT(*) AS cnt FROM site_feedback WHERE ip_hash = ? AND created_at >= ?`
+    )
+      .bind(ipHash, cutoffIso)
+      .first();
+    if (Number(recent?.cnt || 0) >= 5) {
+      return jsonResponse(
+        request,
+        { ok: false, error: "You've sent a few notes already — please wait a bit before sending another." },
+        429
+      );
+    }
+  } catch (err) {
+    console.error("Feedback rate-limit check failed:", err);
+  }
+
+  const id = `fb_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 8)}`;
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO site_feedback (id, topic, message, reply_email, page_path, ip_hash, emailed, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, 0, ?)`
+    )
+      .bind(id, topic, message, replyEmail, pagePath, ipHash, nowIso)
+      .run();
+  } catch (err) {
+    console.error("Failed to save site_feedback in D1:", err);
+  }
+
+  let emailed = false;
+  try {
+    emailed = await sendFeedbackEmail(env, {
+      id,
+      topic,
+      message,
+      replyEmail,
+      pagePath,
+      createdAt: nowIso,
+    });
+    if (emailed) {
+      await env.DB.prepare(`UPDATE site_feedback SET emailed = 1 WHERE id = ?`)
+        .bind(id)
+        .run()
+        .catch(() => {});
+    }
+  } catch (err) {
+    console.error("Failed to send feedback email:", err);
+  }
+
+  return jsonResponse(request, { ok: true, id, emailed }, 200);
+}
+
 async function handleAuthConfigRequest(request, env) {
   if (request.method !== "GET") {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
@@ -4251,6 +4458,10 @@ export default {
 
     if (url.pathname === "/alerts/subscribe") {
       return handleAlertsSubscribeRequest(request, env);
+    }
+
+    if (url.pathname === "/feedback") {
+      return handleFeedbackRequest(request, env);
     }
 
     if (url.pathname === "/profiles") {
