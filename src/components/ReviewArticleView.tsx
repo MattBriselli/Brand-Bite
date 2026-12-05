@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,6 +40,7 @@ import {
 } from "@/lib/google-auth";
 import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
 import { recordCardView } from "@/lib/trending";
+import { useCardSwipe } from "@/lib/useCardSwipe";
 
 const READ_ORIGINALS_KEY = "brandbite:read-originals-v1";
 
@@ -185,6 +187,7 @@ export function ReviewArticleView({
   olderArticle = null,
   articlePosition,
 }: ReviewArticleViewProps) {
+  const router = useRouter();
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [upvoteCount, setUpvoteCount] = useState(0);
@@ -196,6 +199,89 @@ export function ReviewArticleView({
   const [floatingDismissed, setFloatingDismissed] = useState(false);
   const articleRef = useRef<HTMLElement | null>(null);
   const upNextRef = useRef<HTMLElement | null>(null);
+
+  const hasNewer = Boolean(newerArticle);
+  const hasOlder = Boolean(olderArticle);
+
+  const goNewer = useCallback(() => {
+    if (!newerArticle) return;
+    router.push(`/reviews/${newerArticle.slug}`);
+  }, [newerArticle, router]);
+
+  const goOlder = useCallback(() => {
+    if (!olderArticle) return;
+    router.push(`/reviews/${olderArticle.slug}`);
+  }, [olderArticle, router]);
+
+  const goExit = useCallback(() => {
+    router.push("/reviews");
+  }, [router]);
+
+  const {
+    swipeHandlers,
+    dragOffsetX,
+    isDragging,
+    swipeDirection,
+    swipeProgress,
+    swipeReady,
+  } = useCardSwipe({
+    hasPrev: hasNewer,
+    hasNext: hasOlder,
+    onPrev: goNewer,
+    onNext: goOlder,
+  });
+
+  // Prefetch adjacent Original routes & hero images so arrow keys and swipes feel instant
+  useEffect(() => {
+    router.prefetch("/reviews");
+    if (newerArticle) {
+      router.prefetch(`/reviews/${newerArticle.slug}`);
+      if (newerArticle.image) {
+        const img = new window.Image();
+        img.src = newerArticle.image;
+      }
+    }
+    if (olderArticle) {
+      router.prefetch(`/reviews/${olderArticle.slug}`);
+      if (olderArticle.image) {
+        const img = new window.Image();
+        img.src = olderArticle.image;
+      }
+    }
+  }, [newerArticle, olderArticle, router]);
+
+  // Desktop keyboard navigation: Left = Newer, Right = Older, Escape = Exit back to Originals
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+      // Yield to any open modal/drawer dialog (e.g. Sign-In modal or My BrandBite drawer)
+      if (document.querySelector('[role="dialog"], dialog[open]')) {
+        return;
+      }
+      if (e.key === "Escape") {
+        e.preventDefault();
+        goExit();
+      } else if (e.key === "ArrowLeft" && hasNewer) {
+        e.preventDefault();
+        goNewer();
+      } else if (e.key === "ArrowRight" && hasOlder) {
+        e.preventDefault();
+        goOlder();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [goExit, goNewer, goOlder, hasNewer, hasOlder]);
 
   // Record Originals read this session so "Up Next" never sends a reader back in a loop
   useEffect(() => {
@@ -533,12 +619,42 @@ export function ReviewArticleView({
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div
+      {...swipeHandlers}
+      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 overflow-x-clip"
+    >
       {jsonLd && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+      )}
+
+      {/* Live visual mobile swipe indicator pill (matches ArticleActionModal) */}
+      {swipeDirection && (
+        <div
+          aria-hidden="true"
+          style={{ opacity: Math.min(1, 0.3 + swipeProgress * 0.7) }}
+          className={`pointer-events-none fixed top-1/2 -translate-y-1/2 z-40 flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide shadow-lg border transition-all duration-150 ${
+            swipeDirection === "prev" ? "left-3" : "right-3"
+          } ${
+            swipeReady && (swipeDirection === "prev" ? hasNewer : hasOlder)
+              ? "bg-[var(--accent-brand)] text-white border-[var(--accent-brand)] scale-105"
+              : "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)] scale-95"
+          }`}
+        >
+          {swipeDirection === "prev" ? (
+            <>
+              <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+              <span>{hasNewer ? "Newer" : "Latest"}</span>
+            </>
+          ) : (
+            <>
+              <span>{hasOlder ? "Older" : "Oldest"}</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+            </>
+          )}
+        </div>
       )}
 
       {/* Breadcrumb + Top Originals Pager */}
@@ -553,9 +669,13 @@ export function ReviewArticleView({
           <span aria-hidden="true">/</span>
           <Link
             href="/reviews"
-            className="hover:text-[var(--accent-brand)] inline-flex items-center gap-1"
+            title="Back to all Originals (Esc)"
+            className="hover:text-[var(--accent-brand)] inline-flex items-center gap-1.5"
           >
-            Originals
+            <span>Originals</span>
+            <kbd className="hidden md:inline-block rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1 py-0.25 font-mono text-[10px] font-bold text-[var(--text-secondary)] leading-tight">
+              Esc
+            </kbd>
           </Link>
           <span aria-hidden="true">/</span>
           <Link
@@ -574,7 +694,7 @@ export function ReviewArticleView({
             {newerArticle ? (
               <Link
                 href={`/reviews/${newerArticle.slug}`}
-                title={`Newer Original: ${newerArticle.title}`}
+                title={`Newer Original (← key): ${newerArticle.title}`}
                 className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-brand)] transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -593,7 +713,7 @@ export function ReviewArticleView({
             {articlePosition && (
               <Link
                 href="/reviews"
-                title="Browse all BrandBite Originals"
+                title="Browse all BrandBite Originals (Esc)"
                 className="px-2 py-1 text-[11px] font-extrabold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors tabular-nums"
               >
                 {articlePosition.index} / {articlePosition.total}
@@ -603,7 +723,7 @@ export function ReviewArticleView({
             {olderArticle ? (
               <Link
                 href={`/reviews/${olderArticle.slug}`}
-                title={`Older Original: ${olderArticle.title}`}
+                title={`Older Original (→ key): ${olderArticle.title}`}
                 className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-brand)] transition-colors"
               >
                 <span>Older</span>
@@ -624,6 +744,16 @@ export function ReviewArticleView({
 
       <article
         ref={articleRef}
+        style={
+          dragOffsetX !== 0 || isDragging
+            ? {
+                transform: `translate3d(${dragOffsetX}px, 0, 0)`,
+                transition: isDragging
+                  ? "none"
+                  : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+              }
+            : undefined
+        }
         className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-clip shadow-xs"
       >
         {article.image && (
