@@ -5304,7 +5304,8 @@ async function handleDropEmailsRequest(request, env, url) {
   ) {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
   }
-  const expected = (env.GH_WORKFLOW_TOKEN || "").trim();
+  const expectedGh = (env.GH_WORKFLOW_TOKEN || "").trim();
+  const expectedDrop = (env.DROP_EMAILS_API_TOKEN || "").trim();
   const authHeader = (request.headers.get("Authorization") || "")
     .replace(/^Bearer\s+/i, "")
     .trim();
@@ -5331,7 +5332,10 @@ async function handleDropEmailsRequest(request, env, url) {
     return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
   }
 
-  let authorized = Boolean(expected && provided === expected);
+  let authorized = Boolean(
+    (expectedDrop && provided === expectedDrop) ||
+      (expectedGh && provided === expectedGh)
+  );
   let actor = authorized ? "admin_token" : "unknown";
   if (!authorized) {
     const user = await verifyGoogleIdToken(provided, env);

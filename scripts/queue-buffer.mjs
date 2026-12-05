@@ -24,6 +24,10 @@ import {
   checkSameWeekTopicDuplicate,
   loadRecentPublishedTopics,
 } from "./topic-dedupe.mjs";
+import {
+  loadActionableDropEmailItems,
+  markDropEmailsProcessed,
+} from "./fetch-drop-emails.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEED_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
@@ -1527,6 +1531,7 @@ function buildItemPayload(
     item,
     extracted,
     itemId: item.id || null,
+    emailDropId: item.emailDropId || null,
     brandSlug: item.brandSlug || null,
     crossoverBrandSlugs: Array.isArray(item.crossoverBrandSlugs)
       ? item.crossoverBrandSlugs
@@ -1538,6 +1543,7 @@ function buildItemPayload(
     captionBody,
     text: clampCaption(captionBody, link),
     imageUrl: verifiedImageUrl || DEFAULT_IMAGE_URL,
+    backupImageUrls: Array.isArray(item.backupImages) ? item.backupImages : [],
     metaLabel: `${cleanBrand} — ${cleanTitle}`,
   };
 }
@@ -1648,6 +1654,9 @@ async function pickBestItem({
   for (const entry of eligible.slice(0, 25)) {
     const verifiedImg = await validateSocialImageUrl(entry.item.image, usedImageUrls);
     if (!verifiedImg) continue;
+    if (entry.item.preExtracted?.hasRichBody) {
+      return buildItemPayload(entry.item, verifiedImg, null, entry.item.preExtracted);
+    }
     if (fullTextChecks < 8) {
       fullTextChecks++;
       const extracted = await fetchFullArticleText(entry.item.url);
@@ -1965,6 +1974,17 @@ async function main() {
     };
   } else {
     const brandDomains = await loadBrandDomains();
+    const dropEmailItems = await loadActionableDropEmailItems({
+      brandDomains,
+      now,
+      limit: 25,
+    });
+    if (dropEmailItems.length > 0) {
+      feedItems.unshift(...dropEmailItems);
+      console.log(
+        `📬 Loaded ${dropEmailItems.length} actionable brand-direct email drop(s) with verified images into candidate pool.`
+      );
+    }
     const recentPublishedTopics = await loadRecentPublishedTopics({ now });
     console.log(
       `🛡️  Loaded ${recentPublishedTopics.length} published topic record(s) from the last 7 days for same-week deduplication.`
@@ -2403,6 +2423,14 @@ async function main() {
     });
     await writeHistory(history);
     console.log("📒 Updated social posting ledger in src/data/trend-alerts-history.json.");
+    if (postPayload.emailDropId) {
+      const marked = await markDropEmailsProcessed([postPayload.emailDropId]).catch(() => false);
+      console.log(
+        marked
+          ? `📬 Marked brand-direct email ${postPayload.emailDropId} as processed in D1.`
+          : `⚠️  Could not mark brand-direct email ${postPayload.emailDropId} as processed.`
+      );
+    }
   }
 }
 
