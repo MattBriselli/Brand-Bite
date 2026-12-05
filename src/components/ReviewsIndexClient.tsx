@@ -205,7 +205,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
       {/* Reddit-style sort + Following filter + Card/Compact view toggle + anonymous voter status bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
               Sort
             </span>

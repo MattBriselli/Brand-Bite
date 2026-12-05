@@ -694,7 +694,7 @@ export function MyBrandBiteDrawer({
 
         {/* Footer controls */}
         <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-5 py-3 flex items-center justify-between gap-2 text-xs">
-          {followedBrands.length > 0 ? (
+          {(tab === "alerts" || tab === "brands") && followedBrands.length > 0 ? (
             confirmClear ? (
               <div className="flex items-center gap-2">
                 <button

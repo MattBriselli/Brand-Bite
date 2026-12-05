@@ -544,7 +544,24 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
     }
     score += Math.min(30, tagMatchPoints);
     if (bestTag && reason === "Popular right now") {
-      const niceTag = bestTag.replace(/-/g, " ");
+      const TAG_LABELS: Record<string, string> = {
+        chocolate: "chocolate",
+        "peanut-butter": "peanut butter",
+        cookie: "cookies",
+        "ice-cream": "ice cream",
+        "dairy-free": "dairy-free picks",
+        coffee: "coffee",
+        spicy: "spicy drops",
+        chicken: "chicken",
+        burger: "burgers",
+        pizza: "pizza",
+        taco: "tacos",
+        breakfast: "breakfast",
+        grocery: "grocery finds",
+        seasonal: "seasonal drops",
+        deal: "deals",
+      };
+      const niceTag = TAG_LABELS[bestTag] || bestTag.replace(/-/g, " ");
       reason = `Because you browse ${niceTag}`;
     }
 

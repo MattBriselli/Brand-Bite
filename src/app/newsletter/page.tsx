@@ -25,17 +25,19 @@ export default function NewsletterPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
       <div className="space-y-3">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          Back to BrandBite
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            Back to BrandBite
+          </Link>
 
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
-          <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-          Free Friday Digest
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+            Free Friday Digest
+          </span>
         </div>
 
         <h1 className="hero-headline font-black text-[var(--text-primary)]">

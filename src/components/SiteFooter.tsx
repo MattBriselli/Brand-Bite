@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { BrandBiteMark } from "@/components/BrandBiteMark";
 import { SOCIAL_PROFILES } from "@/data/socials";
@@ -10,6 +11,9 @@ import { trackSocialClick } from "@/lib/analytics";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const isNewsletterPage = pathname?.startsWith("/newsletter");
+
   return (
     <footer
       className="mt-auto border-t border-[#1f3d2b] bg-[#132018] text-[#d6cfc7]"
@@ -17,8 +21,8 @@ export function SiteFooter() {
     >
       <div className="holiday-ribbon" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 space-y-10">
-        {/* Compact Footer Newsletter Signup */}
-        <WeeklyBiteSignup placement="footer" compact />
+        {/* Compact Footer Newsletter Signup (hidden on /newsletter to avoid duplicate form) */}
+        {!isNewsletterPage && <WeeklyBiteSignup placement="footer" compact />}
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pt-2">
           <div className="space-y-4">

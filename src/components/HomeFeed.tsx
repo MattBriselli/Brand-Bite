@@ -1900,7 +1900,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => {
@@ -2052,7 +2052,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                 {ratingsList.length > 0 ? (
                   <button
                     type="button"
@@ -2457,17 +2457,15 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
               </button>
             </div>
 
-            {!liveOnly && (
-              <button
-                type="button"
-                onClick={() => openAccountDrawer("hub")}
-                title="Customize homepage modules"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-2.5 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
-                <span>Hub</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => openAccountDrawer("hub")}
+              title="Customize homepage modules"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-2.5 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+              <span>Hub</span>
+            </button>
           </div>
         </div>
 
