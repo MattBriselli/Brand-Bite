@@ -12,7 +12,7 @@ const SYNTHESIZE_API_URL =
   "https://api.eatbrandbite.com/synthesize-article";
 
 const NON_FOOD_RE =
-  /\b(crossbody bag|handbag|tote bag|leggings|jacket|sweater|sneakers|shoes|furniture|mattress|luggage|vacuum|air fryer recall|gift card fraud|scam|lawsuit|earnings|quarterly|stock|shares|ceo|bankruptcy|layoffs|store closures?)\b/i;
+  /\b(crossbody bag|handbag|tote bag|leggings|jacket|sweater|sneakers|shoes|furniture|mattress|luggage|vacuum|air fryer recall|gift card fraud|scam|lawsuit|sued|earnings|quarterly|stock|shares|ceo|bankrupt(?:cy)?|chapter 11|layoffs|store closures?|shutting down|e\.?\s*coli|salmonella|listeria|food poisoning|contaminat(?:ed|ion)|fda recall|usda recall|recalled|health violation|boycott|backlash|outraged|furious|never order|disgusting)\b/i;
 
 const BOILERPLATE_PARA_RE =
   /^(subscribe|sign up|follow us|read more|related:|advertisement|copyright|all rights reserved|disclosure:|affiliate|this post may contain|we may earn|click here|photo:|image:|credit:|source:|share this|leave a comment|more from|also read|get the latest|newsletter|this story was originally published|to receive daily news|if you(?:'ve| have) spotted something new)/i;

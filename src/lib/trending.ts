@@ -166,6 +166,7 @@ export async function fetchTrendingClicks(
 
 export interface TrendingCandidate {
   id: string;
+  title?: string;
   brandSlug: string;
   sourceId: string;
   publishedAt: string;
@@ -266,6 +267,14 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
         : 0;
     // Favor photo-backed stories strongly so Trending & Trending Now lead with crisp cover photography
     const photoPoints = item.image ? 14 : 0;
+    // Anti-"ambulance chasing" guardrail: keep recalls, food-poisoning scares, lawsuits,
+    // store-closure doom, and outrage rage-bait from hijacking the Trending Now spotlight
+    const isAmbulanceChasing =
+      item.kind !== "editorial" &&
+      /\b(?:e\.?\s*coli|salmonella|listeria|norovirus|food\s+poisoning|contaminat(?:ed|ion)|recall(?:ed|s)?\b|health\s+(?:code\s+)?violation|boycott|layoffs?|bankrupt(?:cy)?|chapter\s+11|store\s+closures?|shutting\s+down|lawsuit|sued|scandal|backlash|outraged|furious|never\s+order|disgusting|why\s+[a-z0-9'’\s]+\s+is\s+(?:dying|failing))\b/i.test(
+        item.title || ""
+      );
+    const qualityGuardPoints = isAmbulanceChasing ? -32 : 0;
 
     const score =
       buzzPoints +
@@ -274,7 +283,8 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
       clickPoints +
       recencyPoints +
       typePoints +
-      photoPoints;
+      photoPoints +
+      qualityGuardPoints;
 
     let reasonLabel = "Notable drop";
     if (item.kind === "editorial" && (upvotes >= 1 || comments >= 1 || clicks >= 2)) {

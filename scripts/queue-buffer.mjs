@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  AMBULANCE_CHASING_REGEX,
   NON_FOOD_RETAIL_REGEX,
   currentEasternHour,
   pickEligibleTrend,
@@ -1198,7 +1199,9 @@ function isRecognizedBrand(item) {
 
 function isInterestingItem(item) {
   if (!item) return false;
+  const titleAndExcerpt = `${item.title || ""} ${item.excerpt || ""}`;
   if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
+  if (AMBULANCE_CHASING_REGEX.test(titleAndExcerpt)) return false;
   if (!isRecognizedBrand(item)) return false;
   return Boolean(
     item.isCrossover ||
@@ -1563,6 +1566,7 @@ async function pickBestItem({
     const cleanTitle = scrubCompetitors(item.title || "");
     if (!cleanTitle || cleanTitle.length < 12) continue;
     if (NON_FOOD_RETAIL_REGEX.test(cleanTitle)) continue;
+    if (AMBULANCE_CHASING_REGEX.test(`${cleanTitle} ${item.excerpt || ""}`)) continue;
     // Skip DIY/homemade recipes (e.g. "Tortilla Soup Recipe" false-matching "chipotle" pepper)
     if (/\brecipes?\b/i.test(cleanTitle)) continue;
 
@@ -1668,7 +1672,9 @@ async function pickBestItem({
 function evaluateAfternoonInterest(items, now = new Date(), recentPublishedTopics = []) {
   const cutoffMs = now.getTime() - AFTERNOON_FRESH_WINDOW_MS;
   const freshFoodItems = items.filter((item) => {
+    const titleAndExcerpt = `${item.title || ""} ${item.excerpt || ""}`;
     if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
+    if (AMBULANCE_CHASING_REGEX.test(titleAndExcerpt)) return false;
     const ts = Date.parse(item.publishedAt || "");
     if (!Number.isFinite(ts) || ts < cutoffMs) return false;
     if (

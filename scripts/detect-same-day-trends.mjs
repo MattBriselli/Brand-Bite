@@ -13,6 +13,11 @@ export const WAVE_COOLDOWN_HOURS = 168; // 7-day cooldown so waves/blitzes never
 export const NON_FOOD_RETAIL_REGEX =
   /\b(?:tvs?|television|hisense|samsung|laptop|macbook|iphone|ipad|airpods|mattress|tires?|vacuum|electronics|furniture|appliance|area rug|floral rug|angel reese|holiday hours|open on thanksgiving|bath collection|lawsuit|jensen huang|nvidia|holiday decor|christmas decor|tree collars?|gifts?\s+under\s+\$)\b/i;
 
+// Anti-"ambulance chasing" guardrail: keep BrandBite upbeat & useful — never auto-post
+// recalls, food-poisoning scares, outrage/backlash rage-bait, lawsuits, or store-closure doom.
+export const AMBULANCE_CHASING_REGEX =
+  /\b(?:e\.?\s*coli|salmonella|listeria|norovirus|food\s+poisoning|contaminat(?:ed|ion)|recall(?:ed|s)?\b|health\s+(?:code\s+)?violation|roach(?:es)?|rodent|rat\s+droppings|boycott(?:ed|ing|s)?|strike|walkout|layoffs?|bankrupt(?:cy)?|chapter\s+11|closing\s+(?:dozens|hundreds|\d+)\s+(?:stores?|locations?|restaurants?)|store\s+closures?|shutting\s+down|sued|lawsuit|class[- ]action|scandal|backlash|outraged|furious|slams?|blasts?|sparks?\s+(?:outrage|fury)|never\s+order|worst\s+mistake|disgusting|filthy|why\s+[a-z0-9'’\s]+\s+is\s+(?:dying|failing|doomed))\b/i;
+
 export const BRAND_HANDLES = {
   "mcdonalds": "@mcdonalds",
   "burger-king": "@burgerking",
@@ -251,7 +256,9 @@ function buildSpecificTrendHighlights(items = [], limit = 3) {
 export function detectSameDayTrends(items = [], now = new Date(), { isItemCovered = null } = {}) {
   const cutoffMs = now.getTime() - TREND_WINDOW_MS;
   const recentItems = items.filter((item) => {
+    const titleAndExcerpt = `${item.title || ""} ${item.excerpt || ""}`;
     if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
+    if (AMBULANCE_CHASING_REGEX.test(titleAndExcerpt)) return false;
     const ts = Date.parse(item.publishedAt);
     if (!Number.isFinite(ts) || ts < cutoffMs) return false;
     if (typeof isItemCovered === "function" && isItemCovered(item)) return false;

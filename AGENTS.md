@@ -25,3 +25,8 @@
 
 ## Live Editorial Framing
 - **Always say "Live" — never expose bot/cron cadence:** Describe the feed as **"Live"** or **"Updated Live"** across the site, metadata, and socials. Never mention `"every 3 hours"`, `"every 6 hours"`, or `"GitHub Actions"` in public-facing copy.
+
+## Data-Driven Model Tuning & Anti-"Ambulance Chasing" Guardrails
+- **Optimize for trust & genuine food curiosity — never raw rage clicks:** When tuning posting, filtering, suggesting, or highlighting models from Cloudflare RUM & D1 telemetry, reward real multi-user interest in fun menu drops, flavors, deals, grocery finds, and brand crossovers — never hollow clickbait or outrage.
+- **Hard ban on "ambulance chasing" & doom/rage-bait:** Never auto-post, spotlight in Trending Now, or build Originals around food-poisoning scares (`E. coli`, `salmonella`, `listeria`), FDA/USDA recalls, contamination, health-code violations, lawsuits, boycotts, strikes, layoffs, bankruptcies, store-closure doom, `"customers are furious/outraged"`, or `"never order this"` fear-bait.
+- **No overfitting to tiny samples:** Require consistent multi-person signal across a full week before shifting ranking/suggestion weights, and keep every tweak transparent and reversible.
