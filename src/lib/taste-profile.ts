@@ -7,11 +7,16 @@ const API_BASE = "https://api.eatbrandbite.com";
 const RATINGS_STORAGE_KEY = "brandbite:item-ratings-v1";
 const TASTE_SIGNALS_STORAGE_KEY = "brandbite:taste-signals-v1";
 const HUB_LAYOUT_STORAGE_KEY = "brandbite:hub-layout-v1";
+const WATCHLIST_STORAGE_KEY = "brandbite:flavor-watchlist-v1";
+const VISIT_STATE_STORAGE_KEY = "brandbite:visit-state-v1";
+const DROP_ALERT_EMAIL_KEY = "brandbite:drop-alert-email-saved";
 const CLIENT_ID_STORAGE_KEY = "brandbite:client-id";
 
 export const RATINGS_CHANGED_EVENT = "brandbite:ratings-changed";
 export const TASTE_CHANGED_EVENT = "brandbite:taste-changed";
 export const HUB_LAYOUT_CHANGED_EVENT = "brandbite:hub-layout-changed";
+export const WATCHLIST_CHANGED_EVENT = "brandbite:watchlist-changed";
+export const DROP_ALERT_EMAIL_CHANGED_EVENT = "brandbite:drop-alert-email-changed";
 
 export interface UserFlavorRating {
   key: string; // `${itemId}::${flavorKey}`
@@ -692,3 +697,289 @@ export function useHubLayout(): { layout: HubLayoutPrefs; hydrated: boolean } {
 
   return { layout, hydrated };
 }
+
+// ---------------------------------------------------------------------------
+// 4. Flavor Watchlist (Notify Me / Want to Try) & Drop Alert Email State
+// ---------------------------------------------------------------------------
+
+export interface WatchedFlavorItem {
+  key: string; // `${catalogId}::${flavorSlug}`
+  catalogId: string;
+  flavorSlug: string;
+  name: string;
+  brand: string;
+  brandSlug: string;
+  statusAtSave: "new-drop" | "upcoming" | "permanent" | "rotating";
+  windowLabel?: string;
+  addedAt: string;
+}
+
+export function readWatchlist(): Record<string, WatchedFlavorItem> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = localStorage.getItem(WATCHLIST_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    return parsed as Record<string, WatchedFlavorItem>;
+  } catch {
+    return {};
+  }
+}
+
+function writeWatchlist(map: Record<string, WatchedFlavorItem>): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(map));
+    window.dispatchEvent(new CustomEvent(WATCHLIST_CHANGED_EVENT));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function toggleWatchFlavor(params: {
+  catalogId: string;
+  flavorSlug: string;
+  name: string;
+  brand: string;
+  brandSlug: string;
+  status: "new-drop" | "upcoming" | "permanent" | "rotating";
+  windowLabel?: string;
+  tags?: string[];
+}): { watching: boolean; item?: WatchedFlavorItem } {
+  const key = makeRatingKey(params.catalogId, params.flavorSlug);
+  const current = readWatchlist();
+
+  if (current[key]) {
+    delete current[key];
+    writeWatchlist(current);
+    return { watching: false };
+  }
+
+  const entry: WatchedFlavorItem = {
+    key,
+    catalogId: params.catalogId,
+    flavorSlug: params.flavorSlug,
+    name: params.name.trim().slice(0, 140),
+    brand: params.brand.trim().slice(0, 80),
+    brandSlug: params.brandSlug.trim().toLowerCase().slice(0, 64),
+    statusAtSave: params.status,
+    ...(params.windowLabel ? { windowLabel: params.windowLabel } : {}),
+    addedAt: new Date().toISOString(),
+  };
+
+  current[key] = entry;
+  writeWatchlist(current);
+
+  // Feed watched flavors straight into local taste affinity (+4)
+  recordTasteSignal({
+    itemId: params.catalogId,
+    brandSlug: entry.brandSlug,
+    text: `${entry.brand} ${entry.name} ${(params.tags || []).join(" ")}`,
+    weight: 4,
+  });
+
+  return { watching: true, item: entry };
+}
+
+export function removeWatchFlavor(key: string): void {
+  const current = readWatchlist();
+  if (!current[key]) return;
+  delete current[key];
+  writeWatchlist(current);
+}
+
+export function useWatchlist(): {
+  watchlist: Record<string, WatchedFlavorItem>;
+  watchlistList: WatchedFlavorItem[];
+  hydrated: boolean;
+} {
+  const [watchlist, setWatchlist] = useState<Record<string, WatchedFlavorItem>>({});
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      setWatchlist(readWatchlist());
+      setHydrated(true);
+    };
+    sync();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === WATCHLIST_STORAGE_KEY) sync();
+    };
+    window.addEventListener(WATCHLIST_CHANGED_EVENT, sync);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(WATCHLIST_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  const watchlistList = Object.values(watchlist).sort((a, b) =>
+    b.addedAt.localeCompare(a.addedAt)
+  );
+  return { watchlist, watchlistList, hydrated };
+}
+
+export function markDropAlertEmailSaved(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(DROP_ALERT_EMAIL_KEY, "1");
+    window.dispatchEvent(new CustomEvent(DROP_ALERT_EMAIL_CHANGED_EVENT));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function useDropAlertEmailSaved(): { saved: boolean; hydrated: boolean } {
+  const [saved, setSaved] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      try {
+        setSaved(localStorage.getItem(DROP_ALERT_EMAIL_KEY) === "1");
+      } catch {
+        setSaved(false);
+      }
+      setHydrated(true);
+    };
+    sync();
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === DROP_ALERT_EMAIL_KEY) sync();
+    };
+    window.addEventListener(DROP_ALERT_EMAIL_CHANGED_EVENT, sync);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(DROP_ALERT_EMAIL_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  return { saved, hydrated };
+}
+
+// ---------------------------------------------------------------------------
+// 5. Returning Visit Pulse ("Since Your Last Visit")
+// ---------------------------------------------------------------------------
+
+export interface VisitPulseState {
+  visitCount: number;
+  lastVisitAt: string | null;
+  previousVisitAt: string | null;
+  hydrated: boolean;
+}
+
+const SESSION_GAP_MS = 30 * 60 * 1000; // 30 minutes separates distinct visits
+
+export function useVisitPulse(): VisitPulseState {
+  const [state, setState] = useState<VisitPulseState>({
+    visitCount: 1,
+    lastVisitAt: null,
+    previousVisitAt: null,
+    hydrated: false,
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const nowIso = new Date().toISOString();
+    const nowMs = Date.now();
+    try {
+      const raw = localStorage.getItem(VISIT_STATE_STORAGE_KEY);
+      if (!raw) {
+        const initial = {
+          visitCount: 1,
+          lastVisitAt: nowIso,
+          previousVisitAt: null as string | null,
+        };
+        localStorage.setItem(VISIT_STATE_STORAGE_KEY, JSON.stringify(initial));
+        setState({ ...initial, hydrated: true });
+        return;
+      }
+
+      const parsed = JSON.parse(raw) as Partial<{
+        visitCount: number;
+        lastVisitAt: string | null;
+        previousVisitAt: string | null;
+      }>;
+      const prevCount = Math.max(1, Number(parsed.visitCount) || 1);
+      const savedLast = typeof parsed.lastVisitAt === "string" ? parsed.lastVisitAt : null;
+      const savedPrev =
+        typeof parsed.previousVisitAt === "string" ? parsed.previousVisitAt : null;
+      const savedLastMs = savedLast ? Date.parse(savedLast) : NaN;
+
+      if (Number.isFinite(savedLastMs) && nowMs - savedLastMs >= SESSION_GAP_MS) {
+        const next = {
+          visitCount: prevCount + 1,
+          lastVisitAt: nowIso,
+          previousVisitAt: savedLast,
+        };
+        localStorage.setItem(VISIT_STATE_STORAGE_KEY, JSON.stringify(next));
+        setState({ ...next, hydrated: true });
+      } else {
+        setState({
+          visitCount: prevCount,
+          lastVisitAt: savedLast || nowIso,
+          previousVisitAt: savedPrev,
+          hydrated: true,
+        });
+      }
+    } catch {
+      setState({
+        visitCount: 1,
+        lastVisitAt: nowIso,
+        previousVisitAt: null,
+        hydrated: true,
+      });
+    }
+  }, []);
+
+  return state;
+}
+
+// ---------------------------------------------------------------------------
+// 6. Taste DNA Summary (Friendly Reader-Facing Flavor Profile)
+// ---------------------------------------------------------------------------
+
+const FRIENDLY_TASTE_DNA_LABELS: Record<string, string> = {
+  chocolate: "Chocolate",
+  "peanut-butter": "Peanut Butter",
+  cookie: "Cookies",
+  "ice-cream": "Ice Cream",
+  "dairy-free": "Oat Milk & Dairy-Free",
+  coffee: "Coffee & Lattes",
+  spicy: "Spicy Drops",
+  chicken: "Crispy Chicken",
+  burger: "Burgers",
+  pizza: "Pizza",
+  taco: "Tacos & Tex-Mex",
+  breakfast: "Bagels & Breakfast",
+  grocery: "Grocery Finds",
+  seasonal: "Seasonal Drops",
+  deal: "Deals & Codes",
+};
+
+export interface TasteDnaSummary {
+  topTags: string[];
+  ratedCount: number;
+  avgRating: number;
+}
+
+export function computeTasteDna(
+  signals: TasteSignalsState,
+  ratingsList: UserFlavorRating[]
+): TasteDnaSummary {
+  const topTags = Object.entries(signals.tagAffinity)
+    .filter(([, score]) => score >= 2)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([tag]) => FRIENDLY_TASTE_DNA_LABELS[tag] || tag.replace(/-/g, " "));
+
+  const ratedCount = ratingsList.length;
+  const avgRating =
+    ratedCount > 0
+      ? ratingsList.reduce((acc, r) => acc + r.rating, 0) / ratedCount
+      : 0;
+
+  return { topTags, ratedCount, avgRating };
+}
+

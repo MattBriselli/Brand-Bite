@@ -35,6 +35,7 @@ import {
   OPEN_ACCOUNT_DRAWER_EVENT,
   usePersonalization,
 } from "@/lib/personalization";
+import { useRatings, useWatchlist } from "@/lib/taste-profile";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -48,6 +49,10 @@ export function SiteHeader() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<AccountDrawerTab>("alerts");
   const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
+  const { ratingsList } = useRatings();
+  const { watchlistList } = useWatchlist();
+  const guestSavedTastesCount = ratingsList.length + watchlistList.length;
+  const hasGuestSaved = followedBrands.length > 0 || guestSavedTastesCount > 0;
 
   // Hydrate auth state synchronously before paint & listen for sign-in / sign-out across tabs
   useIsomorphicLayoutEffect(() => {
@@ -140,8 +145,14 @@ export function SiteHeader() {
 
   const handleAccountClick = () => {
     setMobileMenuOpen(false);
-    if (user || followedBrands.length > 0) {
-      setDrawerTab(unreadAlertsCount > 0 ? "alerts" : "brands");
+    if (user || hasGuestSaved) {
+      if (unreadAlertsCount > 0) {
+        setDrawerTab("alerts");
+      } else if (followedBrands.length === 0 && guestSavedTastesCount > 0) {
+        setDrawerTab("ratings");
+      } else {
+        setDrawerTab("brands");
+      }
       setDrawerOpen(true);
     } else {
       void signInWithGoogleEmailOnly({
@@ -288,10 +299,8 @@ export function SiteHeader() {
               aria-label={
                 user
                   ? `Open My BrandBite (${user.handle})${unreadAlertsCount > 0 ? `, ${unreadAlertsCount} unread drop alerts` : ""}`
-                  : followedBrands.length > 0
-                  ? `Open My BrandBite (${followedBrands.length} followed ${
-                      followedBrands.length === 1 ? "brand" : "brands"
-                    })`
+                  : hasGuestSaved
+                  ? `Open My BrandBite (${followedBrands.length} followed, ${guestSavedTastesCount} saved tastes)`
                   : "Sign in to follow brands and get drop alerts"
               }
               className={`relative inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
@@ -299,7 +308,7 @@ export function SiteHeader() {
                   ? "bb-auth-btn-pending border-[var(--accent-brand)] bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] text-white shadow-2xs"
                   : user
                   ? "border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
-                  : followedBrands.length > 0
+                  : hasGuestSaved
                   ? "border-[var(--accent-brand)]/50 bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
                   : "border-[var(--accent-brand)] bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] text-white shadow-2xs"
               }`}
@@ -346,18 +355,22 @@ export function SiteHeader() {
                     </span>
                   )}
                 </>
-              ) : followedBrands.length > 0 ? (
+              ) : hasGuestSaved ? (
                 <>
                   <Star
                     className="w-3.5 h-3.5 text-[var(--accent-brand)] fill-current shrink-0"
                     aria-hidden="true"
                   />
                   <span className="hidden sm:inline">Saved</span>
-                  {unreadAlertsCount > 0 && (
+                  {unreadAlertsCount > 0 ? (
                     <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--accent-brand)] px-1 text-[10px] font-black leading-none text-white">
                       {unreadAlertsCount > 9 ? "9+" : unreadAlertsCount}
                     </span>
-                  )}
+                  ) : guestSavedTastesCount > 0 && followedBrands.length === 0 ? (
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--accent-brand)]/15 px-1 text-[10px] font-black leading-none text-[var(--accent-brand)]">
+                      {guestSavedTastesCount > 9 ? "9+" : guestSavedTastesCount}
+                    </span>
+                  ) : null}
                 </>
               ) : (
                 <>

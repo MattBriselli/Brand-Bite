@@ -155,7 +155,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if("scrollRestoration"in history){history.scrollRestoration="manual";}var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);document.documentElement.dataset.theme=s;}var a=localStorage.getItem("brandbite:pseudo-auth-v4");if(a){var p=JSON.parse(a);if(p&&p.idToken&&p.pseudoId&&p.handle&&p.exp*1000>Date.now()+60000){document.documentElement.dataset.auth="in";}}if(!document.documentElement.dataset.auth){var f=localStorage.getItem("brandbite:followed-brands-v1");if(f&&f.length>2&&f!=="[]"){document.documentElement.dataset.auth="saved";}}}catch(e){}`,
+            __html: `try{if("scrollRestoration"in history){history.scrollRestoration="manual";}var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);document.documentElement.dataset.theme=s;}var a=localStorage.getItem("brandbite:pseudo-auth-v4");if(a){var p=JSON.parse(a);if(p&&p.idToken&&p.pseudoId&&p.handle&&p.exp*1000>Date.now()+60000){document.documentElement.dataset.auth="in";}}if(!document.documentElement.dataset.auth){var f=localStorage.getItem("brandbite:followed-brands-v1");var r=localStorage.getItem("brandbite:item-ratings-v1");var w=localStorage.getItem("brandbite:flavor-watchlist-v1");if((f&&f.length>2&&f!=="[]")||(r&&r.length>2&&r!=="{}")||(w&&w.length>2&&w!=="{}")){document.documentElement.dataset.auth="saved";}}}catch(e){}`,
           }}
         />
       </head>

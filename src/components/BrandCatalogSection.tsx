@@ -2,6 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  Bell,
+  Bookmark,
   Check,
   ExternalLink,
   Leaf,
@@ -18,15 +20,25 @@ import {
   makeRatingKey,
   removeFlavorRating,
   saveFlavorRating,
+  toggleWatchFlavor,
   useRatings,
   useTasteSignals,
+  useWatchlist,
   type CommunityRatingAggregate,
 } from "@/lib/taste-profile";
+import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { showCopyToast } from "@/components/CopyToastHost";
 
 const CATALOG_SORT_STORAGE_KEY = "brandbite:catalog-sort";
 
-type CatalogFilter = "all" | "new" | "permanent" | "dairy-free" | "untried" | "rated";
+type CatalogFilter =
+  | "all"
+  | "new"
+  | "permanent"
+  | "dairy-free"
+  | "watchlist"
+  | "untried"
+  | "rated";
 type CatalogSort = "for-you" | "trending" | "my-top";
 
 interface BrandCatalogSectionProps {
@@ -59,6 +71,7 @@ function statusPill(item: BrandCatalogItem): { label: string; className: string 
 export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   const { ratings, ratingsList } = useRatings();
   const { signals: tasteSignals } = useTasteSignals();
+  const { watchlist, watchlistList } = useWatchlist();
   const [community, setCommunity] = useState<Record<string, CommunityRatingAggregate>>({});
   const [filter, setFilter] = useState<CatalogFilter>("all");
   const [sortBy, setSortBy] = useState<CatalogSort>("trending");
@@ -70,6 +83,17 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   const [hoveredStar, setHoveredStar] = useState<{ slug: string; star: number } | null>(
     null
   );
+
+  const brandWatchedItems = useMemo(
+    () => watchlistList.filter((w) => w.catalogId === catalog.catalogId),
+    [watchlistList, catalog.catalogId]
+  );
+
+  useEffect(() => {
+    if (filter === "watchlist" && brandWatchedItems.length === 0) {
+      setFilter("all");
+    }
+  }, [filter, brandWatchedItems.length]);
 
   const applyUserSort = (next: CatalogSort) => {
     setSortBy(next);
@@ -148,6 +172,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   const hasPersonalSignals =
     ratedStats.count > 0 ||
     ratingsList.length > 0 ||
+    brandWatchedItems.length > 0 ||
     tasteSignals.totalInteractions > 0;
 
   // Auto-default to "For You" for returning tasters unless they manually pinned another sort
@@ -208,12 +233,15 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   const visibleItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = catalog.items.filter((item) => {
-      const isRated = Boolean(ratings[makeRatingKey(catalog.catalogId, item.slug)]);
+      const key = makeRatingKey(catalog.catalogId, item.slug);
+      const isRated = Boolean(ratings[key]);
+      const isWatched = Boolean(watchlist[key]);
       if (filter === "new" && item.status !== "new-drop" && item.status !== "upcoming") {
         return false;
       }
       if (filter === "permanent" && item.status !== "permanent") return false;
       if (filter === "dairy-free" && !item.dairyFree && !item.oatMilk) return false;
+      if (filter === "watchlist" && !isWatched) return false;
       if (filter === "untried" && isRated) return false;
       if (filter === "rated" && !isRated) return false;
       if (q) {
@@ -253,7 +281,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       return 0;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [catalog.items, catalog.catalogId, filter, query, sortBy, ratings, tasteSignals, community]);
+  }, [catalog.items, catalog.catalogId, filter, query, sortBy, ratings, watchlist, tasteSignals, community]);
 
   const handleRate = async (item: BrandCatalogItem, stars: number) => {
     const existing = ratings[makeRatingKey(catalog.catalogId, item.slug)];
@@ -268,6 +296,29 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       category: item.group,
     });
     showCopyToast(`Rated ${item.name} ${stars}/5★`);
+  };
+
+  const handleToggleWatch = (item: BrandCatalogItem) => {
+    const res = toggleWatchFlavor({
+      catalogId: catalog.catalogId,
+      flavorSlug: item.slug,
+      name: item.name,
+      brand: catalog.brandName,
+      brandSlug: catalog.brandSlug,
+      status: item.status,
+      windowLabel: item.windowLabel,
+      tags: item.tags,
+    });
+    if (res.watching) {
+      const isAlertStatus = item.status === "upcoming" || item.status === "rotating";
+      showCopyToast(
+        isAlertStatus
+          ? `Watching ${item.name} — we'll highlight it the moment it hits menus!`
+          : `Saved ${item.name} to your Watchlist!`
+      );
+    } else {
+      showCopyToast(`Removed ${item.name} from Watchlist.`);
+    }
   };
 
   const handleSaveNote = async (e: React.FormEvent, item: BrandCatalogItem) => {
@@ -407,6 +458,11 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                 show: hasDairyFree,
               },
               {
+                id: "watchlist",
+                label: `Watchlist (${brandWatchedItems.length})`,
+                show: brandWatchedItems.length > 0,
+              },
+              {
                 id: "untried",
                 label: "Not Tried Yet",
                 show: ratedStats.count > 0 && ratedStats.count < ratedStats.total,
@@ -519,6 +575,11 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
         </div>
       </div>
 
+      {/* Natural High-Intent Email Capture When User Watches >= 1 Flavor */}
+      {brandWatchedItems.length > 0 && (
+        <FlavorDropAlertInline watchedItems={brandWatchedItems} />
+      )}
+
       {/* Airy Modern Product Grid */}
       {visibleItems.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[var(--border-strong)] p-6 text-center space-y-2">
@@ -541,6 +602,8 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
           {visibleItems.map((item) => {
             const key = makeRatingKey(catalog.catalogId, item.slug);
             const saved = ratings[key] || null;
+            const isWatched = Boolean(watchlist[key]);
+            const isAlertType = item.status === "upcoming" || item.status === "rotating";
             const agg = community[key] || null;
             const badge = statusPill(item);
             const activeStars =
@@ -555,6 +618,8 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                 className={`rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 transition-colors ${
                   saved
                     ? "border-amber-500/40 bg-[var(--bg-muted-card)]"
+                    : isWatched
+                    ? "border-[var(--accent-brand)]/45 bg-[var(--bg-muted-card)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)]/55 hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -598,9 +663,9 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                   </p>
                 </div>
 
-                {/* Tactile 1-Tap Rating Bar */}
+                {/* Tactile 1-Tap Rating & Watchlist Bar */}
                 <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div
                       className="inline-flex items-center gap-0.5"
                       role="group"
@@ -637,8 +702,39 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                      {saved ? (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {(isAlertType || !saved) && (
+                        <button
+                          type="button"
+                          aria-pressed={isWatched}
+                          onClick={() => handleToggleWatch(item)}
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                            isWatched
+                              ? "border-[var(--accent-brand)] bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]"
+                              : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
+                          }`}
+                        >
+                          {isAlertType ? (
+                            <>
+                              <Bell
+                                className={`w-3 h-3 ${isWatched ? "fill-current" : ""}`}
+                                aria-hidden="true"
+                              />
+                              <span>{isWatched ? "Watching" : "Notify Me"}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Bookmark
+                                className={`w-3 h-3 ${isWatched ? "fill-current" : ""}`}
+                                aria-hidden="true"
+                              />
+                              <span>{isWatched ? "Saved" : "Want"}</span>
+                            </>
+                          )}
+                        </button>
+                      )}
+
+                      {saved && (
                         <>
                           {!isEditingNote && (
                             <button
@@ -665,10 +761,6 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
                         </>
-                      ) : (
-                        <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
-                          Tap to rate
-                        </span>
                       )}
                     </div>
                   </div>

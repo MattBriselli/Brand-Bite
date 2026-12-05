@@ -20,6 +20,7 @@ import {
   Search,
   Star,
   Flame,
+  Bell,
   X,
   ArrowRight,
   Sparkles,
@@ -36,6 +37,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import {
   trackOutboundDispatch,
   trackBrandFilter,
@@ -92,12 +94,15 @@ import {
   usePersonalization,
 } from "@/lib/personalization";
 import {
+  computeTasteDna,
   fetchCommunityRatings,
   pickRecommendedItems,
   recordTasteSignal,
   useHubLayout,
   useRatings,
   useTasteSignals,
+  useVisitPulse,
+  useWatchlist,
   type CollaborativeRec,
 } from "@/lib/taste-profile";
 
@@ -269,6 +274,8 @@ export function HomeFeed({
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const { signals: tasteSignals } = useTasteSignals();
   const { ratings: userRatings, ratingsList } = useRatings();
+  const { watchlistList } = useWatchlist();
+  const visitPulse = useVisitPulse();
   const { layout: hubLayout } = useHubLayout();
   const [collaborativeRecs, setCollaborativeRecs] = useState<CollaborativeRec[]>([]);
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
@@ -1541,6 +1548,81 @@ export function HomeFeed({
     ]
   );
 
+  // Backfill sparse followed-brand strips with personalized picks so returning followers always get 4 rich cards
+  const forYouDisplayItems = useMemo(() => {
+    const out: { item: UnifiedCardItem; sublabel: string }[] = forYouSpotlightItems.map(
+      (item) => ({
+        item,
+        sublabel: item.kind === "editorial" ? "BrandBite Original →" : `${item.type} →`,
+      })
+    );
+    if (out.length < 4) {
+      const seenIds = new Set(out.map((e) => e.item.id));
+      for (const rec of recommendedPicks) {
+        if (out.length >= 4) break;
+        if (seenIds.has(rec.item.id)) continue;
+        seenIds.add(rec.item.id);
+        out.push({ item: rec.item, sublabel: rec.reason });
+      }
+    }
+    return out;
+  }, [forYouSpotlightItems, recommendedPicks]);
+
+  // Check if any watched flavor from the user's Watchlist is currently "On Now" in Brand Catalogs
+  const liveWatchedDrops = useMemo(() => {
+    return watchlistList.filter((w) => {
+      const catalog = BRAND_CATALOGS[w.brandSlug];
+      if (!catalog) return false;
+      const liveItem = catalog.items.find((i) => i.slug === w.flavorSlug);
+      return liveItem?.status === "new-drop";
+    });
+  }, [watchlistList]);
+
+  // Returning-visit pulse: how many new drops arrived since the reader's previous session
+  const newSinceLastVisitCount = useMemo(() => {
+    if (!visitPulse.hydrated || visitPulse.visitCount < 2 || !visitPulse.previousVisitAt) {
+      return 0;
+    }
+    const prevTs = Date.parse(visitPulse.previousVisitAt);
+    if (!Number.isFinite(prevTs)) return 0;
+    let count = 0;
+    for (const item of allUnifiedItems) {
+      if (item.kind === "sighting") continue;
+      const ts = Date.parse(item.publishedAt);
+      if (!Number.isFinite(ts) || ts <= prevTs) continue;
+      if (
+        followedSet.size > 0 &&
+        !matchesFollowedBrand(
+          {
+            brandSlug: item.brandSlug,
+            crossoverBrandSlugs: item.crossoverBrandSlugs,
+            tags: item.editorialArticle?.tags || item.wireItem?.tags,
+          },
+          followedSet
+        )
+      ) {
+        continue;
+      }
+      count += 1;
+    }
+    // If followed brands had 0 new items since last visit, fall back to overall feed count
+    if (count === 0 && followedSet.size > 0) {
+      for (const item of allUnifiedItems) {
+        if (item.kind === "sighting") continue;
+        const ts = Date.parse(item.publishedAt);
+        if (Number.isFinite(ts) && ts > prevTs) count += 1;
+      }
+    }
+    return count;
+  }, [visitPulse, allUnifiedItems, followedSet]);
+
+  const tasteDna = useMemo(
+    () => computeTasteDna(tasteSignals, ratingsList),
+    [tasteSignals, ratingsList]
+  );
+
+  const savedLogCount = ratingsList.length + watchlistList.length;
+
   useEffect(() => {
     setVisibleCount(24);
   }, [
@@ -1706,7 +1788,7 @@ export function HomeFeed({
     "trending-strip": topTrendingItems.map((t) => t.item),
     "for-you-strip":
       followedBrands.length > 0
-        ? forYouSpotlightItems
+        ? forYouDisplayItems.map((p) => p.item)
         : recommendedPicks.map((p) => p.item),
   };
 
@@ -1724,6 +1806,60 @@ export function HomeFeed({
   const activeAdvancedFilterCount =
     (selectedCategory !== "All Categories" ? 1 : 0) +
     (selectedSourceId !== "all" ? 1 : 0);
+
+  const showTasteDnaChip =
+    tasteDna.topTags.length > 0 &&
+    (tasteDna.ratedCount > 0 || watchlistList.length > 0 || visitPulse.visitCount >= 2);
+  const showHubPulseBar =
+    liveWatchedDrops.length > 0 || newSinceLastVisitCount > 0 || showTasteDnaChip;
+
+  const hubPulseBar = showHubPulseBar ? (
+    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+      {liveWatchedDrops.length > 0 && (
+        <Link
+          href={`/brands/${liveWatchedDrops[0].brandSlug}#menu-tracker`}
+          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-2.5 py-1 font-extrabold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+        >
+          <Bell className="w-3 h-3 fill-current shrink-0" aria-hidden="true" />
+          <span>
+            On menus now: {liveWatchedDrops[0].name}
+            {liveWatchedDrops.length > 1 ? ` + ${liveWatchedDrops.length - 1} more` : ""}
+          </span>
+        </Link>
+      )}
+      {newSinceLastVisitCount > 0 && (
+        <button
+          type="button"
+          onClick={() => {
+            applyUserSort("latest");
+            document.getElementById("feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/10 px-2.5 py-1 font-extrabold text-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/18 transition-colors cursor-pointer"
+        >
+          <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
+          <span>
+            {newSinceLastVisitCount} new {newSinceLastVisitCount === 1 ? "drop" : "drops"} since your last visit
+          </span>
+        </button>
+      )}
+      {showTasteDnaChip && (
+        <button
+          type="button"
+          onClick={() => openAccountDrawer("ratings")}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+        >
+          <Star className="w-3 h-3 fill-amber-400 text-amber-400 shrink-0" aria-hidden="true" />
+          <span>
+            Taste DNA:{" "}
+            <strong className="text-[var(--text-primary)]">
+              {tasteDna.topTags.join(" · ")}
+            </strong>
+            {tasteDna.ratedCount > 0 ? ` • ${tasteDna.ratedCount} rated` : ""}
+          </span>
+        </button>
+      )}
+    </div>
+  ) : null;
 
   return (
     <div
@@ -1929,14 +2065,14 @@ export function HomeFeed({
                   Following Feed
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
-                {ratingsList.length > 0 && (
+                {savedLogCount > 0 && (
                   <button
                     type="button"
                     onClick={() => openAccountDrawer("ratings")}
                     className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     <Star className="w-3 h-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                    My Ratings ({ratingsList.length})
+                    My Tastes ({savedLogCount})
                   </button>
                 )}
                 <button
@@ -1957,9 +2093,11 @@ export function HomeFeed({
               </div>
             </div>
 
-            {forYouSpotlightItems.length > 0 ? (
+            {hubPulseBar}
+
+            {forYouDisplayItems.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {forYouSpotlightItems.map((item) => {
+                {forYouDisplayItems.map(({ item, sublabel }) => {
                   const hasImg = Boolean(item.image && !brokenImageIds.has(item.id));
                   const rec = formatRelativeRecency(
                     item.publishedAt,
@@ -2005,8 +2143,8 @@ export function HomeFeed({
                             {item.title}
                           </p>
                         </div>
-                        <span className="text-[10px] font-bold text-[var(--text-secondary)]">
-                          {item.kind === "editorial" ? "BrandBite Original" : item.type} →
+                        <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate">
+                          {sublabel}
                         </span>
                       </div>
                     </button>
@@ -2031,7 +2169,9 @@ export function HomeFeed({
                     onClick={async () => {
                       const res = await toggleFollowBrand(b.slug);
                       if (res.following) {
-                        showCopyToast(`Following ${b.name}!`);
+                        showCopyToast(
+                          `Following ${b.name}! Your feed & drop alerts now prioritize ${b.name}.`
+                        );
                       }
                     }}
                     className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
@@ -2057,21 +2197,21 @@ export function HomeFeed({
                   id="home-picked-for-you-heading"
                   className="text-sm sm:text-base font-black text-[var(--text-primary)] truncate"
                 >
-                  {tasteSignals.totalInteractions > 0 || ratingsList.length > 0
+                  {tasteSignals.totalInteractions > 0 || savedLogCount > 0
                     ? "Tailored to Your Recent Tastes"
                     : "Fresh Picks to Get You Started"}
                 </h2>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                {ratingsList.length > 0 ? (
+                {savedLogCount > 0 ? (
                   <button
                     type="button"
                     onClick={() => openAccountDrawer("ratings")}
                     className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     <Star className="w-3 h-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                    My Ratings ({ratingsList.length})
+                    My Tastes ({savedLogCount})
                   </button>
                 ) : (
                   <Link
@@ -2092,6 +2232,8 @@ export function HomeFeed({
                 </button>
               </div>
             </div>
+
+            {hubPulseBar}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {recommendedPicks.map(({ item, reason }) => {
@@ -2149,25 +2291,56 @@ export function HomeFeed({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[11px]">
-              <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
-                Follow brands for your hub:
-              </span>
-              {HOME_FOLLOW_STARTERS.slice(0, 6).map((b) => (
-                <button
-                  key={b.slug}
-                  type="button"
-                  onClick={async () => {
-                    const res = await toggleFollowBrand(b.slug);
-                    if (res.following) {
-                      showCopyToast(`Following ${b.name}!`);
-                    }
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+            <div className="space-y-2 pt-2.5 border-t border-[var(--border-subtle)] text-[11px]">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+                  Follow brands to shape your feed:
+                </span>
+                {HOME_FOLLOW_STARTERS.slice(0, 6).map((b) => (
+                  <button
+                    key={b.slug}
+                    type="button"
+                    onClick={async () => {
+                      const res = await toggleFollowBrand(b.slug);
+                      if (res.following) {
+                        showCopyToast(
+                          `Following ${b.name}! Your feed & drop alerts now prioritize ${b.name}.`
+                        );
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <span>+ {b.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+                  Rate &amp; watch menus for alerts:
+                </span>
+                {[
+                  { slug: "crumbl", label: "Crumbl" },
+                  { slug: "ben-and-jerrys", label: "Ben & Jerry's" },
+                  { slug: "popup-bagels", label: "PopUp Bagels" },
+                  { slug: "trader-joes", label: "Trader Joe's" },
+                ].map((m) => (
+                  <Link
+                    key={m.slug}
+                    href={`/brands/${m.slug}#menu-tracker`}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 hover:bg-[var(--accent-brand)]/15 px-2.5 py-0.5 font-bold text-[var(--accent-brand)] transition-colors"
+                  >
+                    <Star className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                    <span>{m.label}</span>
+                  </Link>
+                ))}
+                <Link
+                  href="/brands"
+                  className="font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] px-1 transition-colors"
                 >
-                  <span>+ {b.name}</span>
-                </button>
-              ))}
+                  All 8 trackers →
+                </Link>
+              </div>
             </div>
           </section>
         ) : null

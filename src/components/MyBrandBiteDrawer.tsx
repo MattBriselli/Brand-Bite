@@ -17,8 +17,10 @@ import {
   X,
 } from "lucide-react";
 import { ARTICLES, BRANDS } from "@/data/articles";
+import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
+import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { showCopyToast } from "@/components/CopyToastHost";
@@ -39,11 +41,15 @@ import {
   usePersonalization,
 } from "@/lib/personalization";
 import {
+  computeTasteDna,
   removeFlavorRating,
+  removeWatchFlavor,
   resetHubLayout,
   updateHubLayout,
   useHubLayout,
   useRatings,
+  useTasteSignals,
+  useWatchlist,
 } from "@/lib/taste-profile";
 
 interface MyBrandBiteDrawerProps {
@@ -61,7 +67,14 @@ export function MyBrandBiteDrawer({
 }: MyBrandBiteDrawerProps) {
   const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
   const { ratingsList } = useRatings();
+  const { watchlistList } = useWatchlist();
+  const { signals: tasteSignals } = useTasteSignals();
   const { layout: hubLayout } = useHubLayout();
+  const tasteDna = useMemo(
+    () => computeTasteDna(tasteSignals, ratingsList),
+    [tasteSignals, ratingsList]
+  );
+  const savedLogCount = ratingsList.length + watchlistList.length;
   const [tab, setTab] = useState<AccountDrawerTab>(initialTab);
   const [confirmClear, setConfirmClear] = useState(false);
   const drawerRootRef = useRef<HTMLDivElement | null>(null);
@@ -186,9 +199,7 @@ export function MyBrandBiteDrawer({
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] truncate">
                 {user ? "Synced account" : "Saved on this device"} • {followedBrands.length}{" "}
                 {followedBrands.length === 1 ? "brand" : "brands"}
-                {ratingsList.length > 0
-                  ? ` • ${ratingsList.length} ${ratingsList.length === 1 ? "rating" : "ratings"}`
-                  : ""}
+                {savedLogCount > 0 ? ` • ${savedLogCount} saved` : ""}
               </p>
             </div>
           </div>
@@ -266,10 +277,10 @@ export function MyBrandBiteDrawer({
             }`}
           >
             <Star
-              className={`w-3.5 h-3.5 ${ratingsList.length > 0 ? "fill-amber-400 text-amber-400" : ""}`}
+              className={`w-3.5 h-3.5 ${savedLogCount > 0 ? "fill-amber-400 text-amber-400" : ""}`}
               aria-hidden="true"
             />
-            <span>Ratings ({ratingsList.length})</span>
+            <span>Tastes ({savedLogCount})</span>
           </button>
 
           <button
@@ -511,14 +522,122 @@ export function MyBrandBiteDrawer({
               )}
             </div>
           ) : tab === "ratings" ? (
-            <div className="space-y-3">
+            <div className="space-y-4">
               <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed">
-                Your personal tasting log — your 1–5★ scores tune your{" "}
+                Your watched flavors &amp; 1–5★ tasting log tune your{" "}
                 <span className="font-bold text-[var(--text-primary)]">Picked For You</span>{" "}
                 recommendations alongside similar tasters.
               </p>
 
-              {ratingsList.length === 0 ? (
+              {/* Taste DNA summary card */}
+              {tasteDna.topTags.length > 0 && (ratingsList.length >= 2 || watchlistList.length >= 1) && (
+                <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/6 p-3 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                      <Sparkles className="w-3 h-3" aria-hidden="true" />
+                      Your Taste DNA
+                    </span>
+                    {ratingsList.length > 0 && (
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] tabular-nums">
+                        {ratingsList.length} rated • {tasteDna.avgRating.toFixed(1)}★ avg
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {tasteDna.topTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-primary)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Flavor Watchlist section */}
+              {watchlistList.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                      Flavor Watchlist ({watchlistList.length})
+                    </p>
+                  </div>
+
+                  <FlavorDropAlertInline watchedItems={watchlistList} compact />
+
+                  <div className="space-y-2">
+                    {watchlistList.map((w) => {
+                      const liveItem = BRAND_CATALOGS[w.brandSlug]?.items.find(
+                        (i) => i.slug === w.flavorSlug
+                      );
+                      const status = liveItem?.status || w.statusAtSave;
+                      return (
+                        <div
+                          key={w.key}
+                          className={`rounded-xl border p-3 flex items-start justify-between gap-2 ${
+                            status === "new-drop"
+                              ? "border-emerald-500/40 bg-emerald-500/6"
+                              : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)]"
+                          }`}
+                        >
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <Link
+                                href={`/brands/${w.brandSlug}#menu-tracker`}
+                                onClick={onClose}
+                                className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] hover:underline"
+                              >
+                                {w.brand}
+                              </Link>
+                              {status === "new-drop" ? (
+                                <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+                                  On Menus Now!
+                                </span>
+                              ) : status === "upcoming" ? (
+                                <span className="rounded bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                                  Upcoming
+                                </span>
+                              ) : status === "rotating" ? (
+                                <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                                  Vault
+                                </span>
+                              ) : null}
+                            </div>
+                            <Link
+                              href={`/brands/${w.brandSlug}#menu-tracker`}
+                              onClick={onClose}
+                              className="block text-xs font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] leading-snug transition-colors"
+                            >
+                              {w.name}
+                            </Link>
+                            {(liveItem?.windowLabel || w.windowLabel) && (
+                              <p className="text-[10px] text-[var(--text-secondary)]">
+                                {liveItem?.windowLabel || w.windowLabel}
+                              </p>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              removeWatchFlavor(w.key);
+                              showCopyToast(`Removed ${w.name} from Watchlist.`);
+                            }}
+                            aria-label={`Remove ${w.name} from watchlist`}
+                            className="p-1 text-[var(--text-secondary)] hover:text-red-600 transition-colors cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Tasting Log (1-5 star ratings) */}
+              {ratingsList.length === 0 && watchlistList.length === 0 ? (
                 <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-5 text-center space-y-3">
                   <Star
                     className="w-7 h-7 mx-auto text-amber-400 fill-amber-400/25"
@@ -526,22 +645,36 @@ export function MyBrandBiteDrawer({
                   />
                   <div className="space-y-1">
                     <p className="text-sm font-black text-[var(--text-primary)]">
-                      Start your tasting log
+                      Start your tasting log &amp; watchlist
                     </p>
                     <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                      Rate this week&apos;s Crumbl cookies, rotating specials, or any drop card from 1 to 5 stars and add a quick note.
+                      Rate Crumbl cookies, Ben &amp; Jerry&apos;s pints, or rotating specials — and watch upcoming or vault flavors so we alert you when they return.
                     </p>
                   </div>
-                  <Link
-                    href="/specials"
-                    onClick={onClose}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-3.5 py-2 text-xs font-extrabold text-white transition-colors"
-                  >
-                    Rate This Week&apos;s Specials →
-                  </Link>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <Link
+                      href="/brands/crumbl#menu-tracker"
+                      onClick={onClose}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-3.5 py-2 text-xs font-extrabold text-white transition-colors"
+                    >
+                      Track Crumbl Menu →
+                    </Link>
+                    <Link
+                      href="/specials"
+                      onClick={onClose}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-3 py-2 text-xs font-extrabold text-[var(--text-primary)] transition-colors"
+                    >
+                      Rate Specials
+                    </Link>
+                  </div>
                 </div>
-              ) : (
+              ) : ratingsList.length > 0 ? (
                 <div className="space-y-2">
+                  {watchlistList.length > 0 && (
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] pt-1 border-t border-[var(--border-subtle)]">
+                      Tasting Log ({ratingsList.length})
+                    </p>
+                  )}
                   {ratingsList.map((r) => (
                     <div
                       key={r.key}
@@ -598,7 +731,7 @@ export function MyBrandBiteDrawer({
                     </div>
                   ))}
                 </div>
-              )}
+              ) : null}
             </div>
           ) : (
             <div className="space-y-3">
