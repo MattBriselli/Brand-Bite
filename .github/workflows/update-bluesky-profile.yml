@@ -1,0 +1,35 @@
+name: Update Bluesky Profile
+
+on:
+  workflow_dispatch:
+    inputs:
+      description:
+        description: "New Bluesky profile bio (<= 256 graphemes)"
+        required: true
+        type: string
+      display_name:
+        description: "Optional new Bluesky display name (leave blank to keep current)"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Update Bluesky bio
+        env:
+          BSKY_IDENTIFIER: ${{ secrets.BSKY_IDENTIFIER }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          BSKY_DESCRIPTION: ${{ github.event.inputs.description }}
+          BSKY_DISPLAY_NAME: ${{ github.event.inputs.display_name }}
+        run: node scripts/update-bluesky-profile.mjs
