@@ -2371,7 +2371,7 @@ async function handleArticlePreviewRequest(request, url) {
 }
 
 const TELEMETRY_BOT_UA_REGEX =
-  /bot|crawl|spider|slurp|mediapartners-google|adsbot-google|apis-google|google-read-aloud|google-inspectiontool|headlesschrome|playwright|puppeteer|lighthouse|gtmetrix|pingdom|uptimerobot/i;
+  /bot|crawl|spider|slurp|mediapartners-google|adsbot-google|apis-google|google-read-aloud|google-inspectiontool|google-extended|chatgpt-user|perplexity-user|claude-user|meta-externalagent|anthropic-ai|headlesschrome|playwright|puppeteer|lighthouse|gtmetrix|pingdom|uptimerobot/i;
 
 const AUTH_FUNNEL_STEPS = new Set([
   "interstitial_shown",
