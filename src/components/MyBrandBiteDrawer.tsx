@@ -318,6 +318,9 @@ export function MyBrandBiteDrawer({
                 {alerts.map((alert) => {
                   const cardHref = `/?card=${encodeURIComponent(alert.id)}`;
                   const handleAlertClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+                    if (unreadCount > 0) {
+                      void markAlertsSeen();
+                    }
                     onClose();
                     if (
                       typeof window !== "undefined" &&

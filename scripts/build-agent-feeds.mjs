@@ -334,7 +334,7 @@ async function main() {
   const llmsLines = [
     "# BrandBite (eatbrandbite.com)",
     "",
-    `> Updated ${updatedDateIso} (Live). Fast-food menu news, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
+    `> Updated ${updatedDateIso} (Live). Fast-food menu news, personalized brand following & drop alerts, weekly rotating Specials On Now (Crumbl, PopUp Bagels, Trader Joe's, Insomnia Cookies, Salt & Straw, Jeni's), Brand Crossovers & Collabs, Weekly Polls & Community Matchups, verified promo codes, full-context BrandBite Originals, and packaged snack drops across ${brands.length} U.S. chains and snack brands. Zero calorie counting; zero fabricated reviews.`,
     "",
     "## Key Links & Machine-Readable Feeds",
     `- **Homepage (Featured, Specials, Weekly Poll & Trending Feed)**: ${SITE_URL}/`,

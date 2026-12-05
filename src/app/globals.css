@@ -550,3 +550,40 @@ details.faq-item::details-content {
     border: 1px solid CanvasText;
   }
 }
+
+/* Prevent "Sign In" flash on initial static paint for signed-in / saved-brand visitors */
+.bb-auth-pre-in,
+.bb-auth-pre-saved {
+  display: none;
+}
+
+:root[data-auth="in"] .bb-auth-btn-pending {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+:root[data-auth="in"] .bb-auth-pre-out {
+  display: none;
+}
+
+:root[data-auth="in"] .bb-auth-pre-in {
+  display: inline-flex;
+}
+
+:root[data-auth="saved"] .bb-auth-btn-pending {
+  border-color: color-mix(in srgb, var(--accent-brand) 50%, transparent);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+:root[data-auth="saved"] .bb-auth-pre-out {
+  display: none;
+}
+
+:root[data-auth="saved"] .bb-auth-pre-saved {
+  display: inline-flex;
+}
+

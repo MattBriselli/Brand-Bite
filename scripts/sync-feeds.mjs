@@ -85,7 +85,7 @@ export const FEED_SOURCES = [
     id: "regional-burger-mexican-wire",
     name: "Sliders, Regional Burgers & Mexican Wire",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22Carl%27s+Jr%22+OR+%22Hardee%27s%22+OR+%22Freddy%27s%22+OR+%22Checkers%22+OR+%22White+Castle%22+OR+%22Del+Taco%22+OR+%22Chipotle%22+OR+%22Qdoba%22+OR+%22Portillo%27s%22+OR+%22Habit+Burger%22+OR+%22Smashburger%22+OR+%22Taco+John%27s%22)+(menu+OR+launch)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(%22Carl%27s+Jr%22+OR+%22Hardee%27s%22+OR+%22Freddy%27s%22+OR+%22Checkers+%26+Rally%27s%22+OR+%22White+Castle%22+OR+%22Del+Taco%22+OR+%22Chipotle%22+OR+%22Qdoba%22+OR+%22Portillo%27s%22+OR+%22Habit+Burger%22+OR+%22Smashburger%22+OR+%22Taco+John%27s%22)+(menu+OR+launch)+-hockey+-AHL+-NHL+-stock+-%22comp+growth%22+-%22Five+Nights%22&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://news.google.com",
     badgeColor: "#2563eb",
   },
@@ -101,7 +101,7 @@ export const FEED_SOURCES = [
     id: "pizza-subs-wire",
     name: "Pizza & Sub Shops Wire",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://news.google.com",
     badgeColor: "#b91c1c",
   },
@@ -117,7 +117,7 @@ export const FEED_SOURCES = [
     id: "diners-casual-wire",
     name: "Diners, Breakfast & Fast-Casual Wire",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22IHOP%22+OR+%22Chili%27s%22+OR+%22Applebee%27s%22+OR+%22Denny%27s%22+OR+%22Cracker+Barrel%22+OR+%22First+Watch%22+OR+%22Panda+Express%22+OR+%22CAVA%22+OR+%22Smoothie+King%22+OR+%22Einstein+Bros%22)+(menu+OR+launch)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(%22IHOP%22+OR+%22Chili%27s%22+OR+%22Applebee%27s%22+OR+%22Denny%27s%22+OR+%22Cracker+Barrel%22+OR+%22First+Watch%22+OR+%22Panda+Express%22+OR+%22CAVA%22+OR+%22Smoothie+King%22+OR+%22Einstein+Bros%22)+(menu+OR+launch)+-WatchPro+-Basel+-wristwatch+-EPCOT+-%22La+Cava%22+-stock&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://www.ihop.com",
     badgeColor: "#0369a1",
   },
@@ -125,7 +125,7 @@ export const FEED_SOURCES = [
     id: "cult-grocery-snacks-wire",
     name: "Cult Grocery, Convenience & Snack Drops",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22Costco%22+OR+%22Aldi%22+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://news.google.com",
     badgeColor: "#0d9488",
   },
@@ -181,7 +181,7 @@ export const FEED_SOURCES = [
     id: "cpg-breakfast-snacks-bevs-wire",
     name: "Grocery Aisle, Coffee & Soda Drops",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish+crackers%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://news.google.com",
     badgeColor: "#2563eb",
   },
@@ -242,7 +242,7 @@ export const FEED_SOURCES = [
     id: "candy-chips-grocery-wire",
     name: "Candy, Chips, Cereal & Store Brands Wire",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22Nerds+Gummy%22+OR+%22Snickers%22+OR+%22Twix%22+OR+%22Skittles%22+OR+%22Haribo%22+OR+%22Ruffles%22+OR+%22Fritos%22+OR+%22Tostitos%22+OR+%22Cinnamon+Toast+Crunch%22+OR+%22Chobani%22+OR+%22Favorite+Day%22+OR+%22Sam%27s+Club%22+OR+%22Red+Bull%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(%22Nerds+Gummy%22+OR+%22Snickers%22+OR+%22Twix%22+OR+%22Skittles%22+OR+%22Haribo%22+OR+%22Ruffles%22+OR+%22Fritos%22+OR+%22Tostitos%22+OR+%22Cinnamon+Toast+Crunch%22+OR+%22Chobani%22+OR+%22Favorite+Day%22+OR+(%22Sam%27s+Club%22+(food+OR+bakery+OR+cafe+OR+snack+OR+dessert+OR+sundae))+OR+(%22Red+Bull%22+(flavor+OR+edition+OR+%22energy+drink%22+OR+can+OR+grocery)))+(new+OR+flavor)+-F1+-%22Formula+1%22+-MLS+-%22Red+Bull+New+York%22+-soccer+-soundtrack&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://news.google.com",
     badgeColor: "#9333ea",
   },
@@ -250,7 +250,7 @@ export const FEED_SOURCES = [
     id: "casual-convenience-coffee-wire",
     name: "Sit-Down, Burgers, Convenience & Coffee Wire",
     kind: "rss",
-    url: "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)&hl=en-US&gl=US&ceid=US:en",
+    url: "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
     homepage: "https://news.google.com",
     badgeColor: "#0d9488",
   },
@@ -267,7 +267,7 @@ const BRAND_MATCHERS = [
   { name: "Wendy's", slug: "wendys", patterns: [/\bwendy'?s\b/i, /\bfrosty\b/i, /\bbaconator\b/i, /\bsaucy nuggs\b/i] },
   { name: "KFC", slug: "kfc", patterns: [/\bkfc\b/i, /\bkentucky fried chicken\b/i] },
   { name: "Pizza Hut", slug: "pizza-hut", patterns: [/\bpizza hut\b/i] },
-  { name: "Habit Burger & Grill", slug: "habit-burger", patterns: [/\bhabit burger\b/i, /\bthe habit\b/i] },
+  { name: "Habit Burger & Grill", slug: "habit-burger", patterns: [/\bhabit burger\b/i, /\bthe habit\s+(?:burger|grill|menu|launches|drops|adds|introduces)\b/i] },
   { name: "Chick-fil-A", slug: "chick-fil-a", patterns: [/\bchick-fil-a\b/i] },
   { name: "Popeyes", slug: "popeyes", patterns: [/\bpopeyes\b/i] },
   { name: "Wingstop", slug: "wingstop", patterns: [/\bwingstop\b/i] },
@@ -284,20 +284,53 @@ const BRAND_MATCHERS = [
   { name: "Jack in the Box", slug: "jack-in-the-box", patterns: [/\bjack in the box\b/i] },
   { name: "Shake Shack", slug: "shake-shack", patterns: [/\bshake shack\b/i] },
   { name: "Arby's", slug: "arbys", patterns: [/\barby'?s\b/i] },
-  { name: "Sonic Drive-In", slug: "sonic", patterns: [/\bsonic drive-in\b/i, /\bsonic'?s\b/i, /\bcherry limeade\b/i] },
+  {
+    name: "Sonic Drive-In",
+    slug: "sonic",
+    patterns: [/\bsonic drive-in\b/i, /\bsonic'?s\b/i, /\bcherry limeade\b/i],
+    exclude: /\b(?:sonic the hedgehog|sega\b|tails|knuckles|shadow the hedgehog|eggman|paramount pictures|box office)\b/i,
+  },
   { name: "Dairy Queen", slug: "dairy-queen", patterns: [/\bdairy queen\b/i, /\bdq blizzard\b/i, /\bblizzard of the month\b/i] },
   { name: "Carl's Jr.", slug: "carls-jr", patterns: [/\bcarl'?s jr\.?\b/i] },
   { name: "Hardee's", slug: "hardees", patterns: [/\bhardee'?s\b/i] },
-  { name: "Freddy's", slug: "freddys", patterns: [/\bfreddy'?s\b/i] },
-  { name: "Checkers & Rally's", slug: "checkers-rallys", patterns: [/\bcheckers(?:\s*&\s*rally'?s)?\b/i, /\brally'?s\b/i, /\bbig buford\b/i] },
+  {
+    name: "Freddy's",
+    slug: "freddys",
+    patterns: [/\bfreddy'?s\b/i],
+    exclude: /\b(?:five nights at freddy'?s|fnaf\b|freddy krueger|nightmare on elm|freddy mercury)\b/i,
+  },
+  {
+    name: "Checkers & Rally's",
+    slug: "checkers-rallys",
+    patterns: [
+      /\bcheckers\s*(?:&|and)\s*rally'?s\b/i,
+      /\bcheckers\s+(?:drive-in|burger|fries|menu|launches|drops|adds|unveils|introduces|brings back|rolls out|deal|combo|meal|milkshake|shake|chicken|value)\b/i,
+      /\brally'?s\b/i,
+      /\bbig buford\b/i,
+    ],
+    exclude: /\b(?:charlotte checkers|fact[- ]checkers?|hockey|ahl\b|nhl\b|board game|chess)\b/i,
+  },
   { name: "White Castle", slug: "white-castle", patterns: [/\bwhite castle\b/i] },
   { name: "Krystal", slug: "krystal", patterns: [/\bkrystal\s+(?:sliders|restaurants|burgers)\b/i, /\bkrystal'?s\b/i] },
   { name: "Portillo's", slug: "portillos", patterns: [/\bportillo'?s\b/i] },
   { name: "Wienerschnitzel", slug: "wienerschnitzel", patterns: [/\bwienerschnitzel\b/i] },
   { name: "Smashburger", slug: "smashburger", patterns: [/\bsmashburger\b/i] },
   { name: "Panda Express", slug: "panda-express", patterns: [/\bpanda express\b/i] },
-  { name: "CAVA", slug: "cava", patterns: [/\bcava\b/i] },
-  { name: "Chipotle", slug: "chipotle", patterns: [/\bchipotle\b/i] },
+  {
+    name: "CAVA",
+    slug: "cava",
+    patterns: [
+      /\bCAVA\b/,
+      /\bcava\s+(?:grill|mediterranean|bowl|bowls|pita|pitas|menu|chain|restaurant|launches|adds|drops|introduces|debuts|rolls out)\b/i,
+    ],
+    exclude: /\b(?:la cava del tequila|sparkling wine|champagne|prosecco|epcot|tequila)\b/i,
+  },
+  {
+    name: "Chipotle",
+    slug: "chipotle",
+    patterns: [/\bchipotle\b/i],
+    exclude: /\b(?:chipotle\s+(?:peppers?|in\s+adobo|mayo\s+recipe|powder|paste|chiles?)|homemade\s+chipotle|diy\s+chipotle)\b/i,
+  },
   { name: "Qdoba", slug: "qdoba", patterns: [/\bqdoba\b/i] },
   { name: "Moe's Southwest Grill", slug: "moes", patterns: [/\bmoe'?s southwest\b/i] },
   { name: "Noodles & Company", slug: "noodles-and-company", patterns: [/\bnoodles\s*&\s*company\b/i] },
@@ -311,15 +344,39 @@ const BRAND_MATCHERS = [
   { name: "Blaze Pizza", slug: "blaze-pizza", patterns: [/\bblaze pizza\b/i] },
   { name: "MOD Pizza", slug: "mod-pizza", patterns: [/\bmod pizza\b/i] },
   { name: "Fazoli's", slug: "fazolis", patterns: [/\bfazoli'?s\b/i] },
-  { name: "Subway", slug: "subway", patterns: [/\bsubway\b/i] },
+  {
+    name: "Subway",
+    slug: "subway",
+    patterns: [/\bsubway\b/i],
+    exclude: /\b(?:mta\b|nypd|nyc\s+subway|subway\s+(?:surfing|train|station|tracks|platform|rider|commuter|line|car|beatdown|stomping|attack|shoving|fare|delay|derail|tunnel|system)|in\s+front\s+of\s+subway|metro\s+transit)\b/i,
+  },
   { name: "Jimmy John's", slug: "jimmy-johns", patterns: [/\bjimmy john'?s\b/i, /\bpicklewich\b/i] },
   { name: "Jersey Mike's", slug: "jersey-mikes", patterns: [/\bjersey mike'?s\b/i] },
   { name: "Firehouse Subs", slug: "firehouse-subs", patterns: [/\bfirehouse subs\b/i] },
-  { name: "Potbelly", slug: "potbelly", patterns: [/\bpotbelly\b/i] },
+  {
+    name: "Potbelly",
+    slug: "potbelly",
+    patterns: [/\bpotbelly\b/i],
+    exclude: /\b(?:potbelly\s+(?:pig|pigs|stove|stoves)|pot-?bellied)\b/i,
+  },
   { name: "Starbucks", slug: "starbucks", patterns: [/\bstarbucks\b/i, /\bfrappuccino\b/i] },
-  { name: "Dunkin'", slug: "dunkin", patterns: [/\bdunkin'?\b/i, /\bmunchkins\b/i] },
+  {
+    name: "Dunkin'",
+    slug: "dunkin",
+    patterns: [/\bdunkin'?\b/i, /\bmunchkins\b/i],
+    exclude: /\b(?:wizard of oz|munchkin cat|munchkinland)\b/i,
+  },
   { name: "Dutch Bros Coffee", slug: "dutch-bros", patterns: [/\bdutch bros\b/i] },
-  { name: "Swig", slug: "swig", patterns: [/\bswig\b/i] },
+  {
+    name: "Swig",
+    slug: "swig",
+    patterns: [
+      /\bswig(?:'s)?\s+(?:dirty soda|soda|drink|drinks|cookie|cookies|menu|launches|drops|adds|debuts|introduces|shop|chain|drive-thru|collab|holiday|seasonal|flavor|flavors)\b/i,
+      /\bdirty soda\b.*\bswig\b/i,
+      /\bswig\b.*\bdirty soda\b/i,
+    ],
+    exclude: /\b(?:take|took|taking|have|had|grab|grabbed|quick|big|another|first|last|one)\s+(?:a\s+)?swig\b/i,
+  },
   { name: "Tim Hortons", slug: "tim-hortons", patterns: [/\btim hortons\b/i, /\btimbits\b/i] },
   { name: "Caribou Coffee", slug: "caribou-coffee", patterns: [/\bcaribou coffee\b/i] },
   { name: "Panera Bread", slug: "panera-bread", patterns: [/\bpanera\b/i] },
@@ -339,7 +396,12 @@ const BRAND_MATCHERS = [
   { name: "Sprinkles Cupcakes", slug: "sprinkles-cupcakes", patterns: [/\bsprinkles cupcakes?\b/i] },
   { name: "Baked by Melissa", slug: "baked-by-melissa", patterns: [/\bbaked by melissa\b/i] },
   { name: "Tiff's Treats", slug: "tiffs-treats", patterns: [/\btiff'?s treats\b/i] },
-  { name: "Milk Bar", slug: "milk-bar", patterns: [/\bmilk bar\b/i] },
+  {
+    name: "Milk Bar",
+    slug: "milk-bar",
+    patterns: [/\bmilk bar\b/i],
+    exclude: /\b(?:polish milk bar|warsaw|krakow|bar mleczny)\b/i,
+  },
   { name: "Van Leeuwen", slug: "van-leeuwen", patterns: [/\bvan leeuwen\b/i] },
   { name: "Ben & Jerry's", slug: "ben-and-jerrys", patterns: [/\bben\s*&\s*jerry'?s\b/i, /\bben and jerry'?s\b/i] },
   { name: "Andy's Frozen Custard", slug: "andys-frozen-custard", patterns: [/\bandy'?s frozen custard\b/i] },
@@ -353,11 +415,20 @@ const BRAND_MATCHERS = [
   { name: "Cinnabon", slug: "cinnabon", patterns: [/\bcinnabon\b/i] },
   { name: "Smoothie King", slug: "smoothie-king", patterns: [/\bsmoothie king\b/i] },
   { name: "Tropical Smoothie Cafe", slug: "tropical-smoothie-cafe", patterns: [/\btropical smoothie\b/i] },
-  { name: "Chili's", slug: "chilis", patterns: [/\bchili'?s\b/i, /\btriple dipper\b/i] },
+  {
+    name: "Chili's",
+    slug: "chilis",
+    patterns: [/\bchili's\b/i, /\bchilis\s+(?:grill|bar|menu|restaurant|triple dipper|margarita|burger|skillet|deal|promo)\b/i, /\btriple dipper\b/i],
+  },
   { name: "Applebee's", slug: "applebees", patterns: [/\bapplebee'?s\b/i, /\bdollarita\b/i] },
   { name: "Denny's", slug: "dennys", patterns: [/\bdenny'?s\b/i] },
   { name: "Cracker Barrel", slug: "cracker-barrel", patterns: [/\bcracker barrel\b/i] },
-  { name: "First Watch", slug: "first-watch", patterns: [/\bfirst watch\b/i] },
+  {
+    name: "First Watch",
+    slug: "first-watch",
+    patterns: [/\bfirst watch\b(?!\s+brands?\b)/i],
+    exclude: /\b(?:watchpro|basel|basilia|wristwatch|timepiece|horology|rolex|omega|seiko|watch\s+brands?|smartwatch|apple\s+watch)\b/i,
+  },
   { name: "Captain D's", slug: "captain-ds", patterns: [/\bcaptain d'?s\b/i] },
   { name: "Long John Silver's", slug: "long-john-silvers", patterns: [/\blong john silver'?s\b/i] },
   { name: "Buc-ee's", slug: "bucees", patterns: [/\bbuc-ee'?s\b/i, /\bbeaver nuggets\b/i] },
@@ -375,14 +446,28 @@ const BRAND_MATCHERS = [
   { name: "Cheetos", slug: "cheetos", patterns: [/\bcheetos\b/i, /\bflamin'?\s*hot\b/i] },
   { name: "Takis", slug: "takis", patterns: [/\btakis\b/i] },
   { name: "Pringles", slug: "pringles", patterns: [/\bpringles\b/i] },
-  { name: "Lay's", slug: "lays", patterns: [/\blay'?s\b/i, /\bfrito-lay\b/i] },
+  { name: "Lay's", slug: "lays", patterns: [/\blay's\b/i, /\bfrito-lay\b/i, /\blays\s+(?:potato\s+)?chips?\b/i] },
   { name: "Mountain Dew", slug: "mountain-dew", patterns: [/\bmountain dew\b/i, /\bmtn dew\b/i, /\bvoodew\b/i] },
   { name: "Pop-Tarts", slug: "pop-tarts", patterns: [/\bpop-?tarts?\b/i] },
   { name: "Eggo", slug: "eggo", patterns: [/\beggo\b/i] },
   { name: "La Colombe", slug: "la-colombe", patterns: [/\bla colombe\b/i] },
   { name: "Cheez-It", slug: "cheez-it", patterns: [/\bcheez-?its?\b/i] },
-  { name: "Goldfish", slug: "goldfish", patterns: [/\bgoldfish\b/i] },
-  { name: "Ritz", slug: "ritz", patterns: [/\britz(?!-carlton|\s+carlton)\b/i] },
+  {
+    name: "Goldfish",
+    slug: "goldfish",
+    patterns: [
+      /\bpepperidge farm goldfish\b/i,
+      /\bgoldfish\s+(?:crackers?|crisps?|snacks?|grahams?|pretzels?|baked|cheddar|pizza|s'mores|flavor|flavors|limited|mega|giant|collab|holiday|elf|butterbeer|old bay|frank'?s|spicy|sweet|launch|launches|drops|unveils|returns)\b/i,
+      /\b(?:new|limited[- ]edition|returning|flavor|cracker|snack|pepperidge farm)\b.*\bgoldfish\b/i,
+    ],
+    exclude: /\b(?:dr\.?\s*universe|aquarium|fish\s+tank|pet\s+fish|keep\s+goldfish\s+healthy|awake\s+at\s+day|fins?\b|gills?\b|pond\b|koi\b|biologist|veterinarian)\b/i,
+  },
+  {
+    name: "Ritz",
+    slug: "ritz",
+    patterns: [/\britz(?!-carlton|\s+carlton)\b/i],
+    exclude: /\b(?:ritz-carlton|ritz\s+carlton|ritz\s+hotel|ritz\s+london|ritz\s+paris|puttin'?\s+on\s+the\s+ritz)\b/i,
+  },
   { name: "Little Debbie", slug: "little-debbie", patterns: [/\blittle debbie\b/i] },
   { name: "Hostess", slug: "hostess", patterns: [/\bhostess\s+(?:twinkies?|ding dongs?|ho hos?|cupcakes?|donettes?|snacks?|brands?|bakery|cakes?|pies?|limited|new|flavor|holiday|bouncers|kazbars)\b/i, /\b(?:twinkies?|ding dongs?|donettes?|ho hos?)\b/i] },
   { name: "Pillsbury", slug: "pillsbury", patterns: [/\bpillsbury\b/i] },
@@ -396,7 +481,15 @@ const BRAND_MATCHERS = [
   { name: "In-N-Out Burger", slug: "in-n-out", patterns: [/\bin-n-out\b/i] },
   { name: "Five Guys", slug: "five-guys", patterns: [/\bfive guys\b/i] },
   { name: "Sweetgreen", slug: "sweetgreen", patterns: [/\bsweetgreen\b/i] },
-  { name: "Cook Out", slug: "cook-out", patterns: [/\bcook out\b/i] },
+  {
+    name: "Cook Out",
+    slug: "cook-out",
+    patterns: [
+      /\bcook\s*out(?:'s)?\s+(?:tray|trays|milkshake|milkshakes|shake|shakes|burger|burgers|menu|chain|drive-thru|restaurant|locations?|launches|adds|drops|opens|cheesecake|hushpuppies|cheerwine)\b/i,
+      /\bCook\s*Out\b(?=\s+(?:[Ii]s|[Hh]as|[Jj]ust|[Nn]ow|[Tt]o|[Ii]n|[Aa]t)\b)/,
+    ],
+    exclude: /\b(?:backyard\s+cook\s*out|summer\s+cook\s*out|family\s+cook\s*out|memorial\s+day\s+cook\s*out|labor\s+day\s+cook\s*out|fourth\s+of\s+july\s+cook\s*out)\b/i,
+  },
   { name: "Steak 'n Shake", slug: "steak-n-shake", patterns: [/\bsteak\s*'?n'?\s*shake\b/i] },
   { name: "Olive Garden", slug: "olive-garden", patterns: [/\bolive garden\b/i] },
   { name: "Red Lobster", slug: "red-lobster", patterns: [/\bred lobster\b/i, /\bcheddar bay\b/i] },
@@ -407,23 +500,50 @@ const BRAND_MATCHERS = [
   { name: "QuikTrip", slug: "quiktrip", patterns: [/\bquiktrip\b/i, /\bqt kitchens\b/i] },
   { name: "Scooter's Coffee", slug: "scooters-coffee", patterns: [/\bscooter'?s coffee\b/i] },
   { name: "Peet's Coffee", slug: "peets-coffee", patterns: [/\bpeet'?s coffee\b/i, /\bpeet'?s\b/i] },
-  { name: "Blue Bottle Coffee", slug: "blue-bottle", patterns: [/\bblue bottle\b/i] },
+  {
+    name: "Blue Bottle Coffee",
+    slug: "blue-bottle",
+    patterns: [
+      /\bblue bottle coffee\b/i,
+      /\bblue bottle\s+(?:cafe|cafes|latte|espresso|matcha|cold brew|roast|menu|launches|drops|adds|collab|store|nestl[eé])\b/i,
+    ],
+    exclude: /\b(?:jellyfish|man o'? war|bluebottle fly|flies|sting)\b/i,
+  },
   { name: "Jamba", slug: "jamba", patterns: [/\bjamba'?s\b/i, /\bjamba\s+(?:juice|smoothie|bowl|menu|launches|drops)\b/i, /\bjamba juice\b/i] },
   { name: "Häagen-Dazs", slug: "haagen-dazs", patterns: [/\bh[äa]agen-dazs\b/i] },
   { name: "Talenti", slug: "talenti", patterns: [/\btalenti\b/i] },
-  { name: "Red Bull", slug: "red-bull", patterns: [/\bred bull\b/i] },
+  {
+    name: "Red Bull",
+    slug: "red-bull",
+    patterns: [/\bred bull\b/i],
+    exclude: /\b(?:red bull new york|rbny\b|red bull racing|red bull f1|formula\s*1|\bf1\b|grand prix|verstappen|liam lawson|mclaren|hypercar|telemetry|paddock|pit stop|mls\b|mlssoccer|soccer|usmnt|matchday|starting xi|match recap|match preview|friendly against|midfielder|goalkeeper|defender|winger|roster decisions|rb leipzig|red bull salzburg|club am[eé]rica|atlanta united|inter miami|toronto fc|san diego fc|st\.?\s*louis city|philadelphia union|sports illustrated stadium|esports night|gta\s*6\s+soundtrack|yahoo sports|planetf1|rampage|soapbox|flugtag|cliff diving|motogp|nascar|wrc\b)\b/i,
+  },
   { name: "Nerds", slug: "nerds", patterns: [/\bnerds\s+(?:gummy|clusters|candy|rope|big chewy|flavor|edition)\b/i] },
   { name: "Snickers", slug: "snickers", patterns: [/\bsnickers\b/i] },
   { name: "Twix", slug: "twix", patterns: [/\btwix\b/i] },
   { name: "Skittles", slug: "skittles", patterns: [/\bskittles\b/i] },
   { name: "Haribo", slug: "haribo", patterns: [/\bharibo\b/i, /\bgoldbears\b/i] },
   { name: "Milano", slug: "milano", patterns: [/\bmilano\s+cookies?\b/i, /\bpepperidge farm milano\b/i] },
-  { name: "Ruffles", slug: "ruffles", patterns: [/\bruffles\b/i] },
+  {
+    name: "Ruffles",
+    slug: "ruffles",
+    patterns: [
+      /\bruffles\s+(?:potato\s+)?(?:chips?|crisps?|ridged|dip|flavor|flavors|limited|cheddar|sour cream|flamin|jalape[nñ]o|bbq|frito-lay|snack|snacks|bag|launches|drops|returns|collab)\b/i,
+      /\b(?:frito-lay|potato chips?|new flavor|limited[- ]edition)\b.*\bruffles\b/i,
+      /\bRuffles\b(?!\s+(?:feathers?|dress|skirt|blouse|sleeve|curtain|trim|collar))/,
+    ],
+    exclude: /\b(?:ruffles?\s+(?:feathers?|dress|skirt|blouse|sleeve|curtains?|bedding|duvet|gown))\b/i,
+  },
   { name: "Fritos", slug: "fritos", patterns: [/\bfritos\b/i] },
   { name: "Tostitos", slug: "tostitos", patterns: [/\btostitos\b/i] },
   { name: "Cinnamon Toast Crunch", slug: "cinnamon-toast-crunch", patterns: [/\bcinnamon toast crunch\b/i, /\bcinnadust\b/i] },
   { name: "Chobani", slug: "chobani", patterns: [/\bchobani\b/i] },
-  { name: "Target (Favorite Day)", slug: "target", patterns: [/\bfavorite day\b/i, /\bgood\s*&\s*gather\b/i, /\btarget'?s\s+(?:new|holiday|bakery|grocery|snack|food|ice cream)\b/i] },
+  {
+    name: "Target (Favorite Day)",
+    slug: "target",
+    patterns: [/\bfavorite day\b/i, /\bgood\s*&\s*gather\b/i, /\btarget'?s\s+(?:new|holiday|bakery|grocery|snack|food|ice cream)\b/i],
+    exclude: /\b(?:price target|target price|target audience|target market|target date|inflation target|sales target)\b/i,
+  },
   { name: "Sam's Club", slug: "sams-club", patterns: [/\bsam'?s club\b/i, /\bmember'?s mark\b/i] },
 ];
 
@@ -432,11 +552,15 @@ const NOISE_TITLE_PATTERNS = [
   /^not food\s*:/i,
   /\bbath collection\b|\bbody wash\b|\blip balm\b|\bcandle\b|\bthrift store\b|\btiffany-style\b/i,
   /\b(?:tvs?|television|hisense|samsung|lg oled|laptop|macbook|iphone|ipad|airpods|mattress|tires?|vacuum|electronics|lawnmower|furniture|appliance|area rug|floral rug|disney\+|hbo max|nintendo switch|gift card scam)\b/i,
+  /\b(?:compact\s+umbrellas?|umbrellas?\s+to\s+your|holiday\s+decor|christmas\s+decor|tree\s+collars?|holiday\s+plates?|cat\s+gingerbread\s+house|tech\s+products?|crossbody\s+bag|cold\s+garage|cold-weather\s+finds|water\s+distiller|medicube|\bjbl\b|apple,\s*hbo,\s*lg|smart\s+home|power\s+tools?|snow\s+blower|space\s+heater)\b/i,
   /\b(?:angel reese|jensen huang|nvidia|bottles of wine|south africa|apocalypse|leftover orange juice|thanksgiving leftovers)\b/i,
-  /\b(?:arrests?|arrested|robber|robbery|burglary|shooting|shot|stabbing|stabbed|homicide|manslaughter|police|sheriff|troopers|suspect|alleged)\b/i,
-  /\b(?:shareholder alert|class action|securities fraud|investors who suffered|nasdaq\s*:|nyse\s*:|lawsuit|conspired to inflate|accused of driving up|stock (?:jumps|drops|falls|soars|slides|looks stronger|to buy)|beverage stock|zacks investment|motley fool|seeking alpha|dividend|earnings call)\b/i,
+  /\b(?:arrests?|arrested|robber|robbery|burglary|shooting|shot|stabbing|stabbed|homicide|manslaughter|murder|kills?|killed|killing|stomping|beatdown|maniac|shoved|police|nypd|cops|sheriff|troopers|suspect|alleged|gift card fraud|run\s+over|dies\s*:|fatally|struck\s+and\s+killed|hit-and-run|fatal\s+crash)\b/i,
+  /\b(?:mta\b|subway\s+(?:surfing|train|station|tracks|platform|rider|commuter|line|car|beatdown|stomping|attack|shoving|fare|delay|derail|tunnel|system)|nyc\s+subway|in\s+front\s+of\s+subway|open\s+on\s+(?:christmas|thanksgiving|new\s+year)|christmas\s+(?:day|eve)\s+hours|holiday\s+hours)\b/i,
+  /\b(?:red bull new york|rbny\b|red bull racing|red bull f1|formula\s*1|\bf1\b|grand prix|verstappen|liam lawson|mclaren|hypercar|telemetry|mls\b|mlssoccer|soccer|usmnt|matchday|starting xi|match recap|match preview|friendly against|roster decisions|rb leipzig|red bull salzburg|sports illustrated stadium|esports night|gta\s*6\s+soundtrack|yahoo sports|planetf1|atlanta united|inter miami|toronto fc|san diego fc|club am[eé]rica|st\.?\s*louis city|philadelphia union)\b/i,
+  /\b(?:dr\.?\s*universe|keep\s+goldfish\s+healthy|awake\s+at\s+day|watchpro|basilia\s+fair|basel\s+launch|first\s+watch\s+brands|la\s+cava\s+del\s+tequila|portal\s+disruption|creative\s+campaigns\s+to\s+know)\b/i,
+  /\b(?:shareholder alert|class action|securities fraud|investors who suffered|nasdaq\s*:|nyse\s*:|lawsuit|conspired to inflate|accused of driving up|stock (?:jumps|drops|falls|soars|slides|looks stronger|to buy|is a better buy|for 202\d)|beverage stock|restaurant stock|fast-casual stock|zacks investment|motley fool|seeking alpha|td cowen|dividend|earnings call)\b/i,
   /\b(?:charlotte checkers|hockey|ahl\b|nhl\b|loaned to checkers|roster move)\b/i,
-  /\b(?:agency of record|marketing agency|nosh live|pitch slam|meet the (?:judges|investors)|opentable to acquire|goes beyond the title|fsma 204|erp ready|stop buying boring|forget boring tea|digital marketing in-house|lay off over \d+ workers|animal abuse by peta)\b/i,
+  /\b(?:agency of record|marketing agency|nosh live|pitch slam|meet the (?:judges|investors)|opentable to acquire|goes beyond the title|fsma 204|erp ready|stop buying boring|forget boring tea|digital marketing in-house|lay off (?:over|more than) \d+ workers|animal abuse by peta)\b/i,
   /\b(?:mini totes?|tote bags?|canvas tote|planning a new [a-z\s]+ store|opening (?:a )?new [a-z\s]+ (?:location|store))\b/i,
   /[\u0600-\u06FF\u0400-\u04FF\u4E00-\u9FFF]/,
 ];
@@ -445,12 +569,12 @@ const CONSUMER_KEEP_GUARD_RE =
   /\b(?:recall(?:ed|s)?|best\s+new\s+restaurants?|what'?s\s+on\s+the\s+menu|first-of-its-kind|packaging\s+suit)\b/i;
 
 const STORE_OPENING_OR_HIRING_PATTERNS = [
-  /\b(?:to\s+open\b|opens?\s+(?:new|doors|first|second|third|fourth|its\s+(?:first|second|\d+(?:st|nd|rd|th))|flagship|\d+(?:st|nd|rd|th)\b|at\s+|in\s+[A-Z]|"[^"]+")|opening\s+(?:new|soon|next|this|its|a\s+new|in\s+[A-Z])|new\s+(?:location|locations|store|stores|restaurant|restaurants|shop|drive-thru|travel\s+center|club|clubs|cafe|outlet)\b|store\s+opening|grand\s+opening|ribbon\s+cutting|breaks?\s+ground|signs?\s+lease|to\s+enter\s+[A-Z][a-z]+,\s+[A-Z]|plans?\s+to\s+open|expansion\s+(?:with\s+new|into|in\s+[A-Z])|continues?\s+.*\s+expansion|shutter(?:s|ing)\s+\d*\s*(?:stores?|locations?|restaurants?)|closing\s+(?:its|\d+|dozens|hundreds|stores?|locations?)|bankruptcy|chapter\s+11)\b/i,
-  /\b(?:hiring\s+(?:starts|for|\d+)|now\s+hiring|job\s+fair|hires?\s+(?:a\s+|new\s+)?(?:chief|ceo|cfo|cmo|coo|cto|president|vp|director|head\s+of)|recruiting\s+for|employment\s+opportunities|layoffs?|cuts?\s+\d+\s+jobs?|unioniz|workers?\s+strike|joint-employer\s+bill)\b/i,
+  /\b(?:to\s+open\b|opens?\s+(?:new|doors|first|second|third|fourth|its\s+(?:first|second|\d+(?:st|nd|rd|th))|flagship|\d+(?:st|nd|rd|th)\b|at\s+[A-Za-z]+|in\s+[A-Za-z]+|inside\s+[A-Za-z]+|"[^"]+"|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b)|opens?\s+[A-Za-z][A-Za-z.'\s]{1,28}\s+(?:restaurant|store|location|cafe|shop)\b|opening\s+(?:new|soon|next|this|its|a\s+new|\d+\b|in\s+[A-Za-z]+|[A-Za-z][A-Za-z.'\s]{1,24}\s+store\b)|new\s+(?:location|locations|store|stores|area\s+stores|retail\s+spots|restaurant|restaurants|shop|drive-thru|travel\s+center|club|clubs|cafe|outlet)\b|(?:restaurant|store|location)\s+approved\b|store\s+openings?|store\s+opens\b|nears\s+opening\b|'s\s+opening\b|just\s+opened\b|is\s+now\s+open\b|reopening\s+.*\s+in\s+[A-Za-z]+|getting\s+a\s+new\s+[A-Za-z]+|is\s+coming\s+to\s+[A-Za-z]+|officially\s+enters\s+[A-Za-z]+|arrives\s+in\s+.*\s+with\s+first\s+restaurant|grand\s+opening|ribbon[\s-]cutting|breaks?\s+ground|signs?\s+lease|signs?\s+\d+-unit\s+deal|approves?\s+warehouse|demolition\s+nears|to\s+enter\s+[A-Za-z]+,\s+[A-Za-z]+|plans?\s+to\s+open|eyes?\s+expansion|expansion\s+(?:with\s+new|into|in\s+[A-Za-z]+)|continues?\s+.*\s+expansion|to\s+shutter\b|shutter(?:s|ing)\s+\d*\s*(?:stores?|locations?|restaurants?)|closing\s+(?:its|\d+|dozens|hundreds|stores?|locations?)|bankruptcy|chapter\s+11)\b/i,
+  /\b(?:hiring\s+(?:starts|for|\d+)|now\s+hiring|job\s+fair|hires?\s+(?:a\s+|new\s+)?(?:chief|ceo|cfo|cmo|coo|cto|president|vp|director|head\s+of)|adds?\s+\d+\s+new\s+executives?|chief\s+retires|ceo\s+retires|president\s+retires|recruiting\s+for|employment\s+opportunities|layoffs?|lay\s+off\s+(?:over|more\s+than|\d+)|cuts?\s+\d+\s+jobs?|unioniz|workers?\s+strike|joint-employer\s+bill)\b/i,
 ];
 
 const CORPORATE_BUSINESS_PATTERNS = [
-  /\b(?:franchisee|franchisees|franchise\s+(?:agreement|deal|group|operator|expansion|growth|partner|units?)|appoints?\s+[A-Z]|names?\s+(?:new\s+)?(?:ceo|cfo|cmo|coo|cto|president|chief|vp|director)|senior\s+marketing\s+director|chief\s+(?:executive|financial|marketing|operating|ai)\s+officer|earnings|quarterly\s+(?:results|sales|revenue)|q[1-4]\s+(?:202\d\s+)?(?:earnings|results|sales|revenue)|same-store\s+sales|stock\s+(?:price|jumps|falls|drops|surges|slides)|shares\s+(?:jump|fall|drop|surge|slide)|wall\s+street|investor\s+day|sec\s+filing|ipo\b|private\s+equity|board\s+of\s+directors|turnaround\s+effort|cpg\s+(?:week|insider|brands)|amuse-bouche|retail\s+media|supply\s+chain|commodity\s+prices?|cocoa\s+volatility|agritalia|private\s+label\s+strategy|m&a\s+table)\b/i,
+  /\b(?:franchisee|franchisees|franchise\s+(?:agreement|deal|development|group|operator|expansion|growth|partner|units?)|appoints?\s+[A-Za-z]+|names?\s+(?:new\s+)?(?:[A-Za-z.'-]+\s+){0,3}(?:ceo|cfo|cmo|coo|cto|president|brand\s+president|chief|vp|director)\b|named\s+(?:[A-Za-z.'&-]+\s+){0,4}(?:ceo|cfo|cmo|coo|cto|president|brand\s+president|chief)\b|senior\s+marketing\s+director|chief\s+(?:executive|financial|marketing|operating|ai)\s+officer|earnings|quarterly\s+(?:results|sales|revenue)|q[1-4]\s+(?:202\d\s+)?(?:earnings|results|sales|revenue)|same-store\s+sales|comp\s+growth|sustain\s+traffic\s+growth|stock\s+(?:price|jumps|falls|drops|surges|slides)|shares\s+(?:jump|fall|drop|surge|slide)|wall\s+street|investor\s+day|sec\s+filing|ipo\b|private\s+equity|outside\s+investment|holding\s+company|senior\s+debt\s+investment|angel\s+round|board\s+of\s+directors|turnaround\s+effort|cpg\s+(?:week|insider|brands)|amuse-bouche|retail\s+media|supply\s+chain|commodity\s+prices?|cocoa\s+volatility|agritalia|private\s+label\s+strategy|m&a\s+table)\b/i,
 ];
 
 export function isNoiseItem(title, summary = "", source = {}) {
@@ -620,17 +744,24 @@ function extractFirstImage(rawHtml = "") {
   return null;
 }
 
+function matchesBrandEntry(matcher, text, fullContext = text) {
+  if (matcher.exclude && matcher.exclude.test(fullContext)) {
+    return false;
+  }
+  return matcher.patterns.some((re) => re.test(text));
+}
+
 export function classifyBrand(rawText) {
   const text = normalizeQuotes(rawText);
   // Prioritize matching in the headline portion first (first ~140 chars) before body mentions
   const headlineSlice = text.slice(0, 150);
   for (const matcher of BRAND_MATCHERS) {
-    if (matcher.patterns.some((re) => re.test(headlineSlice))) {
+    if (matchesBrandEntry(matcher, headlineSlice, text)) {
       return { brand: matcher.name, brandSlug: matcher.slug };
     }
   }
   for (const matcher of BRAND_MATCHERS) {
-    if (matcher.patterns.some((re) => re.test(text))) {
+    if (matchesBrandEntry(matcher, text, text)) {
       return { brand: matcher.name, brandSlug: matcher.slug };
     }
   }
@@ -706,7 +837,7 @@ export function classifyCrossover(title, primaryBrand = "", primaryBrandSlug = "
   };
 
   for (const b of BRAND_MATCHERS) {
-    if (b.patterns.some((re) => re.test(headline))) {
+    if (matchesBrandEntry(b, headline, headline)) {
       addMatch(b.name, b.slug);
     }
   }
@@ -1073,11 +1204,23 @@ export async function syncAllFeeds({ skipWriteIfUnchanged = false } = {}) {
   }
 
   // Merge previously synced items so articles don't disappear the moment they roll off RSS
+  const matcherBySlug = new Map(BRAND_MATCHERS.map((m) => [m.slug, m]));
   if (Array.isArray(previousPayload?.items)) {
-    for (const prevItem of previousPayload.items) {
+    for (let prevItem of previousPayload.items) {
       if (!prevItem?.title || !prevItem?.publishedAt) continue;
       const src = sourceById.get(prevItem.sourceId) || {};
       if (isNoiseItem(prevItem.title, prevItem.excerpt || "", src)) continue;
+      const assignedMatcher = matcherBySlug.get(prevItem.brandSlug);
+      if (
+        assignedMatcher?.exclude &&
+        assignedMatcher.exclude.test(
+          normalizeQuotes(`${prevItem.title} ${(prevItem.excerpt || "").slice(0, 360)}`)
+        )
+      ) {
+        const recheck = classifyBrand(`${prevItem.title} ${(prevItem.excerpt || "").slice(0, 360)}`);
+        if (src.requireBrandMatch && recheck.brandSlug === "industry-wire") continue;
+        prevItem = { ...prevItem, brand: recheck.brand, brandSlug: recheck.brandSlug };
+      }
       allItems.push(prevItem);
     }
   }

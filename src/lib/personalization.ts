@@ -83,10 +83,15 @@ export function readLocalFollowedBrands(): string[] {
 function writeLocalFollowedBrands(slugs: string[]): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(
-      LOCAL_FOLLOWED_KEY,
-      JSON.stringify(slugs.slice(0, MAX_FOLLOWED_BRANDS))
-    );
+    const clean = slugs.slice(0, MAX_FOLLOWED_BRANDS);
+    localStorage.setItem(LOCAL_FOLLOWED_KEY, JSON.stringify(clean));
+    if (document.documentElement.dataset.auth !== "in") {
+      if (clean.length > 0) {
+        document.documentElement.dataset.auth = "saved";
+      } else {
+        delete document.documentElement.dataset.auth;
+      }
+    }
   } catch {
     // Ignore storage quota errors
   }
@@ -365,6 +370,7 @@ export async function toggleFollowBrand(
   }
 
   // Start new followers cleanly at 0 unread notifications (watermark = NOW).
+  const hadNoSeenAt = !storeState.lastAlertsSeenAt;
   let seenAt = storeState.lastAlertsSeenAt;
   if (nextFollowing && !seenAt) {
     seenAt = nowIso;
@@ -404,7 +410,7 @@ export async function toggleFollowBrand(
     if (data?.ok && Array.isArray(data.followedBrands)) {
       writeLocalFollowedBrands(data.followedBrands);
       setStoreState({ followedBrands: data.followedBrands, syncedWithAccount: true });
-      if (nextFollowing && !storeState.lastAlertsSeenAt) {
+      if (nextFollowing && hadNoSeenAt) {
         void markAlertsSeen();
       }
       return { following: Boolean(data.following), signedIn: true };

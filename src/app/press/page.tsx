@@ -131,7 +131,7 @@ export default function PressPage() {
         </h2>
         <ul className="space-y-2.5 text-sm text-[var(--text-secondary)] list-disc pl-5">
           <li>
-            <strong className="text-[var(--text-primary)]">Press Releases &amp; Embargoed Launches:</strong> Send upcoming menu drops, seasonal LTO calendars, and retail rollout dates to{" "}
+            <strong className="text-[var(--text-primary)]">Press Releases &amp; Embargoed Launches:</strong> Send upcoming menu drops, seasonal limited-time menu calendars, and retail rollout dates to{" "}
             <a
               href="mailto:hello@eatbrandbite.com"
               className="font-bold text-[var(--accent-brand)] hover:underline"

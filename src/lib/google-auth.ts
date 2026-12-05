@@ -91,6 +91,7 @@ export function saveGoogleSession(session: GoogleUserSession): void {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+    document.documentElement.dataset.auth = "in";
   } catch {
     // Ignore storage errors
   }
@@ -104,6 +105,7 @@ export function clearGoogleSession(): void {
     sessionStorage.removeItem("brandbite:pseudo-auth-v3");
     sessionStorage.removeItem("brandbite:pseudo-auth-v2");
     sessionStorage.removeItem("brandbite:google-comment-auth");
+    delete document.documentElement.dataset.auth;
   } catch {
     // Ignore
   }

@@ -16,9 +16,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eatbrandbite.com"),
-  title: "BrandBite — New Fast Food Menu Drops, Deals & Weekly Specials",
+  title: "BrandBite — Live Fast Food Menu Drops, Deals & Weekly Specials",
   description:
-    "Live fast-food menu drops, verified promo codes, weekly Crumbl & Trader Joe's specials, brand crossovers, and new grocery snacks across 168 brands.",
+    "Track live fast-food drops, verified promo codes, weekly specials, polls & crossovers across 168 brands — follow favorites for instant drop alerts.",
   robots: {
     index: true,
     follow: true,
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "BrandBite — New Fast Food Menu Drops, Deals & Weekly Specials",
+    title: "BrandBite — Live Fast Food Menu Drops, Deals & Weekly Specials",
     description:
-      "Live fast-food menu drops, verified promo codes, weekly rotating specials, brand crossovers, and new grocery snacks.",
+      "Follow your favorite chains & snack brands for drop alerts, verified promo codes, weekly rotating specials, polls, and crossovers across 168 brands.",
     url: "https://eatbrandbite.com",
     siteName: "BrandBite",
     type: "website",
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BrandBite — New Fast Food Menu Drops, Deals & Weekly Specials",
+    title: "BrandBite — Live Fast Food Menu Drops, Deals & Weekly Specials",
     description:
-      "Live fast-food menu drops, verified promo codes, weekly rotating specials, brand crossovers, and new grocery snacks.",
+      "Follow your favorite chains & snack brands for drop alerts, verified promo codes, weekly rotating specials, polls, and crossovers across 168 brands.",
     images: ["/brandbite-avatar.png"],
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -138,7 +138,7 @@ export default function RootLayout({
                   url: "https://eatbrandbite.com",
                   name: "BrandBite",
                   description:
-                    "Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and packaged snack drops across 168 chains and brands.",
+                    "Live fast-food menu news, personalized brand following & drop alerts, weekly rotating specials, brand crossovers, community polls, verified promo codes, and packaged snack drops across 168 chains and brands.",
                   publisher: { "@id": "https://eatbrandbite.com/#organization" },
                   potentialAction: {
                     "@type": "SearchAction",
@@ -155,7 +155,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if("scrollRestoration"in history){history.scrollRestoration="manual";}var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);document.documentElement.dataset.theme=s;}}catch(e){}`,
+            __html: `try{if("scrollRestoration"in history){history.scrollRestoration="manual";}var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);document.documentElement.dataset.theme=s;}var a=localStorage.getItem("brandbite:pseudo-auth-v4");if(a){var p=JSON.parse(a);if(p&&p.idToken&&p.pseudoId&&p.handle&&p.exp*1000>Date.now()+60000){document.documentElement.dataset.auth="in";}}if(!document.documentElement.dataset.auth){var f=localStorage.getItem("brandbite:followed-brands-v1");if(f&&f.length>2&&f!=="[]"){document.documentElement.dataset.auth="saved";}}}catch(e){}`,
           }}
         />
       </head>

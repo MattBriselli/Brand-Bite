@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -35,6 +35,9 @@ import {
   usePersonalization,
 } from "@/lib/personalization";
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function SiteHeader() {
   const pathname = usePathname() || "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -44,8 +47,8 @@ export function SiteHeader() {
   const [drawerTab, setDrawerTab] = useState<"alerts" | "brands">("alerts");
   const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
 
-  // Hydrate auth state & listen for sign-in / sign-out across components and tabs
-  useEffect(() => {
+  // Hydrate auth state synchronously before paint & listen for sign-in / sign-out across tabs
+  useIsomorphicLayoutEffect(() => {
     setUser(readGoogleSession());
     setAuthHydrated(true);
     const onAuthChanged = (e: Event) => {
@@ -263,7 +266,9 @@ export function SiteHeader() {
                   : "Sign in to follow brands and get drop alerts"
               }
               className={`relative inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
-                user
+                !authHydrated
+                  ? "bb-auth-btn-pending border-[var(--accent-brand)] bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] text-white shadow-2xs"
+                  : user
                   ? "border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
                   : followedBrands.length > 0
                   ? "border-[var(--accent-brand)]/50 bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
@@ -272,8 +277,24 @@ export function SiteHeader() {
             >
               {!authHydrated ? (
                 <>
-                  <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Sign In</span>
+                  <span className="bb-auth-pre-out inline-flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Sign In</span>
+                  </span>
+                  <span
+                    className="bb-auth-pre-in items-center gap-1.5"
+                    aria-hidden="true"
+                  >
+                    <span className="w-[22px] h-[22px] rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] shrink-0" />
+                    <Bell className="w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)]" />
+                  </span>
+                  <span
+                    className="bb-auth-pre-saved items-center gap-1.5"
+                    aria-hidden="true"
+                  >
+                    <Star className="w-3.5 h-3.5 text-[var(--accent-brand)] fill-current shrink-0" />
+                    <span className="hidden sm:inline">Saved</span>
+                  </span>
                 </>
               ) : user ? (
                 <>
