@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-05",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "label": "Burgers & Sandwiches Blitz (3 brands)",
+      "firedAt": "2026-12-05T15:17:26.891Z"
+    },
+    {
       "date": "2026-12-04",
       "trendKey": "category-blitz-breakfast-diners",
       "label": "Breakfast & Diners Blitz (4 brands)",
@@ -50,6 +56,25 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-05",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "arbys",
+        "shake-shack"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "Trend",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "originalSlug": "category-blitz-burgers-sandwiches-2026-12-05",
+      "imageUrl": "https://www.fastfoodpost.com/wp-content/uploads/2026/12/Arbys-Is-Offering-a-Buy-One-Get-One-Free-Sandwich-Deal-Through-December-6-2026.jpg",
+      "label": "Special Day / Trend — Burgers & Sandwiches Blitz (3 brands)",
+      "postedAt": "2026-12-05T15:17:26.891Z"
+    },
     {
       "date": "2026-12-04",
       "slot": "afternoon",
