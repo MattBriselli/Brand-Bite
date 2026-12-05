@@ -1,0 +1,181 @@
+"use client";
+
+import React, { useMemo } from "react";
+import Link from "next/link";
+import { ArrowRight, Leaf, ListChecks, Sparkles, Star } from "lucide-react";
+import { BRAND_CATALOGS } from "@/data/brand-catalogs";
+import { BrandLogo } from "@/components/BrandLogo";
+import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
+
+const FEATURED_TRACKER_SLUGS = [
+  "crumbl",
+  "ben-and-jerrys",
+  "aldi",
+  "costco",
+  "trader-joes",
+] as const;
+
+interface MenuTrackersStripProps {
+  variant?: "cards" | "bar";
+}
+
+export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps) {
+  const { ratings, ratingsList } = useRatings();
+  const { watchlistList } = useWatchlist();
+
+  const totalTrackers = Object.keys(BRAND_CATALOGS).length;
+  const featured = useMemo(
+    () =>
+      FEATURED_TRACKER_SLUGS.map((slug) => BRAND_CATALOGS[slug]).filter(Boolean),
+    []
+  );
+
+  if (variant === "bar") {
+    const savedCount = ratingsList.length + watchlistList.length;
+    return (
+      <section
+        aria-label="Explore interactive menu trackers and tools"
+        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-2.5"
+      >
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+          <Link
+            href="/trackers"
+            className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] hover:underline mr-1 shrink-0"
+          >
+            <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Track &amp; Rate Menus:</span>
+          </Link>
+          {featured.map((cat) => (
+            <Link
+              key={cat.brandSlug}
+              href={`/brands/${cat.brandSlug}#menu-tracker`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors whitespace-nowrap"
+            >
+              <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="sm" />
+              <span>{cat.brandName}</span>
+            </Link>
+          ))}
+          <Link
+            href="/trackers"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 hover:bg-[var(--accent-brand)]/15 px-2.5 py-1 text-[11px] font-extrabold text-[var(--accent-brand)] transition-colors whitespace-nowrap"
+          >
+            All {totalTrackers} →
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0 text-[11px] font-bold">
+          <Link
+            href="/taste"
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[var(--text-primary)] transition-colors whitespace-nowrap"
+          >
+            <Sparkles className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
+            {savedCount > 0 ? `My Taste Profile (${savedCount})` : "Taste Profile"}
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      aria-labelledby="home-menu-trackers-heading"
+      className="space-y-3"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent-brand)] flex items-center gap-1.5">
+            <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
+            Interactive Menu Trackers
+          </p>
+          <h2
+            id="home-menu-trackers-heading"
+            className="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight leading-snug mt-0.5"
+          >
+            Rate What You&apos;ve Tried &amp; Watch Upcoming Drops
+          </h2>
+        </div>
+
+        <Link
+          href="/trackers"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors whitespace-nowrap"
+        >
+          All {totalTrackers} Trackers
+          <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+        </Link>
+      </div>
+
+      <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-5 gap-3 pb-1 sm:pb-0">
+        {featured.map((cat) => {
+          let ratedCount = 0;
+          for (const item of cat.items) {
+            if (ratings[makeRatingKey(cat.catalogId, item.slug)]) {
+              ratedCount += 1;
+            }
+          }
+          const onNowCount = cat.items.filter((i) => i.status === "new-drop").length;
+          const hasOatMilk = cat.items.some((i) => i.oatMilk);
+          const spotlight =
+            cat.items.find((i) => i.status === "new-drop")?.name ||
+            cat.items[0]?.name ||
+            "";
+
+          return (
+            <Link
+              key={cat.brandSlug}
+              href={`/brands/${cat.brandSlug}#menu-tracker`}
+              className="group w-[68vw] max-w-[235px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] p-3.5 flex flex-col justify-between gap-2.5 shadow-2xs transition-colors"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="sm" />
+                    <span className="text-sm font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
+                      {cat.brandName}
+                    </span>
+                  </div>
+                  {ratedCount > 0 ? (
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-700 dark:text-amber-300 shrink-0 tabular-nums">
+                      <Star className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                      {ratedCount}/{cat.items.length}
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-bold text-[var(--text-secondary)] shrink-0 tabular-nums">
+                      {cat.items.length} items
+                    </span>
+                  )}
+                </div>
+
+                <p className="text-[11px] text-[var(--text-secondary)] leading-snug line-clamp-2">
+                  {onNowCount > 0 ? (
+                    <>
+                      <span className="font-extrabold text-[var(--accent-brand)]">
+                        {onNowCount} On Now:
+                      </span>{" "}
+                      {spotlight}
+                    </>
+                  ) : (
+                    spotlight
+                  )}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[10px] font-extrabold">
+                {hasOatMilk ? (
+                  <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400">
+                    <Leaf className="w-3 h-3" aria-hidden="true" />
+                    Oat Milk
+                  </span>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">Rate &amp; watch</span>
+                )}
+                <span className="text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform">
+                  Track →
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

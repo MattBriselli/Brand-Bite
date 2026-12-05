@@ -422,6 +422,7 @@ async function main() {
     `- **Homepage (Personal Brand Hub, Specials, Weekly Poll & Trending Feed)**: ${SITE_URL}/`,
     `- **Live Fast-Food & Snack Wire (+ Trending Now)**: ${SITE_URL}/live`,
     `- **Deals & Verified Promo Codes**: ${SITE_URL}/deals`,
+    `- **Interactive Menu Trackers Hub (${brandCatalogs.length} Brands, ${totalCatalogItems} Items)**: ${SITE_URL}/trackers`,
     `- **Specials On Now (Weekly & Monthly Rotating Menus)**: ${SITE_URL}/specials`,
     `- **Weekly Polls & Community Matchups**: ${SITE_URL}/polls`,
     `- **Brand Crossovers & Collabs Tracker**: ${SITE_URL}/crossovers`,

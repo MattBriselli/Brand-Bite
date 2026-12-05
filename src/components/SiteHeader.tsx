@@ -14,6 +14,7 @@ import {
   Flame,
   BarChart3,
   Bell,
+  ListChecks,
   Star,
   User,
 } from "lucide-react";
@@ -127,6 +128,7 @@ export function SiteHeader() {
 
   const isLiveActive = pathname === "/live" || pathname.startsWith("/live/");
   const isSpecialsActive = pathname === "/specials" || pathname.startsWith("/specials/");
+  const isTrackersActive = pathname === "/trackers" || pathname.startsWith("/trackers/");
   const isDealsActive = pathname === "/deals" || pathname.startsWith("/deals/");
   const isPollsActive = pathname === "/polls" || pathname.startsWith("/polls/");
   const isOriginalsActive = pathname === "/reviews" || pathname.startsWith("/reviews/");
@@ -135,8 +137,8 @@ export function SiteHeader() {
 
   const navLinkClass = (active: boolean) =>
     active
-      ? "px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shadow-2xs"
-      : "px-2 xl:px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap";
+      ? "px-2 xl:px-2.5 py-1.5 rounded-lg text-[13px] xl:text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors inline-flex items-center gap-1 xl:gap-1.5 whitespace-nowrap shadow-2xs"
+      : "px-1.5 xl:px-2.5 py-1.5 rounded-lg text-[13px] xl:text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center gap-1 xl:gap-1.5 whitespace-nowrap";
 
   const mobileLinkClass = (active: boolean) =>
     active
@@ -212,6 +214,17 @@ export function SiteHeader() {
               Live Feed
             </Link>
             <Link
+              href="/trackers"
+              aria-current={isTrackersActive ? "page" : undefined}
+              className={navLinkClass(isTrackersActive)}
+            >
+              <ListChecks
+                className={`w-3.5 h-3.5 shrink-0 ${isTrackersActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                aria-hidden="true"
+              />
+              Trackers
+            </Link>
+            <Link
               href="/specials"
               aria-current={isSpecialsActive ? "page" : undefined}
               className={navLinkClass(isSpecialsActive)}
@@ -245,7 +258,7 @@ export function SiteHeader() {
               Originals
               {ARTICLES.length > 0 && (
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
+                  className={`hidden xl:inline-flex rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
                     isOriginalsActive
                       ? "bg-white/25 text-white"
                       : "bg-[var(--accent-brand)] text-white"
@@ -269,7 +282,11 @@ export function SiteHeader() {
             <Link
               href="/polls"
               aria-current={isPollsActive ? "page" : undefined}
-              className={navLinkClass(isPollsActive)}
+              className={
+                isPollsActive
+                  ? "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1.5 whitespace-nowrap shadow-2xs"
+                  : "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1.5 whitespace-nowrap"
+              }
             >
               <BarChart3
                 className={`w-3.5 h-3.5 shrink-0 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
@@ -417,6 +434,18 @@ export function SiteHeader() {
                 Live Feed
               </Link>
               <Link
+                href="/trackers"
+                aria-current={isTrackersActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isTrackersActive)}
+              >
+                <ListChecks
+                  className={`w-4 h-4 ${isTrackersActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                  aria-hidden="true"
+                />
+                Menu Trackers
+              </Link>
+              <Link
                 href="/deals"
                 aria-current={isDealsActive ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
@@ -427,6 +456,15 @@ export function SiteHeader() {
                   aria-hidden="true"
                 />
                 Deals &amp; Codes
+              </Link>
+              <Link
+                href="/specials"
+                aria-current={isSpecialsActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(isSpecialsActive)}
+              >
+                <Flame className={`w-4 h-4 ${isSpecialsActive ? "text-white" : "text-[#f59e0b]"}`} aria-hidden="true" />
+                Specials On Now
               </Link>
               <Link
                 href="/reviews"
@@ -444,16 +482,7 @@ export function SiteHeader() {
                 className={mobileLinkClass(isBrandsActive)}
               >
                 <BookOpen className={`w-4 h-4 ${isBrandsActive ? "text-white" : "text-[var(--text-secondary)]"}`} aria-hidden="true" />
-                Brands A–Z Directory
-              </Link>
-              <Link
-                href="/specials"
-                aria-current={isSpecialsActive ? "page" : undefined}
-                onClick={() => setMobileMenuOpen(false)}
-                className={mobileLinkClass(isSpecialsActive)}
-              >
-                <Flame className={`w-4 h-4 ${isSpecialsActive ? "text-white" : "text-[#f59e0b]"}`} aria-hidden="true" />
-                Specials On Now
+                Brands A–Z
               </Link>
               <Link
                 href="/polls"
@@ -464,18 +493,14 @@ export function SiteHeader() {
                 <BarChart3 className={`w-4 h-4 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`} aria-hidden="true" />
                 Weekly Poll
               </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setDrawerTab("alerts");
-                  setDrawerOpen(true);
-                }}
-                className="px-3 py-2 rounded-lg font-bold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5 text-left cursor-pointer"
+              <Link
+                href="/taste"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-lg font-bold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] inline-flex items-center gap-1.5"
               >
-                <Bell className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
-                My Brands &amp; Alerts
-              </button>
+                <Star className="w-4 h-4 text-amber-500" aria-hidden="true" />
+                Taste Profile
+              </Link>
               <Link
                 href="/newsletter"
                 aria-current={isNewsletterActive ? "page" : undefined}

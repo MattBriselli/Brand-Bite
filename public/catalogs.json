@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-05T19:44:53.878Z",
+  "updatedAt": "2026-12-05T20:05:23.601Z",
   "siteUrl": "https://eatbrandbite.com",
-  "brandCount": 8,
-  "totalItems": 117,
+  "brandCount": 10,
+  "totalItems": 141,
   "catalogs": [
     {
       "brandSlug": "crumbl",
@@ -1202,6 +1202,256 @@
           "group": "Cult Classics",
           "status": "permanent",
           "summary": "Bite-sized chocolate-lined sugar cones filled with vanilla, chocolate, or seasonal flavors.",
+          "dairyFree": false,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "aldi",
+      "brandName": "Aldi",
+      "catalogId": "catalog-aldi",
+      "url": "https://eatbrandbite.com/brands/aldi#menu-tracker",
+      "title": "Aldi Finds & Aisle Favorites Tracker",
+      "subtitle": "Track weekly Wednesday Aldi Finds, holiday freezer hits, and year-round cult favorites from Clancy's, Specially Selected, and Friendly Farms.",
+      "officialMenuUrl": "https://www.aldi.us/products/aldi-finds/",
+      "dairyFreeNote": "Dairy-Free & Oat Milk Watch: Aldi stocks Friendly Farms Original & Extra Creamy Oatmilk year-round alongside dairy-free Earth Grown non-dairy desserts and snacks.",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 12,
+      "items": [
+        {
+          "slug": "cinnamon-french-toast-sticks",
+          "name": "Breakfast Best Cinnamon French Toast Sticks",
+          "group": "Freezer Drops",
+          "status": "new-drop",
+          "windowLabel": "Winter 2026 Freezer Find",
+          "summary": "Thick-cut crispy French toast sticks coated in warm cinnamon sugar — air-fryer ready in minutes.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "winternacht-peppermint-bark",
+          "name": "Winternacht Peppermint Bark",
+          "group": "Holiday Aldi Finds",
+          "status": "new-drop",
+          "windowLabel": "December Holiday Aisle",
+          "summary": "Layered dark and white chocolate topped with crushed peppermint candy pieces.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "specially-selected-brioche-french-toast-bagels",
+          "name": "Specially Selected Brioche Bagels",
+          "group": "Bakery Favorites",
+          "status": "permanent",
+          "summary": "Soft, buttery French-style brioche bagels that toast up golden and slightly sweet.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "friendly-farms-extra-creamy-oatmilk",
+          "name": "Friendly Farms Extra Creamy Oatmilk",
+          "group": "Dairy-Free & Oat Milk",
+          "status": "permanent",
+          "summary": "Rich, barista-friendly oat milk that froths cleanly for iced lattes, matcha, and cereal.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "red-bag-chicken",
+          "name": "Kirkwood Breaded Chicken Breast Fillets (Red Bag Chicken)",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Aldi's famous sweet-and-savory breaded chicken breast fillets — the go-to homemade crispy chicken sandwich staple.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "specially-selected-brioche-buns",
+          "name": "Specially Selected Brioche Buns",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Pillowy sliced brioche hamburger buns that pair directly with Red Bag Chicken and smashburgers.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "peanut-butter-cups",
+          "name": "Choceur Peanut Butter Cups",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Thick milk chocolate cups filled with ultra-smooth, salty-sweet peanut butter.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "clancys-kettle-corn",
+          "name": "Clancy's Kettle Corn",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Crisp sweet-and-salty popped kettle corn — one of Aldi's top grab-and-go pantry snacks.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "bentons-caramel-coconut-fudge-cookies",
+          "name": "Benton's Caramel Coconut Fudge Cookies",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Toasted coconut, chewy caramel, and rich chocolate stripes on a crisp shortbread ring.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "mama-cozzis-take-and-bake-pizza",
+          "name": "Mama Cozzi's Take & Bake Deli Pizza",
+          "group": "Deli Staples",
+          "status": "permanent",
+          "summary": "Oversized 16-inch refrigerated deli pizza in cheese, pepperoni, and rotating seasonal toppings.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "barissimo-seasonal-cold-foam-creamer",
+          "name": "Barissimo Holiday Coffee Creamers",
+          "group": "Holiday Aldi Finds",
+          "status": "new-drop",
+          "windowLabel": "Winter 2026 Limited Find",
+          "summary": "Seasonal peppermint mocha and gingerbread coffee creamers stocked for December mornings.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "specially-selected-german-stollen-bites",
+          "name": "Winternacht Butter Stollen Bites",
+          "group": "Holiday Aldi Finds",
+          "status": "rotating",
+          "windowLabel": "Seasonal Winter Vault",
+          "summary": "Bite-sized powdered-sugar German holiday fruit bread imported every winter.",
+          "dairyFree": false,
+          "oatMilk": false
+        }
+      ]
+    },
+    {
+      "brandSlug": "costco",
+      "brandName": "Costco",
+      "catalogId": "catalog-costco",
+      "url": "https://eatbrandbite.com/brands/costco#menu-tracker",
+      "title": "Costco Food Court, Bakery & Kirkland Tracker",
+      "subtitle": "Rate iconic Food Court staples, rotating warehouse bakery drops, and Kirkland Signature favorites — plus watch seasonal warehouse comebacks.",
+      "officialMenuUrl": "https://www.costco.com/",
+      "dairyFreeNote": "Dairy-Free & Oat Milk Watch: Costco carries Kirkland Signature Organic Non-Dairy Oat Beverage (6-pack) year-round plus rotating plant-based freezer finds; Food Court soft serve and bakery cookies contain dairy.",
+      "lastVerifiedAt": "Dec 5, 2026",
+      "itemCount": 12,
+      "items": [
+        {
+          "slug": "double-chocolate-chunk-cookie",
+          "name": "Food Court Double Chocolate Chunk Cookie",
+          "group": "Food Court",
+          "status": "permanent",
+          "summary": "Warm, hefty all-butter cookie packed with bittersweet and semisweet chocolate chunks.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "hot-dog-and-soda-combo",
+          "name": "Food Court $1.50 Hot Dog & Soda Combo",
+          "group": "Food Court",
+          "status": "permanent",
+          "summary": "Costco's legendary quarter-pound all-beef hot dog and 20 oz fountain drink — still $1.50.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "food-court-pepperoni-pizza-slice",
+          "name": "Food Court Giant Pizza Slice (Cheese / Pepperoni)",
+          "group": "Food Court",
+          "status": "permanent",
+          "summary": "Oversized bubbly-cheese warehouse pizza slice (or $9.95 whole 18-inch pie).",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "food-court-chicken-bake",
+          "name": "Food Court Chicken Bake",
+          "group": "Food Court",
+          "status": "permanent",
+          "summary": "Baked breadstick-style pocket stuffed with chicken, bacon, Caesar dressing, and melted cheese.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "food-court-ice-cream-sundae",
+          "name": "Food Court Soft Serve Sundae (Strawberry / Chocolate)",
+          "group": "Food Court",
+          "status": "permanent",
+          "summary": "Generous cup of creamy vanilla soft serve swirled with strawberry or chocolate topping.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "kirkland-organic-oat-beverage",
+          "name": "Kirkland Signature Organic Oat Beverage",
+          "group": "Dairy-Free & Oat Milk",
+          "status": "permanent",
+          "summary": "Shelf-stable 6-pack of organic oat milk — clean ingredients and a standout value for daily lattes.",
+          "dairyFree": true,
+          "oatMilk": true
+        },
+        {
+          "slug": "holiday-peppermint-bark",
+          "name": "Kirkland Signature Peppermint Bark",
+          "group": "Seasonal Bakery Drops",
+          "status": "new-drop",
+          "windowLabel": "Holiday 2026 Bakery Table",
+          "summary": "Thick slabs of dark and white Belgian chocolate showered in crunchy peppermint candy.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "bakery-tuxedo-chocolate-mousse-cake",
+          "name": "Bakery Tuxedo Chocolate Mousse Cake",
+          "group": "Bakery Favorites",
+          "status": "permanent",
+          "summary": "Layered chocolate cake, brownie-bit mousse, cream cheese mousse, and glossy chocolate ganache.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "bakery-butter-croissants",
+          "name": "Kirkland Signature 12-Count Butter Croissants",
+          "group": "Bakery Favorites",
+          "status": "permanent",
+          "summary": "Flaky, all-butter warehouse croissants baked fresh daily in a 12-count clamshell.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "kirkland-peanut-butter-pretzels",
+          "name": "Kirkland Signature Peanut Butter Filled Pretzels",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Giant tub of crunchy salted pretzel nuggets packed with creamy peanut butter.",
+          "dairyFree": true,
+          "oatMilk": false
+        },
+        {
+          "slug": "smores-clusters",
+          "name": "Fannie May S'mores Snack Mix (Warehouse Bag)",
+          "group": "Cult Classics",
+          "status": "permanent",
+          "summary": "Crunchy graham cereal and fluffy marshmallows coated in milk chocolate in a shareable warehouse pouch.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "bakery-pumpkin-pie",
+          "name": "Kirkland Signature Giant Pumpkin Pie",
+          "group": "Seasonal Bakery Drops",
+          "status": "rotating",
+          "windowLabel": "Fall / Holiday Warehouse Classic",
+          "summary": "Nearly 4-pound spiced pumpkin pie that sells out every autumn and holiday season.",
           "dairyFree": false,
           "oatMilk": false
         }

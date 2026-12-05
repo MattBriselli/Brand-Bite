@@ -49,6 +49,7 @@ import { recordSearchQuery, recordShareClick } from "@/lib/telemetry";
 import { SOCIAL_PROFILES } from "@/data/socials";
 import { SponsoredFeedCard } from "@/components/SponsoredFeedCard";
 import { SpecialsOnNow } from "@/components/SpecialsOnNow";
+import { MenuTrackersStrip } from "@/components/MenuTrackersStrip";
 import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
@@ -2310,60 +2311,38 @@ export function HomeFeed({
               })}
             </div>
 
-            <div className="space-y-2 pt-2.5 border-t border-[var(--border-subtle)] text-[11px]">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
-                  Follow brands to shape your feed:
-                </span>
-                {HOME_FOLLOW_STARTERS.slice(0, 6).map((b) => (
-                  <button
-                    key={b.slug}
-                    type="button"
-                    onClick={async () => {
-                      const res = await toggleFollowBrand(b.slug);
-                      if (res.following) {
-                        showCopyToast(
-                          `Following ${b.name}! Your feed & drop alerts now prioritize ${b.name}.`
-                        );
-                      }
-                    }}
-                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                  >
-                    <span>+ {b.name}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
-                  Rate &amp; watch menus for alerts:
-                </span>
-                {[
-                  { slug: "crumbl", label: "Crumbl" },
-                  { slug: "ben-and-jerrys", label: "Ben & Jerry's" },
-                  { slug: "popup-bagels", label: "PopUp Bagels" },
-                  { slug: "trader-joes", label: "Trader Joe's" },
-                ].map((m) => (
-                  <Link
-                    key={m.slug}
-                    href={`/brands/${m.slug}#menu-tracker`}
-                    className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 hover:bg-[var(--accent-brand)]/15 px-2.5 py-0.5 font-bold text-[var(--accent-brand)] transition-colors"
-                  >
-                    <Star className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
-                    <span>{m.label}</span>
-                  </Link>
-                ))}
-                <Link
-                  href="/brands"
-                  className="font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] px-1 transition-colors"
+            <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--border-subtle)] text-[11px]">
+              <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+                Follow brands to shape your feed:
+              </span>
+              {HOME_FOLLOW_STARTERS.slice(0, 6).map((b) => (
+                <button
+                  key={b.slug}
+                  type="button"
+                  onClick={async () => {
+                    const res = await toggleFollowBrand(b.slug);
+                    if (res.following) {
+                      showCopyToast(
+                        `Following ${b.name}! Your feed & drop alerts now prioritize ${b.name}.`
+                      );
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
-                  All 8 trackers →
-                </Link>
-              </div>
+                  <span>+ {b.name}</span>
+                </button>
+              ))}
             </div>
           </section>
         ) : null
       )}
+
+      {/* Calm, Scannable Menu Trackers Strip — Cards on /, Ultra-Compact Explore Bar on /live */}
+      {!liveOnly ? (
+        <MenuTrackersStrip variant="cards" />
+      ) : !initialType ? (
+        <MenuTrackersStrip variant="bar" />
+      ) : null}
 
       {/* Specials On Now, Live Weekly Poll & Social Follow CTA Strip (homepage only) */}
       {!liveOnly && (

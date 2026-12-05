@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Copy,
   Flame,
+  ListChecks,
   MapPin,
   Receipt,
   Sparkles,
@@ -23,10 +24,12 @@ import {
   XCircle,
 } from "lucide-react";
 import type { Article, PromoCodeEntry } from "@/data/articles";
+import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { buildArticleMetaDescription } from "@/lib/seo";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import { trackReviewRead } from "@/lib/analytics";
 import { ArticleComments } from "@/components/ArticleComments";
+import { BrandLogo } from "@/components/BrandLogo";
 import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { FollowBrandButton } from "@/components/FollowBrandButton";
@@ -1165,6 +1168,99 @@ export function ReviewArticleView({
           )}
         </div>
       </article>
+
+      {/* Clean End-of-Article Bridge: Matched Menu Tracker OR Calm Explore Bar */}
+      {(() => {
+        const candidateSlugs = [
+          article.brandSlug,
+          ...(article.crossoverBrandSlugs || []),
+          ...(article.tags || []),
+        ].filter(Boolean);
+        const matchedCatalog = candidateSlugs
+          .map((s) => BRAND_CATALOGS[s.toLowerCase()])
+          .find(Boolean);
+        const totalTrackers = Object.keys(BRAND_CATALOGS).length;
+
+        if (matchedCatalog) {
+          const hasOat = matchedCatalog.items.some((i) => i.oatMilk);
+          return (
+            <section
+              aria-label={`${matchedCatalog.brandName} Interactive Menu Tracker`}
+              className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="flex items-start sm:items-center gap-3 min-w-0">
+                <BrandLogo
+                  slug={matchedCatalog.brandSlug}
+                  name={matchedCatalog.brandName}
+                  size="md"
+                />
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] flex items-center gap-1">
+                    <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
+                    Interactive Menu Tracker
+                  </p>
+                  <p className="text-sm sm:text-base font-black text-[var(--text-primary)] leading-snug">
+                    Rate &amp; watch all {matchedCatalog.items.length}{" "}
+                    {matchedCatalog.brandName} items
+                    {hasOat ? " (incl. oat-milk picks)" : ""}
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Log 1–5★ tastings, save upcoming drops for alerts, and build your Taste Profile.
+                  </p>
+                </div>
+              </div>
+              <Link
+                href={`/brands/${matchedCatalog.brandSlug}#menu-tracker`}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-4 py-2.5 text-xs font-extrabold text-white transition-colors shrink-0 whitespace-nowrap"
+              >
+                Open {matchedCatalog.brandName} Tracker
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </section>
+          );
+        }
+
+        return (
+          <section
+            aria-label="Explore more on BrandBite"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-2.5"
+          >
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+              Keep Exploring BrandBite:
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+              <Link
+                href="/trackers"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 hover:bg-[var(--accent-brand)]/15 px-3 py-1.5 text-[var(--accent-brand)] transition-colors"
+              >
+                <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
+                Menu Trackers ({totalTrackers})
+              </Link>
+              <Link
+                href="/deals"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-[var(--text-primary)] transition-colors"
+              >
+                <Tag className="w-3.5 h-3.5 text-[#f59e0b]" aria-hidden="true" />
+                Deals
+              </Link>
+              <Link
+                href="/specials"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-[var(--text-primary)] transition-colors"
+              >
+                <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+                Specials
+              </Link>
+              <Link
+                href="/taste"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-[var(--text-primary)] transition-colors"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
+                Taste Profile
+              </Link>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Immediate End-of-Article "Up Next" Hero Card + Chronological Prev/Next */}
       {(upNextArticle || newerArticle || olderArticle) && (

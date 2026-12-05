@@ -94,6 +94,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/trackers" className="hover:text-white transition-colors">
+                  Interactive Menu Trackers (10)
+                </Link>
+              </li>
+              <li>
                 <Link href="/polls" className="hover:text-white transition-colors">
                   Weekly Polls &amp; Matchups
                 </Link>
