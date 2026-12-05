@@ -3,6 +3,7 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { ARTICLES, BRANDS, BrandInfo } from "@/data/articles";
+import { hasBrandCatalog } from "@/data/brand-catalogs";
 import type { LiveFeedItem } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
@@ -363,7 +364,8 @@ export function BrandsDirectoryClient({
         entry.latestTimestamp && nowMs
           ? Math.max(0, 60 - (nowMs - entry.latestTimestamp) / (1000 * 60 * 60 * 8))
           : 0;
-      return entry.totalUpdates * 12 + entry.originals.length * 25 + recencyBonus;
+      const catalogBonus = hasBrandCatalog(entry.brand.slug) ? 80 : 0;
+      return entry.totalUpdates * 12 + entry.originals.length * 25 + recencyBonus + catalogBonus;
     };
 
     return [...filtered].sort((a, b) => {
@@ -389,12 +391,18 @@ export function BrandsDirectoryClient({
   ]);
 
   const activeEntries = useMemo(
-    () => filteredEntries.filter((e) => e.totalUpdates > 0),
+    () =>
+      filteredEntries.filter(
+        (e) => e.totalUpdates > 0 || hasBrandCatalog(e.brand.slug)
+      ),
     [filteredEntries]
   );
 
   const quietEntries = useMemo(
-    () => filteredEntries.filter((e) => e.totalUpdates === 0),
+    () =>
+      filteredEntries.filter(
+        (e) => e.totalUpdates === 0 && !hasBrandCatalog(e.brand.slug)
+      ),
     [filteredEntries]
   );
 
@@ -543,9 +551,16 @@ export function BrandsDirectoryClient({
                 </h3>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#c2410c]/12 text-[var(--accent-brand)] leading-none">
-                  {totalUpdates} {totalUpdates === 1 ? "upd" : "upds"}
-                </span>
+                {hasBrandCatalog(brand.slug) && (
+                  <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 leading-none">
+                    ★ Menu
+                  </span>
+                )}
+                {totalUpdates > 0 && (
+                  <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#c2410c]/12 text-[var(--accent-brand)] leading-none">
+                    {totalUpdates} {totalUpdates === 1 ? "upd" : "upds"}
+                  </span>
+                )}
                 <ChevronDown
                   className="w-3.5 h-3.5 text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] transition-colors"
                   aria-hidden="true"

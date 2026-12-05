@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { ARTICLES, BRANDS } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
+import { getBrandCatalog } from "@/data/brand-catalogs";
 import { buildBrandSeoMetadata } from "@/lib/seo";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
+import { BrandCatalogSection } from "@/components/BrandCatalogSection";
 import { BrandDispatchesClient } from "@/components/BrandDispatchesClient";
 import {
   BrandDealsBanner,
@@ -64,9 +66,13 @@ export async function generateMetadata({
     const exp = Date.parse(s.expiresAt);
     return !Number.isFinite(exp) || exp >= nowMs;
   });
+  const brandCatalog = getBrandCatalog(brand.slug);
 
   const hasSubstantiveCoverage =
-    wireItems.length >= 3 || brandReviews.length > 0 || Boolean(activeSpecial);
+    wireItems.length >= 3 ||
+    brandReviews.length > 0 ||
+    Boolean(activeSpecial) ||
+    Boolean(brandCatalog);
 
   const latestWireImage =
     activeSpecial?.image ||
@@ -145,6 +151,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
     const exp = Date.parse(s.expiresAt);
     return !Number.isFinite(exp) || exp >= nowMs;
   });
+  const brandCatalog = getBrandCatalog(brand.slug);
 
   // Collect verified promo codes for this brand from active specials & recent articles
   const brandPromoCodes: BrandPromoBadge[] = [];
@@ -360,6 +367,9 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
         activeSpecial={activeSpecial}
         promoCodes={brandPromoCodes}
       />
+
+      {/* Interactive Ratable Product & Ongoing Drop Catalog (when configured for this brand) */}
+      {brandCatalog && <BrandCatalogSection catalog={brandCatalog} />}
 
       {/* Original BrandBite Coverage elevated above Wire Dispatches when available */}
       {brandReviews.length > 0 && (

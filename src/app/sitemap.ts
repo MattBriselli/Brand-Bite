@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { ARTICLES, BRANDS } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
+import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 
 export const dynamic = "force-static";
 
@@ -12,10 +13,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const nowMs = now.getTime();
 
   // Compute each brand's true latest timestamp + richness count so Google/AdSense only indexes
-  // substantive brand hubs (Original article, active Special, or >= 3 live dispatches).
+  // substantive brand hubs (Original article, active Special, Menu Catalog, or >= 3 live dispatches).
   const latestByBrand = new Map<string, number>();
   const wireCountByBrand = new Map<string, number>();
   const richBrands = new Set<string>();
+
+  for (const catalog of Object.values(BRAND_CATALOGS)) {
+    const ts = Date.parse(catalog.lastVerifiedAt);
+    const nextTs = Number.isFinite(ts) ? ts : nowMs;
+    const prev = latestByBrand.get(catalog.brandSlug) || 0;
+    if (nextTs > prev) latestByBrand.set(catalog.brandSlug, nextTs);
+    richBrands.add(catalog.brandSlug);
+  }
 
   for (const item of INITIAL_LIVE_FEED.items || []) {
     const ts = Date.parse(item.publishedAt);
