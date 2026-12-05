@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -40,6 +40,7 @@ const useIsomorphicLayoutEffect =
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
+  const headerRef = useRef<HTMLElement | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
@@ -68,18 +69,38 @@ export function SiteHeader() {
     };
   }, []);
 
-  // Always collapse the expanded navigation drawer on route change or Escape
+  // Always collapse the expanded navigation drawer on route change, Escape, scroll, or outside/card clicks
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    const startScrollY = window.scrollY;
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileMenuOpen(false);
     };
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startScrollY) > 12) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const onOutsideClick = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      if (headerRef.current && target && !headerRef.current.contains(target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onOutsideClick, true);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onOutsideClick, true);
+    };
   }, [mobileMenuOpen]);
 
   const unreadAlertsCount = useMemo(() => {
@@ -141,7 +162,10 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-header)] shadow-2xs">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-header)] shadow-2xs"
+      >
         {/* Festive Christmas ribbon along the top edge */}
         <div className="holiday-ribbon" aria-hidden="true" />
 
@@ -362,12 +386,12 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Collapsible compact mobile menu drawer */}
+        {/* Collapsible compact mobile menu overlay */}
         {mobileMenuOpen && (
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 space-y-2.5"
+            className="lg:hidden absolute inset-x-0 top-full border-t border-b border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 space-y-2.5 shadow-lg"
           >
             <div className="grid grid-cols-2 gap-1.5 text-sm font-semibold">
               <Link
