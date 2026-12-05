@@ -103,7 +103,36 @@ export default async function ReviewDetailPage({ params }: ReviewDetailPageProps
     notFound();
   }
 
-  const relatedArticles = ARTICLES.filter((a) => a.slug !== article.slug)
+  const orderedArticles = [...ARTICLES].sort((a, b) =>
+    (b.publishedTimestamp || b.publishedAt).localeCompare(
+      a.publishedTimestamp || a.publishedAt
+    )
+  );
+  const currentIndex = orderedArticles.findIndex((a) => a.slug === article.slug);
+
+  const toNavCard = (candidate: (typeof ARTICLES)[number]) => ({
+    slug: candidate.slug,
+    title: candidate.title,
+    subtitle: candidate.subtitle || candidate.excerpt,
+    brand: candidate.brand,
+    brandSlug: candidate.brandSlug,
+    type: candidate.type,
+    publishedDateFormatted: candidate.publishedDateFormatted,
+    image: candidate.image,
+    imageAlt: candidate.imageAlt,
+    rating: candidate.review?.rating,
+    verdict: candidate.review?.verdict,
+  });
+
+  const newerArticle =
+    currentIndex > 0 ? toNavCard(orderedArticles[currentIndex - 1]) : null;
+  const olderArticle =
+    currentIndex >= 0 && currentIndex < orderedArticles.length - 1
+      ? toNavCard(orderedArticles[currentIndex + 1])
+      : null;
+
+  const relatedArticles = orderedArticles
+    .filter((a) => a.slug !== article.slug)
     .map((candidate) => {
       let score = 0;
       if (candidate.brandSlug === article.brandSlug) score += 6;
@@ -114,22 +143,24 @@ export default async function ReviewDetailPage({ params }: ReviewDetailPageProps
     })
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
-      return b.candidate.publishedAt.localeCompare(a.candidate.publishedAt);
+      return (b.candidate.publishedTimestamp || b.candidate.publishedAt).localeCompare(
+        a.candidate.publishedTimestamp || a.candidate.publishedAt
+      );
     })
-    .slice(0, 3)
-    .map(({ candidate }) => ({
-      slug: candidate.slug,
-      title: candidate.title,
-      brand: candidate.brand,
-      type: candidate.type,
-      publishedDateFormatted: candidate.publishedDateFormatted,
-      image: candidate.image,
-      imageAlt: candidate.imageAlt,
-      rating: candidate.review?.rating,
-      verdict: candidate.review?.verdict,
-    }));
+    .slice(0, 12)
+    .map(({ candidate }) => toNavCard(candidate));
 
   return (
-    <ReviewArticleView article={article} relatedArticles={relatedArticles} />
+    <ReviewArticleView
+      article={article}
+      relatedArticles={relatedArticles}
+      newerArticle={newerArticle}
+      olderArticle={olderArticle}
+      articlePosition={
+        currentIndex >= 0
+          ? { index: currentIndex + 1, total: orderedArticles.length }
+          : undefined
+      }
+    />
   );
 }

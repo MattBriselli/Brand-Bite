@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -9,6 +9,8 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Flame,
   MapPin,
@@ -16,6 +18,7 @@ import {
   Sparkles,
   Star,
   Tag,
+  X,
   XCircle,
 } from "lucide-react";
 import type { Article, PromoCodeEntry } from "@/data/articles";
@@ -25,6 +28,7 @@ import { trackReviewRead } from "@/lib/analytics";
 import { ArticleComments } from "@/components/ArticleComments";
 import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { CopyableTitle } from "@/components/CopyableTitle";
+import { FollowBrandButton } from "@/components/FollowBrandButton";
 import { showCopyToast } from "@/components/CopyToastHost";
 import {
   AUTH_CHANGED_EVENT,
@@ -36,10 +40,14 @@ import {
 import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
 import { recordCardView } from "@/lib/trending";
 
+const READ_ORIGINALS_KEY = "brandbite:read-originals-v1";
+
 export interface RelatedArticleCard {
   slug: string;
   title: string;
+  subtitle?: string;
   brand: string;
+  brandSlug?: string;
   type: Article["type"];
   publishedDateFormatted: string;
   image?: string | null;
@@ -51,6 +59,9 @@ export interface RelatedArticleCard {
 interface ReviewArticleViewProps {
   article: Article;
   relatedArticles?: RelatedArticleCard[];
+  newerArticle?: RelatedArticleCard | null;
+  olderArticle?: RelatedArticleCard | null;
+  articlePosition?: { index: number; total: number };
 }
 
 async function copyPromoCode(code: string) {
@@ -170,6 +181,9 @@ function renderRichParagraph(
 export function ReviewArticleView({
   article,
   relatedArticles = [],
+  newerArticle = null,
+  olderArticle = null,
+  articlePosition,
 }: ReviewArticleViewProps) {
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
@@ -177,6 +191,111 @@ export function ReviewArticleView({
   const [hasUpvoted, setHasUpvoted] = useState(false);
   const [upvoting, setUpvoting] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [readSlugs, setReadSlugs] = useState<Set<string>>(() => new Set());
+  const [showFloatingNext, setShowFloatingNext] = useState(false);
+  const [floatingDismissed, setFloatingDismissed] = useState(false);
+  const articleRef = useRef<HTMLElement | null>(null);
+  const upNextRef = useRef<HTMLElement | null>(null);
+
+  // Record Originals read this session so "Up Next" never sends a reader back in a loop
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(READ_ORIGINALS_KEY);
+      const existing: string[] = raw ? JSON.parse(raw) : [];
+      const nextSet = new Set(Array.isArray(existing) ? existing.filter((s) => typeof s === "string") : []);
+      nextSet.add(article.slug);
+      sessionStorage.setItem(READ_ORIGINALS_KEY, JSON.stringify([...nextSet].slice(-50)));
+      setReadSlugs(nextSet);
+    } catch {
+      setReadSlugs(new Set([article.slug]));
+    }
+    setFloatingDismissed(false);
+  }, [article.slug]);
+
+  const candidatePool = useMemo(() => {
+    const out: RelatedArticleCard[] = [];
+    const seen = new Set<string>([article.slug]);
+    for (const item of [...relatedArticles, olderArticle, newerArticle]) {
+      if (!item || seen.has(item.slug)) continue;
+      seen.add(item.slug);
+      out.push(item);
+    }
+    return out;
+  }, [article.slug, relatedArticles, olderArticle, newerArticle]);
+
+  const upNextArticle = useMemo(() => {
+    if (candidatePool.length === 0) return null;
+    const firstUnread = candidatePool.find((item) => !readSlugs.has(item.slug));
+    return firstUnread || candidatePool[0];
+  }, [candidatePool, readSlugs]);
+
+  const midArticlePick = useMemo(() => {
+    if (candidatePool.length < 2) return null;
+    const remaining = candidatePool.filter((item) => item.slug !== upNextArticle?.slug);
+    return remaining.find((item) => !readSlugs.has(item.slug)) || remaining[0] || null;
+  }, [candidatePool, upNextArticle?.slug, readSlugs]);
+
+  const keepReadingCards = useMemo(() => {
+    const remaining = candidatePool.filter((item) => item.slug !== upNextArticle?.slug);
+    const unread = remaining.filter((item) => !readSlugs.has(item.slug));
+    const alreadyRead = remaining.filter((item) => readSlugs.has(item.slug));
+    return [...unread, ...alreadyRead].slice(0, 6);
+  }, [candidatePool, upNextArticle?.slug, readSlugs]);
+
+  const sessionReadCount = readSlugs.size;
+
+  // Show gentle floating "Up Next" bar once reader scrolls past ~45% of the article,
+  // and hide it once the end-of-article Up Next card is visible so it never duplicates.
+  useEffect(() => {
+    if (!upNextArticle || floatingDismissed) {
+      setShowFloatingNext(false);
+      return;
+    }
+    let upNextInView = false;
+    let rafId = 0;
+
+    const updateVisibility = () => {
+      rafId = 0;
+      const el = articleRef.current;
+      if (!el || upNextInView) {
+        setShowFloatingNext(false);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const articleHeight = Math.max(rect.height, 1);
+      const scrolledIntoArticle = window.innerHeight - rect.top;
+      const progress = scrolledIntoArticle / articleHeight;
+      setShowFloatingNext(progress >= 0.45 && rect.bottom > 120);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateVisibility);
+      }
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined" && upNextRef.current) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          upNextInView = Boolean(entries[0]?.isIntersecting);
+          if (upNextInView) setShowFloatingNext(false);
+          else onScroll();
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(upNextRef.current);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateVisibility();
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+    };
+  }, [upNextArticle, floatingDismissed]);
 
   const handleCopyPromo = (code: string) => {
     void copyPromoCode(code);
@@ -422,31 +541,91 @@ export function ReviewArticleView({
         />
       )}
 
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]"
-      >
-        <Link href="/" className="hover:text-[var(--accent-brand)]">
-          Home
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href="/reviews"
-          className="hover:text-[var(--accent-brand)] inline-flex items-center gap-1"
+      {/* Breadcrumb + Top Originals Pager */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]"
         >
-          Original Reviews
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href={`/brands/${article.brandSlug}`}
-          className="hover:text-[var(--accent-brand)]"
-        >
-          {article.brand}
-        </Link>
-      </nav>
+          <Link href="/" className="hover:text-[var(--accent-brand)]">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            href="/reviews"
+            className="hover:text-[var(--accent-brand)] inline-flex items-center gap-1"
+          >
+            Originals
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            href={`/brands/${article.brandSlug}`}
+            className="hover:text-[var(--accent-brand)]"
+          >
+            {article.brand}
+          </Link>
+        </nav>
 
-      <article className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-clip shadow-xs">
+        {(newerArticle || olderArticle) && (
+          <nav
+            aria-label="Original article pagination"
+            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 text-xs font-bold shadow-2xs"
+          >
+            {newerArticle ? (
+              <Link
+                href={`/reviews/${newerArticle.slug}`}
+                title={`Newer Original: ${newerArticle.title}`}
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-brand)] transition-colors"
+              >
+                <ChevronLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Newer</span>
+              </Link>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[var(--text-secondary)] opacity-45 cursor-default"
+              >
+                <ChevronLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Newer</span>
+              </span>
+            )}
+
+            {articlePosition && (
+              <Link
+                href="/reviews"
+                title="Browse all BrandBite Originals"
+                className="px-2 py-1 text-[11px] font-extrabold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors tabular-nums"
+              >
+                {articlePosition.index} / {articlePosition.total}
+              </Link>
+            )}
+
+            {olderArticle ? (
+              <Link
+                href={`/reviews/${olderArticle.slug}`}
+                title={`Older Original: ${olderArticle.title}`}
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-brand)] transition-colors"
+              >
+                <span>Older</span>
+                <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </Link>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[var(--text-secondary)] opacity-45 cursor-default"
+              >
+                <span>Older</span>
+                <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </span>
+            )}
+          </nav>
+        )}
+      </div>
+
+      <article
+        ref={articleRef}
+        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-clip shadow-xs"
+      >
         {article.image && (
           <img
             src={article.image}
@@ -477,6 +656,11 @@ export function ReviewArticleView({
                 >
                   {article.brand}
                 </Link>
+                <FollowBrandButton
+                  brandSlug={article.brandSlug}
+                  brandName={article.brand}
+                  size="xs"
+                />
                 <span className="inline-flex items-center gap-1 text-[var(--text-secondary)] font-semibold">
                   <Flame
                     className="w-3.5 h-3.5 text-[var(--accent-brand)]"
@@ -730,12 +914,50 @@ export function ReviewArticleView({
             </section>
           )}
 
-          {/* Editorial Body */}
+          {/* Editorial Body (with tasteful mid-article Original callout on longer pieces) */}
           <div className="space-y-5 text-base text-[var(--text-primary)] leading-relaxed">
             {article.body.map((paragraph, idx) => (
-              <p key={idx}>
-                {renderRichParagraph(paragraph, copiedCode, handleCopyPromo)}
-              </p>
+              <React.Fragment key={idx}>
+                <p>
+                  {renderRichParagraph(paragraph, copiedCode, handleCopyPromo)}
+                </p>
+                {idx === 1 && article.body.length >= 4 && midArticlePick && (
+                  <aside aria-label="Recommended Original" className="my-6">
+                    <Link
+                      href={`/reviews/${midArticlePick.slug}`}
+                      className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-brand)] bg-[var(--bg-muted-card)] p-3 sm:p-3.5 hover:border-[var(--border-strong)] hover:border-l-[var(--accent-brand)] transition-colors"
+                    >
+                      {midArticlePick.image && (
+                        <img
+                          src={midArticlePick.image}
+                          alt={midArticlePick.imageAlt || midArticlePick.title}
+                          width={160}
+                          height={112}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-20 h-14 sm:w-24 sm:h-16 rounded-lg object-cover shrink-0 border border-[var(--border-subtle)]"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                          <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>Also on BrandBite</span>
+                          <span className="text-[var(--text-secondary)] font-semibold normal-case tracking-normal truncate">
+                            · {midArticlePick.brand}
+                          </span>
+                        </div>
+                        <p className="text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-2">
+                          {midArticlePick.title}
+                        </p>
+                      </div>
+                      <span className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs font-extrabold text-[var(--accent-brand)] group-hover:bg-[var(--accent-brand)] group-hover:text-white group-hover:border-[var(--accent-brand)] transition-colors shrink-0">
+                        Read
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </aside>
+                )}
+              </React.Fragment>
             ))}
           </div>
 
@@ -764,24 +986,175 @@ export function ReviewArticleView({
         </div>
       </article>
 
-      <div className="flex items-center justify-between gap-4">
-        <Link
-          href="/reviews"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+      {/* Immediate End-of-Article "Up Next" Hero Card + Chronological Prev/Next */}
+      {(upNextArticle || newerArticle || olderArticle) && (
+        <section
+          ref={upNextRef}
+          aria-labelledby="up-next-heading"
+          className="space-y-4"
         >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          All Original Reviews
-        </Link>
-        <Link
-          href="/#feed"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-brand)] hover:underline"
-        >
-          Browse Live Fast-Food Wire
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
-      </div>
+          {upNextArticle && (
+            <Link
+              href={`/reviews/${upNextArticle.slug}`}
+              className="group block rounded-2xl border-2 border-[var(--accent-brand)]/35 hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] overflow-hidden shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-[240px_1fr] items-stretch">
+                {upNextArticle.image && (
+                  <div className="aspect-[16/9] sm:aspect-auto w-full h-full overflow-hidden border-b sm:border-b-0 sm:border-r border-[var(--border-subtle)] bg-[var(--bg-muted-card)]">
+                    <img
+                      src={upNextArticle.image}
+                      alt={upNextArticle.imageAlt || upNextArticle.title}
+                      width={480}
+                      height={320}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    />
+                  </div>
+                )}
+                <div className="p-5 sm:p-6 flex flex-col justify-between gap-3">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-brand)] px-2 py-0.5 text-white">
+                          <Sparkles className="w-3 h-3" aria-hidden="true" />
+                          Up Next
+                        </span>
+                        <span className="text-[var(--text-secondary)]">
+                          {upNextArticle.brand} · {upNextArticle.publishedDateFormatted}
+                        </span>
+                      </div>
+                      {sessionReadCount >= 2 && (
+                        <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                          🔥 {sessionReadCount} Originals read
+                        </span>
+                      )}
+                    </div>
+                    <h2
+                      id="up-next-heading"
+                      className="text-lg sm:text-xl font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug"
+                    >
+                      {upNextArticle.title}
+                    </h2>
+                    {upNextArticle.subtitle && (
+                      <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+                        {upNextArticle.subtitle}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                      {upNextArticle.type === "Limited-Time Offer"
+                        ? "Limited-Time Drop"
+                        : `BrandBite Original ${upNextArticle.type}`}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-3.5 py-2 text-xs font-extrabold text-white group-hover:bg-[var(--accent-brand-hover)] transition-colors shadow-2xs shrink-0">
+                      Read Next
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          )}
 
-      {relatedArticles.length > 0 && (
+          {/* Chronological Previous / Next Strip */}
+          {(newerArticle || olderArticle) && (
+            <nav
+              aria-label="Previous and next Original articles"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+            >
+              {newerArticle ? (
+                <Link
+                  href={`/reviews/${newerArticle.slug}`}
+                  className="group flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-brand)] transition-colors"
+                >
+                  {newerArticle.image && (
+                    <img
+                      src={newerArticle.image}
+                      alt={newerArticle.imageAlt || newerArticle.title}
+                      width={112}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-14 h-12 rounded-lg object-cover shrink-0 border border-[var(--border-subtle)]"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] transition-colors">
+                      <ArrowLeft className="w-3 h-3" aria-hidden="true" />
+                      Newer Original
+                    </span>
+                    <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug">
+                      {newerArticle.title}
+                    </p>
+                  </div>
+                </Link>
+              ) : (
+                <Link
+                  href="/reviews"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-3.5 hover:border-[var(--accent-brand)] transition-colors"
+                >
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                      You’re on the Latest Original
+                    </span>
+                    <p className="mt-0.5 text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+                      Browse all {articlePosition?.total || ""} BrandBite Originals
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
+                </Link>
+              )}
+
+              {olderArticle ? (
+                <Link
+                  href={`/reviews/${olderArticle.slug}`}
+                  className="group flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-brand)] transition-colors sm:text-right sm:flex-row-reverse"
+                >
+                  {olderArticle.image && (
+                    <img
+                      src={olderArticle.image}
+                      alt={olderArticle.imageAlt || olderArticle.title}
+                      width={112}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-14 h-12 rounded-lg object-cover shrink-0 border border-[var(--border-subtle)]"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] transition-colors">
+                      Older Original
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    </span>
+                    <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug">
+                      {olderArticle.title}
+                    </p>
+                  </div>
+                </Link>
+              ) : (
+                <Link
+                  href="/#feed"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-3.5 hover:border-[var(--accent-brand)] transition-colors"
+                >
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                      Want Even More Drops?
+                    </span>
+                    <p className="mt-0.5 text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+                      Explore the Live Fast-Food &amp; Snack Feed
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
+                </Link>
+              )}
+            </nav>
+          )}
+        </section>
+      )}
+
+      {keepReadingCards.length > 0 && (
         <section aria-labelledby="keep-reading-heading" className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
             <h2
@@ -794,71 +1167,89 @@ export function ReviewArticleView({
               />
               <span>Keep Reading — More BrandBite Originals</span>
             </h2>
-            <Link
-              href="/reviews"
-              className="text-xs font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
-            >
-              All Originals
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-3 text-xs font-bold">
+              <Link
+                href="/reviews"
+                className="text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
+              >
+                All {articlePosition?.total || ""} Originals
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/#feed"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-1"
+              >
+                Live Feed
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {relatedArticles.map((rel) => (
-              <Link
-                key={rel.slug}
-                href={`/reviews/${rel.slug}`}
-                className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition-all flex flex-col"
-              >
-                {rel.image && (
-                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-muted-card)]">
-                    <img
-                      src={rel.image}
-                      alt={rel.imageAlt || rel.title}
-                      width={480}
-                      height={300}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                    />
-                  </div>
-                )}
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-                      {rel.verdict && typeof rel.rating === "number" ? (
-                        <span
-                          className={`px-1.5 py-0.5 rounded font-extrabold ${verdictBadgeClasses(
-                            rel.verdict
-                          )}`}
-                        >
-                          {rel.rating.toFixed(1)}/10 • {rel.verdict}
-                        </span>
-                      ) : (
-                        <span className="px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
-                          {rel.type === "Limited-Time Offer" ? "Limited Time" : rel.type}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {keepReadingCards.map((rel) => {
+              const alreadyRead = readSlugs.has(rel.slug);
+              return (
+                <Link
+                  key={rel.slug}
+                  href={`/reviews/${rel.slug}`}
+                  className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition-all flex flex-col"
+                >
+                  {rel.image && (
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-muted-card)]">
+                      <img
+                        src={rel.image}
+                        alt={rel.imageAlt || rel.title}
+                        width={480}
+                        height={300}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                      />
+                      {alreadyRead && (
+                        <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                          <Check className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+                          Read
                         </span>
                       )}
-                      <span className="text-[var(--text-secondary)] font-medium">
-                        {rel.publishedDateFormatted}
+                    </div>
+                  )}
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+                        {rel.verdict && typeof rel.rating === "number" ? (
+                          <span
+                            className={`px-1.5 py-0.5 rounded font-extrabold ${verdictBadgeClasses(
+                              rel.verdict
+                            )}`}
+                          >
+                            {rel.rating.toFixed(1)}/10 • {rel.verdict}
+                          </span>
+                        ) : (
+                          <span className="px-1.5 py-0.5 rounded font-extrabold uppercase tracking-wider bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
+                            {rel.type === "Limited-Time Offer" ? "Limited Time" : rel.type}
+                          </span>
+                        )}
+                        <span className="text-[var(--text-secondary)] font-medium">
+                          {rel.publishedDateFormatted}
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-3">
+                        {rel.title}
+                      </h3>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
+                      <span className="font-bold text-[var(--text-secondary)] truncate">
+                        {rel.brand}
+                      </span>
+                      <span className="font-bold text-[var(--accent-brand)] inline-flex items-center gap-0.5 shrink-0">
+                        {alreadyRead ? "Read Again" : "Read"}
+                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
                       </span>
                     </div>
-                    <h3 className="text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-3">
-                      {rel.title}
-                    </h3>
                   </div>
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)] text-xs">
-                    <span className="font-bold text-[var(--text-secondary)] truncate">
-                      {rel.brand}
-                    </span>
-                    <span className="font-bold text-[var(--accent-brand)] inline-flex items-center gap-0.5 shrink-0">
-                      Read
-                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
@@ -870,6 +1261,53 @@ export function ReviewArticleView({
         heading="Vote in This Week’s BrandBite Polls"
         subtitle="Weigh in on the latest drops and matchups — live results, no sign-in needed."
       />
+
+      {/* Gentle Floating "Up Next" Pill (appears mid-read, auto-hides once Up Next card enters view) */}
+      {upNextArticle && showFloatingNext && !floatingDismissed && (
+        <div
+          role="region"
+          aria-label="Up Next article suggestion"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-1.5rem)] max-w-xl"
+        >
+          <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2 pl-2.5 shadow-lg">
+            <Link
+              href={`/reviews/${upNextArticle.slug}`}
+              className="group flex items-center gap-2.5 min-w-0 flex-1"
+            >
+              {upNextArticle.image && (
+                <img
+                  src={upNextArticle.image}
+                  alt={upNextArticle.imageAlt || upNextArticle.title}
+                  width={96}
+                  height={64}
+                  decoding="async"
+                  className="w-12 h-10 rounded-lg object-cover shrink-0 border border-[var(--border-subtle)]"
+                />
+              )}
+              <div className="min-w-0 flex-1">
+                <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                  Up Next · {upNextArticle.brand}
+                </span>
+                <span className="block text-xs sm:text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
+                  {upNextArticle.title}
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-xl bg-[var(--accent-brand)] px-3 py-1.5 text-xs font-extrabold text-white group-hover:bg-[var(--accent-brand-hover)] transition-colors shrink-0">
+                Read
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setFloatingDismissed(true)}
+              aria-label="Dismiss Up Next bar"
+              className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
