@@ -1143,7 +1143,7 @@ async function handleMePreferencesRequest(request, env) {
       const [followedBrands, prefRow] = await Promise.all([
         fetchFollowedBrandsForUser(env, user.pseudoId),
         env.DB.prepare(
-          `SELECT last_alerts_seen_at, hub_layout_json FROM user_preferences WHERE pseudo_id = ?`
+          `SELECT last_alerts_seen_at, hub_layout_json, dietary_prefs_json FROM user_preferences WHERE pseudo_id = ?`
         )
           .bind(user.pseudoId)
           .first(),
@@ -1157,6 +1157,17 @@ async function handleMePreferencesRequest(request, env) {
           hubLayout = null;
         }
       }
+      let dietaryPrefs = [];
+      if (prefRow?.dietary_prefs_json) {
+        try {
+          const parsed = JSON.parse(prefRow.dietary_prefs_json);
+          if (Array.isArray(parsed)) {
+            dietaryPrefs = parsed.filter((x) => VALID_DIETARY_PREFS.has(String(x)));
+          }
+        } catch {
+          dietaryPrefs = [];
+        }
+      }
       return jsonResponse(
         request,
         {
@@ -1164,6 +1175,7 @@ async function handleMePreferencesRequest(request, env) {
           followedBrands,
           lastAlertsSeenAt: prefRow?.last_alerts_seen_at || null,
           hubLayout,
+          dietaryPrefs,
           maxFollowedBrands: MAX_FOLLOWED_BRANDS,
         },
         200,
@@ -1664,6 +1676,92 @@ async function handleMeHubLayoutRequest(request, env) {
     });
   } catch {
     return jsonResponse(request, { ok: false, error: "Failed to save layout." }, 500);
+  }
+}
+
+const VALID_DIETARY_PREFS = new Set([
+  "oat-milk",
+  "almond-milk",
+  "coconut-milk",
+  "soy-milk",
+  "dairy-free",
+  "vegan",
+  "gluten-free",
+]);
+
+async function handleMeDietaryRequest(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  const user = await authenticateBearerUser(request, env);
+  if (!user) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized." }, 401);
+  }
+
+  if (request.method === "GET") {
+    try {
+      const row = await env.DB.prepare(
+        `SELECT dietary_prefs_json FROM user_preferences WHERE pseudo_id = ?`
+      )
+        .bind(user.pseudoId)
+        .first();
+      let dietaryPrefs = [];
+      if (row?.dietary_prefs_json) {
+        try {
+          const parsed = JSON.parse(row.dietary_prefs_json);
+          if (Array.isArray(parsed)) {
+            dietaryPrefs = parsed.filter((x) => VALID_DIETARY_PREFS.has(String(x)));
+          }
+        } catch {
+          dietaryPrefs = [];
+        }
+      }
+      return jsonResponse(request, { ok: true, dietaryPrefs }, 200, {
+        "Cache-Control": "no-store",
+      });
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Failed to load dietary preferences." }, 500);
+    }
+  }
+
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const incoming = Array.isArray(body?.dietaryPrefs) ? body.dietaryPrefs : [];
+  const clean = Array.from(
+    new Set(
+      incoming
+        .map((x) => String(x || "").trim().toLowerCase())
+        .filter((x) => VALID_DIETARY_PREFS.has(x))
+    )
+  ).slice(0, 10);
+  const nowIso = new Date().toISOString();
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO user_preferences (pseudo_id, last_alerts_seen_at, updated_at, dietary_prefs_json)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(pseudo_id) DO UPDATE SET
+         dietary_prefs_json = excluded.dietary_prefs_json,
+         updated_at = excluded.updated_at`
+    )
+      .bind(user.pseudoId, nowIso, nowIso, JSON.stringify(clean))
+      .run();
+
+    return jsonResponse(request, { ok: true, dietaryPrefs: clean }, 200, {
+      "Cache-Control": "no-store",
+    });
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Failed to save dietary preferences." }, 500);
   }
 }
 
@@ -4531,6 +4629,10 @@ export default {
 
     if (url.pathname === "/me/hub-layout") {
       return handleMeHubLayoutRequest(request, env);
+    }
+
+    if (url.pathname === "/me/dietary") {
+      return handleMeDietaryRequest(request, env);
     }
 
     if (url.pathname === "/alerts/subscribe") {

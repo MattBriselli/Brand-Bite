@@ -47,6 +47,12 @@ import { recordCardView } from "@/lib/trending";
 import { useCardSwipe } from "@/lib/useCardSwipe";
 import { recordPromoCodeCopy } from "@/lib/telemetry";
 import { matchesFollowedBrand, usePersonalization } from "@/lib/personalization";
+import {
+  detectDietaryHeadsUp,
+  getTextDietaryTags,
+  useDietaryPreferences,
+} from "@/lib/dietary-preferences";
+import { DietaryMatchBadges } from "@/components/DietaryFilterBar";
 
 const READ_ORIGINALS_KEY = "brandbite:read-originals-v1";
 
@@ -310,7 +316,24 @@ export function ReviewArticleView({
   }, [article.slug]);
 
   const { followedBrands } = usePersonalization();
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
+
+  const articleFullText = useMemo(
+    () => `${article.title} ${article.subtitle} ${article.tags.join(" ")} ${article.body.join(" ")}`,
+    [article]
+  );
+  const articleDietaryTags = useMemo(
+    () => getTextDietaryTags(articleFullText),
+    [articleFullText]
+  );
+  const dietaryHeadsUp = useMemo(
+    () =>
+      dietaryHydrated && dietaryPrefs.length > 0
+        ? detectDietaryHeadsUp(articleFullText, dietaryPrefs)
+        : null,
+    [articleFullText, dietaryHydrated, dietaryPrefs]
+  );
 
   const isFollowedCandidate = useCallback(
     (item: RelatedArticleCard | null | undefined) => {
@@ -888,6 +911,14 @@ export function ReviewArticleView({
                 <span className="text-[var(--text-secondary)] font-medium">
                   • {article.publishedDateFormatted} • By {article.author}
                 </span>
+                {dietaryHydrated && (
+                  <DietaryMatchBadges
+                    tags={articleDietaryTags}
+                    userPrefs={dietaryPrefs}
+                    onlyWhenUserMatches={dietaryPrefs.length > 0}
+                    maxBadges={3}
+                  />
+                )}
               </div>
 
               <button
@@ -927,6 +958,11 @@ export function ReviewArticleView({
               <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
                 {article.subtitle}
               </p>
+            )}
+            {dietaryHeadsUp && (
+              <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-800 dark:text-amber-200">
+                {dietaryHeadsUp}
+              </div>
             )}
           </header>
 

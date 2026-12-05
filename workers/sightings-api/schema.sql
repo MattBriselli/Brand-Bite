@@ -214,7 +214,8 @@ CREATE TABLE IF NOT EXISTS user_preferences (
   pseudo_id TEXT PRIMARY KEY,
   last_alerts_seen_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
-  hub_layout_json TEXT
+  hub_layout_json TEXT,
+  dietary_prefs_json TEXT
 );
 
 -- Cloudflare D1 Schema for Ephemeral 6-Digit Email Login Codes (Zero raw email stored!)

@@ -31,8 +31,17 @@ import {
   type CommunityRatingAggregate,
 } from "@/lib/taste-profile";
 import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
+import {
+  DietaryMatchBadges,
+  DietaryPreferencesPicker,
+} from "@/components/DietaryFilterBar";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { recordOutboundClick } from "@/lib/telemetry";
+import {
+  getCatalogItemDietaryTags,
+  getMatchingUserDietaryPrefs,
+  useDietaryPreferences,
+} from "@/lib/dietary-preferences";
 
 const CATALOG_SORT_STORAGE_KEY = "brandbite:catalog-sort";
 
@@ -41,6 +50,8 @@ type CatalogFilter =
   | "new"
   | "permanent"
   | "dairy-free"
+  | "vegan"
+  | "gluten-free"
   | "watchlist"
   | "untried"
   | "rated"
@@ -84,6 +95,8 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   const { ratings, ratingsList } = useRatings();
   const { signals: tasteSignals } = useTasteSignals();
   const { watchlist, watchlistList } = useWatchlist();
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
+  const [onlyMyDietary, setOnlyMyDietary] = useState(false);
   const [community, setCommunity] = useState<Record<string, CommunityRatingAggregate>>({});
   const [filter, setFilter] = useState<CatalogFilter>("all");
   const [sortBy, setSortBy] = useState<CatalogSort>("trending");
@@ -203,19 +216,35 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     [catalog.items]
   );
   const hasDairyFree = useMemo(
-    () => catalog.items.some((i) => Boolean(i.dairyFree || i.oatMilk)),
+    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("dairy-free")),
+    [catalog.items]
+  );
+  const hasVegan = useMemo(
+    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("vegan")),
+    [catalog.items]
+  );
+  const hasGlutenFree = useMemo(
+    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("gluten-free")),
     [catalog.items]
   );
   const hasOatMilk = useMemo(
-    () => catalog.items.some((i) => Boolean(i.oatMilk)),
+    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("oat-milk")),
     [catalog.items]
   );
+  const myDietaryMatchCount = useMemo(() => {
+    if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
+    return catalog.items.filter(
+      (i) =>
+        getMatchingUserDietaryPrefs(getCatalogItemDietaryTags(i), dietaryPrefs)
+          .length > 0
+    ).length;
+  }, [catalog.items, dietaryHydrated, dietaryPrefs]);
   const archivedCount = useMemo(
     () => catalog.items.filter((i) => i.status === "archived").length,
     [catalog.items]
   );
 
-  // Score every item against the reader's flavor-tag affinity + ratings + community score
+  // Score every item against the reader's flavor-tag affinity + dietary preferences + ratings + community score
   const tasteScoreFor = (item: BrandCatalogItem): number => {
     let score = 0;
     for (const tag of item.tags) {
@@ -223,7 +252,13 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       if (aff > 0) score += Math.min(12, aff * 1.5);
       else if (aff < 0) score += aff * 1.5;
     }
-    if (item.oatMilk && (tasteSignals.tagAffinity["dairy-free"] || 0) > 0) {
+    const itemDietaryTags = getCatalogItemDietaryTags(item);
+    if (dietaryPrefs.length > 0) {
+      const matchedPrefs = getMatchingUserDietaryPrefs(itemDietaryTags, dietaryPrefs);
+      if (matchedPrefs.length > 0) {
+        score += 12 + matchedPrefs.length * 4;
+      }
+    } else if (item.oatMilk && (tasteSignals.tagAffinity["dairy-free"] || 0) > 0) {
       score += 10;
     }
     const agg = community[makeRatingKey(catalog.catalogId, item.slug)];
@@ -238,7 +273,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
 
   // Smart "Try Next" pick for anyone with >= 1 rating or browsing signal (never recommends archived drops)
   const nextToTry = useMemo(() => {
-    if (!hasPersonalSignals) return null;
+    if (!hasPersonalSignals && dietaryPrefs.length === 0) return null;
     const untried = catalog.items.filter(
       (item) =>
         item.status !== "archived" &&
@@ -248,7 +283,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     const ranked = [...untried].sort((a, b) => tasteScoreFor(b) - tasteScoreFor(a));
     return ranked[0] || null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasPersonalSignals, catalog.items, catalog.catalogId, ratings, tasteSignals, community]);
+  }, [hasPersonalSignals, catalog.items, catalog.catalogId, ratings, tasteSignals, community, dietaryPrefs]);
 
   const visibleItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -257,6 +292,13 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       const isRated = Boolean(ratings[key]);
       const isWatched = Boolean(watchlist[key]);
       const isArchived = item.status === "archived";
+      const itemDietaryTags = getCatalogItemDietaryTags(item);
+
+      if (onlyMyDietary && dietaryPrefs.length > 0) {
+        if (getMatchingUserDietaryPrefs(itemDietaryTags, dietaryPrefs).length === 0) {
+          return false;
+        }
+      }
 
       if (filter === "archived") {
         if (!isArchived) return false;
@@ -267,7 +309,11 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
         return false;
       } else if (filter === "permanent" && item.status !== "permanent") {
         return false;
-      } else if (filter === "dairy-free" && !item.dairyFree && !item.oatMilk) {
+      } else if (filter === "dairy-free" && !itemDietaryTags.includes("dairy-free")) {
+        return false;
+      } else if (filter === "vegan" && !itemDietaryTags.includes("vegan")) {
+        return false;
+      } else if (filter === "gluten-free" && !itemDietaryTags.includes("gluten-free")) {
         return false;
       } else if (filter === "watchlist" && !isWatched) {
         return false;
@@ -278,7 +324,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       }
 
       if (q) {
-        const hay = `${item.name} ${item.summary} ${item.group} ${item.windowLabel || ""}`.toLowerCase();
+        const hay = `${item.name} ${item.summary} ${item.group} ${item.windowLabel || ""} ${itemDietaryTags.join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -314,7 +360,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       return 0;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [catalog.items, catalog.catalogId, filter, query, sortBy, ratings, watchlist, tasteSignals, community]);
+  }, [catalog.items, catalog.catalogId, filter, query, sortBy, ratings, watchlist, tasteSignals, community, onlyMyDietary, dietaryPrefs]);
 
   const handleRate = async (item: BrandCatalogItem, stars: number) => {
     const existing = ratings[makeRatingKey(catalog.catalogId, item.slug)];
@@ -526,8 +572,18 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
               { id: "permanent", label: "Classics", show: true },
               {
                 id: "dairy-free",
-                label: hasOatMilk ? "Oat Milk" : "Dairy-Free",
+                label: hasOatMilk ? "Oat Milk / Dairy-Free" : "Dairy-Free",
                 show: hasDairyFree,
+              },
+              {
+                id: "vegan",
+                label: "Vegan",
+                show: hasVegan,
+              },
+              {
+                id: "gluten-free",
+                label: "Gluten-Free",
+                show: hasGlutenFree,
               },
               {
                 id: "watchlist",
@@ -570,6 +626,12 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                 </button>
               );
             })}
+          <DietaryPreferencesPicker
+            variant="inline"
+            filterActive={onlyMyDietary}
+            onFilterActiveChange={setOnlyMyDietary}
+            matchCount={myDietaryMatchCount}
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -748,15 +810,10 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                             {badge.label}
                           </span>
                         )}
-                        {item.oatMilk ? (
-                          <span className="rounded-md bg-emerald-500/12 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                            Oat Milk
-                          </span>
-                        ) : item.dairyFree ? (
-                          <span className="rounded-md bg-emerald-500/12 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                            Dairy-Free
-                          </span>
-                        ) : null}
+                        <DietaryMatchBadges
+                          tags={getCatalogItemDietaryTags(item)}
+                          userPrefs={dietaryPrefs}
+                        />
                         <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate">
                           {item.windowLabel || item.group}
                         </span>

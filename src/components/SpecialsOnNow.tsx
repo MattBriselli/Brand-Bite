@@ -26,7 +26,16 @@ import { CopyableTitle } from "@/components/CopyableTitle";
 import { FlavorStarRater } from "@/components/FlavorStarRater";
 import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { showCopyToast } from "@/components/CopyToastHost";
+import {
+  DietaryMatchBadges,
+  DietaryPreferencesPicker,
+} from "@/components/DietaryFilterBar";
 import { usePersonalization } from "@/lib/personalization";
+import {
+  getMatchingUserDietaryPrefs,
+  getTextDietaryTags,
+  useDietaryPreferences,
+} from "@/lib/dietary-preferences";
 import {
   fetchCommunityRatings,
   makeFlavorKey,
@@ -93,6 +102,8 @@ export function SpecialsOnNow({
   latestByBrand,
   lastSyncedAt,
 }: SpecialsOnNowProps) {
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
+  const [onlyMyDietary, setOnlyMyDietary] = useState(false);
   const [cadenceFilter, setCadenceFilter] = useState<"All" | RotationCadence>("All");
   const [sortBy, setSortBy] = useState<"for-you" | "trending" | "expiring">("trending");
   const [hasCustomSort, setHasCustomSort] = useState(false);
@@ -233,6 +244,17 @@ export function SpecialsOnNow({
     };
   }, [activeSpecials]);
 
+  const getSpecialDietaryTags = (s: WeeklySpecial) =>
+    getTextDietaryTags(`${s.headline} ${s.summary} ${(s.flavors || []).join(" ")}`);
+
+  const dietarySpecialMatchCount = useMemo(() => {
+    if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
+    return activeSpecials.filter(
+      (s) => getMatchingUserDietaryPrefs(getSpecialDietaryTags(s), dietaryPrefs).length > 0
+    ).length;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeSpecials, dietaryHydrated, dietaryPrefs]);
+
   const visibleSpecials = useMemo(() => {
     const reactionScore = (s: WeeklySpecial) => {
       const c = counts[s.id];
@@ -258,10 +280,18 @@ export function SpecialsOnNow({
       if (Math.abs(diff) > 0.01) return diff;
       return 0;
     });
-    const base = compact ? ordered.slice(0, 4) : ordered;
-    if (compact || cadenceFilter === "All") return base;
-    return base.filter((s) => s.cadence === cadenceFilter);
-  }, [compact, cadenceFilter, activeSpecials, followedSet, sortBy, counts]);
+    let base = compact ? ordered.slice(0, 4) : ordered;
+    if (!compact && cadenceFilter !== "All") {
+      base = base.filter((s) => s.cadence === cadenceFilter);
+    }
+    if (!compact && onlyMyDietary && dietaryPrefs.length > 0) {
+      base = base.filter(
+        (s) => getMatchingUserDietaryPrefs(getSpecialDietaryTags(s), dietaryPrefs).length > 0
+      );
+    }
+    return base;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compact, cadenceFilter, onlyMyDietary, dietaryPrefs, activeSpecials, followedSet, sortBy, counts]);
 
   latestVisibleSpecialsRef.current = visibleSpecials;
 
@@ -652,6 +682,13 @@ export function SpecialsOnNow({
                 );
               })}
             </div>
+
+            <DietaryPreferencesPicker
+              variant="inline"
+              filterActive={onlyMyDietary}
+              onFilterActiveChange={setOnlyMyDietary}
+              matchCount={dietarySpecialMatchCount}
+            />
           </div>
         )}
       </div>
@@ -758,6 +795,14 @@ export function SpecialsOnNow({
                       <span className="rounded-md bg-[var(--accent-brand)]/12 px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--accent-brand)] whitespace-nowrap">
                         ★ Following
                       </span>
+                    )}
+                    {dietaryHydrated && dietaryPrefs.length > 0 && (
+                      <DietaryMatchBadges
+                        tags={getSpecialDietaryTags(special)}
+                        userPrefs={dietaryPrefs}
+                        onlyWhenUserMatches
+                        maxBadges={2}
+                      />
                     )}
                   </Link>
                   <span className="text-[var(--text-secondary)] leading-tight">{special.windowLabel}</span>

@@ -6,11 +6,18 @@ import { ArrowRight, Bell, Leaf, ListChecks, Sparkles, Star } from "lucide-react
 import { BRAND_CATALOGS, type BrandCatalog } from "@/data/brand-catalogs";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
+import { DietaryPreferencesPicker } from "@/components/DietaryFilterBar";
 import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
+import {
+  DIETARY_OPTION_MAP,
+  getCatalogItemDietaryTags,
+  getMatchingUserDietaryPrefs,
+  useDietaryPreferences,
+} from "@/lib/dietary-preferences";
 
-type TrackerCategory = "all" | "bakery" | "ice-cream" | "grocery" | "oat-milk";
+type TrackerCategory = "all" | "bakery" | "ice-cream" | "grocery" | "dairy-free";
 
-const CATEGORY_MAP: Record<string, Exclude<TrackerCategory, "all" | "oat-milk">> = {
+const CATEGORY_MAP: Record<string, Exclude<TrackerCategory, "all" | "dairy-free">> = {
   crumbl: "bakery",
   "levain-bakery": "bakery",
   "popup-bagels": "bakery",
@@ -39,7 +46,9 @@ const DISPLAY_ORDER = [
 export function MenuTrackersHub() {
   const { ratings, ratingsList } = useRatings();
   const { watchlist, watchlistList } = useWatchlist();
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
   const [category, setCategory] = useState<TrackerCategory>("all");
+  const [onlyMyDietary, setOnlyMyDietary] = useState(false);
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const allCatalogs = useMemo(() => {
@@ -62,13 +71,34 @@ export function MenuTrackersHub() {
     [allCatalogs]
   );
 
+  const dietaryMatchCatalogCount = useMemo(() => {
+    if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
+    return allCatalogs.filter((c) =>
+      c.items.some(
+        (item) =>
+          getMatchingUserDietaryPrefs(getCatalogItemDietaryTags(item), dietaryPrefs)
+            .length > 0
+      )
+    ).length;
+  }, [allCatalogs, dietaryHydrated, dietaryPrefs]);
+
   const visibleCatalogs = useMemo(() => {
-    if (category === "all") return allCatalogs;
-    if (category === "oat-milk") {
-      return allCatalogs.filter((c) => c.items.some((i) => i.oatMilk || i.dairyFree));
-    }
-    return allCatalogs.filter((c) => CATEGORY_MAP[c.brandSlug] === category);
-  }, [allCatalogs, category]);
+    return allCatalogs.filter((c) => {
+      if (onlyMyDietary && dietaryPrefs.length > 0) {
+        const hasMatch = c.items.some(
+          (item) =>
+            getMatchingUserDietaryPrefs(getCatalogItemDietaryTags(item), dietaryPrefs)
+              .length > 0
+        );
+        if (!hasMatch) return false;
+      }
+      if (category === "all") return true;
+      if (category === "dairy-free") {
+        return c.items.some((i) => getCatalogItemDietaryTags(i).length > 0);
+      }
+      return CATEGORY_MAP[c.brandSlug] === category;
+    });
+  }, [allCatalogs, category, onlyMyDietary, dietaryPrefs]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
@@ -84,7 +114,7 @@ export function MenuTrackersHub() {
               Track, Rate &amp; Watch Your Favorite Menus
             </h1>
             <p className="text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-              Pick a brand to rate what you&apos;ve tried 1–5★, filter oat-milk &amp; dairy-free picks, and tap{" "}
+              Pick a brand to rate what you&apos;ve tried 1–5★, filter by your dietary &amp; alt-milk preferences, and tap{" "}
               <strong className="text-[var(--text-primary)]">Notify Me</strong> on upcoming or vault flavors so you never miss a drop.
             </p>
           </div>
@@ -102,11 +132,11 @@ export function MenuTrackersHub() {
           </Link>
         </div>
 
-        {/* Minimal Category Filter Bar */}
+        {/* Category + Personalized Dietary Filter Bar */}
         <div
           className="flex flex-wrap items-center gap-1.5 pt-1"
           role="group"
-          aria-label="Filter menu trackers by category"
+          aria-label="Filter menu trackers by category or dietary preference"
         >
           {(
             [
@@ -114,7 +144,7 @@ export function MenuTrackersHub() {
               { id: "bakery", label: "Cookies & Bagels" },
               { id: "ice-cream", label: "Ice Cream" },
               { id: "grocery", label: "Grocery & Warehouse" },
-              { id: "oat-milk", label: "Oat Milk & Dairy-Free" },
+              { id: "dairy-free", label: "Dietary-Friendly" },
             ] as const
           ).map((pill) => {
             const active = category === pill.id;
@@ -134,6 +164,12 @@ export function MenuTrackersHub() {
               </button>
             );
           })}
+          <DietaryPreferencesPicker
+            variant="inline"
+            filterActive={onlyMyDietary}
+            onFilterActiveChange={setOnlyMyDietary}
+            matchCount={dietaryMatchCatalogCount}
+          />
           <span className="ml-auto text-xs font-semibold text-[var(--text-secondary)] hidden sm:inline">
             {totalItems} verified menu items tracked live
           </span>
@@ -153,8 +189,22 @@ export function MenuTrackersHub() {
           const pct = Math.round((ratedCount / cat.items.length) * 100);
           const onNowItems = cat.items.filter((i) => i.status === "new-drop");
           const upcomingItems = cat.items.filter((i) => i.status === "upcoming");
-          const oatCount = cat.items.filter((i) => i.oatMilk).length;
+          const userDietaryMatches =
+            dietaryHydrated && dietaryPrefs.length > 0
+              ? cat.items.filter(
+                  (i) =>
+                    getMatchingUserDietaryPrefs(
+                      getCatalogItemDietaryTags(i),
+                      dietaryPrefs
+                    ).length > 0
+                ).length
+              : 0;
+          const userDietaryLabel =
+            dietaryPrefs.length === 1
+              ? DIETARY_OPTION_MAP[dietaryPrefs[0]].shortLabel
+              : "Dietary";
           const dfCount = cat.items.filter((i) => i.dairyFree || i.oatMilk).length;
+          const gfCount = cat.items.filter((i) => i.glutenFree).length;
           const showPhoto = Boolean(cat.heroImage && !brokenImages[cat.brandSlug]);
 
           return (
@@ -244,17 +294,26 @@ export function MenuTrackersHub() {
                         {upcomingItems.length} Upcoming
                       </span>
                     )}
-                    {oatCount > 0 ? (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5">
+                    {userDietaryMatches > 0 ? (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-700 text-white px-2 py-0.5">
                         <Leaf className="w-3 h-3" aria-hidden="true" />
-                        {oatCount} Oat Milk
+                        {userDietaryMatches} {userDietaryLabel}
                       </span>
-                    ) : dfCount > 0 ? (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5">
-                        <Leaf className="w-3 h-3" aria-hidden="true" />
-                        {dfCount} Dairy-Free
-                      </span>
-                    ) : null}
+                    ) : (
+                      <>
+                        {dfCount > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5">
+                            <Leaf className="w-3 h-3" aria-hidden="true" />
+                            {dfCount} Dairy-Free
+                          </span>
+                        )}
+                        {gfCount > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5">
+                            {gfCount} GF
+                          </span>
+                        )}
+                      </>
+                    )}
                     {watchedCount > 0 && (
                       <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-brand)]/10 text-[var(--accent-brand)] px-2 py-0.5">
                         <Bell className="w-3 h-3 fill-current" aria-hidden="true" />

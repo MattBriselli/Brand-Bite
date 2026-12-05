@@ -21,6 +21,7 @@ import { ARTICLES, BRANDS } from "@/data/articles";
 import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
+import { DietaryPreferencesPicker } from "@/components/DietaryFilterBar";
 import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -491,6 +492,8 @@ export function MyBrandBiteDrawer({
             )
           ) : tab === "brands" ? (
             <div className="space-y-4">
+              <DietaryPreferencesPicker variant="drawer" />
+
               {followedBrandObjs.length > 0 ? (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--text-secondary)]">

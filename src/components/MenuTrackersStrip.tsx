@@ -7,6 +7,12 @@ import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
+import {
+  DIETARY_OPTION_MAP,
+  getCatalogItemDietaryTags,
+  getMatchingUserDietaryPrefs,
+  useDietaryPreferences,
+} from "@/lib/dietary-preferences";
 
 const FEATURED_TRACKER_SLUGS = [
   "crumbl",
@@ -23,6 +29,7 @@ interface MenuTrackersStripProps {
 export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps) {
   const { ratings, ratingsList } = useRatings();
   const { watchlistList } = useWatchlist();
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const totalTrackers = Object.keys(BRAND_CATALOGS).length;
@@ -202,12 +209,42 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
                     <span className="text-[var(--text-secondary)] tabular-nums shrink-0">
                       {cat.items.length} items
                     </span>
-                    {cat.items.filter((i) => i.oatMilk).length >= 2 && (
-                      <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 truncate">
-                        <Leaf className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        Oat Milk
-                      </span>
-                    )}
+                    {(() => {
+                      if (dietaryHydrated && dietaryPrefs.length > 0) {
+                        const matchCnt = cat.items.filter(
+                          (i) =>
+                            getMatchingUserDietaryPrefs(
+                              getCatalogItemDietaryTags(i),
+                              dietaryPrefs
+                            ).length > 0
+                        ).length;
+                        if (matchCnt > 0) {
+                          const label =
+                            dietaryPrefs.length === 1
+                              ? DIETARY_OPTION_MAP[dietaryPrefs[0]].shortLabel
+                              : "Dietary";
+                          return (
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-700 text-white px-1.5 py-0.5 truncate">
+                              <Leaf className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+                              {matchCnt} {label}
+                            </span>
+                          );
+                        }
+                        return null;
+                      }
+                      const dfCnt = cat.items.filter(
+                        (i) => i.dairyFree || i.oatMilk
+                      ).length;
+                      if (dfCnt >= 2) {
+                        return (
+                          <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400 truncate">
+                            <Leaf className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            {dfCnt} Dairy-Free
+                          </span>
+                        );
+                      }
+                      return null;
+                    })()}
                   </div>
                   <span className="text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform shrink-0">
                     Track →

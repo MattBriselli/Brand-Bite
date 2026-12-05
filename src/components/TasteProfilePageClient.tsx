@@ -16,6 +16,7 @@ import {
 import { BRANDS } from "@/data/articles";
 import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { BrandLogo } from "@/components/BrandLogo";
+import { DietaryPreferencesPicker } from "@/components/DietaryFilterBar";
 import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { SearchParamsSync } from "@/components/SearchParamsSync";
@@ -365,6 +366,10 @@ export function TasteProfilePageClient() {
                 )}
               </div>
             </div>
+
+            {isViewingSelf && (
+              <DietaryPreferencesPicker variant="drawer" />
+            )}
 
             {/* Taste Twin Match Banner when comparing against another taster */}
             {!isViewingSelf && publicProfile && (

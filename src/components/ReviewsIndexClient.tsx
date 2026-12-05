@@ -24,6 +24,15 @@ import {
 } from "@/lib/google-auth";
 import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
 import { matchesFollowedBrand, usePersonalization } from "@/lib/personalization";
+import {
+  getMatchingUserDietaryPrefs,
+  getTextDietaryTags,
+  useDietaryPreferences,
+} from "@/lib/dietary-preferences";
+import {
+  DietaryMatchBadges,
+  DietaryPreferencesPicker,
+} from "@/components/DietaryFilterBar";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { showCopyToast } from "@/components/CopyToastHost";
 
@@ -40,8 +49,10 @@ function shortArticleTypeLabel(type: Article["type"]): string {
 
 export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState(false);
+  const [onlyMyDietary, setOnlyMyDietary] = useState(false);
   const [tierFilter, setTierFilter] = useState<"all" | Exclude<ContentTierId, "wire">>("all");
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
@@ -229,6 +240,12 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
     if (tierFilter !== "all") {
       base = base.filter((a) => getArticleContentTier(a).id === tierFilter);
     }
+    if (onlyMyDietary && dietaryPrefs.length > 0) {
+      base = base.filter((a) => {
+        const text = `${a.title} ${a.subtitle} ${a.tags.join(" ")} ${a.body.join(" ")}`;
+        return getMatchingUserDietaryPrefs(getTextDietaryTags(text), dietaryPrefs).length > 0;
+      });
+    }
     const byDateDesc = (a: Article, b: Article) =>
       (b.publishedTimestamp || b.publishedAt).localeCompare(
         a.publishedTimestamp || a.publishedAt
@@ -260,7 +277,15 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
       if (countDiff !== 0) return countDiff;
       return byDateDesc(a, b);
     });
-  }, [articles, onlyFollowing, followedSet, tierFilter, sortBy, upvoteCounts]);
+  }, [articles, onlyFollowing, followedSet, tierFilter, onlyMyDietary, dietaryPrefs, sortBy, upvoteCounts]);
+
+  const dietaryMatchCount = useMemo(() => {
+    if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
+    return articles.filter((a) => {
+      const text = `${a.title} ${a.subtitle} ${a.tags.join(" ")} ${a.body.join(" ")}`;
+      return getMatchingUserDietaryPrefs(getTextDietaryTags(text), dietaryPrefs).length > 0;
+    }).length;
+  }, [articles, dietaryHydrated, dietaryPrefs]);
 
   return (
     <div className="space-y-6">
@@ -309,6 +334,12 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
               </button>
             );
           })}
+        <DietaryPreferencesPicker
+          variant="inline"
+          filterActive={onlyMyDietary}
+          onFilterActiveChange={setOnlyMyDietary}
+          matchCount={dietaryMatchCount}
+        />
       </div>
 
       {/* Reddit-style sort + Following filter + Card/Compact view toggle + anonymous voter status bar */}
@@ -647,6 +678,16 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
                         <span className="px-2 py-0.5 rounded-md font-extrabold text-[11px] uppercase tracking-wider whitespace-nowrap bg-[var(--bg-subtle)] text-[var(--accent-brand)]">
                           {shortArticleTypeLabel(art.type)}
                         </span>
+                      )}
+                      {dietaryHydrated && dietaryPrefs.length > 0 && (
+                        <DietaryMatchBadges
+                          tags={getTextDietaryTags(
+                            `${art.title} ${art.subtitle} ${art.tags.join(" ")} ${art.body.join(" ")}`
+                          )}
+                          userPrefs={dietaryPrefs}
+                          onlyWhenUserMatches
+                          maxBadges={2}
+                        />
                       )}
                     </div>
                     <time

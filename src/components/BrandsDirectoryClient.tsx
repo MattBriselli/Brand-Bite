@@ -9,8 +9,19 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { FollowBrandButton } from "@/components/FollowBrandButton";
+import {
+  DietaryMatchBadges,
+  DietaryPreferencesPicker,
+} from "@/components/DietaryFilterBar";
 import { SearchParamsSync } from "@/components/SearchParamsSync";
 import { usePersonalization } from "@/lib/personalization";
+import {
+  getCatalogItemDietaryTags,
+  getMatchingUserDietaryPrefs,
+  getTextDietaryTags,
+  useDietaryPreferences,
+  type DietaryFilterId,
+} from "@/lib/dietary-preferences";
 import {
   trackFeedFilterSelect,
   trackFeedSearch,
@@ -86,6 +97,7 @@ interface BrandEntry {
   totalUpdates: number;
   latestTimestamp: number | null;
   latestRecency: { text: string; isToday: boolean } | null;
+  dietaryTags: DietaryFilterId[];
 }
 
 function formatRecencyLabel(
@@ -299,6 +311,21 @@ export function BrandsDirectoryClient({
           if (Number.isFinite(t)) timestamps.push(t);
         }
         const latestTimestamp = timestamps.length > 0 ? Math.max(...timestamps) : null;
+        const catalog = getBrandCatalog(brand.slug);
+        const tagSet = new Set<DietaryFilterId>();
+        if (catalog) {
+          for (const item of catalog.items) {
+            for (const t of getCatalogItemDietaryTags(item)) tagSet.add(t);
+          }
+        }
+        const brandText = [
+          brand.description,
+          brand.signatureItem,
+          ...originals.map((o) => `${o.title} ${o.subtitle} ${o.tags.join(" ")}`),
+          ...wireItems.map((w) => w.title),
+        ].join(" ");
+        for (const t of getTextDietaryTags(brandText)) tagSet.add(t);
+
         return {
           brand,
           wireItems,
@@ -307,19 +334,28 @@ export function BrandsDirectoryClient({
           totalUpdates: totalWireCount + originals.length,
           latestTimestamp,
           latestRecency: formatRecencyLabel(latestTimestamp, nowMs),
+          dietaryTags: Array.from(tagSet),
         };
       });
   }, [nowMs, wireByBrand]);
 
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState(false);
   const [onlyWithCatalog, setOnlyWithCatalog] = useState(false);
+  const [onlyMyDietary, setOnlyMyDietary] = useState(false);
 
   const catalogBrandCount = useMemo(
     () => BRANDS.filter((b) => hasBrandCatalog(b.slug)).length,
     []
   );
+  const dietaryBrandMatchCount = useMemo(() => {
+    if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
+    return brandEntries.filter(
+      (e) => getMatchingUserDietaryPrefs(e.dietaryTags, dietaryPrefs).length > 0
+    ).length;
+  }, [brandEntries, dietaryHydrated, dietaryPrefs]);
 
   useEffect(() => {
     if (!filtersHydrated || !personalizationHydrated) return;
@@ -345,9 +381,14 @@ export function BrandsDirectoryClient({
     const todayCutoff = nowMs - 24 * 60 * 60 * 1000;
     const weekCutoff = nowMs - 7 * 24 * 60 * 60 * 1000;
 
-    const filtered = brandEntries.filter(({ brand, latestTimestamp }) => {
+    const filtered = brandEntries.filter(({ brand, latestTimestamp, dietaryTags }) => {
       if (onlyFollowing && !followedSet.has(brand.slug.toLowerCase())) return false;
       if (onlyWithCatalog && !hasBrandCatalog(brand.slug)) return false;
+      if (onlyMyDietary && dietaryPrefs.length > 0) {
+        if (getMatchingUserDietaryPrefs(dietaryTags, dietaryPrefs).length === 0) {
+          return false;
+        }
+      }
       if (selectedSegment !== "All" && brand.segment !== selectedSegment) return false;
       if (selectedLetter !== "ALL" && brand.letter !== selectedLetter) return false;
       if (recencyFilter === "today") {
@@ -394,6 +435,8 @@ export function BrandsDirectoryClient({
     nowMs,
     onlyFollowing,
     onlyWithCatalog,
+    onlyMyDietary,
+    dietaryPrefs,
     followedSet,
     sortBy,
   ]);
@@ -581,6 +624,14 @@ export function BrandsDirectoryClient({
                 <span className="font-extrabold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 leading-tight">
                   ★ Menu Tracker
                 </span>
+              )}
+              {dietaryHydrated && dietaryPrefs.length > 0 && (
+                <DietaryMatchBadges
+                  tags={entry.dietaryTags}
+                  userPrefs={dietaryPrefs}
+                  onlyWhenUserMatches
+                  maxBadges={2}
+                />
               )}
               {totalUpdates > 0 && (
                 <span className="font-extrabold px-2 py-0.5 rounded-md bg-[#c2410c]/12 text-[var(--accent-brand)] leading-tight">
@@ -1114,6 +1165,13 @@ export function BrandsDirectoryClient({
             />
             <span>Menu Trackers ({catalogBrandCount})</span>
           </button>
+
+          <DietaryPreferencesPicker
+            variant="inline"
+            filterActive={onlyMyDietary}
+            onFilterActiveChange={setOnlyMyDietary}
+            matchCount={dietaryBrandMatchCount}
+          />
 
           <button
             type="button"

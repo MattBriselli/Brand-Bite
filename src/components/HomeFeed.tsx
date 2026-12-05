@@ -96,6 +96,15 @@ import {
   usePersonalization,
 } from "@/lib/personalization";
 import {
+  getMatchingUserDietaryPrefs,
+  getTextDietaryTags,
+  useDietaryPreferences,
+} from "@/lib/dietary-preferences";
+import {
+  DietaryMatchBadges,
+  DietaryPreferencesPicker,
+} from "@/components/DietaryFilterBar";
+import {
   computeTasteProfile,
   fetchCommunityRatings,
   pickRecommendedItems,
@@ -274,6 +283,7 @@ export function HomeFeed({
   };
 
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
+  const { dietaryPrefs, hydrated: dietaryHydrated } = useDietaryPreferences();
   const { signals: tasteSignals } = useTasteSignals();
   const { ratings: userRatings, ratingsList } = useRatings();
   const { watchlistList } = useWatchlist();
@@ -282,6 +292,7 @@ export function HomeFeed({
   const [collaborativeRecs, setCollaborativeRecs] = useState<CollaborativeRec[]>([]);
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState<boolean>(false);
+  const [onlyMyDietary, setOnlyMyDietary] = useState<boolean>(false);
   const [communitySightings, setCommunitySightings] = useState<CommunitySighting[]>([]);
   const [feedMode, setFeedMode] = useState<FeedMode>("unified");
   const [selectedSourceId, setSelectedSourceId] = useState<string>("all");
@@ -1318,6 +1329,24 @@ export function HomeFeed({
     [allUnifiedItems, trendingMetricsMap, brokenImageIds]
   );
 
+  const getFeedItemDietaryTags = (item: UnifiedCardItem) => {
+    const text = [
+      item.title,
+      item.excerpt,
+      ...(item.editorialArticle?.tags || item.wireItem?.tags || []),
+      ...(item.editorialArticle?.body || []),
+    ].join(" ");
+    return getTextDietaryTags(text);
+  };
+
+  const dietaryMatchFeedCount = useMemo(() => {
+    if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
+    return allUnifiedItems.filter(
+      (item) => getMatchingUserDietaryPrefs(getFeedItemDietaryTags(item), dietaryPrefs).length > 0
+    ).length;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allUnifiedItems, dietaryHydrated, dietaryPrefs]);
+
   const filteredItems = useMemo(() => {
     const q = deferredSearchQuery.trim().toLowerCase();
     const cutoffMs =
@@ -1334,6 +1363,11 @@ export function HomeFeed({
       }
       if (selectedSourceId !== "all" && item.sourceId !== selectedSourceId) {
         return false;
+      }
+      if (onlyMyDietary && dietaryPrefs.length > 0) {
+        if (getMatchingUserDietaryPrefs(getFeedItemDietaryTags(item), dietaryPrefs).length === 0) {
+          return false;
+        }
       }
       if (onlyFollowing) {
         const matched = matchesFollowedBrand(
@@ -1479,6 +1513,8 @@ export function HomeFeed({
     brandSegmentBySlug,
     selectedType,
     onlyCrossovers,
+    onlyMyDietary,
+    dietaryPrefs,
     selectedCategory,
     selectedBrandSlug,
     deferredSearchQuery,
@@ -3068,10 +3104,24 @@ export function HomeFeed({
             </div>
           </form>
 
+          {/* Dietary & Alt-Milk Filter Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
+            <DietaryPreferencesPicker
+              variant="inline"
+              filterActive={onlyMyDietary}
+              onFilterActiveChange={(next) => {
+                clearFilterQueryParams();
+                setOnlyMyDietary(next);
+              }}
+              matchCount={dietaryMatchFeedCount}
+            />
+          </div>
+
           {/* Active Filter Chips (only shown when a filter is active) */}
           {(feedMode === "editorial" ||
             selectedType !== "All" ||
             onlyCrossovers ||
+            onlyMyDietary ||
             timeRange !== "all" ||
             selectedCategory !== "All Categories" ||
             selectedBrandSlug !== "all" ||
@@ -3438,6 +3488,14 @@ export function HomeFeed({
                         >
                           {item.sourceName}
                         </span>
+                        {dietaryHydrated && dietaryPrefs.length > 0 && (
+                          <DietaryMatchBadges
+                            tags={getFeedItemDietaryTags(item)}
+                            userPrefs={dietaryPrefs}
+                            onlyWhenUserMatches
+                            maxBadges={2}
+                          />
+                        )}
                       </div>
                       <h3 className="text-sm sm:text-[15px] font-extrabold text-[var(--text-primary)] leading-snug line-clamp-2">
                         {isSightingRow ? (
@@ -3621,6 +3679,14 @@ export function HomeFeed({
                         >
                           {item.sourceName}
                         </span>
+                        {dietaryHydrated && dietaryPrefs.length > 0 && (
+                          <DietaryMatchBadges
+                            tags={getFeedItemDietaryTags(item)}
+                            userPrefs={dietaryPrefs}
+                            onlyWhenUserMatches
+                            maxBadges={2}
+                          />
+                        )}
                       </div>
                       <time
                         dateTime={item.publishedAt}
