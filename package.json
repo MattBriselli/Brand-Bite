@@ -14,7 +14,8 @@
     "send-newsletter": "node scripts/send-newsletter.mjs --mode=draft",
     "draft-socials": "node scripts/draft-socials.mjs",
     "post-buffer": "node scripts/queue-buffer.mjs",
-    "new-review": "node scripts/new-review.mjs"
+    "new-review": "node scripts/new-review.mjs",
+    "photo:upload": "node scripts/upload-review-photo.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
