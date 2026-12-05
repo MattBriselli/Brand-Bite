@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-05T07:54:48.432Z",
-  "totalItems": 1128,
+  "lastSyncedAt": "2026-12-05T09:17:51.758Z",
+  "totalItems": 1132,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 17
+      "count": 16
     },
     {
       "id": "coffee-sweets-wire",
@@ -271,6 +271,50 @@
   ],
   "items": [
     {
+      "id": "burger-taco-wire-f03143c39972",
+      "title": "McDonald’s has dropped a ‘Home Alone’ holiday meal: How to claim collectible socks and pizza-flavored fries - Mashable",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObm5PYzh6RjlZQXVMZTRIeHlLMGFXbGRUQ0FEZVRyRmV5MnhOeUt3VGFBdkxwYjVITW5fRWd1Y0c0ZFZRTkhQUjZXalVxc01XalJjeFZBNUR6TjNZZ2ZxZTZZTjZKbTB5WGowN0szQlc3QTVzUVdja3ExN21lSnBUUmo4SFRBZUtG?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-05T08:34:13.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Mashable • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "McDonald's",
+        "Home Alone"
+      ],
+      "crossoverBrandSlugs": [
+        "mcdonalds"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-4b0e4da363c2",
+      "title": "McDonald’s Is Releasing an All-New Holiday Meal for a Limited Time - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZUGxjNVNXb0VlZXh2S29PMmtjX1NiaWR6WW9MWnlpM040OVdnVUZtR01BeTc1UURHTGZsbDYyRnQyRG1LLXZwZTJBMk9nZWpJSTBLeWxVUmVwQ2xKc0xRM3h4U2N5dlhhQzFiN3VR?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-05T07:59:12.000Z",
+      "publishedFormatted": "Dec 5, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "burger-taco-wire-12d0e426cf65",
       "title": "Burger King has launched a Peanuts holiday menu: How to claim Snoopy beanies, loaded tots, and collectible toys - Mashable",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLWRZa0haN2ExYTg3SlRVZmZ3bG8tTXdwRjRValBOTmZTajJnRkRXSTUtbktwWDkxV3BHeVdVZk5oSUtlUWxtZjhOOUdEZnRNc2c4RTgzZjE1eXJ5Z2g2VW16aUdDUzNrR3o2UmItNWxSeXlvOVUyR2ttSjhvWUpUY1N5ZEpJVUMzUnZCSDc0M3VrdVE?oc=5",
@@ -298,23 +342,6 @@
       ]
     },
     {
-      "id": "burger-taco-wire-4b0e4da363c2",
-      "title": "McDonald’s Is Releasing an All-New Holiday Meal for a Limited Time - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZUGxjNVNXb0VlZXh2S29PMmtjX1NiaWR6WW9MWnlpM040OVdnVUZtR01BeTc1UURHTGZsbDYyRnQyRG1LLXZwZTJBMk9nZWpJSTBLeWxVUmVwQ2xKc0xRM3h4U2N5dlhhQzFiN3VR?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-05T06:02:53.000Z",
-      "publishedFormatted": "Dec 5, 2026",
-      "brand": "McDonald's",
-      "brandSlug": "mcdonalds",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "mashed-0d9869e5c3d2",
       "title": "Your Guide To The Best Sam's Club Stocking Stuffers Of 2026",
       "url": "https://www.mashed.com/2337016/best-sams-club-stocking-stuffers-2026/",
@@ -332,33 +359,6 @@
       "tags": [
         "News",
         "Sam’s Club"
-      ]
-    },
-    {
-      "id": "burger-taco-wire-f03143c39972",
-      "title": "McDonald’s has dropped a ‘Home Alone’ holiday meal: How to claim collectible socks and pizza-flavored fries - Mashable",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObm5PYzh6RjlZQXVMZTRIeHlLMGFXbGRUQ0FEZVRyRmV5MnhOeUt3VGFBdkxwYjVITW5fRWd1Y0c0ZFZRTkhQUjZXalVxc01XalJjeFZBNUR6TjNZZ2ZxZTZZTjZKbTB5WGowN0szQlc3QTVzUVdja3ExN21lSnBUUmo4SFRBZUtG?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-05T02:32:33.000Z",
-      "publishedFormatted": "Dec 5, 2026",
-      "brand": "McDonald's",
-      "brandSlug": "mcdonalds",
-      "type": "Limited-Time Offer",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Mashable • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": [
-        "Brand Crossover"
-      ],
-      "isCrossover": true,
-      "crossoverBrands": [
-        "McDonald's",
-        "Home Alone"
-      ],
-      "crossoverBrandSlugs": [
-        "mcdonalds"
       ]
     },
     {
@@ -1400,8 +1400,8 @@
       "brand": "Fast-Food & Snack Desk",
       "brandSlug": "industry-wire",
       "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Almost a third of surveyed U.S. households are changing what they eat and drink because somebody within their family uses the weight loss medication, Dunnhumby said.",
+      "category": "Frozen & Grocery",
+      "excerpt": "Almost a third of surveyed U.S. households changed what they eat because somebody within their family uses weight loss medication, Dunnhumby said.",
       "image": "https://imgproxy.divecdn.com/biGg1HjAkuRgjrpc5jyu3-IlFrXpROMjqwlIP6O_gX8/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjcyNDQyNTU3LmpwZw==.webp",
       "tags": []
     },
@@ -9388,6 +9388,23 @@
       ]
     },
     {
+      "id": "regional-burger-mexican-wire-34caed3e884f",
+      "title": "How Chipotle Uses TikTok Trends to Drive Menu Innovation - US Chamber",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOFhoOGJ2Z2FuRHdhOHUtY2lfYTdvaGlwZU1vWEVzRWg1ZFBIWFJ3NWR2Mk9sYjNleGJpZ0pWOElPa2ZaSUdINzlQM0NERjlZZ1dPRW5nS3pUSy1Wd1oxNmFZTVdaZG02VF9OY003VU4zYWVBelE1a2ZkdW1GaHhJUU92ZkFBTE1rb05Ibkp3?oc=5",
+      "sourceId": "regional-burger-mexican-wire",
+      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-12-01T14:47:28.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Chipotle",
+      "brandSlug": "chipotle",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by US Chamber • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "nrn-35ffe281883b",
       "title": "Inspire Brands, Domino’s, and KFC",
       "url": "https://www.nrn.com/quick-service/inspire-brands-domino-s-and-kfc",
@@ -9505,23 +9522,6 @@
         "Manufacturing",
         "Product Launch"
       ]
-    },
-    {
-      "id": "regional-burger-mexican-wire-34caed3e884f",
-      "title": "How Chipotle Uses TikTok Trends to Drive Menu Innovation - U.S. Chamber of Commerce",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOFhoOGJ2Z2FuRHdhOHUtY2lfYTdvaGlwZU1vWEVzRWg1ZFBIWFJ3NWR2Mk9sYjNleGJpZ0pWOElPa2ZaSUdINzlQM0NERjlZZ1dPRW5nS3pUSy1Wd1oxNmFZTVdaZG02VF9OY003VU4zYWVBelE1a2ZkdW1GaHhJUU92ZkFBTE1rb05Ibkp3?oc=5",
-      "sourceId": "regional-burger-mexican-wire",
-      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-12-01T14:24:03.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "Chipotle",
-      "brandSlug": "chipotle",
-      "type": "News",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by U.S. Chamber of Commerce • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "burger-taco-wire-6e1be889e737",
@@ -17533,6 +17533,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-a05d1626dc7c",
+      "title": "Fried Chicken & Biscuits in Murphy, NC | Bojangles 1563 Andrews Rd, Murphy, NC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOSUkzZm5OUHZoc250dVhUS08yWDhBN3JCRlEyMElScUtWWGVsYjQ3V0FJbDZpT0tyUHlsNUpjb2NPM0hmeHNIamxIZW9JaElOZFJjdDVYVWRlN3FjbnVLT2lKWUtocGQ4cDJVWWVtNzdObUl1X3pwNGZWTGM4T1hBek41VnlyUXJzQllCc0pQdnZRZDg?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T03:45:34.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-ed437acbbf3a",
       "title": "Fried Chicken & Biscuits in Seneca, SC | Bojangles 1011 By Pass 123, Seneca, SC - Bojangles",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSkdFeTEtQTlrcjBoLWJtQTExMnpoeFI0RFJId2xNNHVxcExNaXlwd0NiNENQZ3lNeS1vZ3RFMlpkODIxX1JLNndhb1MxQWZTWHdwYnVvVzcyMmpoV0c1VDYtZ05PZkZheU5fS2dqRmJLSmtidE80Yk5zOFRqVDU3VnhNbUZWSnhqU0pWUzBXNnlIZw?oc=5",
@@ -18803,6 +18820,23 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-9cd779da4eab",
+      "title": "Sam’s Club Has a ‘Decadent’ New Bakery Treat That Fans Call a ‘10 Out of 10’ - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01SnkzZDRGMWhrc2FCYmVTZXU0Njg4YjFMeXNPdjlPUkxSa2Vxc3FkaF83X0lLODF5RXljUVJGbEZHNEw3dEZCeFZXcDR2RnhKdUlGdVROMlhUYmtoajRlbnVoSVJkVUlqVHJqQVNHYUxkdGtnSkE?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-09-22T07:00:00.000Z",
+      "publishedFormatted": "Sep 22, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Allrecipes • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-59156bdea88f",
       "title": "CHIPOTLE CELEBRATES NATIONAL QUESADILLA DAY 2026 WITH TWO DAYS OF FREE QUESADILLAS - Chipotle",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOT0FjSjRpdVFKTzdiVkg3em9qX0Nad1JDQmo1UUpiLU56N3I2MlkzaUZndDU5eUJDMWRBdlNWZGdpUWdvOUVwRWZTWVRCeFZORjVTZFg5ejR4dG11Zm51dXdCUDBpX2xyQVJ3LVZocmw1a185R1o0aW9HdDhpV2NzdF95UHZidlktdXcxLVBGVWtPNER3emV5QnZrczNONkVCTGxoaDIwWDNxNHBIQi1oclVXaUJoUUx5eDNhdzRMUWY?oc=5",
@@ -18895,6 +18929,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "regional-burger-mexican-wire-e13b074bb329",
+      "title": "Chipotle to place apprentice managers in all company-owned locations - Restaurant Dive",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSjlERmJvQ2x3S0pGc1ROdHZnOUtKZVhKWlE3NVVLbUN6WDlKcklYcFM2NVh2bldWNmtNa0xaUGM3TEpwV1RvTHF3bFg0T2x6eGZLb0R0N21LRERTeEtHeGllcXBQbUVyWTZkd09lSG5RSHFmVVNSYjlVbXBjZlhDdEstanZxOVJVbmprUklia1BsX1BL?oc=5",
+      "sourceId": "regional-burger-mexican-wire",
+      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-09-16T07:00:00.000Z",
+      "publishedFormatted": "Sep 16, 2026",
+      "brand": "Chipotle",
+      "brandSlug": "chipotle",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Restaurant Dive • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -20848,6 +20899,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Yahoo Lifestyle Canada • Filed under Jeni's Splendid Ice Creams (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-613515c9102d",
+      "title": "Sushi Platters, Lemon Blondie Bars, and More: The Best New Sam’s Club Finds This June - Food & Wine",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE12TnlJVE5ZSXhTUlNyeVRHMUlvYUxHZ0t0eEg0a0k0NlRRLXZfQjdhN2o5QVdweXN5cVJEYnREUWhUa2IyTi1QYzZuVmJvNmVvay1NUGNiSDdEa1dMeHcwLUY1WkpURHNqa1dpcHVwbHY4c3I4?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-06-04T07:00:00.000Z",
+      "publishedFormatted": "Jun 4, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
