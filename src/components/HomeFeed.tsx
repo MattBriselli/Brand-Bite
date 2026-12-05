@@ -1040,8 +1040,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   };
 
   const topTrendingItems = useMemo(
-    () => pickTopTrendingItems(allUnifiedItems, trendingMetricsMap, 4),
-    [allUnifiedItems, trendingMetricsMap]
+    () => pickTopTrendingItems(allUnifiedItems, trendingMetricsMap, 4, brokenImageIds),
+    [allUnifiedItems, trendingMetricsMap, brokenImageIds]
   );
 
   const filteredItems = useMemo(() => {
@@ -1138,20 +1138,22 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       const followed = isFollowedCard(item);
       const seg = brandSegmentBySlug.get(item.brandSlug.toLowerCase());
       const sameSegment = Boolean(seg && followedSegments.has(seg));
+      const hasPhoto = Boolean(item.image) && !brokenImageIds.has(item.id);
+      const photoBoost = hasPhoto ? 240 : 0;
       const trendingBoost = Math.min(40, (trendingMetricsMap.get(item.id)?.score ?? 0) * 2);
       const freshnessBoost = Math.max(0, 120 - ageHours * 0.7);
-      const originalBoost = item.kind === "editorial" ? 35 : 0;
+      const originalBoost = item.kind === "editorial" ? 45 : 0;
 
       if (followed) {
-        // Fresh drops from followed brands bubble right to the top
+        // Fresh photo-backed drops from followed brands bubble right to the top
         const tier = ageHours <= 72 ? 1200 : ageHours <= 24 * 14 ? 750 : 250;
-        return tier + freshnessBoost + originalBoost + trendingBoost;
+        return tier + photoBoost + freshnessBoost + originalBoost + trendingBoost;
       }
       if (sameSegment && ageHours <= 96) {
         // Peer brands in the reader's favorite segments surface just underneath
-        return 140 + freshnessBoost + originalBoost + trendingBoost;
+        return 140 + photoBoost + freshnessBoost + originalBoost + trendingBoost;
       }
-      return freshnessBoost + originalBoost + trendingBoost;
+      return photoBoost + freshnessBoost + originalBoost + trendingBoost;
     };
 
     const sorted =
@@ -1201,11 +1203,15 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     deferredSearchQuery,
     sortBy,
     trendingMetricsMap,
+    brokenImageIds,
   ]);
 
   // Top 4 diverse recent drops/Originals from the reader's followed brands for the Homepage "For You" strip
+  // Strongly prioritize items with real cover photos so the strip always looks rich and editorial
   const forYouSpotlightItems = useMemo(() => {
     if (followedSet.size === 0) return [];
+    const hasPhoto = (item: UnifiedCardItem) =>
+      Boolean(item.image) && !brokenImageIds.has(item.id);
     const matches = allUnifiedItems
       .filter((item) =>
         matchesFollowedBrand(
@@ -1227,26 +1233,29 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         const bScore = bTs + (bOrig && nowMs - bTs < 7 * 86400_000 ? 12 * 3600_000 : 0);
         return bScore - aScore;
       });
-    // Pick up to 4 items while avoiding showing more than 2 from the exact same brand when variety exists
+    const photoMatches = matches.filter(hasPhoto);
+    const noPhotoMatches = matches.filter((item) => !hasPhoto(item));
+
+    // Pass 1: pick up to 4 photo-backed items with brand variety (max 2 per brand when variety exists)
+    // Pass 2: relax per-brand cap on photo-backed items before falling back to logo-only stubs
     const picked: UnifiedCardItem[] = [];
     const perBrand = new Map<string, number>();
-    for (const item of matches) {
-      const count = perBrand.get(item.brandSlug) || 0;
-      if (count >= 2 && matches.length > 4) continue;
-      picked.push(item);
-      perBrand.set(item.brandSlug, count + 1);
-      if (picked.length >= 4) break;
-    }
-    if (picked.length < 4) {
-      for (const item of matches) {
-        if (!picked.includes(item)) {
-          picked.push(item);
-          if (picked.length >= 4) break;
-        }
+    const addFromPool = (pool: UnifiedCardItem[], enforceBrandCap: boolean) => {
+      for (const item of pool) {
+        if (picked.length >= 4) break;
+        if (picked.includes(item)) continue;
+        const count = perBrand.get(item.brandSlug) || 0;
+        if (enforceBrandCap && count >= 2 && pool.length > 4) continue;
+        picked.push(item);
+        perBrand.set(item.brandSlug, count + 1);
       }
-    }
+    };
+    addFromPool(photoMatches, true);
+    if (picked.length < 4) addFromPool(photoMatches, false);
+    if (picked.length < 4) addFromPool(noPhotoMatches, true);
+    if (picked.length < 4) addFromPool(noPhotoMatches, false);
     return picked;
-  }, [allUnifiedItems, followedSet, nowMs]);
+  }, [allUnifiedItems, followedSet, nowMs, brokenImageIds]);
 
   useEffect(() => {
     setVisibleCount(24);

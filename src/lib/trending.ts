@@ -264,8 +264,8 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
         : item.type === "Deal" || item.type === "Limited-Time Offer"
         ? 2
         : 0;
-    // Gentle tiebreaker so photo-backed stories rise naturally above bare text-only stubs
-    const photoPoints = item.image ? 3 : 0;
+    // Favor photo-backed stories strongly so Trending & Trending Now lead with crisp cover photography
+    const photoPoints = item.image ? 14 : 0;
 
     const score =
       buzzPoints +
@@ -313,8 +313,12 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
 export function pickTopTrendingItems<T extends TrendingCandidate>(
   items: T[],
   metricsMap: Map<string, TrendingMetrics>,
-  limit = 4
+  limit = 4,
+  brokenImageIds?: Set<string>
 ): { item: T; metrics: TrendingMetrics }[] {
+  const hasPhoto = (item: T) =>
+    Boolean(item.image) && !(brokenImageIds && brokenImageIds.has(item.id));
+
   const ranked = [...items]
     .map((item) => ({
       item,
@@ -334,16 +338,23 @@ export function pickTopTrendingItems<T extends TrendingCandidate>(
       return b.item.publishedAt.localeCompare(a.item.publishedAt);
     });
 
+  // Pass 1: pick distinct-brand trending items that have a valid cover photo
+  // Pass 2: only fall back to image-less items if fewer than `limit` photo-backed stories exist
+  const photoRanked = ranked.filter((entry) => hasPhoto(entry.item));
+  const noPhotoRanked = ranked.filter((entry) => !hasPhoto(entry.item));
+
   const picked: { item: T; metrics: TrendingMetrics }[] = [];
   const seenBrands = new Set<string>();
 
-  for (const entry of ranked) {
-    if (picked.length >= limit) break;
-    const slug = entry.item.brandSlug;
-    if (slug === "industry-wire" && ranked.length > limit * 2) continue;
-    if (slug && seenBrands.has(slug)) continue;
-    if (slug) seenBrands.add(slug);
-    picked.push(entry);
+  for (const pool of [photoRanked, noPhotoRanked]) {
+    for (const entry of pool) {
+      if (picked.length >= limit) break;
+      const slug = entry.item.brandSlug;
+      if (slug === "industry-wire" && ranked.length > limit * 2) continue;
+      if (slug && seenBrands.has(slug)) continue;
+      if (slug) seenBrands.add(slug);
+      picked.push(entry);
+    }
   }
 
   return picked;

@@ -106,6 +106,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     menuUrl: "https://insomniacookies.com/menu",
     linkKind: "menu",
     accentColor: "#7c3aed",
+    image:
+      "https://sporked.com/wp-content/uploads/2026/11/NEWS-INSOMNIA-COOKIES-CINNAMON-TOAST-CRUNCH-2026_HEADER.jpg",
   },
   {
     id: "krispy-kreme-rudolph",
@@ -141,6 +143,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     menuUrl: "https://jenis.com/collections/all-flavors",
     linkKind: "menu",
     accentColor: "#dc2626",
+    image:
+      "https://jenis.com/cdn/shop/files/Holiday2026-Collections-GrandHoliday_1500x.jpg?v=1792596244",
   },
   {
     id: "dirty-dough-menu",
@@ -172,7 +176,7 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     linkKind: "site",
     accentColor: "#0f766e",
     image:
-      "https://saltandstraw.com/cdn/shop/files/Untitled_design_38_ea0394e7-6b8e-4180-93dc-c316cba1cef2.png?v=1616026349",
+      "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/SS_DEC26_PDP_PECAN_MACRO_1500x1500_11e94ff6-9147-451c-af76-87782c045f41.jpg?v=1795774614",
   },
   {
     id: "magnolia-bakery-monthly",
@@ -188,6 +192,6 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     linkKind: "site",
     accentColor: "#be185d",
     image:
-      "https://www.qsrmagazine.com/wp-content/uploads/2026/12/magnoliabakeryribboncutting.jpg",
+      "https://www.magnoliabakery.com/cdn/shop/files/banner_1200x628_c7b96357-2dc3-414f-816b-f7bbd5d99216_1200x1200.png?v=1651263312",
   },
 ];

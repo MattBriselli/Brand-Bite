@@ -254,6 +254,42 @@ export const FEED_SOURCES = [
     homepage: "https://news.google.com",
     badgeColor: "#0d9488",
   },
+  {
+    id: "thetakeout",
+    name: "The Takeout",
+    kind: "rss",
+    url: "https://www.thetakeout.com/feed/",
+    homepage: "https://www.thetakeout.com",
+    badgeColor: "#dc2626",
+    requireBrandMatch: true,
+  },
+  {
+    id: "dailymeal",
+    name: "The Daily Meal",
+    kind: "rss",
+    url: "https://www.thedailymeal.com/feed/",
+    homepage: "https://www.thedailymeal.com",
+    badgeColor: "#0284c7",
+    requireBrandMatch: true,
+  },
+  {
+    id: "foodrepublic",
+    name: "Food Republic",
+    kind: "rss",
+    url: "https://www.foodrepublic.com/feed/",
+    homepage: "https://www.foodrepublic.com",
+    badgeColor: "#b45309",
+    requireBrandMatch: true,
+  },
+  {
+    id: "chowhound",
+    name: "Chowhound",
+    kind: "rss",
+    url: "https://www.chowhound.com/feed/",
+    homepage: "https://www.chowhound.com",
+    badgeColor: "#7c3aed",
+    requireBrandMatch: true,
+  },
 ];
 
 const BRAND_MATCHERS = [
@@ -600,10 +636,10 @@ export function isNoiseItem(title, summary = "", source = {}) {
     }
   }
 
-  // Drop home-cooking DIY recipe how-tos on lifestyle feeds
+  // Drop home-cooking DIY recipe how-tos and non-food gift guides on lifestyle feeds
   if (
-    source.id === "tastingtable" &&
-    /\b(?:sprinkle in|combine almond flour|easy recipe|how to make|homemade|cook eggs|instant pot|air fryer tip)\b/i.test(
+    ["tastingtable", "thetakeout", "dailymeal", "foodrepublic", "chowhound"].includes(source.id) &&
+    /\b(?:sprinkle in|combine almond flour|easy recipe|how to make|homemade|cook eggs|instant pot|air fryer tip|skip the mall|gifts you should pick up|gift guide|non-food)\b/i.test(
       normalizedTitle
     )
   ) {
@@ -705,6 +741,15 @@ function buildSmartSummary(rawSummary, title, sourceName, brand, type) {
     .trim()}…`;
 }
 
+function upgradeWordPressThumbUrl(url = "") {
+  if (!url || typeof url !== "string") return url;
+  // Upgrade tiny WordPress wp-content/uploads thumbnails (e.g. NOSH -125x125, BevNET -150x150) to full-res originals
+  if (/\/wp-content\/uploads\//i.test(url)) {
+    return url.replace(/-\d{2,3}x\d{2,3}(\.(?:png|jpe?g|webp))(?=[?#]|$)/i, "$1");
+  }
+  return url;
+}
+
 function isUsableFeedImageUrl(url = "") {
   if (!url || typeof url !== "string") return false;
   const lower = url.toLowerCase();
@@ -729,17 +774,20 @@ function isUsableFeedImageUrl(url = "") {
 function extractFirstImage(rawHtml = "") {
   for (const m of rawHtml.matchAll(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["'][^>]*>/gi)) {
     if (/medium=["']video["']/i.test(m[0])) continue;
-    if (isUsableFeedImageUrl(m[1])) return m[1];
+    const candidate = upgradeWordPressThumbUrl(m[1]);
+    if (isUsableFeedImageUrl(candidate)) return candidate;
   }
 
   for (const m of rawHtml.matchAll(/<enclosure[^>]+url=["']([^"']+)["'][^>]*>/gi)) {
     if (/type=["'](?:video|audio)\//i.test(m[0])) continue;
-    if (isUsableFeedImageUrl(m[1])) return m[1];
+    const candidate = upgradeWordPressThumbUrl(m[1]);
+    if (isUsableFeedImageUrl(candidate)) return candidate;
   }
 
   const decoded = decodeHtmlEntities(rawHtml);
   for (const m of decoded.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) {
-    if (isUsableFeedImageUrl(m[1])) return m[1];
+    const candidate = upgradeWordPressThumbUrl(m[1]);
+    if (isUsableFeedImageUrl(candidate)) return candidate;
   }
   return null;
 }
@@ -1232,15 +1280,35 @@ export async function syncAllFeeds({ skipWriteIfUnchanged = false } = {}) {
       .replace(/[^a-z0-9]/g, "")
       .slice(0, 60);
 
-  const seenIds = new Set();
-  const seenTitles = new Set();
+  // Prefer items with a cover photo and direct publisher URL when deduplicating matching stories
+  const itemVisualPriority = (item) => {
+    const hasImg = item?.image ? 2 : 0;
+    const isDirect =
+      item?.url && !String(item.url).includes("news.google.com") ? 1 : 0;
+    return hasImg + isDirect;
+  };
+
+  const dedupedById = new Map();
+  const dedupedByTitle = new Map();
   const deduped = [];
   for (const item of allItems) {
     const norm = normalizeTitleKey(item.title);
     if (!norm) continue;
-    if ((item.id && seenIds.has(item.id)) || seenTitles.has(norm)) continue;
-    if (item.id) seenIds.add(item.id);
-    seenTitles.add(norm);
+    const existingIdx =
+      (item.id && dedupedById.has(item.id) ? dedupedById.get(item.id) : undefined) ??
+      dedupedByTitle.get(norm);
+    if (existingIdx !== undefined) {
+      const existing = deduped[existingIdx];
+      if (itemVisualPriority(item) > itemVisualPriority(existing)) {
+        deduped[existingIdx] = item;
+        if (item.id) dedupedById.set(item.id, existingIdx);
+        dedupedByTitle.set(norm, existingIdx);
+      }
+      continue;
+    }
+    const idx = deduped.length;
+    if (item.id) dedupedById.set(item.id, idx);
+    dedupedByTitle.set(norm, idx);
     deduped.push(item);
   }
 
@@ -1260,8 +1328,14 @@ export async function syncAllFeeds({ skipWriteIfUnchanged = false } = {}) {
     }
   }
 
+const SKIP_OG_HTML_HOSTS = ["qsrmagazine.com", "nosh.com", "bevnet.com"];
+
 async function fetchOgImage(url) {
   if (!url || !url.startsWith("http") || url.includes("news.google.com")) {
+    return null;
+  }
+  const lowerUrl = url.toLowerCase();
+  if (SKIP_OG_HTML_HOSTS.some((host) => lowerUrl.includes(host))) {
     return null;
   }
   const controller = new AbortController();
@@ -1277,17 +1351,21 @@ async function fetchOgImage(url) {
       },
     });
     if (!res.ok) return null;
-    const html = (await res.text()).slice(0, 60000);
+    const html = (await res.text()).slice(0, 180000);
     const metaPatterns = [
       /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i,
       /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::secure_url)?["']/i,
       /<meta[^>]+name=["']twitter:image(?::src)?["'][^>]+content=["']([^"']+)["']/i,
       /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image(?::src)?["']/i,
+      /<link[^>]+rel=["']image_src["'][^>]+href=["']([^"']+)["']/i,
+      /<link[^>]+href=["']([^"']+)["'][^>]+rel=["']image_src["']/i,
+      /"image"\s*:\s*\{\s*"@type"\s*:\s*"ImageObject"[^}]*"url"\s*:\s*"(https?:[^"]+)"/i,
+      /"image"\s*:\s*"(https?:[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"/i,
     ];
     for (const re of metaPatterns) {
       const m = html.match(re);
       if (m?.[1]) {
-        const candidate = decodeHtmlEntities(m[1].trim());
+        const candidate = upgradeWordPressThumbUrl(decodeHtmlEntities(m[1].trim()));
         if (isUsableFeedImageUrl(candidate)) return candidate;
       }
     }
@@ -1299,7 +1377,7 @@ async function fetchOgImage(url) {
   }
 }
 
-async function enrichMissingDirectImages(items, previousItems = [], maxFetch = 25) {
+async function enrichMissingDirectImages(items, previousItems = [], maxFetch = 60) {
   const prevImgById = new Map();
   for (const p of previousItems || []) {
     if (p?.id && p?.image) prevImgById.set(p.id, p.image);
@@ -1313,11 +1391,13 @@ async function enrichMissingDirectImages(items, previousItems = [], maxFetch = 2
       item.image = cached;
       continue;
     }
+    const lowerUrl = String(item.url || "").toLowerCase();
     if (
       toFetch.length < maxFetch &&
       item.url &&
       item.url.startsWith("http") &&
-      !item.url.includes("news.google.com")
+      !lowerUrl.includes("news.google.com") &&
+      !SKIP_OG_HTML_HOSTS.some((host) => lowerUrl.includes(host))
     ) {
       toFetch.push(item);
     }
@@ -1339,7 +1419,7 @@ async function enrichMissingDirectImages(items, previousItems = [], maxFetch = 2
 }
 
   const finalItems = liveCandidates;
-  await enrichMissingDirectImages(finalItems, previousPayload?.items || [], 25);
+  await enrichMissingDirectImages(finalItems, previousPayload?.items || [], 60);
 
   // Maintain multi-year archive at public/archive-feed.json (loaded on demand, zero homepage bloat)
   let previousArchive = null;
