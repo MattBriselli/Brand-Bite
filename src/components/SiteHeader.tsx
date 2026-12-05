@@ -42,7 +42,7 @@ export function SiteHeader() {
   const [authHydrated, setAuthHydrated] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<"alerts" | "brands">("alerts");
-  const { followedBrands, lastAlertsSeenAt } = usePersonalization();
+  const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
 
   // Hydrate auth state & listen for sign-in / sign-out across components and tabs
   useEffect(() => {
@@ -85,10 +85,11 @@ export function SiteHeader() {
       INITIAL_LIVE_FEED.items || [],
       ARTICLES,
       followedBrands,
-      lastAlertsSeenAt
+      lastAlertsSeenAt,
+      brandFollowedAt
     );
     return alerts.filter((a) => a.isUnread).length;
-  }, [authHydrated, followedBrands, lastAlertsSeenAt]);
+  }, [authHydrated, followedBrands, lastAlertsSeenAt, brandFollowedAt]);
 
   const isLiveActive = pathname === "/live" || pathname.startsWith("/live/");
   const isSpecialsActive = pathname === "/specials" || pathname.startsWith("/specials/");
@@ -302,13 +303,11 @@ export function SiteHeader() {
                     aria-hidden="true"
                   />
                   <span className="hidden sm:inline">Saved</span>
-                  <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--accent-brand)] px-1 text-[10px] font-black leading-none text-white">
-                    {unreadAlertsCount > 0
-                      ? unreadAlertsCount > 9
-                        ? "9+"
-                        : unreadAlertsCount
-                      : followedBrands.length}
-                  </span>
+                  {unreadAlertsCount > 0 && (
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--accent-brand)] px-1 text-[10px] font-black leading-none text-white">
+                      {unreadAlertsCount > 9 ? "9+" : unreadAlertsCount}
+                    </span>
+                  )}
                 </>
               ) : (
                 <>

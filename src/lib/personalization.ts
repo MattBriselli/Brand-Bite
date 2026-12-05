@@ -13,6 +13,7 @@ import {
 const API_BASE = "https://api.eatbrandbite.com";
 const LOCAL_FOLLOWED_KEY = "brandbite:followed-brands-v1";
 const LOCAL_ALERTS_SEEN_KEY = "brandbite:alerts-seen-at-v1";
+const LOCAL_FOLLOWED_AT_KEY = "brandbite:followed-at-v1";
 
 export const MAX_FOLLOWED_BRANDS = 50;
 export const PREFS_CHANGED_EVENT = "brandbite:prefs-changed";
@@ -20,6 +21,7 @@ export const OPEN_ACCOUNT_DRAWER_EVENT = "brandbite:open-account-drawer";
 
 export interface PersonalizationState {
   followedBrands: string[];
+  brandFollowedAt: Record<string, string>;
   lastAlertsSeenAt: string | null;
   syncedWithAccount: boolean;
   hydrated: boolean;
@@ -90,6 +92,36 @@ function writeLocalFollowedBrands(slugs: string[]): void {
   }
 }
 
+export function readLocalBrandFollowedAt(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = localStorage.getItem(LOCAL_FOLLOWED_AT_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      const slug = normalizeSlug(k);
+      const ms = typeof v === "string" ? Date.parse(v) : NaN;
+      if (slug && Number.isFinite(ms)) {
+        out[slug] = new Date(ms).toISOString();
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function writeLocalBrandFollowedAt(map: Record<string, string>): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(LOCAL_FOLLOWED_AT_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore
+  }
+}
+
 export function readLocalAlertsSeenAt(): string | null {
   if (typeof window === "undefined") return null;
   try {
@@ -115,6 +147,7 @@ function writeLocalAlertsSeenAt(iso: string | null): void {
 // Shared module-level store so Header, Follow buttons, Drawer, and Feed never duplicate API calls
 let storeState: PersonalizationState = {
   followedBrands: [],
+  brandFollowedAt: {},
   lastAlertsSeenAt: null,
   syncedWithAccount: false,
   hydrated: false,
@@ -146,8 +179,10 @@ async function syncPreferencesForSession(session: GoogleUserSession | null): Pro
     if (lastSyncedPseudoId !== null) {
       lastSyncedPseudoId = null;
       writeLocalFollowedBrands([]);
+      writeLocalBrandFollowedAt({});
       setStoreState({
         followedBrands: [],
+        brandFollowedAt: {},
         lastAlertsSeenAt: readLocalAlertsSeenAt(),
         syncedWithAccount: false,
         hydrated: true,
@@ -155,6 +190,7 @@ async function syncPreferencesForSession(session: GoogleUserSession | null): Pro
     } else {
       setStoreState({
         followedBrands: readLocalFollowedBrands(),
+        brandFollowedAt: readLocalBrandFollowedAt(),
         lastAlertsSeenAt: readLocalAlertsSeenAt(),
         syncedWithAccount: false,
         hydrated: true,
@@ -207,18 +243,32 @@ async function syncPreferencesForSession(session: GoogleUserSession | null): Pro
       const localSeen = readLocalAlertsSeenAt();
       const serverSeen = typeof data.lastAlertsSeenAt === "string" ? data.lastAlertsSeenAt : null;
 
-      // Pick the newer alert watermark so neither device regresses read state
+      // Pick the newer alert watermark so neither device regresses read state.
+      // For brand-new accounts with no watermark yet, initialize to NOW (0 unread).
       let bestSeen = serverSeen || localSeen;
       if (serverSeen && localSeen) {
         bestSeen = Date.parse(serverSeen) >= Date.parse(localSeen) ? serverSeen : localSeen;
       }
+      if (!bestSeen && serverBrands.length > 0) {
+        bestSeen = new Date().toISOString();
+      }
+
+      const followedAtMap = readLocalBrandFollowedAt();
+      const nowIso = new Date().toISOString();
+      for (const slug of serverBrands) {
+        if (!followedAtMap[slug]) {
+          followedAtMap[slug] = bestSeen || nowIso;
+        }
+      }
 
       lastSyncedPseudoId = session.pseudoId;
       writeLocalFollowedBrands(serverBrands);
+      writeLocalBrandFollowedAt(followedAtMap);
       if (bestSeen) writeLocalAlertsSeenAt(bestSeen);
 
       setStoreState({
         followedBrands: serverBrands,
+        brandFollowedAt: followedAtMap,
         lastAlertsSeenAt: bestSeen,
         syncedWithAccount: true,
         hydrated: true,
@@ -227,6 +277,7 @@ async function syncPreferencesForSession(session: GoogleUserSession | null): Pro
       // Keep local snapshot if offline
       setStoreState({
         followedBrands: readLocalFollowedBrands(),
+        brandFollowedAt: readLocalBrandFollowedAt(),
         lastAlertsSeenAt: readLocalAlertsSeenAt(),
         hydrated: true,
       });
@@ -245,6 +296,7 @@ function ensurePersonalizationListeners(): void {
   // Immediate synchronous hydration from localStorage
   storeState = {
     followedBrands: readLocalFollowedBrands(),
+    brandFollowedAt: readLocalBrandFollowedAt(),
     lastAlertsSeenAt: readLocalAlertsSeenAt(),
     syncedWithAccount: false,
     hydrated: true,
@@ -261,9 +313,14 @@ function ensurePersonalizationListeners(): void {
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key === LOCAL_FOLLOWED_KEY || e.key === LOCAL_ALERTS_SEEN_KEY) {
+    if (
+      e.key === LOCAL_FOLLOWED_KEY ||
+      e.key === LOCAL_FOLLOWED_AT_KEY ||
+      e.key === LOCAL_ALERTS_SEEN_KEY
+    ) {
       setStoreState({
         followedBrands: readLocalFollowedBrands(),
+        brandFollowedAt: readLocalBrandFollowedAt(),
         lastAlertsSeenAt: readLocalAlertsSeenAt(),
         hydrated: true,
       });
@@ -293,20 +350,34 @@ export async function toggleFollowBrand(
     return { following: false, capped: true, signedIn: Boolean(readGoogleSession()) };
   }
 
+  const nowIso = new Date().toISOString();
   const optimistic = nextFollowing
     ? [slug, ...current.filter((s) => s !== slug)]
     : current.filter((s) => s !== slug);
 
-  // If this is their very first followed brand, initialize lastAlertsSeenAt to 3 days ago
-  // so they immediately see recent drops in the bell without flooding months of old wire items.
+  const nextFollowedAt = { ...storeState.brandFollowedAt };
+  if (nextFollowing) {
+    // Record follow start time so existing historical articles never flood as unread notifications;
+    // notifications build progressively only as new articles roll in from now on.
+    nextFollowedAt[slug] = nowIso;
+  } else {
+    delete nextFollowedAt[slug];
+  }
+
+  // Start new followers cleanly at 0 unread notifications (watermark = NOW).
   let seenAt = storeState.lastAlertsSeenAt;
-  if (nextFollowing && current.length === 0 && !seenAt) {
-    seenAt = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  if (nextFollowing && !seenAt) {
+    seenAt = nowIso;
     writeLocalAlertsSeenAt(seenAt);
   }
 
   writeLocalFollowedBrands(optimistic);
-  setStoreState({ followedBrands: optimistic, lastAlertsSeenAt: seenAt });
+  writeLocalBrandFollowedAt(nextFollowedAt);
+  setStoreState({
+    followedBrands: optimistic,
+    brandFollowedAt: nextFollowedAt,
+    lastAlertsSeenAt: seenAt,
+  });
 
   const session = readGoogleSession();
   if (!session) {
@@ -333,6 +404,9 @@ export async function toggleFollowBrand(
     if (data?.ok && Array.isArray(data.followedBrands)) {
       writeLocalFollowedBrands(data.followedBrands);
       setStoreState({ followedBrands: data.followedBrands, syncedWithAccount: true });
+      if (nextFollowing && !storeState.lastAlertsSeenAt) {
+        void markAlertsSeen();
+      }
       return { following: Boolean(data.following), signedIn: true };
     }
     if (data?.capped) {
@@ -373,8 +447,9 @@ export async function markAlertsSeen(): Promise<void> {
 export async function clearAllPersonalization(): Promise<void> {
   ensurePersonalizationListeners();
   writeLocalFollowedBrands([]);
+  writeLocalBrandFollowedAt({});
   writeLocalAlertsSeenAt(null);
-  setStoreState({ followedBrands: [], lastAlertsSeenAt: null });
+  setStoreState({ followedBrands: [], brandFollowedAt: {}, lastAlertsSeenAt: null });
 
   const session = readGoogleSession();
   if (!session) return;
@@ -392,6 +467,7 @@ export async function clearAllPersonalization(): Promise<void> {
 export function usePersonalization(): PersonalizationState {
   const [state, setState] = useState<PersonalizationState>(() => ({
     followedBrands: [],
+    brandFollowedAt: {},
     lastAlertsSeenAt: null,
     syncedWithAccount: false,
     hydrated: false,
@@ -463,16 +539,33 @@ export function computeFollowedAlerts(
   articles: Article[],
   followedBrands: string[],
   lastAlertsSeenAt: string | null,
+  brandFollowedAt: Record<string, string> = {},
   referenceNowMs = Date.now()
 ): BrandAlertItem[] {
   if (followedBrands.length === 0) return [];
   const followedSet = new Set(followedBrands.map(normalizeSlug));
   const cutoffMs = referenceNowMs - 14 * 24 * 60 * 60 * 1000;
   const seenMs = lastAlertsSeenAt ? Date.parse(lastAlertsSeenAt) : NaN;
-  const defaultUnreadCutoff = referenceNowMs - 3 * 24 * 60 * 60 * 1000;
-  const effectiveSeenMs = Number.isFinite(seenMs) ? seenMs : defaultUnreadCutoff;
+  // Start with 0 unread notifications when no watermark exists yet;
+  // only articles published AFTER the reader followed & last checked count as unread.
+  const effectiveSeenMs = Number.isFinite(seenMs) ? seenMs : referenceNowMs;
 
-  const combined: Array<Omit<BrandAlertItem, "isUnread"> & { ts: number }> = [];
+  const getMatchedBrandFollowStartMs = (slugs: Array<string | null | undefined>): number => {
+    let earliest = Infinity;
+    for (const raw of slugs) {
+      const slug = raw ? normalizeSlug(raw) : "";
+      if (!slug || !followedSet.has(slug)) continue;
+      const ts = brandFollowedAt[slug] ? Date.parse(brandFollowedAt[slug]) : NaN;
+      if (Number.isFinite(ts) && ts < earliest) {
+        earliest = ts;
+      }
+    }
+    return Number.isFinite(earliest) ? earliest : 0;
+  };
+
+  const combined: Array<
+    Omit<BrandAlertItem, "isUnread"> & { ts: number; brandStartMs: number }
+  > = [];
 
   for (const art of articles) {
     if (
@@ -504,6 +597,11 @@ export function computeFollowedAlerts(
       sourceName: "BrandBite Original",
       isOriginal: true,
       ts,
+      brandStartMs: getMatchedBrandFollowStartMs([
+        art.brandSlug,
+        ...(art.crossoverBrandSlugs || []),
+        ...(art.tags || []),
+      ]),
     });
   }
 
@@ -536,6 +634,11 @@ export function computeFollowedAlerts(
       sourceName: item.sourceName,
       isOriginal: false,
       ts,
+      brandStartMs: getMatchedBrandFollowStartMs([
+        item.brandSlug,
+        ...(item.crossoverBrandSlugs || []),
+        ...(item.tags || []),
+      ]),
     });
   }
 
@@ -561,6 +664,7 @@ export function computeFollowedAlerts(
       return shared >= 1 && union > 0 && shared / union >= 0.35;
     });
     if (isDupe) continue;
+    const unreadCutoff = Math.max(effectiveSeenMs, cand.brandStartMs);
     kept.push({
       id: cand.id,
       title: cand.title,
@@ -574,7 +678,7 @@ export function computeFollowedAlerts(
       image: cand.image,
       sourceName: cand.sourceName,
       isOriginal: cand.isOriginal,
-      isUnread: cand.ts > effectiveSeenMs,
+      isUnread: cand.ts > unreadCutoff,
       _tokens: tokens,
       _ts: cand.ts,
     });

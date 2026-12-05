@@ -57,7 +57,7 @@ export function MyBrandBiteDrawer({
   user,
   onClose,
 }: MyBrandBiteDrawerProps) {
-  const { followedBrands, lastAlertsSeenAt } = usePersonalization();
+  const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
   const [tab, setTab] = useState<"alerts" | "brands">(initialTab);
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -94,9 +94,10 @@ export function MyBrandBiteDrawer({
         INITIAL_LIVE_FEED.items || [],
         ARTICLES,
         followedBrands,
-        lastAlertsSeenAt
+        lastAlertsSeenAt,
+        brandFollowedAt
       ),
-    [followedBrands, lastAlertsSeenAt]
+    [followedBrands, lastAlertsSeenAt, brandFollowedAt]
   );
 
   const unreadCount = useMemo(
@@ -297,13 +298,17 @@ export function MyBrandBiteDrawer({
               </div>
             ) : (
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--text-secondary)]">
-                  <span>Recent drops from your {followedBrands.length} followed {followedBrands.length === 1 ? "brand" : "brands"}</span>
+                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--text-secondary)]">
+                  <span>
+                    {unreadCount > 0
+                      ? `${unreadCount} new ${unreadCount === 1 ? "drop" : "drops"} from your followed brands`
+                      : "All caught up — new drops will alert here as they roll in"}
+                  </span>
                   {unreadCount > 0 && (
                     <button
                       type="button"
                       onClick={() => void markAlertsSeen()}
-                      className="font-bold text-[var(--accent-brand)] hover:underline cursor-pointer"
+                      className="shrink-0 font-bold text-[var(--accent-brand)] hover:underline cursor-pointer"
                     >
                       Mark all read
                     </button>
