@@ -931,17 +931,27 @@ async function handleMePreferencesRequest(request, env) {
       const [followedBrands, prefRow] = await Promise.all([
         fetchFollowedBrandsForUser(env, user.pseudoId),
         env.DB.prepare(
-          `SELECT last_alerts_seen_at FROM user_preferences WHERE pseudo_id = ?`
+          `SELECT last_alerts_seen_at, hub_layout_json FROM user_preferences WHERE pseudo_id = ?`
         )
           .bind(user.pseudoId)
           .first(),
       ]);
+      let hubLayout = null;
+      if (prefRow?.hub_layout_json) {
+        try {
+          const parsed = JSON.parse(prefRow.hub_layout_json);
+          if (parsed && typeof parsed === "object") hubLayout = parsed;
+        } catch {
+          hubLayout = null;
+        }
+      }
       return jsonResponse(
         request,
         {
           ok: true,
           followedBrands,
           lastAlertsSeenAt: prefRow?.last_alerts_seen_at || null,
+          hubLayout,
           maxFollowedBrands: MAX_FOLLOWED_BRANDS,
         },
         200,
@@ -1369,6 +1379,335 @@ async function handleMeWatchlistRequest(request, env) {
     });
   } catch {
     return jsonResponse(request, { ok: false, error: "Failed to update watchlist." }, 500);
+  }
+}
+
+async function handleMeHubLayoutRequest(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  const user = await authenticateBearerUser(request, env);
+  if (!user) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized." }, 401);
+  }
+
+  if (request.method === "GET") {
+    try {
+      const row = await env.DB.prepare(
+        `SELECT hub_layout_json FROM user_preferences WHERE pseudo_id = ?`
+      )
+        .bind(user.pseudoId)
+        .first();
+      let layout = null;
+      if (row?.hub_layout_json) {
+        try {
+          layout = JSON.parse(row.hub_layout_json);
+        } catch {
+          layout = null;
+        }
+      }
+      return jsonResponse(request, { ok: true, layout }, 200, { "Cache-Control": "no-store" });
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Failed to load layout." }, 500);
+    }
+  }
+
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const raw = body?.layout && typeof body.layout === "object" ? body.layout : body;
+  const sanitized = {
+    showRecommended: raw?.showRecommended !== false,
+    showSpecials: raw?.showSpecials !== false,
+    showPolls: raw?.showPolls !== false,
+    showTrending: raw?.showTrending !== false,
+  };
+  const nowIso = new Date().toISOString();
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO user_preferences (pseudo_id, last_alerts_seen_at, updated_at, hub_layout_json)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(pseudo_id) DO UPDATE SET
+         hub_layout_json = excluded.hub_layout_json,
+         updated_at = excluded.updated_at`
+    )
+      .bind(user.pseudoId, nowIso, nowIso, JSON.stringify(sanitized))
+      .run();
+
+    return jsonResponse(request, { ok: true, layout: sanitized }, 200, {
+      "Cache-Control": "no-store",
+    });
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Failed to save layout." }, 500);
+  }
+}
+
+function normalizeUserRatingRow(row) {
+  const itemId = String(row.item_id || "").trim().toLowerCase();
+  const flavorKey = String(row.flavor_key || "overall").trim().toLowerCase() || "overall";
+  const brandSlug = String(row.brand_slug || "industry-wire").trim().toLowerCase();
+  const fallbackLabel =
+    flavorKey && flavorKey !== "overall"
+      ? flavorKey
+          .split("-")
+          .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+          .join(" ")
+      : itemId;
+  const fallbackBrand = brandSlug
+    .split("-")
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+    .join(" ");
+  return {
+    key: `${itemId}::${flavorKey}`,
+    itemId,
+    flavorKey,
+    label: String(row.label || "").trim() || fallbackLabel,
+    brand: String(row.brand || "").trim() || fallbackBrand,
+    brandSlug,
+    rating: Math.max(1, Math.min(5, Math.round(Number(row.rating || 5)))),
+    ...(row.note ? { note: String(row.note).trim() } : {}),
+    ...(row.category ? { category: String(row.category).trim() } : {}),
+    updatedAt: String(row.updated_at || new Date().toISOString()),
+  };
+}
+
+async function fetchRatingsForUser(env, pseudoId) {
+  const voterHash = `u:${pseudoId}`;
+  const { results } = await env.DB.prepare(
+    `SELECT item_id, flavor_key, brand_slug, rating, note, label, brand, category, updated_at
+     FROM item_ratings
+     WHERE user_id = ? OR voter_hash = ?
+     ORDER BY updated_at DESC
+     LIMIT 300`
+  )
+    .bind(pseudoId, voterHash)
+    .all();
+
+  const seen = new Set();
+  const items = [];
+  for (const row of results || []) {
+    const normalized = normalizeUserRatingRow(row);
+    if (!normalized.itemId || seen.has(normalized.key)) continue;
+    seen.add(normalized.key);
+    items.push(normalized);
+  }
+  return items;
+}
+
+async function handleMeRatingsRequest(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+  const user = await authenticateBearerUser(request, env);
+  if (!user) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized." }, 401);
+  }
+
+  if (request.method === "GET") {
+    try {
+      const items = await fetchRatingsForUser(env, user.pseudoId);
+      return jsonResponse(request, { ok: true, items }, 200, { "Cache-Control": "no-store" });
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Failed to load ratings." }, 500);
+    }
+  }
+
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const action = String(body?.action || "merge").toLowerCase();
+  if (action !== "merge") {
+    return jsonResponse(request, { ok: false, error: "Unsupported action." }, 400);
+  }
+
+  const incoming = Array.isArray(body?.items) ? body.items.slice(0, 200) : [];
+  const voterHash = `u:${user.pseudoId}`;
+  const nowIso = new Date().toISOString();
+
+  try {
+    const stmts = [];
+    for (const raw of incoming) {
+      if (!raw || typeof raw !== "object") continue;
+      const itemId = cleanText(raw.itemId || "", 120).toLowerCase();
+      const flavorKey =
+        cleanText(raw.flavorKey || "overall", 64).toLowerCase() || "overall";
+      const brandSlug =
+        cleanText(raw.brandSlug || "industry-wire", 64).toLowerCase() ||
+        "industry-wire";
+      const rating = Math.round(Number(raw.rating));
+      if (!itemId || !/^[a-z0-9._-]+$/.test(itemId)) continue;
+      if (!Number.isFinite(rating) || rating < 1 || rating > 5) continue;
+      const note = cleanText(raw.note || "", 200);
+      const label = cleanText(raw.label || "", 140);
+      const brand = cleanText(raw.brand || "", 80);
+      const category = cleanText(raw.category || "", 80);
+      const parsedTs = raw.updatedAt ? Date.parse(String(raw.updatedAt)) : NaN;
+      const updatedAt = Number.isFinite(parsedTs)
+        ? new Date(parsedTs).toISOString()
+        : nowIso;
+
+      stmts.push(
+        env.DB.prepare(
+          `INSERT INTO item_ratings
+            (item_id, flavor_key, brand_slug, voter_hash, user_id, rating, note, label, brand, category, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT (item_id, flavor_key, voter_hash) DO UPDATE SET
+             rating = CASE WHEN excluded.updated_at >= item_ratings.updated_at THEN excluded.rating ELSE item_ratings.rating END,
+             note = CASE WHEN excluded.updated_at >= item_ratings.updated_at AND excluded.note != '' THEN excluded.note ELSE item_ratings.note END,
+             label = CASE WHEN excluded.label != '' THEN excluded.label ELSE item_ratings.label END,
+             brand = CASE WHEN excluded.brand != '' THEN excluded.brand ELSE item_ratings.brand END,
+             category = CASE WHEN excluded.category != '' THEN excluded.category ELSE item_ratings.category END,
+             user_id = excluded.user_id,
+             updated_at = CASE WHEN excluded.updated_at >= item_ratings.updated_at THEN excluded.updated_at ELSE item_ratings.updated_at END`
+        ).bind(
+          itemId,
+          flavorKey,
+          brandSlug,
+          voterHash,
+          user.pseudoId,
+          rating,
+          note,
+          label,
+          brand,
+          category,
+          updatedAt
+        )
+      );
+    }
+
+    if (stmts.length > 0) {
+      await env.DB.batch(stmts);
+    }
+
+    const items = await fetchRatingsForUser(env, user.pseudoId);
+    return jsonResponse(request, { ok: true, items }, 200, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(JSON.stringify({ message: "merge_ratings_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false, error: "Failed to merge ratings." }, 500);
+  }
+}
+
+const KIT_FORM_ID = "10249274";
+
+async function handleAlertsSubscribeRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON body." }, 400);
+  }
+
+  const email = String(body?.email || "").trim().toLowerCase();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 160) {
+    return jsonResponse(request, { ok: false, error: "Please enter a valid email." }, 400);
+  }
+
+  const rawTags = Array.isArray(body?.tags) ? body.tags : [];
+  const tags = Array.from(
+    new Set(
+      rawTags
+        .map((t) =>
+          String(t || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9:_-]+/g, "-")
+            .slice(0, 48)
+        )
+        .filter(Boolean)
+    )
+  ).slice(0, 6);
+
+  const kitApiKey = String(env?.KIT_API_KEY || "").trim();
+  if (!kitApiKey) {
+    // Graceful signal for client to use direct Kit Form POST until KIT_API_KEY secret is set
+    return jsonResponse(
+      request,
+      { ok: true, mode: "form-fallback", tagsQueued: tags },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  }
+
+  const kitHeaders = {
+    "Content-Type": "application/json",
+    "X-Kit-Api-Key": kitApiKey,
+  };
+
+  try {
+    // 1. Upsert subscriber in Kit v4 (zero raw email stored in BrandBite D1)
+    const subRes = await fetch("https://api.kit.com/v4/subscribers", {
+      method: "POST",
+      headers: kitHeaders,
+      body: JSON.stringify({ email_address: email }),
+    });
+    if (!subRes.ok) {
+      return jsonResponse(request, { ok: true, mode: "form-fallback" }, 200);
+    }
+
+    // 2. Attach to The Weekly Bite & Drop Alerts form
+    await fetch(`https://api.kit.com/v4/forms/${KIT_FORM_ID}/subscribers`, {
+      method: "POST",
+      headers: kitHeaders,
+      body: JSON.stringify({ email_address: email }),
+    }).catch(() => {});
+
+    // 3. Ensure & apply watched brand/flavor/dietary tags for targeted alerts
+    for (const tagName of tags) {
+      try {
+        const createTagRes = await fetch("https://api.kit.com/v4/tags", {
+          method: "POST",
+          headers: kitHeaders,
+          body: JSON.stringify({ name: tagName }),
+        });
+        const tagJson = await createTagRes.json().catch(() => null);
+        const tagId = tagJson?.tag?.id;
+        if (tagId) {
+          await fetch(`https://api.kit.com/v4/tags/${tagId}/subscribers`, {
+            method: "POST",
+            headers: kitHeaders,
+            body: JSON.stringify({ email_address: email }),
+          }).catch(() => {});
+        }
+      } catch {
+        // Non-blocking tag failure
+      }
+    }
+
+    return jsonResponse(
+      request,
+      { ok: true, mode: "kit-api", tagsApplied: tags },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  } catch {
+    return jsonResponse(request, { ok: true, mode: "form-fallback" }, 200);
   }
 }
 
@@ -2096,11 +2435,19 @@ async function handleRatingsRequest(request, env, url) {
 
     if (request.method === "DELETE") {
       try {
-        await env.DB.prepare(
-          `DELETE FROM item_ratings WHERE item_id = ? AND flavor_key = ? AND voter_hash = ?`
-        )
-          .bind(itemId, flavorKey, voterHash)
-          .run();
+        if (userId) {
+          await env.DB.prepare(
+            `DELETE FROM item_ratings WHERE item_id = ? AND flavor_key = ? AND (voter_hash = ? OR user_id = ?)`
+          )
+            .bind(itemId, flavorKey, voterHash, userId)
+            .run();
+        } else {
+          await env.DB.prepare(
+            `DELETE FROM item_ratings WHERE item_id = ? AND flavor_key = ? AND voter_hash = ?`
+          )
+            .bind(itemId, flavorKey, voterHash)
+            .run();
+        }
         return jsonResponse(request, { ok: true }, 200);
       } catch (err) {
         console.error(JSON.stringify({ message: "delete_rating_failed", error: String(err) }));
@@ -2113,16 +2460,38 @@ async function handleRatingsRequest(request, env, url) {
       return jsonResponse(request, { ok: false, error: "Rating must be 1..5." }, 400);
     }
     const note = cleanText(payload?.note || "", 200);
+    const label = cleanText(payload?.label || "", 140);
+    const brand = cleanText(payload?.brand || "", 80);
+    const category = cleanText(payload?.category || "", 80);
     const nowIso = new Date().toISOString();
 
     try {
       await env.DB.prepare(
-        `INSERT INTO item_ratings (item_id, flavor_key, brand_slug, voter_hash, user_id, rating, note, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO item_ratings (item_id, flavor_key, brand_slug, voter_hash, user_id, rating, note, label, brand, category, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT (item_id, flavor_key, voter_hash)
-         DO UPDATE SET rating = excluded.rating, note = excluded.note, user_id = COALESCE(excluded.user_id, item_ratings.user_id), updated_at = excluded.updated_at`
+         DO UPDATE SET
+           rating = excluded.rating,
+           note = excluded.note,
+           label = CASE WHEN excluded.label != '' THEN excluded.label ELSE item_ratings.label END,
+           brand = CASE WHEN excluded.brand != '' THEN excluded.brand ELSE item_ratings.brand END,
+           category = CASE WHEN excluded.category != '' THEN excluded.category ELSE item_ratings.category END,
+           user_id = COALESCE(excluded.user_id, item_ratings.user_id),
+           updated_at = excluded.updated_at`
       )
-        .bind(itemId, flavorKey, brandSlug, voterHash, userId, rating, note, nowIso)
+        .bind(
+          itemId,
+          flavorKey,
+          brandSlug,
+          voterHash,
+          userId,
+          rating,
+          note,
+          label,
+          brand,
+          category,
+          nowIso
+        )
         .run();
 
       const agg = await env.DB.prepare(
@@ -3611,6 +3980,18 @@ export default {
 
     if (url.pathname === "/me/watchlist") {
       return handleMeWatchlistRequest(request, env);
+    }
+
+    if (url.pathname === "/me/ratings") {
+      return handleMeRatingsRequest(request, env);
+    }
+
+    if (url.pathname === "/me/hub-layout") {
+      return handleMeHubLayoutRequest(request, env);
+    }
+
+    if (url.pathname === "/alerts/subscribe") {
+      return handleAlertsSubscribeRequest(request, env);
     }
 
     if (url.pathname === "/telemetry/pageview") {

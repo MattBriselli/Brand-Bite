@@ -10,6 +10,7 @@ import {
   LogIn,
   LogOut,
   RotateCcw,
+  Share2,
   SlidersHorizontal,
   Sparkles,
   Star,
@@ -41,7 +42,7 @@ import {
   usePersonalization,
 } from "@/lib/personalization";
 import {
-  computeTasteDna,
+  computeTasteProfile,
   removeFlavorRating,
   removeWatchFlavor,
   resetHubLayout,
@@ -70,10 +71,6 @@ export function MyBrandBiteDrawer({
   const { watchlistList } = useWatchlist();
   const { signals: tasteSignals } = useTasteSignals();
   const { layout: hubLayout } = useHubLayout();
-  const tasteDna = useMemo(
-    () => computeTasteDna(tasteSignals, ratingsList),
-    [tasteSignals, ratingsList]
-  );
   const savedLogCount = ratingsList.length + watchlistList.length;
   const [tab, setTab] = useState<AccountDrawerTab>(initialTab);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -141,6 +138,34 @@ export function MyBrandBiteDrawer({
   const followedBrandObjs = followedBrands
     .map((slug) => brandLookup.get(slug))
     .filter((b): b is (typeof BRANDS)[number] => Boolean(b));
+
+  const tasteProfile = computeTasteProfile({
+    signals: tasteSignals,
+    ratingsList,
+    watchlistList,
+    followedBrandSlugs: followedBrands,
+    followedBrandNames: followedBrandObjs.map((b) => b.name),
+    handle: user?.handle || null,
+  });
+
+  const handleShareTasteProfile = async () => {
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share({
+          title: `${tasteProfile.archetype.emoji} My BrandBite Taste Profile: ${tasteProfile.archetype.title}`,
+          text: tasteProfile.shareText,
+          url: "https://eatbrandbite.com",
+        });
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(tasteProfile.shareText);
+        showCopyToast("Copied your Taste Profile card!");
+      }
+    } catch {
+      // User cancelled native share sheet
+    }
+  };
 
   const starterSuggestions = getSuggestedBrands(followedBrands, 6);
 
@@ -529,29 +554,56 @@ export function MyBrandBiteDrawer({
                 recommendations alongside similar tasters.
               </p>
 
-              {/* Taste DNA summary card */}
-              {tasteDna.topTags.length > 0 && (ratingsList.length >= 2 || watchlistList.length >= 1) && (
-                <div className="rounded-xl border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/6 p-3 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
-                      <Sparkles className="w-3 h-3" aria-hidden="true" />
-                      Your Taste DNA
+              {/* Shareable Social Taste Profile Card */}
+              {(tasteProfile.unlocked || tasteProfile.topTags.length > 0) && (
+                <div className="rounded-2xl border border-[var(--accent-brand)]/35 bg-gradient-to-br from-[var(--accent-brand)]/10 via-[var(--bg-muted-card)] to-[var(--bg-surface)] p-3.5 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 space-y-0.5">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                        <Sparkles className="w-3 h-3" aria-hidden="true" />
+                        Your Taste Profile
+                      </span>
+                      <p className="text-sm font-black text-[var(--text-primary)] leading-snug">
+                        {tasteProfile.archetype.emoji} {tasteProfile.archetype.title}
+                      </p>
+                      <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                        {tasteProfile.archetype.tagline}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleShareTasteProfile()}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
+                    >
+                      <Share2 className="w-3 h-3" aria-hidden="true" />
+                      Share
+                    </button>
+                  </div>
+
+                  {tasteProfile.topTags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {tasteProfile.topTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-primary)]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--border-subtle)] text-[10px] font-bold text-[var(--text-secondary)]">
+                    <span className="truncate">
+                      {tasteProfile.topBrands.length > 0
+                        ? `Top brands: ${tasteProfile.topBrands.join(" · ")}`
+                        : "Rate & follow brands to sharpen your profile"}
                     </span>
-                    {ratingsList.length > 0 && (
-                      <span className="text-[10px] font-bold text-[var(--text-secondary)] tabular-nums">
-                        {ratingsList.length} rated • {tasteDna.avgRating.toFixed(1)}★ avg
+                    {tasteProfile.ratedCount > 0 && (
+                      <span className="tabular-nums shrink-0 text-[var(--text-primary)]">
+                        {tasteProfile.ratedCount} rated • {tasteProfile.avgRating.toFixed(1)}★
                       </span>
                     )}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {tasteDna.topTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-primary)]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
                   </div>
                 </div>
               )}
@@ -569,10 +621,16 @@ export function MyBrandBiteDrawer({
 
                   <div className="space-y-2">
                     {watchlistList.map((w) => {
-                      const liveItem = BRAND_CATALOGS[w.brandSlug]?.items.find(
-                        (i) => i.slug === w.flavorSlug
-                      );
+                      const isSpecial = w.catalogId === "specials";
+                      const liveItem = !isSpecial
+                        ? BRAND_CATALOGS[w.brandSlug]?.items.find(
+                            (i) => i.slug === w.flavorSlug
+                          )
+                        : null;
                       const status = liveItem?.status || w.statusAtSave;
+                      const itemHref = isSpecial
+                        ? `/specials#${w.flavorSlug}`
+                        : `/brands/${w.brandSlug}#menu-tracker`;
                       return (
                         <div
                           key={w.key}
@@ -585,7 +643,7 @@ export function MyBrandBiteDrawer({
                           <div className="min-w-0 space-y-1">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <Link
-                                href={`/brands/${w.brandSlug}#menu-tracker`}
+                                href={`/brands/${w.brandSlug}`}
                                 onClick={onClose}
                                 className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] hover:underline"
                               >
@@ -606,7 +664,7 @@ export function MyBrandBiteDrawer({
                               ) : null}
                             </div>
                             <Link
-                              href={`/brands/${w.brandSlug}#menu-tracker`}
+                              href={itemHref}
                               onClick={onClose}
                               className="block text-xs font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] leading-snug transition-colors"
                             >

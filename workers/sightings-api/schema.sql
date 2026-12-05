@@ -213,7 +213,8 @@ CREATE INDEX IF NOT EXISTS idx_followed_brands_pseudo
 CREATE TABLE IF NOT EXISTS user_preferences (
   pseudo_id TEXT PRIMARY KEY,
   last_alerts_seen_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  hub_layout_json TEXT
 );
 
 -- Cloudflare D1 Schema for Ephemeral 6-Digit Email Login Codes (Zero raw email stored!)
@@ -291,6 +292,9 @@ CREATE TABLE IF NOT EXISTS item_ratings (
   user_id TEXT,
   rating INTEGER NOT NULL,
   note TEXT,
+  label TEXT NOT NULL DEFAULT '',
+  brand TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT '',
   updated_at TEXT NOT NULL,
   PRIMARY KEY (item_id, flavor_key, voter_hash)
 );
@@ -300,6 +304,9 @@ CREATE INDEX IF NOT EXISTS idx_item_ratings_item
 
 CREATE INDEX IF NOT EXISTS idx_item_ratings_voter
   ON item_ratings (voter_hash, updated_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_item_ratings_user
+  ON item_ratings (user_id, updated_at DESC);
 
 -- Cloudflare D1 Schema for Cross-Device Flavor Watchlist (Zero PII, keyed by pseudo_id)
 CREATE TABLE IF NOT EXISTS user_flavor_watchlist (

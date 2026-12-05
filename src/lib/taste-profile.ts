@@ -198,16 +198,22 @@ export async function saveFlavorRating(params: {
     weight: delta,
   });
 
-  // Best-effort sync to Cloudflare D1 so community averages & collaborative recommendations learn
+  // Best-effort sync to Cloudflare D1 so community averages, collaborative recs & cross-device ratings learn
   if (typeof window !== "undefined") {
     const session = readGoogleSession();
     fetch(`${API_BASE}/ratings`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(session?.idToken ? { Authorization: `Bearer ${session.idToken}` } : {}),
+      },
       body: JSON.stringify({
         itemId: normItemId,
         flavorKey: normFlavorKey,
         brandSlug: entry.brandSlug,
+        label: entry.label,
+        brand: entry.brand,
+        category: entry.category || "",
         rating: clamped,
         note: cleanNote || "",
         clientId: getClientId(),
@@ -233,7 +239,10 @@ export function removeFlavorRating(key: string): void {
     const session = readGoogleSession();
     fetch(`${API_BASE}/ratings`, {
       method: "DELETE",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(session?.idToken ? { Authorization: `Bearer ${session.idToken}` } : {}),
+      },
       body: JSON.stringify({
         itemId: target.itemId,
         flavorKey: target.flavorKey,
@@ -283,6 +292,94 @@ export async function fetchCommunityRatings(itemIds: string[]): Promise<{
   }
 }
 
+let ratingsSyncedPseudoId: string | null = null;
+let ratingsSyncInFlight: Promise<void> | null = null;
+let ratingsAuthListenerBound = false;
+
+async function syncRatingsForSession(session: GoogleUserSession | null): Promise<void> {
+  if (typeof window === "undefined") return;
+
+  if (!session) {
+    if (ratingsSyncedPseudoId !== null) {
+      ratingsSyncedPseudoId = null;
+      writeLocalRatings({});
+    }
+    return;
+  }
+
+  if (ratingsSyncedPseudoId === session.pseudoId) return;
+  if (ratingsSyncInFlight) return ratingsSyncInFlight;
+
+  ratingsSyncInFlight = (async () => {
+    try {
+      const localItems = Object.values(readLocalRatings());
+      const res =
+        localItems.length > 0
+          ? await fetch(`${API_BASE}/me/ratings`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${session.idToken}`,
+              },
+              body: JSON.stringify({ action: "merge", items: localItems }),
+            })
+          : await fetch(`${API_BASE}/me/ratings`, {
+              method: "GET",
+              headers: {
+                Accept: "application/json",
+                Authorization: `Bearer ${session.idToken}`,
+              },
+            });
+
+      if (res.status === 401) {
+        clearGoogleSession();
+        return;
+      }
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data?.ok || !Array.isArray(data.items)) return;
+
+      const mergedMap: Record<string, UserFlavorRating> = {};
+      const existingKeys = new Set(Object.keys(readLocalRatings()));
+      for (const item of data.items as UserFlavorRating[]) {
+        if (item && item.key && item.itemId) {
+          mergedMap[item.key] = item;
+          // Hydrate local taste signals for ratings synced from another device
+          if (!existingKeys.has(item.key)) {
+            const delta =
+              item.rating >= 4 ? (item.rating === 5 ? 5 : 3) : item.rating <= 2 ? -2.5 : 1;
+            recordTasteSignal({
+              itemId: item.itemId,
+              brandSlug: item.brandSlug,
+              category: item.category,
+              text: `${item.brand} ${item.label}`,
+              weight: delta,
+            });
+          }
+        }
+      }
+
+      ratingsSyncedPseudoId = session.pseudoId;
+      writeLocalRatings(mergedMap);
+    } catch {
+      // Keep local ratings intact offline
+    } finally {
+      ratingsSyncInFlight = null;
+    }
+  })();
+
+  return ratingsSyncInFlight;
+}
+
+function ensureRatingsAuthListener(): void {
+  if (typeof window === "undefined" || ratingsAuthListenerBound) return;
+  ratingsAuthListenerBound = true;
+  window.addEventListener(AUTH_CHANGED_EVENT, (e: Event) => {
+    const detail = (e as CustomEvent<GoogleUserSession | null>).detail;
+    void syncRatingsForSession(detail ?? readGoogleSession());
+  });
+}
+
 export function useRatings(): {
   ratings: Record<string, UserFlavorRating>;
   ratingsList: UserFlavorRating[];
@@ -292,11 +389,13 @@ export function useRatings(): {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    ensureRatingsAuthListener();
     const sync = () => {
       setRatings(readLocalRatings());
       setHydrated(true);
     };
     sync();
+    void syncRatingsForSession(readGoogleSession());
     const onStorage = (e: StorageEvent) => {
       if (e.key === RATINGS_STORAGE_KEY) sync();
     };
@@ -654,6 +753,89 @@ export function readHubLayout(): HubLayoutPrefs {
   }
 }
 
+let hubLayoutSyncedPseudoId: string | null = null;
+let hubLayoutSyncInFlight: Promise<void> | null = null;
+let hubLayoutAuthListenerBound = false;
+
+function pushHubLayoutToServer(layout: HubLayoutPrefs): void {
+  if (typeof window === "undefined") return;
+  const session = readGoogleSession();
+  if (!session?.idToken) return;
+  fetch(`${API_BASE}/me/hub-layout`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.idToken}`,
+    },
+    body: JSON.stringify({ layout }),
+    keepalive: true,
+  }).catch(() => {
+    // Keep local layout intact offline
+  });
+}
+
+async function syncHubLayoutForSession(session: GoogleUserSession | null): Promise<void> {
+  if (typeof window === "undefined") return;
+  if (!session) {
+    hubLayoutSyncedPseudoId = null;
+    return;
+  }
+  if (hubLayoutSyncedPseudoId === session.pseudoId) return;
+  if (hubLayoutSyncInFlight) return hubLayoutSyncInFlight;
+
+  hubLayoutSyncInFlight = (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/me/hub-layout`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${session.idToken}`,
+        },
+      });
+      if (res.status === 401) {
+        clearGoogleSession();
+        return;
+      }
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data?.ok) return;
+
+      hubLayoutSyncedPseudoId = session.pseudoId;
+      if (data.layout && typeof data.layout === "object") {
+        const synced: HubLayoutPrefs = {
+          showRecommended: data.layout.showRecommended !== false,
+          showSpecials: data.layout.showSpecials !== false,
+          showPolls: data.layout.showPolls !== false,
+          showTrending: data.layout.showTrending !== false,
+        };
+        localStorage.setItem(HUB_LAYOUT_STORAGE_KEY, JSON.stringify(synced));
+        window.dispatchEvent(new CustomEvent(HUB_LAYOUT_CHANGED_EVENT));
+      } else {
+        // Seed server with local custom layout if the guest customized before signing in
+        const localRaw = localStorage.getItem(HUB_LAYOUT_STORAGE_KEY);
+        if (localRaw) {
+          pushHubLayoutToServer(readHubLayout());
+        }
+      }
+    } catch {
+      // Ignore offline errors
+    } finally {
+      hubLayoutSyncInFlight = null;
+    }
+  })();
+
+  return hubLayoutSyncInFlight;
+}
+
+function ensureHubLayoutAuthListener(): void {
+  if (typeof window === "undefined" || hubLayoutAuthListenerBound) return;
+  hubLayoutAuthListenerBound = true;
+  window.addEventListener(AUTH_CHANGED_EVENT, (e: Event) => {
+    const detail = (e as CustomEvent<GoogleUserSession | null>).detail;
+    void syncHubLayoutForSession(detail ?? readGoogleSession());
+  });
+}
+
 export function updateHubLayout(patch: Partial<HubLayoutPrefs>): HubLayoutPrefs {
   const next: HubLayoutPrefs = { ...readHubLayout(), ...patch };
   if (typeof window !== "undefined") {
@@ -663,6 +845,7 @@ export function updateHubLayout(patch: Partial<HubLayoutPrefs>): HubLayoutPrefs 
     } catch {
       // Ignore storage errors
     }
+    pushHubLayoutToServer(next);
   }
   return next;
 }
@@ -675,6 +858,7 @@ export function resetHubLayout(): HubLayoutPrefs {
     } catch {
       // Ignore
     }
+    pushHubLayoutToServer(DEFAULT_HUB_LAYOUT);
   }
   return DEFAULT_HUB_LAYOUT;
 }
@@ -684,11 +868,13 @@ export function useHubLayout(): { layout: HubLayoutPrefs; hydrated: boolean } {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    ensureHubLayoutAuthListener();
     const sync = () => {
       setLayout(readHubLayout());
       setHydrated(true);
     };
     sync();
+    void syncHubLayoutForSession(readGoogleSession());
     const onStorage = (e: StorageEvent) => {
       if (e.key === HUB_LAYOUT_STORAGE_KEY) sync();
     };
@@ -1124,4 +1310,191 @@ export function computeTasteDna(
 
   return { topTags, ratedCount, avgRating };
 }
+
+export interface TasteProfileArchetype {
+  emoji: string;
+  title: string;
+  tagline: string;
+}
+
+export interface TasteProfileSummary {
+  unlocked: boolean;
+  archetype: TasteProfileArchetype;
+  topTags: string[];
+  topBrands: string[];
+  ratedCount: number;
+  avgRating: number;
+  watchedCount: number;
+  followedCount: number;
+  shareText: string;
+}
+
+export function computeTasteProfile(params: {
+  signals: TasteSignalsState;
+  ratingsList: UserFlavorRating[];
+  watchlistList: WatchedFlavorItem[];
+  followedBrandNames?: string[];
+  followedBrandSlugs?: string[];
+  handle?: string | null;
+}): TasteProfileSummary {
+  const {
+    signals,
+    ratingsList,
+    watchlistList,
+    followedBrandNames = [],
+    followedBrandSlugs = [],
+    handle,
+  } = params;
+
+  const dna = computeTasteDna(signals, ratingsList);
+  const totalActions =
+    ratingsList.length + watchlistList.length + followedBrandSlugs.length;
+  const unlocked = totalActions >= 2;
+
+  // Score brands from 4-5★ ratings, watchlist saves, follows, and viewing affinity
+  const brandScore = new Map<string, { name: string; score: number }>();
+  const addBrandScore = (slug: string, name: string, pts: number) => {
+    const k = slug.trim().toLowerCase();
+    if (!k || k === "industry-wire") return;
+    const prev = brandScore.get(k);
+    brandScore.set(k, {
+      name: name || prev?.name || k,
+      score: (prev?.score || 0) + pts,
+    });
+  };
+
+  for (const r of ratingsList) {
+    if (r.rating >= 4) {
+      addBrandScore(r.brandSlug, r.brand, r.rating === 5 ? 6 : 4);
+    }
+  }
+  for (const w of watchlistList) {
+    addBrandScore(w.brandSlug, w.brand, 4);
+  }
+  followedBrandSlugs.forEach((slug, i) => {
+    addBrandScore(slug, followedBrandNames[i] || slug, 5);
+  });
+
+  const topBrands = Array.from(brandScore.values())
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((b) => b.name);
+
+  // Pick a playful, earned Taste Archetype
+  const slugSet = new Set([
+    ...followedBrandSlugs.map((s) => s.toLowerCase()),
+    ...ratingsList.map((r) => r.brandSlug.toLowerCase()),
+    ...watchlistList.map((w) => w.brandSlug.toLowerCase()),
+  ]);
+  const tagAff = signals.tagAffinity || {};
+
+  let archetype: TasteProfileArchetype = {
+    emoji: "✨",
+    title: "Flavor Explorer",
+    tagline: "Always first in line for limited drops and seasonal collabs.",
+  };
+
+  if ((tagAff["dairy-free"] || 0) >= 3) {
+    archetype = {
+      emoji: "🌾",
+      title: "Oat-Milk Connoisseur",
+      tagline: "Tracking the best dairy-free pints, oat-milk lattes & plant-based drops.",
+    };
+  } else if (
+    (tagAff["cookie"] || 0) >= 4 ||
+    slugSet.has("crumbl") ||
+    slugSet.has("insomnia-cookies") ||
+    slugSet.has("levain-bakery")
+  ) {
+    archetype = {
+      emoji: "🍪",
+      title: "Pink-Box Chaser",
+      tagline: "Lives for weekly cookie rotations, warm bakery drops & vault comebacks.",
+    };
+  } else if (
+    (tagAff["ice-cream"] || 0) >= 4 ||
+    slugSet.has("ben-and-jerrys") ||
+    slugSet.has("salt-and-straw") ||
+    slugSet.has("jenis")
+  ) {
+    archetype = {
+      emoji: "🍨",
+      title: "Pint Devotee",
+      tagline: "Small-batch scoops, swirl-packed pints & seasonal freezer-aisle finds.",
+    };
+  } else if ((tagAff["breakfast"] || 0) >= 4 || slugSet.has("popup-bagels")) {
+    archetype = {
+      emoji: "🥯",
+      title: "Schmear Hunter",
+      tagline: "Early-morning bagel drops, rotating schmears & breakfast runs.",
+    };
+  } else if ((tagAff["spicy"] || 0) >= 4 || (tagAff["chicken"] || 0) >= 5) {
+    archetype = {
+      emoji: "🌶️",
+      title: "Heat Seeker",
+      tagline: "Chasing hot-honey glazes, crispy chicken drops & spicy menu launches.",
+    };
+  } else if (
+    (tagAff["coffee"] || 0) >= 4 ||
+    slugSet.has("starbucks") ||
+    slugSet.has("dunkin") ||
+    slugSet.has("dutch-bros")
+  ) {
+    archetype = {
+      emoji: "☕",
+      title: "Cold-Foam Regular",
+      tagline: "First to test every seasonal latte, cold foam & drive-thru drink drop.",
+    };
+  } else if (
+    (tagAff["grocery"] || 0) >= 4 ||
+    slugSet.has("trader-joes") ||
+    slugSet.has("costco") ||
+    slugSet.has("aldi")
+  ) {
+    archetype = {
+      emoji: "🛒",
+      title: "Aisle Hunter",
+      tagline: "Spotting Trader Joe's sleepers, Costco bakery hits & limited snack pouches.",
+    };
+  } else if ((tagAff["deal"] || 0) >= 4) {
+    archetype = {
+      emoji: "🏷️",
+      title: "Deal Sniper",
+      tagline: "Never pays full price — verified promo codes, BOGOs & app freebies first.",
+    };
+  }
+
+  const headerLine = handle
+    ? `${archetype.emoji} ${handle}'s BrandBite Taste Profile: ${archetype.title}`
+    : `${archetype.emoji} My BrandBite Taste Profile: ${archetype.title}`;
+
+  const parts = [headerLine];
+  if (dna.topTags.length > 0) {
+    parts.push(`Top tastes: ${dna.topTags.join(" · ")}`);
+  }
+  if (topBrands.length > 0) {
+    parts.push(`Favorite brands: ${topBrands.join(", ")}`);
+  }
+  if (dna.ratedCount > 0) {
+    parts.push(
+      `${dna.avgRating.toFixed(1)}★ avg across ${dna.ratedCount} ${
+        dna.ratedCount === 1 ? "tasting" : "tastings"
+      }`
+    );
+  }
+  parts.push("Track menus & build yours at https://eatbrandbite.com");
+
+  return {
+    unlocked,
+    archetype,
+    topTags: dna.topTags,
+    topBrands,
+    ratedCount: dna.ratedCount,
+    avgRating: dna.avgRating,
+    watchedCount: watchlistList.length,
+    followedCount: followedBrandSlugs.length,
+    shareText: parts.join("\n"),
+  };
+}
+
 

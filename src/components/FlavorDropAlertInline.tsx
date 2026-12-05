@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Bell, CheckCircle2, Mail, X } from "lucide-react";
 import { NEWSLETTER_FORM_ACTION } from "@/data/socials";
 import { recordNewsletterSignup } from "@/lib/telemetry";
@@ -9,6 +9,8 @@ import {
   useDropAlertEmailSaved,
   type WatchedFlavorItem,
 } from "@/lib/taste-profile";
+
+const ALERTS_SUBSCRIBE_URL = "https://api.eatbrandbite.com/alerts/subscribe";
 
 interface FlavorDropAlertInlineProps {
   watchedItems: WatchedFlavorItem[];
@@ -22,7 +24,9 @@ export function FlavorDropAlertInline({
   const { saved, hydrated } = useDropAlertEmailSaved();
   const [dismissed, setDismissed] = useState(false);
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submittedLocal, setSubmittedLocal] = useState(false);
+  const fallbackFormRef = useRef<HTMLFormElement | null>(null);
 
   if (!hydrated || saved || dismissed || watchedItems.length === 0) {
     return null;
@@ -46,17 +50,50 @@ export function FlavorDropAlertInline({
     );
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    if (!email.trim() || !email.includes("@")) {
-      e.preventDefault();
+  const buildAlertTags = (): string[] => {
+    const tags = new Set<string>(["drop-alerts"]);
+    for (const item of watchedItems.slice(0, 4)) {
+      if (item.brandSlug) tags.add(`watch:${item.brandSlug}`);
+      if (item.flavorSlug) tags.add(`flavor:${item.flavorSlug}`);
+    }
+    return Array.from(tags).slice(0, 6);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !cleanEmail.includes("@") || submitting) {
       return;
     }
+    setSubmitting(true);
     recordNewsletterSignup("flavor_watchlist");
-    markDropAlertEmailSaved();
-    if (!NEWSLETTER_FORM_ACTION) {
-      e.preventDefault();
-      setSubmittedLocal(true);
+
+    try {
+      const res = await fetch(ALERTS_SUBSCRIBE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: cleanEmail,
+          tags: buildAlertTags(),
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok && data.mode === "kit-api") {
+        markDropAlertEmailSaved();
+        setSubmittedLocal(true);
+        setSubmitting(false);
+        return;
+      }
+    } catch {
+      // Fall through to standard Kit form POST
     }
+
+    markDropAlertEmailSaved();
+    if (NEWSLETTER_FORM_ACTION && fallbackFormRef.current) {
+      fallbackFormRef.current.submit();
+    }
+    setSubmittedLocal(true);
+    setSubmitting(false);
   };
 
   return (
@@ -91,10 +128,7 @@ export function FlavorDropAlertInline({
       </div>
 
       <form
-        method="POST"
-        action={NEWSLETTER_FORM_ACTION || undefined}
-        target="_blank"
-        onSubmit={handleSubmit}
+        onSubmit={(e) => void handleSubmit(e)}
         className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
       >
         <div className="relative flex-1 min-w-0">
@@ -115,11 +149,25 @@ export function FlavorDropAlertInline({
         </div>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+          disabled={submitting}
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] disabled:opacity-60 px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors cursor-pointer shrink-0 whitespace-nowrap"
         >
-          Notify Me
+          {submitting ? "Saving..." : "Notify Me"}
         </button>
       </form>
+
+      {NEWSLETTER_FORM_ACTION && (
+        <form
+          ref={fallbackFormRef}
+          method="POST"
+          action={NEWSLETTER_FORM_ACTION}
+          target="_blank"
+          className="hidden"
+          aria-hidden="true"
+        >
+          <input type="hidden" name="email_address" value={email.trim()} />
+        </form>
+      )}
     </div>
   );
 }

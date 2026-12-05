@@ -94,7 +94,7 @@ import {
   usePersonalization,
 } from "@/lib/personalization";
 import {
-  computeTasteDna,
+  computeTasteProfile,
   fetchCommunityRatings,
   pickRecommendedItems,
   recordTasteSignal,
@@ -1616,9 +1616,25 @@ export function HomeFeed({
     return count;
   }, [visitPulse, allUnifiedItems, followedSet]);
 
-  const tasteDna = useMemo(
-    () => computeTasteDna(tasteSignals, ratingsList),
-    [tasteSignals, ratingsList]
+  const brandNameBySlug = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const b of BRANDS) map.set(b.slug.toLowerCase(), b.name);
+    return map;
+  }, []);
+
+  const tasteProfile = useMemo(
+    () =>
+      computeTasteProfile({
+        signals: tasteSignals,
+        ratingsList,
+        watchlistList,
+        followedBrandSlugs: followedBrands,
+        followedBrandNames: followedBrands.map(
+          (slug) => brandNameBySlug.get(slug.toLowerCase()) || slug
+        ),
+        handle: googleUser?.handle || null,
+      }),
+    [tasteSignals, ratingsList, watchlistList, followedBrands, brandNameBySlug, googleUser?.handle]
   );
 
   const savedLogCount = ratingsList.length + watchlistList.length;
@@ -1807,11 +1823,12 @@ export function HomeFeed({
     (selectedCategory !== "All Categories" ? 1 : 0) +
     (selectedSourceId !== "all" ? 1 : 0);
 
-  const showTasteDnaChip =
-    tasteDna.topTags.length > 0 &&
-    (tasteDna.ratedCount > 0 || watchlistList.length > 0 || visitPulse.visitCount >= 2);
+  const showTasteProfileChip =
+    tasteProfile.unlocked ||
+    (tasteProfile.topTags.length > 0 &&
+      (tasteProfile.ratedCount > 0 || watchlistList.length > 0 || visitPulse.visitCount >= 2));
   const showHubPulseBar =
-    liveWatchedDrops.length > 0 || newSinceLastVisitCount > 0 || showTasteDnaChip;
+    liveWatchedDrops.length > 0 || newSinceLastVisitCount > 0 || showTasteProfileChip;
 
   const hubPulseBar = showHubPulseBar ? (
     <div className="flex flex-wrap items-center gap-2 text-[11px]">
@@ -1842,19 +1859,21 @@ export function HomeFeed({
           </span>
         </button>
       )}
-      {showTasteDnaChip && (
+      {showTasteProfileChip && (
         <button
           type="button"
           onClick={() => openAccountDrawer("ratings")}
           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
         >
-          <Star className="w-3 h-3 fill-amber-400 text-amber-400 shrink-0" aria-hidden="true" />
+          <span aria-hidden="true">{tasteProfile.archetype.emoji}</span>
           <span>
-            Taste DNA:{" "}
             <strong className="text-[var(--text-primary)]">
-              {tasteDna.topTags.join(" · ")}
+              {tasteProfile.archetype.title}
             </strong>
-            {tasteDna.ratedCount > 0 ? ` • ${tasteDna.ratedCount} rated` : ""}
+            {tasteProfile.topTags.length > 0
+              ? ` • ${tasteProfile.topTags.slice(0, 2).join(" · ")}`
+              : ""}
+            {tasteProfile.ratedCount > 0 ? ` • ${tasteProfile.ratedCount} rated` : ""}
           </span>
         </button>
       )}

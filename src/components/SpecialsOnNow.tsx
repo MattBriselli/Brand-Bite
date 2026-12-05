@@ -24,12 +24,16 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { FlavorStarRater } from "@/components/FlavorStarRater";
+import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
+import { showCopyToast } from "@/components/CopyToastHost";
 import { usePersonalization } from "@/lib/personalization";
 import {
   fetchCommunityRatings,
   makeFlavorKey,
   makeRatingKey,
+  toggleWatchFlavor,
   useRatings,
+  useWatchlist,
   type CommunityRatingAggregate,
 } from "@/lib/taste-profile";
 import { fetchCommentCounts } from "@/lib/upvotes";
@@ -192,6 +196,7 @@ export function SpecialsOnNow({
 
   const { followedBrands, hydrated: personalizationHydrated } = usePersonalization();
   const { ratings } = useRatings();
+  const { watchlist, watchlistList } = useWatchlist();
   const [communityRatings, setCommunityRatings] = useState<
     Record<string, CommunityRatingAggregate>
   >({});
@@ -455,6 +460,30 @@ export function SpecialsOnNow({
     const currentlyActive = Boolean(userVotes[itemId]?.[reactionType]);
     const action = currentlyActive ? "remove" : "add";
 
+    // Also mirror "Want to Try" into the user's cross-device Flavor Watchlist
+    if (reactionType === "want") {
+      const targetSpecial = WEEKLY_SPECIALS.find((s) => s.id === itemId);
+      if (targetSpecial) {
+        const watchKey = makeRatingKey("specials", targetSpecial.id);
+        const alreadyWatched = Boolean(watchlist[watchKey]);
+        if ((action === "add" && !alreadyWatched) || (action === "remove" && alreadyWatched)) {
+          const res = toggleWatchFlavor({
+            catalogId: "specials",
+            flavorSlug: targetSpecial.id,
+            name: `${targetSpecial.brand}: ${targetSpecial.headline}`,
+            brand: targetSpecial.brand,
+            brandSlug: targetSpecial.brandSlug,
+            status: "new-drop",
+            windowLabel: targetSpecial.windowLabel,
+            tags: targetSpecial.flavors || [],
+          });
+          if (res.watching) {
+            showCopyToast(`Saved ${targetSpecial.brand} special to your Watchlist!`);
+          }
+        }
+      }
+    }
+
     // Optimistic UI update
     const nextVotes: UserVotes = {
       ...userVotes,
@@ -626,6 +655,10 @@ export function SpecialsOnNow({
           </div>
         )}
       </div>
+
+      {!compact && watchlistList.length > 0 && (
+        <FlavorDropAlertInline watchedItems={watchlistList} />
+      )}
 
       <div
         className={
