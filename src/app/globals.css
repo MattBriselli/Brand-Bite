@@ -608,3 +608,13 @@ details.faq-item::details-content {
   display: inline-flex;
 }
 
+/* Hide native browser search clear X on custom-cleared search inputs */
+input[type="search"].theme-input::-webkit-search-cancel-button,
+input[type="search"].theme-input::-webkit-search-decoration,
+input[type="search"].theme-input::-webkit-search-results-button,
+input[type="search"].theme-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+

@@ -14,6 +14,7 @@ import {
   Sparkles,
   Tag,
   Trash2,
+  X,
 } from "lucide-react";
 import {
   AUTH_CHANGED_EVENT,
@@ -71,8 +72,10 @@ export function DropsInboxClient() {
   const [session, setSession] = useState<GoogleUserSession | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [emails, setEmails] = useState<DropEmailItem[]>([]);
+  const [inboxAddress, setInboxAddress] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [forbidden, setForbidden] = useState(false);
   const [filter, setFilter] = useState<InboxFilter>("all");
   const [query, setQuery] = useState("");
@@ -93,6 +96,7 @@ export function DropsInboxClient() {
   const loadEmails = useCallback(async (idToken: string) => {
     setLoading(true);
     setError(null);
+    setAuthError(null);
     setForbidden(false);
     try {
       const res = await fetch(`${API_BASE}/drop-emails?limit=100`, {
@@ -101,21 +105,28 @@ export function DropsInboxClient() {
       if (res.status === 401) {
         clearGoogleSession();
         setSession(null);
+        setInboxAddress("");
+        setAuthError("Your session needs a fresh sign-in. Click below to sign in again.");
         return;
       }
       if (res.status === 403) {
         setForbidden(true);
         setEmails([]);
+        setInboxAddress("");
         return;
       }
       const data = (await res.json()) as {
         ok?: boolean;
+        inboxAddress?: string;
         emails?: DropEmailItem[];
         error?: string;
       };
       if (!res.ok || !data.ok) {
         setError(data.error || "Could not load inbox.");
         return;
+      }
+      if (typeof data.inboxAddress === "string") {
+        setInboxAddress(data.inboxAddress);
       }
       const list = data.emails || [];
       setEmails(list);
@@ -135,22 +146,36 @@ export function DropsInboxClient() {
   }, [hydrated, session?.idToken, loadEmails]);
 
   const handleSignIn = async () => {
+    setAuthError(null);
     const res = await signInWithGoogleEmailOnly({
-      actionLabel: "open the private drops@eatbrandbite.com inbox",
+      actionLabel: "open the private owner inbox",
     });
     if (res.ok) {
+      setForbidden(false);
       setSession(res.session);
+    } else if (!res.cancelled) {
+      setAuthError(res.error || "Sign-in did not complete. Please try again.");
     }
   };
 
+  const handleSwitchAccount = async () => {
+    clearGoogleSession();
+    setSession(null);
+    setForbidden(false);
+    setEmails([]);
+    setInboxAddress("");
+    await handleSignIn();
+  };
+
   const handleCopyAddress = async () => {
+    if (!inboxAddress) return;
     try {
-      await navigator.clipboard.writeText("drops@eatbrandbite.com");
+      await navigator.clipboard.writeText(inboxAddress);
       setCopiedAddr(true);
-      showCopyToast("Copied drops@eatbrandbite.com!");
+      showCopyToast(`Copied ${inboxAddress}!`);
       window.setTimeout(() => setCopiedAddr(false), 2000);
     } catch {
-      showCopyToast("drops@eatbrandbite.com");
+      showCopyToast(inboxAddress);
     }
   };
 
@@ -233,12 +258,17 @@ export function DropsInboxClient() {
           </div>
           <div className="space-y-1.5">
             <h1 className="text-xl font-black text-[var(--text-primary)]">
-              drops@eatbrandbite.com Inbox
+              Private Owner Inbox
             </h1>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Private brand-newsletter inbox for Matty B. Sign in with your BrandBite admin Google account to view confirmation links, promo codes, and incoming drops.
+              Sign in with your BrandBite owner Google account to view incoming brand newsletters, confirmation links, and promo codes.
             </p>
           </div>
+          {authError && (
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-800 dark:text-amber-200">
+              {authError}
+            </div>
+          )}
           <button
             type="button"
             onClick={() => void handleSignIn()}
@@ -255,14 +285,24 @@ export function DropsInboxClient() {
   if (forbidden) {
     return (
       <div className="max-w-md mx-auto px-4 py-16">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 text-center space-y-3 shadow-sm">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 text-center space-y-4 shadow-sm">
           <Lock className="w-8 h-8 text-[var(--accent-brand)] mx-auto" aria-hidden="true" />
-          <h1 className="text-lg font-black text-[var(--text-primary)]">
-            Private Owner Inbox
-          </h1>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            This account isn&apos;t authorized to view <strong>drops@eatbrandbite.com</strong>. Sign in with your owner email to access it.
-          </p>
+          <div className="space-y-1.5">
+            <h1 className="text-lg font-black text-[var(--text-primary)]">
+              Private Owner Inbox
+            </h1>
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Signed in as <strong className="text-[var(--text-primary)]">{session.handle}</strong>, which doesn&apos;t have owner access yet. Sign out and sign back in with an authorized owner email to refresh your permissions.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => void handleSwitchAccount()}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-4 py-2.5 text-sm font-extrabold text-white transition-colors cursor-pointer"
+          >
+            <Mail className="w-4 h-4" aria-hidden="true" />
+            Sign Out &amp; Sign In Again
+          </button>
         </div>
       </div>
     );
@@ -278,18 +318,20 @@ export function DropsInboxClient() {
               <Inbox className="w-4 h-4" aria-hidden="true" />
               Private Brand Drops Web Inbox
             </span>
-            <button
-              type="button"
-              onClick={() => void handleCopyAddress()}
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-0.5 text-xs font-mono font-bold text-[var(--text-primary)] cursor-pointer transition-colors"
-            >
-              <span>drops@eatbrandbite.com</span>
-              {copiedAddr ? (
-                <Check className="w-3 h-3 text-emerald-600" aria-hidden="true" />
-              ) : (
-                <Copy className="w-3 h-3 text-[var(--text-secondary)]" aria-hidden="true" />
-              )}
-            </button>
+            {inboxAddress && (
+              <button
+                type="button"
+                onClick={() => void handleCopyAddress()}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-0.5 text-xs font-mono font-bold text-[var(--text-primary)] cursor-pointer transition-colors"
+              >
+                <span>{inboxAddress}</span>
+                {copiedAddr ? (
+                  <Check className="w-3 h-3 text-emerald-600" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-3 h-3 text-[var(--text-secondary)]" aria-hidden="true" />
+                )}
+              </button>
+            )}
           </div>
           <h1 className="text-2xl font-black text-[var(--text-primary)] tracking-tight">
             Incoming Brand Newsletters &amp; Confirmations
@@ -347,8 +389,18 @@ export function DropsInboxClient() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search brands, codes, subjects..."
-            className="theme-input w-64 rounded-xl border pl-8 pr-3 py-1.5 text-xs focus:outline-none"
+            className="theme-input w-64 rounded-xl border pl-8 pr-7 py-1.5 text-xs focus:outline-none"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear inbox search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -364,12 +416,15 @@ export function DropsInboxClient() {
           <Mail className="w-8 h-8 text-[var(--text-secondary)] mx-auto opacity-60" aria-hidden="true" />
           <p className="text-sm font-black text-[var(--text-primary)]">
             {emails.length === 0
-              ? "No emails received at drops@eatbrandbite.com yet"
+              ? "No emails received yet"
               : "No emails match that filter"}
           </p>
           <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
             Sign up for brand newsletters using{" "}
-            <strong className="text-[var(--text-primary)]">drops@eatbrandbite.com</strong> — confirmation links, promo codes, product photos, and text will appear here within seconds!
+            <strong className="text-[var(--text-primary)]">
+              {inboxAddress || "your private drops address"}
+            </strong>{" "}
+            — confirmation links, promo codes, product photos, and text will appear here within seconds!
           </p>
         </div>
       ) : (

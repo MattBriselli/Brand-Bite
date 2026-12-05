@@ -65,6 +65,7 @@ const GOOGLE_CLIENT_ID =
 
 const AUTHOR_EMAILS = new Set([
   "mattbriselli@gmail.com",
+  "mlbismematt@gmail.com",
   "hello@eatbrandbite.com",
 ]);
 
@@ -5206,5 +5207,14 @@ async function handleDropEmailsRequest(request, env, url) {
     processed: Boolean(row.processed),
   }));
 
-  return jsonResponse(request, { ok: true, count: emails.length, emails }, 200);
+  return jsonResponse(
+    request,
+    {
+      ok: true,
+      inboxAddress: "drops@eatbrandbite.com",
+      count: emails.length,
+      emails,
+    },
+    200
+  );
 }
