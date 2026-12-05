@@ -5108,23 +5108,62 @@ function parseInboundDropEmail(rawMime, subject) {
 }
 
 async function handleDropEmailsRequest(request, env, url) {
-  if (request.method !== "GET" && request.method !== "PATCH") {
+  if (
+    request.method !== "GET" &&
+    request.method !== "PATCH" &&
+    request.method !== "DELETE"
+  ) {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
   }
   const expected = (env.GH_WORKFLOW_TOKEN || "").trim();
-  const authHeader = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  const authHeader = (request.headers.get("Authorization") || "")
+    .replace(/^Bearer\s+/i, "")
+    .trim();
   const adminHeader = (request.headers.get("X-Admin-Token") || "").trim();
   const provided = authHeader || adminHeader;
-  if (!expected || !provided || provided !== expected) {
+
+  if (!provided) {
     return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
+  }
+
+  let authorized = Boolean(expected && provided === expected);
+  if (!authorized) {
+    const user = await verifyGoogleIdToken(provided, env);
+    if (!user) {
+      return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
+    }
+    if (!user.isAuthor) {
+      return jsonResponse(
+        request,
+        { ok: false, error: "Forbidden — owner account required" },
+        403
+      );
+    }
+    authorized = true;
+  }
+
+  if (request.method === "DELETE") {
+    const id = cleanText(url.searchParams.get("id") || "", 80);
+    if (!id) {
+      return jsonResponse(request, { ok: false, error: "Missing email id" }, 400);
+    }
+    await env.DB.prepare(`DELETE FROM brand_drop_emails WHERE id = ?`)
+      .bind(id)
+      .run();
+    return jsonResponse(request, { ok: true, deleted: id }, 200);
   }
 
   if (request.method === "PATCH") {
     const body = await request.json().catch(() => null);
-    const ids = Array.isArray(body?.ids) ? body.ids.filter((x) => typeof x === "string").slice(0, 50) : [];
+    const ids = Array.isArray(body?.ids)
+      ? body.ids.filter((x) => typeof x === "string").slice(0, 50)
+      : [];
+    const nextProcessed = body?.processed === false ? 0 : 1;
     for (const id of ids) {
-      await env.DB.prepare(`UPDATE brand_drop_emails SET processed = 1 WHERE id = ?`)
-        .bind(id)
+      await env.DB.prepare(
+        `UPDATE brand_drop_emails SET processed = ? WHERE id = ?`
+      )
+        .bind(nextProcessed, id)
         .run();
     }
     return jsonResponse(request, { ok: true, marked: ids.length }, 200);
