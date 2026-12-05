@@ -863,6 +863,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const closeArticleModal = () => {
     const lastId = activeModalItem?.id || null;
     const lastSource = modalSource;
+    restoredCardRef.current = null;
     setActiveModalItem(null);
     setModalSource("feed");
     syncCardQueryParam(null);
@@ -871,20 +872,94 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     }
   };
 
-  // Restore floating card when returning via browser Back from a standalone Original page (/?card=<id>)
+  const openCardById = (cardId: string) => {
+    const inCurrent = allUnifiedItems.find(
+      (i) => i.id === cardId && i.kind !== "sighting"
+    );
+    if (inCurrent) {
+      openArticleModal(inCurrent);
+      return true;
+    }
+    const art = ARTICLES.find((a) => a.id === cardId);
+    if (art) {
+      openArticleModal({
+        kind: "editorial",
+        id: art.id,
+        title: art.title,
+        href: `/reviews/${art.slug}`,
+        isExternal: false,
+        type: art.type,
+        brand: art.brand,
+        brandSlug: art.brandSlug,
+        category: art.category,
+        publishedAt: `${art.publishedAt}T12:00:00.000Z`,
+        publishedFormatted: art.publishedDateFormatted,
+        image: art.image,
+        imageAlt: art.imageAlt,
+        excerpt: art.excerpt,
+        sourceId: "brandbite-editorial",
+        sourceName: "BrandBite Original",
+        sourceBadgeColor: "#181512",
+        isCrossover: art.isCrossover,
+        crossoverBrands: art.crossoverBrands,
+        crossoverBrandSlugs: art.crossoverBrandSlugs,
+        editorialArticle: art,
+      });
+      return true;
+    }
+    const wire = (liveFeed.items || []).find((w) => w.id === cardId);
+    if (wire) {
+      openArticleModal({
+        kind: "wire",
+        id: wire.id,
+        title: wire.title,
+        href: wire.url,
+        isExternal: true,
+        type: wire.type,
+        brand: wire.brand,
+        brandSlug: wire.brandSlug,
+        category: wire.category,
+        publishedAt: wire.publishedAt,
+        publishedFormatted: wire.publishedFormatted,
+        image: wire.image,
+        imageAlt: `${wire.brand} — ${wire.title}`,
+        excerpt: wire.excerpt,
+        sourceId: wire.sourceId,
+        sourceName: wire.sourceName,
+        sourceBadgeColor: wire.sourceBadgeColor,
+        isCrossover: wire.isCrossover,
+        crossoverBrands: wire.crossoverBrands,
+        crossoverBrandSlugs: wire.crossoverBrandSlugs,
+        wireItem: wire,
+      });
+      return true;
+    }
+    return false;
+  };
+
+  // Restore floating card when navigating via /?card=<id> (from Drop Alerts or browser Back)
   const restoredCardRef = useRef<string | null>(null);
   useEffect(() => {
     const cardParam = searchParams.get("card");
     if (!cardParam || restoredCardRef.current === cardParam) return;
-    const found = allUnifiedItems.find(
-      (i) => i.id === cardParam && i.kind !== "sighting"
-    );
-    if (found) {
+    if (openCardById(cardParam)) {
       restoredCardRef.current = cardParam;
-      openArticleModal(found);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams, allUnifiedItems]);
+  }, [searchParams, allUnifiedItems, liveFeed.items]);
+
+  // Instant in-page card open when clicking a Drop Alert while already on / or /live
+  useEffect(() => {
+    const onOpenCard = (event: Event) => {
+      const detail = (event as CustomEvent<{ cardId?: string }>).detail;
+      if (!detail?.cardId) return;
+      restoredCardRef.current = detail.cardId;
+      openCardById(detail.cardId);
+    };
+    window.addEventListener("brandbite:open-card", onOpenCard);
+    return () => window.removeEventListener("brandbite:open-card", onOpenCard);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allUnifiedItems, liveFeed.items, nowMs, brokenImageIds]);
 
   const handleToggleUpvote = async (itemId: string, _fallbackItem?: UnifiedCardItem) => {
     void _fallbackItem;

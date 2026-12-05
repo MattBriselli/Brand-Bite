@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import {
   Bell,
   Check,
-  ExternalLink,
+  ChevronRight,
   LogIn,
   LogOut,
   Sparkles,
@@ -311,71 +311,72 @@ export function MyBrandBiteDrawer({
                 </div>
 
                 {alerts.map((alert) => {
-                  const content = (
-                    <div
-                      className={`group rounded-xl border p-3 flex items-start gap-3 transition-colors ${
-                        alert.isUnread
-                          ? "border-[var(--accent-brand)]/45 bg-[var(--bg-muted-card)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-muted-card)]/60"
-                      }`}
-                    >
-                      <BrandLogo slug={alert.brandSlug} name={alert.brand} size="sm" />
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex items-center gap-1.5 flex-wrap text-[10px] font-bold">
-                          {alert.isUnread && (
-                            <span
-                              className="inline-block w-2 h-2 rounded-full bg-[var(--accent-brand)] shrink-0"
-                              aria-label="New drop"
-                            />
-                          )}
-                          <span className="text-[var(--text-primary)] font-extrabold">
-                            {alert.brand}
-                          </span>
-                          {alert.isOriginal ? (
-                            <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 bg-[var(--accent-brand)] text-white uppercase tracking-wider">
-                              <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
-                              Original
-                            </span>
-                          ) : (
-                            <span className="rounded px-1.5 py-0.5 bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                              {alert.type}
-                            </span>
-                          )}
-                          <span className="text-[var(--text-secondary)]">
-                            • {alert.publishedFormatted}
-                          </span>
-                        </div>
-                        <p className="text-xs font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] leading-snug line-clamp-2 transition-colors">
-                          {alert.title}
-                        </p>
-                      </div>
-                      {alert.isExternal && (
-                        <ExternalLink
-                          className="w-3.5 h-3.5 text-[var(--text-secondary)] shrink-0 mt-1"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-                  );
+                  const cardHref = `/?card=${encodeURIComponent(alert.id)}`;
+                  const handleAlertClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+                    onClose();
+                    if (
+                      typeof window !== "undefined" &&
+                      (window.location.pathname === "/" ||
+                        window.location.pathname === "/live")
+                    ) {
+                      e.preventDefault();
+                      window.dispatchEvent(
+                        new CustomEvent("brandbite:open-card", {
+                          detail: { cardId: alert.id },
+                        })
+                      );
+                    }
+                  };
 
-                  return alert.isExternal ? (
-                    <a
-                      key={alert.id}
-                      href={alert.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block"
-                    >
-                      {content}
-                    </a>
-                  ) : (
+                  return (
                     <Link
                       key={alert.id}
-                      href={alert.href}
-                      onClick={onClose}
+                      href={cardHref}
+                      onClick={handleAlertClick}
                       className="block"
                     >
-                      {content}
+                      <div
+                        className={`group rounded-xl border p-3 flex items-start gap-3 transition-colors ${
+                          alert.isUnread
+                            ? "border-[var(--accent-brand)]/45 bg-[var(--bg-muted-card)]"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-muted-card)]/60"
+                        }`}
+                      >
+                        <BrandLogo slug={alert.brandSlug} name={alert.brand} size="sm" />
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex items-center gap-1.5 flex-wrap text-[10px] font-bold">
+                            {alert.isUnread && (
+                              <span
+                                className="inline-block w-2 h-2 rounded-full bg-[var(--accent-brand)] shrink-0"
+                                aria-label="New drop"
+                              />
+                            )}
+                            <span className="text-[var(--text-primary)] font-extrabold">
+                              {alert.brand}
+                            </span>
+                            {alert.isOriginal ? (
+                              <span className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 bg-[var(--accent-brand)] text-white uppercase tracking-wider">
+                                <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
+                                Original
+                              </span>
+                            ) : (
+                              <span className="rounded px-1.5 py-0.5 bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                                {alert.type}
+                              </span>
+                            )}
+                            <span className="text-[var(--text-secondary)]">
+                              • {alert.publishedFormatted}
+                            </span>
+                          </div>
+                          <p className="text-xs font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] leading-snug line-clamp-2 transition-colors">
+                            {alert.title}
+                          </p>
+                        </div>
+                        <ChevronRight
+                          className="w-4 h-4 text-[var(--text-secondary)] group-hover:text-[var(--accent-brand)] shrink-0 mt-1 transition-colors"
+                          aria-hidden="true"
+                        />
+                      </div>
                     </Link>
                   );
                 })}
