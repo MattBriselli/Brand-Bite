@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUp,
@@ -55,6 +55,9 @@ export function BrandDispatchesClient({
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
   const [activeModalItem, setActiveModalItem] = useState<ArticleModalItem | null>(null);
+  const openedCardIdRef = useRef<string | null>(null);
+  const pushedModalHistoryRef = useRef<boolean>(false);
+  const closingViaHistoryRef = useRef<boolean>(false);
   const [viewMode, setViewMode] = useState<"card" | "concise">("card");
   const [viewHydrated, setViewHydrated] = useState(false);
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_DISPATCHES);
@@ -128,24 +131,42 @@ export function BrandDispatchesClient({
     };
   }, []);
 
-  const syncCardParam = (cardId: string | null) => {
+  const syncCardParam = (
+    cardId: string | null,
+    mode: "push" | "replace" = "replace"
+  ) => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
+    const prevCard = url.searchParams.get("card");
     if (cardId) {
       url.searchParams.set("card", cardId);
     } else {
       url.searchParams.delete("card");
     }
-    window.history.replaceState(
-      window.history.state,
-      "",
-      `${url.pathname}${url.search}${url.hash}`
-    );
+    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    if (mode === "push" && prevCard !== cardId) {
+      window.history.pushState(window.history.state, "", nextUrl);
+      pushedModalHistoryRef.current = true;
+    } else {
+      window.history.replaceState(window.history.state, "", nextUrl);
+    }
   };
 
-  const openModal = (item: LiveFeedItem) => {
+  const openModal = (
+    item: LiveFeedItem,
+    options?: { skipHistoryPush?: boolean }
+  ) => {
+    const wasClosed = !activeModalItem;
     recordCardClick(item.id, item.brandSlug);
-    syncCardParam(item.id);
+    if (wasClosed) {
+      openedCardIdRef.current = item.id;
+    }
+    const shouldPush =
+      wasClosed &&
+      !options?.skipHistoryPush &&
+      typeof window !== "undefined" &&
+      !new URLSearchParams(window.location.search).get("card");
+    syncCardParam(item.id, shouldPush ? "push" : "replace");
     setActiveModalItem({
       id: item.id,
       title: item.title,
@@ -171,7 +192,8 @@ export function BrandDispatchesClient({
 
   const scrollCardIntoView = (
     cardId: string,
-    block: ScrollLogicalPosition = "nearest"
+    block: ScrollLogicalPosition = "nearest",
+    onlyIfOffscreen = false
   ) => {
     if (typeof document === "undefined") return;
     const escaped =
@@ -179,17 +201,36 @@ export function BrandDispatchesClient({
         ? CSS.escape(cardId)
         : cardId.replace(/"/g, '\\"');
     const el = document.querySelector<HTMLElement>(`[data-card-id="${escaped}"]`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block });
+    if (!el) return;
+    if (onlyIfOffscreen) {
+      const rect = el.getBoundingClientRect();
+      const inView = rect.top >= 72 && rect.bottom <= window.innerHeight - 16;
+      if (inView) return;
     }
+    el.scrollIntoView({ behavior: "smooth", block });
   };
 
-  const closeModal = () => {
+  const closeModal = (fromPopState = false) => {
     const lastId = activeModalItem?.id || null;
+    const didStepToDifferentCard =
+      Boolean(lastId) && lastId !== openedCardIdRef.current;
+    openedCardIdRef.current = null;
     setActiveModalItem(null);
-    syncCardParam(null);
+
+    if (fromPopState) {
+      pushedModalHistoryRef.current = false;
+    } else if (pushedModalHistoryRef.current) {
+      pushedModalHistoryRef.current = false;
+      closingViaHistoryRef.current = true;
+      window.history.back();
+    } else {
+      syncCardParam(null, "replace");
+    }
+
     if (lastId) {
-      window.requestAnimationFrame(() => scrollCardIntoView(lastId, "center"));
+      window.requestAnimationFrame(() =>
+        scrollCardIntoView(lastId, "center", !didStepToDifferentCard)
+      );
     }
   };
 
@@ -202,10 +243,34 @@ export function BrandDispatchesClient({
       if (foundIdx >= INITIAL_VISIBLE_DISPATCHES) {
         setVisibleCount(foundIdx + 12);
       }
-      openModal(items[foundIdx]);
+      openModal(items[foundIdx], { skipHistoryPush: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (closingViaHistoryRef.current) {
+        closingViaHistoryRef.current = false;
+        return;
+      }
+      const cardParam = new URLSearchParams(window.location.search).get("card");
+      if (!cardParam) {
+        if (activeModalItem) closeModal(true);
+      } else if (activeModalItem?.id !== cardParam) {
+        const foundIdx = items.findIndex((i) => i.id === cardParam);
+        if (foundIdx >= 0) {
+          if (foundIdx >= visibleCount) {
+            setVisibleCount(foundIdx + 12);
+          }
+          openModal(items[foundIdx], { skipHistoryPush: true });
+        }
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModalItem, items, visibleCount, brokenImages]);
 
   const handleToggleUpvote = async (itemId: string, _fallbackItem?: LiveFeedItem) => {
     void _fallbackItem;
@@ -680,7 +745,7 @@ export function BrandDispatchesClient({
         return (
           <ArticleActionModal
             item={activeModalItem}
-            onClose={closeModal}
+            onClose={() => closeModal(false)}
             user={googleUser}
             upvoteCount={
               activeModalItem
@@ -734,7 +799,9 @@ export function BrandDispatchesClient({
                       setVisibleCount((prev) => Math.max(prev + 24, nextIdx + 1));
                     }
                     openModal(target);
-                    window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                    window.requestAnimationFrame(() => {
+                      window.requestAnimationFrame(() => scrollCardIntoView(target.id));
+                    });
                   }
                 : undefined
             }

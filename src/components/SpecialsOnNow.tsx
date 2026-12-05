@@ -83,10 +83,15 @@ export function SpecialsOnNow({
   const [authHydrated, setAuthHydrated] = useState(false);
   const [openCommentId, setOpenCommentId] = useState<string | null>(null);
   const [renderedModalSpecial, setRenderedModalSpecial] = useState<WeeklySpecial | null>(null);
+  const [modalSpecialsSnapshot, setModalSpecialsSnapshot] = useState<WeeklySpecial[] | null>(
+    null
+  );
   const [modalVisible, setModalVisible] = useState(false);
   const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
+  const modalRootRef = useRef<HTMLDivElement | null>(null);
   const modalScrollRef = useRef<HTMLDivElement | null>(null);
+  const latestVisibleSpecialsRef = useRef<WeeklySpecial[]>([]);
 
   const [nowMs, setNowMs] = useState<number>(() => {
     const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
@@ -130,12 +135,19 @@ export function SpecialsOnNow({
     return base.filter((s) => s.cadence === cadenceFilter);
   }, [compact, cadenceFilter, activeSpecials, followedSet]);
 
+  latestVisibleSpecialsRef.current = visibleSpecials;
+
+  const modalSpecials =
+    modalSpecialsSnapshot && modalSpecialsSnapshot.length > 0
+      ? modalSpecialsSnapshot
+      : visibleSpecials;
+
   const activeModalIdx = renderedModalSpecial
-    ? visibleSpecials.findIndex((s) => s.id === renderedModalSpecial.id)
+    ? modalSpecials.findIndex((s) => s.id === renderedModalSpecial.id)
     : -1;
   const modalHasPrev = activeModalIdx > 0;
   const modalHasNext =
-    activeModalIdx >= 0 && activeModalIdx < visibleSpecials.length - 1;
+    activeModalIdx >= 0 && activeModalIdx < modalSpecials.length - 1;
   const {
     swipeHandlers: specialSwipeHandlers,
     dragOffsetX: specialDragOffsetX,
@@ -151,37 +163,51 @@ export function SpecialsOnNow({
     hasPrev: modalHasPrev,
     hasNext: modalHasNext,
     onPrev: modalHasPrev
-      ? () => setOpenCommentId(visibleSpecials[activeModalIdx - 1].id)
+      ? () => setOpenCommentId(modalSpecials[activeModalIdx - 1].id)
       : undefined,
     onNext: modalHasNext
-      ? () => setOpenCommentId(visibleSpecials[activeModalIdx + 1].id)
+      ? () => setOpenCommentId(modalSpecials[activeModalIdx + 1].id)
       : undefined,
     onDismiss: () => setOpenCommentId(null),
     scrollRef: modalScrollRef,
   });
 
   // Smoothly animate floating special card modal in & out, lock scroll, and handle Escape + ArrowLeft/ArrowRight
+  // Keyed on openCommentId (NOT visibleSpecials) so Follow/Unfollow never resets scroll mid-read
   useEffect(() => {
     const active = openCommentId
       ? WEEKLY_SPECIALS.find((s) => s.id === openCommentId) || null
       : null;
 
     if (active) {
+      let activePool = modalSpecialsSnapshot;
+      if (!activePool || !activePool.some((s) => s.id === active.id)) {
+        const currentVisible = latestVisibleSpecialsRef.current;
+        activePool = currentVisible.some((s) => s.id === active.id)
+          ? currentVisible
+          : [active, ...currentVisible];
+        setModalSpecialsSnapshot(activePool);
+      }
+
       setRenderedModalSpecial(active);
       if (modalScrollRef.current) {
         modalScrollRef.current.scrollTop = 0;
       }
-      // Keep the underlying page gently scrolled to the active special card only when needed
+      // Keep the underlying page gently scrolled to the active special card only if it is offscreen
       const underlyingCard = cardRefs.current[active.id];
       if (underlyingCard) {
-        underlyingCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const rect = underlyingCard.getBoundingClientRect();
+        if (rect.top < 72 || rect.bottom > window.innerHeight - 16) {
+          underlyingCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       }
       // Preload adjacent Prev/Next special photos for instant switching
-      const idx = visibleSpecials.findIndex((s) => s.id === active.id);
+      const poolForNav = activePool;
+      const idx = poolForNav.findIndex((s) => s.id === active.id);
       if (idx >= 0) {
-        const neighbors = [visibleSpecials[idx - 1]?.image, visibleSpecials[idx + 1]?.image];
+        const neighbors = [poolForNav[idx - 1]?.image, poolForNav[idx + 1]?.image];
         for (const src of neighbors) {
-          if (typeof src === "string" && src.startsWith("http")) {
+          if (typeof src === "string" && (src.startsWith("http") || src.startsWith("/"))) {
             const img = new window.Image();
             img.src = src;
           }
@@ -191,20 +217,26 @@ export function SpecialsOnNow({
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       const onKeyDown = (e: KeyboardEvent) => {
+        const dialogs = Array.from(document.querySelectorAll('[role="dialog"]'));
+        const topmostDialog = dialogs[dialogs.length - 1];
+        if (modalRootRef.current && topmostDialog && topmostDialog !== modalRootRef.current) {
+          return;
+        }
         if (e.key === "Escape") {
+          e.preventDefault();
           setOpenCommentId(null);
           return;
         }
         const tag = (e.target as HTMLElement | null)?.tagName;
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-        const idx = visibleSpecials.findIndex((s) => s.id === openCommentId);
-        if (idx < 0) return;
-        if (e.key === "ArrowLeft" && idx > 0) {
+        const navIdx = poolForNav.findIndex((s) => s.id === openCommentId);
+        if (navIdx < 0) return;
+        if (e.key === "ArrowLeft" && navIdx > 0) {
           e.preventDefault();
-          setOpenCommentId(visibleSpecials[idx - 1].id);
-        } else if (e.key === "ArrowRight" && idx < visibleSpecials.length - 1) {
+          setOpenCommentId(poolForNav[navIdx - 1].id);
+        } else if (e.key === "ArrowRight" && navIdx < poolForNav.length - 1) {
           e.preventDefault();
-          setOpenCommentId(visibleSpecials[idx + 1].id);
+          setOpenCommentId(poolForNav[navIdx + 1].id);
         }
       };
       window.addEventListener("keydown", onKeyDown);
@@ -216,9 +248,13 @@ export function SpecialsOnNow({
     }
 
     setModalVisible(false);
-    const timer = window.setTimeout(() => setRenderedModalSpecial(null), 200);
+    const timer = window.setTimeout(() => {
+      setRenderedModalSpecial(null);
+      setModalSpecialsSnapshot(null);
+    }, 200);
     return () => window.clearTimeout(timer);
-  }, [openCommentId, visibleSpecials]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openCommentId]);
 
   // Restore user's local vote toggles, auth session, & refresh real clock for expiration guard
   useEffect(() => {
@@ -656,6 +692,7 @@ export function SpecialsOnNow({
 
         return createPortal(
           <div
+            ref={modalRootRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={`special-modal-${special.id}`}
@@ -714,12 +751,12 @@ export function SpecialsOnNow({
               }}
             >
               {/* Desktop Left Floating Prev Button (generous 80x176px hit zone) */}
-              {visibleSpecials.length >= 2 && (
+              {modalSpecials.length >= 2 && (
                 <button
                   type="button"
                   disabled={!modalHasPrev}
                   onClick={() =>
-                    modalHasPrev && setOpenCommentId(visibleSpecials[activeModalIdx - 1].id)
+                    modalHasPrev && setOpenCommentId(modalSpecials[activeModalIdx - 1].id)
                   }
                   aria-label="Previous special"
                   title="Previous special (←)"
@@ -793,17 +830,17 @@ export function SpecialsOnNow({
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {(() => {
-                    const idx = visibleSpecials.findIndex((s) => s.id === special.id);
+                    const idx = modalSpecials.findIndex((s) => s.id === special.id);
                     const hasPrev = idx > 0;
-                    const hasNext = idx >= 0 && idx < visibleSpecials.length - 1;
-                    if (idx < 0 || visibleSpecials.length < 2) return null;
+                    const hasNext = idx >= 0 && idx < modalSpecials.length - 1;
+                    if (idx < 0 || modalSpecials.length < 2) return null;
                     return (
                       <>
                         <div className="inline-flex md:hidden items-center h-9 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] p-0.5">
                           <button
                             type="button"
                             disabled={!hasPrev}
-                            onClick={() => hasPrev && setOpenCommentId(visibleSpecials[idx - 1].id)}
+                            onClick={() => hasPrev && setOpenCommentId(modalSpecials[idx - 1].id)}
                             aria-label="Previous special"
                             title="Previous special (←)"
                             className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
@@ -811,12 +848,12 @@ export function SpecialsOnNow({
                             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                           </button>
                           <span className="px-1 text-[11px] font-bold text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
-                            {idx + 1} / {visibleSpecials.length}
+                            {idx + 1} / {modalSpecials.length}
                           </span>
                           <button
                             type="button"
                             disabled={!hasNext}
-                            onClick={() => hasNext && setOpenCommentId(visibleSpecials[idx + 1].id)}
+                            onClick={() => hasNext && setOpenCommentId(modalSpecials[idx + 1].id)}
                             aria-label="Next special"
                             title="Next special (→)"
                             className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
@@ -825,7 +862,7 @@ export function SpecialsOnNow({
                           </button>
                         </div>
                         <span className="hidden md:inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-secondary)] tabular-nums">
-                          {idx + 1} / {visibleSpecials.length}
+                          {idx + 1} / {modalSpecials.length}
                         </span>
                       </>
                     );
@@ -976,12 +1013,12 @@ export function SpecialsOnNow({
             </div>
 
               {/* Desktop Right Floating Next Button (generous 80x176px hit zone) */}
-              {visibleSpecials.length >= 2 && (
+              {modalSpecials.length >= 2 && (
                 <button
                   type="button"
                   disabled={!modalHasNext}
                   onClick={() =>
-                    modalHasNext && setOpenCommentId(visibleSpecials[activeModalIdx + 1].id)
+                    modalHasNext && setOpenCommentId(modalSpecials[activeModalIdx + 1].id)
                   }
                   aria-label="Next special"
                   title="Next special (→)"

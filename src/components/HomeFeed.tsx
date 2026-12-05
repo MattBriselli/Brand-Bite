@@ -295,7 +295,16 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   const [googleUser, setGoogleUser] = useState<GoogleUserSession | null>(null);
   const [authHydrated, setAuthHydrated] = useState(false);
   const [activeModalItem, setActiveModalItem] = useState<ArticleModalItem | null>(null);
-  const [modalSource, setModalSource] = useState<"feed" | "trending-strip">("feed");
+  const [modalSource, setModalSource] = useState<
+    "feed" | "trending-strip" | "for-you-strip" | "alert"
+  >("feed");
+  const [modalNavSnapshot, setModalNavSnapshot] = useState<UnifiedCardItem[] | null>(
+    null
+  );
+  const openedCardIdRef = useRef<string | null>(null);
+  const pushedModalHistoryRef = useRef<boolean>(false);
+  const closingViaHistoryRef = useRef<boolean>(false);
+  const dismissedCardRef = useRef<string | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(24);
   const [selectedLetter, setSelectedLetter] = useState<string>("ACTIVE");
   const [showMoreFilters, setShowMoreFilters] = useState<boolean>(false);
@@ -830,24 +839,79 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     [allUnifiedItems, trendingClicks, nowMs, upvoteCounts, trendingComments]
   );
 
-  const syncCardQueryParam = (cardId: string | null) => {
+  const latestNavPoolsRef = useRef<{
+    feed: UnifiedCardItem[];
+    "trending-strip": UnifiedCardItem[];
+    "for-you-strip": UnifiedCardItem[];
+  }>({
+    feed: [],
+    "trending-strip": [],
+    "for-you-strip": [],
+  });
+
+  const syncCardQueryParam = (
+    cardId: string | null,
+    mode: "push" | "replace" = "replace"
+  ) => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
+    const prevCard = url.searchParams.get("card");
     if (cardId) {
       url.searchParams.set("card", cardId);
     } else {
       url.searchParams.delete("card");
     }
     const nextUrl = `${url.pathname}${url.search}${url.hash}`;
-    window.history.replaceState(window.history.state, "", nextUrl);
+    if (mode === "push" && prevCard !== cardId) {
+      window.history.pushState(window.history.state, "", nextUrl);
+      pushedModalHistoryRef.current = true;
+    } else {
+      window.history.replaceState(window.history.state, "", nextUrl);
+    }
+  };
+
+  const buildModalSnapshot = (
+    item: UnifiedCardItem,
+    source: "feed" | "trending-strip" | "for-you-strip" | "alert"
+  ): UnifiedCardItem[] => {
+    const pools = latestNavPoolsRef.current;
+    if (source === "trending-strip" && pools["trending-strip"].length > 0) {
+      return pools["trending-strip"].some((i) => i.id === item.id)
+        ? pools["trending-strip"]
+        : [item, ...pools["trending-strip"]];
+    }
+    if (source === "for-you-strip" && pools["for-you-strip"].length > 0) {
+      return pools["for-you-strip"].some((i) => i.id === item.id)
+        ? pools["for-you-strip"]
+        : [item, ...pools["for-you-strip"]];
+    }
+    const feedPool = pools.feed;
+    if (feedPool.some((i) => i.id === item.id)) {
+      return feedPool;
+    }
+    return [item, ...feedPool];
   };
 
   const openArticleModal = (
     item: UnifiedCardItem,
-    source: "feed" | "trending-strip" = "feed"
+    source: "feed" | "trending-strip" | "for-you-strip" | "alert" = "feed",
+    options?: { skipHistoryPush?: boolean; preserveSnapshot?: boolean }
   ) => {
+    const wasClosed = !activeModalItem;
+    dismissedCardRef.current = null;
     recordCardClick(item.id, item.brandSlug);
-    syncCardQueryParam(item.id);
+    if (wasClosed) {
+      openedCardIdRef.current = item.id;
+    }
+    if (!options?.preserveSnapshot) {
+      setModalNavSnapshot(buildModalSnapshot(item, source));
+    }
+    const shouldPush =
+      wasClosed &&
+      !options?.skipHistoryPush &&
+      typeof window !== "undefined" &&
+      !new URLSearchParams(window.location.search).get("card");
+    syncCardQueryParam(item.id, shouldPush ? "push" : "replace");
     setModalSource(source);
     const recency = formatRelativeRecency(
       item.publishedAt,
@@ -884,7 +948,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
 
   const scrollCardIntoView = (
     cardId: string,
-    block: ScrollLogicalPosition = "nearest"
+    block: ScrollLogicalPosition = "nearest",
+    onlyIfOffscreen = false
   ) => {
     if (typeof document === "undefined") return;
     const escaped =
@@ -892,111 +957,180 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         ? CSS.escape(cardId)
         : cardId.replace(/"/g, '\\"');
     const el = document.querySelector<HTMLElement>(`[data-card-id="${escaped}"]`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block });
+    if (!el) return;
+    if (onlyIfOffscreen) {
+      const rect = el.getBoundingClientRect();
+      const headerHeight = 72;
+      const inView =
+        rect.top >= headerHeight && rect.bottom <= window.innerHeight - 16;
+      if (inView) return;
     }
+    el.scrollIntoView({ behavior: "smooth", block });
   };
 
-  const closeArticleModal = () => {
+  const closeArticleModal = (fromPopState = false) => {
     const lastId = activeModalItem?.id || null;
     const lastSource = modalSource;
+    const didStepToDifferentCard =
+      Boolean(lastId) && lastId !== openedCardIdRef.current;
+
+    dismissedCardRef.current = lastId;
     restoredCardRef.current = null;
+    openedCardIdRef.current = null;
     setActiveModalItem(null);
+    setModalNavSnapshot(null);
     setModalSource("feed");
-    syncCardQueryParam(null);
+
+    if (fromPopState) {
+      pushedModalHistoryRef.current = false;
+    } else if (pushedModalHistoryRef.current) {
+      pushedModalHistoryRef.current = false;
+      closingViaHistoryRef.current = true;
+      window.history.back();
+    } else {
+      syncCardQueryParam(null, "replace");
+    }
+
     if (lastId && lastSource === "feed") {
-      window.requestAnimationFrame(() => scrollCardIntoView(lastId, "center"));
+      window.requestAnimationFrame(() =>
+        scrollCardIntoView(lastId, "center", !didStepToDifferentCard)
+      );
     }
   };
 
-  const openCardById = (cardId: string) => {
+  const openCardById = (
+    cardId: string,
+    source: "feed" | "trending-strip" | "for-you-strip" | "alert" = "alert",
+    options?: { skipHistoryPush?: boolean }
+  ) => {
     const inCurrent = allUnifiedItems.find(
       (i) => i.id === cardId && i.kind !== "sighting"
     );
     if (inCurrent) {
-      openArticleModal(inCurrent);
+      openArticleModal(inCurrent, source, options);
       return true;
     }
     const art = ARTICLES.find((a) => a.id === cardId);
     if (art) {
-      openArticleModal({
-        kind: "editorial",
-        id: art.id,
-        title: art.title,
-        href: `/reviews/${art.slug}`,
-        isExternal: false,
-        type: art.type,
-        brand: art.brand,
-        brandSlug: art.brandSlug,
-        category: art.category,
-        publishedAt: `${art.publishedAt}T12:00:00.000Z`,
-        publishedFormatted: art.publishedDateFormatted,
-        image: art.image,
-        imageAlt: art.imageAlt,
-        excerpt: art.excerpt,
-        sourceId: "brandbite-editorial",
-        sourceName: "BrandBite Original",
-        sourceBadgeColor: "#181512",
-        isCrossover: art.isCrossover,
-        crossoverBrands: art.crossoverBrands,
-        crossoverBrandSlugs: art.crossoverBrandSlugs,
-        editorialArticle: art,
-      });
+      openArticleModal(
+        {
+          kind: "editorial",
+          id: art.id,
+          title: art.title,
+          href: `/reviews/${art.slug}`,
+          isExternal: false,
+          type: art.type,
+          brand: art.brand,
+          brandSlug: art.brandSlug,
+          category: art.category,
+          publishedAt: `${art.publishedAt}T12:00:00.000Z`,
+          publishedFormatted: art.publishedDateFormatted,
+          image: art.image,
+          imageAlt: art.imageAlt,
+          excerpt: art.excerpt,
+          sourceId: "brandbite-editorial",
+          sourceName: "BrandBite Original",
+          sourceBadgeColor: "#181512",
+          isCrossover: art.isCrossover,
+          crossoverBrands: art.crossoverBrands,
+          crossoverBrandSlugs: art.crossoverBrandSlugs,
+          editorialArticle: art,
+        },
+        source,
+        options
+      );
       return true;
     }
     const wire = (liveFeed.items || []).find((w) => w.id === cardId);
     if (wire) {
-      openArticleModal({
-        kind: "wire",
-        id: wire.id,
-        title: wire.title,
-        href: wire.url,
-        isExternal: true,
-        type: wire.type,
-        brand: wire.brand,
-        brandSlug: wire.brandSlug,
-        category: wire.category,
-        publishedAt: wire.publishedAt,
-        publishedFormatted: wire.publishedFormatted,
-        image: wire.image,
-        imageAlt: `${wire.brand} — ${wire.title}`,
-        excerpt: wire.excerpt,
-        sourceId: wire.sourceId,
-        sourceName: wire.sourceName,
-        sourceBadgeColor: wire.sourceBadgeColor,
-        isCrossover: wire.isCrossover,
-        crossoverBrands: wire.crossoverBrands,
-        crossoverBrandSlugs: wire.crossoverBrandSlugs,
-        wireItem: wire,
-      });
+      openArticleModal(
+        {
+          kind: "wire",
+          id: wire.id,
+          title: wire.title,
+          href: wire.url,
+          isExternal: true,
+          type: wire.type,
+          brand: wire.brand,
+          brandSlug: wire.brandSlug,
+          category: wire.category,
+          publishedAt: wire.publishedAt,
+          publishedFormatted: wire.publishedFormatted,
+          image: wire.image,
+          imageAlt: `${wire.brand} — ${wire.title}`,
+          excerpt: wire.excerpt,
+          sourceId: wire.sourceId,
+          sourceName: wire.sourceName,
+          sourceBadgeColor: wire.sourceBadgeColor,
+          isCrossover: wire.isCrossover,
+          crossoverBrands: wire.crossoverBrands,
+          crossoverBrandSlugs: wire.crossoverBrandSlugs,
+          wireItem: wire,
+        },
+        source,
+        options
+      );
       return true;
     }
     return false;
   };
 
   // Restore floating card when navigating via /?card=<id> (from Drop Alerts or browser Back)
+  // Reads window.location.search directly & checks dismissedCardRef so closed modals never ghost-reopen
   const restoredCardRef = useRef<string | null>(null);
   useEffect(() => {
-    const cardParam = searchParams.get("card");
-    if (!cardParam || restoredCardRef.current === cardParam) return;
-    if (openCardById(cardParam)) {
-      restoredCardRef.current = cardParam;
+    if (typeof window === "undefined") return;
+    const liveCardParam = new URLSearchParams(window.location.search).get("card");
+    if (
+      !liveCardParam ||
+      restoredCardRef.current === liveCardParam ||
+      dismissedCardRef.current === liveCardParam
+    ) {
+      return;
+    }
+    if (openCardById(liveCardParam, "alert", { skipHistoryPush: true })) {
+      restoredCardRef.current = liveCardParam;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, allUnifiedItems, liveFeed.items]);
+
+  // Browser / mobile Back & Forward support: Back closes an open card modal smoothly back to the feed
+  useEffect(() => {
+    const onPopState = () => {
+      if (closingViaHistoryRef.current) {
+        closingViaHistoryRef.current = false;
+        return;
+      }
+      const liveCardParam = new URLSearchParams(window.location.search).get("card");
+      if (!liveCardParam) {
+        if (activeModalItem) {
+          closeArticleModal(true);
+        }
+      } else if (activeModalItem?.id !== liveCardParam) {
+        dismissedCardRef.current = null;
+        if (openCardById(liveCardParam, "alert", { skipHistoryPush: true })) {
+          restoredCardRef.current = liveCardParam;
+        }
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModalItem, modalSource, allUnifiedItems, liveFeed.items, nowMs, brokenImageIds]);
 
   // Instant in-page card open when clicking a Drop Alert while already on / or /live
   useEffect(() => {
     const onOpenCard = (event: Event) => {
       const detail = (event as CustomEvent<{ cardId?: string }>).detail;
       if (!detail?.cardId) return;
+      dismissedCardRef.current = null;
       restoredCardRef.current = detail.cardId;
-      openCardById(detail.cardId);
+      openCardById(detail.cardId, "alert");
     };
     window.addEventListener("brandbite:open-card", onOpenCard);
     return () => window.removeEventListener("brandbite:open-card", onOpenCard);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allUnifiedItems, liveFeed.items, nowMs, brokenImageIds]);
+  }, [activeModalItem, allUnifiedItems, liveFeed.items, nowMs, brokenImageIds]);
 
   const handleToggleUpvote = async (itemId: string, _fallbackItem?: UnifiedCardItem) => {
     void _fallbackItem;
@@ -1365,6 +1499,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     feedMode === "unified" &&
     selectedSourceId === "all" &&
     selectedType === "All" &&
+    !onlyFollowing &&
     !onlyCrossovers &&
     timeRange === "all" &&
     selectedCategory === "All Categories" &&
@@ -1415,6 +1550,12 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     }
     return filteredItems;
   }, [filteredItems, liveOnly, isDefaultUnfilteredFeed, heroItemId]);
+
+  latestNavPoolsRef.current = {
+    feed: displayItems.filter((i) => i.kind !== "sighting"),
+    "trending-strip": topTrendingItems.map((t) => t.item),
+    "for-you-strip": forYouSpotlightItems,
+  };
 
   const visibleItems = useMemo(
     () => displayItems.slice(0, visibleCount),
@@ -1656,7 +1797,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => openArticleModal(item)}
+                    onClick={() => openArticleModal(item, "for-you-strip")}
                     className="group text-left rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-muted-card)] overflow-hidden transition-colors flex flex-row sm:flex-col cursor-pointer"
                   >
                     {hasImg && item.image ? (
@@ -3321,13 +3462,14 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
 
       {(() => {
         const baseNavList =
-          modalSource === "trending-strip"
+          modalNavSnapshot && modalNavSnapshot.length > 0
+            ? modalNavSnapshot
+            : modalSource === "trending-strip"
             ? topTrendingItems.map((t) => t.item)
+            : modalSource === "for-you-strip"
+            ? forYouSpotlightItems
             : displayItems.filter((i) => i.kind !== "sighting");
-        const navList =
-          activeModalItem && !baseNavList.some((i) => i.id === activeModalItem.id)
-            ? allUnifiedItems.filter((i) => i.kind !== "sighting")
-            : baseNavList;
+        const navList = baseNavList;
         const activeIdx = activeModalItem
           ? navList.findIndex((i) => i.id === activeModalItem.id)
           : -1;
@@ -3337,7 +3479,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         return (
           <ArticleActionModal
             item={activeModalItem}
-            onClose={closeArticleModal}
+            onClose={() => closeArticleModal(false)}
             user={googleUser}
             upvoteCount={
               activeModalItem
@@ -3377,7 +3519,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
               hasPrev
                 ? () => {
                     const target = navList[activeIdx - 1];
-                    openArticleModal(target, modalSource);
+                    openArticleModal(target, modalSource, { preserveSnapshot: true });
                     if (modalSource === "feed") {
                       window.requestAnimationFrame(() => scrollCardIntoView(target.id));
                     }
@@ -3389,10 +3531,15 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                 ? () => {
                     const nextIdx = activeIdx + 1;
                     const target = navList[nextIdx];
-                    if (modalSource === "feed" && nextIdx >= visibleCount) {
-                      setVisibleCount((c) => Math.max(c, nextIdx + 6));
+                    if (modalSource === "feed") {
+                      const actualDisplayIdx = displayItems.findIndex(
+                        (d) => d.id === target.id
+                      );
+                      if (actualDisplayIdx >= visibleCount) {
+                        setVisibleCount((c) => Math.max(c, actualDisplayIdx + 6));
+                      }
                     }
-                    openArticleModal(target, modalSource);
+                    openArticleModal(target, modalSource, { preserveSnapshot: true });
                     if (modalSource === "feed") {
                       window.requestAnimationFrame(() => {
                         window.requestAnimationFrame(() => scrollCardIntoView(target.id));

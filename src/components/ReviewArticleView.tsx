@@ -268,8 +268,11 @@ export function ReviewArticleView({
       ) {
         return;
       }
-      // Yield to any open modal/drawer dialog (e.g. Sign-In modal or My BrandBite drawer)
-      if (document.querySelector('[role="dialog"], dialog[open]')) {
+      // Yield to any open modal/drawer dialog or open mobile menu
+      if (
+        document.querySelector('[role="dialog"], dialog[open]') ||
+        document.getElementById("mobile-nav-drawer")
+      ) {
         return;
       }
       if (e.key === "Escape") {

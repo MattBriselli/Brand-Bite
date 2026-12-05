@@ -157,8 +157,9 @@ export function ArticleActionModal({
   const [liveSubtitle, setLiveSubtitle] = useState<string | null>(null);
   const [loadingSubtitle, setLoadingSubtitle] = useState(false);
   const [authHint, setAuthHint] = useState(false);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedImageId, setFailedImageId] = useState<string | null>(null);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const modalRootRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const {
     swipeHandlers,
@@ -214,7 +215,14 @@ export function ArticleActionModal({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
+      // Yield to any higher-layer dialog (e.g. Sign-In modal or My BrandBite drawer)
+      const dialogs = Array.from(document.querySelectorAll('[role="dialog"]'));
+      const topmostDialog = dialogs[dialogs.length - 1];
+      if (modalRootRef.current && topmostDialog && topmostDialog !== modalRootRef.current) {
+        return;
+      }
       if (e.key === "Escape") {
+        e.preventDefault();
         onClose();
         return;
       }
@@ -239,7 +247,7 @@ export function ArticleActionModal({
   useEffect(() => {
     if (!item || !preloadImages || preloadImages.length === 0) return;
     for (const src of preloadImages) {
-      if (typeof src === "string" && src.startsWith("http")) {
+      if (typeof src === "string" && (src.startsWith("http") || src.startsWith("/"))) {
         const img = new window.Image();
         img.src = src;
       }
@@ -254,7 +262,6 @@ export function ArticleActionModal({
   // Fetch real subtitle/meta description for external wire articles
   useEffect(() => {
     if (!item) return;
-    setImgFailed(false);
     setLiveSubtitle(null);
     setAuthHint(false);
 
@@ -286,6 +293,7 @@ export function ArticleActionModal({
 
   if (!renderedItem) return null;
   const activeItem = renderedItem;
+  const imgFailed = failedImageId === activeItem.id;
 
   const discussionSlug = activeItem.editorialSlug || toDiscussionSlug(activeItem.id);
   const displayedSubtitle = liveSubtitle || activeItem.excerpt;
@@ -340,6 +348,7 @@ export function ArticleActionModal({
 
   return createPortal(
     <div
+      ref={modalRootRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="article-modal-title"
@@ -550,9 +559,10 @@ export function ArticleActionModal({
           {activeItem.image && !imgFailed && (
             <div className="w-full max-h-64 sm:max-h-[300px] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
               <img
+                key={activeItem.id}
                 src={activeItem.image}
                 alt={activeItem.imageAlt}
-                onError={() => setImgFailed(true)}
+                onError={() => setFailedImageId(activeItem.id)}
                 className="w-full h-full max-h-64 sm:max-h-[300px] object-cover"
               />
             </div>
