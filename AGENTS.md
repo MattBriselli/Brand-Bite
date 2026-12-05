@@ -1,5 +1,10 @@
 # BrandBite Publishing & Social Media Rules
 
+## Communication Style (HARD RULE — EVERY CHAT)
+- **Ultra-short, punchy replies ONLY — NEVER send walls of text or long multi-section essays.**
+- Default to **3–6 short lines or bullets max** (~50–120 words). Lead with the direct answer or decision, skip preamble, skip recaps, and ask 1 short follow-up question if needed.
+- Only expand into longer detail if Matt explicitly asks for a deep dive or artifact.
+
 ## Platform-Native Social Formatting
 - **Specific, Detail-Rich Captions (Never Vague Teasers):** Give readers real value right in the social post! Include concrete specifics — exact flavor names, key items, prices, launch/end dates, where to find it (stores/apps), dairy-free/oat-milk notes when covering dairy, and 1 verified promo code on deal posts — instead of generic filler hooks (*"New drop is here, check our site!"*). Still give readers a clear reason to tap through to `eatbrandbite.com` (full lineup, official brand links, extra promo codes, or live tracker).
 - **Use Each Platform's Real Character Budget:** Don't squash Instagram and Threads down to Bluesky's 300-grapheme limit!
