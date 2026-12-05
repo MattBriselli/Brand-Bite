@@ -135,6 +135,8 @@ export function BrandsDirectoryClient({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set());
   const [filtersHydrated, setFiltersHydrated] = useState(false);
+  const skipNextStickyPersistRef = useRef(false);
+  const hadUrlFilterRef = useRef(false);
   const [nowMs, setNowMs] = useState<number>(() => {
     const parsed = lastSyncedAt ? Date.parse(lastSyncedAt) : NaN;
     return Number.isFinite(parsed) ? parsed : 0;
@@ -148,8 +150,14 @@ export function BrandsDirectoryClient({
         typeof window !== "undefined" ? window.location.search : "";
       const initialParams = new URLSearchParams(initialSearch);
       const raw = localStorage.getItem(BRANDS_FILTERS_STORAGE_KEY);
-      const hasBrandParam = Boolean(initialParams.get("brand"));
-      if (raw && !hasBrandParam) {
+      const hasUrlFilter = Boolean(
+        initialParams.get("brand") || initialParams.get("q")?.trim()
+      );
+      if (hasUrlFilter) {
+        skipNextStickyPersistRef.current = true;
+        hadUrlFilterRef.current = true;
+      }
+      if (raw && !hasUrlFilter) {
         const saved = JSON.parse(raw) as Partial<{
           query: string;
           selectedSegment: "All" | BrandInfo["segment"];
@@ -181,9 +189,13 @@ export function BrandsDirectoryClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Persist sticky directory filters whenever they change
+  // Persist sticky directory filters whenever they change (unless triggered by a one-off URL param)
   useEffect(() => {
     if (!filtersHydrated) return;
+    if (skipNextStickyPersistRef.current) {
+      skipNextStickyPersistRef.current = false;
+      return;
+    }
     try {
       localStorage.setItem(
         BRANDS_FILTERS_STORAGE_KEY,
@@ -196,15 +208,32 @@ export function BrandsDirectoryClient({
 
   useEffect(() => {
     const brandParam = searchParams.get("brand");
+    const qParam = searchParams.get("q")?.trim();
     if (brandParam) {
       const found = BRANDS.find((b) => b.slug === brandParam);
       if (found) {
+        skipNextStickyPersistRef.current = true;
+        hadUrlFilterRef.current = true;
+        setOnlyFollowing(false);
         setSelectedSegment("All");
         setSelectedLetter("ALL");
         setRecencyFilter("off");
         setQuery(found.name);
         setExpandedSlugs(new Set([found.slug]));
       }
+    } else if (qParam) {
+      skipNextStickyPersistRef.current = true;
+      hadUrlFilterRef.current = true;
+      setOnlyFollowing(false);
+      setSelectedSegment("All");
+      setSelectedLetter("ALL");
+      setRecencyFilter("off");
+      setQuery(qParam);
+    } else if (hadUrlFilterRef.current) {
+      hadUrlFilterRef.current = false;
+      skipNextStickyPersistRef.current = true;
+      setQuery("");
+      setExpandedSlugs(new Set());
     }
   }, [searchParams]);
 
@@ -778,9 +807,17 @@ export function BrandsDirectoryClient({
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
             Filters
-            {(selectedSegment !== "All" || selectedLetter !== "ALL" || recencyFilter !== "off") && (
+            {(selectedSegment !== "All" ||
+              selectedLetter !== "ALL" ||
+              recencyFilter !== "off" ||
+              onlyFollowing) && (
               <span className="rounded-full bg-[var(--accent-brand)] text-white px-1.5 py-0.5 text-[10px] leading-none">
-                {[selectedSegment !== "All", selectedLetter !== "ALL", recencyFilter !== "off"].filter(Boolean).length}
+                {[
+                  selectedSegment !== "All",
+                  selectedLetter !== "ALL",
+                  recencyFilter !== "off",
+                  onlyFollowing,
+                ].filter(Boolean).length}
               </span>
             )}
           </button>

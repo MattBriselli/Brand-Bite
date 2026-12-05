@@ -76,7 +76,7 @@ export function ThemeToggle({ variant = "icon", className = "" }: ThemeTogglePro
         onClick={handleToggle}
         className={`w-full flex items-center justify-between gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3 py-2 text-sm font-bold text-[var(--text-primary)] transition-colors cursor-pointer ${className}`}
       >
-        <span className="theme-show-when-light items-center gap-2">
+        <span className="theme-show-when-light inline-flex items-center gap-2">
           <Moon className="w-4 h-4 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
           <span>Dark Mode</span>
         </span>
@@ -99,7 +99,7 @@ export function ThemeToggle({ variant = "icon", className = "" }: ThemeTogglePro
         className || "inline-flex"
       }`}
     >
-      <span className="theme-show-when-light items-center gap-1.5">
+      <span className="theme-show-when-light inline-flex items-center gap-1.5">
         <Moon className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
         <span className="visually-hidden">Switch to dark theme</span>
       </span>

@@ -291,7 +291,9 @@ export function SiteHeader() {
                 user
                   ? `Open My BrandBite (${user.handle})${unreadAlertsCount > 0 ? `, ${unreadAlertsCount} unread drop alerts` : ""}`
                   : followedBrands.length > 0
-                  ? `Open My BrandBite (${followedBrands.length} followed brands)`
+                  ? `Open My BrandBite (${followedBrands.length} followed ${
+                      followedBrands.length === 1 ? "brand" : "brands"
+                    })`
                   : "Sign in to follow brands and get drop alerts"
               }
               className={`relative inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${

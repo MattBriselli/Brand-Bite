@@ -34,6 +34,9 @@ export function formatMonthYear(dateInput?: string | number | Date | null): stri
 const TRAILING_STOPWORD_RE =
   /\s+(?:a|an|and|are|as|at|by|for|from|in|into|is|of|on|or|the|to|with|&)$/i;
 
+const LEADING_VERB_FRAGMENT_RE =
+  /^(?:is|are|was|were|has|have|had|will|can|may|might|could|would|should|just|now|finally|officially|reportedly|quietly|secretly|announces?|launches?|brings?|introduces?|unveils?|debuts?|rolls?\s+out|drops?|adds?|offers?|tests?|revives?|teases?|releases?|confirms?|reveals?|plans?|gets?|gives?|makes?|takes?|wants?|goes?|serves?)\b/i;
+
 const NON_MENU_SEO_HOOK_RE =
   /\b(?:hiring|jobs?|opens?\s+(?:new|doors)|new\s+location|store\s+opening|franchisee|acquire|acquisition|lawsuit|sued|earnings|revenue|quarter|ceo|cfo|stock|shares|footwear|sneakers?|canvas\s+vamps|clothing|apparel|boycott|recall|bankrupt)\b/i;
 
@@ -46,12 +49,30 @@ export function clampAtWord(text: string, maxLen: number, ellipsis = false): str
   const cut = lastSpace >= Math.floor(budget * 0.55) ? slice.slice(0, lastSpace) : slice;
   let trimmed = cut.replace(/[\s,;:–—-]+$/g, "").trim();
   if (!ellipsis) {
-    // Prevent awkward SERP title cutoffs like "hiring starts for" or "Fast-Food &"
+    // Prevent awkward SERP title cutoffs like "hiring starts for", "Fast-Food &", or dangling opening quotes
     let prev = "";
     while (trimmed !== prev && trimmed.length > 10) {
       prev = trimmed;
-      trimmed = trimmed.replace(TRAILING_STOPWORD_RE, "").replace(/[\s,;:–—-]+$/g, "").trim();
+      trimmed = trimmed
+        .replace(TRAILING_STOPWORD_RE, "")
+        .replace(/[\s,;:–—"'‘“(-]+$/g, "")
+        .trim();
     }
+    // Strip an unmatched opening quote if truncation cut off the closing quote
+    const singleOpens = (trimmed.match(/‘/g) || []).length;
+    const singleCloses = (trimmed.match(/’/g) || []).length;
+    if (singleOpens > singleCloses) {
+      trimmed = trimmed.replace(/\s*‘[^’]*$/, "").trim();
+    }
+    const doubleOpens = (trimmed.match(/“/g) || []).length;
+    const doubleCloses = (trimmed.match(/”/g) || []).length;
+    if (doubleOpens > doubleCloses) {
+      trimmed = trimmed.replace(/\s*“[^”]*$/, "").trim();
+    }
+    if ((trimmed.match(/"/g) || []).length % 2 === 1) {
+      trimmed = trimmed.replace(/\s*"[^"]*$/, "").trim();
+    }
+    trimmed = trimmed.replace(TRAILING_STOPWORD_RE, "").replace(/[\s,;:–—-]+$/g, "").trim();
   }
   return ellipsis ? `${trimmed}…` : trimmed;
 }
@@ -197,10 +218,15 @@ export function buildBrandSeoMetadata({
       ? dedicatedReview.seoTitle || dedicatedReview.title
       : menuWireItem?.title || "";
     const stripped = stripLeadingBrand(rawHeadline, brand.name);
+    const startsWithVerbOrLower =
+      /^[a-z]/.test(stripped) || LEADING_VERB_FRAGMENT_RE.test(stripped);
     const prefix = `${brand.name} Menu (${monthYear}): `;
     const suffix = " | BrandBite";
     const room = 65 - prefix.length - suffix.length;
-    const shortHook = room >= 14 ? clampAtWord(stripped, Math.min(26, room)) : "";
+    const shortHook =
+      !startsWithVerbOrLower && room >= 14
+        ? clampAtWord(stripped, Math.min(26, room))
+        : "";
     if (
       shortHook.length >= 12 &&
       !NON_MENU_SEO_HOOK_RE.test(shortHook) &&

@@ -101,7 +101,7 @@ export function PollCard({
     return () => {
       cancelled = true;
     };
-  }, [poll.id, skipSelfFetch]);
+  }, [poll.id, skipSelfFetch, isSignedIn]);
 
   const closed = isPollClosed(poll, nowMs || Date.parse(poll.publishedAt));
   const status = formatPollStatusLabel(poll, nowMs);

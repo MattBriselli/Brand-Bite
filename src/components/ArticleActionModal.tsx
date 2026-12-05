@@ -27,6 +27,7 @@ import { recordCardView } from "@/lib/trending";
 import { recordPromoCodeCopy, recordShareClick } from "@/lib/telemetry";
 import { fetchArticleSubtitle, toDiscussionSlug } from "@/lib/upvotes";
 import { useCardSwipe } from "@/lib/useCardSwipe";
+import { isTopmostDialog, lockBodyScroll } from "@/lib/modal-layer";
 
 function renderModalRichParagraph(text: string): React.ReactNode[] {
   const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
@@ -212,13 +213,11 @@ export function ArticleActionModal({
   // Close on Escape, navigate Prev/Next on Left/Right arrow keys, and lock body scroll while open
   useEffect(() => {
     if (!item) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = lockBodyScroll();
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       // Yield to any higher-layer dialog (e.g. Sign-In modal or My BrandBite drawer)
-      const dialogs = Array.from(document.querySelectorAll('[role="dialog"]'));
-      const topmostDialog = dialogs[dialogs.length - 1];
-      if (modalRootRef.current && topmostDialog && topmostDialog !== modalRootRef.current) {
+      if (!isTopmostDialog(modalRootRef.current)) {
         return;
       }
       if (e.key === "Escape") {
@@ -238,7 +237,7 @@ export function ArticleActionModal({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseScrollLock();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [item, onClose, hasPrev, hasNext, onPrev, onNext]);
@@ -602,7 +601,14 @@ export function ArticleActionModal({
                           {slug ? (
                             <Link
                               href={`/brands/${slug}`}
-                              onClick={onClose}
+                              onClick={() => {
+                                if (
+                                  typeof window !== "undefined" &&
+                                  window.location.pathname === `/brands/${slug}`
+                                ) {
+                                  onClose();
+                                }
+                              }}
                               className="hover:text-[var(--accent-brand)] underline decoration-fuchsia-500/40 underline-offset-2 transition-colors"
                             >
                               {brandName}

@@ -211,6 +211,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
             </span>
             <button
               type="button"
+              aria-pressed={sortBy === "latest"}
               onClick={() => setSortBy("latest")}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
                 sortBy === "latest"
@@ -223,6 +224,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
             </button>
             <button
               type="button"
+              aria-pressed={sortBy === "top"}
               onClick={() => setSortBy("top")}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors cursor-pointer ${
                 sortBy === "top"

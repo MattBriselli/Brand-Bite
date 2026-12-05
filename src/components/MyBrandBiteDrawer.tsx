@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import {
@@ -20,6 +20,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { isTopmostDialog, lockBodyScroll } from "@/lib/modal-layer";
 import {
   clearGoogleSession,
   signInWithGoogleEmailOnly,
@@ -51,6 +52,7 @@ export function MyBrandBiteDrawer({
   const { followedBrands, brandFollowedAt, lastAlertsSeenAt } = usePersonalization();
   const [tab, setTab] = useState<"alerts" | "brands">(initialTab);
   const [confirmClear, setConfirmClear] = useState(false);
+  const drawerRootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (open) {
@@ -62,13 +64,17 @@ export function MyBrandBiteDrawer({
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.defaultPrevented) return;
+      if (!isTopmostDialog(drawerRootRef.current)) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = lockBodyScroll();
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseScrollLock();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open, onClose]);
@@ -134,6 +140,7 @@ export function MyBrandBiteDrawer({
 
   return createPortal(
     <div
+      ref={drawerRootRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="my-brandbite-drawer-title"

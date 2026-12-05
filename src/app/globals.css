@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 :root {
   /* Light palette raw tokens (Holiday Edition: warm snow-cream + crimson + pine green) */
   --bg-page-light: #faf7f2;
@@ -142,6 +153,10 @@
 }
 
 /* CSS-driven theme toggle icon visibility (no JS needed to show right icon on load) */
+.theme-show-when-light {
+  display: inline-flex;
+}
+
 .theme-show-when-dark {
   display: none;
 }

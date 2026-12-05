@@ -24,6 +24,7 @@ import { CopyableTitle } from "@/components/CopyableTitle";
 import { usePersonalization } from "@/lib/personalization";
 import { fetchCommentCounts } from "@/lib/upvotes";
 import { useCardSwipe } from "@/lib/useCardSwipe";
+import { isTopmostDialog, lockBodyScroll } from "@/lib/modal-layer";
 import {
   AUTH_CHANGED_EVENT,
   type GoogleUserSession,
@@ -245,12 +246,10 @@ export function SpecialsOnNow({
         }
       }
       const raf = window.requestAnimationFrame(() => setModalVisible(true));
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
+      const releaseScrollLock = lockBodyScroll();
       const onKeyDown = (e: KeyboardEvent) => {
-        const dialogs = Array.from(document.querySelectorAll('[role="dialog"]'));
-        const topmostDialog = dialogs[dialogs.length - 1];
-        if (modalRootRef.current && topmostDialog && topmostDialog !== modalRootRef.current) {
+        if (e.defaultPrevented) return;
+        if (!isTopmostDialog(modalRootRef.current)) {
           return;
         }
         if (e.key === "Escape") {
@@ -273,7 +272,7 @@ export function SpecialsOnNow({
       window.addEventListener("keydown", onKeyDown);
       return () => {
         window.cancelAnimationFrame(raf);
-        document.body.style.overflow = prevOverflow;
+        releaseScrollLock();
         window.removeEventListener("keydown", onKeyDown);
       };
     }
@@ -918,8 +917,12 @@ export function SpecialsOnNow({
                 {special.image && !brokenImages.has(special.id) && (
                   <div className="w-full max-h-64 sm:max-h-72 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
                     <img
+                      key={special.id}
                       src={special.image}
                       alt={`${special.brand} — ${special.headline}`}
+                      onError={() =>
+                        setBrokenImages((prev) => new Set(prev).add(special.id))
+                      }
                       className="w-full h-full max-h-64 sm:max-h-72 object-cover"
                     />
                   </div>

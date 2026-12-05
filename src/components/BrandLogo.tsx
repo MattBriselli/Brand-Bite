@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   BRAND_DOMAINS,
   BRAND_LOGO_BG,
@@ -49,6 +49,10 @@ export function BrandLogo({
       : null);
 
   const [failed, setFailed] = useState(!imgSrc);
+
+  useEffect(() => {
+    setFailed(!imgSrc);
+  }, [imgSrc]);
 
   if (failed || !imgSrc) {
     return (

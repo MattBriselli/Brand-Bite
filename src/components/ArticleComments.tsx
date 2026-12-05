@@ -575,6 +575,7 @@ export function ArticleComments({ articleSlug, compact = false }: ArticleComment
                           void saveEdit(c.id);
                         } else if (e.key === "Escape") {
                           e.preventDefault();
+                          e.stopPropagation();
                           cancelEditing();
                         }
                       }}

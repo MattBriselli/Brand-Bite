@@ -5,6 +5,22 @@ import { usePathname } from "next/navigation";
 
 const STORAGE_PREFIX = "brandbite:scroll:";
 let handledInitialDocumentLoad = false;
+let pendingPopStateRestore = false;
+let popStateResetTimer: number | null = null;
+let popStateListenerAttached = false;
+
+function ensurePopStateListener() {
+  if (popStateListenerAttached || typeof window === "undefined") return;
+  popStateListenerAttached = true;
+  window.addEventListener("popstate", () => {
+    pendingPopStateRestore = true;
+    if (popStateResetTimer !== null) window.clearTimeout(popStateResetTimer);
+    popStateResetTimer = window.setTimeout(() => {
+      pendingPopStateRestore = false;
+      popStateResetTimer = null;
+    }, 350);
+  });
+}
 
 function getScrollKey(): string {
   try {
@@ -22,6 +38,7 @@ export function ScrollPositionRestorer() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    ensurePopStateListener();
 
     // Prevent the browser's native scroll restoration from scrolling onto the
     // footer while static Suspense fallbacks are still hydrating.
@@ -36,29 +53,36 @@ export function ScrollPositionRestorer() {
     const key = getScrollKey();
     let userInteracted = false;
     let isRestoring = false;
+    let lastKnownY = Math.max(0, Math.round(window.scrollY));
 
     const markInteracted = () => {
       userInteracted = true;
       isRestoring = false;
     };
 
-    const saveNow = () => {
-      if (isRestoring) return;
+    const persistY = (storageKey: string, y: number) => {
       try {
-        const y = Math.max(0, Math.round(window.scrollY));
         if (y < 24) {
-          sessionStorage.removeItem(getScrollKey());
+          sessionStorage.removeItem(storageKey);
         } else {
-          sessionStorage.setItem(getScrollKey(), String(y));
+          sessionStorage.setItem(storageKey, String(y));
         }
       } catch {
         // Ignore quota / storage errors
       }
     };
 
-    // Only restore on the actual initial document reload/back-forward, not subsequent SPA navigations
+    const saveNow = () => {
+      if (isRestoring) return;
+      lastKnownY = Math.max(0, Math.round(window.scrollY));
+      persistY(key, lastKnownY);
+    };
+
     const isInitialLoad = !handledInitialDocumentLoad;
     handledInitialDocumentLoad = true;
+
+    const isPopStateNav = !isInitialLoad && pendingPopStateRestore;
+    pendingPopStateRestore = false;
 
     const navEntries = performance.getEntriesByType?.("navigation") as
       | PerformanceNavigationTiming[]
@@ -66,10 +90,11 @@ export function ScrollPositionRestorer() {
     const navType = navEntries?.[0]?.type;
 
     const shouldRestore =
-      isInitialLoad &&
       !window.location.hash &&
-      (navType === "reload" ||
-        (navType === "back_forward" && window.scrollY < 10));
+      (isPopStateNav ||
+        (isInitialLoad &&
+          (navType === "reload" ||
+            (navType === "back_forward" && window.scrollY < 10))));
 
     const timeouts: number[] = [];
     let rafRestoreId: number | null = null;
@@ -109,6 +134,7 @@ export function ScrollPositionRestorer() {
               targetY = Math.min(maxScroll, aboveFooter);
             }
             window.scrollTo({ top: targetY, left: 0, behavior: "instant" as ScrollBehavior });
+            lastKnownY = targetY;
           };
 
           let settleStarted = false;
@@ -153,9 +179,8 @@ export function ScrollPositionRestorer() {
         isRestoring = false;
       }
     } else if (!isInitialLoad) {
-      // On SPA navigation to a route (e.g. clicking "Live" from the footer of "/"),
-      // clear any stale saved scroll offset for the destination route instead of
-      // accidentally saving the previous route's scrollY before Next.js resets it.
+      // On forward SPA navigation to a route (e.g. clicking "Live" from the footer of "/"),
+      // clear any stale saved scroll offset for the destination route.
       try {
         sessionStorage.removeItem(key);
       } catch {
@@ -168,12 +193,13 @@ export function ScrollPositionRestorer() {
     let saveTimerId: number | null = null;
     const onScroll = () => {
       if (isRestoring) return;
+      lastKnownY = Math.max(0, Math.round(window.scrollY));
       if (saveTimerId !== null) {
         window.clearTimeout(saveTimerId);
       }
       saveTimerId = window.setTimeout(() => {
         saveTimerId = null;
-        saveNow();
+        persistY(key, lastKnownY);
       }, 250);
     };
 
@@ -189,6 +215,10 @@ export function ScrollPositionRestorer() {
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
+      // Flush the last known scroll position of the outgoing route so SPA Browser Back restores it
+      if (!isRestoring && lastKnownY >= 24) {
+        persistY(key, lastKnownY);
+      }
       if (observer) observer.disconnect();
       if (rafRestoreId !== null) window.cancelAnimationFrame(rafRestoreId);
       if (saveTimerId !== null) window.clearTimeout(saveTimerId);

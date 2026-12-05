@@ -18,6 +18,7 @@ import { PollCard } from "@/components/PollCard";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandLogo } from "@/components/BrandLogo";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { AUTH_CHANGED_EVENT } from "@/lib/google-auth";
 import { recordShareClick } from "@/lib/telemetry";
 
 const SEGMENT_COLORS = [
@@ -267,23 +268,29 @@ export function PollsHubClient() {
     if (ids.length === 0) return;
 
     let cancelled = false;
-    fetchPollResults(ids).then(({ results, userVotes: votes }) => {
-      if (cancelled) return;
-      setTallies(results);
-      if (Object.keys(votes).length > 0) {
-        const merged = { ...readLocalPollVotes(), ...votes };
-        setUserVotes(merged);
-        if (!hasInteractedRef.current) {
-          setInitialVotedIds((prev) => {
-            const next = new Set(prev);
-            for (const k of Object.keys(votes)) next.add(k);
-            return next;
-          });
+    const syncVotes = () => {
+      fetchPollResults(ids).then(({ results, userVotes: votes }) => {
+        if (cancelled) return;
+        setTallies(results);
+        if (Object.keys(votes).length > 0) {
+          const merged = { ...readLocalPollVotes(), ...votes };
+          setUserVotes(merged);
+          if (!hasInteractedRef.current) {
+            setInitialVotedIds((prev) => {
+              const next = new Set(prev);
+              for (const k of Object.keys(votes)) next.add(k);
+              return next;
+            });
+          }
         }
-      }
-    });
+      });
+    };
+
+    syncVotes();
+    window.addEventListener(AUTH_CHANGED_EVENT, syncVotes);
     return () => {
       cancelled = true;
+      window.removeEventListener(AUTH_CHANGED_EVENT, syncVotes);
     };
   }, []);
 

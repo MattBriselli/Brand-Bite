@@ -40,7 +40,7 @@ export function CopyToastHost() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
+      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[130] pointer-events-none"
     >
       <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[#132018] text-white px-4 py-2 text-xs sm:text-sm font-bold shadow-lg">
         <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white shrink-0">

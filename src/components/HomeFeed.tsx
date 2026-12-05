@@ -227,7 +227,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const clearingQueryParamsRef = useRef(false);
+  const clearingQueryParamsRef = useRef<string | null>(null);
 
   const clearFilterQueryParams = () => {
     if (typeof window === "undefined") return;
@@ -240,7 +240,9 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       }
     }
     if (changed) {
-      clearingQueryParamsRef.current = true;
+      const expected = new URLSearchParams(url.searchParams.toString());
+      expected.delete("card");
+      clearingQueryParamsRef.current = expected.toString();
       const nextUrl = `${url.pathname}${url.search}${url.hash}`;
       router.replace(nextUrl, { scroll: false });
     }
@@ -391,6 +393,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           homeSortBy: FeedSortMode;
           liveSortBy: FeedSortMode;
           viewDensity: "card" | "concise";
+          homeViewDensity: "card" | "concise";
+          liveViewDensity: "card" | "concise";
           selectedLetter: string;
         }>;
 
@@ -399,10 +403,17 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
             ? new URLSearchParams(window.location.search)
             : searchParams;
         const hasTypeParam = Boolean(initialParams.get("type"));
+        const hasBrandParam = Boolean(initialParams.get("brand"));
         const hasModeParam = Boolean(initialParams.get("mode"));
         const hasCrossoverParam = Boolean(initialParams.get("crossover"));
         const hasFollowingParam = Boolean(initialParams.get("following"));
-        const hasQueryParam = Boolean(initialParams.get("q"));
+        const hasQueryParam = Boolean(initialParams.get("q")?.trim());
+        const hasDirectFilterParam =
+          hasTypeParam ||
+          hasBrandParam ||
+          hasCrossoverParam ||
+          hasFollowingParam ||
+          hasQueryParam;
 
         const savedSurfaceMode = liveOnly
           ? saved.liveFeedMode ?? saved.feedMode
@@ -416,34 +427,40 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         ) {
           setFeedMode(savedSurfaceMode);
         }
-        if (typeof saved.selectedSourceId === "string" && saved.selectedSourceId) {
+        if (
+          !hasDirectFilterParam &&
+          typeof saved.selectedSourceId === "string" &&
+          saved.selectedSourceId
+        ) {
           setSelectedSourceId(saved.selectedSourceId);
         }
-        if (!hasQueryParam && typeof saved.searchQuery === "string") {
+        if (!hasDirectFilterParam && typeof saved.searchQuery === "string") {
           setSearchQuery(saved.searchQuery);
         }
         if (
-          !hasTypeParam &&
+          !hasDirectFilterParam &&
           saved.selectedType &&
           (saved.selectedType === "All" ||
             ARTICLE_TYPES.includes(saved.selectedType as ArticleType))
         ) {
           setSelectedType(saved.selectedType);
         }
-        if (!hasFollowingParam && typeof saved.onlyFollowing === "boolean") {
+        if (!hasDirectFilterParam && typeof saved.onlyFollowing === "boolean") {
           setOnlyFollowing(saved.onlyFollowing);
         }
-        if (!hasCrossoverParam && typeof saved.onlyCrossovers === "boolean") {
+        if (!hasDirectFilterParam && typeof saved.onlyCrossovers === "boolean") {
           setOnlyCrossovers(saved.onlyCrossovers);
         }
         if (
-          saved.timeRange === "all" ||
-          saved.timeRange === "week" ||
-          saved.timeRange === "day"
+          !hasDirectFilterParam &&
+          (saved.timeRange === "all" ||
+            saved.timeRange === "week" ||
+            saved.timeRange === "day")
         ) {
           setTimeRange(saved.timeRange);
         }
         if (
+          !hasDirectFilterParam &&
           typeof saved.selectedCategory === "string" &&
           (saved.selectedCategory === "All Categories" ||
             CATEGORIES.includes(saved.selectedCategory as Article["category"]))
@@ -460,8 +477,11 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
           setSortBy(savedSurfaceSort);
           setHasCustomSort(true);
         }
-        if (saved.viewDensity === "card" || saved.viewDensity === "concise") {
-          setViewDensity(saved.viewDensity);
+        const savedSurfaceDensity = liveOnly
+          ? saved.liveViewDensity ?? saved.viewDensity
+          : saved.homeViewDensity ?? saved.viewDensity;
+        if (savedSurfaceDensity === "card" || savedSurfaceDensity === "concise") {
+          setViewDensity(savedSurfaceDensity);
         }
         if (typeof saved.selectedLetter === "string" && saved.selectedLetter) {
           setSelectedLetter(saved.selectedLetter);
@@ -519,9 +539,11 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       }
 
       const modeKey = liveOnly ? "liveFeedMode" : "homeFeedMode";
+      const densityKey = liveOnly ? "liveViewDensity" : "homeViewDensity";
       const nextPayload: Record<string, unknown> = {
         ...prev,
         [modeKey]: feedMode,
+        [densityKey]: viewDensity,
         selectedSourceId,
         searchQuery,
         selectedType,
@@ -529,10 +551,10 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         onlyCrossovers,
         timeRange,
         selectedCategory,
-        viewDensity,
         selectedLetter,
       };
       delete nextPayload.feedMode;
+      delete nextPayload.viewDensity;
       delete nextPayload.sortBy;
       delete nextPayload.selectedBrandSlug;
 
@@ -639,6 +661,8 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         setFeedMode("unified");
         setSelectedSourceId("all");
         setSelectedType(detail.type);
+        setOnlyFollowing(false);
+        setOnlyCrossovers(false);
         setTimeRange("all");
         setSelectedCategory("All Categories");
         setSelectedBrandSlug("all");
@@ -661,12 +685,15 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     filterParams.delete("card");
     const serialized = filterParams.toString();
     if (prevSearchParamsRef.current === serialized) return;
-    if (clearingQueryParamsRef.current && serialized === "") {
-      clearingQueryParamsRef.current = false;
+    if (
+      clearingQueryParamsRef.current !== null &&
+      serialized === clearingQueryParamsRef.current
+    ) {
+      clearingQueryParamsRef.current = null;
       prevSearchParamsRef.current = serialized;
       return;
     }
-    clearingQueryParamsRef.current = false;
+    clearingQueryParamsRef.current = null;
     const isSubsequentNav = prevSearchParamsRef.current !== null;
     prevSearchParamsRef.current = serialized;
 
@@ -676,9 +703,14 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
     const crossoverParam = searchParams.get("crossover");
     const followingParam = searchParams.get("following");
     const qParam = searchParams.get("q");
+    const trimmedQ = qParam?.trim() || "";
 
-    if (qParam && qParam.trim()) {
-      setSearchQuery(qParam.trim());
+    if (trimmedQ) {
+      setSearchQuery(trimmedQ);
+      if (!brandParam) setSelectedBrandSlug("all");
+      if (!followingParam) setOnlyFollowing(false);
+      if (!crossoverParam) setOnlyCrossovers(false);
+      if (!typeParam) setSelectedType("All");
     }
 
     if (followingParam === "1" || followingParam === "true") {
@@ -720,11 +752,21 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
       setSelectedType("All");
     }
 
+    if (brandParam) {
+      setSelectedBrandSlug(brandParam);
+      if (isSubsequentNav) {
+        document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
+      }
+    } else if (isSubsequentNav) {
+      setSelectedBrandSlug("all");
+    }
+
     // If arriving from another page with #feed or a filter param, scroll smoothly to the feed
     // before stripping the lingering "#feed" hash from the address bar.
     const hasFeedHash = typeof window !== "undefined" && window.location.hash === "#feed";
     if (
       hasFeedHash ||
+      trimmedQ ||
       (!isSubsequentNav &&
         (typeParam ||
           brandParam ||
@@ -743,12 +785,6 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         "",
         `${window.location.pathname}${window.location.search}`
       );
-    }
-
-    if (brandParam) {
-      setSelectedBrandSlug(brandParam);
-    } else if (isSubsequentNav) {
-      setSelectedBrandSlug("all");
     }
 
     if (modeParam === "wire" || modeParam === "editorial" || modeParam === "unified") {
@@ -943,6 +979,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
   ) => {
     const wasClosed = !activeModalItem;
     dismissedCardRef.current = null;
+    restoredCardRef.current = item.id;
     recordCardClick(item.id, item.brandSlug);
     if (wasClosed) {
       openedCardIdRef.current = item.id;
@@ -2930,12 +2967,15 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                   },
                   followedSet
                 );
+              const isSightingRow = item.kind === "sighting";
               return (
                 <article
                   key={item.id}
                   data-card-id={item.id}
-                  onClick={() => openArticleModal(item)}
-                  className="px-4 sm:px-5 py-3.5 sm:py-4 hover:bg-[var(--bg-muted-card)] transition-colors flex items-start justify-between gap-3 sm:gap-4 cursor-pointer"
+                  onClick={isSightingRow ? undefined : () => openArticleModal(item)}
+                  className={`px-4 sm:px-5 py-3.5 sm:py-4 hover:bg-[var(--bg-muted-card)] transition-colors flex items-start justify-between gap-3 sm:gap-4 ${
+                    isSightingRow ? "" : "cursor-pointer"
+                  }`}
                 >
                   <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
                     <div className="pt-0.5 shrink-0">
@@ -2976,16 +3016,20 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                         </span>
                       </div>
                       <h3 className="text-sm sm:text-[15px] font-extrabold text-[var(--text-primary)] leading-snug line-clamp-2">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            openArticleModal(item);
-                          }}
-                          className="text-left hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
-                        >
-                          {item.title}
-                        </button>
+                        {isSightingRow ? (
+                          <span>{item.title}</span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openArticleModal(item);
+                            }}
+                            className="text-left hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
+                          >
+                            {item.title}
+                          </button>
+                        )}
                       </h3>
                       {item.excerpt && (
                         <p className="text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-1 mt-1">
@@ -3008,7 +3052,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                       <span className="sm:hidden">{recency.short}</span>
                       <span className="hidden sm:inline">{recency.full}</span>
                     </time>
-                    {itemComments > 0 && (
+                    {!isSightingRow && itemComments > 0 && (
                       <span
                         aria-label={`${itemComments} comments`}
                         className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-2 py-1 text-[11px] font-bold text-[var(--text-primary)]"
@@ -3017,24 +3061,26 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                         <span>{itemComments}</span>
                       </span>
                     )}
-                    <button
-                      type="button"
-                      disabled={isUpvoting}
-                      aria-pressed={isUpvoted}
-                      aria-label={isUpvoted ? `Remove upvote from ${item.title}` : `Upvote ${item.title}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleToggleUpvote(item.id, item);
-                      }}
-                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-extrabold transition-colors cursor-pointer ${
-                        isUpvoted
-                          ? "bg-[var(--accent-brand)] text-white"
-                          : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
-                      }`}
-                    >
-                      <ArrowUp className="w-3 h-3" aria-hidden="true" />
-                      <span>{itemUpvotes}</span>
-                    </button>
+                    {!isSightingRow && (
+                      <button
+                        type="button"
+                        disabled={isUpvoting}
+                        aria-pressed={isUpvoted}
+                        aria-label={isUpvoted ? `Remove upvote from ${item.title}` : `Upvote ${item.title}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleToggleUpvote(item.id, item);
+                        }}
+                        className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-extrabold transition-colors cursor-pointer ${
+                          isUpvoted
+                            ? "bg-[var(--accent-brand)] text-white"
+                            : "border border-[var(--border-strong)] bg-[var(--bg-muted-card)] text-[var(--text-primary)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)]"
+                        }`}
+                      >
+                        <ArrowUp className="w-3 h-3" aria-hidden="true" />
+                        <span>{itemUpvotes}</span>
+                      </button>
+                    )}
                   </div>
                 </article>
               );

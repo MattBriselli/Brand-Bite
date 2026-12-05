@@ -18,6 +18,7 @@ import {
 } from "@/lib/polls";
 import { PollCard } from "@/components/PollCard";
 import { usePersonalization } from "@/lib/personalization";
+import { AUTH_CHANGED_EVENT } from "@/lib/google-auth";
 
 interface InlinePollsSectionProps {
   /** Optional brand slug to prioritize open polls mentioning that brand */
@@ -54,10 +55,28 @@ export function InlinePollsSection({
   const followedKey = followedBrands.join(",");
   const [nowMs, setNowMs] = useState<number>(DETERMINISTIC_FALLBACK_NOW_MS);
   const [hydrated, setHydrated] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
+  const [authVersion, setAuthVersion] = useState(0);
   const [tallies, setTallies] = useState<Record<string, PollTally>>({});
   const [userVotes, setUserVotes] = useState<Record<string, string>>({});
   const [displayedIds, setDisplayedIds] = useState<string[] | null>(null);
   const hasInteractedRef = useRef(false);
+
+  // Track responsive lg breakpoint so mobile never skips poll #2 when hideSecondaryOnMobile is set
+  useEffect(() => {
+    if (!hideSecondaryOnMobile || typeof window === "undefined") return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, [hideSecondaryOnMobile]);
+
+  useEffect(() => {
+    const onAuthChanged = () => setAuthVersion((v) => v + 1);
+    window.addEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
+    return () => window.removeEventListener(AUTH_CHANGED_EVENT, onAuthChanged);
+  }, []);
 
   // Build deterministic SSR fallback before hydration
   const openPolls = useMemo(() => getOpenPolls(nowMs), [nowMs]);
@@ -93,13 +112,34 @@ export function InlinePollsSection({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [brandSlug, limit, followedKey]);
 
-  // Single batched fetch across open polls (tiny ~5 IDs) so tallies + cross-device votes are fresh
-  const openIdsKey = openPolls.map((p) => p.id).join(",");
-  useEffect(() => {
-    if (!hydrated || openPolls.length === 0) return;
-    let cancelled = false;
+  const polls: BrandPoll[] = useMemo(() => {
+    if (displayedIds && displayedIds.length > 0) {
+      const resolved = displayedIds
+        .map((id) => getPollById(id))
+        .filter((p): p is BrandPoll => Boolean(p));
+      if (resolved.length > 0) return resolved;
+    }
+    return selectPollsForVisitor({
+      referenceNowMs: nowMs,
+      limit,
+      brandSlug,
+      followedBrands,
+      votedPollIds: userVotes,
+    }).polls;
+  }, [displayedIds, nowMs, limit, brandSlug, followedBrands, userVotes]);
 
-    fetchPollResults(openPolls.map((p) => p.id)).then(
+  // Single batched fetch across open polls (or closed fallback polls) so tallies + cross-device votes stay fresh
+  const fetchIdsKey = useMemo(() => {
+    const ids = openPolls.length > 0 ? openPolls.map((p) => p.id) : polls.map((p) => p.id);
+    return ids.join(",");
+  }, [openPolls, polls]);
+
+  useEffect(() => {
+    if (!hydrated || !fetchIdsKey) return;
+    let cancelled = false;
+    const ids = fetchIdsKey.split(",").filter(Boolean);
+
+    fetchPollResults(ids).then(
       ({ results, userVotes: serverVotes }) => {
         if (cancelled) return;
         setTallies(results);
@@ -128,25 +168,17 @@ export function InlinePollsSection({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hydrated, nowMs, openIdsKey, brandSlug, limit, followedKey]);
+  }, [hydrated, nowMs, fetchIdsKey, brandSlug, limit, followedKey, authVersion]);
 
-  const polls: BrandPoll[] = useMemo(() => {
-    if (displayedIds && displayedIds.length > 0) {
-      const resolved = displayedIds
-        .map((id) => getPollById(id))
-        .filter((p): p is BrandPoll => Boolean(p));
-      if (resolved.length > 0) return resolved;
-    }
-    return selectPollsForVisitor({
-      referenceNowMs: nowMs,
-      limit,
-      brandSlug,
-      followedBrands,
-      votedPollIds: userVotes,
-    }).polls;
-  }, [displayedIds, nowMs, limit, brandSlug, followedBrands, userVotes]);
+  const visiblePolls = useMemo(
+    () => (hideSecondaryOnMobile && !isDesktop ? polls.slice(0, 1) : polls),
+    [hideSecondaryOnMobile, isDesktop, polls]
+  );
 
-  const displayedIdSet = useMemo(() => new Set(polls.map((p) => p.id)), [polls]);
+  const displayedIdSet = useMemo(
+    () => new Set(visiblePolls.map((p) => p.id)),
+    [visiblePolls]
+  );
 
   // Check if there are fresh unvoted open polls waiting off-screen
   const freshUnvotedWaiting = useMemo(() => {
@@ -161,7 +193,7 @@ export function InlinePollsSection({
     return nextCandidates.filter((p) => !userVotes[p.id]);
   }, [nowMs, openPolls.length, brandSlug, followedBrands, userVotes, displayedIdSet]);
 
-  const hasVotedInDisplayed = polls.some((p) => Boolean(userVotes[p.id]));
+  const hasVotedInDisplayed = visiblePolls.some((p) => Boolean(userVotes[p.id]));
 
   const handleLoadFreshPolls = () => {
     hasInteractedRef.current = true;

@@ -570,8 +570,8 @@ export function BrandDispatchesClient({
                 />
               ) : (
                 <BrandCardBanner
-                  brandSlug={brandSlug}
-                  brandName={brandName}
+                  brandSlug={item.brandSlug || brandSlug}
+                  brandName={item.brand || brandName}
                   category={item.category}
                 />
               )}
@@ -658,7 +658,7 @@ export function BrandDispatchesClient({
                     ))
                   ) : (
                     <span className="font-bold text-[var(--text-primary)] truncate">
-                      {brandName}
+                      {item.brand || brandName}
                     </span>
                   )}
                 </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
+import { lockBodyScroll } from "@/lib/modal-layer";
 import { recordAuthFunnelStep, recordShareClick } from "@/lib/telemetry";
 import {
   detectInAppBrowser,
@@ -113,21 +115,22 @@ export function PseudonymAuthModalHost() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !launching && !emailBusy) {
+        e.preventDefault();
+        e.stopPropagation();
         pending.resolve({ ok: false, error: "Sign-in cancelled.", cancelled: true });
         setPending(null);
       }
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = lockBodyScroll();
     window.addEventListener("keydown", onKeyDown);
     return () => {
       active = false;
-      document.body.style.overflow = prevOverflow;
+      releaseScrollLock();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [pending, launching, emailBusy]);
 
-  if (!pending) return null;
+  if (!pending || typeof document === "undefined") return null;
 
   const personas = SAMPLE_PERSONA_SETS[setIdx % SAMPLE_PERSONA_SETS.length];
   const featured = personas[selectedIdx % personas.length];
@@ -234,7 +237,7 @@ export function PseudonymAuthModalHost() {
     setSelectedIdx(0);
   };
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5 bg-black/65"
       role="dialog"
@@ -593,6 +596,7 @@ export function PseudonymAuthModalHost() {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
