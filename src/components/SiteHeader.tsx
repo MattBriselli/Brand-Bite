@@ -146,15 +146,15 @@ export function SiteHeader() {
         <div className="holiday-ribbon" aria-hidden="true" />
 
         {/* Single clean masthead bar on both mobile and desktop */}
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-1 sm:gap-2">
-          <div className="flex items-center gap-1 sm:gap-2 min-w-0 shrink-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="group flex items-center gap-1 sm:gap-2 focus:outline-none"
+              className="group flex items-center gap-1.5 sm:gap-2 focus:outline-none"
             >
-              <BrandBiteMark className="w-6 h-6 min-[390px]:w-7 min-[390px]:h-7 sm:w-9 sm:h-9 shrink-0 drop-shadow-xs group-hover:scale-105 transition-transform" />
-              <span className="text-[15px] min-[390px]:text-[17px] sm:text-2xl font-black tracking-tight leading-none text-[var(--text-primary)] whitespace-nowrap">
+              <BrandBiteMark className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 drop-shadow-xs group-hover:scale-105 transition-transform" />
+              <span className="text-lg sm:text-2xl font-black tracking-tight leading-none text-[var(--text-primary)] whitespace-nowrap">
                 BRAND<span className="text-[var(--accent-brand)]">BITE</span>
               </span>
             </Link>
@@ -163,7 +163,7 @@ export function SiteHeader() {
               aria-current={isLiveActive ? "page" : undefined}
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Go to Live Feed"
-              className={`inline-flex items-center gap-0.5 sm:gap-1 rounded-full px-1.5 sm:px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap transition-colors ${
                 isLiveActive
                   ? "bg-[#991b1b] ring-2 ring-[#b91c1c]/35 ring-offset-1 ring-offset-[var(--bg-header)]"
                   : "bg-[#b91c1c] hover:bg-[#991b1b]"
@@ -258,8 +258,8 @@ export function SiteHeader() {
             </a>
           </nav>
 
-          {/* Right utility controls: Compact Account / Alerts pill + ThemeToggle + Mobile menu */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* Right utility controls: Compact Account / Alerts pill + Desktop ThemeToggle + Mobile menu */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={handleAccountClick}
@@ -270,7 +270,7 @@ export function SiteHeader() {
                   ? `Open My BrandBite (${followedBrands.length} followed brands)`
                   : "Sign in to follow brands and get drop alerts"
               }
-              className={`relative inline-flex items-center justify-center gap-1 sm:gap-1.5 h-8 sm:h-9 rounded-xl border px-2 sm:px-2.5 text-[11px] sm:text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
                 !authHydrated
                   ? "bb-auth-btn-pending border-[var(--accent-brand)] bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] text-white shadow-2xs"
                   : user
@@ -282,8 +282,8 @@ export function SiteHeader() {
             >
               {!authHydrated ? (
                 <>
-                  <span className="bb-auth-pre-out inline-flex items-center gap-1 sm:gap-1.5">
-                    <User className="hidden sm:inline-block w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="bb-auth-pre-out inline-flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Sign In</span>
                   </span>
                   <span
@@ -337,13 +337,13 @@ export function SiteHeader() {
                 </>
               ) : (
                 <>
-                  <User className="hidden sm:inline-block w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <User className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Sign In</span>
                 </>
               )}
             </button>
 
-            <ThemeToggle />
+            <ThemeToggle className="hidden lg:inline-flex" />
 
             <button
               type="button"
@@ -351,7 +351,7 @@ export function SiteHeader() {
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-1.5 sm:p-2 text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -367,7 +367,7 @@ export function SiteHeader() {
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
-            className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5"
+            className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 space-y-2.5"
           >
             <div className="grid grid-cols-2 gap-1.5 text-sm font-semibold">
               <Link
@@ -443,6 +443,9 @@ export function SiteHeader() {
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 The Weekly Bite
               </a>
+            </div>
+            <div className="pt-2 border-t border-[var(--border-subtle)]">
+              <ThemeToggle variant="menu-row" />
             </div>
           </nav>
         )}

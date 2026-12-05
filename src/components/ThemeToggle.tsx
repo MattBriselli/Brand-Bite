@@ -19,7 +19,12 @@ function applySchemeToDom(stored: string | null) {
   }
 }
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  variant?: "icon" | "menu-row";
+  className?: string;
+}
+
+export function ThemeToggle({ variant = "icon", className = "" }: ThemeToggleProps) {
   useEffect(() => {
     // Sync across open tabs if localStorage changes elsewhere
     const onStorage = (e: StorageEvent) => {
@@ -64,11 +69,35 @@ export function ThemeToggle() {
     }
   };
 
+  if (variant === "menu-row") {
+    return (
+      <button
+        type="button"
+        onClick={handleToggle}
+        className={`w-full flex items-center justify-between gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3 py-2 text-sm font-bold text-[var(--text-primary)] transition-colors cursor-pointer ${className}`}
+      >
+        <span className="theme-show-when-light items-center gap-2">
+          <Moon className="w-4 h-4 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
+          <span>Dark Mode</span>
+        </span>
+        <span className="theme-show-when-dark items-center gap-2">
+          <Sun className="w-4 h-4 text-[#fbbf24] shrink-0" aria-hidden="true" />
+          <span>Light Mode</span>
+        </span>
+        <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
+          Tap to switch
+        </span>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
       onClick={handleToggle}
-      className="inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-primary)] transition-colors cursor-pointer"
+      className={`items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-primary)] transition-colors cursor-pointer ${
+        className || "inline-flex"
+      }`}
     >
       <span className="theme-show-when-light items-center gap-1.5">
         <Moon className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
