@@ -223,3 +223,13 @@ test("Drop emails endpoint rejects missing credentials with 401 and logs audit w
   assert.equal(res.status, 401);
   assert.equal(db.calls.length, 0);
 });
+
+test("Feedback endpoint rejects disallowed Origin with 403", async () => {
+  const db = createMockDb();
+  const res = await worker.fetch(
+    makeReq("/feedback", { topic: "bug", message: "hello world" }, { origin: "https://evil.example" }),
+    { DB: db }
+  );
+  assert.equal(res.status, 403);
+  assert.equal(db.calls.length, 0);
+});

@@ -781,6 +781,10 @@ async function handleFeedbackRequest(request, env) {
   if (request.method !== "POST") {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
   }
+  const origin = request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: "Forbidden origin" }, 403);
+  }
   const contentLength = Number.parseInt(request.headers.get("Content-Length") || "0", 10);
   if (Number.isFinite(contentLength) && contentLength > 8192) {
     return jsonResponse(request, { ok: false, error: "Payload too large" }, 413);

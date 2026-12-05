@@ -617,4 +617,13 @@ input[type="search"].theme-input::-webkit-search-results-decoration {
   appearance: none;
 }
 
+/* Prevent iOS Safari viewport auto-zoom on touch devices when focusing <16px inputs */
+@media (pointer: coarse) {
+  input.theme-input,
+  textarea.theme-input,
+  select.theme-input {
+    font-size: max(16px, 1rem);
+  }
+}
+
 

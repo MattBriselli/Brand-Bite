@@ -30,11 +30,16 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -95,7 +100,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="brandbite-feedback-title"
@@ -103,8 +108,8 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--border-subtle)]">
+      <div className="w-full max-w-md max-h-[88dvh] flex flex-col rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--border-subtle)] shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <MessageSquarePlus
               className="w-4 h-4 text-[var(--accent-brand)] shrink-0"
@@ -127,7 +132,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
           </button>
         </div>
 
-        <div className="p-5">
+        <div className="p-5 overflow-y-auto overscroll-contain">
           {sent ? (
             <div className="py-4 text-center space-y-3">
               <CheckCircle2

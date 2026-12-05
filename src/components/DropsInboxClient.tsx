@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   CheckCircle2,
@@ -123,6 +123,7 @@ export function DropsInboxClient() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [copiedAddr, setCopiedAddr] = useState(false);
+  const readerPaneRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setSession(readGoogleSession());
@@ -226,18 +227,34 @@ export function DropsInboxClient() {
     setEmails((prev) =>
       prev.map((e) => (e.id === id ? { ...e, processed } : e))
     );
-    await fetch(`${API_BASE}/drop-emails`, {
-      method: "PATCH",
-      headers: {
-        Authorization: `Bearer ${session.idToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ ids: [id], processed }),
-    }).catch(() => {});
+    try {
+      const res = await fetch(`${API_BASE}/drop-emails`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${session.idToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ ids: [id], processed }),
+      });
+      if (res.status === 401) {
+        clearGoogleSession();
+        setSession(null);
+        setAuthError("Your session expired. Sign in again to update emails.");
+        return;
+      }
+      if (!res.ok) throw new Error("Update failed");
+    } catch {
+      setEmails((prev) =>
+        prev.map((e) => (e.id === id ? { ...e, processed: !processed } : e))
+      );
+      showCopyToast("Couldn't update email — please try again.");
+    }
   };
 
   const handleDelete = async (id: string) => {
     if (!session?.idToken) return;
+    const prevEmails = emails;
+    const prevSelected = selectedId;
     setEmails((prev) => {
       const next = prev.filter((e) => e.id !== id);
       if (selectedId === id) {
@@ -245,11 +262,24 @@ export function DropsInboxClient() {
       }
       return next;
     });
-    await fetch(`${API_BASE}/drop-emails?id=${encodeURIComponent(id)}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${session.idToken}` },
-    }).catch(() => {});
-    showCopyToast("Deleted email.");
+    try {
+      const res = await fetch(`${API_BASE}/drop-emails?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${session.idToken}` },
+      });
+      if (res.status === 401) {
+        clearGoogleSession();
+        setSession(null);
+        setAuthError("Your session expired. Sign in again to delete emails.");
+        return;
+      }
+      if (!res.ok) throw new Error("Delete failed");
+      showCopyToast("Deleted email.");
+    } catch {
+      setEmails(prevEmails);
+      setSelectedId(prevSelected);
+      showCopyToast("Couldn't delete email — please try again.");
+    }
   };
 
   const counts = useMemo(() => {
@@ -421,7 +451,7 @@ export function DropsInboxClient() {
           })}
         </div>
 
-        <div className="relative">
+        <div className="relative w-full sm:w-auto">
           <Search
             className="w-3.5 h-3.5 text-[var(--text-secondary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
@@ -431,7 +461,7 @@ export function DropsInboxClient() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search brands, codes, subjects..."
-            className="theme-input w-64 rounded-xl border pl-8 pr-7 py-1.5 text-xs focus:outline-none"
+            className="theme-input w-full sm:w-64 rounded-xl border pl-8 pr-8 py-1.5 text-xs focus:outline-none"
           />
           {query && (
             <button
@@ -483,7 +513,14 @@ export function DropsInboxClient() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setSelectedId(item.id)}
+                  onClick={() => {
+                    setSelectedId(item.id);
+                    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                      window.requestAnimationFrame(() => {
+                        readerPaneRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      });
+                    }
+                  }}
                   className={`w-full text-left p-3.5 space-y-1.5 transition-colors cursor-pointer ${
                     active
                       ? "bg-[var(--accent-brand)]/10 border-l-4 border-l-[var(--accent-brand)]"
@@ -537,7 +574,10 @@ export function DropsInboxClient() {
             const cleanBody = cleanEmailDisplayText(selected.textBody);
             const cleanLinks = selected.links.filter(isDisplayableLink);
             return (
-              <div className="min-w-0 w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5 shadow-xs">
+              <div
+                ref={readerPaneRef}
+                className="min-w-0 w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5 shadow-xs scroll-mt-20"
+              >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4 min-w-0">
                   <div className="space-y-1 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5 text-xs min-w-0">
@@ -599,9 +639,13 @@ export function DropsInboxClient() {
                       <button
                         key={code}
                         type="button"
-                        onClick={() => {
-                          void navigator.clipboard?.writeText(code);
-                          showCopyToast(`Copied ${code}!`);
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(code);
+                            showCopyToast(`Copied ${code}!`);
+                          } catch {
+                            showCopyToast(code);
+                          }
                         }}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-mono font-black text-amber-800 dark:text-amber-300 cursor-pointer hover:bg-amber-500/20"
                       >
