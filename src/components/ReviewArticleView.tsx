@@ -41,6 +41,7 @@ import {
 import { fetchUpvotes, toggleUpvote } from "@/lib/upvotes";
 import { recordCardView } from "@/lib/trending";
 import { useCardSwipe } from "@/lib/useCardSwipe";
+import { recordPromoCodeCopy } from "@/lib/telemetry";
 
 const READ_ORIGINALS_KEY = "brandbite:read-originals-v1";
 
@@ -385,6 +386,11 @@ export function ReviewArticleView({
 
   const handleCopyPromo = (code: string) => {
     void copyPromoCode(code);
+    recordPromoCodeCopy({
+      brandSlug: article.brandSlug,
+      promoCode: code,
+      articleSlug: article.slug,
+    });
     setCopiedCode(code);
     window.setTimeout(() => {
       setCopiedCode((prev) => (prev === code ? null : prev));

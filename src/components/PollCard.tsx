@@ -23,6 +23,7 @@ import {
 } from "@/lib/polls";
 import { AUTH_CHANGED_EVENT, readGoogleSession } from "@/lib/google-auth";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { recordShareClick } from "@/lib/telemetry";
 import { BrandLogo } from "@/components/BrandLogo";
 
 interface PollCardProps {
@@ -160,6 +161,7 @@ export function PollCard({
     } catch {
       showCopyToast(shareUrl);
     }
+    recordShareClick({ path: `/polls#${poll.id}`, channel: "poll_share" });
   };
 
   return (

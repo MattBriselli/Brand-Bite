@@ -3,6 +3,7 @@
 import React from "react";
 import { Link2 } from "lucide-react";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { recordShareClick } from "@/lib/telemetry";
 
 interface CopyableTitleProps {
   as?: "h1" | "h2" | "h3";
@@ -56,6 +57,7 @@ export function CopyableTitle({
       }
     }
 
+    recordShareClick({ path: urlToCopy, channel: "copy_title_link" });
     showCopyToast("Link copied!");
   };
 

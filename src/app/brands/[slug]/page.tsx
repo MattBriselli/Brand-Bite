@@ -356,6 +356,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
       {/* Active Specials & Verified Promo Codes for this Brand */}
       <BrandDealsBanner
         brandName={brand.name}
+        brandSlug={brand.slug}
         activeSpecial={activeSpecial}
         promoCodes={brandPromoCodes}
       />

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { WeeklySpecial } from "@/data/weekly-specials";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { recordPromoCodeCopy } from "@/lib/telemetry";
 
 export interface BrandPromoBadge {
   code: string;
@@ -22,12 +23,14 @@ export interface BrandPromoBadge {
 
 interface BrandDealsBannerProps {
   brandName: string;
+  brandSlug?: string;
   activeSpecial?: WeeklySpecial | null;
   promoCodes: BrandPromoBadge[];
 }
 
 export function BrandDealsBanner({
   brandName,
+  brandSlug,
   activeSpecial,
   promoCodes,
 }: BrandDealsBannerProps) {
@@ -37,12 +40,17 @@ export function BrandDealsBanner({
     return null;
   }
 
-  const handleCopyCode = async (code: string) => {
+  const handleCopyCode = async (code: string, articleSlug?: string) => {
     try {
       await navigator.clipboard.writeText(code);
     } catch {
       // Fallback toast still confirms the code
     }
+    recordPromoCodeCopy({
+      brandSlug: brandSlug || "industry-wire",
+      promoCode: code,
+      articleSlug: articleSlug || "",
+    });
     setCopiedCode(code);
     showCopyToast(`Copied promo code: ${code}`);
     window.setTimeout(() => {
@@ -148,7 +156,7 @@ export function BrandDealsBanner({
                   <div key={`${entry.code}-${entry.label || ""}`} className="inline-flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => void handleCopyCode(entry.code)}
+                      onClick={() => void handleCopyCode(entry.code, entry.articleSlug)}
                       aria-label={`Copy promo code ${entry.code}`}
                       className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
                         isCopied

@@ -233,3 +233,53 @@ CREATE INDEX IF NOT EXISTS idx_email_codes_expires
 CREATE INDEX IF NOT EXISTS idx_email_codes_ip_created
   ON email_login_codes (ip_hash, created_at DESC);
 
+-- Cloudflare D1 Schema for Lightweight Daily-Aggregated Feature Telemetry (Zero PII)
+CREATE TABLE IF NOT EXISTS promo_code_copies (
+  day_bucket TEXT NOT NULL,
+  brand_slug TEXT NOT NULL,
+  promo_code TEXT NOT NULL,
+  article_slug TEXT NOT NULL DEFAULT '',
+  copies INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day_bucket, brand_slug, promo_code, article_slug)
+);
+
+CREATE INDEX IF NOT EXISTS idx_promo_code_copies_day
+  ON promo_code_copies (day_bucket DESC);
+
+CREATE TABLE IF NOT EXISTS auth_funnel_daily (
+  day_bucket TEXT NOT NULL,
+  step TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day_bucket, step)
+);
+
+CREATE TABLE IF NOT EXISTS search_queries_daily (
+  day_bucket TEXT NOT NULL,
+  query_norm TEXT NOT NULL,
+  zero_results INTEGER NOT NULL DEFAULT 0,
+  searches INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day_bucket, query_norm, zero_results)
+);
+
+CREATE INDEX IF NOT EXISTS idx_search_queries_daily_day
+  ON search_queries_daily (day_bucket DESC);
+
+CREATE TABLE IF NOT EXISTS newsletter_signups_daily (
+  day_bucket TEXT NOT NULL,
+  placement TEXT NOT NULL,
+  signups INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day_bucket, placement)
+);
+
+CREATE TABLE IF NOT EXISTS share_clicks_daily (
+  day_bucket TEXT NOT NULL,
+  path TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  clicks INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day_bucket, path, channel)
+);
+
+CREATE INDEX IF NOT EXISTS idx_share_clicks_daily_day
+  ON share_clicks_daily (day_bucket DESC);
+
+

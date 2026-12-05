@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { fetchArticleSubtitle } from "@/lib/upvotes";
+import { recordPromoCodeCopy } from "@/lib/telemetry";
 
 interface CardArticleBodyProps {
   /** Present for BrandBite Originals */
@@ -116,6 +117,11 @@ export function CardArticleBody({
     } catch {
       // Clipboard API may be unavailable in non-HTTPS contexts
     }
+    recordPromoCodeCopy({
+      brandSlug: editorialArticle?.brandSlug || "industry-wire",
+      promoCode: code,
+      articleSlug: editorialArticle?.slug || "",
+    });
     setCopiedCode(code);
     setTimeout(() => {
       setCopiedCode((prev) => (prev === code ? null : prev));

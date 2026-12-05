@@ -14,6 +14,7 @@ import {
   trackFeedFilterSelect,
   trackFeedSearch,
 } from "@/lib/analytics";
+import { recordSearchQuery } from "@/lib/telemetry";
 import {
   Search,
   Building2,
@@ -319,6 +320,10 @@ export function BrandsDirectoryClient({
       trackFeedSearch({
         query: trimmed,
         surface: "brands_directory",
+        resultsCount: filteredEntries.length,
+      });
+      recordSearchQuery({
+        query: trimmed,
         resultsCount: filteredEntries.length,
       });
     }, 700);

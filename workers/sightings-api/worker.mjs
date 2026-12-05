@@ -2370,22 +2370,59 @@ async function handleArticlePreviewRequest(request, url) {
   }
 }
 
-async function handlePageviewTelemetryRequest(request, env) {
+const TELEMETRY_BOT_UA_REGEX =
+  /bot|crawl|spider|slurp|mediapartners-google|adsbot-google|apis-google|google-read-aloud|google-inspectiontool|headlesschrome|playwright|puppeteer|lighthouse|gtmetrix|pingdom|uptimerobot/i;
+
+const AUTH_FUNNEL_STEPS = new Set([
+  "interstitial_shown",
+  "auth_started",
+  "handle_shown",
+  "completed",
+]);
+
+function isBotTelemetryRequest(request) {
+  const ua = (request.headers.get("User-Agent") || "").trim();
+  if (!ua) return true;
+  return TELEMETRY_BOT_UA_REGEX.test(ua);
+}
+
+function noContentTelemetryResponse(request) {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+      ...corsHeaders(request),
+    },
+  });
+}
+
+async function parseTelemetryPost(request, maxBytes = 1024) {
   if (request.method !== "POST") {
-    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+    return { response: jsonResponse(request, { ok: false, error: "Method not allowed" }, 405) };
   }
   const origin = request.headers.get("Origin") || "";
   if (origin && !ALLOWED_ORIGINS.has(origin)) {
-    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
+    return { response: jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403) };
   }
-  let raw;
+  if (isBotTelemetryRequest(request)) {
+    return { response: noContentTelemetryResponse(request) };
+  }
   try {
     const text = await request.text();
-    if (text.length > 512) return jsonResponse(request, { ok: false, error: "Payload too large." }, 413);
-    raw = JSON.parse(text);
+    if (text.length > maxBytes) {
+      return { response: jsonResponse(request, { ok: false, error: "Payload too large." }, 413) };
+    }
+    return { raw: JSON.parse(text) };
   } catch {
-    return jsonResponse(request, { ok: false, error: "Invalid JSON." }, 400);
+    return { response: jsonResponse(request, { ok: false, error: "Invalid JSON." }, 400) };
   }
+}
+
+async function handlePageviewTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 512);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
 
   const authState = raw?.authState === "logged_in" ? "logged_in" : "logged_out";
   const rawPath = typeof raw?.path === "string" ? raw.path.split("?")[0].split("#")[0].trim() : "/";
@@ -2439,21 +2476,9 @@ async function handlePageviewTelemetryRequest(request, env) {
 }
 
 async function handleCardViewTelemetryRequest(request, env) {
-  if (request.method !== "POST") {
-    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
-  }
-  const origin = request.headers.get("Origin") || "";
-  if (origin && !ALLOWED_ORIGINS.has(origin)) {
-    return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
-  }
-  let raw;
-  try {
-    const text = await request.text();
-    if (text.length > 2048) return jsonResponse(request, { ok: false, error: "Payload too large." }, 413);
-    raw = JSON.parse(text);
-  } catch {
-    return jsonResponse(request, { ok: false, error: "Invalid JSON." }, 400);
-  }
+  const parsed = await parseTelemetryPost(request, 2048);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
 
   const itemId = cleanText(raw?.itemId || "", 120).toLowerCase();
   if (!itemId || !/^[a-z0-9._:/-]+$/.test(itemId)) {
@@ -2519,6 +2544,182 @@ async function handleCardViewTelemetryRequest(request, env) {
     return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
   } catch (err) {
     console.error(JSON.stringify({ message: "telemetry_card_view_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
+async function handlePromoCopyTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 512);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
+
+  const brandSlug =
+    cleanText(raw?.brandSlug || "industry-wire", 64)
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "") || "industry-wire";
+  const promoCode = cleanText(raw?.promoCode || "", 40).toUpperCase().replace(/\s+/g, "");
+  if (!promoCode || promoCode.length < 2) {
+    return jsonResponse(request, { ok: false, error: "Invalid promoCode." }, 400);
+  }
+  const articleSlug = cleanText(raw?.articleSlug || "", 120)
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "");
+
+  try {
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      `INSERT INTO promo_code_copies (day_bucket, brand_slug, promo_code, article_slug, copies)
+       VALUES (?, ?, ?, ?, 1)
+       ON CONFLICT(day_bucket, brand_slug, promo_code, article_slug) DO UPDATE SET
+         copies = promo_code_copies.copies + 1`
+    )
+      .bind(dayBucket, brandSlug, promoCode, articleSlug)
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(JSON.stringify({ message: "telemetry_promo_copy_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
+async function handleAuthFunnelTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 256);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
+
+  const step = typeof raw?.step === "string" ? raw.step.trim() : "";
+  if (!AUTH_FUNNEL_STEPS.has(step)) {
+    return jsonResponse(request, { ok: false, error: "Invalid auth funnel step." }, 400);
+  }
+
+  try {
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      `INSERT INTO auth_funnel_daily (day_bucket, step, count)
+       VALUES (?, ?, 1)
+       ON CONFLICT(day_bucket, step) DO UPDATE SET
+         count = auth_funnel_daily.count + 1`
+    )
+      .bind(dayBucket, step)
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(JSON.stringify({ message: "telemetry_auth_funnel_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
+async function handleSearchTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 512);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
+
+  const queryNorm = cleanText(raw?.query || "", 80).toLowerCase().replace(/\s+/g, " ").trim();
+  if (queryNorm.length < 2) {
+    return jsonResponse(request, { ok: false, error: "Query too short." }, 400);
+  }
+  // Never persist accidental PII pasted into a search box
+  if (EMAIL_REGEX.test(queryNorm) || PHONE_REGEX.test(queryNorm)) {
+    return noContentTelemetryResponse(request);
+  }
+  const zeroResults =
+    raw?.zeroResults === true ||
+    raw?.zeroResults === 1 ||
+    (typeof raw?.resultsCount === "number" && raw.resultsCount === 0)
+      ? 1
+      : 0;
+
+  try {
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      `INSERT INTO search_queries_daily (day_bucket, query_norm, zero_results, searches)
+       VALUES (?, ?, ?, 1)
+       ON CONFLICT(day_bucket, query_norm, zero_results) DO UPDATE SET
+         searches = search_queries_daily.searches + 1`
+    )
+      .bind(dayBucket, queryNorm, zeroResults)
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(JSON.stringify({ message: "telemetry_search_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
+async function handleNewsletterSignupTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 256);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
+
+  const placement = cleanText(raw?.placement || "", 40)
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, "");
+  if (!placement) {
+    return jsonResponse(request, { ok: false, error: "Invalid placement." }, 400);
+  }
+
+  try {
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      `INSERT INTO newsletter_signups_daily (day_bucket, placement, signups)
+       VALUES (?, ?, 1)
+       ON CONFLICT(day_bucket, placement) DO UPDATE SET
+         signups = newsletter_signups_daily.signups + 1`
+    )
+      .bind(dayBucket, placement)
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(
+      JSON.stringify({ message: "telemetry_newsletter_signup_failed", error: String(err) })
+    );
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
+async function handleShareTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 512);
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
+
+  let rawPath = typeof raw?.path === "string" ? raw.path.trim() : "/";
+  if (/^https?:\/\//i.test(rawPath)) {
+    try {
+      const parsedUrl = new URL(rawPath);
+      rawPath = `${parsedUrl.pathname}${parsedUrl.hash || ""}`;
+    } catch {
+      rawPath = "/";
+    }
+  }
+  const [beforeHash, hashPart] = rawPath.split("#");
+  const cleanPathname = (beforeHash || "/").split("?")[0].trim() || "/";
+  const normalizedPathname = cleanPathname.startsWith("/") ? cleanPathname : `/${cleanPathname}`;
+  const cleanHash = hashPart ? `#${hashPart.replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 64)}` : "";
+  const path = `${normalizedPathname}${cleanHash}`.slice(0, 120) || "/";
+
+  const channel =
+    cleanText(raw?.channel || "copy_link", 32)
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, "") || "copy_link";
+
+  try {
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      `INSERT INTO share_clicks_daily (day_bucket, path, channel, clicks)
+       VALUES (?, ?, ?, 1)
+       ON CONFLICT(day_bucket, path, channel) DO UPDATE SET
+         clicks = share_clicks_daily.clicks + 1`
+    )
+      .bind(dayBucket, path, channel)
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(JSON.stringify({ message: "telemetry_share_failed", error: String(err) }));
     return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
   }
 }
@@ -2904,6 +3105,26 @@ export default {
 
     if (url.pathname === "/telemetry/card-view") {
       return handleCardViewTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/promo-copy") {
+      return handlePromoCopyTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/auth-funnel") {
+      return handleAuthFunnelTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/search") {
+      return handleSearchTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/newsletter-signup") {
+      return handleNewsletterSignupTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/share") {
+      return handleShareTelemetryRequest(request, env);
     }
 
     if (url.pathname === "/article-preview") {

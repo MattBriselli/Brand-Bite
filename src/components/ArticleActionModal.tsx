@@ -24,6 +24,7 @@ import { ArticleComments } from "@/components/ArticleComments";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { GoogleUserSession } from "@/lib/google-auth";
 import { recordCardView } from "@/lib/trending";
+import { recordPromoCodeCopy, recordShareClick } from "@/lib/telemetry";
 import { fetchArticleSubtitle, toDiscussionSlug } from "@/lib/upvotes";
 import { useCardSwipe } from "@/lib/useCardSwipe";
 
@@ -302,6 +303,11 @@ export function ArticleActionModal({
     } catch {
       // Ignore clipboard errors
     }
+    recordPromoCodeCopy({
+      brandSlug: activeItem.brandSlug,
+      promoCode: code,
+      articleSlug: activeItem.editorialSlug || "",
+    });
     setCopiedCode(code);
     showCopyToast(`Promo code ${code} copied!`);
     window.setTimeout(() => {
@@ -323,6 +329,10 @@ export function ArticleActionModal({
     } catch {
       // Ignore clipboard errors
     }
+    recordShareClick({
+      path: activeItem.isExternal ? window.location.pathname : activeItem.href,
+      channel: "copy_link",
+    });
     showCopyToast("Article link copied!");
   };
 

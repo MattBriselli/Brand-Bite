@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { readGoogleSession } from "@/lib/google-auth";
+import { isAutomatedBrowser } from "@/lib/telemetry";
 
 const CF_BEACON_TOKEN =
   process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || "65135ae112da4219a160fd70c7e49f83";
@@ -42,7 +43,7 @@ export function AnalyticsProvider() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname) return;
+    if (!pathname || isAutomatedBrowser()) return;
     const authState = readGoogleSession() ? "logged_in" : "logged_out";
     const sessionId = getPersistentVisitorId();
     fetch(TELEMETRY_URL, {

@@ -42,6 +42,7 @@ import {
   trackFeedFilterSelect,
   trackSocialClick,
 } from "@/lib/analytics";
+import { recordSearchQuery, recordShareClick } from "@/lib/telemetry";
 import { SOCIAL_PROFILES } from "@/data/socials";
 import { SponsoredFeedCard } from "@/components/SponsoredFeedCard";
 import { SpecialsOnNow } from "@/components/SpecialsOnNow";
@@ -1149,6 +1150,10 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
         surface: "home_feed",
         resultsCount: filteredItems.length,
       });
+      recordSearchQuery({
+        query: trimmed,
+        resultsCount: filteredItems.length,
+      });
     }, 700);
     return () => clearTimeout(timer);
   }, [searchQuery, filteredItems.length]);
@@ -1554,6 +1559,7 @@ export function HomeFeed({ liveOnly = false, initialFeed }: HomeFeedProps) {
                     } catch {
                       // Ignore clipboard errors
                     }
+                    recordShareClick({ path: "/live.xml", channel: "copy_rss" });
                     showCopyToast("RSS feed URL copied!");
                   }}
                   className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-2 py-0.5 text-[10px] font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"

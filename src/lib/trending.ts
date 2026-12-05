@@ -1,6 +1,7 @@
 "use client";
 
 import { readGoogleSession } from "@/lib/google-auth";
+import { isAutomatedBrowser } from "@/lib/telemetry";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_SIGHTINGS_API_URL || "https://api.eatbrandbite.com/sightings"
@@ -47,7 +48,7 @@ export function recordCardView(params: {
   cardType?: string;
   idToken?: string | null;
 }): void {
-  if (typeof window === "undefined" || !params.itemId) return;
+  if (isAutomatedBrowser() || !params.itemId) return;
   const itemId = params.itemId.trim().toLowerCase().slice(0, 120);
   if (!itemId) return;
 

@@ -18,6 +18,7 @@ import { PollCard } from "@/components/PollCard";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { BrandLogo } from "@/components/BrandLogo";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { recordShareClick } from "@/lib/telemetry";
 
 const SEGMENT_COLORS = [
   "bg-[var(--accent-brand)]",
@@ -64,6 +65,7 @@ function PastPollTrophyCard({
     } catch {
       showCopyToast(shareUrl);
     }
+    recordShareClick({ path: `/polls#${poll.id}`, channel: "poll_share" });
   };
 
   return (

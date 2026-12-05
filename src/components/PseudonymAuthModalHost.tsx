@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
+import { recordAuthFunnelStep, recordShareClick } from "@/lib/telemetry";
 import {
   detectInAppBrowser,
   fetchAuthConfig,
@@ -96,6 +97,7 @@ export function PseudonymAuthModalHost() {
         setInAppBrowser(detectedApp);
         setEmailFlowOpen(Boolean(detectedApp));
         setPending({ options, resolve });
+        recordAuthFunnelStep("interstitial_shown");
       });
     });
   }, []);
@@ -145,16 +147,25 @@ export function PseudonymAuthModalHost() {
     } catch {
       // Fallback ignored
     }
+    recordShareClick({
+      path: window.location.pathname,
+      channel: "in_app_copy_link",
+    });
   };
 
   const handleContinueWithGoogle = () => {
     if (launching || emailBusy) return;
     setLaunching(true);
     setErrorMsg(null);
+    recordAuthFunnelStep("auth_started");
 
     void launchGoogleOAuthPopup().then((result) => {
       setLaunching(false);
       if (result.ok) {
+        if (result.session?.handle) {
+          recordAuthFunnelStep("handle_shown");
+        }
+        recordAuthFunnelStep("completed");
         pending.resolve(result);
         setPending(null);
       } else if (result.cancelled) {
@@ -176,6 +187,7 @@ export function PseudonymAuthModalHost() {
     setEmailBusy(true);
     setErrorMsg(null);
     setEmailInfo(null);
+    recordAuthFunnelStep("auth_started");
     try {
       const res = await requestEmailLoginCode(trimmed);
       if (!res.ok) {
@@ -203,6 +215,10 @@ export function PseudonymAuthModalHost() {
     try {
       const result = await verifyEmailLoginCode(emailInput.trim().toLowerCase(), digits);
       if (result.ok) {
+        if (result.session?.handle) {
+          recordAuthFunnelStep("handle_shown");
+        }
+        recordAuthFunnelStep("completed");
         pending.resolve(result);
         setPending(null);
       } else {

@@ -8,6 +8,7 @@ import {
   trackNewsletterFocus,
   trackNewsletterSignupAttempt,
 } from "@/lib/analytics";
+import { recordNewsletterSignup } from "@/lib/telemetry";
 
 interface WeeklyBiteSignupProps {
   placement: "home_banner" | "footer" | "brand_page";
@@ -128,6 +129,7 @@ export function WeeklyBiteSignup({
 
     setIsSubmitting(true);
     trackNewsletterSignupAttempt(placement);
+    recordNewsletterSignup(placement);
 
     // If Kit / Beehiiv endpoint is configured, let native POST proceed!
     if (NEWSLETTER_FORM_ACTION) {
