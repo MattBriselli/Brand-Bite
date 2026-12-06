@@ -1793,6 +1793,126 @@ export const BRANDS: BrandInfo[] = [
     "signatureItem": "Member's Mark Seasonal Snacks, Cafe Deals & Bakery Drops",
     "description": "Warehouse club favorite releasing viral Member's Mark seasonal treats, oversized bakery items, and budget-friendly food-court specials.",
     "accentColor": "#0284c7"
+  },
+  {
+    "name": "Airheads",
+    "slug": "airheads",
+    "letter": "A",
+    "segment": "Packaged Snacks",
+    "headquarters": "Erlanger, KY",
+    "signatureItem": "White Mystery Bar, Xtremes & Filled Bites",
+    "description": "Playfully tangy taffy bar famous for White Mystery, Blue Raspberry, Watermelon, and Xtremes rainbow belts.",
+    "accentColor": "#2563eb"
+  },
+  {
+    "name": "Buc-ee's",
+    "slug": "buc-ees",
+    "letter": "B",
+    "segment": "Grocery",
+    "headquarters": "Lake Jackson, TX",
+    "signatureItem": "Beaver Nuggets, Brisket Sandwiches & Homemade Fudge",
+    "description": "Texas-born road-trip mega-destination famous for sweet caramel Beaver Nuggets, chopped brisket sandwiches, jerky walls, and seasonal bakery treats.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Butterfinger",
+    "slug": "butterfinger",
+    "letter": "B",
+    "segment": "Packaged Snacks",
+    "headquarters": "Parsippany, NJ",
+    "signatureItem": "Crispety Peanut-Butter Bar, Minis & Marshmallow Drops",
+    "description": "Flaky peanut-butter candy bar known for its signature crispety, crunchety layers and seasonal flavor twists.",
+    "accentColor": "#eab308"
+  },
+  {
+    "name": "Hi-Chew",
+    "slug": "hi-chew",
+    "letter": "H",
+    "segment": "Packaged Snacks",
+    "headquarters": "Irvine, CA",
+    "signatureItem": "Fruit Chews, Fantasy Mix, Dessert Mix & Reduced Sugar",
+    "description": "Japanese fruit-chew favorite loved for true-to-fruit flavors like Mango, Green Apple, Grape, Strawberry, and limited-edition mystery mixes.",
+    "accentColor": "#16a34a"
+  },
+  {
+    "name": "Life Savers",
+    "slug": "life-savers",
+    "letter": "L",
+    "segment": "Packaged Snacks",
+    "headquarters": "Newark, NJ",
+    "signatureItem": "Five Flavors, Gummies, Collisions & Holiday Storybooks",
+    "description": "Classic ring-shaped candy and gummies famous for Five Flavors, Wild Berries, Wint-O-Green mints, and holiday sweet storybooks.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Mike and Ike",
+    "slug": "mike-and-ike",
+    "letter": "M",
+    "segment": "Packaged Snacks",
+    "headquarters": "Bethlehem, PA",
+    "signatureItem": "Original Fruits, Mega Mix, Sour & Tropical Typhoon",
+    "description": "Movie-theater chewy fruit candy icon rolling out Mega Mixes, Sour varieties, and seasonal holiday boxes.",
+    "accentColor": "#15803d"
+  },
+  {
+    "name": "Milky Way",
+    "slug": "milky-way",
+    "letter": "M",
+    "segment": "Packaged Snacks",
+    "headquarters": "Newark, NJ",
+    "signatureItem": "Original Caramel Nougat Bar, Midnight & Salted Caramel",
+    "description": "Classic chocolate-covered nougat and caramel bar featuring Midnight dark chocolate, Salted Caramel, and seasonal spreads.",
+    "accentColor": "#78350f"
+  },
+  {
+    "name": "Peeps",
+    "slug": "peeps",
+    "letter": "P",
+    "segment": "Packaged Snacks",
+    "headquarters": "Bethlehem, PA",
+    "signatureItem": "Marshmallow Chicks, Holiday Shapes & Wild Soda Collabs",
+    "description": "Seasonal marshmallow icon dropping Easter, Halloween, and holiday shapes alongside playful soda, cereal, and dessert collabs.",
+    "accentColor": "#facc15"
+  },
+  {
+    "name": "Rice Krispies Treats",
+    "slug": "rice-krispies-treats",
+    "letter": "R",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Original Marshmallow Squares, Homestyle & Blasted Flavors",
+    "description": "Gooey puffed-rice marshmallow squares dropping Homestyle slabs, Chocolatey Drizzle, and limited-edition holiday varieties.",
+    "accentColor": "#0284c7"
+  },
+  {
+    "name": "Swedish Fish",
+    "slug": "swedish-fish",
+    "letter": "S",
+    "segment": "Packaged Snacks",
+    "headquarters": "East Hanover, NJ",
+    "signatureItem": "Original Red Fish, Assorted, Tails & Glow Ups",
+    "description": "Unmistakable soft-and-chewy berry-flavored candy fish branching into dual-flavor Tails, Mini bags, and seasonal shapes.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Trolli",
+    "slug": "trolli",
+    "letter": "T",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Sour Brite Crawlers, Gummy Pops & Gaming Collabs",
+    "description": "Wildly sour gummy maker behind Sour Brite Crawlers, Peachie O's, and bold limited-edition flavors and gaming crossovers.",
+    "accentColor": "#9333ea"
+  },
+  {
+    "name": "Twizzlers",
+    "slug": "twizzlers",
+    "letter": "T",
+    "segment": "Packaged Snacks",
+    "headquarters": "Hershey, PA",
+    "signatureItem": "Strawberry Twists, Pull 'n' Peel, Nibs & Filled Twists",
+    "description": "Iconic licorice-style twists famous for Strawberry, Cherry Pull 'n' Peel, Sweet & Sour Filled Twists, and seasonal mystery flavors.",
+    "accentColor": "#dc2626"
   }
 ];
 
