@@ -7,6 +7,7 @@ import { BRAND_CATALOGS, type BrandCatalog } from "@/data/brand-catalogs";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { DietaryPreferencesPicker } from "@/components/DietaryFilterBar";
+import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
 import {
   DIETARY_OPTION_MAP,
@@ -402,6 +403,18 @@ export function MenuTrackersHub() {
           );
         })}
       </div>
+      )}
+
+      {(category !== "all" || onlyMyDietary) && (
+        <FilteredEndPrompt
+          shownCount={visibleCatalogs.length}
+          totalCount={allCatalogs.length}
+          itemNoun="menu trackers"
+          onReset={() => {
+            setCategory("all");
+            setOnlyMyDietary(false);
+          }}
+        />
       )}
     </div>
   );

@@ -33,6 +33,7 @@ import {
   DietaryMatchBadges,
   DietaryPreferencesPicker,
 } from "@/components/DietaryFilterBar";
+import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { showCopyToast } from "@/components/CopyToastHost";
 
@@ -782,6 +783,19 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
             );
           })}
         </div>
+      )}
+
+      {(onlyFollowing || onlyMyDietary || tierFilter !== "all") && (
+        <FilteredEndPrompt
+          shownCount={displayedArticles.length}
+          totalCount={articles.length}
+          itemNoun="BrandBite Originals"
+          onReset={() => {
+            setOnlyFollowing(false);
+            setOnlyMyDietary(false);
+            setTierFilter("all");
+          }}
+        />
       )}
     </div>
   );

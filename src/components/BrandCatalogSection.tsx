@@ -35,6 +35,7 @@ import {
   DietaryMatchBadges,
   DietaryPreferencesPicker,
 } from "@/components/DietaryFilterBar";
+import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { recordOutboundClick } from "@/lib/telemetry";
 import {
@@ -1001,6 +1002,19 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
             );
           })}
         </div>
+      )}
+
+      {(filter !== "all" || onlyMyDietary || query.trim().length > 0) && (
+        <FilteredEndPrompt
+          shownCount={visibleItems.length}
+          totalCount={catalog.items.length}
+          itemNoun={`${catalog.brandName} items`}
+          onReset={() => {
+            setFilter("all");
+            setOnlyMyDietary(false);
+            setQuery("");
+          }}
+        />
       )}
       </div>
     </section>

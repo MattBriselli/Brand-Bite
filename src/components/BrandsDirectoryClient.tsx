@@ -13,6 +13,7 @@ import {
   DietaryMatchBadges,
   DietaryPreferencesPicker,
 } from "@/components/DietaryFilterBar";
+import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import { SearchParamsSync } from "@/components/SearchParamsSync";
 import { usePersonalization } from "@/lib/personalization";
 import {
@@ -1278,6 +1279,29 @@ export function BrandsDirectoryClient({
                 {quietEntries.map((entry) => renderBrandCard(entry, true))}
               </div>
             </section>
+          )}
+
+          {(query.trim().length > 0 ||
+            selectedSegment !== "All" ||
+            selectedLetter !== "ALL" ||
+            recencyFilter !== "off" ||
+            onlyFollowing ||
+            onlyWithCatalog ||
+            onlyMyDietary) && (
+            <FilteredEndPrompt
+              shownCount={activeEntries.length + quietEntries.length}
+              totalCount={BRANDS.length}
+              itemNoun="brands"
+              onReset={() => {
+                setQuery("");
+                setSelectedSegment("All");
+                setSelectedLetter("ALL");
+                setRecencyFilter("off");
+                setOnlyFollowing(false);
+                setOnlyWithCatalog(false);
+                setOnlyMyDietary(false);
+              }}
+            />
           )}
         </div>
       )}

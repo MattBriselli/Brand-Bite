@@ -104,6 +104,7 @@ import {
   DietaryMatchBadges,
   DietaryPreferencesPicker,
 } from "@/components/DietaryFilterBar";
+import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import {
   computeTasteProfile,
   fetchCommunityRatings,
@@ -3938,6 +3939,32 @@ export function HomeFeed({
             </span>
           </div>
         )}
+
+        {/* End-of-filtered-results prompt before lower page sections */}
+        {!isViewingEditorialOnly &&
+          displayItems.length <= visibleCount &&
+          Boolean(
+            searchQuery.trim() ||
+              onlyFollowing ||
+              onlyCrossovers ||
+              onlyMyDietary ||
+              selectedCategory !== "All Categories" ||
+              selectedBrandSlug !== "all" ||
+              selectedSourceId !== "all" ||
+              timeRange !== "all" ||
+              selectedType !== (initialType || "All")
+          ) && (
+            <FilteredEndPrompt
+              shownCount={displayItems.length}
+              totalCount={
+                initialType
+                  ? allUnifiedItems.filter((i) => i.type === initialType).length
+                  : allUnifiedItems.length
+              }
+              itemNoun={initialType === "Deal" ? "deals" : "dispatches"}
+              onReset={resetFilters}
+            />
+          )}
       </section>
 
       {/* A–Z Brand Directory Preview & FAQ (homepage only) */}

@@ -30,6 +30,7 @@ import {
   DietaryMatchBadges,
   DietaryPreferencesPicker,
 } from "@/components/DietaryFilterBar";
+import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import { usePersonalization } from "@/lib/personalization";
 import {
   getMatchingUserDietaryPrefs,
@@ -982,6 +983,18 @@ export function SpecialsOnNow({
           );
         })}
       </div>
+      )}
+
+      {(cadenceFilter !== "All" || onlyMyDietary) && (
+        <FilteredEndPrompt
+          shownCount={visibleSpecials.length}
+          totalCount={activeSpecials.length}
+          itemNoun="rotating specials"
+          onReset={() => {
+            setCadenceFilter("All");
+            setOnlyMyDietary(false);
+          }}
+        />
       )}
 
       {/* Smooth Floating Special Card Modal over blurred page background */}
