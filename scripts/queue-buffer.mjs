@@ -1853,11 +1853,14 @@ async function main() {
   const feed = JSON.parse(await fs.readFile(FEED_PATH, "utf8"));
   const feedItems = feed.items || [];
   const history = await readHistory();
-  const todaysPosts = history.dailyPosts.filter((p) => p.date === todayEt);
+  const scheduledPosts = history.dailyPosts.filter(
+    (p) => p.kind !== "custom" && p.slot !== "manual"
+  );
+  const todaysPosts = scheduledPosts.filter((p) => p.date === todayEt);
   const morningPost = todaysPosts.find((p) => p.slot === "morning") || todaysPosts[0] || null;
 
   console.log(
-    `🗓️  BrandBite Social Scheduler — Date (ET): ${todayEt} | Slot: ${slot} | Posted today: ${todaysPosts.length}/${MAX_POSTS_PER_DAY}`
+    `🗓️  BrandBite Social Scheduler — Date (ET): ${todayEt} | Slot: ${slot} | Scheduled posted today: ${todaysPosts.length}/${MAX_POSTS_PER_DAY}`
   );
 
   const isManualOverride = Boolean(
@@ -1874,23 +1877,24 @@ async function main() {
     }
     if (todaysPosts.length >= MAX_POSTS_PER_DAY) {
       console.log(
-        `⏭️  Daily cap of ${MAX_POSTS_PER_DAY} posts already reached for ${todayEt}. Skipping.`
+        `⏭️  Daily cap of ${MAX_POSTS_PER_DAY} scheduled posts already reached for ${todayEt}. Skipping.`
       );
       return;
     }
   }
 
   // Short-window local ledger idempotency guard (3 hours) so dual Cloudflare + GitHub triggers
-  // firing within minutes of each other never double-post the same slot.
+  // firing within minutes of each other never double-post the same scheduled slot.
+  // Out-of-band manual/custom posts are excluded so they never disrupt the normal 3x/day schedule.
   if (!isManualOverride && !opts.dryRun) {
     const threeHoursAgo = Date.now() - 3 * 60 * 60 * 1000;
-    const recentLocalHit = history.dailyPosts.find((p) => {
+    const recentLocalHit = scheduledPosts.find((p) => {
       const ts = Date.parse(p.postedAt || "");
       return Number.isFinite(ts) && ts >= threeHoursAgo;
     });
     if (recentLocalHit) {
       console.log(
-        `⏭️  A BrandBite post was already published within the last 3 hours (${recentLocalHit.postedAt}). Skipping redundant cron trigger.`
+        `⏭️  A scheduled BrandBite post was already published within the last 3 hours (${recentLocalHit.postedAt}). Skipping redundant cron trigger.`
       );
       return;
     }
