@@ -2185,6 +2185,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     dairyFreeNote:
       "Dairy-Free Watch: Baskin-Robbins keeps 2 permanent plant-based scoops on the board — Non-Dairy Cookies 'n Crème and Non-Dairy Jamoca® Chip — plus dairy-free Daiquiri Ice and fruit sherbets.",
     lastVerifiedAt: "Dec 6, 2026",
+    heroImage: "https://www.baskinrobbins.com/content/dam/br/img/w42025_release/w4_rewards_header.jpg",
+    heroImageAlt: "Baskin-Robbins colorful ice cream scoops and waffle cones",
     items: [
       {
         slug: "triple-treat-feast",
