@@ -741,6 +741,82 @@ ${rssItemsXml}
 
   await fs.writeFile(path.join(PUBLIC_DIR, "rss.xml"), rssXml, "utf8");
 
+  // 3b. Build public/reddit.xml — A-grade-only RSS feed for r/BrandBite (IFTTT / Zapier / Reddit readers)
+  const isAGradeForReddit = (a) => {
+    // Always include Matty B's first-hand reviews & originals (Supermarket Roundups, etc.)
+    if (a.tier === "matty-b-review" || a.tier === "matty-b-original") {
+      return true;
+    }
+    // Require a real product photo and substantial body
+    if (!a.image || a.image.endsWith("/brandbite-avatar.png")) return false;
+    if (!Array.isArray(a.body) || a.body.length < 3) return false;
+
+    const title = String(a.title || "");
+    let score = 0;
+    if (Array.isArray(a.codes) && a.codes.length > 0) score += 2;
+    if (
+      a.type === "Deal" ||
+      /\b(bogo|free\b|collab|crossover|meal deal|\$\d+)\b/i.test(title)
+    ) {
+      score += 2;
+    }
+    if (
+      /\b(menu|flavor|flavors|donut|donuts|cookie|cookies|latte|pizza|burger|ice cream|milkshake|cereal|candy|holiday|limited|drops?|launches?|returns?)\b/i.test(
+        title
+      )
+    ) {
+      score += 1;
+    }
+    if (a.endDate || /^The Daily Bite:/i.test(title)) {
+      score += 1;
+    }
+    // Filter out recipe hacks or routine corporate fluff
+    if (/\b(recipe|hack|earnings|ceo|stock|opens new|franchise)\b/i.test(title)) {
+      score -= 3;
+    }
+    return score >= 3;
+  };
+
+  const aGradeArticles = articles.filter(isAGradeForReddit);
+  const redditItemsXml = aGradeArticles
+    .slice(0, 30)
+    .map((a) => {
+      const pubDate = new Date(`${a.publishedAt}T12:00:00Z`).toUTCString();
+      const redditTitle =
+        a.tier === "matty-b-review" && a.review?.rating
+          ? `[Review ${a.review.rating.toFixed(1)}/10] ${a.title}`
+          : a.title;
+      const codeNote =
+        a.codes && a.codes.length > 0 ? ` Promo code: ${a.codes[0]}.` : "";
+      const summary = `${a.excerpt || ""}${codeNote}`.trim();
+      return `    <item>
+      <title>${escapeXml(redditTitle)}</title>
+      <link>${escapeXml(a.url)}</link>
+      <guid isPermaLink="true">${escapeXml(a.url)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <description>${escapeXml(summary)}</description>
+      <category>${escapeXml(a.brand)}</category>
+      <category>${escapeXml(a.category)}</category>
+    </item>`;
+    })
+    .join("\n");
+
+  const redditXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>BrandBite A-Grade Picks (r/BrandBite)</title>
+    <link>${SITE_URL}</link>
+    <atom:link href="${SITE_URL}/reddit.xml" rel="self" type="application/rss+xml" />
+    <description>A-grade Matty B reviews, Supermarket Roundups, major menu drops, and verified public promo codes from BrandBite.</description>
+    <language>en-us</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${redditItemsXml}
+  </channel>
+</rss>
+`;
+
+  await fs.writeFile(path.join(PUBLIC_DIR, "reddit.xml"), redditXml, "utf8");
+
   // 4. Build public/live.xml (RSS 2.0 for the full BrandBite Live Wire — headline, short excerpt, source attribution & direct link)
   const liveRssItemsXml = liveItems
     .slice(0, 100)
