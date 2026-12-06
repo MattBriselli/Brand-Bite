@@ -1,5 +1,5 @@
 export interface SocialProfile {
-  id: "instagram" | "threads" | "bluesky";
+  id: "instagram" | "threads" | "bluesky" | "reddit";
   label: string;
   handle: string;
   url: string | null; // Set once handle is claimed
@@ -30,6 +30,14 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
     url:
       process.env.NEXT_PUBLIC_BLUESKY_URL ||
       "https://bsky.app/profile/eatbrandbite.com",
+  },
+  {
+    id: "reddit",
+    label: "Reddit",
+    handle: "r/BrandBite",
+    url:
+      process.env.NEXT_PUBLIC_REDDIT_URL ||
+      "https://www.reddit.com/r/BrandBite/",
   },
 ];
 

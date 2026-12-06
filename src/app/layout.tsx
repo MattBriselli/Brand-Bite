@@ -131,6 +131,7 @@ export default function RootLayout({
                     "https://www.instagram.com/eat.brand.bite/",
                     "https://www.threads.com/@eat.brand.bite",
                     "https://bsky.app/profile/eatbrandbite.com",
+                    "https://www.reddit.com/r/BrandBite/",
                   ],
                   contactPoint: {
                     "@type": "ContactPoint",
