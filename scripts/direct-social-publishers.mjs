@@ -236,11 +236,23 @@ export async function publishToInstagramDirect({
     );
   }
 
+  // Never silently fall back to the default BrandBite avatar logo on Instagram —
+  // product posts must always show a real product photo.
+  const productImageAttempts = (imageAttempts || []).filter(
+    (u) => typeof u === "string" && u.trim() && !/brandbite-avatar\.png/i.test(u)
+  );
+  if (productImageAttempts.length === 0) {
+    return {
+      ok: false,
+      error: "Refusing to post default BrandBite logo on Instagram — real product photo required.",
+    };
+  }
+
   const userTagsJson = buildInstagramUserTagsParam(userTags);
   let lastError = "No image URL provided";
 
-  for (let i = 0; i < imageAttempts.length; i++) {
-    const imageUrl = imageAttempts[i];
+  for (let i = 0; i < productImageAttempts.length; i++) {
+    const imageUrl = productImageAttempts[i];
     try {
       // 1. Create media container (with optional verified photo user_tags + safe fallback)
       const createContainer = async (withTags) => {
@@ -273,7 +285,7 @@ export async function publishToInstagramDirect({
       const createData = createAttempt.data;
       if (!createAttempt.ok) {
         lastError = createData.error?.message || `HTTP ${createAttempt.status}`;
-        if (i + 1 < imageAttempts.length) {
+        if (i + 1 < productImageAttempts.length) {
           console.warn(`⚠️  Instagram rejected image (${lastError}); retrying next image...`);
           continue;
         }
@@ -291,7 +303,7 @@ export async function publishToInstagramDirect({
       );
       if (!poll.ok) {
         lastError = poll.error;
-        if (i + 1 < imageAttempts.length) {
+        if (i + 1 < productImageAttempts.length) {
           console.warn(`⚠️  Instagram container failed (${lastError}); retrying next image...`);
           continue;
         }
@@ -310,7 +322,7 @@ export async function publishToInstagramDirect({
       const pubData = await pubRes.json().catch(() => ({}));
       if (!pubRes.ok || !pubData.id) {
         lastError = pubData.error?.message || `HTTP ${pubRes.status}`;
-        if (i + 1 < imageAttempts.length) {
+        if (i + 1 < productImageAttempts.length) {
           console.warn(`⚠️  Instagram publish failed (${lastError}); retrying next image...`);
           continue;
         }
@@ -320,7 +332,7 @@ export async function publishToInstagramDirect({
       return { ok: true, id: pubData.id, imageUrl };
     } catch (err) {
       lastError = err.message;
-      if (i + 1 < imageAttempts.length) {
+      if (i + 1 < productImageAttempts.length) {
         console.warn(`⚠️  Instagram attempt error (${lastError}); retrying next image...`);
       }
     }
