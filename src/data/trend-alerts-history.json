@@ -58,6 +58,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-06",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "tastingtable-88e47088648f",
+      "brandSlug": "hidden-valley",
+      "crossoverBrandSlugs": [
+        "hidden-valley"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "primal-kitchen-ranch-dressing-2026-beats-hidden-valley-2026-12-06",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/forget-hidden-valley-and-newmans-own-this-is-consumer-reports-highest-rated-ranch-dressing/l-intro-1796146197.jpg",
+      "label": "Hidden Valley — Forget Hidden Valley And Newman's Own: This Is Consumer Reports' Highest-Rated Ranch Dressing",
+      "publishedIds": {
+        "instagram": "18085551584349486",
+        "threads": "18017415050763770",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n3zxc775jq2b"
+      },
+      "postedAt": "2026-12-06T23:17:11.898Z"
+    },
+    {
+      "date": "2026-12-06",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "sporked-2ed1fe7cadcf",
@@ -369,5 +391,13 @@
       "label": "Aldi — One Of Aldi's Best Breakfast Finds Of 2026 Rivals Eggo And Has 4X More Protein",
       "postedAt": "2026-11-28T22:25:24.192Z"
     }
-  ]
+  ],
+  "publishedBySlug": {
+    "primal-kitchen-ranch-dressing-2026-beats-hidden-valley-2026-12-06": {
+      "instagram": "18085551584349486",
+      "threads": "18017415050763770",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n3zxc775jq2b",
+      "postedAt": "2026-12-06T23:17:11.898Z"
+    }
+  }
 }
