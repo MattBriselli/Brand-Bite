@@ -1402,7 +1402,241 @@ function getItemBrandSlugs(item) {
   return slugs;
 }
 
-function looksLikeUsableImageUrl(url, usedImageUrls = new Set()) {
+const IMAGE_FILENAME_NOISE_TOKENS = new Set([
+  "scaled",
+  "header",
+  "hero",
+  "featured",
+  "banner",
+  "main",
+  "default",
+  "stock",
+  "image",
+  "img",
+  "photo",
+  "pic",
+  "web",
+  "social",
+  "og",
+  "thumb",
+  "thumbnail",
+  "lead",
+  "intro",
+  "news",
+  "article",
+  "story",
+  "post",
+  "cover",
+  "preview",
+  "desktop",
+  "mobile",
+  "wide",
+  "full",
+  "large",
+  "medium",
+  "small",
+  "edit",
+  "final",
+  "v1",
+  "v2",
+  "v3",
+  "the",
+  "and",
+  "for",
+  "with",
+  "new",
+  "official",
+  "company",
+  "inc",
+  "llc",
+  "corp",
+  "co",
+  "usa",
+  "us",
+  "shop",
+  "store",
+  "restaurant",
+  "restaurants",
+  "food",
+  "foods",
+  "kitchen",
+  "cafe",
+  "bakery",
+  "bagel",
+  "bagels",
+  "coffee",
+  "pizza",
+  "burger",
+  "burgers",
+  "chicken",
+  "tacos",
+  "donuts",
+  "doughnuts",
+  "ice",
+  "cream",
+]);
+
+function extractBrandTokens(itemContext = null) {
+  const tokens = new Set();
+  if (!itemContext) return tokens;
+  const rawSources = [
+    itemContext.brandSlug,
+    itemContext.brand,
+    ...(Array.isArray(itemContext.crossoverBrandSlugs) ? itemContext.crossoverBrandSlugs : []),
+    ...(Array.isArray(itemContext.crossoverBrands) ? itemContext.crossoverBrands : []),
+  ];
+  for (const raw of rawSources) {
+    if (!raw || typeof raw !== "string") continue;
+    const normalized = raw.toLowerCase().replace(/['’]/g, "");
+    for (const tok of normalized.split(/[^a-z0-9]+/).filter(Boolean)) {
+      if (tok.length >= 2) tokens.add(tok);
+      // Also handle singular/plural possessive variants (e.g. mcdonalds <-> mcdonald, arbys <-> arby)
+      if (tok.endsWith("s") && tok.length >= 4) tokens.add(tok.slice(0, -1));
+    }
+    const joined = normalized.replace(/[^a-z0-9]/g, "");
+    if (joined.length >= 3) tokens.add(joined);
+  }
+  return tokens;
+}
+
+function extractProductKeywordsFromTitle(itemContext = null) {
+  if (!itemContext?.title) return new Set();
+  const brandTokens = extractBrandTokens(itemContext);
+  const stop = new Set([
+    ...IMAGE_FILENAME_NOISE_TOKENS,
+    "just",
+    "released",
+    "launches",
+    "launched",
+    "launching",
+    "brings",
+    "brought",
+    "back",
+    "limited",
+    "edition",
+    "time",
+    "offer",
+    "collab",
+    "collaboration",
+    "menu",
+    "item",
+    "items",
+    "drop",
+    "drops",
+    "deal",
+    "deals",
+    "free",
+    "price",
+    "review",
+    "tried",
+    "taste",
+    "test",
+    "holiday",
+    "winter",
+    "summer",
+    "spring",
+    "fall",
+    "seasonal",
+    "exclusive",
+    "nationwide",
+    "returning",
+    "returns",
+    "here",
+    "heres",
+    "what",
+    "when",
+    "where",
+    "your",
+    "this",
+    "that",
+    "from",
+    "into",
+    "over",
+    "more",
+    "than",
+    "only",
+    "spot",
+    "spotted",
+  ]);
+  const keywords = new Set();
+  const clean = String(itemContext.title)
+    .toLowerCase()
+    .replace(/['’]/g, "");
+  for (const tok of clean.split(/[^a-z0-9]+/).filter(Boolean)) {
+    if (tok.length < 4) continue;
+    if (/^\d+$/.test(tok)) continue;
+    if (brandTokens.has(tok) || stop.has(tok)) continue;
+    keywords.add(tok);
+  }
+  return keywords;
+}
+
+function getNormalizedImageFilenameTokens(url) {
+  try {
+    const pathname = new URL(url).pathname;
+    const rawBase = decodeURIComponent(pathname.split("/").pop() || "");
+    const stem = rawBase
+      .replace(/\.[a-z0-9]{2,5}$/i, "")
+      .replace(/-\d{2,4}x\d{2,4}$/i, "")
+      .toLowerCase()
+      .replace(/['’]/g, "");
+    const tokens = stem
+      .split(/[^a-z0-9]+/)
+      .filter((t) => Boolean(t) && !/^\d+$/.test(t) && !IMAGE_FILENAME_NOISE_TOKENS.has(t));
+    return { stem, tokens };
+  } catch {
+    return { stem: "", tokens: [] };
+  }
+}
+
+function isBareBrandStockFilename(url, itemContext = null) {
+  if (!itemContext) return false;
+  const brandTokens = extractBrandTokens(itemContext);
+  if (brandTokens.size === 0) return false;
+  const { tokens } = getNormalizedImageFilenameTokens(url);
+  if (tokens.length === 0) return false;
+  // Every meaningful filename token is just the brand name (e.g. "einstein-bros.jpg", "mcdonalds-header.jpg")
+  const hasNonBrandProductToken = tokens.some((tok) => {
+    if (brandTokens.has(tok)) return false;
+    if (tok.endsWith("s") && brandTokens.has(tok.slice(0, -1))) return false;
+    // Also check if token is a concatenated brand name like "einsteinbros"
+    for (const bt of brandTokens) {
+      if (bt.length >= 5 && tok === bt) return false;
+    }
+    return true;
+  });
+  return !hasNonBrandProductToken;
+}
+
+function isStaleRecycledUpload(url, itemContext = null) {
+  // Match WordPress / CMS dated upload paths like /wp-content/uploads/2026/08/...
+  const m = String(url).match(/\/uploads\/(?:sites\/\d+\/)?(20\d{2})\/(0[1-9]|1[0-2])\//i);
+  if (!m) return false;
+  const uploadYear = Number.parseInt(m[1], 10);
+  const uploadMonth = Number.parseInt(m[2], 10);
+  const refTs = itemContext?.publishedAt ? Date.parse(itemContext.publishedAt) : Date.now();
+  const refDate = Number.isFinite(refTs) ? new Date(refTs) : new Date();
+  const refYear = refDate.getUTCFullYear();
+  const refMonth = refDate.getUTCMonth() + 1;
+  const ageMonths = (refYear - uploadYear) * 12 + (refMonth - uploadMonth);
+  if (ageMonths < 2) return false;
+
+  // Allow older upload ONLY if the filename explicitly matches a specific non-brand product keyword
+  // from the article title (e.g. returning seasonal item like /2025/11/mcdonalds-mcrib.jpg).
+  const productKeywords = extractProductKeywordsFromTitle(itemContext);
+  if (productKeywords.size > 0) {
+    const { stem, tokens } = getNormalizedImageFilenameTokens(url);
+    const tokenSet = new Set(tokens);
+    for (const kw of productKeywords) {
+      if (tokenSet.has(kw) || (kw.length >= 5 && stem.includes(kw))) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+function looksLikeUsableImageUrl(url, usedImageUrls = new Set(), itemContext = null) {
   if (!url || typeof url !== "string") return false;
   const trimmed = url.trim();
   if (!trimmed.startsWith("https://")) return false;
@@ -1422,6 +1656,14 @@ function looksLikeUsableImageUrl(url, usedImageUrls = new Set()) {
       trimmed
     )
   ) {
+    return false;
+  }
+  // Reject bare <brand-slug>.jpg filenames (e.g. einstein-bros.jpg) that are generic brand stock photos
+  if (isBareBrandStockFilename(trimmed, itemContext)) {
+    return false;
+  }
+  // Reject stale recycled CMS uploads (e.g. /uploads/2026/08/einstein-bros.jpg on a Dec 2026 story)
+  if (isStaleRecycledUpload(trimmed, itemContext)) {
     return false;
   }
   // Reject tiny WordPress-style thumbnails (e.g. -150x150.png) that Instagram rejects (< 320px)
@@ -1497,8 +1739,8 @@ function parseImageDimensionsFromBuffer(buf) {
   return null;
 }
 
-async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
-  if (!looksLikeUsableImageUrl(url, usedImageUrls)) return null;
+async function validateSocialImageUrl(url, usedImageUrls = new Set(), itemContext = null) {
+  if (!looksLikeUsableImageUrl(url, usedImageUrls, itemContext)) return null;
   const trimmed = url.trim();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 6500);
@@ -1542,7 +1784,7 @@ async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
   }
 }
 
-async function extractOgImageFromArticle(articleUrl, usedImageUrls = new Set()) {
+async function extractOgImageFromArticle(articleUrl, usedImageUrls = new Set(), itemContext = null) {
   if (!articleUrl || typeof articleUrl !== "string") return null;
   const trimmed = articleUrl.trim();
   if (!trimmed.startsWith("https://")) return null;
@@ -1576,7 +1818,7 @@ async function extractOgImageFromArticle(articleUrl, usedImageUrls = new Set()) 
       }
     }
     for (const candidate of candidates.slice(0, 4)) {
-      const valid = await validateSocialImageUrl(candidate, usedImageUrls);
+      const valid = await validateSocialImageUrl(candidate, usedImageUrls, itemContext);
       if (valid) return valid;
     }
     return null;
@@ -1585,6 +1827,87 @@ async function extractOgImageFromArticle(articleUrl, usedImageUrls = new Set()) 
   } finally {
     clearTimeout(timeout);
   }
+}
+
+async function findShopifyProductImage(shopUrl, itemContext, usedImageUrls = new Set()) {
+  try {
+    const origin = new URL(shopUrl).origin;
+    const keywords = extractProductKeywordsFromTitle(itemContext);
+    if (keywords.size === 0) return null;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const res = await fetch(`${origin}/products.json?limit=20`, {
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "Mozilla/5.0 (compatible; BrandBite/1.0; +https://eatbrandbite.com)",
+          Accept: "application/json",
+        },
+      });
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      if (!Array.isArray(data?.products)) return null;
+      let bestProduct = null;
+      let bestHits = 0;
+      for (const p of data.products) {
+        const hay = `${p.title || ""} ${p.handle || ""}`.toLowerCase();
+        let hits = 0;
+        for (const kw of keywords) {
+          if (hay.includes(kw)) hits++;
+        }
+        if (hits > bestHits) {
+          bestHits = hits;
+          bestProduct = p;
+        }
+      }
+      if (!bestProduct || bestHits === 0) return null;
+      for (const img of (bestProduct.images || []).slice(0, 3)) {
+        const valid = await validateSocialImageUrl(img?.src, usedImageUrls, itemContext);
+        if (valid) return valid;
+      }
+    } finally {
+      clearTimeout(timeout);
+    }
+  } catch {
+    // Not a Shopify storefront or unreachable
+  }
+  return null;
+}
+
+async function recoverOfficialProductImage(item, extracted, usedImageUrls = new Set()) {
+  const productKeywords = extractProductKeywordsFromTitle(item);
+
+  // 1. Check in-body article images whose filename or alt text mentions the actual product
+  if (Array.isArray(extracted?.bodyImages) && productKeywords.size > 0) {
+    for (const img of extracted.bodyImages.slice(0, 8)) {
+      const hay = `${img.url || ""} ${img.alt || ""}`.toLowerCase();
+      let matched = false;
+      for (const kw of productKeywords) {
+        if (hay.includes(kw)) {
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) continue;
+      const valid = await validateSocialImageUrl(img.url, usedImageUrls, item);
+      if (valid) return valid;
+    }
+  }
+
+  // 2. Check official outbound brand/shop/product links extracted from the article
+  if (Array.isArray(extracted?.outboundLinks)) {
+    for (const link of extracted.outboundLinks.slice(0, 4)) {
+      // Shopify stores expose crisp product photography via /products.json
+      if (/(?:^https:\/\/shop\.|\/products?\/|\/collections\/|myshopify\.com)/i.test(link)) {
+        const shopImg = await findShopifyProductImage(link, item, usedImageUrls);
+        if (shopImg) return shopImg;
+      }
+      const ogImg = await extractOgImageFromArticle(link, usedImageUrls, item);
+      if (ogImg) return ogImg;
+    }
+  }
+
+  return null;
 }
 
 async function pickValidImagesForTrend(trend, usedImageUrls = new Set()) {
@@ -1597,9 +1920,10 @@ async function pickValidImagesForTrend(trend, usedImageUrls = new Set()) {
     }
   };
 
-  // 1. Direct RSS candidate images first
-  for (const url of trend?.candidateImages || []) {
-    const valid = await validateSocialImageUrl(url, usedImageUrls);
+  // 1. Direct RSS candidate images first (validated against matched item context)
+  for (const item of (trend?.matchedItems || []).slice(0, 8)) {
+    if (!item?.image) continue;
+    const valid = await validateSocialImageUrl(item.image, usedImageUrls, item);
     if (valid) {
       pushIfValid(valid);
       if (validImages.length >= 2) break;
@@ -1609,7 +1933,7 @@ async function pickValidImagesForTrend(trend, usedImageUrls = new Set()) {
   // 2. Fallback: scrape og:image from matched trend articles (recovers Sporked, etc.)
   if (validImages.length === 0) {
     for (const item of (trend?.matchedItems || []).slice(0, 6)) {
-      const ogImg = await extractOgImageFromArticle(item?.url, usedImageUrls);
+      const ogImg = await extractOgImageFromArticle(item?.url, usedImageUrls, item);
       if (ogImg) {
         pushIfValid(ogImg);
         if (validImages.length >= 2) break;
@@ -1657,8 +1981,8 @@ function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs 
   if (item.type === "Deal") score += 22;
   else if (item.type === "Limited-Time Offer") score += 20;
   if (isRecognizedBrand(item)) score += 15;
-  // Strongly prioritize items with a unique, unused food photo
-  if (looksLikeUsableImageUrl(item.image, usedImageUrls)) score += 28;
+  // Strongly prioritize items with a unique, non-generic, unused product photo
+  if (looksLikeUsableImageUrl(item.image, usedImageUrls, item)) score += 28;
 
   // Prefer direct full-text food publishers over paywalled/Google News redirect shells
   if (item.sourceId && RICH_FULLTEXT_SOURCE_IDS.has(item.sourceId)) {
@@ -1858,13 +2182,13 @@ async function pickBestItem({
   eligible.sort((a, b) => b.score - a.score);
   if (eligible.length === 0) return null;
 
-  // Pass 1: Prefer the highest-ranked candidate whose direct RSS JPEG/PNG food photo validates
-  // AND whose source article yields rich readable body text (falls back to top photo-backed item
-  // if none yield full text, preserving 100% posting volume & velocity).
+  // Pass 1: Prefer the highest-ranked candidate whose direct RSS JPEG/PNG product photo validates
+  // (excluding generic brand-only filenames & stale recycled stock uploads)
+  // AND whose source article yields rich readable body text.
   let firstPhotoFallback = null;
   let fullTextChecks = 0;
   for (const entry of eligible.slice(0, 25)) {
-    const verifiedImg = await validateSocialImageUrl(entry.item.image, usedImageUrls);
+    const verifiedImg = await validateSocialImageUrl(entry.item.image, usedImageUrls, entry.item);
     if (!verifiedImg) continue;
     if (entry.item.preExtracted?.hasRichBody) {
       return buildItemPayload(entry.item, verifiedImg, null, entry.item.preExtracted);
@@ -1895,12 +2219,15 @@ async function pickBestItem({
     );
   }
 
-  // Pass 2: Try scraping og:image / twitter:image from top candidates' article pages
+  // Pass 2: For top candidates whose RSS image was missing or rejected as generic/recycled,
+  // try recovering a real product photo from og:image, product-matching body images, or official brand/shop links.
   for (const entry of eligible.slice(0, 10)) {
-    const ogImg = await extractOgImageFromArticle(entry.item.url, usedImageUrls);
-    if (ogImg) {
-      const extracted = await fetchFullArticleText(entry.item.url);
-      return buildItemPayload(entry.item, ogImg, null, extracted);
+    const extracted = entry.item.preExtracted || (await fetchFullArticleText(entry.item.url));
+    const ogImg = await extractOgImageFromArticle(entry.item.url, usedImageUrls, entry.item);
+    const recoveredImg =
+      ogImg || (await recoverOfficialProductImage(entry.item, extracted, usedImageUrls));
+    if (recoveredImg) {
+      return buildItemPayload(entry.item, recoveredImg, null, extracted);
     }
   }
 

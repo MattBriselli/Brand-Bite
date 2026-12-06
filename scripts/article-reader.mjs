@@ -140,16 +140,20 @@ function extractMetaDescription(html) {
   return "";
 }
 
-function extractParagraphsFromHtml(html) {
-  // Narrow to <article> or <main> when available to avoid sidebar/footer clutter
+function getArticleScopeHtml(html) {
   const articleMatch = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
   const mainMatch = !articleMatch ? html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) : null;
-  const scope = (articleMatch?.[1] || mainMatch?.[1] || html)
+  return (articleMatch?.[1] || mainMatch?.[1] || html)
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<aside[\s\S]*?<\/aside>/gi, " ")
     .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
     .replace(/<footer[\s\S]*?<\/footer>/gi, " ");
+}
+
+function extractParagraphsFromHtml(html) {
+  // Narrow to <article> or <main> when available to avoid sidebar/footer clutter
+  const scope = getArticleScopeHtml(html);
 
   const paragraphs = [];
   const seen = new Set();
@@ -165,6 +169,68 @@ function extractParagraphsFromHtml(html) {
     if (paragraphs.length >= 24) break;
   }
   return paragraphs;
+}
+
+const SKIP_OUTBOUND_HOST_RE =
+  /(?:facebook\.com|instagram\.com|twitter\.com|x\.com|tiktok\.com|youtube\.com|youtu\.be|pinterest\.com|reddit\.com|linkedin\.com|threads\.net|threads\.com|bsky\.app|amazon\.com|amzn\.to|apple\.com|play\.google\.com|google\.com|bit\.ly|t\.co|sporked\.com|eatthis\.com|tastingtable\.com|mashed\.com|thetakeout\.com|delish\.com|allrecipes\.com|foodbeast\.com|chewboom\.com|qsrmagazine\.com|fastfoodpost\.com|theimpulsivebuy\.com|chowhound\.com|foodrepublic\.com|thedailymeal\.com)/i;
+
+function extractOutboundBrandLinks(html, sourceUrl) {
+  const scope = getArticleScopeHtml(html);
+  let sourceHost = "";
+  try {
+    sourceHost = new URL(sourceUrl).hostname.replace(/^www\./i, "").toLowerCase();
+  } catch {
+    sourceHost = "";
+  }
+  const links = [];
+  const seen = new Set();
+  for (const m of scope.matchAll(/<a\b[^>]+href=["'](https:\/\/[^"'#\s]+)["'][^>]*>/gi)) {
+    const raw = decodeHtmlEntities(m[1]).trim();
+    if (!raw || seen.has(raw)) continue;
+    try {
+      const u = new URL(raw);
+      const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+      if (!host || host === sourceHost || SKIP_OUTBOUND_HOST_RE.test(host)) continue;
+      if (/\.(?:pdf|xml|rss|zip)$/i.test(u.pathname)) continue;
+      seen.add(raw);
+      links.push(raw);
+      if (links.length >= 10) break;
+    } catch {
+      // ignore invalid URLs
+    }
+  }
+  // Prefer direct shop/product/store/menu/press URLs first
+  links.sort((a, b) => {
+    const score = (u) =>
+      (/(?:^https:\/\/shop\.|\/products?\/|\/menu\/|\/newsroom|\/press)/i.test(u) ? 2 : 0) +
+      (u.length > 35 ? 1 : 0);
+    return score(b) - score(a);
+  });
+  return links;
+}
+
+function extractBodyImagesFromHtml(html) {
+  const scope = getArticleScopeHtml(html);
+  const images = [];
+  const seen = new Set();
+  for (const m of scope.matchAll(/<img\b[^>]+>/gi)) {
+    const tag = m[0];
+    const srcMatch =
+      tag.match(/data-lazy-src=["'](https:\/\/[^"']+)["']/i) ||
+      tag.match(/data-src=["'](https:\/\/[^"']+)["']/i) ||
+      tag.match(/\bsrc=["'](https:\/\/[^"']+)["']/i);
+    if (!srcMatch?.[1]) continue;
+    const raw = decodeHtmlEntities(srcMatch[1]).trim();
+    if (!raw || seen.has(raw)) continue;
+    if (/(?:gravatar|avatar|emoji|pixel|quantserve|doubleclick|scorecard|badge|icon|logo)/i.test(raw)) {
+      continue;
+    }
+    const alt = decodeHtmlEntities((tag.match(/\balt=["']([^"']*)["']/i) || [])[1] || "").trim();
+    seen.add(raw);
+    images.push({ url: raw, alt });
+    if (images.length >= 12) break;
+  }
+  return images;
 }
 
 export function extractPromoCodes(text = "") {
@@ -210,6 +276,8 @@ export async function fetchFullArticleText(url) {
     const metaDescription = extractMetaDescription(html);
     const paragraphs = extractParagraphsFromHtml(html);
     const jsonLdBody = extractJsonLdArticleBody(html);
+    const outboundLinks = extractOutboundBrandLinks(html, url);
+    const bodyImages = extractBodyImagesFromHtml(html);
 
     let fullText = paragraphs.join("\n\n");
     if (fullText.length < 300 && jsonLdBody.length > fullText.length) {
@@ -224,6 +292,8 @@ export async function fetchFullArticleText(url) {
             paragraphs: [metaDescription],
             fullText: metaDescription,
             promoCodes: extractPromoCodes(metaDescription),
+            outboundLinks,
+            bodyImages,
             hasRichBody: false,
           }
         : null;
@@ -236,6 +306,8 @@ export async function fetchFullArticleText(url) {
       paragraphs,
       fullText: trimmedText,
       promoCodes: extractPromoCodes(trimmedText),
+      outboundLinks,
+      bodyImages,
       hasRichBody: trimmedText.length >= 400,
     };
   } catch {
