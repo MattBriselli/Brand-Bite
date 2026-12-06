@@ -182,25 +182,77 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Ultra-lightweight static winter snow texture (single cached SVG tile, 0 continuous 60fps repaints) */
+/* Smooth GPU-composited falling winter snow (two parallax layers, zero main-thread repaints) */
 .snow-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
   contain: strict;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2382a0c3' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.72'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2382a0c3' fill-opacity='0.36'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.78'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.snow-backdrop::before,
+.snow-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -320px 0 0 0;
+  background-image: var(--snow-tile);
   background-size: 320px 320px;
+  will-change: transform;
+}
+
+.snow-backdrop::before {
+  animation: snow-fall-near 18s linear infinite;
+}
+
+.snow-backdrop::after {
+  inset: -420px 0 0 0;
+  background-size: 420px 420px;
+  opacity: 0.6;
+  animation: snow-fall-far 30s linear infinite;
+}
+
+@keyframes snow-fall-near {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 160px, 0);
+  }
+  100% {
+    transform: translate3d(0, 320px, 0);
+  }
+}
+
+@keyframes snow-fall-far {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 210px, 0);
+  }
+  100% {
+    transform: translate3d(0, 420px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-backdrop::before,
+  .snow-backdrop::after {
+    animation: none;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .snow-backdrop {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.22'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.36'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+    --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.26'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.42'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 
 :root[data-theme="dark"] .snow-backdrop {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.22'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.36'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.26'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.42'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Festive Christmas ribbon stripe (crimson, pine green, snow cream) */
