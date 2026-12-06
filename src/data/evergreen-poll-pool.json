@@ -1,5 +1,128 @@
 [
   {
+    "slug": "best-dq-blizzard-flavor",
+    "badge": "Ice Cream Debate",
+    "seasonality": "any",
+    "question": "What's the #1 Dairy Queen Blizzard flavor of all time?",
+    "subtitle": "From classic cookie crunch to holiday limited-time swirls — pick your go-to upside-down cup.",
+    "relatedHref": "/brands/dairy-queen#menu-tracker",
+    "relatedLabel": "Dairy Queen Blizzard Tracker",
+    "options": [
+      {
+        "id": "oreo-cookie",
+        "label": "OREO® Cookie",
+        "emoji": "🍪",
+        "brandSlug": "dairy-queen"
+      },
+      {
+        "id": "reeses-pb-cup",
+        "label": "Reese's® Peanut Butter Cups",
+        "emoji": "🥜",
+        "brandSlug": "dairy-queen"
+      },
+      {
+        "id": "cookie-dough",
+        "label": "Chocolate Chip Cookie Dough",
+        "emoji": "🍨",
+        "brandSlug": "dairy-queen"
+      },
+      {
+        "id": "peppermint-bark",
+        "label": "Peppermint Bark (Holiday)",
+        "emoji": "🍬",
+        "brandSlug": "dairy-queen"
+      },
+      {
+        "id": "peanut-butter-blossom",
+        "label": "Peanut Butter Blossom (New!)",
+        "emoji": "🍫",
+        "brandSlug": "dairy-queen"
+      }
+    ]
+  },
+  {
+    "slug": "best-baskin-robbins-scoop",
+    "badge": "Ice Cream Debate",
+    "seasonality": "any",
+    "question": "Which Baskin-Robbins scoop are you ordering first?",
+    "subtitle": "31 flavors on the board — including two permanent non-dairy scoops. Pick your favorite cone.",
+    "relatedHref": "/brands/baskin-robbins#menu-tracker",
+    "relatedLabel": "Baskin-Robbins Scoop Tracker",
+    "options": [
+      {
+        "id": "pralines-n-cream",
+        "label": "Pralines 'n Cream",
+        "emoji": "🍯",
+        "brandSlug": "baskin-robbins"
+      },
+      {
+        "id": "mint-chocolate-chip",
+        "label": "Mint Chocolate Chip",
+        "emoji": "🌿",
+        "brandSlug": "baskin-robbins"
+      },
+      {
+        "id": "jamoca-almond-fudge",
+        "label": "Jamoca® Almond Fudge",
+        "emoji": "☕",
+        "brandSlug": "baskin-robbins"
+      },
+      {
+        "id": "love-potion-31",
+        "label": "Love Potion #31®",
+        "emoji": "💘",
+        "brandSlug": "baskin-robbins"
+      },
+      {
+        "id": "non-dairy-cookies-n-creme",
+        "label": "Non-Dairy Cookies 'n Crème",
+        "emoji": "🌱",
+        "brandSlug": "baskin-robbins"
+      }
+    ]
+  },
+  {
+    "slug": "ice-cream-shop-showdown",
+    "badge": "Community Matchup",
+    "seasonality": "any",
+    "question": "Ice cream night! Where are you heading first?",
+    "subtitle": "Soft-serve Blizzards, classic 31-flavor cones, oat-milk pints, or small-batch scoops — pick one.",
+    "relatedHref": "/trackers",
+    "relatedLabel": "Browse Ice Cream Trackers",
+    "options": [
+      {
+        "id": "ben-and-jerrys",
+        "label": "Ben & Jerry's (incl. Oat-Milk Non-Dairy)",
+        "emoji": "🐄",
+        "brandSlug": "ben-and-jerrys"
+      },
+      {
+        "id": "dairy-queen",
+        "label": "Dairy Queen (Blizzards)",
+        "emoji": "🍦",
+        "brandSlug": "dairy-queen"
+      },
+      {
+        "id": "baskin-robbins",
+        "label": "Baskin-Robbins (31 Flavors)",
+        "emoji": "🍨",
+        "brandSlug": "baskin-robbins"
+      },
+      {
+        "id": "salt-and-straw",
+        "label": "Salt & Straw",
+        "emoji": "🧂",
+        "brandSlug": "salt-and-straw"
+      },
+      {
+        "id": "jenis",
+        "label": "Jeni's Splendid Ice Creams",
+        "emoji": "✨",
+        "brandSlug": "jenis-ice-cream"
+      }
+    ]
+  },
+  {
     "slug": "best-jolly-rancher-flavor",
     "badge": "Candy Debate",
     "seasonality": "any",

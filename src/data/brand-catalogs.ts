@@ -2027,6 +2027,302 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       },
     ],
   },
+  "dairy-queen": {
+    brandSlug: "dairy-queen",
+    brandName: "Dairy Queen",
+    catalogId: "catalog-dairy-queen",
+    title: "Blizzard of the Month & Seasonal Tracker",
+    subtitle:
+      "Track Dairy Queen's Holiday Cookie Swap Blizzard lineup, iconic year-round signature Blizzards, and vaulted seasonal flavors to watch for a comeback.",
+    officialMenuUrl: "https://www.dairyqueen.com/en-us/menu/treats/blizzard-treats/",
+    dairyFreeNote:
+      "Dairy-Free Watch: DQ Blizzards are spun with dairy vanilla soft serve — for a plant-based DQ treat, look for the coconut-based Non-Dairy Dilly Bar or Misty Slush at participating locations.",
+    lastVerifiedAt: "Dec 6, 2026",
+    heroImage:
+      "https://dairyqueen-prod.dotcdn.io/dA/4efe2adbe8/fileAsset/PeanutButterBlossomBlizzard.png/3840w/70q",
+    heroImageAlt: "Dairy Queen Peanut Butter Blossom Holiday Cookie Swap Blizzard",
+    items: [
+      {
+        slug: "peanut-butter-blossom-blizzard",
+        name: "Peanut Butter Blossom Blizzard®",
+        group: "Holiday Cookie Swap Collection",
+        status: "new-drop",
+        windowLabel: "Holiday Drop • Nov 2 – Jan 3",
+        summary:
+          "HERSHEY'S MINI KISSES, chewy blondie cookie pieces, and peanut butter topping spun into DQ vanilla soft serve.",
+        image:
+          "https://dairyqueen-prod.dotcdn.io/dA/4efe2adbe8/fileAsset/PeanutButterBlossomBlizzard.png/3840w/70q",
+        tags: ["ice-cream", "blizzard", "peanut-butter", "chocolate", "seasonal"],
+      },
+      {
+        slug: "peppermint-bark-blizzard",
+        name: "Peppermint Bark Blizzard®",
+        group: "Holiday Cookie Swap Collection",
+        status: "new-drop",
+        windowLabel: "Dec Blizzard of the Month • Through Jan 3",
+        summary:
+          "White and milk chocolatey layers blended with crunchy peppermint candy cane pieces and DQ vanilla soft serve.",
+        image:
+          "https://dairyqueen-prod.dotcdn.io/dA/a763b83187/fileAsset/PeppermintBarkOHBliz.png/3840w/70q",
+        tags: ["ice-cream", "blizzard", "peppermint", "chocolate", "seasonal"],
+      },
+      {
+        slug: "oreo-cookie-blizzard",
+        name: "OREO® Cookie Blizzard®",
+        group: "Signature Classics",
+        status: "permanent",
+        summary:
+          "Crushed OREO chocolate wafer cookies spun thick into DQ's classic vanilla soft serve.",
+        tags: ["ice-cream", "blizzard", "oreo", "cookies-and-cream"],
+      },
+      {
+        slug: "reeses-peanut-butter-cups-blizzard",
+        name: "Reese's® Peanut Butter Cups Blizzard®",
+        group: "Signature Classics",
+        status: "permanent",
+        summary:
+          "Chopped Reese's Peanut Butter Cups and chocolatey topping blended into vanilla soft serve.",
+        tags: ["ice-cream", "blizzard", "peanut-butter", "chocolate"],
+      },
+      {
+        slug: "chocolate-chip-cookie-dough-blizzard",
+        name: "Chocolate Chip Cookie Dough Blizzard®",
+        group: "Signature Classics",
+        status: "permanent",
+        summary:
+          "Soft chocolate chip cookie dough chunks and rich fudge swirled throughout vanilla soft serve.",
+        tags: ["ice-cream", "blizzard", "cookie-dough", "chocolate"],
+      },
+      {
+        slug: "mint-oreo-blizzard",
+        name: "Mint OREO® Blizzard®",
+        group: "Signature Classics",
+        status: "permanent",
+        summary:
+          "Cool creme de menthe and crunchy OREO cookie pieces blended into vanilla soft serve.",
+        tags: ["ice-cream", "blizzard", "mint", "oreo"],
+      },
+      {
+        slug: "choco-brownie-extreme-blizzard",
+        name: "Choco Brownie Extreme Blizzard®",
+        group: "Signature Classics",
+        status: "permanent",
+        summary:
+          "Fudgy brownie pieces, choco chunks, and cocoa fudge blended for a triple-chocolate scoop.",
+        tags: ["ice-cream", "blizzard", "chocolate", "brownie"],
+      },
+      {
+        slug: "turtle-pecan-cluster-blizzard",
+        name: "Turtle Pecan Cluster Blizzard®",
+        group: "Signature Classics",
+        status: "permanent",
+        summary:
+          "Roasted pecans, choco chunks, and thick caramel swirled into vanilla soft serve.",
+        tags: ["ice-cream", "blizzard", "caramel", "pecan"],
+      },
+      {
+        slug: "non-dairy-dilly-bar",
+        name: "Non-Dairy Dilly® Bar",
+        group: "Dairy-Free Treat",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        altMilk: "coconut",
+        summary:
+          "DQ's plant-based coconut cream bar dipped in a crunchy vegan chocolatey coating (at participating locations).",
+        tags: ["ice-cream", "dairy-free", "vegan", "chocolate", "coconut"],
+      },
+      {
+        slug: "enchanted-oreo-blizzard",
+        name: "Enchanted OREO® Blizzard®",
+        group: "2026 Vault & Seasonal",
+        status: "archived",
+        archivedAt: "Nov 2026",
+        summary:
+          "Halloween Spellbound limited-time Blizzard featuring OREO pieces, purple ube flavor, and a shimmering swirl.",
+        tags: ["ice-cream", "blizzard", "oreo", "ube", "seasonal"],
+      },
+      {
+        slug: "pumpkin-pie-blizzard",
+        name: "Pumpkin Pie Blizzard®",
+        group: "2026 Vault & Seasonal",
+        status: "archived",
+        archivedAt: "Nov 2026",
+        summary:
+          "Real pumpkin pie pieces blended into soft serve and crowned with whipped topping and nutmeg.",
+        tags: ["ice-cream", "blizzard", "pumpkin", "seasonal"],
+      },
+      {
+        slug: "caramel-apple-cheesecake-blizzard",
+        name: "Caramel Apple Cheesecake Blizzard®",
+        group: "2026 Vault & Seasonal",
+        status: "archived",
+        archivedAt: "Oct 2026",
+        summary:
+          "August 2026 Blizzard of the Month with cinnamon-spiced apple topping, cheesecake pieces, and caramel.",
+        tags: ["ice-cream", "blizzard", "caramel", "cheesecake", "seasonal"],
+      },
+      {
+        slug: "smores-blizzard",
+        name: "S'mores Blizzard®",
+        group: "2026 Vault & Seasonal",
+        status: "archived",
+        archivedAt: "Sep 2026",
+        summary:
+          "Fan-favorite summer Blizzard packed with marshmallow-filled chocolate bars and graham cracker crunch.",
+        tags: ["ice-cream", "blizzard", "smores", "chocolate", "seasonal"],
+      },
+    ],
+  },
+  "baskin-robbins": {
+    brandSlug: "baskin-robbins",
+    brandName: "Baskin-Robbins",
+    catalogId: "catalog-baskin-robbins",
+    title: "Flavor of the Month & Scoop Tracker",
+    subtitle:
+      "Track Baskin-Robbins' monthly featured scoops, permanent non-dairy flavors, iconic 31-flavor staples, and seasonal comeback favorites.",
+    officialMenuUrl: "https://order.baskinrobbins.com/menu/flavors",
+    dairyFreeNote:
+      "Dairy-Free Watch: Baskin-Robbins keeps 2 permanent plant-based scoops on the board — Non-Dairy Cookies 'n Crème and Non-Dairy Jamoca® Chip — plus dairy-free Daiquiri Ice and fruit sherbets.",
+    lastVerifiedAt: "Dec 6, 2026",
+    items: [
+      {
+        slug: "triple-treat-feast",
+        name: "Triple Treat Feast",
+        group: "Holiday Dessert Table Collection",
+        status: "new-drop",
+        windowLabel: "Holiday Featured Scoop • Limited Time",
+        summary:
+          "Spice cake and pumpkin pie ice creams loaded with pecan pralines, pumpkin spice cake pieces, and brown sugar swirls.",
+        tags: ["ice-cream", "seasonal", "holiday", "pecan", "pumpkin"],
+      },
+      {
+        slug: "frosted-sugar-cookie",
+        name: "Frosted Sugar Cookie",
+        group: "Holiday Dessert Table Collection",
+        status: "new-drop",
+        windowLabel: "Holiday Featured Scoop • Limited Time",
+        summary:
+          "Sweet sugar cookie ice cream packed with sugar cookie dough pieces and pink confetti icing swirls.",
+        tags: ["ice-cream", "seasonal", "holiday", "cookie"],
+      },
+      {
+        slug: "non-dairy-cookies-n-creme",
+        name: "Non-Dairy Cookies 'n Crème",
+        group: "Permanent Non-Dairy Scoops",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        altMilk: "coconut",
+        summary:
+          "Plant-based sweet creme frozen dessert packed with chocolate sandwich cookie pieces and chocolatey ribbon.",
+        tags: ["ice-cream", "dairy-free", "vegan", "cookies-and-cream"],
+      },
+      {
+        slug: "non-dairy-jamoca-chip",
+        name: "Non-Dairy Jamoca® Chip",
+        group: "Permanent Non-Dairy Scoops",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        altMilk: "coconut",
+        summary:
+          "Baskin-Robbins' iconic coffee-flavored Jamoca reimagined as a dairy-free scoop with dark chocolatey chips.",
+        tags: ["ice-cream", "dairy-free", "vegan", "coffee", "chocolate"],
+      },
+      {
+        slug: "daiquiri-ice",
+        name: "Daiquiri Ice",
+        group: "Permanent Non-Dairy Scoops",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        summary:
+          "Zesty lime-and-rum-flavored fruit ice — crisp, refreshing, and 100% dairy-free.",
+        tags: ["ice-cream", "dairy-free", "vegan", "gluten-free", "lime"],
+      },
+      {
+        slug: "pralines-n-cream",
+        name: "Pralines 'n Cream",
+        group: "Iconic 31-Flavor Classics",
+        status: "permanent",
+        summary:
+          "Vanilla ice cream loaded with praline-coated pecans and a thick caramel ribbon.",
+        tags: ["ice-cream", "caramel", "pecan", "classic"],
+      },
+      {
+        slug: "mint-chocolate-chip",
+        name: "Mint Chocolate Chip",
+        group: "Iconic 31-Flavor Classics",
+        status: "permanent",
+        glutenFree: true,
+        summary:
+          "Cool mint ice cream flecked with crisp dark chocolate chips — a year-round Baskin-Robbins staple.",
+        tags: ["ice-cream", "mint", "chocolate", "classic"],
+      },
+      {
+        slug: "jamoca-almond-fudge",
+        name: "Jamoca® Almond Fudge",
+        group: "Iconic 31-Flavor Classics",
+        status: "permanent",
+        glutenFree: true,
+        summary:
+          "Roasted coffee ice cream studded with roasted almonds and a rich chocolate fudge ribbon.",
+        tags: ["ice-cream", "coffee", "chocolate", "almond", "classic"],
+      },
+      {
+        slug: "gold-medal-ribbon",
+        name: "Gold Medal Ribbon®",
+        group: "Iconic 31-Flavor Classics",
+        status: "permanent",
+        glutenFree: true,
+        summary:
+          "Vanilla and chocolate ice creams swirled together with a golden caramel ribbon.",
+        tags: ["ice-cream", "chocolate", "vanilla", "caramel", "classic"],
+      },
+      {
+        slug: "world-class-chocolate",
+        name: "World Class® Chocolate",
+        group: "Iconic 31-Flavor Classics",
+        status: "permanent",
+        glutenFree: true,
+        summary:
+          "White chocolate mousse ice cream swirled with rich milk chocolate mousse ice cream.",
+        tags: ["ice-cream", "chocolate", "classic"],
+      },
+      {
+        slug: "love-potion-31",
+        name: "Love Potion #31®",
+        group: "Rotating & Vault Favorites",
+        status: "rotating",
+        windowLabel: "Annual Feb Favorite",
+        summary:
+          "White chocolate and raspberry ice creams with raspberry-filled chocolate hearts, raspberry ribbon, and choco chips.",
+        tags: ["ice-cream", "raspberry", "chocolate", "seasonal"],
+      },
+      {
+        slug: "peppermint-classic",
+        name: "Peppermint",
+        group: "Rotating & Vault Favorites",
+        status: "rotating",
+        windowLabel: "Holiday Returning Classic",
+        summary:
+          "Festive pink peppermint ice cream dotted with crunchy red-and-white peppermint candy pieces.",
+        tags: ["ice-cream", "peppermint", "holiday", "seasonal"],
+      },
+      {
+        slug: "grahammy",
+        name: "Grahammy",
+        group: "Rotating & Vault Favorites",
+        status: "archived",
+        archivedAt: "Feb 2026",
+        summary:
+          "January 2026 Flavor of the Month featuring graham cracker ice cream with sweet cream swirls and crunchy graham pieces.",
+        tags: ["ice-cream", "graham", "seasonal"],
+      },
+    ],
+  },
 };
 
 export function getBrandCatalog(slug: string): BrandCatalog | null {

@@ -6,6 +6,7 @@ import {
   type DealPromoCodeItem,
   type EndingSoonDealItem,
 } from "@/components/DealsPromoStrip";
+import { BirthdayFreebiesGuide } from "@/components/BirthdayFreebiesGuide";
 import { ARTICLES } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
@@ -178,6 +179,8 @@ export default function DealsPage() {
         pageTitle="Fast-Food Deals & Verified Promo Codes"
         pageSubtitle="Live drive-thru deals, BOGO promos, freebies, and active discount codes — updated live."
       />
+
+      <BirthdayFreebiesGuide />
     </>
   );
 }
