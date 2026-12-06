@@ -1339,6 +1339,15 @@ function looksLikeUsableImageUrl(url, usedImageUrls = new Set()) {
   ) {
     return false;
   }
+  // Reject generic brand logos, explainer stock headers, storefront signage, and site placeholders
+  // so product posts always show a real photo of the actual food/product
+  if (
+    /(?:^|[/_-])(?:explainer|what-you-cant|logo|brand-logo|storefront|exterior|signage|default-share|placeholder|favicon|avatar|site-icon|generic-header)(?:[/_.-]|$)/i.test(
+      trimmed
+    )
+  ) {
+    return false;
+  }
   // Reject tiny WordPress-style thumbnails (e.g. -150x150.png) that Instagram rejects (< 320px)
   const thumbMatch = trimmed.match(/-(\d{2,4})x(\d{2,4})\.(?:jpe?g|png)(?:[?#].*)?$/i);
   if (thumbMatch) {
