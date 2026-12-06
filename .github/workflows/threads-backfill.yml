@@ -1,0 +1,76 @@
+name: Threads One-Time Backfill Queue
+
+on:
+  schedule:
+    # Dec 6, 2026: 3:15 PM, 4:15 PM, 5:15 PM ET (skips 6:15 PM ET scheduled auto-post)
+    - cron: "15 20,21,22 6 12 *"
+    # Dec 7, 2026: 7:15 PM, 8:15 PM, 9:15 PM ET (+ 2 catch-up ticks in case of cron delay)
+    - cron: "15 0,1,2,3,4 7 12 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview next due item without publishing"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      force:
+        description: "Publish next pending item immediately (ignore notBeforeUtc)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill-threads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish next due Threads backfill item
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          node scripts/run-threads-backfill.mjs "${args[@]}"
+
+      - name: Record posted backfill state
+        run: |
+          if git diff --quiet -- scripts/threads-backfill-queue.json; then
+            echo "No queue changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+            git add scripts/threads-backfill-queue.json
+            git commit -m "chore: record Threads backfill post ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase --autostash origin main
+            git push origin main
+          fi
