@@ -80,7 +80,7 @@ export function BrandSightingsClient({
               : `Checking live ${brandName} reader sightings...`}
           </p>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl mx-auto">
-            Spotted a regional test item, seasonal LTO, or drive-thru deal at {brandName}? Share it and it goes live right here after automatic sanitization.
+            Spotted a regional test item, limited-time item, or drive-thru deal at {brandName}? Share it and it goes live right here after automatic sanitization.
           </p>
           <button
             type="button"

@@ -177,6 +177,26 @@ export function MenuTrackersHub() {
       </header>
 
       {/* Visual Modern 2-Column Tracker Grid */}
+      {visibleCatalogs.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center space-y-2.5">
+          <p className="text-sm font-extrabold text-[var(--text-primary)]">
+            No menu trackers match your active filter combination.
+          </p>
+          <p className="text-xs text-[var(--text-secondary)]">
+            Try resetting filters to browse all {allCatalogs.length} interactive menu trackers.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setCategory("all");
+              setOnlyMyDietary(false);
+            }}
+            className="inline-flex items-center rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-4 py-2 text-xs font-extrabold text-white transition-colors cursor-pointer"
+          >
+            Show All Trackers ({allCatalogs.length})
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {visibleCatalogs.map((cat) => {
           let ratedCount = 0;
@@ -369,6 +389,7 @@ export function MenuTrackersHub() {
           );
         })}
       </div>
+      )}
     </div>
   );
 }

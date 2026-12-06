@@ -255,13 +255,11 @@ export function DropsInboxClient() {
     if (!session?.idToken) return;
     const prevEmails = emails;
     const prevSelected = selectedId;
-    setEmails((prev) => {
-      const next = prev.filter((e) => e.id !== id);
-      if (selectedId === id) {
-        setSelectedId(next[0]?.id || null);
-      }
-      return next;
-    });
+    const nextEmails = emails.filter((e) => e.id !== id);
+    setEmails(nextEmails);
+    if (selectedId === id) {
+      setSelectedId(nextEmails[0]?.id || null);
+    }
     try {
       const res = await fetch(`${API_BASE}/drop-emails?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
@@ -287,7 +285,7 @@ export function DropsInboxClient() {
     let codes = 0;
     let unread = 0;
     for (const e of emails) {
-      if (e.isConfirmation && !e.processed) confirm++;
+      if (e.isConfirmation) confirm++;
       if (e.codes.length > 0) codes++;
       if (!e.processed) unread++;
     }

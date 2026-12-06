@@ -179,7 +179,7 @@ export function DietaryPreferencesPicker({
                     clear();
                     onFilterActiveChange?.(false);
                   }}
-                  className="text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] cursor-pointer"
+                  className="text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Clear all
                 </button>
@@ -205,9 +205,12 @@ export function DietaryPreferencesPicker({
                   aria-pressed={active}
                   onClick={() => {
                     const wasEmpty = dietaryPrefs.length === 0;
+                    const willBeEmpty = active && dietaryPrefs.length === 1;
                     toggle(opt.id);
                     if (wasEmpty && onFilterActiveChange) {
                       onFilterActiveChange(true);
+                    } else if (willBeEmpty && onFilterActiveChange) {
+                      onFilterActiveChange(false);
                     }
                   }}
                   className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${

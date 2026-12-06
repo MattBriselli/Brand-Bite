@@ -697,6 +697,34 @@ export function SpecialsOnNow({
         <FlavorDropAlertInline watchedItems={watchlistList} />
       )}
 
+      {visibleSpecials.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center space-y-2.5">
+          <p className="text-sm font-extrabold text-[var(--text-primary)]">
+            No rotating specials match your active filter right now.
+          </p>
+          <p className="text-xs text-[var(--text-secondary)]">
+            Reset filters to see all {activeSpecials.length} live rotating drops, or browse our Menu Trackers for oat-milk, vegan &amp; gluten-free picks.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setCadenceFilter("All");
+                setOnlyMyDietary(false);
+              }}
+              className="inline-flex items-center rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-4 py-2 text-xs font-extrabold text-white transition-colors cursor-pointer"
+            >
+              Show All Specials ({activeSpecials.length})
+            </button>
+            <Link
+              href="/trackers"
+              className="inline-flex items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-[var(--text-primary)] transition-colors"
+            >
+              Browse Menu Trackers →
+            </Link>
+          </div>
+        </div>
+      ) : (
       <div
         className={
           compact
@@ -954,6 +982,7 @@ export function SpecialsOnNow({
           );
         })}
       </div>
+      )}
 
       {/* Smooth Floating Special Card Modal over blurred page background */}
       {renderedModalSpecial && typeof document !== "undefined" && (() => {

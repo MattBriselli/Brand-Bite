@@ -257,9 +257,9 @@ export function useDietaryPreferences(): {
 const TEXT_PATTERNS: { id: DietaryFilterId; re: RegExp }[] = [
   { id: "oat-milk", re: /\b(?:oat\s*milk|oatmilk|oat\s+creamer|oat\s+beverage|oat\s+latte|oat\s+base)\b/i },
   { id: "almond-milk", re: /\b(?:almond\s*milk|almondmilk|almond\s+creamer|almond\s+beverage)\b/i },
-  { id: "coconut-milk", re: /\b(?:coconut\s*milk|coconutmilk|coconut\s+cream|coconut\s+water\s+sherbet|coconut\s+base)\b/i },
+  { id: "coconut-milk", re: /\b(?:coconut\s*milk|coconutmilk|coconut\s+water\s+sherbet|coconut\s+base)\b/i },
   { id: "soy-milk", re: /\b(?:soy\s*milk|soymilk|soy\s+creamer|soy\s+beverage)\b/i },
-  { id: "vegan", re: /\b(?:vegan|plant[- ]based|\(v\))\b/i },
+  { id: "vegan", re: /(?:\b(?:vegan|plant[- ]based)\b|\(v\))/i },
   { id: "dairy-free", re: /\b(?:dairy[- ]free|non[- ]dairy|lactose[- ]free)\b/i },
   { id: "gluten-free", re: /\b(?:gluten[- ]free|wheat[- ]free|certified\s+gf|\bgf\b)\b/i },
 ];
@@ -301,7 +301,6 @@ export function getCatalogItemDietaryTags(item: BrandCatalogItem): DietaryFilter
   // Supplement from structured item text for coconut/vegan/GF cues
   for (const { id, re } of TEXT_PATTERNS) {
     if (re.test(text)) {
-      // Avoid false-positive "coconut" on dairy items like toasted coconut cookies unless item is already dairyFree/vegan
       if (id === "coconut-milk" && !item.dairyFree && !item.vegan && !item.altMilk) {
         continue;
       }
@@ -310,6 +309,10 @@ export function getCatalogItemDietaryTags(item: BrandCatalogItem): DietaryFilter
         set.add("dairy-free");
       }
     }
+  }
+  if ((item.dairyFree || item.vegan) && /\bcoconut\s+cream\b/i.test(text)) {
+    set.add("coconut-milk");
+    set.add("dairy-free");
   }
 
   return Array.from(set);
@@ -320,10 +323,16 @@ export function getCatalogItemDietaryTags(item: BrandCatalogItem): DietaryFilter
  */
 export function getTextDietaryTags(text: string): DietaryFilterId[] {
   if (!text) return [];
-  // Avoid matching negated mentions like "no dairy-free version" or "not gluten-free"
+  // Avoid matching negated mentions like "no dairy-free version", "not gluten-free", "isn't vegan"
   const cleaned = text
-    .replace(/\bno\s+(?:dedicated\s+)?(?:dairy[- ]free|non[- ]dairy|vegan|gluten[- ]free|oat[- ]?milk|almond[- ]?milk|coconut[- ]?milk|soy[- ]?milk)\b/gi, "")
-    .replace(/\bnot\s+(?:dairy[- ]free|non[- ]dairy|vegan|gluten[- ]free)\b/gi, "");
+    .replace(
+      /\b(?:no|without|zero)\s+(?:dedicated\s+)?(?:dairy[- ]free|non[- ]dairy|vegan|gluten[- ]free|oat[- ]?milk|almond[- ]?milk|coconut[- ]?milk|soy[- ]?milk)\b/gi,
+      ""
+    )
+    .replace(
+      /\b(?:not|isn't|aren't|is\s+not|are\s+not)\s+(?:certified\s+)?(?:dairy[- ]free|non[- ]dairy|vegan|gluten[- ]free)\b/gi,
+      ""
+    );
 
   const set = new Set<DietaryFilterId>();
   for (const { id, re } of TEXT_PATTERNS) {
@@ -333,6 +342,23 @@ export function getTextDietaryTags(text: string): DietaryFilterId[] {
         set.add("dairy-free");
       }
     }
+  }
+  // Only treat "coconut cream" as coconut-milk when dairy-free/vegan context is also present
+  if ((set.has("dairy-free") || set.has("vegan")) && /\bcoconut\s+cream\b/i.test(cleaned)) {
+    set.add("coconut-milk");
+  }
+  // Never falsely badge a dairy-only item as oat-milk/dairy-free/vegan just because the article suggests pairing it with oat milk
+  if (
+    /\b(?:is\s+currently\s+dairy[- ]only|dairy[- ]only|no\s+(?:dedicated\s+)?dairy[- ]free\s+version|contain[s]?\s+milk)\b/i.test(
+      text
+    )
+  ) {
+    set.delete("dairy-free");
+    set.delete("vegan");
+    set.delete("oat-milk");
+    set.delete("almond-milk");
+    set.delete("coconut-milk");
+    set.delete("soy-milk");
   }
   return Array.from(set);
 }

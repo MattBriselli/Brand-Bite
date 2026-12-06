@@ -853,6 +853,7 @@ async function handleFeedbackRequest(request, env) {
 
   const id = `fb_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 8)}`;
 
+  let savedInDb = false;
   try {
     await env.DB.prepare(
       `INSERT INTO site_feedback (id, topic, message, reply_email, page_path, ip_hash, emailed, created_at)
@@ -860,6 +861,7 @@ async function handleFeedbackRequest(request, env) {
     )
       .bind(id, topic, message, replyEmail, pagePath, ipHash, nowIso)
       .run();
+    savedInDb = true;
   } catch (err) {
     console.error("Failed to save site_feedback in D1:", err);
   }
@@ -874,7 +876,7 @@ async function handleFeedbackRequest(request, env) {
       pagePath,
       createdAt: nowIso,
     });
-    if (emailed) {
+    if (emailed && savedInDb) {
       await env.DB.prepare(`UPDATE site_feedback SET emailed = 1 WHERE id = ?`)
         .bind(id)
         .run()
@@ -882,6 +884,14 @@ async function handleFeedbackRequest(request, env) {
     }
   } catch (err) {
     console.error("Failed to send feedback email:", err);
+  }
+
+  if (!savedInDb && !emailed) {
+    return jsonResponse(
+      request,
+      { ok: false, error: "Could not deliver feedback right now. Please try again." },
+      500
+    );
   }
 
   return jsonResponse(request, { ok: true, id, emailed }, 200);
@@ -1188,10 +1198,11 @@ async function handleMePreferencesRequest(request, env) {
 
   if (request.method === "DELETE") {
     try {
-      await env.DB.batch([
-        env.DB.prepare(`DELETE FROM user_followed_brands WHERE pseudo_id = ?`).bind(user.pseudoId),
-        env.DB.prepare(`DELETE FROM user_preferences WHERE pseudo_id = ?`).bind(user.pseudoId),
-      ]);
+      await env.DB.prepare(
+        `DELETE FROM user_followed_brands WHERE pseudo_id = ?`
+      )
+        .bind(user.pseudoId)
+        .run();
       return jsonResponse(
         request,
         { ok: true, followedBrands: [], lastAlertsSeenAt: null },

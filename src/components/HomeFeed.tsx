@@ -723,6 +723,7 @@ export function HomeFeed({
         setSelectedType(detail.type);
         setOnlyFollowing(false);
         setOnlyCrossovers(false);
+        setOnlyMyDietary(false);
         setTimeRange("all");
         setSelectedCategory("All Categories");
         setSelectedBrandSlug("all");
@@ -1341,11 +1342,12 @@ export function HomeFeed({
 
   const dietaryMatchFeedCount = useMemo(() => {
     if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
-    return allUnifiedItems.filter(
-      (item) => getMatchingUserDietaryPrefs(getFeedItemDietaryTags(item), dietaryPrefs).length > 0
-    ).length;
+    return allUnifiedItems.filter((item) => {
+      if (selectedType !== "All" && item.type !== selectedType) return false;
+      return getMatchingUserDietaryPrefs(getFeedItemDietaryTags(item), dietaryPrefs).length > 0;
+    }).length;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allUnifiedItems, dietaryHydrated, dietaryPrefs]);
+  }, [allUnifiedItems, selectedType, dietaryHydrated, dietaryPrefs]);
 
   const filteredItems = useMemo(() => {
     const q = deferredSearchQuery.trim().toLowerCase();
@@ -1729,6 +1731,7 @@ export function HomeFeed({
     setOnlyFollowing(false);
     setSelectedType(initialType || "All");
     setOnlyCrossovers(false);
+    setOnlyMyDietary(false);
     setTimeRange("all");
     setSelectedCategory("All Categories");
     setSelectedBrandSlug("all");
@@ -3162,6 +3165,16 @@ export function HomeFeed({
                     className="inline-flex items-center gap-1 rounded-full bg-fuchsia-500/15 px-2.5 py-0.5 font-bold text-fuchsia-700 dark:text-fuchsia-300 hover:opacity-80 cursor-pointer"
                   >
                     <span>Crossovers</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {onlyMyDietary && (
+                  <button
+                    type="button"
+                    onClick={() => setOnlyMyDietary(false)}
+                    className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-bold text-emerald-800 dark:text-emerald-300 hover:opacity-80 cursor-pointer"
+                  >
+                    <span>My Dietary Filter</span>
                     <X className="w-3 h-3" aria-hidden="true" />
                   </button>
                 )}

@@ -993,13 +993,17 @@ export function BrandsDirectoryClient({
             {(selectedSegment !== "All" ||
               selectedLetter !== "ALL" ||
               recencyFilter !== "off" ||
-              onlyFollowing) && (
+              onlyFollowing ||
+              onlyWithCatalog ||
+              onlyMyDietary) && (
               <span className="rounded-full bg-[var(--accent-brand)] text-white px-1.5 py-0.5 text-[10px] leading-none">
                 {[
                   selectedSegment !== "All",
                   selectedLetter !== "ALL",
                   recencyFilter !== "off",
                   onlyFollowing,
+                  onlyWithCatalog,
+                  onlyMyDietary,
                 ].filter(Boolean).length}
               </span>
             )}
@@ -1209,6 +1213,8 @@ export function BrandsDirectoryClient({
               setSelectedLetter("ALL");
               setRecencyFilter("off");
               setOnlyFollowing(false);
+              setOnlyWithCatalog(false);
+              setOnlyMyDietary(false);
             }}
             className="text-xs font-bold text-[var(--accent-brand)] hover:underline cursor-pointer"
           >

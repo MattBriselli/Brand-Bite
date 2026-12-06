@@ -729,6 +729,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
             type="button"
             onClick={() => {
               setFilter("all");
+              setOnlyMyDietary(false);
               setQuery("");
             }}
             className="text-xs font-extrabold text-[var(--accent-brand)] hover:underline cursor-pointer"

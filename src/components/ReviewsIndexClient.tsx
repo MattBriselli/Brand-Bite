@@ -484,27 +484,35 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
           ))}
       </div>
 
-      {onlyFollowing && displayedArticles.length === 0 ? (
+      {displayedArticles.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center space-y-3">
           <p className="text-sm font-extrabold text-[var(--text-primary)]">
-            No BrandBite Originals yet for your followed brands
+            {onlyMyDietary
+              ? "No Originals match your active dietary filter yet"
+              : onlyFollowing
+              ? "No BrandBite Originals yet for your followed brands"
+              : "No Originals match that filter"}
           </p>
           <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
-            You can check the Live Feed for real-time news on your followed brands, or view all {articles.length} BrandBite Originals.
+            Reset filters to browse all {articles.length} BrandBite Originals &amp; Reviews, or check the Live Feed for real-time drops.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
             <button
               type="button"
-              onClick={() => setOnlyFollowing(false)}
+              onClick={() => {
+                setOnlyFollowing(false);
+                setOnlyMyDietary(false);
+                setTierFilter("all");
+              }}
               className="rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-white hover:bg-[var(--accent-brand-hover)] transition-colors cursor-pointer"
             >
               Show All Originals ({articles.length})
             </button>
             <Link
-              href="/live?following=1#feed"
+              href="/live#feed"
               className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-4 py-2 text-xs font-extrabold text-[var(--text-primary)] hover:border-[var(--accent-brand)] transition-colors"
             >
-              Open Live Following Feed →
+              Open Live Feed →
             </Link>
           </div>
         </div>
