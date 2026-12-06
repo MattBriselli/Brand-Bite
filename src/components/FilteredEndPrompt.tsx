@@ -16,6 +16,17 @@ interface FilteredEndPromptProps {
   onReset: () => void;
 }
 
+function formatNoun(count: number, pluralNoun: string): string {
+  if (count !== 1) return pluralNoun;
+  if (pluralNoun.endsWith("ches") || pluralNoun.endsWith("shes")) {
+    return pluralNoun.slice(0, -2);
+  }
+  if (pluralNoun.endsWith("s")) {
+    return pluralNoun.slice(0, -1);
+  }
+  return pluralNoun;
+}
+
 export function FilteredEndPrompt({
   shownCount,
   totalCount,
@@ -37,7 +48,8 @@ export function FilteredEndPrompt({
         </span>
         <div className="min-w-0">
           <p className="text-xs sm:text-sm font-extrabold text-[var(--text-primary)]">
-            That&apos;s all {shownCount} {itemNoun} matching{" "}
+            That&apos;s {shownCount === 1 ? "the only" : `all ${shownCount}`}{" "}
+            {formatNoun(shownCount, itemNoun)} matching{" "}
             {filterLabel ? (
               <span className="text-[var(--accent-brand)]">{filterLabel}</span>
             ) : (
@@ -48,7 +60,7 @@ export function FilteredEndPrompt({
           <p className="text-[11px] sm:text-xs text-[var(--text-secondary)]">
             Want to turn off filters to browse{" "}
             <strong className="text-[var(--text-primary)]">
-              {hiddenCount} more {itemNoun}
+              {hiddenCount} more {formatNoun(hiddenCount, itemNoun)}
             </strong>
             ?
           </p>
