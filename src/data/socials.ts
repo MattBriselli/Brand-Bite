@@ -21,7 +21,7 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
     handle: "@eat.brand.bite",
     url:
       process.env.NEXT_PUBLIC_THREADS_URL ||
-      "https://www.threads.net/@eat.brand.bite",
+      "https://www.threads.com/@eat.brand.bite",
   },
   {
     id: "bluesky",

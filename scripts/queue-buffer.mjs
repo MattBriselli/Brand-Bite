@@ -1318,6 +1318,7 @@ function parseCliArgs(argv) {
     images: [],
     prepareOnly: null,
     publishPrepared: null,
+    channels: null,
   };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--text" && argv[i + 1]) {
@@ -1328,6 +1329,13 @@ function parseCliArgs(argv) {
       i++;
     } else if (argv[i] === "--threads-text" && argv[i + 1]) {
       opts.threadsText = argv[i + 1];
+      i++;
+    } else if (argv[i] === "--channels" && argv[i + 1]) {
+      const parsed = argv[i + 1]
+        .split(/[\s,]+/)
+        .map((s) => s.trim().toLowerCase())
+        .filter((s) => ["instagram", "threads", "bluesky"].includes(s));
+      if (parsed.length > 0) opts.channels = Array.from(new Set(parsed));
       i++;
     } else if (argv[i] === "--image" && argv[i + 1]) {
       opts.image = argv[i + 1];
@@ -1986,7 +1994,11 @@ async function main() {
   );
 
   const isManualOverride = Boolean(
-    opts.text || opts.now || preparedData?.postPayload?.kind === "custom"
+    opts.text ||
+      opts.threadsText ||
+      opts.instagramText ||
+      opts.now ||
+      preparedData?.postPayload?.kind === "custom"
   );
 
   // Automated slot & daily cap guard (skipped only for explicit --text / --now / custom prepared overrides)
@@ -2023,10 +2035,17 @@ async function main() {
   }
 
   const creds = await loadDirectCredentials();
+  const requestedChannels =
+    Array.isArray(preparedData?.channels) && preparedData.channels.length > 0
+      ? preparedData.channels
+      : Array.isArray(opts.channels) && opts.channels.length > 0
+      ? opts.channels
+      : null;
+  const targetServices = requestedChannels || ["instagram", "threads", "bluesky"];
   const directServices = new Set(
-    ["instagram", "threads", "bluesky"].filter((svc) => Boolean(creds[svc]))
+    targetServices.filter((svc) => Boolean(creds[svc]))
   );
-  const needsBuffer = ["instagram", "threads", "bluesky"].some(
+  const needsBuffer = targetServices.some(
     (svc) => !directServices.has(svc)
   );
 
@@ -2058,7 +2077,7 @@ async function main() {
         );
         bufferChannels = (chanData?.channels || []).filter(
           (c) =>
-            ["instagram", "threads", "bluesky"].includes(c.service) &&
+            targetServices.includes(c.service) &&
             !directServices.has(c.service)
         );
 
@@ -2100,13 +2119,13 @@ async function main() {
   }
 
   const channels = [
-    ...(creds.instagram
+    ...(creds.instagram && targetServices.includes("instagram")
       ? [{ id: creds.instagram.userId, name: "@eat.brand.bite", service: "instagram", mode: "direct" }]
       : []),
-    ...(creds.threads
+    ...(creds.threads && targetServices.includes("threads")
       ? [{ id: creds.threads.userId, name: "@eat.brand.bite", service: "threads", mode: "direct" }]
       : []),
-    ...(creds.bluesky
+    ...(creds.bluesky && targetServices.includes("bluesky")
       ? [{ id: creds.bluesky.identifier, name: creds.bluesky.identifier, service: "bluesky", mode: "direct" }]
       : []),
     ...bufferChannels.map((c) => ({ ...c, mode: "buffer" })),
@@ -2159,10 +2178,11 @@ async function main() {
   if (preparedData) {
     postPayload = preparedData.postPayload;
     detectedTrend = preparedData.detectedTrend || null;
-  } else if (opts.text) {
+  } else if (opts.text || opts.threadsText || opts.instagramText) {
     const carouselImages = Array.from(
       new Set([opts.image, ...(opts.images || [])].filter(Boolean))
     );
+    const baseText = opts.text || opts.threadsText || opts.instagramText || "";
     postPayload = {
       kind: "custom",
       itemId: null,
@@ -2172,7 +2192,7 @@ async function main() {
       type: null,
       trendKey: null,
       originalSlug: null,
-      text: scrubCompetitors(opts.text),
+      text: scrubCompetitors(baseText),
       ...(opts.threadsText ? { threadsText: scrubCompetitors(opts.threadsText) } : {}),
       ...(opts.instagramText
         ? { instagramText: scrubCompetitors(opts.instagramText) }
@@ -2447,6 +2467,7 @@ async function main() {
     const handoff = {
       slot,
       todayEt,
+      ...(requestedChannels ? { channels: requestedChannels } : {}),
       originalUrl: originalArticle
         ? `${SITE_URL}/reviews/${originalArticle.slug}`
         : SITE_URL,

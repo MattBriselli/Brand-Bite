@@ -48,6 +48,10 @@ on:
         description: "Optional comma-separated HTTPS JPEG URLs for a multi-image Instagram carousel (2-10 images)"
         required: false
         default: ""
+      channels:
+        description: "Optional comma-separated target channels (instagram, threads, bluesky; leave blank for all)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -86,6 +90,7 @@ jobs:
           CUSTOM_INSTAGRAM_TEXT: ${{ github.event.inputs.custom_instagram_text }}
           CUSTOM_IMAGE: ${{ github.event.inputs.custom_image }}
           CUSTOM_IMAGES: ${{ github.event.inputs.custom_images }}
+          CUSTOM_CHANNELS: ${{ github.event.inputs.channels }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           INPUT_SLOT: ${{ github.event.inputs.slot }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
@@ -121,6 +126,9 @@ jobs:
           fi
           if [ -n "$CUSTOM_IMAGES" ]; then
             args+=(--images "$CUSTOM_IMAGES")
+          fi
+          if [ -n "$CUSTOM_CHANNELS" ]; then
+            args+=(--channels "$CUSTOM_CHANNELS")
           fi
           node scripts/queue-buffer.mjs "${args[@]}"
 
