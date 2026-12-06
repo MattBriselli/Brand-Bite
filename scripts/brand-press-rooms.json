@@ -1,0 +1,1289 @@
+{
+  "updatedAt": "2026-12-06",
+  "totalBrandsScanned": 236,
+  "brandsWithPressRoom": 160,
+  "verifiedLiveCount": 82,
+  "uniquePressRooms": 112,
+  "pressRooms": [
+    {
+      "slug": "7-eleven",
+      "name": "7-Eleven",
+      "pressUrl": "https://corp.7-eleven.com/corp-press-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "aldi",
+      "name": "Aldi",
+      "pressUrl": "https://corporate.aldi.us/newsroom/news-releases/",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "arbys",
+      "name": "Arby's",
+      "pressUrl": "https://www.arbys.com/newsroom/",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "auntie-annes",
+      "name": "Auntie Anne's",
+      "pressUrl": "https://www.auntieannes.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "baked-by-melissa",
+      "name": "Baked by Melissa",
+      "pressUrl": "https://www.bakedbymelissa.com/pages/press",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "ben-and-jerrys",
+      "name": "Ben & Jerry's",
+      "pressUrl": "https://www.benjerry.com/about-us/media-center",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "blaze-pizza",
+      "name": "Blaze Pizza",
+      "pressUrl": "https://www.blazepizza.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "blue-bell",
+      "name": "Blue Bell",
+      "pressUrl": "https://www.bluebell.com/press-room/",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "bucees",
+      "name": "Buc-ee's",
+      "pressUrl": "https://buc-ees.com/news-press/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "buc-ees",
+      "name": "Buc-ee's",
+      "pressUrl": "https://buc-ees.com/news-press/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "buffalo-wild-wings",
+      "name": "Buffalo Wild Wings",
+      "pressUrl": "https://stories.inspirebrands.com/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "burger-king",
+      "name": "Burger King",
+      "pressUrl": "https://www.bk.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "butterfinger",
+      "name": "Butterfinger",
+      "pressUrl": "https://www.ferrero.com/us/en/news-stories",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "campbells",
+      "name": "Campbell's",
+      "pressUrl": "https://www.thecampbellscompany.com/newsroom/press-releases/",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "carls-jr",
+      "name": "Carl's Jr.",
+      "pressUrl": "https://www.carlsjr.com/pressroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "cava",
+      "name": "CAVA",
+      "pressUrl": "https://investor.cava.com/news/default.aspx",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "cheerios",
+      "name": "Cheerios",
+      "pressUrl": "https://www.generalmills.com/news-and-stories/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "cheetos",
+      "name": "Cheetos",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "cheez-it",
+      "name": "Cheez-It",
+      "pressUrl": "https://newsroom.kellanova.com/news-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "chex-mix",
+      "name": "Chex Mix",
+      "pressUrl": "https://www.generalmills.com/news-and-stories/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "chick-fil-a",
+      "name": "Chick-fil-A",
+      "pressUrl": "https://www.chick-fil-a.com/press-room",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "chipotle",
+      "name": "Chipotle",
+      "pressUrl": "https://newsroom.chipotle.com/news-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "chips-ahoy",
+      "name": "Chips Ahoy!",
+      "pressUrl": "https://www.mondelezinternational.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "chobani",
+      "name": "Chobani",
+      "pressUrl": "https://chobani.com/pages/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "churchs-chicken",
+      "name": "Church's Texas Chicken",
+      "pressUrl": "https://www.churchs.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "churchs-texas-chicken",
+      "name": "Church's Texas Chicken",
+      "pressUrl": "https://www.churchs.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "cinnabon",
+      "name": "Cinnabon",
+      "pressUrl": "https://www.cinnabon.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "cinnamon-toast-crunch",
+      "name": "Cinnamon Toast Crunch",
+      "pressUrl": "https://www.generalmills.com/news-and-stories/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "coca-cola",
+      "name": "Coca-Cola",
+      "pressUrl": "https://www.coca-colacompany.com/media-center",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "combos",
+      "name": "Combos",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "costco",
+      "name": "Costco",
+      "pressUrl": "https://investor.costco.com/news/default.aspx",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "cracker-barrel",
+      "name": "Cracker Barrel",
+      "pressUrl": "https://investor.crackerbarrel.com/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "crumbl",
+      "name": "Crumbl",
+      "pressUrl": "https://crumblcookies.com/press",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "dairy-queen",
+      "name": "Dairy Queen",
+      "pressUrl": "https://www.dairyqueen.com/en-us/news/",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "daves-hot-chicken",
+      "name": "Dave's Hot Chicken",
+      "pressUrl": "https://daveshotchicken.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "del-taco",
+      "name": "Del Taco",
+      "pressUrl": "https://www.deltaco.com/news.html",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "digiorno",
+      "name": "DiGiorno",
+      "pressUrl": "https://www.nestleusa.com/media/pressreleases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "dominos",
+      "name": "Domino's",
+      "pressUrl": "https://ir.dominos.com/events-and-presentations/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "doritos",
+      "name": "Doritos",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "dr-pepper",
+      "name": "Dr Pepper",
+      "pressUrl": "https://www.keurigdrpepper.com/media-center/",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "duck-donuts",
+      "name": "Duck Donuts",
+      "pressUrl": "https://www.duckdonuts.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "dunkin",
+      "name": "Dunkin'",
+      "pressUrl": "https://news.dunkindonuts.com/news",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "dutch-bros",
+      "name": "Dutch Bros Coffee",
+      "pressUrl": "https://www.dutchbros.com/news-events/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "einstein-bros",
+      "name": "Einstein Bros. Bagels",
+      "pressUrl": "https://www.einsteinbros.com/wp-content/uploads/2025/01/press.svg",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "firehouse-subs",
+      "name": "Firehouse Subs",
+      "pressUrl": "https://www.firehousesubs.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "first-watch",
+      "name": "First Watch",
+      "pressUrl": "https://firstwatch.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "five-guys",
+      "name": "Five Guys",
+      "pressUrl": "https://www.fiveguys.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "franks-redhot",
+      "name": "Frank's RedHot",
+      "pressUrl": "https://www.mccormickcorporation.com/news-center",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "freddys",
+      "name": "Freddy's",
+      "pressUrl": "https://www.freddys.com/news-and-stories",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "fritos",
+      "name": "Fritos",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "froot-loops",
+      "name": "Froot Loops",
+      "pressUrl": "https://newsroom.wkkellogg.com/News-Releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "frosted-flakes",
+      "name": "Frosted Flakes",
+      "pressUrl": "https://newsroom.wkkellogg.com/News-Releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "gideons-bakehouse",
+      "name": "Gideon's Bakehouse",
+      "pressUrl": "https://gideonsbakehouse.com/newsletter/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "goldfish",
+      "name": "Goldfish",
+      "pressUrl": "https://www.thecampbellscompany.com/newsroom/press-releases/",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "habit-burger",
+      "name": "Habit Burger & Grill",
+      "pressUrl": "https://www.habitburger.com/press/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "halo-top",
+      "name": "Halo Top",
+      "pressUrl": "https://halotop.com/about-us/press",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "heinz",
+      "name": "Heinz",
+      "pressUrl": "https://news.kraftheinzcompany.com/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "hersheys",
+      "name": "Hershey's",
+      "pressUrl": "https://www.thehersheycompany.com/en_us/home/newsroom/press-releases.html",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "hi-chew",
+      "name": "Hi-Chew",
+      "pressUrl": "https://www.hi-chew.com/blogs/news",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "hidden-valley",
+      "name": "Hidden Valley",
+      "pressUrl": "https://www.thecloroxcompany.com/newsroom/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "hostess",
+      "name": "Hostess",
+      "pressUrl": "https://www.jmsmucker.com/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "hot-pockets",
+      "name": "Hot Pockets",
+      "pressUrl": "https://www.nestleusa.com/media/pressreleases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "in-n-out",
+      "name": "In-N-Out Burger",
+      "pressUrl": "https://www.in-n-out.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "insomnia-cookies",
+      "name": "Insomnia Cookies",
+      "pressUrl": "https://insomniacookies.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "jack-in-the-box",
+      "name": "Jack in the Box",
+      "pressUrl": "https://investors.jackinthebox.com/news-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "jamba",
+      "name": "Jamba",
+      "pressUrl": "https://www.jamba.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "jenis-ice-cream",
+      "name": "Jeni's Splendid Ice Creams",
+      "pressUrl": "https://jenis.com/pages/press",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "jets-pizza",
+      "name": "Jet's Pizza",
+      "pressUrl": "https://www.jetspizza.com/pressroom/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "jif",
+      "name": "Jif",
+      "pressUrl": "https://www.jmsmucker.com/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "jimmy-johns",
+      "name": "Jimmy John's",
+      "pressUrl": "https://www.jimmyjohns.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "jolly-rancher",
+      "name": "Jolly Rancher",
+      "pressUrl": "https://www.thehersheycompany.com/en_us/home/newsroom/press-releases.html",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "keebler",
+      "name": "Keebler",
+      "pressUrl": "https://www.ferrero.com/us/en/news-stories",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "kettle-brand",
+      "name": "Kettle Brand",
+      "pressUrl": "https://www.thecampbellscompany.com/newsroom/press-releases/",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "kfc",
+      "name": "KFC",
+      "pressUrl": "https://global.kfc.com/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "kit-kat",
+      "name": "Kit Kat",
+      "pressUrl": "https://www.thehersheycompany.com/en_us/home/newsroom/press-releases.html",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "kraft-mac-and-cheese",
+      "name": "Kraft Mac & Cheese",
+      "pressUrl": "https://news.kraftheinzcompany.com/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "krispy-kreme",
+      "name": "Krispy Kreme",
+      "pressUrl": "https://investors.krispykreme.com/news/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "krystal",
+      "name": "Krystal",
+      "pressUrl": "https://www.krystal.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "lays",
+      "name": "Lay's",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "life-savers",
+      "name": "Life Savers",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "little-caesars",
+      "name": "Little Caesars",
+      "pressUrl": "https://littlecaesars.com/en-us/press-room/",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "long-john-silvers",
+      "name": "Long John Silver's",
+      "pressUrl": "https://www.ljsilvers.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "longhorn-steakhouse",
+      "name": "LongHorn Steakhouse",
+      "pressUrl": "https://investor.darden.com/news",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "lucky-charms",
+      "name": "Lucky Charms",
+      "pressUrl": "https://www.generalmills.com/news-and-stories/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "lunchables",
+      "name": "Lunchables",
+      "pressUrl": "https://news.kraftheinzcompany.com/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "mms",
+      "name": "M&M's",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "marcos-pizza",
+      "name": "Marco's Pizza",
+      "pressUrl": "https://www.marcos.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "mcdonalds",
+      "name": "McDonald's",
+      "pressUrl": "https://corporate.mcdonalds.com/corpmcd/our-stories.html",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "milano",
+      "name": "Milano",
+      "pressUrl": "https://www.thecampbellscompany.com/newsroom/press-releases/",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "milk-bar",
+      "name": "Milk Bar",
+      "pressUrl": "https://milkbarstore.com/pages/press",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "milky-way",
+      "name": "Milky Way",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "mod-pizza",
+      "name": "MOD Pizza",
+      "pressUrl": "https://modpizza.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "mountain-dew",
+      "name": "Mountain Dew",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "noodles-and-company",
+      "name": "Noodles & Company",
+      "pressUrl": "https://www.noodles.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "nutella",
+      "name": "Nutella",
+      "pressUrl": "https://www.ferrero.com/us/en/news-stories",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "oatly",
+      "name": "Oatly",
+      "pressUrl": "https://investors.oatly.com/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "olive-garden",
+      "name": "Olive Garden",
+      "pressUrl": "https://investor.darden.com/news",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "oreo",
+      "name": "Oreo",
+      "pressUrl": "https://www.mondelezinternational.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "outback-steakhouse",
+      "name": "Outback Steakhouse",
+      "pressUrl": "https://www.bloominbrands.com/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "panda-express",
+      "name": "Panda Express",
+      "pressUrl": "https://www.pandaexpress.com/newsroom",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "panera-bread",
+      "name": "Panera Bread",
+      "pressUrl": "https://www.panerabread.com/en-us/company/press-room.html",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "papa-johns",
+      "name": "Papa Johns",
+      "pressUrl": "https://ir.papajohns.com/news-events/news-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "pepsi",
+      "name": "Pepsi",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "pillsbury",
+      "name": "Pillsbury",
+      "pressUrl": "https://www.generalmills.com/news-and-stories/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "pizza-hut",
+      "name": "Pizza Hut",
+      "pressUrl": "https://www.pizzahut.com/blog",
+      "verified": false,
+      "status": 0,
+      "source": "curated"
+    },
+    {
+      "slug": "planters",
+      "name": "Planters",
+      "pressUrl": "https://www.hormelfoods.com/newsroom/news/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "pop-tarts",
+      "name": "Pop-Tarts",
+      "pressUrl": "https://newsroom.kellanova.com/news-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "popeyes",
+      "name": "Popeyes",
+      "pressUrl": "https://news.popeyes.com/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "portillos",
+      "name": "Portillo's",
+      "pressUrl": "https://www.portillos.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "pringles",
+      "name": "Pringles",
+      "pressUrl": "https://newsroom.kellanova.com/news-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "progresso",
+      "name": "Progresso",
+      "pressUrl": "https://www.generalmills.com/news-and-stories/press-releases",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "quaker",
+      "name": "Quaker",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "quiktrip",
+      "name": "QuikTrip",
+      "pressUrl": "https://www.quiktrip.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "red-lobster",
+      "name": "Red Lobster",
+      "pressUrl": "https://www.redlobster.com/news-press/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "reeses",
+      "name": "Reese's",
+      "pressUrl": "https://www.thehersheycompany.com/en_us/home/newsroom/press-releases.html",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "rice-krispies-treats",
+      "name": "Rice Krispies Treats",
+      "pressUrl": "https://newsroom.kellanova.com/news-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "ritz",
+      "name": "Ritz",
+      "pressUrl": "https://www.mondelezinternational.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "ruffles",
+      "name": "Ruffles",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "salt-and-straw",
+      "name": "Salt & Straw",
+      "pressUrl": "https://saltandstraw.com/pages/press",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "sams-club",
+      "name": "Sam's Club",
+      "pressUrl": "https://corporate.walmart.com/news/sams-club",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "scooters-coffee",
+      "name": "Scooter's Coffee",
+      "pressUrl": "https://www.scooterscoffee.com/blog",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "shake-shack",
+      "name": "Shake Shack",
+      "pressUrl": "https://investor.shakeshack.com/news/default.aspx",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "sheetz",
+      "name": "Sheetz",
+      "pressUrl": "https://www.sheetz.com/newsroom",
+      "verified": false,
+      "status": 0,
+      "source": "curated"
+    },
+    {
+      "slug": "skittles",
+      "name": "Skittles",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "slim-chickens",
+      "name": "Slim Chickens",
+      "pressUrl": "https://www.slimchickens.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "slim-jim",
+      "name": "Slim Jim",
+      "pressUrl": "https://www.conagrabrands.com/news-room",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "smartfood",
+      "name": "Smartfood",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "smashburger",
+      "name": "Smashburger",
+      "pressUrl": "https://smashburger.com/news",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "smoothie-king",
+      "name": "Smoothie King",
+      "pressUrl": "https://www.smoothieking.com/press/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "snickers",
+      "name": "Snickers",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "snyders-of-hanover",
+      "name": "Snyder's of Hanover",
+      "pressUrl": "https://www.thecampbellscompany.com/newsroom/press-releases/",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "sonic",
+      "name": "Sonic Drive-In",
+      "pressUrl": "https://www.sonicdrivein.com/newsroom/",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "sour-patch-kids",
+      "name": "Sour Patch Kids",
+      "pressUrl": "https://www.mondelezinternational.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "starbucks",
+      "name": "Starbucks",
+      "pressUrl": "https://about.starbucks.com/press/",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "starburst",
+      "name": "Starburst",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "subway",
+      "name": "Subway",
+      "pressUrl": "https://newsroom.subway.com/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "swedish-fish",
+      "name": "Swedish Fish",
+      "pressUrl": "https://www.mondelezinternational.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "sweetgreen",
+      "name": "Sweetgreen",
+      "pressUrl": "https://investor.sweetgreen.com/news/default.aspx",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "swig",
+      "name": "Swig",
+      "pressUrl": "https://swig.com/press",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "taco-bell",
+      "name": "Taco Bell",
+      "pressUrl": "https://www.tacobell.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "taco-johns",
+      "name": "Taco John's",
+      "pressUrl": "https://tacojohns.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "target",
+      "name": "Target (Favorite Day)",
+      "pressUrl": "https://corporate.target.com/press",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "tastykake",
+      "name": "Tastykake",
+      "pressUrl": "https://www.tastykake.com/press",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "tgi-fridays",
+      "name": "TGI Fridays",
+      "pressUrl": "https://tgifridays.com/newsroom/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "cheesecake-factory",
+      "name": "The Cheesecake Factory",
+      "pressUrl": "https://investors.thecheesecakefactory.com/news-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "tillamook",
+      "name": "Tillamook",
+      "pressUrl": "https://www.tillamook.com/newsroom",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "tim-hortons",
+      "name": "Tim Hortons",
+      "pressUrl": "https://news.timhortons.ca/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "tostitos",
+      "name": "Tostitos",
+      "pressUrl": "https://www.pepsico.com/our-stories/press-release",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "trader-joes",
+      "name": "Trader Joe's",
+      "pressUrl": "https://www.traderjoes.com/home/announcements",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "twix",
+      "name": "Twix",
+      "pressUrl": "https://www.mars.com/news-and-stories/press-releases",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "twizzlers",
+      "name": "Twizzlers",
+      "pressUrl": "https://www.thehersheycompany.com/en_us/home/newsroom/press-releases.html",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "uncrustables",
+      "name": "Uncrustables",
+      "pressUrl": "https://www.jmsmucker.com/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "utz",
+      "name": "Utz",
+      "pressUrl": "https://investors.utzsnacks.com/news/default.aspx",
+      "verified": false,
+      "status": 403,
+      "source": "curated"
+    },
+    {
+      "slug": "wawa",
+      "name": "Wawa",
+      "pressUrl": "https://www.wawa.com/about/newsroom",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    },
+    {
+      "slug": "wendys",
+      "name": "Wendy's",
+      "pressUrl": "https://www.wendys.com/blog",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "wetzels-pretzels",
+      "name": "Wetzel's Pretzels",
+      "pressUrl": "https://www.wetzels.com/pressroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "whataburger",
+      "name": "Whataburger",
+      "pressUrl": "https://whataburger.com/newsroom",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "wheat-thins",
+      "name": "Wheat Thins",
+      "pressUrl": "https://www.mondelezinternational.com/news/",
+      "verified": true,
+      "status": 200,
+      "source": "curated"
+    },
+    {
+      "slug": "white-castle",
+      "name": "White Castle",
+      "pressUrl": "https://newsroom.whitecastle.com/",
+      "verified": true,
+      "status": 200,
+      "source": "discovered"
+    },
+    {
+      "slug": "wingstop",
+      "name": "Wingstop",
+      "pressUrl": "https://ir.wingstop.com/news-releases",
+      "verified": false,
+      "status": 404,
+      "source": "curated"
+    }
+  ]
+}

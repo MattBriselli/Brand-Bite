@@ -268,7 +268,7 @@ export function HomeFeed({
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
     let changed = false;
-    for (const param of ["type", "mode", "brand", "crossover", "following"]) {
+    for (const param of ["type", "mode", "brand", "crossover", "following", "q"]) {
       if (url.searchParams.has(param)) {
         url.searchParams.delete(param);
         changed = true;
@@ -2840,7 +2840,8 @@ export function HomeFeed({
                 <input
                   ref={searchInputRef}
                   id="feed-search"
-                  type="search"
+                  type="text"
+                  inputMode="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search menu drops, chains, snacks..."
@@ -2849,9 +2850,13 @@ export function HomeFeed({
                 {searchQuery ? (
                   <button
                     type="button"
-                    onClick={() => setSearchQuery("")}
+                    onClick={() => {
+                      clearFilterQueryParams();
+                      setSearchQuery("");
+                      searchInputRef.current?.focus();
+                    }}
                     aria-label="Clear search query"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 z-10 p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
