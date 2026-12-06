@@ -247,4 +247,5 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "swedish-fish": "swedishfish.com",
   "trolli": "trolli.com",
   "twizzlers": "hersheyland.com",
+  "tastykake": "tastykake.com",
 };

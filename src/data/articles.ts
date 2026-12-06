@@ -1913,6 +1913,16 @@ export const BRANDS: BrandInfo[] = [
     "signatureItem": "Strawberry Twists, Pull 'n' Peel, Nibs & Filled Twists",
     "description": "Iconic licorice-style twists famous for Strawberry, Cherry Pull 'n' Peel, Sweet & Sour Filled Twists, and seasonal mystery flavors.",
     "accentColor": "#dc2626"
+  },
+  {
+    "name": "Tastykake",
+    "slug": "tastykake",
+    "letter": "T",
+    "segment": "Packaged Snacks",
+    "headquarters": "Philadelphia, PA",
+    "signatureItem": "Butterscotch Krimpets, Kandy Kakes, Glazed Pies & Mini Donuts",
+    "description": "Beloved Philly-born bakery brand famous for Butterscotch Krimpets, Peanut Butter Kandy Kakes, Junior Cakes, and seasonal holiday mini donuts.",
+    "accentColor": "#1d4ed8"
   }
 ];
 

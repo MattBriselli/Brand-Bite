@@ -572,6 +572,7 @@ const BRAND_MATCHERS = [
   { name: "Swedish Fish", slug: "swedish-fish", patterns: [/\bswedish\s+fish\b/i] },
   { name: "Trolli", slug: "trolli", patterns: [/\btrolli\b/i] },
   { name: "Twizzlers", slug: "twizzlers", patterns: [/\btwizzlers?\b/i] },
+  { name: "Tastykake", slug: "tastykake", patterns: [/\btastykakes?\b/i, /\bkrimpets?\b/i, /\bkandy\s+kakes?\b/i] },
   { name: "Haribo", slug: "haribo", patterns: [/\bharibo\b/i, /\bgoldbears\b/i] },
   { name: "Milano", slug: "milano", patterns: [/\bmilano\s+cookies?\b/i, /\bpepperidge farm milano\b/i] },
   {
