@@ -601,6 +601,9 @@ const BRAND_MATCHERS = [
   { name: "SunnyD", slug: "sunny-d", patterns: [/\bsunny\s*d\b/i] },
   { name: "Lunchables", slug: "lunchables", patterns: [/\blunchables\b/i] },
   { name: "Spindrift", slug: "spindrift", patterns: [/\bspindrift\b/i] },
+  { name: "Campbell's", slug: "campbells", patterns: [/\bcampbell['’]?s\s+(?:soup|chunky|condensed|flavor|collab|limited|drops?|launches?|canned)\b/i] },
+  { name: "Progresso", slug: "progresso", patterns: [/\bprogresso\b/i] },
+  { name: "Snyder's of Hanover", slug: "snyders-of-hanover", patterns: [/\bsnyder['’]?s\s+of\s+hanover\b/i, /\bsnyder['’]?s\s+pretzels?\b/i] },
   { name: "Haribo", slug: "haribo", patterns: [/\bharibo\b/i, /\bgoldbears\b/i] },
   { name: "Milano", slug: "milano", patterns: [/\bmilano\s+cookies?\b/i, /\bpepperidge farm milano\b/i] },
   {

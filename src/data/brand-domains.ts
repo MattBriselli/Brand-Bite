@@ -276,4 +276,7 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "sunny-d": "sunnyd.com",
   "lunchables": "lunchables.com",
   "spindrift": "drinkspindrift.com",
+  "campbells": "campbells.com",
+  "progresso": "progresso.com",
+  "snyders-of-hanover": "snydersofhanover.com",
 };

@@ -2208,6 +2208,36 @@ export const BRANDS: BrandInfo[] = [
     "signatureItem": "Real Squeezed Fruit Sparkling Water & Spindrift Soda",
     "description": "Cult-favorite sparkling water made with real squeezed fruit, dropping seasonal cans like Nojito, Blood Orange Tangerine, and Spindrift Soda.",
     "accentColor": "#0284c7"
+  },
+  {
+    "name": "Campbell's",
+    "slug": "campbells",
+    "letter": "C",
+    "segment": "Packaged Snacks",
+    "headquarters": "Camden, NJ",
+    "signatureItem": "Chunky Soups, Grilled Cheese & Tomato Collabs & Seasonal Cans",
+    "description": "Iconic red-and-white soup maker dropping bold Chunky collabs, Ghost Pepper Chicken Noodle, and limited-edition nostalgic flavors.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Progresso",
+    "slug": "progresso",
+    "letter": "P",
+    "segment": "Packaged Snacks",
+    "headquarters": "Minneapolis, MN",
+    "signatureItem": "Rich & Hearty Soups, Soup Drops & Pitmaster Flavors",
+    "description": "Pantry soup staple making headlines with viral Chicken Noodle Soup Drops hard candies, Pitmaster BBQ soups, and seasonal bowls.",
+    "accentColor": "#1d4ed8"
+  },
+  {
+    "name": "Snyder's of Hanover",
+    "slug": "snyders-of-hanover",
+    "letter": "S",
+    "segment": "Packaged Snacks",
+    "headquarters": "Hanover, PA",
+    "signatureItem": "Honey Mustard & Onion Pretzel Pieces, Twisted Sticks & Pounds",
+    "description": "America's pretzel bakery leader famous for ultra-seasoned Honey Mustard & Onion Pieces, Hot Buffalo Wing, and seasonal flavors.",
+    "accentColor": "#b91c1c"
   }
 ];
 
