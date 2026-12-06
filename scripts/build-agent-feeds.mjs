@@ -744,7 +744,7 @@ ${rssItemsXml}
   // 3b. Build public/reddit.xml — A-grade-only RSS feed for r/BrandBite (IFTTT / Zapier / Reddit readers)
   const isAGradeForReddit = (a) => {
     // Always include Matty B's first-hand reviews & originals (Supermarket Roundups, etc.)
-    if (a.tier === "matty-b-review" || a.tier === "matty-b-original") {
+    if (a.tier === "Matty B Review" || a.tier === "Matty B Original") {
       return true;
     }
     // Require a real product photo and substantial body
@@ -783,7 +783,7 @@ ${rssItemsXml}
     .map((a) => {
       const pubDate = new Date(`${a.publishedAt}T12:00:00Z`).toUTCString();
       const redditTitle =
-        a.tier === "matty-b-review" && a.review?.rating
+        a.tier === "Matty B Review" && a.review?.rating
           ? `[Review ${a.review.rating.toFixed(1)}/10] ${a.title}`
           : a.title;
       const codeNote =
