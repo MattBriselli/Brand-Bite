@@ -272,4 +272,8 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "waffle-house": "wafflehouse.com",
   "churchs-texas-chicken": "churchs.com",
   "wetzels-pretzels": "wetzels.com",
+  "jelly-belly": "jellybelly.com",
+  "sunny-d": "sunnyd.com",
+  "lunchables": "lunchables.com",
+  "spindrift": "drinkspindrift.com",
 };

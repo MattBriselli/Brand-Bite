@@ -597,6 +597,10 @@ const BRAND_MATCHERS = [
   { name: "Waffle House", slug: "waffle-house", patterns: [/\bwaffle\s+house\b/i] },
   { name: "Church's Texas Chicken", slug: "churchs-texas-chicken", patterns: [/\bchurch['’]?s\s+(?:texas\s+)?chicken\b/i] },
   { name: "Wetzel's Pretzels", slug: "wetzels-pretzels", patterns: [/\bwetzel['’]?s\s+pretzels\b/i, /\bwetzel\s+bitz\b/i] },
+  { name: "Jelly Belly", slug: "jelly-belly", patterns: [/\bjelly\s+belly\b/i, /\bbeanboozled\b/i] },
+  { name: "SunnyD", slug: "sunny-d", patterns: [/\bsunny\s*d\b/i] },
+  { name: "Lunchables", slug: "lunchables", patterns: [/\blunchables\b/i] },
+  { name: "Spindrift", slug: "spindrift", patterns: [/\bspindrift\b/i] },
   { name: "Haribo", slug: "haribo", patterns: [/\bharibo\b/i, /\bgoldbears\b/i] },
   { name: "Milano", slug: "milano", patterns: [/\bmilano\s+cookies?\b/i, /\bpepperidge farm milano\b/i] },
   {

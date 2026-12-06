@@ -2168,6 +2168,46 @@ export const BRANDS: BrandInfo[] = [
     "signatureItem": "Wetzel Bitz, Sinful Cinnamon & Pizza Bitz",
     "description": "Mall and boardwalk soft-pretzel favorite dropping limited-time sweet and savory Bitz, frozen lemonades, and boba drinks.",
     "accentColor": "#1d4ed8"
+  },
+  {
+    "name": "Jelly Belly",
+    "slug": "jelly-belly",
+    "letter": "J",
+    "segment": "Packaged Snacks",
+    "headquarters": "Fairfield, CA",
+    "signatureItem": "50 Official Flavors, BeanBoozled & Pop-Culture Collabs",
+    "description": "Gourmet jelly bean pioneer behind Buttered Popcorn, Very Cherry, BeanBoozled mystery challenges, and playful licensed flavor drops.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "SunnyD",
+    "slug": "sunny-d",
+    "letter": "S",
+    "segment": "Packaged Snacks",
+    "headquarters": "Cincinnati, OH",
+    "signatureItem": "Tangy Original Orange, Vodka Seltzer & Seasonal Punches",
+    "description": "Nostalgic citrus punch icon branching into bold seasonal punches, sparkling collabs, and grocery aisle refreshments.",
+    "accentColor": "#f97316"
+  },
+  {
+    "name": "Lunchables",
+    "slug": "lunchables",
+    "letter": "L",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Cracker Stackers, Pizza Kits, Nachos & Uploaded Trays",
+    "description": "Lunchbox staple rolling out new snackable trays, grilled-cheese and pizza twists, and fun limited-edition collabs.",
+    "accentColor": "#eab308"
+  },
+  {
+    "name": "Spindrift",
+    "slug": "spindrift",
+    "letter": "S",
+    "segment": "Packaged Snacks",
+    "headquarters": "Newton, MA",
+    "signatureItem": "Real Squeezed Fruit Sparkling Water & Spindrift Soda",
+    "description": "Cult-favorite sparkling water made with real squeezed fruit, dropping seasonal cans like Nojito, Blood Orange Tangerine, and Spindrift Soda.",
+    "accentColor": "#0284c7"
   }
 ];
 
