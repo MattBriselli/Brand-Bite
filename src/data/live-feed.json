@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-06T14:34:24.214Z",
-  "totalItems": 1296,
+  "lastSyncedAt": "2026-12-06T15:17:50.235Z",
+  "totalItems": 1299,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 6
+      "count": 5
     },
     {
       "id": "nosh",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 12
     },
     {
       "id": "coffee-sweets-wire",
@@ -170,7 +170,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish+crackers%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 12
+      "count": 11
     },
     {
       "id": "fastfoodpost",
@@ -242,7 +242,7 @@
       "url": "https://www.thetakeout.com/feed/",
       "homepage": "https://www.thetakeout.com",
       "status": "ok",
-      "count": 10
+      "count": 9
     },
     {
       "id": "dailymeal",
@@ -350,6 +350,46 @@
     }
   ],
   "items": [
+    {
+      "id": "tastingtable-f817d672aac3",
+      "title": "If You Have Chicken Breasts, Broth, And Cheddar Bay Biscuit Mix, You Have The Start Of A Crave-Worthy Southern Comfort Meal",
+      "url": "https://www.tastingtable.com/2332049/red-lobster-biscuit-mix-chicken-and-dumplings/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-06T15:00:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Red Lobster",
+      "brandSlug": "red-lobster",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Adding cheesy biscuits makes most meals cozier, and this easy idea for a super comforting and warming chicken meal is one you'll keep coming back to.",
+      "image": "https://www.tastingtable.com/img/gallery/if-you-have-chicken-breasts-broth-and-cheddar-bay-biscuit-mix-you-have-the-start-of-a-crave-worthy-southern-comfort-meal/l-intro-1796134270.jpg",
+      "tags": [
+        "Cooking Tips"
+      ]
+    },
+    {
+      "id": "mashed-eeac9643922c",
+      "title": "11 Popular Trader Joe's Bakery Items, Ranked Worst To Best",
+      "url": "https://www.mashed.com/2334954/best-trader-joes-bakery-items-ranked/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-06T14:23:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Review",
+      "category": "Cookies & Sweets",
+      "excerpt": "What Trader Joe's grocery run is complete without a little treat thrown into the cart? We ranked some bakery section goodies on flavor, texture, and price.",
+      "image": "https://www.mashed.com/img/gallery/11-popular-trader-joes-bakery-items-ranked-worst-to-best/l-intro-1796315290.jpg",
+      "tags": [
+        "Christmas",
+        "Trader Joe's",
+        "Reviews"
+      ]
+    },
     {
       "id": "chowhound-1c89df663b50",
       "title": "Forget Canned And Rotisserie Chicken — Amp Up Chicken Salad With This Spicy Trader Joe's Find",
@@ -1171,9 +1211,9 @@
       ]
     },
     {
-      "id": "trader-joes-new-drops-70a87b42f493",
-      "title": "Trader Joe's new $4.49 ravioli asks shoppers to boil dessert, drawing mixed reviews - Fox News",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU25EajBNdUlnUG1JeDVhREZKZDFvU1dhb3VNcElCYXpjSjJYUnpYc0V4bDFQSWhsYVBvc0VqMGdKX1pQUHkxQUh4c0xpanRoWUNPUGVSZUJzc3ZxRm54b1Z4WnA1ZHpyZUZQNVNFTnJJcXpwbUVac3pLSndJWWNFM19rQkpDZmF2ZkxJV2lLQXFEUXBHVmJJRks5STItajhVZFpEZlhwQS03T2JCdTFfQ01B0gGyAUFVX3lxTE5TbkRqME11SWdQbUl4NWFERkpkMW9TV2FvdU1wSUJhemNKMlhSelhzRXhsMVBJaGxhUG9zRWowZ0pfWlBQeTFBSHhzTGlqdGhZQ09QZVJlQnNzdnFGbnhvVnhacDVkenJlRlA1U0VOcklxenBtRVpzektKd0lZY0UzX2tCSkNmYXZmTElXaUtBcURRcEdWYklGSzlJMi1qOFVkWkRmWHBBLTdPYkJ1MV9DTUE?oc=5",
+      "id": "trader-joes-new-drops-38ecfdced681",
+      "title": "Trader Joe's new $4.49 ravioli asks shoppers to boil dessert, drawing mixed reviews - AOL.com",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5wMTZHZUswN2RWanRPRDktSkQ3anMwalpsaHhXVTdMdkZlNGw2RFdwRFJNM3VmcmxsQURnMzY2ZFdJLXZFOFNNLUFKbndHaWthWW1wQkpxQjFJeEdtWEZENEpZLXNLYUxXWnZmRnNCNFZBSkpLQVRr?oc=5",
       "sourceId": "trader-joes-new-drops",
       "sourceName": "Trader Joe's New Product Drops",
       "sourceBadgeColor": "#047857",
@@ -1183,7 +1223,7 @@
       "brandSlug": "trader-joes",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Fox News • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by AOL.com • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -17782,23 +17822,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-5d8519625511",
-      "title": "Domino's® Fires Up Flavor with the Launch of New Sweet Heat Smokehouse Pizza - Domino's",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQakk5akF6RjhoSG1yVy1UdGJSWXpoQUxRT3JwR1o5bU1PQ0kzZFItLUxkNmszOEI2WFZ1aDR2dnJaVG81QlA5VDZ5Tnp4MHdhYVNFSC1DbDBRQWFCMUZQTnV6ZE1GV3VhT29fRW1FM0M1b2k2VlB3dzlLQlA1SjZmRFdxeWR4S3RYcTFJWkgxZGEzek1oaUdneHBTZVp4MFlYcm85Z0NsaTN5WHh1eTA3eUlPd1RhN0ttRnc?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "publishedFormatted": "Nov 16, 2026",
-      "brand": "Domino's",
-      "brandSlug": "dominos",
-      "type": "News",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Domino's • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-a997d26527cd",
       "title": "This Sam's Club Bakery Find Deserves More Attention Than It Gets - Mashed",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQVlDa253azN2NnAtVWwzZHNkTUZMMFJHWENZWTc4aThxY1VsRGxhbi1ySk1kWUdJS2p1N2V1SElVMF9NNzktS2NhODlVRHgtOEtUd2QxOGhpQXl3VHFLaHdpRGNXR3dlcnE0ZGZqLVQ1RzdWdVgwV3lnSjctSHluMDQxQmJUc3U5b1FGUTh3?oc=5",
@@ -17812,6 +17835,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-5d8519625511",
+      "title": "Domino's® Fires Up Flavor with the Launch of New Sweet Heat Smokehouse Pizza - Domino's",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQakk5akF6RjhoSG1yVy1UdGJSWXpoQUxRT3JwR1o5bU1PQ0kzZFItLUxkNmszOEI2WFZ1aDR2dnJaVG81QlA5VDZ5Tnp4MHdhYVNFSC1DbDBRQWFCMUZQTnV6ZE1GV3VhT29fRW1FM0M1b2k2VlB3dzlLQlA1SjZmRFdxeWR4S3RYcTFJWkgxZGEzek1oaUdneHBTZVp4MFlYcm85Z0NsaTN5WHh1eTA3eUlPd1RhN0ttRnc?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "publishedFormatted": "Nov 16, 2026",
+      "brand": "Domino's",
+      "brandSlug": "dominos",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Domino's • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -18986,6 +19026,23 @@
       "tags": []
     },
     {
+      "id": "coffee-sweets-wire-b0a2c605a1b2",
+      "title": "Review: Dunkin's Avengers Menu Includes 6 Super Drinks And 1 Villainously Bad Donut - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDTXZOOXBtUmZpWG9WbE8wWDdUV3ZaQUpETWt5VXVtSUtjVDF6a2pBcGxqOTZzVmgxQk9zdDMyMk1OYlA4QzJMRndGejJoaDVDYkp6OURobTgwanJxZDhnYVdSX3g4WUEzYU5QMlUwM2YtZnM?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-11-04T08:00:00.000Z",
+      "publishedFormatted": "Nov 4, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Review",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Tasting Table • Filed under Dunkin' (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "businesswire-food-drops-eb23462bd3a1",
       "title": "Bubbies Ice Cream Brings Back Fan-Favorite Peppermint Bark Drizzled Mochi Ice Cream for the Holiday Season - Business Wire",
       "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOOGEyWW1aTlE5eV9JTUVXbFF3ajc4X0REZF9FS0xweEtlZm9QbnFiNFhNdk9DZWJaZnIwX2ZqdEVZUUh6VnhZU0dnNWJIYVNUcFZWbE5jUHdkbk5UVkpNZTNUYjhMNm52bVk5cHp3NEdPdDNWazdrN1hzNXVscnZDa0haQWxnQWRvUVNlTUVFYnlKVXdoQ0FmZ1pIZXRITzFfb0N2VjlsUERnNGZUYXFRM0JrSTVIUlRVLUxFS29veUt4eU1qUUc3U2p2eUlhdjZKd3N6bmZld2VVZXhfSklLSWptUU5KdlBNNnVHLUtwM2U5dG5YYkE?oc=5",
@@ -19016,23 +19073,6 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "coffee-sweets-wire-b0a2c605a1b2",
-      "title": "Review: Dunkin's Avengers Menu Includes 6 Super Drinks And 1 Villainously Bad Donut - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDTXZOOXBtUmZpWG9WbE8wWDdUV3ZaQUpETWt5VXVtSUtjVDF6a2pBcGxqOTZzVmgxQk9zdDMyMk1OYlA4QzJMRndGejJoaDVDYkp6OURobTgwanJxZDhnYVdSX3g4WUEzYU5QMlUwM2YtZnM?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-11-04T08:00:00.000Z",
-      "publishedFormatted": "Nov 4, 2026",
-      "brand": "Dunkin'",
-      "brandSlug": "dunkin",
-      "type": "Review",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Tasting Table • Filed under Dunkin' (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -19196,23 +19236,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-0d97713e760e",
-      "title": "11 Jersey Mike's Menu Items That Need More Love - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1ETHV5cDFVTFZQZWpZeGtxbTNxWXMtcDd1RjBBQmJHLTJuQVRyZlJNYmR3TUJWcm14WkJkbTNPSXI1RzlURm5Pbzh3ZnU2UGpIVkR2eTlQN0JVb1NTOUZFNkdnZ0JxbkxLdkRreFhpdk8xYzZLQ1R3akZlNzg?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-02T08:00:00.000Z",
-      "publishedFormatted": "Nov 2, 2026",
-      "brand": "Jersey Mike's",
-      "brandSlug": "jersey-mikes",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Tasting Table • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-20aba56ff17f",
       "title": "This New $1.99 Trader Joe’s Treat Solves a Problem Every Cookie Lover Knows Too Well - Real Simple",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZUFiTkxBek5neVJ3WWhVZkVKZGdMVl9MTXJfaDNTQjdicWFhNXh3c0Q2RklqTlp4dFpXOGZiN1FocTBQTGZLMUYtUkhIbDRsZGlqOGRLdkZOMllhZ1BBNDFFRXhaTkp1cENSaDdLR0lKbTBCcVlMQzg2MFd3MUxIcg?oc=5",
@@ -19226,6 +19249,23 @@
       "type": "Deal",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-0d97713e760e",
+      "title": "11 Jersey Mike's Menu Items That Need More Love - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1ETHV5cDFVTFZQZWpZeGtxbTNxWXMtcDd1RjBBQmJHLTJuQVRyZlJNYmR3TUJWcm14WkJkbTNPSXI1RzlURm5Pbzh3ZnU2UGpIVkR2eTlQN0JVb1NTOUZFNkdnZ0JxbkxLdkRreFhpdk8xYzZLQ1R3akZlNzg?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-02T08:00:00.000Z",
+      "publishedFormatted": "Nov 2, 2026",
+      "brand": "Jersey Mike's",
+      "brandSlug": "jersey-mikes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Tasting Table • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -22674,6 +22714,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Raising Cane’s • Filed under Raising Cane's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-3d6dd373fe6e",
+      "title": "What’s Domino’s Big Secret for Q3 2026? CEO Drops a Few Hints - PMQ Pizza",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOd1dfOHQ3MVJsT2Z4bVdPUFFITFRPUjg3N2dMbms3TUVIQUVaalpWVjZJZDBSSmpJSjZfalhUemlnWFRLbHM0d3dxM2tTVm1FYnExd0xfTWE0VmY0WGw2VHR0UFVoVjY1WDR2UG5ZaHlJZThpN1F1aEs0SURQOS0zZ21jeXZQWTdVdzUzRFhSTVdzMFhpTnEzSmtkMTJQbXVIX3c?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-07-29T07:00:00.000Z",
+      "publishedFormatted": "Jul 29, 2026",
+      "brand": "Domino's",
+      "brandSlug": "dominos",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by PMQ Pizza • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
