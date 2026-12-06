@@ -20,7 +20,7 @@ const ARTICLES_PATH = path.resolve(__dirname, "../src/data/articles.ts");
 const API_BASE = "https://api.eatbrandbite.com";
 
 const WELCOME_OR_TRANSACTIONAL_RE =
-  /\b(welcome|confirm your|verify your|email validation|verification code|one-time code|subscribed|subscription success|thank you for signing up|thanks for joining|thanks for subscribing|first order|first purchase|new subscriber|welcome gift|birthday reward|onboarding|password|reset your|order confirmation|receipt|say hello to|hi [a-z0-9' -]+ lover)\b/i;
+  /\b(welcome|confirm your|verify your|validate account|email validation|verification code|one-time code|login code|sign[- ]?in code|passcode|security code|auth(?:entication)? code|\d{4,8}\s+is your\b|privacy center|log into\b|subscribed|subscription success|subscription confirmed|thank you for signing up|thanks for joining|thanks for subscribing|thanks for creating|you['’]?re on the list|you['’]?re almost there|first order|first purchase|new subscriber|welcome gift|birthday reward|your .{0,30}coupon is ready|click to access your .{0,25}coupon|claim your .{0,25}coupon|onboarding|password|reset your|order confirmation|receipt|say hello to|hi [a-z0-9' -]+ lover)\b/i;
 
 const SINGLE_USE_CODE_CONTEXT_RE =
   /\b(one[- ]time|single[- ]use|unique\s+(?:promo\s+)?code|personal\s+code|exclusive\s+to\s+you|just\s+for\s+you|valid\s+for\s+one\s+use|sign[- ]?up\s+(?:code|offer|discount|bonus|reward)|welcome\s+(?:code|offer|discount|gift)|first\s+(?:order|purchase)|new\s+subscribers?\s+only|thanks?\s+for\s+(?:signing\s+up|subscribing|joining)|birthday\s+(?:code|reward|treat))\b/i;
