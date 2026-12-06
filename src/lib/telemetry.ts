@@ -1,14 +1,63 @@
 "use client";
 
+import { readGoogleSession } from "@/lib/google-auth";
+
 const API_BASE = (
   process.env.NEXT_PUBLIC_SIGHTINGS_API_URL || "https://api.eatbrandbite.com/sightings"
 ).replace(/\/sightings\/?$/, "");
+
+export const ANALYTICS_OPT_OUT_KEY = "ignore_analytics";
 
 export type AuthFunnelStep =
   | "interstitial_shown"
   | "auth_started"
   | "handle_shown"
   | "completed";
+
+/**
+ * Syncs `?ignore_analytics=1` / `?ignore_analytics=0` query param into localStorage
+ * and strips the parameter from the address bar so it is never accidentally shared.
+ */
+export function syncAnalyticsOptOutFromUrl(): "muted" | "enabled" | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const url = new URL(window.location.href);
+    const param = url.searchParams.get(ANALYTICS_OPT_OUT_KEY);
+    if (param !== "1" && param !== "0") return null;
+    if (param === "1") {
+      localStorage.setItem(ANALYTICS_OPT_OUT_KEY, "1");
+    } else {
+      localStorage.removeItem(ANALYTICS_OPT_OUT_KEY);
+    }
+    url.searchParams.delete(ANALYTICS_OPT_OUT_KEY);
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    return param === "1" ? "muted" : "enabled";
+  } catch {
+    return null;
+  }
+}
+
+export function isAnalyticsIgnored(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return localStorage.getItem(ANALYTICS_OPT_OUT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * True whenever this browser is explicitly marked as an owner device (`ignore_analytics=1`)
+ * or signed into BrandBite as an owner (`session.isAuthor === true`).
+ */
+export function isOwnerAnalyticsSession(): boolean {
+  if (isAnalyticsIgnored()) return true;
+  try {
+    return Boolean(readGoogleSession()?.isAuthor);
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Returns true in SSR or automated WebDriver browsers (Playwright, Puppeteer, Selenium, etc.)
@@ -27,7 +76,7 @@ export function sendTelemetryBeacon(
   payload: Record<string, unknown>,
   options?: { preferSendBeacon?: boolean }
 ): void {
-  if (isAutomatedBrowser()) return;
+  if (isAutomatedBrowser() || isOwnerAnalyticsSession()) return;
 
   const url = `${API_BASE}${endpointPath.startsWith("/") ? endpointPath : `/${endpointPath}`}`;
   const body = JSON.stringify(payload);

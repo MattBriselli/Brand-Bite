@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
-import { readGoogleSession } from "@/lib/google-auth";
-import { isAutomatedBrowser } from "@/lib/telemetry";
+import { AUTH_CHANGED_EVENT, readGoogleSession } from "@/lib/google-auth";
+import {
+  isAutomatedBrowser,
+  isOwnerAnalyticsSession,
+  syncAnalyticsOptOutFromUrl,
+} from "@/lib/telemetry";
+import { showCopyToast } from "@/components/CopyToastHost";
 
 const CF_BEACON_TOKEN =
   process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || "65135ae112da4219a160fd70c7e49f83";
@@ -41,11 +46,36 @@ function getPersistentVisitorId(): string {
 
 export function AnalyticsProvider() {
   const pathname = usePathname();
+  const [analyticsReady, setAnalyticsReady] = useState(false);
+  const [excludeThirdParty, setExcludeThirdParty] = useState(true);
+
+  useEffect(() => {
+    const toggled = syncAnalyticsOptOutFromUrl();
+    if (toggled === "muted") {
+      showCopyToast("Owner mode ON — excluded from public traffic (tracked under Owner toggle).");
+    } else if (toggled === "enabled") {
+      showCopyToast("Public analytics re-enabled on this device.");
+    }
+
+    const syncExclusion = () => {
+      setExcludeThirdParty(isAutomatedBrowser() || isOwnerAnalyticsSession());
+      setAnalyticsReady(true);
+    };
+    syncExclusion();
+    window.addEventListener(AUTH_CHANGED_EVENT, syncExclusion);
+    return () => window.removeEventListener(AUTH_CHANGED_EVENT, syncExclusion);
+  }, []);
 
   useEffect(() => {
     if (!pathname || isAutomatedBrowser()) return;
     if (pathname === "/drops-inbox" || pathname.startsWith("/drops-inbox/")) return;
-    const authState = readGoogleSession() ? "logged_in" : "logged_out";
+    syncAnalyticsOptOutFromUrl();
+    const session = readGoogleSession();
+    const authState = isOwnerAnalyticsSession()
+      ? "owner"
+      : session
+        ? "logged_in"
+        : "logged_out";
     const sessionId = getPersistentVisitorId();
     fetch(TELEMETRY_URL, {
       method: "POST",
@@ -55,9 +85,11 @@ export function AnalyticsProvider() {
     }).catch(() => {});
   }, [pathname]);
 
+  const loadThirdParty = analyticsReady && !excludeThirdParty;
+
   return (
     <>
-      {GA_MEASUREMENT_ID && (
+      {loadThirdParty && GA_MEASUREMENT_ID && (
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
@@ -75,7 +107,7 @@ export function AnalyticsProvider() {
         </>
       )}
 
-      {CF_BEACON_TOKEN && (
+      {loadThirdParty && CF_BEACON_TOKEN && (
         <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}

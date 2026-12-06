@@ -3886,7 +3886,12 @@ async function handlePageviewTelemetryRequest(request, env) {
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
-  const authState = raw?.authState === "logged_in" ? "logged_in" : "logged_out";
+  const authState =
+    raw?.authState === "owner"
+      ? "owner"
+      : raw?.authState === "logged_in"
+        ? "logged_in"
+        : "logged_out";
   const rawPath = typeof raw?.path === "string" ? raw.path.split("?")[0].split("#")[0].trim() : "/";
   const path = (rawPath.startsWith("/") ? rawPath : `/${rawPath}`).slice(0, 120) || "/";
   if (path === "/drops-inbox" || path.startsWith("/drops-inbox/")) {
@@ -3960,14 +3965,23 @@ async function handleCardViewTelemetryRequest(request, env) {
   const rawToken = typeof raw?.idToken === "string" && raw.idToken.startsWith("bb1.") ? raw.idToken : headerToken;
 
   let pseudoId = null;
+  let verifiedIsAuthor = false;
   if (rawToken && rawToken.startsWith("bb1.")) {
     const verified = await verifySessionToken(rawToken, env).catch(() => null);
     if (verified?.pseudoId) {
       pseudoId = verified.pseudoId;
+      verifiedIsAuthor = Boolean(verified.isAuthor);
     }
   }
 
-  const authState = pseudoId ? "logged_in" : raw?.authState === "logged_in" ? "logged_in" : "logged_out";
+  const isOwner = raw?.authState === "owner" || verifiedIsAuthor;
+  const authState = isOwner
+    ? "owner"
+    : pseudoId
+      ? "logged_in"
+      : raw?.authState === "logged_in"
+        ? "logged_in"
+        : "logged_out";
 
   try {
     const nowIso = new Date().toISOString();
@@ -3988,6 +4002,7 @@ async function handleCardViewTelemetryRequest(request, env) {
          brand_slug = excluded.brand_slug,
          brand_name = excluded.brand_name,
          card_type = excluded.card_type,
+         auth_state = CASE WHEN excluded.auth_state = 'owner' THEN 'owner' ELSE card_views.auth_state END,
          views = card_views.views + 1,
          last_viewed_at = excluded.last_viewed_at`
     )

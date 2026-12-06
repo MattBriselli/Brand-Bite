@@ -233,3 +233,28 @@ test("Feedback endpoint rejects disallowed Origin with 403", async () => {
   assert.equal(res.status, 403);
   assert.equal(db.calls.length, 0);
 });
+
+test("Pageview and card-view telemetry preserve owner authState for isolated owner tracking", async () => {
+  const dbPv = createMockDb();
+  const pvRes = await worker.fetch(
+    makeReq("/telemetry/pageview", { path: "/trackers", authState: "owner", sessionId: "matt" }),
+    { DB: dbPv }
+  );
+  assert.equal(pvRes.status, 202);
+  assert.equal(dbPv.calls[0].bound[1], "owner");
+  assert.equal(dbPv.calls[1].bound[1], "owner");
+
+  const dbCv = createMockDb();
+  const cvRes = await worker.fetch(
+    makeReq("/telemetry/card-view", {
+      itemId: "item-owner-test",
+      cardTitle: "Owner Test",
+      brandSlug: "crumbl",
+      authState: "owner",
+      sessionId: "matt",
+    }),
+    { DB: dbCv }
+  );
+  assert.equal(cvRes.status, 202);
+  assert.equal(dbCv.calls[0].bound[8], "owner");
+});
