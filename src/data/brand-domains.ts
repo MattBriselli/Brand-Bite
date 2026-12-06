@@ -233,4 +233,6 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "chobani": "chobani.com",
   "target": "target.com",
   "sams-club": "samsclub.com",
+  "jolly-rancher": "hersheyland.com",
+  "starburst": "starburst.com",
 };

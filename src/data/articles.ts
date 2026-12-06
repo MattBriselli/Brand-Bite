@@ -615,6 +615,16 @@ export const BRANDS: BrandInfo[] = [
     "accentColor": "#dc2626"
   },
   {
+    "name": "Jolly Rancher",
+    "slug": "jolly-rancher",
+    "letter": "J",
+    "segment": "Packaged Snacks",
+    "headquarters": "Hershey, PA",
+    "signatureItem": "Original Hard Candy, Gummies, Ropes & Freeze-Dried",
+    "description": "Bold fruit-flavored candy classic famous for Watermelon, Blue Raspberry, Cherry, Green Apple, and Grape hard candies, gummies, and ropes.",
+    "accentColor": "#16a34a"
+  },
+  {
     "name": "KFC",
     "slug": "kfc",
     "letter": "K",
@@ -943,6 +953,16 @@ export const BRANDS: BrandInfo[] = [
     "signatureItem": "Cortados, Shaken Espressos, Cold Foams & Refreshers",
     "description": "Specialty coffee giant introducing seasonal espresso builds, flavored cold foams, boba-style Refreshers, and bakery pastries year-round.",
     "accentColor": "#047857"
+  },
+  {
+    "name": "Starburst",
+    "slug": "starburst",
+    "letter": "S",
+    "segment": "Packaged Snacks",
+    "headquarters": "Newark, NJ",
+    "signatureItem": "Original Fruit Chews, All Pink, FaveREDs & Gummies",
+    "description": "Iconic chewy fruit candy famous for Strawberry (Pink), Cherry (Red), Orange, and Lemon squares plus FaveREDs, Airs, and limited-edition collabs.",
+    "accentColor": "#ec4899"
   },
   {
     "name": "Subway",

@@ -1,5 +1,81 @@
 [
   {
+    "slug": "best-jolly-rancher-flavor",
+    "badge": "Candy Debate",
+    "seasonality": "any",
+    "question": "What's the #1 original Jolly Rancher flavor?",
+    "subtitle": "Five iconic fruit flavors in every bag — settle the ultimate candy bowl debate.",
+    "relatedHref": "/brands/jolly-rancher",
+    "relatedLabel": "Jolly Rancher Brand Hub",
+    "options": [
+      {
+        "id": "watermelon",
+        "label": "Watermelon",
+        "emoji": "🍉",
+        "brandSlug": "jolly-rancher"
+      },
+      {
+        "id": "blue-raspberry",
+        "label": "Blue Raspberry",
+        "emoji": "🫐",
+        "brandSlug": "jolly-rancher"
+      },
+      {
+        "id": "cherry",
+        "label": "Cherry",
+        "emoji": "🍒",
+        "brandSlug": "jolly-rancher"
+      },
+      {
+        "id": "green-apple",
+        "label": "Green Apple",
+        "emoji": "🍏",
+        "brandSlug": "jolly-rancher"
+      },
+      {
+        "id": "grape",
+        "label": "Grape",
+        "emoji": "🍇",
+        "brandSlug": "jolly-rancher"
+      }
+    ]
+  },
+  {
+    "slug": "best-starburst-flavor",
+    "badge": "Candy Debate",
+    "seasonality": "any",
+    "question": "Which original Starburst flavor reigns supreme?",
+    "subtitle": "Pink has its own all-pink bags, but do Red, Orange, or Yellow take your #1 spot?",
+    "relatedHref": "/brands/starburst",
+    "relatedLabel": "Starburst Brand Hub",
+    "options": [
+      {
+        "id": "pink-strawberry",
+        "label": "Pink (Strawberry)",
+        "emoji": "🍓",
+        "brandSlug": "starburst"
+      },
+      {
+        "id": "red-cherry",
+        "label": "Red (Cherry)",
+        "emoji": "🍒",
+        "brandSlug": "starburst"
+      },
+      {
+        "id": "orange",
+        "label": "Orange",
+        "emoji": "🍊",
+        "brandSlug": "starburst"
+      },
+      {
+        "id": "yellow-lemon",
+        "label": "Yellow (Lemon)",
+        "emoji": "🍋",
+        "brandSlug": "starburst"
+      }
+    ]
+  },
+  {
     "slug": "best-drive-thru-chicken-sandwich",
     "badge": "Community Matchup",
     "seasonality": "any",

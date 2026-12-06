@@ -558,6 +558,8 @@ const BRAND_MATCHERS = [
   { name: "Snickers", slug: "snickers", patterns: [/\bsnickers\b/i] },
   { name: "Twix", slug: "twix", patterns: [/\btwix\b/i] },
   { name: "Skittles", slug: "skittles", patterns: [/\bskittles\b/i] },
+  { name: "Jolly Rancher", slug: "jolly-rancher", patterns: [/\bjolly\s+ranchers?\b/i] },
+  { name: "Starburst", slug: "starburst", patterns: [/\bstarbursts?\b/i] },
   { name: "Haribo", slug: "haribo", patterns: [/\bharibo\b/i, /\bgoldbears\b/i] },
   { name: "Milano", slug: "milano", patterns: [/\bmilano\s+cookies?\b/i, /\bpepperidge farm milano\b/i] },
   {
