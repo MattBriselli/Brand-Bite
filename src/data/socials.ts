@@ -31,14 +31,6 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
       process.env.NEXT_PUBLIC_BLUESKY_URL ||
       "https://bsky.app/profile/eatbrandbite.com",
   },
-  {
-    id: "reddit",
-    label: "Reddit",
-    handle: "r/BrandBite",
-    url:
-      process.env.NEXT_PUBLIC_REDDIT_URL ||
-      "https://www.reddit.com/r/BrandBite/",
-  },
 ];
 
 // Kit (ConvertKit) form action URL (Form ID: 10249274)
