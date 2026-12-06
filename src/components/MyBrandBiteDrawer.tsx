@@ -548,7 +548,7 @@ export function MyBrandBiteDrawer({
                     onClick={onClose}
                     className="font-bold text-[var(--accent-brand)] hover:underline"
                   >
-                    208-brand directory
+                    236-brand directory
                   </Link>
                   .
                 </p>
@@ -989,7 +989,7 @@ export function MyBrandBiteDrawer({
               onClick={onClose}
               className="font-bold text-[var(--accent-brand)] hover:underline"
             >
-              Browse All 208 Brands →
+              Browse All 236 Brands →
             </Link>
           )}
 

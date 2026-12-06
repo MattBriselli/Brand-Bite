@@ -2238,6 +2238,216 @@ export const BRANDS: BrandInfo[] = [
     "signatureItem": "Honey Mustard & Onion Pretzel Pieces, Twisted Sticks & Pounds",
     "description": "America's pretzel bakery leader famous for ultra-seasoned Honey Mustard & Onion Pieces, Hot Buffalo Wing, and seasonal flavors.",
     "accentColor": "#b91c1c"
+  },
+  {
+    "name": "DiGiorno",
+    "slug": "digiorno",
+    "letter": "D",
+    "segment": "Packaged Snacks",
+    "headquarters": "Solon, OH",
+    "signatureItem": "Rising Crust, Croissant Crust, Classic Crust & Holiday Pizzas",
+    "description": "Freezer-aisle pizza heavyweight known for Croissant Crust, Stuffed Crust, Detroit Style, and playful limited-edition collabs.",
+    "accentColor": "#b91c1c"
+  },
+  {
+    "name": "Hot Pockets",
+    "slug": "hot-pockets",
+    "letter": "H",
+    "segment": "Packaged Snacks",
+    "headquarters": "Solon, OH",
+    "signatureItem": "Pepperoni Pizza, Philly Steak & Cheese & Deliwich Melts",
+    "description": "Microwaveable stuffed-sandwich staple launching Big & Bold flavors, Spicy Chicken, and creative limited-edition collabs.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Kraft Mac & Cheese",
+    "slug": "kraft-mac-and-cheese",
+    "letter": "K",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Original Blue Box, Shapes, Plant-Based NotMac&Cheese & Wild Flavors",
+    "description": "Iconic blue-box mac & cheese rolling out bold flavor drops like Jalapeño, Pizza, Apple Pie stunts, and dairy-free NotMac&Cheese.",
+    "accentColor": "#2563eb"
+  },
+  {
+    "name": "Heinz",
+    "slug": "heinz",
+    "letter": "H",
+    "segment": "Packaged Snacks",
+    "headquarters": "Pittsburgh, PA",
+    "signatureItem": "Tomato Ketchup, Sauce Mashups, Pickle Ketchup & Limited Drops",
+    "description": "Condiment giant constantly dropping viral flavor mashups like Kranch, Mayochup, Pickle Ketchup, and pop-culture sauce collabs.",
+    "accentColor": "#b91c1c"
+  },
+  {
+    "name": "Hidden Valley",
+    "slug": "hidden-valley",
+    "letter": "H",
+    "segment": "Packaged Snacks",
+    "headquarters": "Oakland, CA",
+    "signatureItem": "Original Ranch, Secret Sauce, Seasoning Shakers & Wild Collabs",
+    "description": "Ranch dressing icon dropping spicy ranch variations, Garlic Ranch, Cheez-It/ice cream collabs, and limited-edition holiday merch.",
+    "accentColor": "#15803d"
+  },
+  {
+    "name": "Frank's RedHot",
+    "slug": "franks-redhot",
+    "letter": "F",
+    "segment": "Packaged Snacks",
+    "headquarters": "Hunt Valley, MD",
+    "signatureItem": "Original Cayenne, Buffalo Wing Sauce, Dill Pickle & Dry Seasonings",
+    "description": "Buffalo-wing hot sauce pioneer branching into Dill Pickle Hot Sauce, Nashville Hot, frozen appetizers, and snack collabs.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Nutella",
+    "slug": "nutella",
+    "letter": "N",
+    "segment": "Packaged Snacks",
+    "headquarters": "Parsippany, NJ",
+    "signatureItem": "Hazelnut Spread, Nutella Biscuits, B-ready & Plant-Based Jars",
+    "description": "Cult-beloved chocolate-hazelnut spread expanding into Nutella Biscuits, Nutella & Go, Peanut spread, and bakery collabs.",
+    "accentColor": "#78350f"
+  },
+  {
+    "name": "Jif",
+    "slug": "jif",
+    "letter": "J",
+    "segment": "Packaged Snacks",
+    "headquarters": "Orrville, OH",
+    "signatureItem": "Creamy Peanut Butter, Peanut Butter & Chocolate Spread & Squeezables",
+    "description": "Pantry peanut-butter icon launching Peanut Butter & Chocolate flavored spread, Squeeze pouches, and seasonal baking collabs.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Cheerios",
+    "slug": "cheerios",
+    "letter": "C",
+    "segment": "Packaged Snacks",
+    "headquarters": "Minneapolis, MN",
+    "signatureItem": "Honey Nut, Veggie Blends, Protein Shakes & Seasonal O's",
+    "description": "Breakfast-aisle icon releasing Cheerios Protein, Pumpkin Spice, Frosted Lemon, and limited-edition seasonal flavors.",
+    "accentColor": "#eab308"
+  },
+  {
+    "name": "Lucky Charms",
+    "slug": "lucky-charms",
+    "letter": "L",
+    "segment": "Packaged Snacks",
+    "headquarters": "Minneapolis, MN",
+    "signatureItem": "Marshmallow Cereal, Just Magical Marshmallows & S'mores",
+    "description": "Marshmallow-packed cereal favorite dropping Just Magical Marshmallows pouches, seasonal shapes, and ice cream/bakery collabs.",
+    "accentColor": "#16a34a"
+  },
+  {
+    "name": "Frosted Flakes",
+    "slug": "frosted-flakes",
+    "letter": "F",
+    "segment": "Packaged Snacks",
+    "headquarters": "Battle Creek, MI",
+    "signatureItem": "Original Flakes, Cinnamon French Toast, Chocolate & Strawberry Milkshake",
+    "description": "Tony the Tiger's crunchy corn-flake classic expanding with Milkshake flavors, Cinnamon French Toast, and limited-edition collabs.",
+    "accentColor": "#0284c7"
+  },
+  {
+    "name": "Froot Loops",
+    "slug": "froot-loops",
+    "letter": "F",
+    "segment": "Packaged Snacks",
+    "headquarters": "Battle Creek, MI",
+    "signatureItem": "Original Fruit Rings, Marshmallow Froot Loops & Color-Changing Drops",
+    "description": "Toucan Sam's colorful cereal staple rolling out Wild Berry, Marshmallow, Pop-Tarts, and candy/ice cream collabs.",
+    "accentColor": "#db2777"
+  },
+  {
+    "name": "Quaker",
+    "slug": "quaker",
+    "letter": "Q",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Instant Oatmeal, Chewy Granola Bars, Rice Crisps & Seasonal Oats",
+    "description": "Oat-powered breakfast and snack brand launching seasonal Chewy bars, crispy Rice Crisps flavors, and limited-time oatmeal drops.",
+    "accentColor": "#1d4ed8"
+  },
+  {
+    "name": "Utz",
+    "slug": "utz",
+    "letter": "U",
+    "segment": "Packaged Snacks",
+    "headquarters": "Hanover, PA",
+    "signatureItem": "Original Potato Chips, Pub Mix, Cheese Balls & Mike's Hot Honey",
+    "description": "East Coast snack powerhouse famous for giant Cheese Ball barrels, Pub Mix, Crab Chips, and bold limited-edition flavors.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Kettle Brand",
+    "slug": "kettle-brand",
+    "letter": "K",
+    "segment": "Packaged Snacks",
+    "headquarters": "Salem, OR",
+    "signatureItem": "Sea Salt & Vinegar, Jalapeño, Air Fried & Gochujang Chips",
+    "description": "Thick-cut kettle-cooked chip pioneer dropping bold culinary flavors like Spicy Queso, Chamoy, Air Fried, and Truffle Sea Salt.",
+    "accentColor": "#ca8a04"
+  },
+  {
+    "name": "Planters",
+    "slug": "planters",
+    "letter": "P",
+    "segment": "Packaged Snacks",
+    "headquarters": "Austin, MN",
+    "signatureItem": "Dry Roasted Peanuts, Nut-rition Mixes, Cheez Balls & Flavored Cashews",
+    "description": "Mr. Peanut's snack-aisle staple rolling out Dill Pickle Cashews, Cinnamon Brown Sugar cashews, and nostalgic Cheez Balls.",
+    "accentColor": "#eab308"
+  },
+  {
+    "name": "Wheat Thins",
+    "slug": "wheat-thins",
+    "letter": "W",
+    "segment": "Packaged Snacks",
+    "headquarters": "East Hanover, NJ",
+    "signatureItem": "Original, Sundried Tomato & Basil, Ranch & Spicy Sweet Chili",
+    "description": "Crispy toasted wheat cracker favorite launching bold seasonal flavors, Big Wheat Thins, and snack-aisle collabs.",
+    "accentColor": "#d97706"
+  },
+  {
+    "name": "Outback Steakhouse",
+    "slug": "outback-steakhouse",
+    "letter": "O",
+    "segment": "Casual & Diner",
+    "headquarters": "Tampa, FL",
+    "signatureItem": "Bloomin' Onion, Aussie Cheese Fries, Ribeye & Seasonal Cocktails",
+    "description": "Steakhouse chain famous for the Bloomin' Onion, Walkabout Wednesday deals, Three-Course Aussie meals, and limited-time desserts.",
+    "accentColor": "#b91c1c"
+  },
+  {
+    "name": "LongHorn Steakhouse",
+    "slug": "longhorn-steakhouse",
+    "letter": "L",
+    "segment": "Casual & Diner",
+    "headquarters": "Orlando, FL",
+    "signatureItem": "Outlaw Ribeye, Wild West Shrimp, Parmesan Crusted Chicken & Molten Cake",
+    "description": "Grill-focused steakhouse known for bold signature steaks, Wild West Shrimp, seasonal cocktails, and generous lunch combos.",
+    "accentColor": "#78350f"
+  },
+  {
+    "name": "P.F. Chang's",
+    "slug": "pf-changs",
+    "letter": "P",
+    "segment": "Casual & Diner",
+    "headquarters": "Scottsdale, AZ",
+    "signatureItem": "Chang's Chicken Lettuce Wraps, Dynamite Shrimp & Seasonal Wok Drops",
+    "description": "Asian bistro favorite famous for Chicken Lettuce Wraps, Mongolian Beef, seasonal wok-fired menus, and freezer-aisle meals.",
+    "accentColor": "#b91c1c"
+  },
+  {
+    "name": "TGI Fridays",
+    "slug": "tgi-fridays",
+    "letter": "T",
+    "segment": "Casual & Diner",
+    "headquarters": "Dallas, TX",
+    "signatureItem": "Loaded Potato Skins, Whiskey-Glaze Ribs, Wings & Freezer Snacks",
+    "description": "Classic casual-dining hangout known for Whiskey-Glaze burgers, Loaded Potato Skins, big drink specials, and supermarket frozen apps.",
+    "accentColor": "#dc2626"
   }
 ];
 
