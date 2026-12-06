@@ -54,6 +54,9 @@ function parseBrandCatalogs(src) {
       const summary = readStr(ic, "summary");
       const dairyFree = /dairyFree:\s*true/.test(ic);
       const oatMilk = /oatMilk:\s*true/.test(ic);
+      const vegan = /vegan:\s*true/.test(ic);
+      const glutenFree = /glutenFree:\s*true/.test(ic);
+      const altMilk = readStr(ic, "altMilk") || null;
       if (slug && name) {
         items.push({
           slug,
@@ -66,6 +69,9 @@ function parseBrandCatalogs(src) {
           summary,
           dairyFree,
           oatMilk,
+          ...(vegan ? { vegan } : {}),
+          ...(glutenFree ? { glutenFree } : {}),
+          ...(altMilk ? { altMilk } : {}),
         });
       }
     }
@@ -226,7 +232,11 @@ function parseArticles(src) {
         publishedAt,
         endDate,
         excerpt,
-        image: image ? `${SITE_URL}${image}` : `${SITE_URL}/brandbite-avatar.png`,
+        image: image
+          ? image.startsWith("http")
+            ? image
+            : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`
+          : `${SITE_URL}/brandbite-avatar.png`,
         codes,
         body,
       });

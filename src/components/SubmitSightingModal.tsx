@@ -472,8 +472,20 @@ export function SubmitSightingModal() {
                       type="button"
                       onClick={() => {
                         if (selected) {
+                          const escaped = store.label.replace(
+                            /[.*+?^${}()|[\]\\]/g,
+                            "\\$&"
+                          );
                           const cleaned = location
-                            .replace(new RegExp(`${store.label}\\s*(?:—|-|,)?\\s*`, "i"), "")
+                            .replace(
+                              new RegExp(
+                                `(?:\\s*[—\\-,]\\s*)?${escaped}(?:\\s*[—\\-,]\\s*)?`,
+                                "i"
+                              ),
+                              " "
+                            )
+                            .replace(/^\s*[—\-,]+\s*|\s*[—\-,]+\s*$/g, "")
+                            .replace(/\s{2,}/g, " ")
                             .trim();
                           setLocation(cleaned);
                         } else {

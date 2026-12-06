@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T00:25:41.430Z",
+  "updatedAt": "2026-12-06T00:35:56.642Z",
   "siteUrl": "https://eatbrandbite.com",
   "brandCount": 13,
   "totalItems": 174,
@@ -243,7 +243,9 @@
           "productUrl": "https://levainbakery.com/products/vegan-gf-chocolate-chip-walnut-cookie",
           "summary": "Plant-based, wheat-free take baked with rich cashew butter, vegan chocolate chips, and walnuts.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true
         },
         {
           "slug": "black-and-white-cookie",
@@ -413,7 +415,9 @@
           "productUrl": "https://www.benjerry.com/flavors/phish-food-non-dairy/pint",
           "summary": "Creamy oat-milk chocolate base loaded with gooey marshmallow swirls, caramel, and fudge fish.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-milk-and-cookies-oat",
@@ -423,7 +427,9 @@
           "productUrl": "https://www.benjerry.com/flavors/milk-cookies-non-dairy/pint",
           "summary": "Vanilla oat-milk frozen dessert packed with chocolate cookie swirls and chocolate chip cookies.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-cherry-garcia-oat",
@@ -433,7 +439,9 @@
           "productUrl": "https://www.benjerry.com/flavors/cherry-garcia-non-dairy/pint",
           "summary": "Cherry oat-milk base studded with sweet cherries and rich fudge flakes.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-chocolate-fudge-brownie-oat",
@@ -443,7 +451,9 @@
           "productUrl": "https://www.benjerry.com/flavors/chocolate-fudge-brownie-non-dairy/pint",
           "summary": "Decadent oat-milk chocolate base loaded with chewy Greyston Bakery vegan fudge brownies.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-cookie-dough-oat",
@@ -453,7 +463,9 @@
           "productUrl": "https://www.benjerry.com/flavors/chocolate-chip-cookie-dough-non-dairy/pint",
           "summary": "Vanilla oat-milk base packed with gobs of plant-based chocolate chip cookie dough and fudge flakes.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-mint-chocolate-cookie-oat",
@@ -463,7 +475,9 @@
           "productUrl": "https://www.benjerry.com/flavors/mint-chocolate-cookie-non-dairy/pint",
           "summary": "Cool peppermint oat-milk base loaded with crunchy chocolate sandwich cookies.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-pb-and-cookies-oat",
@@ -472,7 +486,9 @@
           "status": "permanent",
           "summary": "Vanilla oat-milk base with chocolate sandwich cookies and thick crunchy peanut butter swirls.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-tonight-dough-oat",
@@ -482,7 +498,9 @@
           "productUrl": "https://www.benjerry.com/flavors/the-tonight-dough-non-dairy/pint",
           "summary": "Caramel and chocolate oat-milk bases with chocolate cookie swirls, cookie dough, and PB cookie dough.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-americone-dream-oat",
@@ -492,7 +510,9 @@
           "productUrl": "https://www.benjerry.com/flavors/americone-dream-non-dairy/pint",
           "summary": "Vanilla oat-milk base with fudge-covered waffle cone pieces and salted caramel swirls.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-strawberry-cheezecake-oat",
@@ -502,7 +522,9 @@
           "productUrl": "https://www.benjerry.com/flavors/strawberry-cheezecake-non-dairy/pint",
           "summary": "Strawberry cheezecake oat-milk base with sweet strawberries and a thick graham cracker swirl.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "non-dairy-change-the-whirled-oat",
@@ -512,7 +534,9 @@
           "productUrl": "https://www.benjerry.com/flavors/change-the-whirled-non-dairy/pint",
           "summary": "Caramel oat-milk base loaded with fudge chips, graham cracker swirls, and chocolate cookie swirls.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "half-baked",
@@ -532,7 +556,8 @@
           "productUrl": "https://www.benjerry.com/flavors/cherry-garcia-ice-cream/pint",
           "summary": "Iconic cherry ice cream packed with sweet cherries and crisp fudge flakes.",
           "dairyFree": false,
-          "oatMilk": false
+          "oatMilk": false,
+          "glutenFree": true
         },
         {
           "slug": "chocolate-chip-cookie-dough",
@@ -552,7 +577,8 @@
           "productUrl": "https://www.benjerry.com/flavors/phish-food-ice-cream/pint",
           "summary": "Chocolate ice cream with gooey marshmallow swirls, caramel ribbons, and fudge fish.",
           "dairyFree": false,
-          "oatMilk": false
+          "oatMilk": false,
+          "glutenFree": true
         },
         {
           "slug": "the-tonight-dough",
@@ -582,7 +608,8 @@
           "productUrl": "https://www.benjerry.com/flavors/chunky-monkey-ice-cream/pint",
           "summary": "Banana ice cream packed with dark fudge chunks and crunchy walnuts.",
           "dairyFree": false,
-          "oatMilk": false
+          "oatMilk": false,
+          "glutenFree": true
         },
         {
           "slug": "chocolate-fudge-brownie",
@@ -636,7 +663,9 @@
           "productUrl": "https://saltandstraw.com/products/the-great-cookie-swap-vegan",
           "summary": "Coconut cream ice cream packed with vegan sugar cookies, chocolate crinkles, pecan sandies, and a Biscoff cookie butter swirl.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "almond-brittle-with-salted-ganache",
@@ -750,7 +779,9 @@
           "productUrl": "https://saltandstraw.com/products/hazelnut-cookies-and-cream-vegan",
           "summary": "Bourbon-vanilla coconut cream loaded with crushed chocolate sandwich cookies and hazelnut butter fudge.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "freckled-mint-chocolate-chip-v",
@@ -760,7 +791,9 @@
           "productUrl": "https://saltandstraw.com/products/freckled-mint-chocolate-chip-vegan",
           "summary": "Pure Oregon mint oil and creamy coconut base freckled with crisp dark chocolate flakes.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "strawberry-coconut-water-sherbet-v",
@@ -770,7 +803,10 @@
           "productUrl": "https://saltandstraw.com/products/strawberry-coconut-water-sherbet-v",
           "summary": "Bright, refreshing plant-based sherbet spun with sweet strawberries and tropical coconut water.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "coconut"
         }
       ]
     },
@@ -930,7 +966,10 @@
           "productUrl": "https://jenis.com/products/peppermint-patty",
           "summary": "Cool dairy-free peppermint cream layered with snappy dark chocolate fudge.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "texas-sheet-cake-df",
@@ -940,7 +979,9 @@
           "productUrl": "https://jenis.com/products/texas-sheet-cake",
           "summary": "Decadent plant-based chocolate cake ice cream with fudgy icing and crumbled chocolate cake.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "cold-brew-coconut-cream-df",
@@ -950,7 +991,10 @@
           "productUrl": "https://jenis.com/products/cold-brew-with-coconut-cream",
           "summary": "Smooth Slingshot cold-brewed coffee spun into velvety sweet coconut cream.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "banana-cream-pudding-df",
@@ -960,7 +1004,9 @@
           "productUrl": "https://jenis.com/products/banana-cream-pudding",
           "summary": "Dairy-free sweet banana pudding ice cream studded with vanilla wafer cookies.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "lemon-bar-df",
@@ -970,7 +1016,9 @@
           "productUrl": "https://jenis.com/products/lemon-bar",
           "summary": "Bright, zesty lemon curd swirled into coconut cream with shortbread crust crumbles.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "altMilk": "coconut"
         }
       ]
     },
@@ -1094,7 +1142,8 @@
           "status": "permanent",
           "summary": "Warm plant-based take on Insomnia's flagship chocolate chunk cookie.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true
         },
         {
           "slug": "vegan-double-chocolate-chunk",
@@ -1103,7 +1152,8 @@
           "status": "permanent",
           "summary": "Fudgy dairy-free dark chocolate cookie loaded with melty vegan chocolate chunks.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true
         },
         {
           "slug": "vegan-gf-chocolate-chip",
@@ -1112,7 +1162,9 @@
           "status": "permanent",
           "summary": "Plant-based and gluten-free classic chocolate chip cookie baked warm.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true
         }
       ]
     },
@@ -1136,7 +1188,9 @@
           "windowLabel": "Holiday 2026 • $1.99",
           "summary": "Silky vegan oat-milk creamer spiced with ginger, cinnamon, nutmeg, clove, and cardamom.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "chocolate-peppermint-cold-foam-creamer",
@@ -1225,7 +1279,9 @@
           "status": "permanent",
           "summary": "Year-round fan-favorite oat-milk creamer that tastes like a brown-sugar shaken espresso.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "dark-chocolate-peanut-butter-cups",
@@ -1313,7 +1369,9 @@
           "status": "permanent",
           "summary": "Rich, barista-friendly oat milk that froths cleanly for iced lattes, matcha, and cereal.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "red-bag-chicken",
@@ -1455,7 +1513,9 @@
           "status": "permanent",
           "summary": "Shelf-stable 6-pack of organic oat milk — clean ingredients and a standout value for daily lattes.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "altMilk": "oat"
         },
         {
           "slug": "holiday-peppermint-bark",
@@ -1565,7 +1625,9 @@
           "windowLabel": "Holiday 2026",
           "summary": "Crisp apple and tart pomegranate holiday Refresher shaken over ice — naturally dairy-free and plant-based.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true
         },
         {
           "slug": "snowy-apple-refresher",
@@ -1575,7 +1637,10 @@
           "windowLabel": "Holiday 2026",
           "summary": "Apple Pomegranate Refresher shaken with creamy coconutmilk for a bright, dairy-free holiday sip.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "coconut"
         },
         {
           "slug": "iced-sugar-cookie-almondmilk-latte",
@@ -1585,7 +1650,10 @@
           "windowLabel": "Holiday 2026",
           "summary": "Starbucks Blonde Espresso with sugar cookie syrup, almondmilk, and red-and-green sprinkles — built dairy-free from the start (and awesome with oatmilk too).",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "almond"
         },
         {
           "slug": "iced-gingerbread-oatmilk-chai",
@@ -1595,7 +1663,8 @@
           "windowLabel": "Holiday 2026",
           "summary": "Spiced chai tea concentrate over creamy oatmilk topped with warm gingerbread cold foam (ask for non-dairy cold foam to make it 100% dairy-free).",
           "dairyFree": false,
-          "oatMilk": true
+          "oatMilk": true,
+          "altMilk": "oat"
         },
         {
           "slug": "peppermint-mocha",
@@ -1624,7 +1693,10 @@
           "status": "permanent",
           "summary": "Blonde Espresso shaken with brown sugar and cinnamon, topped off with creamy oatmilk — one of Starbucks' best permanent dairy-free orders.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "oat"
         },
         {
           "slug": "iced-hazelnut-oatmilk-shaken-espresso",
@@ -1633,7 +1705,10 @@
           "status": "permanent",
           "summary": "Blonde Espresso shaken with toasted hazelnut syrup and finished with smooth oatmilk.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "oat"
         },
         {
           "slug": "pink-drink",
@@ -1642,7 +1717,10 @@
           "status": "permanent",
           "summary": "Strawberry Açaí Refresher shaken with coconutmilk and freeze-dried strawberries.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "coconut"
         }
       ]
     },
@@ -1706,7 +1784,8 @@
           "windowLabel": "Holiday 2026",
           "summary": "Spiced chai layered with creamy Planet Oat oatmilk and brown-sugar cookie butter flavor.",
           "dairyFree": false,
-          "oatMilk": true
+          "oatMilk": true,
+          "altMilk": "oat"
         },
         {
           "slug": "cookie-butter-cloud-latte",
@@ -1790,7 +1869,9 @@
           "windowLabel": "Holiday 2026",
           "summary": "Fruity holiday blend of blackberry, peach, and cherry in Dutch Bros' Rebel energy base (also available as Myst or lemonade) — naturally dairy-free.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true
         },
         {
           "slug": "sprinkle-cookie-latte",
@@ -1859,7 +1940,10 @@
           "status": "permanent",
           "summary": "Dutch Bros' signature Irish cream espresso customized with creamy oat milk for a smooth dairy-free pick-me-up.",
           "dairyFree": true,
-          "oatMilk": true
+          "oatMilk": true,
+          "vegan": true,
+          "glutenFree": true,
+          "altMilk": "oat"
         },
         {
           "slug": "coconut-milk-golden-eagle",
@@ -1868,7 +1952,8 @@
           "status": "permanent",
           "summary": "Vanilla and caramel espresso made with coconut milk — a favorite plant-based spin on Dutch Bros' #1 drink.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "altMilk": "coconut"
         },
         {
           "slug": "electric-berry-rebel",
@@ -1877,7 +1962,9 @@
           "status": "permanent",
           "summary": "Blue raspberry and lime Rebel energy drink served iced or blended — 100% dairy-free.",
           "dairyFree": true,
-          "oatMilk": false
+          "oatMilk": false,
+          "vegan": true,
+          "glutenFree": true
         }
       ]
     }

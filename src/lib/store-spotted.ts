@@ -26,9 +26,9 @@ const STORE_MATCHERS: StoreMatcher[] = [
     label: "Target",
     shortLabel: "Target",
     brandSlug: "target",
-    // Avoid generic English "target audience" / "on target" — require retail context or capitalized Target
+    // Require grocery/retail context so Title Case verbs ("Chains Target Budget Diners") never false-positive
     pattern:
-      /(?:\b(?:at|in|from|via|spotted\s+at|found\s+at|available\s+at|hitting|exclusively\s+at|super)\s+target\b|\btarget\s+(?:stores?|locations?|aisles?|supercenters?|grocery|exclusive)\b|\bTarget\b(?!\s+(?:audience|price|date|market|demographic|group|goal)))/,
+      /(?:\b(?:at|in|from|via|spotted\s+at|found\s+at|available\s+at|hitting|exclusively\s+at|super)\s+target\b|\btarget\s+(?:stores?|locations?|aisles?|supercenters?|grocery|exclusive|circle)\b|\bTarget(?=\s*(?:,|&|\+|\/|\band\b|\bor\b|\.|!|\)|$)))/,
   },
   {
     id: "walmart",
@@ -63,7 +63,7 @@ const STORE_MATCHERS: StoreMatcher[] = [
     label: "Trader Joe's",
     shortLabel: "Trader Joe's",
     brandSlug: "trader-joes",
-    pattern: /\btrader\s+joe'?s\b/i,
+    pattern: /\btrader\s+joe['’]?s\b/i,
   },
   {
     id: "costco",
@@ -84,14 +84,14 @@ const STORE_MATCHERS: StoreMatcher[] = [
     label: "Sam's Club",
     shortLabel: "Sam's Club",
     brandSlug: "sams-club",
-    pattern: /\bsam'?s\s+club\b/i,
+    pattern: /\bsam['’]?s\s+club\b/i,
   },
   {
     id: "sprouts",
     label: "Sprouts",
     shortLabel: "Sprouts",
     brandSlug: "sprouts",
-    pattern: /\bsprouts(?:\s+farmers\s+market)?\b/i,
+    pattern: /(?<!brussels\s+|bean\s+|alfalfa\s+|broccoli\s+)\bsprouts(?:\s+farmers\s+market)?\b/i,
   },
   {
     id: "wegmans",

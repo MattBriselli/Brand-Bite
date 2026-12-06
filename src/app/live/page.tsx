@@ -6,7 +6,7 @@ import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 export const metadata: Metadata = {
   title: "Live Fast-Food & Snack Feed + RSS | BrandBite",
   description:
-    "Live stream of fast-food menu launches, limited-time items, drive-thru deals, and grocery snack drops across 168 brands — plus RSS at /live.xml.",
+    "Live stream of fast-food menu launches, limited-time items, drive-thru deals, and grocery snack drops across 169 brands — plus RSS at /live.xml.",
   alternates: {
     canonical: "/live",
     types: {

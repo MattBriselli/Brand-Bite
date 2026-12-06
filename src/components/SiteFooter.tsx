@@ -7,6 +7,7 @@ import { ExternalLink, MessageSquarePlus } from "lucide-react";
 import { BrandBiteMark } from "@/components/BrandBiteMark";
 import { SOCIAL_PROFILES } from "@/data/socials";
 import { BRANDS } from "@/data/articles";
+import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { trackSocialClick } from "@/lib/analytics";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 import { FeedbackModal } from "@/components/FeedbackModal";
@@ -105,7 +106,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/trackers" className="hover:text-white transition-colors">
-                  Interactive Menu Trackers (10)
+                  Interactive Menu Trackers ({Object.keys(BRAND_CATALOGS).length})
                 </Link>
               </li>
               <li>

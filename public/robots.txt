@@ -1,6 +1,8 @@
 # BrandBite (eatbrandbite.com) — Welcomes Search Engines & AI Citation Crawlers
 User-agent: *
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 Disallow: /newsletter/
 Disallow: /*?brand=
 Disallow: /*?q=
@@ -13,43 +15,68 @@ Disallow: /*?mode=
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: Applebot
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /drops-inbox
+Disallow: /drops-inbox/
 
 Sitemap: https://eatbrandbite.com/sitemap.xml
 # LLM & AI Agent Index: https://eatbrandbite.com/llms.txt
 # LLM Full-Text Corpus: https://eatbrandbite.com/llms-full.txt
+# Menu Trackers Catalog JSON: https://eatbrandbite.com/catalogs.json
 # JSON Feed: https://eatbrandbite.com/feed.json
 # RSS Feed (Originals): https://eatbrandbite.com/rss.xml
 # RSS Feed (Live Wire): https://eatbrandbite.com/live.xml

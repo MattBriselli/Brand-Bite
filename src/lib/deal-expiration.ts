@@ -70,22 +70,28 @@ export function parseDealExpirationMs(
     );
   }
 
-  // Human month + day mentions (e.g. "Dec 9, 2026", "December 6", "Through Dec 11")
+  // Human month + day mentions (including same-month ranges like "Dec 3–11" or "Dec 9, 2026")
+  const nowDate = new Date();
   const defaultYear =
     fallbackYear && Number.isFinite(fallbackYear)
       ? fallbackYear
-      : new Date().getUTCFullYear();
+      : nowDate.getUTCFullYear();
   const datePattern =
-    /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?\b/gi;
+    /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s*[-–—]\s*(\d{1,2})(?:st|nd|rd|th)?)?(?:,?\s*(\d{4}))?\b/gi;
 
   let latestMs: number | null = null;
   let match: RegExpExecArray | null;
   while ((match = datePattern.exec(trimmed)) !== null) {
     const monthKey = match[1].toLowerCase().replace(/\.$/, "");
     const monthIndex = MONTH_INDEX[monthKey];
-    const day = Number(match[2]);
-    const year = match[3] ? Number(match[3]) : defaultYear;
-    const candidate = endOfUsDayUtcMs(year, monthIndex, day);
+    const startDay = Number(match[2]);
+    const endDay = match[3] ? Number(match[3]) : startDay;
+    let year = match[4] ? Number(match[4]) : defaultYear;
+    // Handle late-year mentions of Jan/Feb without an explicit year (e.g. "Through Jan 5" in Dec)
+    if (!match[4] && nowDate.getUTCMonth() >= 10 && monthIndex <= 1) {
+      year = defaultYear + 1;
+    }
+    const candidate = endOfUsDayUtcMs(year, monthIndex, endDay);
     if (candidate !== null && (latestMs === null || candidate > latestMs)) {
       latestMs = candidate;
     }

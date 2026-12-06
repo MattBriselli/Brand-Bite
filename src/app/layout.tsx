@@ -6,6 +6,7 @@ import { AnalyticsProvider } from "@/components/AnalyticsProvider";
 import { ScrollPositionRestorer } from "@/components/ScrollPositionRestorer";
 import { CopyToastHost } from "@/components/CopyToastHost";
 import { PseudonymAuthModalHost } from "@/components/PseudonymAuthModalHost";
+import { SubmitSightingModal } from "@/components/SubmitSightingModal";
 import { ADSENSE_CLIENT_ID } from "@/data/monetization";
 
 export const viewport: Viewport = {
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eatbrandbite.com"),
   title: "BrandBite — Live Fast Food Menu Drops, Deals & Weekly Specials",
   description:
-    "Track live fast-food drops, verified promo codes, weekly specials, polls & crossovers across 168 brands — follow favorites for instant drop alerts.",
+    "Track live fast-food drops, verified promo codes, weekly specials, polls & crossovers across 169 brands — follow favorites for instant drop alerts.",
   robots: {
     index: true,
     follow: true,
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "BrandBite — Live Fast Food Menu Drops, Deals & Weekly Specials",
     description:
-      "Follow your favorite chains & snack brands for drop alerts, verified promo codes, weekly rotating specials, polls, and crossovers across 168 brands.",
+      "Follow your favorite chains & snack brands for drop alerts, verified promo codes, weekly rotating specials, polls, and crossovers across 169 brands.",
     url: "https://eatbrandbite.com",
     siteName: "BrandBite",
     type: "website",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "BrandBite — Live Fast Food Menu Drops, Deals & Weekly Specials",
     description:
-      "Follow your favorite chains & snack brands for drop alerts, verified promo codes, weekly rotating specials, polls, and crossovers across 168 brands.",
+      "Follow your favorite chains & snack brands for drop alerts, verified promo codes, weekly rotating specials, polls, and crossovers across 169 brands.",
     images: ["/brandbite-avatar.png"],
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -144,7 +145,7 @@ export default function RootLayout({
                   url: "https://eatbrandbite.com",
                   name: "BrandBite",
                   description:
-                    "Live fast-food menu news, personalized brand following & drop alerts, weekly rotating specials, brand crossovers, community polls, verified promo codes, and packaged snack drops across 168 chains and brands.",
+                    "Live fast-food menu news, personalized brand following & drop alerts, weekly rotating specials, brand crossovers, community polls, verified promo codes, and packaged snack drops across 169 chains and brands.",
                   publisher: { "@id": "https://eatbrandbite.com/#organization" },
                   potentialAction: {
                     "@type": "SearchAction",
@@ -174,6 +175,7 @@ export default function RootLayout({
         <SiteFooter />
         <CopyToastHost />
         <PseudonymAuthModalHost />
+        <SubmitSightingModal />
       </body>
     </html>
   );
