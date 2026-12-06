@@ -14,7 +14,7 @@ import { parseDealExpirationMs } from "@/lib/deal-expiration";
 export const metadata: Metadata = {
   title: "Fast-Food Deals, Freebies & Verified Promo Codes | BrandBite",
   description:
-    "Live fast-food deals, BOGO offers, app freebies, and verified promo codes across McDonald's, Burger King, Domino's, Wendy's, Taco Bell, and 169 chains — updated live.",
+    "Live fast-food deals, BOGO offers, app freebies, and verified promo codes across McDonald's, Burger King, Domino's, Wendy's, Taco Bell, and 208 chains — updated live.",
   alternates: {
     canonical: "/deals",
   },
@@ -154,7 +154,7 @@ export default function DealsPage() {
     name: "Fast-Food Deals & Verified Promo Codes",
     url: "https://eatbrandbite.com/deals",
     description:
-      "Live fast-food deals, BOGO offers, freebies, and verified promo codes tracked across 169 national chains and snack brands.",
+      "Live fast-food deals, BOGO offers, freebies, and verified promo codes tracked across 208 national chains and snack brands.",
     isPartOf: { "@id": "https://eatbrandbite.com/#website" },
   };
 

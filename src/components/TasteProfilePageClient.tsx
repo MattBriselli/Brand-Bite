@@ -586,7 +586,7 @@ export function TasteProfilePageClient() {
                       href="/brands"
                       className="font-bold text-[var(--accent-brand)] hover:underline"
                     >
-                      169-brand directory →
+                      208-brand directory →
                     </Link>
                   </p>
                 )}

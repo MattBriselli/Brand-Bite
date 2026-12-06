@@ -3388,7 +3388,7 @@ export function HomeFeed({
                   href="/brands"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-[var(--text-primary)]"
                 >
-                  Browse All 169 Brands →
+                  Browse All {BRANDS.length} Brands →
                 </Link>
                 <button
                   type="button"

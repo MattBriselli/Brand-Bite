@@ -1928,6 +1928,246 @@ export const BRANDS: BrandInfo[] = [
     "signatureItem": "Butterscotch Krimpets, Kandy Kakes, Glazed Pies & Mini Donuts",
     "description": "Beloved Philly-born bakery brand famous for Butterscotch Krimpets, Peanut Butter Kandy Kakes, Junior Cakes, and seasonal holiday mini donuts.",
     "accentColor": "#1d4ed8"
+  },
+  {
+    "name": "Oatly",
+    "slug": "oatly",
+    "letter": "O",
+    "segment": "Packaged Snacks",
+    "headquarters": "Malmö, Sweden / New York, NY",
+    "signatureItem": "Barista Edition Oatmilk, Dairy-Free Pints & Creamers",
+    "description": "Oat-milk trailblazer behind Barista Edition oatmilk, dairy-free frozen desserts, creamers, and coffeehouse oat-milk collabs.",
+    "accentColor": "#0f766e"
+  },
+  {
+    "name": "Planet Oat",
+    "slug": "planet-oat",
+    "letter": "P",
+    "segment": "Packaged Snacks",
+    "headquarters": "Lynnfield, MA",
+    "signatureItem": "Extra Creamy Oatmilk, Seasonal Creamers & Non-Dairy Pints",
+    "description": "America's #1 oatmilk brand found in grocery aisles and Dunkin' cafes nationwide, rolling out seasonal oatmilk creamers and dairy-free pints.",
+    "accentColor": "#0284c7"
+  },
+  {
+    "name": "Blue Bell",
+    "slug": "blue-bell",
+    "letter": "B",
+    "segment": "Packaged Snacks",
+    "headquarters": "Brenham, TX",
+    "signatureItem": "Homemade Vanilla, Christmas Cookies & Rotational Flavors",
+    "description": "Cult-beloved Texas creamery famous for limited-edition seasonal tubs like Christmas Cookies, Gooey Butter Cake, and Dr Pepper Float.",
+    "accentColor": "#1d4ed8"
+  },
+  {
+    "name": "Tillamook",
+    "slug": "tillamook",
+    "letter": "T",
+    "segment": "Packaged Snacks",
+    "headquarters": "Tillamook, OR",
+    "signatureItem": "Extra Creamy Ice Cream, Waffle Cone Swirls & Aged Cheddar",
+    "description": "Pacific Northwest dairy co-op prized for extra-creamy ice cream flavors, seasonal Holiday Sugar Cookie tubs, and specialty cheeses.",
+    "accentColor": "#0369a1"
+  },
+  {
+    "name": "Graeter's",
+    "slug": "graeters",
+    "letter": "G",
+    "segment": "Packaged Snacks",
+    "headquarters": "Cincinnati, OH",
+    "signatureItem": "Black Raspberry Chocolate Chip & French Pot Pints",
+    "description": "Small-batch Cincinnati French Pot ice cream maker famous for massive dark chocolate chips, Chunky Chunky Hippo, and seasonal bonus flavors.",
+    "accentColor": "#7e22ce"
+  },
+  {
+    "name": "Halo Top",
+    "slug": "halo-top",
+    "letter": "H",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Mix-Ins Pints, Seasonal Flavors & Baking Mixes",
+    "description": "Lighter ice cream favorite rolling out chunky Mix-Ins pints, limited-time holiday flavors, and single-serve mug cake mixes.",
+    "accentColor": "#eab308"
+  },
+  {
+    "name": "Magnum",
+    "slug": "magnum",
+    "letter": "M",
+    "segment": "Packaged Snacks",
+    "headquarters": "Englewood Cliffs, NJ",
+    "signatureItem": "Belgian Chocolate Bars, Double Caramel & Non-Dairy Almond",
+    "description": "Indulgent Belgian-chocolate-dipped ice cream bar maker with Double Caramel, Ruby, BonBons, and creamy plant-based Non-Dairy bars.",
+    "accentColor": "#92400e"
+  },
+  {
+    "name": "Olipop",
+    "slug": "olipop",
+    "letter": "O",
+    "segment": "Packaged Snacks",
+    "headquarters": "Oakland, CA",
+    "signatureItem": "Vintage Cola, Strawberry Vanilla & Seasonal Prebiotic Sodas",
+    "description": "Modern prebiotic soda leader launching nostalgic flavors like Cream Soda, Crisp Apple, and limited-edition holiday & movie collabs.",
+    "accentColor": "#0d9488"
+  },
+  {
+    "name": "Poppi",
+    "slug": "poppi",
+    "letter": "P",
+    "segment": "Packaged Snacks",
+    "headquarters": "Austin, TX",
+    "signatureItem": "Strawberry Lemon, Doc Pop & Prebiotic Soda Drops",
+    "description": "Boldly packaged prebiotic soda brand dropping viral limited-edition flavors, Punch Pop, and seasonal multipacks.",
+    "accentColor": "#ec4899"
+  },
+  {
+    "name": "Alani Nu",
+    "slug": "alani-nu",
+    "letter": "A",
+    "segment": "Packaged Snacks",
+    "headquarters": "Louisville, KY",
+    "signatureItem": "Witch's Brew, Cherry Slush & Limited-Edition Energy Cans",
+    "description": "Cult-favorite energy drink brand famous for fast-selling seasonal drops like Witch's Brew, Winter Wonderland, and Pink Slush.",
+    "accentColor": "#db2777"
+  },
+  {
+    "name": "AriZona",
+    "slug": "arizona",
+    "letter": "A",
+    "segment": "Packaged Snacks",
+    "headquarters": "Woodbury, NY",
+    "signatureItem": "99¢ Tallboys, Green Tea, Mucho Mango & Fruit Snacks",
+    "description": "Iconic 99-cent big-can iced tea and juice brand expanding into fruit snacks, hard teas, and playful limited-edition flavors.",
+    "accentColor": "#14b8a6"
+  },
+  {
+    "name": "Liquid Death",
+    "slug": "liquid-death",
+    "letter": "L",
+    "segment": "Packaged Snacks",
+    "headquarters": "Los Angeles, CA",
+    "signatureItem": "Sparkling Water, Dead Billionaire Tea & Wild Flavor Collabs",
+    "description": "Comedic tallboy beverage brand known for Severed Lime, Sweet Reaper iced teas, electrolyte mixes, and outrageous flavor stunts.",
+    "accentColor": "#18181b"
+  },
+  {
+    "name": "Monster",
+    "slug": "monster",
+    "letter": "M",
+    "segment": "Packaged Snacks",
+    "headquarters": "Corona, CA",
+    "signatureItem": "Monster Ultra, Juice Monster & Java Coffee Cans",
+    "description": "Energy drink powerhouse constantly dropping new zero-sugar Ultra flavors, tropical Juice blends, and limited-edition collabs.",
+    "accentColor": "#16a34a"
+  },
+  {
+    "name": "Celsius",
+    "slug": "celsius",
+    "letter": "C",
+    "segment": "Packaged Snacks",
+    "headquarters": "Boca Raton, FL",
+    "signatureItem": "Sparkling Fizz-Free, Vibe Series & Essentials Energy",
+    "description": "Fast-growing sparkling energy brand releasing fruity Vibe series cans, Essentials 16oz flavors, and seasonal drops.",
+    "accentColor": "#f97316"
+  },
+  {
+    "name": "Uncrustables",
+    "slug": "uncrustables",
+    "letter": "U",
+    "segment": "Packaged Snacks",
+    "headquarters": "Orrville, OH",
+    "signatureItem": "Peanut Butter & Jelly, Hazelnut & Limited-Edition Fillings",
+    "description": "Billion-dollar crustless freezer-aisle sandwich phenomenon expanding with Raspberry, Honey, Chocolate Flavored Hazelnut, and bright seasonal drops.",
+    "accentColor": "#2563eb"
+  },
+  {
+    "name": "Chex Mix",
+    "slug": "chex-mix",
+    "letter": "C",
+    "segment": "Packaged Snacks",
+    "headquarters": "Minneapolis, MN",
+    "signatureItem": "Traditional, Bold Party Blend & Muddy Buddies Drops",
+    "description": "Crunchy party-mix classic constantly remixing savory seasonings and sweet Muddy Buddies limited-edition bags.",
+    "accentColor": "#b45309"
+  },
+  {
+    "name": "Smartfood",
+    "slug": "smartfood",
+    "letter": "S",
+    "segment": "Packaged Snacks",
+    "headquarters": "Plano, TX",
+    "signatureItem": "White Cheddar Popcorn, Movie Theater Butter & Sweet Collabs",
+    "description": "Iconic black-bag White Cheddar popcorn brand dropping seasonal kettle corn, Doritos mashups, and sweet-and-salty collabs.",
+    "accentColor": "#18181b"
+  },
+  {
+    "name": "Keebler",
+    "slug": "keebler",
+    "letter": "K",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Fudge Stripes, E.L. Fudge & Limited-Edition Collabs",
+    "description": "Hollow Tree cookie staple rolling out seasonal Fudge Stripes flavors, movie tie-ins, and nostalgic shortbread treats.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Slim Jim",
+    "slug": "slim-jim",
+    "letter": "S",
+    "segment": "Packaged Snacks",
+    "headquarters": "Chicago, IL",
+    "signatureItem": "Original Meat Sticks, Monster Sticks & Spicy Collabs",
+    "description": "Convenience-store meat-stick legend launching bold spicy flavors, Sonic/Buffalo Wild Wings collabs, and Savage-sized sticks.",
+    "accentColor": "#eab308"
+  },
+  {
+    "name": "Combos",
+    "slug": "combos",
+    "letter": "C",
+    "segment": "Packaged Snacks",
+    "headquarters": "Newark, NJ",
+    "signatureItem": "Cheddar Cheese Pretzel, Pizzeria & Buffalo Blue Cheese",
+    "description": "Road-trip stuffed pretzel and cracker classic known for Pizzeria, Cheddar Cheese, and limited-time bold savory fillings.",
+    "accentColor": "#2563eb"
+  },
+  {
+    "name": "KIND",
+    "slug": "kind",
+    "letter": "K",
+    "segment": "Packaged Snacks",
+    "headquarters": "New York, NY",
+    "signatureItem": "Dark Chocolate Nuts & Sea Salt Bars, Frozen Bars & Granola",
+    "description": "Nut-bar and frozen-treat brand launching dairy-free KIND Frozen bars, seasonal flavors, and crunchy breakfast clusters.",
+    "accentColor": "#18181b"
+  },
+  {
+    "name": "Waffle House",
+    "slug": "waffle-house",
+    "letter": "W",
+    "segment": "Casual & Diner",
+    "headquarters": "Norcross, GA",
+    "signatureItem": "All-Star Special, Scattered & Smothered Hashbrowns & Pecan Waffles",
+    "description": "24/7 Southern diner icon beloved for golden waffles, custom hashbrown combos, patty melts, and occasional seasonal pie & syrup drops.",
+    "accentColor": "#facc15"
+  },
+  {
+    "name": "Church's Texas Chicken",
+    "slug": "churchs-texas-chicken",
+    "letter": "C",
+    "segment": "Fast Food",
+    "headquarters": "Atlanta, GA",
+    "signatureItem": "Honey-Butter Biscuits, Spicy Fried Chicken & Fried Okra",
+    "description": "Bold Southern fried chicken chain famous for Honey-Butter Biscuits, jalapeño bombers, and value-packed Texas chicken deals.",
+    "accentColor": "#dc2626"
+  },
+  {
+    "name": "Wetzel's Pretzels",
+    "slug": "wetzels-pretzels",
+    "letter": "W",
+    "segment": "Coffee & Bakery",
+    "headquarters": "Pasadena, CA",
+    "signatureItem": "Wetzel Bitz, Sinful Cinnamon & Pizza Bitz",
+    "description": "Mall and boardwalk soft-pretzel favorite dropping limited-time sweet and savory Bitz, frozen lemonades, and boba drinks.",
+    "accentColor": "#1d4ed8"
   }
 ];
 
