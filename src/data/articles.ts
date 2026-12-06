@@ -1,6 +1,11 @@
 import autoOriginalsJson from "./auto-originals.json";
 
-export type ArticleType = "Review" | "News" | "Limited-Time Offer" | "Deal";
+export type ArticleType =
+  | "Review"
+  | "News"
+  | "Limited-Time Offer"
+  | "Deal"
+  | "Brand Stunt";
 
 export interface ReviewSpec {
   rating: number; // out of 10
@@ -1930,6 +1935,37 @@ export const BRANDS: BrandInfo[] = [
 // Never add fabricated taste-test scores; roundups omit `review` until tasted in person.
 export const ARTICLES: Article[] = [
   {
+    id: "orig-airheads-candy-chicken-sandy-brand-stunt",
+    slug: "airheads-candy-chicken-sandy-brand-stunt",
+    title:
+      "Move Over, Popeyes: We Are Ready to Review the Airheads Candy Chicken Sandy (Yes, It's a Joke Drop)",
+    seoTitle:
+      "Airheads Candy Chicken Sandy: Playful Brand Stunt in the Chicken Sandwich Wars",
+    seoDescription:
+      "Heads up — not a real menu item! Airheads proudly entered the Chicken Sandwich Wars with a crispy chicken sandwich on a bun woven from sour rainbow Airheads Xtremes Belts.",
+    subtitle:
+      "Airheads proudly entered the Chicken Sandwich Wars with a crispy chicken sandwich served on a bun woven out of sour rainbow Airheads Xtremes Belts — and honestly, our taste-test clipboard is ready.",
+    type: "Brand Stunt",
+    brand: "Airheads",
+    brandSlug: "airheads",
+    category: "Chicken & Wings",
+    publishedAt: "2026-12-06",
+    publishedTimestamp: "2026-12-06T11:20:00Z",
+    publishedDateFormatted: "Dec 6, 2026",
+    author: "BrandBite Desk",
+    image: "/images/reviews/airheads-candy-chicken-sandy-brand-stunt.jpg",
+    imageAlt:
+      "Airheads Original Candy Chicken Sandy — crispy fried chicken sandwich served on a bun woven from sour rainbow Airheads Xtremes Belts",
+    excerpt:
+      "Heads up: not a real drive-thru item! Airheads proudly entered the Chicken Sandwich Wars with a crispy chicken sandwich on a bun woven out of sour rainbow Airheads Xtremes Belts.",
+    tags: ["airheads", "brand-stunt", "chicken-sandwich-wars", "candy"],
+    body: [
+      "Popeyes, Chick-fil-A, and KFC have spent years trading blows in the Chicken Sandwich Wars — and apparently the entire time, they were sleeping on the most chaotic contender in the candy aisle.",
+      "Right on the [official Airheads Latest page](https://www.airheads.com/latest/), the candy brand is still proudly celebrating **\"The Original Candy Chicken Sandy\"**: a crispy fried chicken sandwich stacked inside a bun made entirely out of sour rainbow **Airheads Xtremes Belts**. As Airheads puts it, it was *\"the first and only candy to enter the chicken wars and totally dominate for a whole day.\"*",
+      "**Why we're ridiculously excited (strictly in spirit):** Look, we take our crispy chicken sandwiches seriously around here — brioche buns, dill pickles, spicy mayo, the whole deal. Naturally, the next logical culinary evolution is swapping toasted brioche for tart, sugar-dusted rainbow taffy belts that will absolutely glue your jaw shut before you finish bite two. Do we have questions? Several. Would we still bravely line up at the Airheads food truck with a 10-point scorecard if they ever bring it back? Without hesitation.",
+    ],
+  },
+  {
     id: "orig-entenmanns-hot-cocoa-marshmallow-donuts-review-2026",
     slug: "entenmanns-hot-cocoa-marshmallow-donuts-review-2026",
     title:
@@ -2274,4 +2310,5 @@ export const ARTICLE_TYPES: ("All" | ArticleType)[] = [
   "News",
   "Limited-Time Offer",
   "Deal",
+  "Brand Stunt",
 ];

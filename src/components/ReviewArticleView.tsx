@@ -1210,6 +1210,18 @@ export function ReviewArticleView({
             </section>
           )}
 
+          {article.type === "Brand Stunt" && (
+            <div
+              role="note"
+              className="rounded-2xl border border-fuchsia-500/35 bg-fuchsia-500/[0.08] px-4 sm:px-5 py-3.5 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed"
+            >
+              <span className="font-black text-fuchsia-700 dark:text-fuchsia-300">
+                🎭 Brand Stunt Alert (Not Actually on Menus):
+              </span>{" "}
+              Heads up — this is a playful comedic brand gag, not a real permanent menu item you can walk into a drive-thru and order. We&apos;re playing along because it&apos;s genuinely funny.
+            </div>
+          )}
+
           {/* Editorial Body (with tasteful mid-article Original callout on longer pieces) */}
           <div className="space-y-5 text-base text-[var(--text-primary)] leading-relaxed">
             {article.body.map((paragraph, idx) => (
