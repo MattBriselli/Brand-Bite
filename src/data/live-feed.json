@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-06T12:17:51.446Z",
-  "totalItems": 1211,
+  "lastSyncedAt": "2026-12-06T14:34:24.214Z",
+  "totalItems": 1296,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 3
+      "count": 4
     },
     {
       "id": "burger-taco-wire",
@@ -66,7 +66,7 @@
       "url": "https://news.google.com/rss/search?q=(%22McDonald%27s%22+OR+%22Burger+King%22+OR+%22Wendy%27s%22+OR+%22Taco+Bell%22+OR+%22Sonic+Drive-In%22+OR+%22Whataburger%22+OR+%22Jack+in+the+Box%22+OR+%22Culver%27s%22+OR+%22Shake+Shack%22+OR+%22Arby%27s%22)+(menu+OR+limited-time+OR+launch)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 24
+      "count": 23
     },
     {
       "id": "regional-burger-mexican-wire",
@@ -114,7 +114,7 @@
       "url": "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 24
+      "count": 23
     },
     {
       "id": "trader-joes-new-drops",
@@ -170,7 +170,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish+crackers%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 11
+      "count": 12
     },
     {
       "id": "fastfoodpost",
@@ -218,7 +218,7 @@
       "url": "https://www.bevnet.com/feed/",
       "homepage": "https://www.bevnet.com",
       "status": "ok",
-      "count": 1
+      "count": 3
     },
     {
       "id": "candy-chips-grocery-wire",
@@ -258,7 +258,7 @@
       "url": "https://www.foodrepublic.com/feed/",
       "homepage": "https://www.foodrepublic.com",
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     {
       "id": "chowhound",
@@ -266,10 +266,182 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 2
+      "count": 4
+    },
+    {
+      "id": "inspire-brands-press",
+      "name": "Inspire Brands Newsroom",
+      "url": "https://stories.inspirebrands.com/feed/",
+      "homepage": "https://stories.inspirebrands.com/",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "id": "first-watch-press",
+      "name": "First Watch Newsroom",
+      "url": "https://firstwatch.com/feed/",
+      "homepage": "https://firstwatch.com/newsroom/",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "id": "hi-chew-press",
+      "name": "HI-CHEW Newsroom",
+      "url": "https://www.hi-chew.com/blogs/news.atom",
+      "homepage": "https://www.hi-chew.com/blogs/news",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "id": "jets-pizza-press",
+      "name": "Jet's Pizza Newsroom",
+      "url": "https://www.jetspizza.com/feed/",
+      "homepage": "https://www.jetspizza.com/press/",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "id": "papa-johns-press",
+      "name": "Papa Johns Press Room",
+      "url": "https://ir.papajohns.com/news-events/news-releases/rss",
+      "homepage": "https://ir.papajohns.com/news-events/news-releases",
+      "status": "ok",
+      "count": 6
+    },
+    {
+      "id": "taco-johns-press",
+      "name": "Taco John's Newsroom",
+      "url": "https://tacojohns.com/feed/",
+      "homepage": "https://tacojohns.com/newsroom/",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "id": "tgi-fridays-press",
+      "name": "TGI Fridays Newsroom",
+      "url": "https://tgifridays.com/feed/",
+      "homepage": "https://tgifridays.com/news/",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "id": "official-qsr-coffee-press",
+      "name": "Official Fast Food & Coffee Newsrooms",
+      "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "homepage": "https://news.google.com",
+      "status": "ok",
+      "count": 16
+    },
+    {
+      "id": "official-cpg-snacks-press",
+      "name": "Official Snack, Cereal & Drink Newsrooms",
+      "url": "https://news.google.com/rss/search?q=(site:news.kraftheinzcompany.com+OR+site:pepsico.com/our-stories+OR+site:coca-colacompany.com/media-center+OR+site:generalmills.com/news+OR+site:thehersheycompany.com/en_us/home/newsroom+OR+site:ferrero.com+OR+site:mondelezinternational.com/news+OR+site:benjerry.com/about-us/media-center+OR+site:kellanova.com/us/en/news)+when:45d&hl=en-US&gl=US&ceid=US:en",
+      "homepage": "https://news.google.com",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "id": "official-sitdown-grocery-press",
+      "name": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "url": "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
+      "homepage": "https://news.google.com",
+      "status": "ok",
+      "count": 4
     }
   ],
   "items": [
+    {
+      "id": "chowhound-1c89df663b50",
+      "title": "Forget Canned And Rotisserie Chicken — Amp Up Chicken Salad With This Spicy Trader Joe's Find",
+      "url": "https://www.chowhound.com/2334063/chicken-salad-trader-joes-spicy-chili-lime-chicken/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2026-12-06T13:05:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "This delicious and spicy Trader Joe's protein is all you need for a delicious chicken salad that you can make in a snap, no canned chicken needed.",
+      "image": "https://www.chowhound.com/img/gallery/forget-canned-and-rotisserie-chicken-amp-up-chicken-salad-with-this-spicy-trader-joes-find/l-intro-1796241865.jpg",
+      "tags": [
+        "Cooking",
+        "Trader Joe's"
+      ]
+    },
+    {
+      "id": "mashed-b7cdba3b3d18",
+      "title": "Trader Joe's Shoppers Still Miss This Discontinued Snack Years Later",
+      "url": "https://www.mashed.com/2327972/discontinued-snack-trader-joes-shoppers-still-miss/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-06T13:03:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "This product hasn't been on TJ's shelves since 2022, and people are still talking about it. Learn which chips customers aren't so chipper about being pulled.",
+      "image": "https://www.mashed.com/img/gallery/trader-joes-shoppers-still-miss-this-discontinued-snack-years-later/l-intro-1795617790.jpg",
+      "tags": [
+        "Trader Joe's"
+      ]
+    },
+    {
+      "id": "chicken-wings-wire-08440793a936",
+      "title": "KFC Japan starts Christmas early with new “Flying Christmas” menu, but is it a deal worth trying? - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLTNnLThuc3pteTFpSmZZS0JCbi1Sb3p2Rl95ZktmRTBrN1lTTURXaGEzZWpZQWY3OFkzOE1oLUVoaW9kOUNXRzNNQVdtbjFuOHZTZWZVclI2THNWZ0ZEOF9leEJRZ08tNExBemNVNS1zWXdhc0o2Z0Z5dE0tV3BEdVdvQkZadUU5MnZnb3BJamxtOVdsRk9Nb0RlTmxOYzZoWDJtemIyZVhTWGxFV3lwbWxJRXRqOGZFR1Y4bkRsY1UzZy1hMHpN0gHMAUFVX3lxTFBIWTJISnlxbjRlZUNpdWtseTdva1hPc3lJQV9LU1k1Z3paeDRJVFY5Vm1tS0xRRXdDYktMSGxtaU9IbnFySnNuVTNjQkdrRXZyRzUwVXhCMG5ZZk5YOFRmSEoyc2ZBb0tfZmlrdk1ka3h2TUxkOXhxTWZoNHJ1UTNlYlh1TV9CMW5lVXlDdTJiTWttN1cyQjkxUkxKeXktdFd5TFJmQkJ0ZzRSS1F5a2JlQjlMMmUycWdNWldSM2g1a0lUOG9TRF9ienBPMw?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-06T13:00:14.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "Deal",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by SoraNews24 • Filed under KFC (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-bb2ea3c58097",
+      "title": "A South Carolina Woman Says Her Applebee’s Spinach Dip Came With Dip on 1 Chip; the TikTok Drew 861,900 Views - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNbTlkdjFtbWdSR29PZzhFRnZDT01aSDVCU3JkZzV6YkdHNDd4TzhtZS1zTTJTY2tWRGREcVpQQ1ZublRDZHc1clVrMnJ3Nlo1bHE1M3BGM05ScDlNLS1SdW53Wm1GWnhwcEdnWmxTb09MSVhTWFFkeHZpajlhLVdMNXBhUkdkS2FzejJsdmZWREdadWdRS2JZeXBmMWpUcWg3M25UZktnWEhUa1FlRTF6d1U5RlMxalRkSV9JYk1kUURJS0hkOV9VR3QxdWUtbDNyYkR1UjNmMGJkdWdMZ29YTjNLejVYWDNXbVc1aFlXVUJvTTJIeDZVX3c2R1hNSmt4TWxGNg?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-06T12:49:29.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Applebee's",
+      "brandSlug": "applebees",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Applebee's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chowhound-613e5da3ee2b",
+      "title": "Which Longhorn Steakhouse Lunch Plate Packs The Most Protein?",
+      "url": "https://www.chowhound.com/2334067/which-longhorn-steakhouse-lunch-plate-most-protein/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2026-12-06T12:05:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "LongHorn Steakhouse",
+      "brandSlug": "longhorn-steakhouse",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Grabbing lunch at Longhorn Steakhouse and want to order the plate with the most protein? Pick one of these two hearty options that contain 48 grams each.",
+      "image": "https://www.chowhound.com/img/gallery/which-longhorn-steakhouse-lunch-plate-packs-the-most-protein/l-intro-1796242181.jpg",
+      "tags": [
+        "Restaurants"
+      ]
+    },
     {
       "id": "dailymeal-2a55235447e2",
       "title": "5 Big Changes Coming To McDonald's In 2027",
@@ -288,6 +460,25 @@
       "tags": [
         "Restaurant News",
         "McDonald's"
+      ]
+    },
+    {
+      "id": "tastingtable-31fe2e51f460",
+      "title": "7 Ways LongHorn Steakhouse Outshines Rival Steak Chains",
+      "url": "https://www.tastingtable.com/2330424/reasons-longhorn-steakhouse-outshines-rival-chains/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-06T11:20:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Texas Roadhouse",
+      "brandSlug": "texas-roadhouse",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Texas Roadhouse and Outback loom large over the steakhouse world, but LongHorn has some tricks of its own. Here are seven ways it stands apart from both rivals.",
+      "image": "https://www.tastingtable.com/img/gallery/7-ways-longhorn-steakhouse-outshines-rival-steak-chains/l-intro-1796025942.jpg",
+      "tags": [
+        "Casual Dining"
       ]
     },
     {
@@ -310,6 +501,25 @@
         "Fast Food",
         "Shopping Tips",
         "Food Facts"
+      ]
+    },
+    {
+      "id": "mashed-a050a915ca8c",
+      "title": "Who Makes Costco's Kirkland Signature Frozen Lasagna?",
+      "url": "https://www.mashed.com/2323497/who-makes-costco-kirkland-signature-frozen-lasagna/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-06T04:03:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "We love us a big pan of Kirkland Signature lasagna from Costco, which is handy to have in the freezer to feed a crowd, so we dug around to learn who makes it.",
+      "image": "https://www.mashed.com/img/gallery/who-makes-costcos-kirkland-signature-frozen-lasagna/l-intro-1795203538.jpg",
+      "tags": [
+        "Costco"
       ]
     },
     {
@@ -351,6 +561,65 @@
       "tags": [
         "Cook",
         "Stores And Chains"
+      ]
+    },
+    {
+      "id": "chowhound-671298dc4a3e",
+      "title": "Roasted Potatoes Go From Boring To Bold When You Top Them Taco Bell Style",
+      "url": "https://www.chowhound.com/2334034/taco-bell-cheesy-fiesta-roasted-potatoes/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2026-12-06T02:25:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Taco Bell gets creative with its menu items, and you can bring a zesty, spicy taste of its menu to your homemade roasted potatoes with a few ingredients.",
+      "image": "https://www.chowhound.com/img/gallery/roasted-potatoes-go-from-boring-to-bold-when-you-top-them-taco-bell-style/l-intro-1796408510.jpg",
+      "tags": [
+        "Fast Food",
+        "Cooking"
+      ]
+    },
+    {
+      "id": "mashed-b83c7297c1bf",
+      "title": "The Simple McDonald's Order That Upgrades A Chicken Sandwich Into A Hearty Club",
+      "url": "https://www.mashed.com/2321017/upgrade-mcdonalds-chicken-sandwich-diy-club/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-06T02:03:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "This club sandwich ordering tip upgrades the McCrispy into something even more delicious. Here's how it works and why you should try it out!",
+      "image": "https://www.mashed.com/img/gallery/the-simple-mcdonalds-order-that-upgrades-a-chicken-sandwich-into-a-hearty-club/l-intro-1795031423.jpg",
+      "tags": [
+        "McDonald's"
+      ]
+    },
+    {
+      "id": "chowhound-d815462c7c7c",
+      "title": "For Broccoli You Actually Want To Eat, Make It Like Longhorn Steakhouse",
+      "url": "https://www.chowhound.com/2331600/longhorn-steakhouse-broccoli-copycat/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2026-12-06T01:35:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "LongHorn Steakhouse",
+      "brandSlug": "longhorn-steakhouse",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Broccoli is famously a derided side by many a child, but if you make it like Longhorn Steakhouse, it should quickly become an all-age favorite.",
+      "image": "https://www.chowhound.com/img/gallery/for-broccoli-you-actually-want-to-eat-make-it-like-longhorn/l-intro-1796231623.jpg",
+      "tags": [
+        "Restaurants",
+        "Cooking"
       ]
     },
     {
@@ -2052,6 +2321,23 @@
       "tags": []
     },
     {
+      "id": "cpg-breakfast-snacks-bevs-wire-2104bfd74588",
+      "title": "One popular bowl game standing out as top option for Clemson football. Here’s why - The State",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcVFGZjVvQjJxWmdDQzZnU1NTckU1Z0NXRG1RZmRNUUtSVTA3N2szQzRxQ2VIcUZqWXlCSEpDRXFWOVRFTU1aTWk5XzIxVGxMVmRUY1JtV3F6R1VhYWhFZ1BaNWhOanRYcW53OGIxaFNxNTZtazhKU2VkY252MWNPWXFXUlFVeVl4TGh1UNIBjAFBVV95cUxOMlVHUXc2aHoyU2xxbmdocEpMZFJpczFlNkNMN1N1V081TWo2Uk9oZlk5VVZ2c2hzSk0xclRhY3NZTHMtMGVBbGJoQk1DYmd2MDBzSExuV1Q1TVF0ZlFKU0JIWVlzN1NLN3hhbE1KZEFBUm11TXQweHdHbW82SHFaa0tuVngzQ1NDNmk5Qw?oc=5",
+      "sourceId": "cpg-breakfast-snacks-bevs-wire",
+      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-12-04T18:20:43.000Z",
+      "publishedFormatted": "Dec 4, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by The State • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cult-grocery-snacks-wire-9602755e962b",
       "title": "Major gas station chain to nearly double store count in Michigan in 2027, here’s where they’re planned - MLive.com",
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNN25ISktkSmNpNGtjTURwM3doVVltd3pWZEd6WHNUVnFKMlJSUU1TTjlzTndRTjZtR0w3ZEF4bmM5UC1ZbnFGQzJ1ckdFWHR0d016X0Q0b3dHUFI2cF9ndFRxaHBUVHd6RVRXbzZWYzhqZWUzUjlBaXlRaEpjaGFCZHJMQ0QwWkNNakdoZFNmcU0tQzhpcXpManZCUDBuckNhdTdMdFNpSnplbXdKNWxnQTZUcUVOSmpTeGhwMHZjR0c1MkRmVHFhYXdfdnVLZDRxc0JvVzJB?oc=5",
@@ -2094,8 +2380,8 @@
       "sourceBadgeColor": "#7e22ce",
       "publishedAt": "2026-12-04T18:00:00.000Z",
       "publishedFormatted": "Dec 4, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
+      "brand": "Cheerios",
+      "brandSlug": "cheerios",
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "If you want to skip the cereal bowl and spoon to get your Cheerios fix, Cheerios Protein Shakes will help ensure you have fewer dishes to wash. Combining oat flour and ultra-filtered milk gives each shake 15 grams of protein and 3 grams of fiber. Each 11-ounce bottle has just 5 grams of sugar, plus added vitamins and minerals.",
@@ -2250,6 +2536,26 @@
       "image": "https://www.qsrmagazine.com/wp-content/uploads/2026/12/workplacelawsuit.jpg",
       "tags": [
         "Story"
+      ]
+    },
+    {
+      "id": "bevnet-c365d277cbfd",
+      "title": "Celsius Looks to ‘Stabilize’ In 2027 With Innovation, Smaller Cans",
+      "url": "https://www.bevnet.com/news/2026/celsius-looks-to-stabilize-in-2027-with-innovation-smaller-cans",
+      "sourceId": "bevnet",
+      "sourceName": "BevNET (Drinks & Energy)",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-12-04T17:33:32.000Z",
+      "publishedFormatted": "Dec 4, 2026",
+      "brand": "Alani Nu",
+      "brandSlug": "alani-nu",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "After another banner year for Alani Nu, Celsius Holdings is shifting focus to stabilize its flagging core Celsius brand with new innovations beginning in Q1 2027.",
+      "image": "https://dg6qn11ynnp6a.cloudfront.net/wp-content/uploads/2026/08/07152820/2026-08-07-rockstar-founder-russ-savage-calls-for-celsius-lea-square-crop.png",
+      "tags": [
+        "Headlines",
+        "Top Feature"
       ]
     },
     {
@@ -2599,8 +2905,8 @@
       "brand": "Fast-Food & Snack Desk",
       "brandSlug": "industry-wire",
       "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Almost a third of surveyed U.S. households are changing what they eat and drink because somebody within their family uses the weight loss medication, Dunnhumby said.",
+      "category": "Frozen & Grocery",
+      "excerpt": "Almost a third of surveyed U.S. households changed what they eat because somebody within their family uses weight loss medication, Dunnhumby said.",
       "image": "https://imgproxy.divecdn.com/biGg1HjAkuRgjrpc5jyu3-IlFrXpROMjqwlIP6O_gX8/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjcyNDQyNTU3LmpwZw==.webp",
       "tags": []
     },
@@ -5904,9 +6210,9 @@
       ]
     },
     {
-      "id": "trader-joes-new-drops-ca4771d7e014",
-      "title": "Trader Joe’s Has a Nostalgic New Dessert, and Shoppers Are ‘Buying 5’ - AOL.com",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQ3ZoSmtxVlV4SXpSWTJUQ2h3d284aFVMc0lXUVFPaGRubUtvNGxXSEloSl94T3RUYVJoNGZhcXk3anVpOW5pUXdLU2gyRkwtVWs1THdaYWd1SVZ0SVI2a1lsakY1V0pRSzVGNkwwdllHeHhGUkkwWjNaREVLcmtLR1p4d20yUWN6?oc=5",
+      "id": "trader-joes-new-drops-cb18bf5e3998",
+      "title": "Trader Joe’s Has a Nostalgic New Dessert, and Shoppers Are ‘Buying 5’ - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNd19JMWtIZGg5LU55V3h1Q1pzOHFWRTljb2ZTR01OLUlPM2VBOVpMR2FjWk5iYXdPY3JmaGlSWnlqOXA3UHRPWkRmWDFRclVrR2Z2ZEdSUVZKdENDU3hULXBoZ0J1VWp0a2Q2ODBFOV9iak1qeGJfeC1aLTV1ZnlqUV91SQ?oc=5",
       "sourceId": "trader-joes-new-drops",
       "sourceName": "Trader Joe's New Product Drops",
       "sourceBadgeColor": "#047857",
@@ -5916,7 +6222,7 @@
       "brandSlug": "trader-joes",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by AOL.com • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Allrecipes • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -7151,6 +7457,23 @@
       ]
     },
     {
+      "id": "official-qsr-coffee-press-7cc4b81da1ce",
+      "title": "Inside the next wave of Starbucks coffeehouse redesigns around the world - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdHdKbmMtaGVYWEE0R0hlSk5hR1pkaTBCTEtXS0dZOGlFd0dySjVwbVpFbHNBSmtsT0thVHA2aGxRSk9jaEV2UW9qb2x2eWctbF9YUEcwTjFJZTRoem8zYUJ5LWpsTjJ6OFU2WENEZGRHVFVXOHJhYkktQ1dEanlsektrN0xPQnNZTjI0enBGdkxrU09nV29NblBkdElReDROVEVacHktV3g5MGZRMU8tTDF3?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-02T17:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cult-grocery-snacks-wire-eb4ef2216e52",
       "title": "8 ALDI Items I Always Keep on Hand for Last-Minute Entertaining - Real Simple",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVGNta2QtSjdSaFhZaFVhMGxJeFc2SWsxd3djZU5ySTBHWWdCejBfQ0lMYjdqNG5oNHh5Y3huMHVxZjU5RTlmRFVPNHJiMnFHWnFOWnRKdDlvMG9fdEF1V1A5dl9oZlBxYUM5WVR4UFM2dHl0U3NtQUVpQm5mMU5ncw?oc=5",
@@ -7476,6 +7799,25 @@
       "tags": []
     },
     {
+      "id": "first-watch-press-9b6a4ec6e9ea",
+      "title": "Meet Your New Brunch Bestie: First Watch Debuts Brunchy Buddy Plushies",
+      "url": "https://firstwatch.com/meet-your-new-brunch-bestie-first-watch-debuts-brunchy-buddy-plushies",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-12-02T15:08:01.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "Limited-Time Offer",
+      "category": "Breakfast & Diners",
+      "excerpt": "The new limited-edition blind box collection turns fan-favorite menu items into a crew of collectible characters BRADENTON, Fla. – December 2, 2026 – Meet the newest crew at the First Watch table: Brunchy Buddies, the restaurant’s first-ever collection of limited-edition blind box plushies.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/12/FW_Brunchy-Buddies_019-1280x853.jpg",
+      "tags": [
+        "press-release"
+      ]
+    },
+    {
       "id": "coffee-sweets-wire-db7245f97e4d",
       "title": "Dunkin' adds to holiday menu with Peppermint Mocha, Sugar Cookie drinks - Burlington Free Press",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYmQ3aWtGZGdzdG5TdE90U0VreVZ5d0xwMzFCYnNYU09pMG9YSmt2aGhjMmJabGQ0V3dFRmFVdkZ2V214cU5MWUFaR3lib1JBenZhTFA2S3l3cjh4Tm1OQXhfc1FSckFQOGNqdzNjOW1RWUdibER0YXBJQ2E3eXoxc3BoY3pkX2ZUZElrejg4b3lqMlV0cHFsNHJSM2tuN3UzMmdKN2ptYzdTVEtHQUJsRXlodmFoYWNTc3hyRFNkbUI0cEhhR0FTdmsyNHptTzFQeVBUZA?oc=5",
@@ -7522,8 +7864,8 @@
       "sourceBadgeColor": "#b45309",
       "publishedAt": "2026-12-02T15:00:00.000Z",
       "publishedFormatted": "Dec 2, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
+      "brand": "Slim Jim",
+      "brandSlug": "slim-jim",
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "The Slim Jim maker will streamline to three segments after CEO John Brase promised &ldquo;bold decisions&rdquo; to improve the company.",
@@ -8195,21 +8537,23 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-e8c4d85b0715",
-      "title": "Dunkin’® Sweetens Holiday Traditions with New Seasonal Menu and a Play-Doh® Collaboration - Morningstar",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNM2wzQVAydzY1T280WlJHQXJzTzNGVkkwSU5OcUNfb0R1YlVXZVFqcnBNUFBfV1dfZWxxWnA3M001SVQwUXdKMkgwZjNxM0JIQ0ExSnVhQWJwQWIxNlpBclRVS3RwZ0U1NDRXdFh5eUpjdjlSX2paWlF2OFRrQl9BXy1jN2kyV2tvUDFJcXNJc2kwVkhEVlVRTDhSY18wdG1xS2xVbTZBQ1A4dGRvNjRFNmxzQVFLN24zMHVjM2xGM3M0ZEJHMS1ldlB0c0dpQi1yTXdxREcxZEt1LTBsRjQ3aE1B?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
+      "id": "inspire-brands-press-48719e75a8f8",
+      "title": "Dunkin’® Sweetens Holiday Traditions with New Seasonal Menu and a Play-Doh® Collaboration",
+      "url": "https://stories.inspirebrands.com/dunkin-play-doh-collaboration/?utm_source=rss&utm_medium=rss&utm_campaign=dunkin-play-doh-collaboration",
+      "sourceId": "inspire-brands-press",
+      "sourceName": "Inspire Brands Newsroom",
+      "sourceBadgeColor": "#c2410c",
       "publishedAt": "2026-12-02T10:00:00.000Z",
       "publishedFormatted": "Dec 2, 2026",
       "brand": "Dunkin'",
       "brandSlug": "dunkin",
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by Morningstar • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
+      "excerpt": "New Sugar Cookie Milk beverages, returning Peppermint Mocha favorites and a playful new Play-Doh collection help guests share holiday joy all season long This holiday season, Dunkin’ is making it easy to show up with something everyone loves.",
+      "image": "https://i0.wp.com/stories.inspirebrands.com/wp-content/uploads/2026/12/2026-Inspire-Stories-Header-1750x908-41.png?fit=1750%2C908&ssl=1",
       "tags": [
+        "Dunkin'",
+        "trending",
         "Brand Crossover"
       ],
       "isCrossover": true,
@@ -9391,6 +9735,27 @@
       "tags": []
     },
     {
+      "id": "inspire-brands-press-377d70273a7a",
+      "title": "Buffalo Wild Wings® is Making Spirits Bright with the $6 Mistletoe Margarita",
+      "url": "https://stories.inspirebrands.com/buffalo-wild-wings-mistletoe-margarita/?utm_source=rss&utm_medium=rss&utm_campaign=buffalo-wild-wings-mistletoe-margarita",
+      "sourceId": "inspire-brands-press",
+      "sourceName": "Inspire Brands Newsroom",
+      "sourceBadgeColor": "#c2410c",
+      "publishedAt": "2026-12-01T20:25:37.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Buffalo Wild Wings",
+      "brandSlug": "buffalo-wild-wings",
+      "type": "Deal",
+      "category": "Chicken & Wings",
+      "excerpt": "Holiday cheers are only $6 at B-Dubs®, with even more craveable value all season long Meet us under the mistletoe…for a $6 margarita. This holiday season, Buffalo Wild Wings is serving up the Mistletoe Margarita, a festive cocktail available for just $6 for a limited time.",
+      "image": "https://i0.wp.com/stories.inspirebrands.com/wp-content/uploads/2026/11/2026-Inspire-Stories-Header-1750x908-40-2.png?fit=1750%2C908&ssl=1",
+      "tags": [
+        "Buffalo Wild Wings",
+        "Food",
+        "trending"
+      ]
+    },
+    {
       "id": "delish-4198164989d2",
       "title": "These 15 Ritz Cracker Recipes Make The Most Out Of The Salty, Buttery Snack",
       "url": "https://www.delish.com/cooking/recipe-ideas/a74578943/best-ritz-cracker-recipes/",
@@ -10128,6 +10493,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-78f71859c3cd",
+      "title": "The Ultimate 2026 Dunkin’® Holiday Gift Guide - Dunkin' Donuts",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIWXJRNTE3V2ZNcWRYTkZEY29JQjg2ZEpsX0NUSHllMnRzWVladkRNTGpSU1JuX09OUzlCNjVGbXFjYWY0WEs4Rk04N3dmWkN4Z21fVXZOdnlqeGE5Q1ZNSURvdVJRMXdBMkQ3TlVaU2VUNFU?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-01T17:06:42.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "burger-taco-wire-634c2f49d3c3",
       "title": "Burger King launches new Peanuts holiday menu. See the Snoopy beanies, meals - Democrat and Chronicle",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQV05BNnNfX3pOdzZfNzh4M1lHZDAyYVNLSXdlRXdpekZsSU9mMmJsUi1RU1pkMjdRZXpkWmJYTHFrU2ptVDJsS0t0RmNOdVF0ODdkTU5TclRhemktUmNSUUw5U01CNkZQMndNbVA5dW01RDEzZnI5ZDI0Qk04cEdKYnJiSFREdlRfUDRiQTNpbmZHRUxueGQxMGVGd1YtUWZPLUZObU9hdnhYUHlMN2F3MEJBQ2pobTI5VEE?oc=5",
@@ -10338,6 +10720,27 @@
       "excerpt": "Reported by Tasting Table • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "bevnet-9498b3485a8c",
+      "title": "Taste Radio: Liquid Death Wants To Sell Out. Just Not The Way You’re Thinking.",
+      "url": "https://www.bevnet.com/news/2026/taste-radio-liquid-death-wants-to-sell-out-just-not-the-way-youre-thinking",
+      "sourceId": "bevnet",
+      "sourceName": "BevNET (Drinks & Energy)",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-12-01T16:26:20.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Liquid Death",
+      "brandSlug": "liquid-death",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Liquid Death didn’t become a cultural phenomenon by playing it safe. But turning irreverent marketing into a mainstream business takes more than a few killer campaigns.",
+      "image": "https://dg6qn11ynnp6a.cloudfront.net/wp-content/uploads/2026/12/01112554/Taste-Radio-New-Episode-970-1795539896189.png",
+      "tags": [
+        "Headlines",
+        "Taste Radio Podcast",
+        "Top Feature"
+      ]
     },
     {
       "id": "qsrmag-0fe93410affe",
@@ -12242,6 +12645,23 @@
       ]
     },
     {
+      "id": "official-qsr-coffee-press-b67c00120f3e",
+      "title": "20 Years of Joy Deserves a Coffee! Dunkin’® Celebrates Giving Tuesday with 1 Million Free Coffees - Dunkin' Donuts",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUlF3SU1WTUM1QktxdEgxb3IzVWhjbGJXLXdBd3EwamFCT2RPQ3dEN3NOQTBjZkZWRTVaNFZlQzFEbmhvSFNkVGpkUU5XWUhsX1NUcVM0b21OeW1JbWxFUjBOUmZVUDRMSVRwVVR4Wm4xeVdDTmxKV1ZoRzkzZ0xVdEhDU3dJMWJqYzB6UmJzSFc0LVh0NmRUUXRPal9mQ3pBdVE?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-30T22:11:12.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "burger-taco-wire-66cfb1734d52",
       "title": "Burger King Releasing New Peanuts Holiday Menu and Collectibles for 2026 - Mickey Visit",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOa0VjWnRaUm1Wc2JFV29hWUtETWQ3cnNXTy1jMHNERmNqNkRCNjAyakJZdzh3QzhsUDhnWF9hUk43THJXWFlLX0FUZjZLU3I4cVdUalY4RWFndnJXaDVjWVVldHYycDhDMm4xT1VCWmloTHlQVlhLQm5pbjE4OFp2VUFkYlh4RzUweFdnbTFZUnI?oc=5",
@@ -12694,8 +13114,8 @@
       "sourceBadgeColor": "#7e22ce",
       "publishedAt": "2026-11-30T20:00:00.000Z",
       "publishedFormatted": "Nov 30, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
+      "brand": "Alani Nu",
+      "brandSlug": "alani-nu",
       "type": "Review",
       "category": "Coffee & Drinks",
       "excerpt": "Alani Nu Winter Wonderland is back, but it has a sugar cookie flavor this time instead of cranberry. (Spotted by DJ at Aldi.)",
@@ -13096,6 +13516,23 @@
       ]
     },
     {
+      "id": "official-cpg-snacks-press-6354f5477fcb",
+      "title": "Cinnamon Toast Crunch Goes Big on Snacking with New Big Squares, Now Three Times the Size - General Mills",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZWFVZ0dtMHFtXzZJR1VCUGN0cENGOXFhUXU4VDU0WWZMSUY3SDNuZkNRVUxJb1pCdExEaTVwOXhsVTM1WDR6MXFTNVFXR0pyeXQ0Ymg5TzlScktrRzlham1ZS1p4aWsxRk4wNzRvbHNwTWlpOXdYVTVIdjMyVEU1QkxYVkpjUlBmaV9tU25kSXVORVhRTktoSmp1YVFXSV8xV2hkeUVWRzVpR0l6ZFBtNVJ0TndpdnRndUU1bmR1WG9fQQ?oc=5",
+      "sourceId": "official-cpg-snacks-press",
+      "sourceName": "Official Snack, Cereal & Drink Newsrooms",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-30T17:22:21.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Cinnamon Toast Crunch",
+      "brandSlug": "cinnamon-toast-crunch",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by General Mills • Filed under Cinnamon Toast Crunch (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "mashed-5aa8e859923e",
       "title": "5 Disadvantages Of Choosing A BJ's Membership Over Costco Or Sam's Club",
       "url": "https://www.mashed.com/2324906/disadvantages-having-bjs-membership/",
@@ -13146,23 +13583,6 @@
         "Limited-Time",
         "News"
       ]
-    },
-    {
-      "id": "candy-chips-grocery-wire-5ba5792f3771",
-      "title": "Cinnamon Toast Crunch Goes Big on Snacking with New Big Squares, Now Three Times the Size - Business Wire",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYV8zbEdVVW54dnE0SFpOUG96X0ZyQXlBZ0wyTUJYSjZpekJidS1wOVQ2TUZhYVRHRGtIenRoZTY2OFJySHJKVkhaT2d3cDNYb1FSbjRzZHRrTTc4QS1IbUpWQVlXck5lMmFBbmtwXzJLOGhsQ2cxNDZGUXBkV3o1QlBCRThNSjdoLTB6LTl0YndROE16T1E1UjU4ZVJvcnkxbl9CMmluTmcxak9mTjR5QjB2N1B0bC1XdGhiNlROaFdfc1l4YVpMN3AzRVJ5WWtSYVJvbFNOWWxsczZyR0E?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-30T17:00:00.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "Cinnamon Toast Crunch",
-      "brandSlug": "cinnamon-toast-crunch",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Business Wire • Filed under Cinnamon Toast Crunch (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "coffee-sweets-wire-78432f4ca0ac",
@@ -13533,23 +13953,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-ba8d720187a5",
-      "title": "Domino’s serves up 50% off pizzas for Cyber Monday - Pizza Marketplace",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLUwyOW41ZDh2VUI0RnRiMUVIMWJjVVEyWjBTXzJqMFUtNUttc1gxRC15LWE5SEFzTWxwbU8tUHJQZ2NULTZhYXJWWmppQlJhc1VtaVZwcnlXYVRHbmpLelFmYVNLXzVzZkk1VlR4aXBlal84WXdRcEFPUm5uOFh1T05kQUR0LTFKT19nWl83M0g?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-30T14:33:15.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "Domino's",
-      "brandSlug": "dominos",
-      "type": "News",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Pizza Marketplace • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "chicken-wings-wire-79cded2afe0c",
       "title": "KFC Is Changing Its 11 Herbs and Spices for the First Time—and We Tried The New Chicken Early - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTnNLVk1rMGtiQmtXRmx5Z1d5cWdrU3V1eDNBOWF6eGhZbmFOaTl5QnQtVXJ2Z0hjN3I2WC1sM1Bpa3NQSUZVLVg5OXEzVTlLTGNKaHJqSWlmV1o1QS1RMXRDWUtWRFA5MGRZY0twc3NhRDlDU1o3X0FPRVR1aWgwRW1Idw?oc=5",
@@ -13802,6 +14205,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-f25f87ee8df8",
+      "title": "Spicy Sidekicks Plush Collectibles | Taco Bell® Newsroom - Taco Bell",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxONF9GQl9FbHZFYXhLX3A2U3UxOGJvSFNRcEV3UUNxcDlocTBSNHlxTXBXQUZ3T0t4TDNQU2tXTy1CU3dtNVF6Z094c19CX05NX1B5SmxsVFpVS0hCd2QyQzlNWlZkQmR3TXF0c3c2VmU5dnZlY25FY1dzVVZRRTFBazZxLWhoVGI0Q2RXNEJfakZBZw?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-30T13:38:45.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Taco Bell • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "nosh-102e1faa0c2a",
       "title": "Review: CirC Protein Bites Offer An Appealing & Premium Alternative to Bars",
       "url": "https://www.nosh.com/news/2026/review-circ-protein-bites-offer-an-appealing-premium-alternative-to-bars",
@@ -13925,6 +14345,23 @@
       "type": "Limited-Time Offer",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Hospitality & Catering News • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-sitdown-grocery-press-1c709fdb65ca",
+      "title": "Domino's® Serves Up 50% Off Pizzas for Cyber Monday - Domino's",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSkdSV1NvTzZrd044Q3JtRnNPT0lPemlzdkthYmRSMnc4LWdqNVg5X3BPeGRQWG9zQUhfN0RERGdJNnZZSGJoX3NJU294UEZrbG1PMzl6LWFnTFBNR0IyV0JxQWxhR1pXclJtY3IwVy1GNldqbGg1STRoRVFoblV6T2lQZHYwMFJWQnloZWdVRE94NTlPeDQyc19RZXU?oc=5",
+      "sourceId": "official-sitdown-grocery-press",
+      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "sourceBadgeColor": "#6d28d9",
+      "publishedAt": "2026-11-30T12:07:31.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Domino's",
+      "brandSlug": "dominos",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Domino's • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -14779,6 +15216,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-cc6b9c26d77a",
+      "title": "Bring Home the Dunkin’® Donutcracker with New Merch - Dunkin' Donuts",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOMWpmdVZnVl90cUFId1BSSkFhTDlqempScG1fanM0ZUdDQ0hXMzlzRmlWQlZSSGd2NjFYMTN4UGt2MlVFUkctM3V5TGdmTmp6YUtOaWxGMmdmaHlhZUhDQ0ZDN1VTcUVPMmZubDJCRV9FSF9BVUZzR3JxUnpPTHhVaFNxSUFuQ3Z0d0RKWmZB?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-27T08:00:00.000Z",
+      "publishedFormatted": "Nov 27, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-10a40cb2e670",
       "title": "Are there fast food deals on Black Friday 2026? Burger King, Arby's, Chipotle and more - Nacionale",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOM2NQNjl4bk9idTk0M0NDX2dCcEhvZWdIYmVuZjBrVEJSWGd6el9XOVU1MjFoWnpPTUI2WlA2S0toS1ZmamprOGtsZ3A0RGUxNnRMT0dyaWxRV25wYlM4aERjeTV5R2themtuaFRRSEl2dW9XYUdsNHQ1elZiVUhuaURMaEotNFVqM3VQZTBMbE5BUHczd0wteUVZd0Zsd29fV3VLVjkxZUsxVHpzQm5pUHFiYURqNzJMYm9xYzBUNA?oc=5",
@@ -15383,8 +15837,8 @@
       "sourceBadgeColor": "#ea580c",
       "publishedAt": "2026-11-24T20:14:54.000Z",
       "publishedFormatted": "Nov 24, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
+      "brand": "Uncrustables",
+      "brandSlug": "uncrustables",
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Demand for Uncrustables is growing faster than The J.M. Smucker Co. can produce the frozen peanut butter and jelly sandwiches, prompting the food giant to accelerate its manufacturing expansion as it works to reinvigorate other parts of its portfolio.",
@@ -15693,6 +16147,26 @@
       "image": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/11/skippymcpbwtwdl.jpeg?resize=600%2C450&ssl=1",
       "tags": [
         "Spotted on Shelves"
+      ]
+    },
+    {
+      "id": "inspire-brands-press-b4b9e3fdd6fd",
+      "title": "Dunkin’® Brings the Donutcracker to Life for Black Friday, Sweetening the Season with Free Donut Fridays and Exclusive Merch",
+      "url": "https://stories.inspirebrands.com/dunkin-donutcracker/?utm_source=rss&utm_medium=rss&utm_campaign=dunkin-donutcracker",
+      "sourceId": "inspire-brands-press",
+      "sourceName": "Inspire Brands Newsroom",
+      "sourceBadgeColor": "#c2410c",
+      "publishedAt": "2026-11-24T12:00:00.000Z",
+      "publishedFormatted": "Nov 24, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "Dunkin’ brings its 2026 holiday packaging designs to life for the first time with a 15-foot Donutcracker in Steubenville, Ohio The Donutcracker ushers in the return of Free Donut Fridays and inspires a limited-edition merch collection just in time for holiday gifting This Black Friday, Dunkin’ is bringing its holiday packaging designs to life as the…",
+      "image": "https://i0.wp.com/stories.inspirebrands.com/wp-content/uploads/2026/11/2026-Inspire-Stories-Header-1750x908-40-1.png?fit=1750%2C908&ssl=1",
+      "tags": [
+        "Dunkin'",
+        "trending"
       ]
     },
     {
@@ -16436,6 +16910,40 @@
       "tags": []
     },
     {
+      "id": "rotating-bakeries-scoops-wire-9e175ba19de3",
+      "title": "Insomnia Cookies Unveils Refreshed Brand Identity With OOH, Social Campaign - MediaPost",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPSEh2cmE0YkowWmlWSXVQYzZtcDBONmx6VWp6LWtPUzFta050eEVBZ3gxNnFnaUxzeHY3N2gtc1hjanVZMzJUMk42VkZUREl5TTJHU1kwaDNxMV9iU3VCT3I3cUtVbnlYRGpSSnl1UFdlZ1NSMTZHLXNzc1dTN2FwdnZwRG9xc2JBcEZYVk9TdTIwTTJXeEhmOWo4YlFaVkcxSHpNblpwYUs5RzdFRkw1NW9qUmk3X21RZGxBdW5nWVc?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-11-20T08:00:00.000Z",
+      "publishedFormatted": "Nov 20, 2026",
+      "brand": "Insomnia Cookies",
+      "brandSlug": "insomnia-cookies",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by MediaPost • Filed under Insomnia Cookies (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-3b5aa055dd19",
+      "title": "CHIPOTLE BRINGS BACK \"BACK HOME BOGO\" FOR THE BIGGEST REUNION NIGHT OF THE YEAR - Chipotle",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdmtTZy10N0ZQNDRvM0ZyVXdnMEJ2Z0FmaGJSbXhMQVFnMGhxdFc2RWtHR01VM0lHQW1IbkRBVjFtVmhfM1lURVRVVkt1YW55cmJBWVJJYUk3aHd6RlROWmFEbXRTSUNvcWg1TGlwNzIxV0RqNFpmczEwZXJpR3lSMWwwSmpVODdzZS1EVEZTbTJySk9EenVzZ1A1dlhOQ1BJVXhaVzhQQjB1bUFVemFQUFpadEZDbkx2UHc?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-20T08:00:00.000Z",
+      "publishedFormatted": "Nov 20, 2026",
+      "brand": "Chipotle",
+      "brandSlug": "chipotle",
+      "type": "Deal",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Chipotle • Filed under Chipotle (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cult-grocery-snacks-wire-721fd2b6eaca",
       "title": "The Best Costco Bakery Items Of 2026 (So Far) - Sporked",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tOGxlaVdwOFlidnRhTFFEXzA2eERGVGZTMUJaanRKLWMxOWxTVXp6NHFzWExaZ09FaDRaLWJONXpnZzRyWmxVV0xPa1BTVUtlQlRkTXY3dmVhWWwyWlNXNmlYV1RjZldUb3AtOUtYX0pxWHBuRV9NUmRxYUU?oc=5",
@@ -16449,23 +16957,6 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "rotating-bakeries-scoops-wire-9e175ba19de3",
-      "title": "Insomnia Cookies Unveils Refreshed Brand Identity With OOH, Social Campaign - MediaPost",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPSEh2cmE0YkowWmlWSXVQYzZtcDBONmx6VWp6LWtPUzFta050eEVBZ3gxNnFnaUxzeHY3N2gtc1hjanVZMzJUMk42VkZUREl5TTJHU1kwaDNxMV9iU3VCT3I3cUtVbnlYRGpSSnl1UFdlZ1NSMTZHLXNzc1dTN2FwdnZwRG9xc2JBcEZYVk9TdTIwTTJXeEhmOWo4YlFaVkcxSHpNblpwYUs5RzdFRkw1NW9qUmk3X21RZGxBdW5nWVc?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-11-20T03:14:09.000Z",
-      "publishedFormatted": "Nov 20, 2026",
-      "brand": "Insomnia Cookies",
-      "brandSlug": "insomnia-cookies",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by MediaPost • Filed under Insomnia Cookies (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -16527,6 +17018,25 @@
         "Limited-Time",
         "News",
         "Shake Shack"
+      ]
+    },
+    {
+      "id": "taco-johns-press-fa8a3ef25d8a",
+      "title": "Taco John’s Serves Up Holiday Cheer with Returning Fan Favorites and Festive Deals",
+      "url": "https://tacojohns.com/taco-johns-serves-up-holiday-cheer-with-returning-fan-favorites-and-festive-deals/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-19T16:21:31.000Z",
+      "publishedFormatted": "Nov 19, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "Limited-Time Offer",
+      "category": "Tacos & Burritos",
+      "excerpt": "Apple Grande and Nachos Navidad® return for a season filled with festive flavors, community giving and holiday offers ST. LOUIS PARK, Minn. (November 19, 2026) – From the comeback of its classic beef chili to the return of Nachos Navidad ® and fan-favorite Apple Grande, Taco John’s® is giving fans plenty of reasons to celebrate the season, and the bold…",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main"
       ]
     },
     {
@@ -16889,6 +17399,27 @@
       ]
     },
     {
+      "id": "inspire-brands-press-664ddf94422a",
+      "title": "Jimmy John’s® Brings Griswold-Style Holiday Chaos to the Menu with the Christmas Vacation Feast",
+      "url": "https://stories.inspirebrands.com/jimmy-johns-christmas-vacation-feast/?utm_source=rss&utm_medium=rss&utm_campaign=jimmy-johns-christmas-vacation-feast",
+      "sourceId": "inspire-brands-press",
+      "sourceName": "Inspire Brands Newsroom",
+      "sourceBadgeColor": "#c2410c",
+      "publishedAt": "2026-11-18T14:00:00.000Z",
+      "publishedFormatted": "Nov 18, 2026",
+      "brand": "Jimmy John's",
+      "brandSlug": "jimmy-johns",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Inspired by the classic Warner Bros. film, the limited-time Christmas Vacation Feast packs in three festive menu items, movie-inspired packaging and an exclusive collectible Cousin Eddie-inspired dickie Jimmy John’s is bringing a little Griswold-style chaos to the holidays with the Christmas Vacation Feast, a limited-time meal inspired by the legendary…",
+      "image": "https://i0.wp.com/stories.inspirebrands.com/wp-content/uploads/2026/11/2026-Inspire-Stories-Header-1750x908-40.png?fit=1750%2C908&ssl=1",
+      "tags": [
+        "Food",
+        "Jimmy John's",
+        "trending"
+      ]
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-713e14112043",
       "title": "‘A 100% success rate’: 12 thoughtful gift ideas for the dinner party host - The Guardian",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVklyRDZiQkdXZGFmQW8yRW5jcnczRGE5d0xqOXpsdFA4czFWQjRHM3VlbFBqajdEUE5QOWpwNEVJQmhZS00tazhWYUwxaGFES21ZQ1NJYVpkbDdnUWdmZk82UURKRzM1OS16V2lxOWxlZmlCNnhyMUpxRWZmQU9wZEtXdVp0U0psbU43MTZ5LWw?oc=5",
@@ -16902,6 +17433,40 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by The Guardian • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-2aad6fec900c",
+      "title": "Celebrate “Avengers: Doomsday” with a Free Dunkin’® Coffee - Dunkin' Donuts",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdHBwdkVxQkJIeFJTUlg5U251SmF5NkRSREdVTGtoQ3lpMFVSd0g3ZG1RRktqNXJPMnRHN3dadUxJaWY3N0JPYzRoWXl0R3I2VE5uNWtyNGdXWXk0NkRYRFJTcjUzbk15Slp0Z1NCbGYyOWR0Tjg0Y0dEYXV0bDRCcUluUzlQaHEzTTBxdWRfbnkwWDNJbFJBVg?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "publishedFormatted": "Nov 18, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-sitdown-grocery-press-c7dab250dfae",
+      "title": "Red Lobster Makes Garlic the Flavor of the Holidays with NEW Garlic Lover’s Lobster, Shrimp & Crab and a Three-Course Celebration Menu Starting at $34.99 - Red Lobster",
+      "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxPaXVYTU1KWTBuVm9QaDkxdmVCdEE0Um9HRU1vbTdmeldfbnpHM0dveS1zMEZTejhqZ2EzMjI5cEliOUhKUTZmMUNjQ0toUXJoS0duVkZiLUg5czR0QXRUMWh5QmIydGM0TmxWMXlFU0dycnhaQnVfVl9GeHIxMkJ3eDRHT1RQdkRBLWk1NUxPdDM4cnZvR0NOVDd3aDFmMGJDTWE4Vm1ub3BSU2pmVVVTVkk2b29DV1FxWHZxdUxLbDZlQklVNW1uYzdXZ29KQWRyU1lpOG1YWkZhTGJDeldEa2R6b09fRVo5cG5zQmpEaEVsUHJCSGZWNmloQU1WYXBJajlGODREOWd5Mk5nS0FCZ210Tzg4S1p0cXRocTExQUlnbDI0OTJTVllsWQ?oc=5",
+      "sourceId": "official-sitdown-grocery-press",
+      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "sourceBadgeColor": "#6d28d9",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "publishedFormatted": "Nov 18, 2026",
+      "brand": "Red Lobster",
+      "brandSlug": "red-lobster",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -17451,6 +18016,35 @@
       "tags": []
     },
     {
+      "id": "taco-johns-press-b2761afd6c5e",
+      "title": "Taco John’s Brings Back Chili, Featuring Fritos®",
+      "url": "https://tacojohns.com/taco-johns-brings-back-chili-featuring-fritos/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-12T18:47:24.000Z",
+      "publishedFormatted": "Nov 12, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "S PARK, Minn. (November 12, 2026) – This winter, Taco John’s® is serving up John’s Beef Chili as the centerpiece of a delicious new lineup featuring Fritos®. The limited-time items offer a new take on a classic favorite first served at Taco John’s more than 50 years ago.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Taco John's",
+        "Fritos"
+      ],
+      "crossoverBrandSlugs": [
+        "taco-johns",
+        "fritos"
+      ]
+    },
+    {
       "id": "regional-burger-mexican-wire-b1ec51636722",
       "title": "Hardee’s adds flame-grilled steak items to breakfast, all-day menu - QSR Web",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNd3ZhNFdhS1BRM292WVpnLVUtRndhOVVDQXktVFQ4dVQyR1d4MkxzNTE3b0RWaF9RRk1YSklwVnF1cU42N3FhUnozVkZnZnZDWWNkMjBLUUtBZzJ3bGZNNXhIRWpNdmdaMTdfN1hwbmZDLVZMU0NvVEZDQzY5TEQ1MEd5N3NXQWktckVLYUJGaGxla1dGemhmMQ?oc=5",
@@ -17672,6 +18266,23 @@
       "tags": []
     },
     {
+      "id": "hi-chew-press-73abce8c0c53",
+      "title": "Unwrap the Season with the First-ever HI-CHEW® Holiday Mix",
+      "url": "https://www.hi-chew.com/blogs/news/unwrap-the-season-with-the-first-ever-hi-chew%C2%AE-holiday-mix",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-11-10T15:04:09.000Z",
+      "publishedFormatted": "Nov 10, 2026",
+      "brand": "Hi-Chew",
+      "brandSlug": "hi-chew",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "The limited-edition assortment introduces three festive new flavors, Cherry Vanilla, Sugar Plum, and Apple Crumble, wrapped in winter-inspired packaging IRVINE, Calif., Nov. 10, 2026 /PRNewswire/ -- This holiday season just got a whole lot sweeter.",
+      "image": "https://mmx.prnewswire.com/media/MS2031238/HI-CHEW-New-Holiday-Mix-Image.jpg?id=OA3068247&p=medium",
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-cc5fe71095e1",
       "title": "Habit Burger adds a value menu for loyalty members - Nation’s Restaurant News",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNd0ZudGdkZ1lpOVVpRFB4Sk9PSmVvamFoTGI0S0hRNFhLUWJ4ZlAxM2xTdXpDT2RpLXMxVHV3X0p5NkNCN04zbjczUnpMYW1MY2hseXdCX3pMQkQwU0M4dHVBTDh0bmxBOWNwNG9CZWhSYXFjbG1STFVvZjYwLUpMd0xJRUdkakF4eGc?oc=5",
@@ -17817,6 +18428,23 @@
         "costco",
         "trader-joes"
       ]
+    },
+    {
+      "id": "papa-johns-press-643ea556f3b1",
+      "title": "Snap a Pizza Pic, Get a FREE Pizza: Customers Help Papa Johns on Its Journey to Better",
+      "url": "https://ir.papajohns.com/news-events/news-releases/detail/683/snap-a-pizza-pic-get-a-free-pizza-customers-help-papa-johns-on-its-journey-to-better",
+      "sourceId": "papa-johns-press",
+      "sourceName": "Papa Johns Press Room",
+      "sourceBadgeColor": "#15803d",
+      "publishedAt": "2026-11-09T15:00:00.000Z",
+      "publishedFormatted": "Nov 9, 2026",
+      "brand": "Papa Johns",
+      "brandSlug": "papa-johns",
+      "type": "Deal",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Papa Johns Press Room • Filed under Papa Johns (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://ir.papajohns.com/_assets/_a2c8c9c76e50274441327567c07a76fc/papajohns/db/942/8015/social_image_resized.jpg",
+      "tags": []
     },
     {
       "id": "pizza-subs-wire-2d12c166589b",
@@ -18297,6 +18925,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-350789bdbc93",
+      "title": "Starbucks Holiday 2026 - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5jT282ZjJWWjJGMEJ4ZGhmeUF1MlBRdTdvX0NuU1luR1k0TVB2cEs5dmpHU3V3aE0zWVRzeTl4XzI4X0NBTEM0LU9adlB2RFRZWFBUR1B0Y29ZcTdaVnZDTkI4bGhRUGdBd2t0eWtwRXJlUQ?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-04T14:03:15.000Z",
+      "publishedFormatted": "Nov 4, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "coffee-sweets-wire-99e52533c222",
       "title": "Dunkin’ x Marvel ‘Avengers: Doomsday’ collab: Channing Tatum’s Gambit ad, new menu, and collectible merch - Mashable",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOR3l4LTF5aTNrWHVaSTRRQ2JZRmt0QmtCMEF5aXl6c0l2RjJSMWpkZlNZR0lWakl2STM3OVZ6RXQ4UGtKc2wwUVl3SzIwbVQ0aFZvbkRNajFrY1lOclUxV2MwV0FKbDFMVjdVdm5zeDVadkNOcTgyMkd4ZEJMSjNMb25oWU4zY2lm?oc=5",
@@ -18341,23 +18986,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-b0a2c605a1b2",
-      "title": "Review: Dunkin's Avengers Menu Includes 6 Super Drinks And 1 Villainously Bad Donut - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDTXZOOXBtUmZpWG9WbE8wWDdUV3ZaQUpETWt5VXVtSUtjVDF6a2pBcGxqOTZzVmgxQk9zdDMyMk1OYlA4QzJMRndGejJoaDVDYkp6OURobTgwanJxZDhnYVdSX3g4WUEzYU5QMlUwM2YtZnM?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-11-04T08:00:00.000Z",
-      "publishedFormatted": "Nov 4, 2026",
-      "brand": "Dunkin'",
-      "brandSlug": "dunkin",
-      "type": "Review",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Tasting Table • Filed under Dunkin' (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "businesswire-food-drops-eb23462bd3a1",
       "title": "Bubbies Ice Cream Brings Back Fan-Favorite Peppermint Bark Drizzled Mochi Ice Cream for the Holiday Season - Business Wire",
       "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOOGEyWW1aTlE5eV9JTUVXbFF3ajc4X0REZF9FS0xweEtlZm9QbnFiNFhNdk9DZWJaZnIwX2ZqdEVZUUh6VnhZU0dnNWJIYVNUcFZWbE5jUHdkbk5UVkpNZTNUYjhMNm52bVk5cHp3NEdPdDNWazdrN1hzNXVscnZDa0haQWxnQWRvUVNlTUVFYnlKVXdoQ0FmZ1pIZXRITzFfb0N2VjlsUERnNGZUYXFRM0JrSTVIUlRVLUxFS29veUt4eU1qUUc3U2p2eUlhdjZKd3N6bmZld2VVZXhfSklLSWptUU5KdlBNNnVHLUtwM2U5dG5YYkE?oc=5",
@@ -18371,6 +18999,40 @@
       "type": "Limited-Time Offer",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Business Wire • Filed under Fast-Food & Snack Desk (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-bc84bcee52ab",
+      "title": "Discover Starbucks 2026 holiday merchandise in coffeehouses starting Nov. 5 - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNczhMQ0ZQa3FodGVpTlJQcU4xcHlfcFN0ZGt1elRTRHpGZVJzQWQ1djZFNklySWJ2Y2hUNXl1X2RaUmY3WlR3OVJjNjk0RU5aTjBnajNESlFETGgwRmtOZENhSUV3czE0ZHcwemlkdnkzQzZvVDZ3S2hLbVRNNWJOc3hmQnI2Vlc4TktDXzdyajdSbmo5bHhZOEVnbi1yU2h4M09pNlZnRWpYYmRCcUJvYTlob2ZjQWc?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-04T08:00:00.000Z",
+      "publishedFormatted": "Nov 4, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-b0a2c605a1b2",
+      "title": "Review: Dunkin's Avengers Menu Includes 6 Super Drinks And 1 Villainously Bad Donut - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDTXZOOXBtUmZpWG9WbE8wWDdUV3ZaQUpETWt5VXVtSUtjVDF6a2pBcGxqOTZzVmgxQk9zdDMyMk1OYlA4QzJMRndGejJoaDVDYkp6OURobTgwanJxZDhnYVdSX3g4WUEzYU5QMlUwM2YtZnM?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-11-04T08:00:00.000Z",
+      "publishedFormatted": "Nov 4, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Review",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Tasting Table • Filed under Dunkin' (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -18498,6 +19160,23 @@
       "crossoverBrandSlugs": [
         "kfc"
       ]
+    },
+    {
+      "id": "papa-johns-press-d4b7d68228d3",
+      "title": "Better Just Got Bigger: Papa Johns Canada Introduces New 16-Inch XL Pizza",
+      "url": "https://ir.papajohns.com/news-events/news-releases/detail/681/better-just-got-bigger-papa-johns-canada-introduces-new-16-inch-xl-pizza",
+      "sourceId": "papa-johns-press",
+      "sourceName": "Papa Johns Press Room",
+      "sourceBadgeColor": "#15803d",
+      "publishedAt": "2026-11-02T12:30:00.000Z",
+      "publishedFormatted": "Nov 2, 2026",
+      "brand": "Papa Johns",
+      "brandSlug": "papa-johns",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Papa Johns Press Room • Filed under Papa Johns (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://ir.papajohns.com/_assets/_a2c8c9c76e50274441327567c07a76fc/papajohns/db/942/8015/social_image_resized.jpg",
+      "tags": []
     },
     {
       "id": "chicken-wings-wire-de7193094f90",
@@ -19185,6 +19864,25 @@
       "tags": []
     },
     {
+      "id": "first-watch-press-0c5b1ece09e1",
+      "title": "First Watch Unwraps New Seasonal Menu for the Holidays",
+      "url": "https://firstwatch.com/first-watch-unwraps-new-seasonal-menu-for-the-holidays",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-10-27T13:25:02.000Z",
+      "publishedFormatted": "Oct 27, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "Limited-Time Offer",
+      "category": "Breakfast & Diners",
+      "excerpt": "Daytime Dining leader serves up a craveable lineup of new seasonal menu items, here for a limited time BRADENTON, Fla. – October 27, 2026 – It’s the most delicious time of the year. First Watch is unwrapping a seasonal lineup made for holiday brunching.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/10/fw_natl-home-page-hero-1-1-e1793107613128.jpg",
+      "tags": [
+        "press-release"
+      ]
+    },
+    {
       "id": "trader-joes-new-drops-640cf287e700",
       "title": "We Tried The Biggest Chocolate Chip Cookie At Trader Joe’s - Sporked",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNlhDZ2I3eGY3RGtSWlpacTNwSS1Pd2FKd01rZWF4UW5HT0VBVW9GMGt0WWJPNXR5cmRSV3plZFFkZ2xFVjQya3FILTFHamZEQV9BTW5PdjBiYjYwNGhrWlRjbHVINmg2MkNTMGdXc29GUGZOTDVSMFU2ajljZkw3cURJSjhNTWdUbnV2M1BqYw?oc=5",
@@ -19445,6 +20143,23 @@
       ]
     },
     {
+      "id": "papa-johns-press-01e39e659832",
+      "title": "Papa Johns Summons a Halloween Favourite: The Jack-o’-Lantern Pizza Returns",
+      "url": "https://ir.papajohns.com/news-events/news-releases/detail/680/papa-johns-summons-a-halloween-favourite-the-jack-o-lantern-pizza-returns",
+      "sourceId": "papa-johns-press",
+      "sourceName": "Papa Johns Press Room",
+      "sourceBadgeColor": "#15803d",
+      "publishedAt": "2026-10-19T11:30:00.000Z",
+      "publishedFormatted": "Oct 19, 2026",
+      "brand": "Papa Johns",
+      "brandSlug": "papa-johns",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Papa Johns Press Room • Filed under Papa Johns (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://ir.papajohns.com/_assets/_a2c8c9c76e50274441327567c07a76fc/papajohns/db/942/8015/social_image_resized.jpg",
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-b6af0d5cdf78",
       "title": "12 Discontinued Del Taco Menu Items We Miss Dearly - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNY0l3ZnloZm1KMHdIWi1ubHh2S0xtR3VjdXJUbHlNY2EtbzBnTDZHOTRFbDdPa2x1cVdiNElIN01DYTVBUTZZRU5laXRlRDZHN19feVdTYzNVRldLWHFfaUtJcWwzSlpIZGM5SktDdVpQSEw4VlNNTUhlME5QaUJjeTdJWWgwMGYwc0E?oc=5",
@@ -19555,6 +20270,23 @@
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
+      "tags": []
+    },
+    {
+      "id": "hi-chew-press-bae9043484b7",
+      "title": "HI-CHEW® Hits the Road with the Mystery Manor Tour: The Ultimate Halloween Truck-or-Treat Adventure",
+      "url": "https://www.hi-chew.com/blogs/news/hi-chew%C2%AE-hits-the-road-with-the-mystery-manor-tour-the-ultimate-halloween-truck-or-treat-adventure",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-10-13T14:05:37.000Z",
+      "publishedFormatted": "Oct 13, 2026",
+      "brand": "Hi-Chew",
+      "brandSlug": "hi-chew",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "The brand's biggest Halloween activation yet brings FrankenChewbie's Manor, spooky surprises, and flavor-filled fun to Austin, Nashville, Chicago, Philadelphia, and Hoboken. IRVINE, Calif., Oct.",
+      "image": "http://www.hi-chew.com/cdn/shop/articles/assets_MS2006161_000001_HI-CHEW-Mystery-Manor-Rendering.png?v=1791900341",
       "tags": []
     },
     {
@@ -19847,6 +20579,33 @@
       "tags": []
     },
     {
+      "id": "official-sitdown-grocery-press-957d1974c436",
+      "title": "Trick or Tweet! KRISPY KREME® Teams Up with Warner Bros. for a Deliciously Mischievous and Looney Halloween - Krispy Kreme",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNmtSWVppZ2xFX3FjR0RISmd6ZndBMXhoZG04MzhfQU1NaTlNbFFoMW81UXVPaDJKOV9RM0FUWnRqMjE2R2ltWlk3UktzN3RRbzBfWEtmZFNkS0VfVWJMRTBlWktURUtvT0VGUGVuRzE4bnh3LWNsalY4YlpUblNzR2NiVE9yRlk5dExjN0twa2NzX2Y0bUVfM0FBVi1pbFdvaGp1b1U3cEFJYjFaUzVaM3dmaGZ4QTNiVUYzb1lYWmZoc3EzZ2c?oc=5",
+      "sourceId": "official-sitdown-grocery-press",
+      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "sourceBadgeColor": "#6d28d9",
+      "publishedAt": "2026-10-05T07:00:00.000Z",
+      "publishedFormatted": "Oct 5, 2026",
+      "brand": "Krispy Kreme",
+      "brandSlug": "krispy-kreme",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Krispy Kreme • Filed under Krispy Kreme (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Krispy Kreme",
+        "Warner Bros"
+      ],
+      "crossoverBrandSlugs": [
+        "krispy-kreme"
+      ]
+    },
+    {
       "id": "pizza-subs-wire-27d32361d9a3",
       "title": "Domino's® is Kicking Off National Pizza Month by Offering 50% Off All Menu-Priced Pizzas, Including the Domino - Domino's",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQR1U2dlRaN2lRdmVlRFdDY1hxaUFycnZIcTZJVmxRTVY4MWxnUldWc0M3Q1RyLUxzWEdxdC16Ty1QaEQzYThmOTFLOE9CdWQ0bmI0UVVTd3A5QmVrNDNNMjdQaDJrd0I3dGFCWGFpOXdmb2tJQlh3RDRUYWtWc2Izd3ZhM2VlelM0VW9tSTBPdlc5YVpKYkN3SnpYUUotMGwxdzNERHllcUlCMDVPN1Z2T0hMandzUnc?oc=5",
@@ -19928,6 +20687,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Food & Wine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-cpg-snacks-press-ebe6e17404bf",
+      "title": "Reese's is on the Hunt to Find the Trick-or-Treatiest Street in America - The Hershey Company",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONlZaaDlYT2ZqTy1zMkZjZDB5VC1VZ2FyZjJ1RU5ZOWItUURYMDlOM1dkQVY4NFJ0V3lBZGtRcGlhNkNPaXhKai1NdTltZHVtYkRIVEFDV19uTkZPSVdObEdlYTdvNExRZEZrU1RqRnYxdDFBbWIzTEVrZWpZdTd2ak11YnNUaW1LM2ZOaUxwM1pjdDZPem5KVGJ4Qmtaa205WHR0RlVwRUQ1cG53dmdlM1pMZzFSbHczeTVLZVBWb010OUxjZFl3cVZsWm14dThaSFVMbjd2YnV6Z1dvbmY2SlJ1RUtNN25fZlE?oc=5",
+      "sourceId": "official-cpg-snacks-press",
+      "sourceName": "Official Snack, Cereal & Drink Newsrooms",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-10-01T07:00:00.000Z",
+      "publishedFormatted": "Oct 1, 2026",
+      "brand": "Reese's",
+      "brandSlug": "reeses",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by The Hershey Company • Filed under Reese's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -20245,6 +21021,23 @@
       ]
     },
     {
+      "id": "papa-johns-press-82ec326feedf",
+      "title": "Papa Johns The Works Pizza: Seven Premium Toppings in One Perfect Bite",
+      "url": "https://ir.papajohns.com/news-events/news-releases/detail/678/papa-johns-the-works-pizza-seven-premium-toppings-in-one-perfect-bite",
+      "sourceId": "papa-johns-press",
+      "sourceName": "Papa Johns Press Room",
+      "sourceBadgeColor": "#15803d",
+      "publishedAt": "2026-09-23T14:00:00.000Z",
+      "publishedFormatted": "Sep 23, 2026",
+      "brand": "Papa Johns",
+      "brandSlug": "papa-johns",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Papa Johns Press Room • Filed under Papa Johns (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://ir.papajohns.com/_assets/_a2c8c9c76e50274441327567c07a76fc/papajohns/db/942/8015/social_image_resized.jpg",
+      "tags": []
+    },
+    {
       "id": "trader-joes-new-drops-c710650b2e00",
       "title": "'My Prayers Have Been Answered': New Trader Joe's Dessert Has Shoppers Bursting With Anticipation - Chowhound",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbkZBMnBEQnFaUUJNR2xaamgwRGtORXhPZVhJNDU5TG9ILUY3RE9tQjYxQ1o5Sm44SFE1dzQ4SWFPWkExaDUxVGhIV085cjg2NWF0czlMbnBodEZaRERLck5FNXhHcm00MGFHOGNJTlZkenVaRzRmd2NKMzQweWRYUGRKY2tPYUU?oc=5",
@@ -20443,6 +21236,25 @@
       "tags": []
     },
     {
+      "id": "tgi-fridays-press-c03db2fe844f",
+      "title": "It’s Game Time: Football Game Day Food & Specials at TGI Fridays",
+      "url": "https://tgifridays.com/blog-football-game-day-food-specials/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-09-16T16:45:22.000Z",
+      "publishedFormatted": "Sep 16, 2026",
+      "brand": "TGI Fridays",
+      "brandSlug": "tgi-fridays",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Lights up. Volume on. Crew assembled. Football season is better when there’s something worth cheering about on the field—and something worth reaching for on the table.",
+      "image": "https://tgifridays.com/wp-content/uploads/2026/09/tgi-fridays-game-days-football-food-specials.png",
+      "tags": [
+        "Sports"
+      ]
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-1390fbbb5d9c",
       "title": "Kevin Morby Drops New Song “PBJ” and Van Leeuwen Ice Cream Flavor - Pitchfork",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWDZVZ1NqN00yYjFHQjc5QWZJQ2lZUGkxX29FbjNua1Zxam0tR2hPVkdyNGppR2luSm11TWhRdmpVNFdqMzBaOGVOZDY4Rmw1ZXhBTnhpNVJ5QUx1WVN4dURqSW5xeHNUc3JkeDNycERDZW9oVi1tcjkweGpVeDJCbU5tNkVIZzU2Uk4ySWNxSncyWjV3cUJV?oc=5",
@@ -20475,6 +21287,63 @@
       "excerpt": "Reported by Restaurant Dive • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "first-watch-press-2b256fe7cbb1",
+      "title": "The Traitors: New Blood and First Watch Serve Up A Devilishly Delicious Breakfast This Fall",
+      "url": "https://firstwatch.com/the-traitors-new-blood-and-first-watch-serve-up-a-devilishly-delicious-breakfast-this-fall",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-09-15T13:43:57.000Z",
+      "publishedFormatted": "Sep 15, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Faithfuls and Traitors alike are invited to experience a taste of the castle in a whole new way BRADENTON, Fla. – September 15, 2026 – Breakfast has never been so treacherous. This fall, First Watch is partnering with The Traitors: New Blood, to bring mystery, strategy and a few unexpected twists to breakfast tables nationwide.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/09/FWxTraitors_keyart_logo-e1789480001633.jpg",
+      "tags": [
+        "press-release"
+      ]
+    },
+    {
+      "id": "taco-johns-press-c1169ac91d4d",
+      "title": "Crispy Chicken Goes West-Mex at Taco John’s",
+      "url": "https://tacojohns.com/crispy-chicken-goes-west-mex-at-taco-johns/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-09-14T21:10:22.000Z",
+      "publishedFormatted": "Sep 14, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "ST. LOUIS PARK, Minn. (September 14, 2026) – Taco John’s® is putting its signature West-Mex spin on crispy chicken with a new lineup that’s bigger, bolder, and crunchier than ever.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main"
+      ]
+    },
+    {
+      "id": "tgi-fridays-press-28d2d03aea19",
+      "title": "TGI Fridays 3 for All: A Restaurant Meal Deal with More to Love",
+      "url": "https://tgifridays.com/tgi-fridays-3-for-all-a-restaurant-meal-deal-with-more-to-love/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-09-14T20:58:07.000Z",
+      "publishedFormatted": "Sep 14, 2026",
+      "brand": "TGI Fridays",
+      "brandSlug": "tgi-fridays",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "TGI Fridays 3 for All: A Restaurant Meal Deal with More to Love Looking for a restaurant meal deal that doesn’t make you choose between variety and the food you’re actually craving? Meet TGI Fridays 3 for All, a new way to get the full Fridays experience with a drink, appetizer and entrée – all starting at just $11.99 at participating locations.",
+      "image": "https://tgifridays.com/wp-content/uploads/2026/09/tgi-fridays-3-for-all-restaurant-meal-deal-11-99.png",
+      "tags": [
+        "Food & Drinks"
+      ]
     },
     {
       "id": "casual-convenience-coffee-wire-b9f5b9889e0c",
@@ -20794,6 +21663,23 @@
       "tags": []
     },
     {
+      "id": "papa-johns-press-f598cd70dc33",
+      "title": "Papa Johns Delivers More for Pepperoni Lovers With the Ultimate Pepperoni Pizza, Combining Quality and Abundance",
+      "url": "https://ir.papajohns.com/news-events/news-releases/detail/676/papa-johns-delivers-more-for-pepperoni-lovers-with-the-ultimate-pepperoni-pizza-combining-quality-and-abundance",
+      "sourceId": "papa-johns-press",
+      "sourceName": "Papa Johns Press Room",
+      "sourceBadgeColor": "#15803d",
+      "publishedAt": "2026-08-31T15:30:00.000Z",
+      "publishedFormatted": "Aug 31, 2026",
+      "brand": "Papa Johns",
+      "brandSlug": "papa-johns",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Papa Johns Press Room • Filed under Papa Johns (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://ir.papajohns.com/_assets/_a2c8c9c76e50274441327567c07a76fc/papajohns/db/942/8015/social_image_resized.jpg",
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-153f019e6389",
       "title": "Domino’s Just Launched a Detroit-Style Pizza—and Now My Family and I Don’t Have to Negotiate Toppings - Taste of Home",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBoSF9NZWphWW4xcEtsZlF6MUNtbmp1N1d6Zkp3Q2dBU0NEazVrOFRPOVJPUDJTNl9iTmZfdmZKeWR6UGFOWFMwT2t6N05DOGNRQm1Ld3FwVHJuWk9Balc5dWdGZjlQY2Q4VTVNQzhPUkdFQQ?oc=5",
@@ -20876,6 +21762,23 @@
       "category": "Frozen & Grocery",
       "excerpt": "Reported by QSR Magazine • Filed under Insomnia Cookies (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
+      "tags": []
+    },
+    {
+      "id": "hi-chew-press-903029c0d2d7",
+      "title": "HI-CHEW® Brings Back Halloween Mystery Mix with an All-New Secret Flavor to Uncover",
+      "url": "https://www.hi-chew.com/blogs/news/hi-chew%C2%AE-brings-back-halloween-mystery-mix-with-an-all-new-secret-flavor-to-uncover",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-08-27T14:27:05.000Z",
+      "publishedFormatted": "Aug 27, 2026",
+      "brand": "Hi-Chew",
+      "brandSlug": "hi-chew",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Featuring Green Apple, Orange Creamsicle, Cotton Candy and a secret new flavor hidden in every bag for a frightfully fun guessing game. IRVINE, Calif., Aug. 27, 2026 /PRNewswire/ -- HI-CHEW ®, the immensely fruity, intensely chewy candy brand is embracing the unknown this Halloween with the return of its HI-CHEW ® Halloween Mystery Mix.",
+      "image": "http://www.hi-chew.com/cdn/shop/articles/HI-CHEW-brings-back-the-Halloween-Mystery-Mix_ee7a721b-fc11-4c47-9ec1-1e68a2eee2c5.jpg?v=1787840829",
       "tags": []
     },
     {
@@ -20981,20 +21884,20 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-1564f6e68a3d",
-      "title": "Papa Johns and PopUp Bagels Deliver the Ultimate Flavor Crossover With Two New Schmears Inspired by Iconic Papa Johns Flavors - Papa John's",
-      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQRkNXN1ZPRExZZWIzV25wd25jbGYtN2hqdm8tQThiNHo5LWlURDd0bTRLeDBSVFltV0ZFcFZralFtWkl3Z3BSZ1A5SnpjWmp5c19PXzcyWnp5VDVGVFBXeFhHcHBldzJwTDlUanlkWWF6X2I5UWY3allJUXpfOHBQc3VWMUE4ekMxUW16Qi1jTTd6TzM3V2tFZl9YcVVvODgzYWhiNXBGVDVWQ1VfQVViRGVUaHdidHRjNXhFYVhkZFlqT3p2QklDTXhIQ1gwN1l3X1RkV0lmM0hud2pMaU9sRlNsU0VoZkZGTmU2MGNibFFXU1c2cGVSVkZNRXlyX2Vvdmczb0Q4UUxaLTlJRkRoZl91d0RMQQ?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-08-24T07:00:00.000Z",
+      "id": "papa-johns-press-757ba1b0d21f",
+      "title": "Papa Johns and PopUp Bagels Deliver the Ultimate Flavor Crossover With Two New Schmears Inspired by Iconic Papa Johns Flavors",
+      "url": "https://ir.papajohns.com/news-events/news-releases/detail/674/papa-johns-and-popup-bagels-deliver-the-ultimate-flavor-crossover-with-two-new-schmears-inspired-by-iconic-papa-johns-flavors",
+      "sourceId": "papa-johns-press",
+      "sourceName": "Papa Johns Press Room",
+      "sourceBadgeColor": "#15803d",
+      "publishedAt": "2026-08-24T13:00:00.000Z",
       "publishedFormatted": "Aug 24, 2026",
       "brand": "Papa Johns",
       "brandSlug": "papa-johns",
       "type": "News",
       "category": "Pizza & Italian",
-      "excerpt": "Reported by Papa John's • Filed under Papa Johns (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
+      "excerpt": "Reported by Papa Johns Press Room • Filed under Papa Johns (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://ir.papajohns.com/_assets/_a2c8c9c76e50274441327567c07a76fc/papajohns/db/942/8015/social_image_resized.jpg",
       "tags": [
         "Brand Crossover"
       ],
@@ -21162,6 +22065,25 @@
       "tags": []
     },
     {
+      "id": "first-watch-press-8faa5db7da0a",
+      "title": "First Watch Debuts New Fall Menu",
+      "url": "https://firstwatch.com/first-watch-debuts-new-fall-menu",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-08-18T13:41:17.000Z",
+      "publishedFormatted": "Aug 18, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "Limited-Time Offer",
+      "category": "Breakfast & Diners",
+      "excerpt": "Daytime Dining leader welcomes pumpkin spice season with sweet favorites and cozy flavors, here for a limited time BRADENTON, Fla. – August 18, 2026 – As the weather cools down, First Watch is heating things up with a new limited-time seasonal menu inspired by the flavors that make fall a favorite time of year.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/08/Untitled-August-04-2026-at-14.47.49-e1787060771923.jpeg",
+      "tags": [
+        "press-release"
+      ]
+    },
+    {
       "id": "diners-casual-wire-70c7286ced71",
       "title": "I visited Denny's for the first time after trying Cracker Barrel and IHOP. One chain had the best breakfast — and value. - Business Insider",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONmpRZm5TS1hWSUJ6V1hNU0NValNsei10MW1EU0VrVDJ5bnRTa2xHSVBZcDRBYkdwWUJ1VEQ0WFM4RHhKbUtzU3g5aDFmNzJPNFBSTTkzV3B0UExsZXV4NUhjZ1habTBYbTlGTzdNbnhaVk5vbWtkWjM2akFDUnVLb3NsMy1YRUhsRnljdElSR1pBMkFYNUlvVXZvSFlPR0pUaUs1ZHViOEYzY0xwNDJF?oc=5",
@@ -21314,6 +22236,33 @@
       "excerpt": "Reported by Food & Wine • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "taco-johns-press-ad5f297b2f7d",
+      "title": "A Fan’s Viral Video Inspires Taco John’s New Limited-Time Burrito Collaboration Supporting the Military Community",
+      "url": "https://tacojohns.com/a-fans-viral-video-inspires-taco-johns-new-limited-time-burrito-collaboration-supporting-the-military-community/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-08-13T18:11:10.000Z",
+      "publishedFormatted": "Aug 13, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "Limited-Time Offer",
+      "category": "Tacos & Burritos",
+      "excerpt": "ST. LOUIS PARK, Minn. (Aug. 13, 2026) – Most restaurant collaborations start in a boardroom. Taco John’s®, a leading Mexican quick-service restaurant, is turning that on its head, bringing menu ideas to life from the people who know and love the brand most: its fans.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Taco John's"
+      ],
+      "crossoverBrandSlugs": [
+        "taco-johns"
+      ]
     },
     {
       "id": "diners-casual-wire-296096e512aa",
@@ -21927,6 +22876,25 @@
       "tags": []
     },
     {
+      "id": "taco-johns-press-b9352ef57a98",
+      "title": "Taco John’s Taco Bravo Named Best Fast Food Taco in Annual USA TODAY 10Best Survey for Second Consecutive Year",
+      "url": "https://tacojohns.com/taco-johns-taco-bravo-named-best-fast-food-taco-in-annual-usa-today-10best-survey-for-second-consecutive-year/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-07-15T11:10:00.000Z",
+      "publishedFormatted": "Jul 15, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Company Celebrates Repeat Victory by Offering $1 Taco Bravos on Wednesday, July 29 ST. LOUIS PARK, Minn. (July 15, 2026) – America has spoken once again. For the second consecutive year, Taco John’s® signature Taco Bravo® has been named the #1 Best Fast Food Taco in the annual USA TODAY 10Best Readers’ Choice Awards*, reaffirming what Taco John’s fans have…",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main"
+      ]
+    },
+    {
       "id": "regional-burger-mexican-wire-d6a34caab65e",
       "title": "Chipotle to open first restaurant in Mexico: What’s on the menu? - The Hill",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTkpkVDljU0QwZTVxM0FxSnEtLXBzOHJaZmxTb0ZQY2VyZUJVak0wU2hocFdnTkRMalNRRVZ4X0d5b1pZYVFUWUMwUlNfVlFLX01BT1ltSnlsVFpxbnNfOTd3ZHR4U0JqTklvSWg5SjJmWG9tNVFDUUJaQVZaMTBPRndKaE10dEVmMFJubVFqRE5QUGQ5ZGFNLUpxTXEtRExi0gGmAUFVX3lxTE1WNzhZa29OU0JVZm9BeDZQdlREcEQtM0NGMmd6MDJSRy1oUFUtZU5fTmpoay1oYktFY0p0R0hiSE1kcnhUN2VWc3g3d2VvQ0plaV9aaXZ5Y0h2SEQ2VjI0Ql9HWDltVmJEaFR6Q3p6SVZ6MHlXRUstNTNWdDYxS1l0amV1YTRnYjZSb1B5RGhOYzM4b0x0ODNlUm5JQWxpSlRJRUZieEE?oc=5",
@@ -21976,6 +22944,35 @@
       "excerpt": "Reported by Domino's • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "taco-johns-press-31ab49bfc58f",
+      "title": "Golden, Crispy and Packed with Flavor: Taco John’s Unveils the Chipotle Chicken Trio Starring the New Crunchy Dorado Taco",
+      "url": "https://tacojohns.com/golden-crispy-and-packed-with-flavor-taco-johns-unveils-the-chipotle-chicken-trio-starring-the-new-crunchy-dorado-taco/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-07-13T18:03:00.000Z",
+      "publishedFormatted": "Jul 13, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "Limited-Time Offer",
+      "category": "Tacos & Burritos",
+      "excerpt": "Bold chipotle flavor, premium ingredients, and craveable value come together in limited-time lineup ST. LOUIS PARK, Minn. (July 13, 2026) – This summer, Taco John’s® is bringing guests new ways to experience West-Mex cuisine with the Crunchy Dorado Taco headlining the Chipotle Chicken Trio, three new limited-time menu offerings featuring premium…",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Taco John's",
+        "Chipotle"
+      ],
+      "crossoverBrandSlugs": [
+        "taco-johns",
+        "chipotle"
+      ]
     },
     {
       "id": "cult-grocery-snacks-wire-611ac7a31891",
@@ -22153,6 +23150,23 @@
       ]
     },
     {
+      "id": "hi-chew-press-b50e7f980123",
+      "title": "Sip into Summer: HI-CHEW® and FiiZ Team Up to Launch Two Dessert-Inspired Dirty Sodas",
+      "url": "https://www.hi-chew.com/blogs/news/sip-into-summer-hi-chew%C2%AE-and-fiiz-team-up-to-launch-two-dessert-inspired-dirty-sodas",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-06-30T18:28:13.000Z",
+      "publishedFormatted": "Jun 30, 2026",
+      "brand": "Hi-Chew",
+      "brandSlug": "hi-chew",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Limited-edition Orange Creamsicle and Key Lime Pie drinks offer a crave-worthy summer escape with every sip IRVINE, Calif., June 30, 2026 /PRNewswire/ -- HI-CHEW ®, the immensely fruity and intensely chewy candy brand, has teamed up with FiiZ, the fan-favorite Utah-based specialty soda shop, to launch two limited-edition dirty sodas— Orange Creamsicle Drink…",
+      "image": "http://www.hi-chew.com/cdn/shop/articles/HI_CHEW_and_FiiZ_collab_drinks.jpg?v=1782844235",
+      "tags": []
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-49966f427331",
       "title": "Coca-Cola, PepsiCo, and Keurig Dr Pepper Just Announced a Major Change to Their Packaging—Here's What to Expect - Inc.com",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSG1IcktIZE5mMG1NWnpUenRsbzVucF9KVGtnSGNiNDR4UDJLdWJZRWwxZGJzVUlGaFQ1SEZUbHhMY1pYTTY1eGliZDBwWkQwb3B1VHpMUUU1LTlhbGFQRXdHcE1lV3MwaXduSndEYXFvSUJ6eTdmbURsRzV0S3FTd1d1Zm50ZjhjaWlSWm9PUlBSME1ST3JBSmdKWWxPR195Y2lQTi1GS2VTbHF5SUNXVndNQnJPMjBiaHZqWldCYXZQQQ?oc=5",
@@ -22317,6 +23331,26 @@
       "tags": []
     },
     {
+      "id": "tgi-fridays-press-6110089546bc",
+      "title": "The Ultimate Guide to Late Night Eats at TGI Fridays",
+      "url": "https://tgifridays.com/blog-late-night-eats-tgi-fridays/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-06-22T19:44:18.000Z",
+      "publishedFormatted": "Jun 22, 2026",
+      "brand": "TGI Fridays",
+      "brandSlug": "tgi-fridays",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "The Ultimate Guide to Late Night Eats at TGI Fridays Some nights deserve an encore. Maybe you just wrapped up a concert, caught the final whistle of the big game, finished a late shift, or simply aren’t ready for the night to end.",
+      "image": "https://tgifridays.com/wp-content/uploads/2026/06/tgi-fridays-open-late-night-dining.png",
+      "tags": [
+        "Food & Drinks",
+        "Lifestyle"
+      ]
+    },
+    {
       "id": "casual-convenience-coffee-wire-35357c1bc747",
       "title": "I ordered the same meal from Olive Garden and Carrabba's, and the winner blew me away with its generous portions - Business Insider",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMjNRRWdSRVV3ZkR2Z1N3cVMwaDQ0SS0tVGdQeXpvTFlWZl9yMFdWVzN2Y0JyOXNGc19UTS1SM3lENlBvUHB5WmNkamltb29DN1lHWTY0Y0lJOUlPU0NpQmhQRXRhY2VRdEVrbVFIMzlod2hFT2lERWM0MUVDWHQ1Rk5Gb1E5RXZ4OHVpaFhlU0xrZnM4U0Eza1l3?oc=5",
@@ -22359,6 +23393,35 @@
       "crossoverBrandSlugs": [
         "pepsi",
         "dr-pepper"
+      ]
+    },
+    {
+      "id": "first-watch-press-bda13b49ceb7",
+      "title": "First Watch Serves “Ice Cream for Breakfast” with Graeter’s",
+      "url": "https://firstwatch.com/first-watch-serves-ice-cream-for-breakfast-with-graeters",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-06-21T18:13:06.000Z",
+      "publishedFormatted": "Jun 21, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Two fan-favorite brands team up to make mornings even sweeter this summer CINCINNATI, Ohio, June 21, 2026 – It’s ice cream time, Ohio! First Watch is kicking off summer with a sweet twist as they team up with hometown favorite, Graeter’s, to serve ice cream for breakfast.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/06/Graeters-desktop-1-1280x788.jpg",
+      "tags": [
+        "press-release",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "First Watch",
+        "Graeter's"
+      ],
+      "crossoverBrandSlugs": [
+        "first-watch",
+        "graeters"
       ]
     },
     {
@@ -22413,6 +23476,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-efc6fbc12a90",
+      "title": "Coffee Science: Iced Americano, cold brew or iced coffee — what’s the difference? - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUEJ6UGRaMnFhOUZpNi1ZMVVKNlVfMVpfUm9ad21tMGc2b0FPaHRFUngxdU9UM05yQXc3TE1sc012em1jRFBWSnVzSWRUeDRwRE4zQndPS3NFcGRCcktBTkcwTjlvX3dldVVxQkk2ZThva1RqUjc0enRvWUVyS3JSYlh4UUt3TkI0S2lWa1ZGalVyWUVjYjhUUjc1Skplbi16bS1IbmdNbng5SlhWejBYN2VQcU5yeGst?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-06-10T07:00:00.000Z",
+      "publishedFormatted": "Jun 10, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "prnewswire-food-drops-05a8f164da0b",
       "title": "EINSTEIN BROS. BAGELS LAUNCHES $1.99 ICED COFFEE DEAL FOR A LIMITED TIME - PR Newswire",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRVhDM0NqOUxFWFJrN3hTcjYzdVVfZ2VxaDR1UzZOcGIyOWFfZ0FTQ0k2V3lWLUZsYjlnZjBIc0Q2T3dsaUJUZnhLVm5KakhqRVd4MmNkWkJFZmhTR1h3RGdZQ2VIa3l2OUUzbmRPNV9UenhrcmM5THpNRGs1bS01MFI5R1M5eXJjRFVxUlVzcXVHa1NQcG5ETGg5QWptd1ByTzdVU2IzdnJvWkJnRGZac0o5eVhQM0ZpaUMyVGVIZkdMWDNR?oc=5",
@@ -22462,6 +23542,25 @@
       "excerpt": "Reported by Food & Wine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "first-watch-press-4132f9b569d1",
+      "title": "First Watch Turns Up the Flavor with New Summer Menu",
+      "url": "https://firstwatch.com/first-watch-turns-up-the-flavor-with-new-summer-menu",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-06-02T19:43:29.000Z",
+      "publishedFormatted": "Jun 2, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Daytime Dining leader introduces the sweetest drop of the season, here for a limited time BRADENTON, Fla. – June 2, 2026 – This summer, First Watch is bringing the heat and the sweet with a limited-time seasonal menu packed with bright flavors and sunshine-inspired brunch favorites.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/06/Million_Dollar_Breakfast_Sandwich_1210x807.jpg",
+      "tags": [
+        "press-release"
+      ]
     },
     {
       "id": "rotating-bakeries-scoops-wire-41be0beaf2bb",
@@ -22566,6 +23665,25 @@
       "tags": []
     },
     {
+      "id": "taco-johns-press-349ddc7c6a9b",
+      "title": "Taco John’s Serves Up Summer with Refreshing New Beverages and Zesty Taco Salads",
+      "url": "https://tacojohns.com/taco-johns-serves-up-summer-with-refreshing-new-beverages-and-zesty-taco-salads/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-05-20T17:43:44.000Z",
+      "publishedFormatted": "May 20, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "ST. LOUIS PARK, Minn. ( May 20, 2026) – Summer just got a whole lot bolder as Taco John’s® debuts a limited-time lineup of premium summer beverages and a new craveable taco salad inspired by its signature West-Mex flavors.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main"
+      ]
+    },
+    {
       "id": "casual-convenience-coffee-wire-decd84f4dabe",
       "title": "Texas Roadhouse Vs Outback: Here's Which Is More Affordable - The Takeout",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZ3FWekt3WTljMkd2aDJ2UzdxNWROQVZEV3o2WTdlTTJNYlhVb2FwREduZFljelI4T1kzNkpLNmljdlRSRi1yZDRqNlZsdjRTVHNEUUR0STRXOUMyTVVXc3FGRzRhSXpTYWx6VHBZS1lod25LWmpVSnRpQmlBN01IQ3o0ekg?oc=5",
@@ -22628,6 +23746,23 @@
       "tags": []
     },
     {
+      "id": "official-cpg-snacks-press-a0b1d574de51",
+      "title": "JELL-O Ushers in a New Era with Introduction of JELL-O Simply, Made with No FD&C Colors or Artificial Sweeteners - Kraft Heinz",
+      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPdnFNSkw5bnNjQUJpWi1aM0F6MEttbUVDanFjQkJHUllWV0V3ckdjU2t4OVBoQXc0QUk1RHVlMk9lTGliY19mdW93VUpOd3Y0SnhJczBiQzZjeUNFRW5VamhxX1FhZjlwdVQ5NnRKNU5HbmhBdC10N3pUR251eFlycWc0Wjk3M1pvWXROcWhiSHNldGJMQkhlN3g4Zk5VYzFrTENvTFBhbzk3bUZENmRsOU9SZ0QtWEJsNXNkalkzc0ZaOW9YRXNqUU5MdUQ1QUJMQ1c4Q0duTDljWUZpbHRUOU53ZTZDblgxLXNaOFRlRWt4TzQ0Vl9EYUFvVkV0MEN1NUJzOGtzdXR1MG1Ockgzam9DRlQ?oc=5",
+      "sourceId": "official-cpg-snacks-press",
+      "sourceName": "Official Snack, Cereal & Drink Newsrooms",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-05-19T07:00:00.000Z",
+      "publishedFormatted": "May 19, 2026",
+      "brand": "Heinz",
+      "brandSlug": "heinz",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Kraft Heinz • Filed under Heinz (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-76c3fbcb8ac5",
       "title": "The best fast food burger is from a chain you’ve never heard of - Time Out Worldwide",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUVcydW9hOXZBdW04NlpsZC1HMGtWS1pLX0pSVFVnMmZraWdEbThBU0lMMWhwMTFpN0FYeTVCc04xWjlpSXBNdjZJODZITEhtY3dUNVJaSGZLaW8wLWZCVDF6LUMySmE5ajluU0p1eUgyT0Y4cnBnbVRoM3pEckFpRC0xQ0hmZHpzOWNFdXJNeGdCbkYtcFNKdkQwYVQ2UFBsUmVSag?oc=5",
@@ -22662,6 +23797,25 @@
       "tags": []
     },
     {
+      "id": "taco-johns-press-5c62b0295e37",
+      "title": "Fans Asked, Taco John’s Delivers: Mexi Rolls Are Back",
+      "url": "https://tacojohns.com/fans-asked-taco-johns-delivers-mexi-rolls-are-back/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-05-11T14:55:26.000Z",
+      "publishedFormatted": "May 11, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "ST. LOUIS PARK, Minn. ( May 11, 2026) – The best comeback stories are fan-powered, and Taco John’s® fans have spoken loud and clear. After years of persistent pleas, social buzz, and unwavering loyalty from its devoted fanbase, Taco John’s is answering the call with the return of one of its most beloved and requested menu items: Mexi Rolls®.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main"
+      ]
+    },
+    {
       "id": "cult-grocery-snacks-wire-7e6c350df6b6",
       "title": "Costco has new exclusive coupons that get some members up to 41% off products - Yahoo News Canada",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPemZhUGpxclFod2k2MG12Q3JVc2Z0ZXlKZVY1Wm9Fazc5ZzItX0lCSURXZGxMUC1rb05UZTU2SGhTelJpY21hVVRaRjlRUWNvUDcwMnpUaFktNFlLSzBZcVlxMVRyNUpXYmgtNFNxYmZ6NUZhM0xnaWk2T2RlN2xXMWVB?oc=5",
@@ -22677,6 +23831,43 @@
       "excerpt": "Reported by Yahoo News Canada • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "hi-chew-press-41da51f5699f",
+      "title": "Two Refreshing Flavors, One Bold Chew: HI-CHEW® Debuts New Lychee & Raspberry Stick at the 2026 Sweets & Snacks Expo",
+      "url": "https://www.hi-chew.com/blogs/news/two-refreshing-flavors-one-bold-chew-hi-chew%C2%AE-debuts-new-lychee-raspberry-stick-at-the-2026-sweets-snacks-expo",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-05-06T16:03:49.000Z",
+      "publishedFormatted": "May 6, 2026",
+      "brand": "Hi-Chew",
+      "brandSlug": "hi-chew",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "The brand also unveils a vibrant new packaging refresh across its stick portfolio, designed to make the unwrapping experience even more playful and engaging. IRVINE, Calif., May 6, 2026 /PRNewswire/ -- HI-CHEW ®, the intensely fruity and famously chewy candy brand, is doubling the excitement at the 2026 Sweets & Snacks Expo (May 19–21) with the debut of its…",
+      "image": "https://mma.prnewswire.com/media/2973259/HI_CHEW_Lychee_Raspberry__1.jpg?w=400",
+      "tags": []
+    },
+    {
+      "id": "tgi-fridays-press-6998b00283d5",
+      "title": "The Best Way to Order TGI Fridays Online (Hint: It’s the App)",
+      "url": "https://tgifridays.com/blog-order-tgi-fridays-online-app/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-05-05T14:50:24.000Z",
+      "publishedFormatted": "May 5, 2026",
+      "brand": "TGI Fridays",
+      "brandSlug": "tgi-fridays",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "The Best Way to Order TGI Fridays Online (Hint: It’s the App) Searching for the best way to order TGI Fridays online? Here’s the short answer: it’s the app. The TGI Fridays app puts everything you need in one place – easy ordering, saved favorites, real-time tracking, and built-in rewards – so you can go from craving to checkout in just a few taps.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f449.png",
+      "tags": [
+        "Food & Drinks",
+        "Fridays News"
+      ]
     },
     {
       "id": "casual-convenience-coffee-wire-9a9786b6c182",
@@ -22871,6 +24062,25 @@
       "tags": []
     },
     {
+      "id": "jets-pizza-press-23796aeade14",
+      "title": "Things Just Got Sweeter (and Spicier): Introducing Mike’s Hot Honey Dipping Cups",
+      "url": "https://www.jetspizza.com/corner-crunch/2026/things-just-got-sweeter-and-spicier-introducing-mikes-hot-honey-dipping-cups/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-04-24T15:21:13.000Z",
+      "publishedFormatted": "Apr 24, 2026",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "New Items"
+      ]
+    },
+    {
       "id": "diners-casual-wire-ccc99c104f50",
       "title": "The Boring Denny's Menu Item That You Should Probably Avoid - The Takeout",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQb3l5LXcwcFM5dTllS3J1dUF3bWhPaloxRy0zTGFRLU9SVTlaV1dBS09ESjk0VVFGTGVCWkZRcmZEMTd3ZXBjSFBDa0FKTVhVTkRQRjNZSTc1U2YtZjNORUxnMkZ1dUR0LVctSnQxbXQ2Zk9kZ2YzSjJCYmdsOEdkbFBR?oc=5",
@@ -22905,6 +24115,25 @@
       "tags": []
     },
     {
+      "id": "tgi-fridays-press-560ab95fc630",
+      "title": "Best Mother’s Day Restaurant Deals: The Royal Treatment at TGI Fridays",
+      "url": "https://tgifridays.com/blog-mothers-day-restaurant-deals-royal-treatment/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-04-21T16:26:34.000Z",
+      "publishedFormatted": "Apr 21, 2026",
+      "brand": "TGI Fridays",
+      "brandSlug": "tgi-fridays",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Best Mother’s Day Restaurant Deals: The Royal Treatment at TGI Fridays Roll out the red carpet for the star of the day. When you’re searching for the best Mother’s Day restaurant deals, The Royal Treatment at TGI Fridays delivers an experience that feels elevated, celebratory, and effortlessly enjoyable for the whole family.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f451.png",
+      "tags": [
+        "Celebration"
+      ]
+    },
+    {
       "id": "diners-casual-wire-d8d0eb390045",
       "title": "Not Even The Power Of Grayskull Can Save Denny's Masters Of The Universe Menu - The Takeout",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1PRzNYcnYyNHRnVzBtUlhnNjkyWElEM0tOWHJsc2VQWW1UNWZFby1EUzAzc2lmT0VNUnF4SFNaOGg2VVA5QVBTdlBWZ29JZ245NlNlcVNlNTZTTTBlejNDUEk2cHZOT2lZVjE4RlZtQWhTWnJtNVF4ZUNiTUxFV00?oc=5",
@@ -22918,6 +24147,23 @@
       "type": "News",
       "category": "Breakfast & Diners",
       "excerpt": "Reported by The Takeout • Filed under Denny's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-sitdown-grocery-press-b299096a320e",
+      "title": "Red Lobster® Brings Back Endless Shrimp® for a Limited Time Starting April 20 - Red Lobster",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNUkzMngyS2JLd25jQjd4ZlJsU0hKZnVMcVF4aFRxeVdmb0tPS24yQ0VuRnZtbjVpNG9OVlVYV1daM2hjSzdIYktFSXMtNUhLaHpjNTY4TXE1V1hUTHVQSHNUQmdXNzZNb3VBTXdzZG8yTi1aaDBodHBrWC1vUk53U1JKQmtvRjNwcHE4TDJUT0F6MW9FM2dORFdFUzBOR2NJdlBCaEQwYV9mellFc1lnNnRvSGxvZjJ2cFRiNll1XzVNdWZzR2N3TGVfbw?oc=5",
+      "sourceId": "official-sitdown-grocery-press",
+      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "sourceBadgeColor": "#6d28d9",
+      "publishedAt": "2026-04-20T07:00:00.000Z",
+      "publishedFormatted": "Apr 20, 2026",
+      "brand": "Red Lobster",
+      "brandSlug": "red-lobster",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -22969,6 +24215,23 @@
       "type": "News",
       "category": "Breakfast & Diners",
       "excerpt": "Reported by Taste of Home • Filed under Denny's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-cpg-snacks-press-1c60a1823ef6",
+      "title": "Ore-Ida Introduces “Ore-Ida or Nothing”, New Creative Platform Celebrating its Legacy as the Inventor of Tater Tots - Kraft Heinz",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNUHIyaTZlNGZqWjRaRDI5WHBwSjRJM0xWM2JxY3p4QnYzRXBWdFI3eHU0YnFMQW9kVDVLWFlKWEI0NTFLSEE5Y2J5M2pkTE5lN2tpTzZUNHZlZWQ1MVJYYlA0NlQzWkJLbWJSMVppRm81TU9uU2FyVUl3cVBwUFhCNFEzV1NOZjRiMnBWYmhXLVlQaXVEOFdiYWpxQndTTUk4dHhhVlU5QnEyODJlNVBIMlhxQ04taXh1aWZsTGhiYWpLNnlaeExLNUVnaHlMdXg2VHFwcEQ3c2VfeHlUNzl3YlpEUDJ4X2NwUzE4RzktUThlOTVHSUJXRXZyWFRIVE9icjZwS2dLY3ZheGZKQndydXhGQ00yYk0?oc=5",
+      "sourceId": "official-cpg-snacks-press",
+      "sourceName": "Official Snack, Cereal & Drink Newsrooms",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-04-14T07:00:00.000Z",
+      "publishedFormatted": "Apr 14, 2026",
+      "brand": "Heinz",
+      "brandSlug": "heinz",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Kraft Heinz • Filed under Heinz (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -23041,6 +24304,25 @@
       "tags": []
     },
     {
+      "id": "jets-pizza-press-c1e110b803c9",
+      "title": "Sauce It Up with Sweet Teriyaki & Garlic Parmesan",
+      "url": "https://www.jetspizza.com/corner-crunch/2026/sauce-it-up-with-sweet-teriyaki-garlic-parmesan/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-03-20T18:26:09.000Z",
+      "publishedFormatted": "Mar 20, 2026",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "New Items"
+      ]
+    },
+    {
       "id": "regional-burger-mexican-wire-36eb7eea1fdb",
       "title": "CHIPOTLE LAUNCHES FRESH CILANTRO LIME SAUCE FOR A LIMITED TIME AMID AMERICA'S SAUCE OBSESSION - Chipotle",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNQkdzeTVXbWNuUjhfRmRiaGhPenFoR1VxeGFyRHZqbC1ZaWlDbXlQeFZUb1QtSVhxZGdhVGY5R09neUpZaG40WE9vU3ZNc0YwVm9FY3ptUVNIdE5SaExqMFJUMDBIZGdZWnFPT0ctZkZianR1ekZTQTZXX29vaVcxdjB1QXUzTFhxaEstUjZib1pFeVE2Q2ZCWHhTR2RyX1B2TXdkaFpIMTcyM1JLbXJIeGU0akRZZlJpdFc4RnpmTnRxUnZheldUamlaZTBWdw?oc=5",
@@ -23055,6 +24337,42 @@
       "category": "Tacos & Burritos",
       "excerpt": "Reported by Chipotle • Filed under Chipotle (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
+      "tags": []
+    },
+    {
+      "id": "taco-johns-press-05474651f9f4",
+      "title": "Building on Taco Tuesday, Taco John’s Expands Daily Deals to Deliver Even More Value",
+      "url": "https://tacojohns.com/building-on-taco-tuesday-taco-johns-expands-daily-deals-to-deliver-even-more-value/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-03-09T19:55:48.000Z",
+      "publishedFormatted": "Mar 9, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "ST. LOUIS PARK, Minn. (March 9, 2026) – Taco John’s® fans are in for some big savings with new weekday deals launching across the brand’s 325+ locations. Beginning this week, the expanded lineup gives guests even more reasons to stop by again and again, whether longtime fans or first-time tasters: Taco Tuesday : Enjoy the Crispy Taco for just $1.39 every…",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main"
+      ]
+    },
+    {
+      "id": "hi-chew-press-8023465caa1e",
+      "title": "Morinaga & Co., Ltd. to Acquire My/Mochi Ice Cream, Expanding Its U.S. Snack Portfolio",
+      "url": "https://www.hi-chew.com/blogs/news/morinaga-co-ltd-to-acquire-my-mochi-ice-cream-expanding-its-u-s-snack-portfolio",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-03-09T13:20:37.000Z",
+      "publishedFormatted": "Mar 9, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Acquisition unites two beloved brands, strengthening Morinaga's position in the fast ‑growing frozen snack market IRVINE, Calif., March 9, 2026 /PRNewswire/ -- Morinaga & Co., Ltd., the holding company of Morinaga America, Inc.",
+      "image": "http://www.hi-chew.com/cdn/shop/articles/Morinaga_America_Acquire_My_Mochi_Ice_Cream_1.jpg?v=1773062502",
       "tags": []
     },
     {
@@ -23109,6 +24427,25 @@
       "tags": []
     },
     {
+      "id": "jets-pizza-press-9ce11b69c58f",
+      "title": "Welcome to Ranch Fest ’26",
+      "url": "https://www.jetspizza.com/corner-crunch/2026/welcome-to-ranch-fest-26/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-03-06T18:31:57.000Z",
+      "publishedFormatted": "Mar 6, 2026",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "Limited Time"
+      ]
+    },
+    {
       "id": "casual-convenience-coffee-wire-79541ccd7e33",
       "title": "Megan Moroney Surprises Fans at Raising Cane’s Global Flagship to Celebrate Her Latest Album Release - Raising Cane’s",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42UkNzQVcxb1h0d2o4Z29yNnJ6X1F3dTE4SUN1X3Z5a0hFaG5JSjhxMUdlbloyUWlSSUVCam1HYzZEaVVTTjdiWm52YWVQVjdpSGxKNmx4RlQ0aDdiSmZKQnlNMGl1N3lXSmpN?oc=5",
@@ -23143,6 +24480,59 @@
       "tags": []
     },
     {
+      "id": "first-watch-press-fd498f7463bd",
+      "title": "Dial Up Some Joy: First Watch Debuts “Feel Good Hotline” to Spark Everyday Delight",
+      "url": "https://firstwatch.com/first-watch-launches-feel-good-hotline",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-03-03T13:31:41.000Z",
+      "publishedFormatted": "Mar 3, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "Limited-Time Offer",
+      "category": "Breakfast & Diners",
+      "excerpt": "The breakfast spot launches a nostalgic phone line designed to brighten day s BRADENTON, Fla. – March 3, 2026 – In a world filled with constant notifications and digital noise, First Watch, the beloved breakfast, brunch, and lunch spot, is embracing a nostalgic approach to spark moments of joy.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/05/summer-26-lto-email-sign-up-mobile.png",
+      "tags": [
+        "press-release"
+      ]
+    },
+    {
+      "id": "hi-chew-press-8cdd0d8cfb86",
+      "title": "HI-CHEW® and Menchie's Frozen Yogurt Launch a Zesty Spring Surprise: Introducing the HI-CHEW® Grapefruit Flavor",
+      "url": "https://www.hi-chew.com/blogs/news/hi-chew%C2%AE-and-menchies-frozen-yogurt-launch-a-zesty-spring-surprise-introducing-the-hi-chew%C2%AE-grapefruit-flavor",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-03-02T17:03:19.000Z",
+      "publishedFormatted": "Mar 2, 2026",
+      "brand": "Hi-Chew",
+      "brandSlug": "hi-chew",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "An elevated, refreshingly tangy limited-time swirl arriving at Menchie's locations nationwide IRVINE, Calif., March 2, 2026 /PRNewswire/ -- HI-CHEW ®, the immensely fruity, intensely chewy candy, is once again teaming up with Menchie's Frozen Yogurt, North America's largest self-serve frozen yogurt franchise, to debut a brand-new seasonal offering: HI-CHEW®…",
+      "image": "http://www.hi-chew.com/cdn/shop/articles/HI_CHEW_Menchies_Frozen_Yogurt_Grapefruit.jpg?v=1772471005",
+      "tags": []
+    },
+    {
+      "id": "hi-chew-press-51774d111fce",
+      "title": "Crack the Mystery This Easter: HI-CHEW® Launches First-Ever Easter Mystery Mix and \"Hop Into Giving with HI-CHEW®\" Campaign",
+      "url": "https://www.hi-chew.com/blogs/news/crack-the-mystery-this-easter-hi-chew%C2%AE-launches-first-ever-easter-mystery-mix-and-hop-into-giving-with-hi-chew%C2%AE-campaign",
+      "sourceId": "hi-chew-press",
+      "sourceName": "HI-CHEW Newsroom",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-02-24T15:14:35.000Z",
+      "publishedFormatted": "Feb 24, 2026",
+      "brand": "Hi-Chew",
+      "brandSlug": "hi-chew",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "A bold new Mystery Mix brings springtime sweetness while inspiring fans to give back IRVINE, Calif., Feb. 24, 2026 /PRNewswire/ -- HI-CHEW ®, the immensely fruity, intensely chewy candy, is hopping into spring with a limited-time release: HI-CHEW ® Easter Mystery Mix.",
+      "image": "http://www.hi-chew.com/cdn/shop/articles/EasterPressRelease_Wide.png?v=1771946101",
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-c9dfdc5c99e6",
       "title": "My Favorite Subway Sandwich Is the One Menu Item Employees Would Never Order—Here's Why - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4xaURON2ptQUlCX1ZiZEVGaHdUcmxOLUQ5VEpHN3ljeW43YS1SMGM5anVMQ0lNTERKaGNFT1JNcU9FSXVPU2NQNm5WM3p4U3c1N0RkZlB1S1hIa0Jhbm9CZ1dFd1dDeExpQm95U3VfakxkelhsNDk1cWtSZ1k2b2c?oc=5",
@@ -23156,6 +24546,23 @@
       "type": "News",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Allrecipes • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-78e7a6c14171",
+      "title": "McDonald’s Makes It Easier to Find Protein‑Forward Menu Favorites - McDonald’s Corporation",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWXVzQjJwZzF4NjBlSFNQRTdOMkYyZjNheGhBMzMzMFY0bnZnMTVnNk1Rd2xHR3BTYjhMOVMwd2R5TmRBS2FDT2dveXp6LWhuYktxdGhKelpPd2cxdW5LWVdjdndERURXNDZvOWNERllTLUpFX2hGZmhtRXdTX05PbjcwNHcwQVRHalJvNm5xUDJKYzJkck1TSE9nR0dMODVvZE1LZFhwdmE?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-02-21T02:04:45.000Z",
+      "publishedFormatted": "Feb 21, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by McDonald’s Corporation • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -23222,6 +24629,45 @@
       "tags": []
     },
     {
+      "id": "jets-pizza-press-c5066a53d515",
+      "title": "Love at First Slice: Heart-Shaped Pizza, Bread, and Cinnamon Stix Are Back for Valentine’s Day 💘",
+      "url": "https://www.jetspizza.com/corner-crunch/2026/love-at-first-slice-heart-shaped-pizza-bread-and-cinnamon-stix-are-back-for-valentines-day-%f0%9f%92%98/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-02-13T16:37:51.000Z",
+      "publishedFormatted": "Feb 13, 2026",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "Celebrate with Jet's",
+        "Limited Time"
+      ]
+    },
+    {
+      "id": "taco-johns-press-b74cd01c7c89",
+      "title": "Taco John’s Brings Back SEA-sonal Seafood Favorites Featuring Wild-Caught Alaska Pollock",
+      "url": "https://tacojohns.com/taco-johns-brings-back-sea-sonal-seafood-favorites-featuring-wild-caught-alaska-pollock/",
+      "sourceId": "taco-johns-press",
+      "sourceName": "Taco John's Newsroom",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-02-12T14:43:20.000Z",
+      "publishedFormatted": "Feb 12, 2026",
+      "brand": "Taco John's",
+      "brandSlug": "taco-johns",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Fan-Favorite Fish Taco Returns Alongside New Premium Big Fish Sandwich ST. LOUIS PARK, Minn. (Feb. 12, 2026) – Taco John’s® is diving back into flavor with the return of its highly anticipated seasonal seafood menu.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+      "tags": [
+        "Main"
+      ]
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-4288717ba95e",
       "title": "Ice Cream for Breakfast? Jeni’s Makes it Happen With the New House Coffee Flavor - Taste of Home",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1OSGNnSnpOUGcxWTZYZDhfaHpKZUNqVk50dzZDRzFJcXZFMm1MNVRad3RnUFBkaEY1VFpVVHNITUxNaTBJMVlLRDN4ZXoyR2hkRWowelc3Y0d4X3V2a2Zad05vam5MOEl5RUZRNUJ2U2I4ak0?oc=5",
@@ -23273,6 +24719,45 @@
       "tags": []
     },
     {
+      "id": "tgi-fridays-press-549a672477e9",
+      "title": "Non-Alcoholic Margaritas: How Spiritless Tequila Changed the Game",
+      "url": "https://tgifridays.com/blog-non-alcoholic-margaritas-spiritless-tequila/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-02-09T03:12:23.000Z",
+      "publishedFormatted": "Feb 9, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Non-Alcoholic Margaritas: How Spiritless Tequila Changed the Game We love a good margarita moment. The chill on the glass. The sparkle of a salted rim. That first zesty sip that hits bright, citrusy, and unmistakably agave-forward. For a long time, it was hard to capture all of that without alcohol. Lime and soda didn’t deliver the snap.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f449.png",
+      "tags": [
+        "Food & Drinks",
+        "Lifestyle"
+      ]
+    },
+    {
+      "id": "jets-pizza-press-a4e412288341",
+      "title": "The Ultimate Game-Day Jet’s Pizza Playbook",
+      "url": "https://www.jetspizza.com/corner-crunch/2026/the-ultimate-game-day-jets-pizza-playbook/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-02-06T21:36:58.000Z",
+      "publishedFormatted": "Feb 6, 2026",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "Celebrate with Jet's"
+      ]
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-92a6669f7155",
       "title": "Little Debbie Releases Boston Creme Pies, Spring Strawberry Delights and Cinnamon Sticky Buns - Parade Magazine",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNb1Q4a3QxYmwyNGRRb1RpeVdFS2lZV3ZxMjJVWTVYZ3I0akNyNG1JWGxEUlN4Zk42QkVlQXJsZFZQRFJ3a05rYWpsMkVGVDgxNUl4eU5Pa0Jidlg2TTRnb0ctSUFneUxieGo1NEw4SmVfS0lFWERibkFWWnNzR2ZqMzlPS2J3cW14WF8zYTlLOUhSUWVhYTRjcGRoM2pELXBmMkVn?oc=5",
@@ -23307,6 +24792,45 @@
       "tags": []
     },
     {
+      "id": "tgi-fridays-press-58e11f6d3b60",
+      "title": "How to Plan the Perfect Valentine’s Day Date Night",
+      "url": "https://tgifridays.com/blog-how-to-plan-the-perfect-valentines-day-date-night/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-02-02T06:04:03.000Z",
+      "publishedFormatted": "Feb 2, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "How to Plan the Perfect Valentine’s Day Date Night If you’re wondering how to plan the perfect Valentine’s Day date night, think simple, thoughtful, and delicious. The most memorable Valentine’s Day celebrations aren’t overproduced – they’re intentional.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f449.png",
+      "tags": [
+        "Celebration",
+        "Lifestyle"
+      ]
+    },
+    {
+      "id": "first-watch-press-81284263239c",
+      "title": "Here’s the Scoop, Orlando: Kelly’s Homemade Ice Cream Joins the Breakfast Menu this February",
+      "url": "https://firstwatch.com/first-watch-x-kellys-ice-cream",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-02-01T13:25:18.000Z",
+      "publishedFormatted": "Feb 1, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Kelly’s Homemade Ice Cream and First Watch team up for a sweet cause during Eat Ice Cream for Breakfast Month ORLANDO, Fla. – February 1, 2026 – Breakfast just got a whole lot sweeter this February.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/05/fwkellys-strawberry-tres-leches-french-toast17.jpg",
+      "tags": [
+        "press-release"
+      ]
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-ed97303f4cd0",
       "title": "Best Ads of the Week: Pepsi, Dr Pepper, Bud Light, BBC, Absolut x Tabasco - DesignRush",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ3NkZUdMaWx1ODRkdEhlN3htUWlmTFVmVG9JSmwtLTJVUHF0QXlNN3lKTXg3ckJLazlFcEtHSTAzZkcxb21ZbnMzWVJNOXY2MUtsVGpnZWtEV2VvWU5SYW4yTmVGOVFySjhyWUFsa1R5YTlpcEo2RlU4ejJvbXV3OUtwc2w2YW0ya05ob3E0QTc2WENoWERUNnRn?oc=5",
@@ -23333,6 +24857,59 @@
         "pepsi",
         "dr-pepper"
       ]
+    },
+    {
+      "id": "jets-pizza-press-645b7039e234",
+      "title": "Josh & Jase Built Their Dream Detroit-Style Pizza at Jet’s (And You Can Order It Too)",
+      "url": "https://www.jetspizza.com/corner-crunch/2026/josh-jase-built-their-dream-detroit-style-pizza-at-jets-and-you-can-order-it-too/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-01-30T16:34:49.000Z",
+      "publishedFormatted": "Jan 30, 2026",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "Limited Time"
+      ]
+    },
+    {
+      "id": "official-qsr-coffee-press-0a10298fa309",
+      "title": "Starbucks is Back, Turning Momentum into Long-Term, Sustainable Growth - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYnZtTXcwcFNWZDBOS1FPVWJzRXpLbTNaZE80RjlFRzJya3dOMWx3ZTdsRkZaTkJTX0VVRDV1UkhRNWNPejhqZFhwVUhwS2dwclZ3b2l1Y0l3ejhkcTBoWVViaHVmNWc1ejNqWVRub0ZtT2o3cnA4LXR6ZmM2Rk1OM08zUE9hOWZOaFhCWnJ4bzhnRzVtZFpPM2cyS250RGlFQkR1QlhhTVRJR3Vq?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-01-29T08:00:00.000Z",
+      "publishedFormatted": "Jan 29, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-008f1625fe0d",
+      "title": "Starbucks Unveils Reimagined Loyalty Program to Deliver More Meaningful Value, Personalization and Engagement to Members - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdFZINUM5RE1LbS1LZDJqWC1IYjRGVXZYOTVvWHdELV91ODY4NkZmOUt5dzR6Rm1CT0dpWTZXb3R4NU02al8zU2Z2NFdiMXdjRlJyVC1IOVNELXBVcjEwWVFZWVhDOWRFVUhwQ0luSVpCamlYaTU4NHFMXzFjaXVLdms1NmNTUmt4SHF5R3IxTHROWld3cHhKUmZVTFNYTldKNmgyTWg1NXJtOGlOeVFyZDZ1MjRGUWR6OUVsbUM0QXVYeU9NUzdhcXFfcVVfRV9MUk5Ud3o0c05hRlZoUHU5a0hBVGstNi1uV21DSlZmaWw?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-01-29T08:00:00.000Z",
+      "publishedFormatted": "Jan 29, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "regional-burger-mexican-wire-f423cc6dd10a",
@@ -23437,6 +25014,45 @@
       "tags": []
     },
     {
+      "id": "tgi-fridays-press-d3110ccc317e",
+      "title": "Flavor-Forward, Lighter Dining Options You’ll Actually Crave",
+      "url": "https://tgifridays.com/blog-flavor-forward-lighter-dining-options-tgi-fridays/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-01-16T17:18:51.000Z",
+      "publishedFormatted": "Jan 16, 2026",
+      "brand": "TGI Fridays",
+      "brandSlug": "tgi-fridays",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Flavor-Forward, Lighter Dining Options You’ll Actually Crave Craving big flavor without the heaviness? You’re in the right place. At TGI Fridays, we believe lighter dining should still feel exciting – from the first bite to the last sip. Today’s guests want meals that are vibrant, satisfying, and full of character, without slowing them down.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f449.png",
+      "tags": [
+        "Food & Drinks",
+        "Lifestyle"
+      ]
+    },
+    {
+      "id": "jets-pizza-press-2d42b8719fd0",
+      "title": "It’s Back (and Better Than Ever): Popcorn Chicken Returns to Jet’s Pizza",
+      "url": "https://www.jetspizza.com/corner-crunch/2026/its-back-and-better-than-ever-popcorn-chicken-returns-to-jets-pizza/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-01-16T14:38:10.000Z",
+      "publishedFormatted": "Jan 16, 2026",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "Limited Time"
+      ]
+    },
+    {
       "id": "pizza-subs-wire-69f463f69b01",
       "title": "Every Subway Breakfast Menu Item, Ranked Worst To Best - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTFNEd05wSGNveUlYb2owZ2pZaXNCMHNUOU0wSGV5VEFMWmhNM1FxNXZTRUtNcXEyREpPRTJsclpoQmwwdlc1UUVlRXBZQ3RGdEp0WGk5eU1PTWRBYXlNMUFqdXNlRGZnak1HZC1iTlR5TENxX1VuYVd3VlM1X2huRFRmUmdJVl9C?oc=5",
@@ -23469,6 +25085,45 @@
       "excerpt": "Reported by Tasting Table • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "first-watch-press-6ef8d8f3f9a1",
+      "title": "First Watch Brings a Fresh Take on Breakfast to the Heart of Back Bay with New Boylston Street Opening",
+      "url": "https://firstwatch.com/first-watch-boylston-opening-news-release",
+      "sourceId": "first-watch-press",
+      "sourceName": "First Watch Newsroom",
+      "sourceBadgeColor": "#ca8a04",
+      "publishedAt": "2026-01-07T14:03:04.000Z",
+      "publishedFormatted": "Jan 7, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "The Beloved Brand Expands Massachusetts Footprint with Boylston Street Opening BOSTON, Jan. 07, 2026 (GLOBE NEWSWIRE) — First Watch, the leading daytime dining brand known for its chef-driven breakfast, brunch and lunch menu, has officially opened its newest Boston location in the heart of Back Bay.",
+      "image": "https://firstwatch.com/wp-content/uploads/2026/05/fw_boylston_post.jpg",
+      "tags": [
+        "press-release"
+      ]
+    },
+    {
+      "id": "tgi-fridays-press-0299195936c8",
+      "title": "Cold Weather Cravings: Why Winter Is Made for Comfort Food and Cocktails",
+      "url": "https://tgifridays.com/blog-winter-comfort-food-cocktails-big-ribs/",
+      "sourceId": "tgi-fridays-press",
+      "sourceName": "TGI Fridays Newsroom",
+      "sourceBadgeColor": "#be123c",
+      "publishedAt": "2026-01-05T16:09:29.000Z",
+      "publishedFormatted": "Jan 5, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Limited-Time Offer",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Cold Weather Cravings: Why Winter Is Made for Comfort Food and Cocktails When the chill rolls in and the nights stretch long, appetites shift. We start chasing slow-simmered aromas, melt-in-your-mouth textures, and the kind of warmth you can feel from the first bite to the last sip.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f449.png",
+      "tags": [
+        "Food & Drinks",
+        "Seasonal"
+      ]
     },
     {
       "id": "cult-grocery-snacks-wire-1f4d841096a7",
@@ -23537,6 +25192,50 @@
       "excerpt": "Reported by Tasting Table • Filed under Aldi (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "jets-pizza-press-20e1e32dabe8",
+      "title": "Merry Crustmas from Jet’s Pizza!",
+      "url": "https://www.jetspizza.com/corner-crunch/2025/merry-crustmas-from-jets-pizza/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2025-12-19T14:31:14.000Z",
+      "publishedFormatted": "Dec 19, 2025",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "Deal",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "Celebrate with Jet's",
+        "Christmas",
+        "crust",
+        "Detroit-style"
+      ]
+    },
+    {
+      "id": "jets-pizza-press-948d56501fc7",
+      "title": "The 12 Slices of Christmas: Jet’s Holiday Flavor Countdown",
+      "url": "https://www.jetspizza.com/corner-crunch/2025/the-12-slices-of-christmas-jets-holiday-flavor-countdown/",
+      "sourceId": "jets-pizza-press",
+      "sourceName": "Jet's Pizza Newsroom",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2025-12-12T14:13:21.000Z",
+      "publishedFormatted": "Dec 12, 2025",
+      "brand": "Jet's Pizza",
+      "brandSlug": "jets-pizza",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
+      "tags": [
+        "Celebrate with Jet's",
+        "Best Detroit-style pizza",
+        "Christmas delivery",
+        "Detroit-Style pizza"
+      ]
     }
   ]
 }

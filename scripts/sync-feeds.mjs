@@ -290,6 +290,102 @@ export const FEED_SOURCES = [
     badgeColor: "#7c3aed",
     requireBrandMatch: true,
   },
+  // ── Official Brand Press Rooms (Direct RSS/Atom) ──
+  {
+    id: "inspire-brands-press",
+    name: "Inspire Brands Newsroom",
+    kind: "rss",
+    url: "https://stories.inspirebrands.com/feed/",
+    homepage: "https://stories.inspirebrands.com/",
+    badgeColor: "#c2410c",
+    requireBrandMatch: true,
+    isOfficialPress: true,
+  },
+  {
+    id: "first-watch-press",
+    name: "First Watch Newsroom",
+    kind: "rss",
+    url: "https://firstwatch.com/feed/",
+    homepage: "https://firstwatch.com/newsroom/",
+    badgeColor: "#ca8a04",
+    isOfficialPress: true,
+  },
+  {
+    id: "hi-chew-press",
+    name: "HI-CHEW Newsroom",
+    kind: "rss",
+    url: "https://www.hi-chew.com/blogs/news.atom",
+    homepage: "https://www.hi-chew.com/blogs/news",
+    badgeColor: "#db2777",
+    isOfficialPress: true,
+  },
+  {
+    id: "jets-pizza-press",
+    name: "Jet's Pizza Newsroom",
+    kind: "rss",
+    url: "https://www.jetspizza.com/feed/",
+    homepage: "https://www.jetspizza.com/press/",
+    badgeColor: "#dc2626",
+    isOfficialPress: true,
+  },
+  {
+    id: "papa-johns-press",
+    name: "Papa Johns Press Room",
+    kind: "rss",
+    url: "https://ir.papajohns.com/news-events/news-releases/rss",
+    homepage: "https://ir.papajohns.com/news-events/news-releases",
+    badgeColor: "#15803d",
+    isOfficialPress: true,
+  },
+  {
+    id: "taco-johns-press",
+    name: "Taco John's Newsroom",
+    kind: "rss",
+    url: "https://tacojohns.com/feed/",
+    homepage: "https://tacojohns.com/newsroom/",
+    badgeColor: "#b91c1c",
+    isOfficialPress: true,
+  },
+  {
+    id: "tgi-fridays-press",
+    name: "TGI Fridays Newsroom",
+    kind: "rss",
+    url: "https://tgifridays.com/feed/",
+    homepage: "https://tgifridays.com/news/",
+    badgeColor: "#be123c",
+    isOfficialPress: true,
+  },
+  // ── Official Brand Press Rooms (Multi-Brand Newsroom Wires) ──
+  {
+    id: "official-qsr-coffee-press",
+    name: "Official Fast Food & Coffee Newsrooms",
+    kind: "rss",
+    url: "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
+    homepage: "https://news.google.com",
+    badgeColor: "#0f766e",
+    requireBrandMatch: true,
+    isOfficialPress: true,
+  },
+  {
+    id: "official-cpg-snacks-press",
+    name: "Official Snack, Cereal & Drink Newsrooms",
+    kind: "rss",
+    url: "https://news.google.com/rss/search?q=(site:news.kraftheinzcompany.com+OR+site:pepsico.com/our-stories+OR+site:coca-colacompany.com/media-center+OR+site:generalmills.com/news+OR+site:thehersheycompany.com/en_us/home/newsroom+OR+site:ferrero.com+OR+site:mondelezinternational.com/news+OR+site:benjerry.com/about-us/media-center+OR+site:kellanova.com/us/en/news)+when:45d&hl=en-US&gl=US&ceid=US:en",
+    homepage: "https://news.google.com",
+    badgeColor: "#0369a1",
+    requireBrandMatch: true,
+    isOfficialPress: true,
+  },
+  {
+    id: "official-sitdown-grocery-press",
+    name: "Official Sit-Down, Pizza & Grocery Newsrooms",
+    kind: "rss",
+    url: "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
+    homepage: "https://news.google.com",
+    badgeColor: "#6d28d9",
+    requireBrandMatch: true,
+    isOfficialPress: true,
+  },
 ];
 
 const BRAND_MATCHERS = [
@@ -699,6 +795,25 @@ export function isNoiseItem(title, summary = "", source = {}) {
       !isMajorBrandAcquisition &&
       CORPORATE_BUSINESS_PATTERNS.some((re) => re.test(normalizedTitle))
     ) {
+      return true;
+    }
+  }
+
+  // Filter corporate-only PR (SEC filings, foundation/charity announcements, financial results,
+  // non-food retail sales, and privacy notices) from official brand press-room feeds
+  if (source.isOfficialPress) {
+    if (
+      /\b(?:form\s+(?:4|8-k|10-k|10-q|s-1|13[dg])\b|financial\s+results|quarter\s+202\d\s+results|full-year\s+fiscal|privacy\s+notice|development\s+deal|foodservice\s+leadership|global\s+beverage\s+partnership|warren\s+buffett|must-have\s+gifts|back-to-school\s+and\s+summer|brands\s+that\s+matter|announces\s+.*\s+acquisition\s+of\s+.*|classroom\s+funding|scholarship|scholarships|teacher(?:s)?\s+with|(?:investor|growth(?:\s+frontiers)?|analyst)\s+conference|participate\s+in\s+the\s+[^.]{1,50}\s+conference)\b/i.test(
+        normalizedTitle
+      )
+    ) {
+      return true;
+    }
+    const isFoundationOnly =
+      /\b(?:foundation|charitable|charity|charities|philanthrop|community\s+grant|donation\s+campaign)\b/i.test(
+        normalizedTitle
+      ) && !/\b(?:free\s+(?:coffee|food|pizza|burger|taco|donut|drink)|menu|flavor|limited-time)\b/i.test(normalizedTitle);
+    if (isFoundationOnly) {
       return true;
     }
   }
