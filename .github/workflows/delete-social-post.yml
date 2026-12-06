@@ -1,0 +1,63 @@
+name: Delete BrandBite Social Post
+
+on:
+  workflow_dispatch:
+    inputs:
+      bluesky_post:
+        description: "Bluesky AT URI, bsky.app URL, or rkey (comma-separated for multiple)"
+        required: false
+        default: ""
+      threads_post_id:
+        description: "Threads post/media ID to attempt deleting via API (comma-separated for multiple)"
+        required: false
+        default: ""
+      article_slug:
+        description: "Optional BrandBite article slug to look up stored post IDs in ledger"
+        required: false
+        default: ""
+      dry_run:
+        description: "Preview without deleting"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  delete-social-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BSKY_IDENTIFIER: ${{ secrets.BSKY_IDENTIFIER }}
+      BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      BLUESKY_POST: ${{ github.event.inputs.bluesky_post }}
+      THREADS_POST_ID: ${{ github.event.inputs.threads_post_id }}
+      ARTICLE_SLUG: ${{ github.event.inputs.article_slug }}
+      DRY_RUN: ${{ github.event.inputs.dry_run }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Delete social post(s)
+        run: |
+          args=()
+          if [ -n "$BLUESKY_POST" ]; then
+            args+=(--bluesky "$BLUESKY_POST")
+          fi
+          if [ -n "$THREADS_POST_ID" ]; then
+            args+=(--threads "$THREADS_POST_ID")
+          fi
+          if [ -n "$ARTICLE_SLUG" ]; then
+            args+=(--slug "$ARTICLE_SLUG")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          node scripts/delete-social-post.mjs "${args[@]}"

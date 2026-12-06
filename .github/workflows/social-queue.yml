@@ -52,6 +52,14 @@ on:
         description: "Optional comma-separated target channels (instagram, threads, bluesky; leave blank for all)"
         required: false
         default: ""
+      replace_bluesky_post:
+        description: "Optional previous Bluesky AT URI/URL/rkey to auto-delete once the new post publishes"
+        required: false
+        default: ""
+      replace_threads_id:
+        description: "Optional previous Threads post ID to attempt auto-deleting once the new post publishes"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -91,6 +99,8 @@ jobs:
           CUSTOM_IMAGE: ${{ github.event.inputs.custom_image }}
           CUSTOM_IMAGES: ${{ github.event.inputs.custom_images }}
           CUSTOM_CHANNELS: ${{ github.event.inputs.channels }}
+          REPLACE_BLUESKY: ${{ github.event.inputs.replace_bluesky_post }}
+          REPLACE_THREADS: ${{ github.event.inputs.replace_threads_id }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           INPUT_SLOT: ${{ github.event.inputs.slot }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
@@ -129,6 +139,12 @@ jobs:
           fi
           if [ -n "$CUSTOM_CHANNELS" ]; then
             args+=(--channels "$CUSTOM_CHANNELS")
+          fi
+          if [ -n "$REPLACE_BLUESKY" ]; then
+            args+=(--replace-bluesky "$REPLACE_BLUESKY")
+          fi
+          if [ -n "$REPLACE_THREADS" ]; then
+            args+=(--replace-threads "$REPLACE_THREADS")
           fi
           node scripts/queue-buffer.mjs "${args[@]}"
 

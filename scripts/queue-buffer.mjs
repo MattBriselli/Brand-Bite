@@ -9,6 +9,8 @@ import {
   todayEasternDate,
 } from "./detect-same-day-trends.mjs";
 import {
+  deleteBlueskyPostDirect,
+  deleteThreadsPostDirect,
   pickThreadsTopicTag,
   publishToBlueskyDirect,
   publishToInstagramDirect,
@@ -1319,6 +1321,9 @@ function parseCliArgs(argv) {
     prepareOnly: null,
     publishPrepared: null,
     channels: null,
+    replaceBluesky: null,
+    replaceThreads: null,
+    noReplace: argv.includes("--no-replace"),
   };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--text" && argv[i + 1]) {
@@ -1336,6 +1341,12 @@ function parseCliArgs(argv) {
         .map((s) => s.trim().toLowerCase())
         .filter((s) => ["instagram", "threads", "bluesky"].includes(s));
       if (parsed.length > 0) opts.channels = Array.from(new Set(parsed));
+      i++;
+    } else if (argv[i] === "--replace-bluesky" && argv[i + 1]) {
+      opts.replaceBluesky = argv[i + 1].trim();
+      i++;
+    } else if (argv[i] === "--replace-threads" && argv[i + 1]) {
+      opts.replaceThreads = argv[i + 1].trim();
       i++;
     } else if (argv[i] === "--image" && argv[i + 1]) {
       opts.image = argv[i + 1];
@@ -2280,22 +2291,35 @@ async function readHistory() {
     return {
       firedAlerts: Array.isArray(raw.firedAlerts) ? raw.firedAlerts : [],
       dailyPosts: Array.isArray(raw.dailyPosts) ? raw.dailyPosts : [],
+      publishedBySlug:
+        raw.publishedBySlug && typeof raw.publishedBySlug === "object" && !Array.isArray(raw.publishedBySlug)
+          ? raw.publishedBySlug
+          : {},
     };
   } catch {
-    return { firedAlerts: [], dailyPosts: [] };
+    return { firedAlerts: [], dailyPosts: [], publishedBySlug: {} };
   }
 }
 
 async function writeHistory(history) {
+  const slugEntries = Object.entries(history.publishedBySlug || {}).slice(-150);
   const payload = {
     firedAlerts: (history.firedAlerts || []).slice(0, 100),
     dailyPosts: (history.dailyPosts || []).slice(0, 120),
+    publishedBySlug: Object.fromEntries(slugEntries),
   };
   await fs.writeFile(
     HISTORY_PATH,
     JSON.stringify(payload, null, 2) + "\n",
     "utf8"
   );
+}
+
+function extractArticleSlugFromPayload(postPayload) {
+  if (postPayload?.originalSlug) return postPayload.originalSlug;
+  const hay = `${postPayload?.text || ""} ${postPayload?.threadsText || ""}`;
+  const m = hay.match(/eatbrandbite\.com\/reviews\/([a-z0-9-]+)/i);
+  return m?.[1] || null;
 }
 
 async function main() {
@@ -2795,6 +2819,9 @@ async function main() {
       slot,
       todayEt,
       ...(requestedChannels ? { channels: requestedChannels } : {}),
+      ...(opts.replaceBluesky ? { replaceBluesky: opts.replaceBluesky } : {}),
+      ...(opts.replaceThreads ? { replaceThreads: opts.replaceThreads } : {}),
+      ...(opts.noReplace ? { noReplace: true } : {}),
       originalUrl: originalArticle
         ? `${SITE_URL}/reviews/${originalArticle.slug}`
         : SITE_URL,
@@ -2842,7 +2869,25 @@ async function main() {
     (postPayload.originalSlug ? `${SITE_URL}/reviews/${postPayload.originalSlug}` : null);
   const threadsTopicTag = pickThreadsTopicTag(postPayload.category, postPayload.type);
 
+  const articleSlug = extractArticleSlugFromPayload(postPayload);
+  const priorBySlug = articleSlug ? history.publishedBySlug?.[articleSlug] || null : null;
+  const skipAutoReplace = Boolean(opts.noReplace || preparedData?.noReplace);
+  const replaceTargets = {
+    bluesky:
+      opts.replaceBluesky ||
+      preparedData?.replaceBluesky ||
+      (!skipAutoReplace ? priorBySlug?.bluesky : null) ||
+      null,
+    threads:
+      opts.replaceThreads ||
+      preparedData?.replaceThreads ||
+      (!skipAutoReplace ? priorBySlug?.threads : null) ||
+      null,
+    instagram: !skipAutoReplace ? priorBySlug?.instagram || null : null,
+  };
+
   let queuedCount = 0;
+  const publishedIds = {};
   for (const ch of channels) {
     const channelText = getChannelText(postPayload, ch.service);
 
@@ -2894,12 +2939,53 @@ async function main() {
 
       if (result.ok) {
         queuedCount++;
+        publishedIds[ch.service] = result.id;
         const carouselNote = result.carouselCount
           ? ` (${result.carouselCount}-image carousel)`
           : "";
         console.log(
           `✅ Published directly on ${ch.service} (${ch.name})${carouselNote} -> id=${result.id}`
         );
+
+        // Automatically delete prior post on the same channel when publishing an update
+        if (
+          ch.service === "bluesky" &&
+          replaceTargets.bluesky &&
+          replaceTargets.bluesky !== result.id
+        ) {
+          const del = await deleteBlueskyPostDirect({
+            identifier: creds.bluesky.identifier,
+            appPassword: creds.bluesky.appPassword,
+            uriOrRkey: replaceTargets.bluesky,
+          });
+          console.log(
+            del.ok
+              ? `🗑️  Auto-deleted previous Bluesky post -> ${del.id}`
+              : `⚠️  Could not auto-delete previous Bluesky post (${replaceTargets.bluesky}): ${del.error}`
+          );
+        } else if (
+          ch.service === "threads" &&
+          replaceTargets.threads &&
+          replaceTargets.threads !== result.id
+        ) {
+          const del = await deleteThreadsPostDirect({
+            accessToken: creds.threads.accessToken,
+            postId: replaceTargets.threads,
+          });
+          console.log(
+            del.ok
+              ? `🗑️  Auto-deleted previous Threads post -> id=${del.id}`
+              : `⚠️  Threads API could not auto-delete previous post (${replaceTargets.threads}): ${del.error} (delete manually in-app)`
+          );
+        } else if (
+          ch.service === "instagram" &&
+          replaceTargets.instagram &&
+          replaceTargets.instagram !== result.id
+        ) {
+          console.log(
+            `ℹ️  Replaced previous Instagram post (id=${replaceTargets.instagram}) — delete old IG post manually in-app (Meta API does not support IG delete).`
+          );
+        }
       } else {
         console.error(
           `❌ Direct publish failed on ${ch.service} (${ch.name}): ${result.error}`
@@ -2963,7 +3049,17 @@ async function main() {
     }
   }
 
-  // 5. Persist ledger so afternoon runs know exactly what morning posted & special days respect cooldown
+  // 5. Persist ledger so afternoon runs know exactly what morning posted & updates know prior post IDs
+  let historyDirty = false;
+  if (queuedCount > 0 && articleSlug && Object.keys(publishedIds).length > 0) {
+    history.publishedBySlug = history.publishedBySlug || {};
+    history.publishedBySlug[articleSlug] = {
+      ...(history.publishedBySlug[articleSlug] || {}),
+      ...publishedIds,
+      postedAt: now.toISOString(),
+    };
+    historyDirty = true;
+  }
   if (queuedCount > 0 && !opts.text && postPayload.kind !== "custom") {
     if (postPayload.kind === "trend" && detectedTrend) {
       history.firedAlerts.unshift({
@@ -2983,13 +3079,13 @@ async function main() {
       category: postPayload.category,
       type: postPayload.type,
       trendKey: postPayload.trendKey,
-      originalSlug: postPayload.originalSlug || null,
+      originalSlug: postPayload.originalSlug || articleSlug || null,
       imageUrl: postPayload.imageUrl,
       label: postPayload.metaLabel,
+      ...(Object.keys(publishedIds).length > 0 ? { publishedIds } : {}),
       postedAt: now.toISOString(),
     });
-    await writeHistory(history);
-    console.log("📒 Updated social posting ledger in src/data/trend-alerts-history.json.");
+    historyDirty = true;
     if (postPayload.emailDropId) {
       const marked = await markDropEmailsProcessed([postPayload.emailDropId]).catch(() => false);
       console.log(
@@ -2998,6 +3094,10 @@ async function main() {
           : `⚠️  Could not mark brand-direct email ${postPayload.emailDropId} as processed.`
       );
     }
+  }
+  if (historyDirty) {
+    await writeHistory(history);
+    console.log("📒 Updated social posting ledger in src/data/trend-alerts-history.json.");
   }
 }
 

@@ -734,3 +734,94 @@ export async function publishToBlueskyDirect({
 
   return { ok: true, id: postData.uri, imageUrl };
 }
+
+/**
+ * Extract the Bluesky record key (rkey) from an AT URI, bsky.app post URL, or bare rkey.
+ */
+export function parseBlueskyRkey(uriOrRkey = "") {
+  const raw = String(uriOrRkey || "").trim();
+  if (!raw) return null;
+  const atMatch = raw.match(/\/app\.bsky\.feed\.post\/([a-z0-9]+)$/i);
+  if (atMatch?.[1]) return atMatch[1];
+  const webMatch = raw.match(/bsky\.app\/profile\/[^/]+\/post\/([a-z0-9]+)/i);
+  if (webMatch?.[1]) return webMatch[1];
+  if (/^[a-z0-9]{8,24}$/i.test(raw)) return raw;
+  return null;
+}
+
+/**
+ * Delete a Bluesky post directly via ATProto com.atproto.repo.deleteRecord.
+ */
+export async function deleteBlueskyPostDirect({
+  identifier,
+  appPassword,
+  uriOrRkey,
+}) {
+  const rkey = parseBlueskyRkey(uriOrRkey);
+  if (!rkey) {
+    return { ok: false, error: `Invalid Bluesky post URI/URL/rkey: ${uriOrRkey}` };
+  }
+
+  const sessionRes = await fetch(`${BSKY_SERVICE}/xrpc/com.atproto.server.createSession`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ identifier, password: appPassword }),
+  });
+  const session = await sessionRes.json().catch(() => ({}));
+  if (!sessionRes.ok || !session.accessJwt || !session.did) {
+    return {
+      ok: false,
+      error: session.message || `Bluesky login failed (HTTP ${sessionRes.status})`,
+    };
+  }
+
+  const delRes = await fetch(`${BSKY_SERVICE}/xrpc/com.atproto.repo.deleteRecord`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${session.accessJwt}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      repo: session.did,
+      collection: "app.bsky.feed.post",
+      rkey,
+    }),
+  });
+  const delData = await delRes.json().catch(() => ({}));
+  if (!delRes.ok) {
+    return {
+      ok: false,
+      error: delData.message || `Bluesky delete failed (HTTP ${delRes.status})`,
+    };
+  }
+
+  return { ok: true, id: `at://${session.did}/app.bsky.feed.post/${rkey}`, rkey };
+}
+
+/**
+ * Attempt to delete a Threads post directly via Meta Threads API (requires threads_delete scope).
+ */
+export async function deleteThreadsPostDirect({ accessToken, postId }) {
+  const cleanId = String(postId || "").trim();
+  if (!cleanId) {
+    return { ok: false, error: "Missing Threads post ID" };
+  }
+  try {
+    const res = await fetch(
+      `https://graph.threads.net/v1.0/${encodeURIComponent(cleanId)}?access_token=${encodeURIComponent(
+        accessToken
+      )}`,
+      { method: "DELETE" }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error || data.success === false) {
+      return {
+        ok: false,
+        error: data.error?.message || `HTTP ${res.status}`,
+      };
+    }
+    return { ok: true, id: cleanId };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
