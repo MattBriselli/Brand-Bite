@@ -1,7 +1,8 @@
 # BrandBite TODO & Ideas Backlog
 
 ## Next Up
-- **Supermarket Roundup**: Stage & publish Matty B's next Aisle Hunt / Supermarket Roundup.
+- **Supermarket Roundup**: Stage & publish Matty B's next Aisle Hunt / Supermarket Roundup (plus reconnect **Threads** tomorrow afternoon).
+- **Reddit Integration**: Use Matty B's new Reddit account/community for BrandBite (e.g., cross-posting Matty B Reviews, Supermarket Roundups, Daily Bites, or community polls).
 
 ## Squirrel Away (Future Fun Projects)
 - **Games Hub (`/games`)**:
