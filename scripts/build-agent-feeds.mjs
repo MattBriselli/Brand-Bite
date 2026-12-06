@@ -789,9 +789,10 @@ ${rssItemsXml}
       const codeNote =
         a.codes && a.codes.length > 0 ? ` Promo code: ${a.codes[0]}.` : "";
       const summary = `${a.excerpt || ""}${codeNote}`.trim();
+      const redditUrl = `${a.url}?utm_source=reddit&utm_medium=social&utm_campaign=r_brandbite`;
       return `    <item>
       <title>${escapeXml(redditTitle)}</title>
-      <link>${escapeXml(a.url)}</link>
+      <link>${escapeXml(redditUrl)}</link>
       <guid isPermaLink="true">${escapeXml(a.url)}</guid>
       <pubDate>${pubDate}</pubDate>
       <description>${escapeXml(summary)}</description>
