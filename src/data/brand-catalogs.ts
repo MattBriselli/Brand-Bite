@@ -1607,6 +1607,426 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       },
     ],
   },
+
+  starbucks: {
+    brandSlug: "starbucks",
+    brandName: "Starbucks",
+    catalogId: "catalog-starbucks",
+    title: "Seasonal Drinks & Alt-Milk Tracker",
+    subtitle:
+      "Track Starbucks' 2026 holiday menu drops, returning seasonal favorites, and year-round oat, almond, soy, and coconut milk staples.",
+    officialMenuUrl: "https://www.starbucks.com/menu",
+    dairyFreeNote:
+      "Dairy-Free & Alt-Milk Watch: Starbucks offers oatmilk, almondmilk, soymilk, and coconutmilk at no extra upcharge in US stores, plus non-dairy cold foam. Ask for no whipped cream or dairy cold foam on holiday espresso drinks.",
+    lastVerifiedAt: "Dec 5, 2026",
+    heroImage:
+      "https://www.thetakeout.com/img/gallery/review-starbucks-snowcap-marshmallow-drinks/l-intro-1796200269.jpg",
+    heroImageAlt: "Starbucks 2026 holiday seasonal drinks lineup",
+    items: [
+      {
+        slug: "tiramisu-velvet-latte",
+        name: "Tiramisu Velvet Latte",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Espresso paired with mascarpone-inspired tiramisu flavor and cocoa dusting. Swap to oatmilk or almondmilk without dairy foam for a lighter cup.",
+        tags: ["coffee", "seasonal", "holiday", "latte"],
+      },
+      {
+        slug: "tiramisu-velvet-cold-brew",
+        name: "Tiramisu Velvet Cold Brew",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Smooth Starbucks Cold Brew topped with tiramisu-inspired velvet cold foam and cocoa powder.",
+        tags: ["coffee", "seasonal", "holiday", "cold-brew"],
+      },
+      {
+        slug: "iced-snowcapped-marshmallow-matcha",
+        name: "Iced Snowcapped Marshmallow Matcha",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Sweetened matcha layered over milk and topped with toasted marshmallow cold foam. Easily customized with oatmilk.",
+        tags: ["matcha", "seasonal", "holiday"],
+      },
+      {
+        slug: "apple-pomegranate-refresher",
+        name: "Apple Pomegranate Refresher",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        summary:
+          "Crisp apple and tart pomegranate holiday Refresher shaken over ice — naturally dairy-free and plant-based.",
+        tags: ["refresher", "seasonal", "holiday", "dairy-free", "vegan"],
+      },
+      {
+        slug: "snowy-apple-refresher",
+        name: "Snowy Apple Refresher",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        altMilk: "coconut",
+        summary:
+          "Apple Pomegranate Refresher shaken with creamy coconutmilk for a bright, dairy-free holiday sip.",
+        tags: ["refresher", "seasonal", "holiday", "dairy-free", "vegan", "coconut-milk"],
+      },
+      {
+        slug: "iced-sugar-cookie-almondmilk-latte",
+        name: "Iced Sugar Cookie Almondmilk Latte",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        altMilk: "almond",
+        summary:
+          "Starbucks Blonde Espresso with sugar cookie syrup, almondmilk, and red-and-green sprinkles — built dairy-free from the start (and awesome with oatmilk too).",
+        tags: ["coffee", "seasonal", "holiday", "dairy-free", "vegan", "almond-milk"],
+      },
+      {
+        slug: "iced-gingerbread-oatmilk-chai",
+        name: "Iced Gingerbread Oatmilk Chai",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        oatMilk: true,
+        altMilk: "oat",
+        summary:
+          "Spiced chai tea concentrate over creamy oatmilk topped with warm gingerbread cold foam (ask for non-dairy cold foam to make it 100% dairy-free).",
+        tags: ["chai", "seasonal", "holiday", "oat-milk"],
+      },
+      {
+        slug: "peppermint-mocha",
+        name: "Peppermint Mocha",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Signature espresso with mocha sauce, peppermint syrup, whipped cream, and dark chocolate curls. Order with oatmilk or almondmilk and no whip for dairy-free.",
+        tags: ["coffee", "chocolate", "seasonal", "holiday"],
+      },
+      {
+        slug: "caramel-brulee-latte",
+        name: "Caramel Brulée Latte",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Espresso and steamed milk with rich Caramel Brulée sauce, whipped cream, and crunchy caramel topping.",
+        tags: ["coffee", "caramel", "seasonal", "holiday"],
+      },
+      {
+        slug: "iced-brown-sugar-oatmilk-shaken-espresso",
+        name: "Iced Brown Sugar Oatmilk Shaken Espresso",
+        group: "Year-Round Alt-Milk Staples",
+        status: "permanent",
+        dairyFree: true,
+        oatMilk: true,
+        vegan: true,
+        glutenFree: true,
+        altMilk: "oat",
+        summary:
+          "Blonde Espresso shaken with brown sugar and cinnamon, topped off with creamy oatmilk — one of Starbucks' best permanent dairy-free orders.",
+        tags: ["coffee", "espresso", "oat-milk", "dairy-free", "vegan"],
+      },
+      {
+        slug: "iced-hazelnut-oatmilk-shaken-espresso",
+        name: "Iced Hazelnut Oatmilk Shaken Espresso",
+        group: "Year-Round Alt-Milk Staples",
+        status: "permanent",
+        dairyFree: true,
+        oatMilk: true,
+        vegan: true,
+        glutenFree: true,
+        altMilk: "oat",
+        summary:
+          "Blonde Espresso shaken with toasted hazelnut syrup and finished with smooth oatmilk.",
+        tags: ["coffee", "espresso", "oat-milk", "dairy-free", "vegan"],
+      },
+      {
+        slug: "pink-drink",
+        name: "Pink Drink Starbucks Refresher",
+        group: "Year-Round Alt-Milk Staples",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        altMilk: "coconut",
+        summary:
+          "Strawberry Açaí Refresher shaken with coconutmilk and freeze-dried strawberries.",
+        tags: ["refresher", "dairy-free", "vegan", "coconut-milk"],
+      },
+    ],
+  },
+
+  dunkin: {
+    brandSlug: "dunkin",
+    brandName: "Dunkin'",
+    catalogId: "catalog-dunkin",
+    title: "Seasonal Coffee, Cloud Lattes & Treats Tracker",
+    subtitle:
+      "Track Dunkin's December 2026 Sugar Cookie Milk & Cookie Butter holiday drops alongside oatmilk and dairy-free swaps.",
+    officialMenuUrl: "https://www.dunkindonuts.com/en/menu",
+    dairyFreeNote:
+      "Dairy-Free & Alt-Milk Watch: Dunkin' stocks Planet Oat oatmilk and almondmilk nationwide. Note that Dunkin's Sugar Cookie Milk, Dunkalatte coffee milk, and Sweet Cold Foam contain dairy — swap to oatmilk or almondmilk with flavor shots for dairy-free orders.",
+    lastVerifiedAt: "Dec 5, 2026",
+    heroImage:
+      "https://www.thetakeout.com/img/gallery/embargo-122-5am-et-dunkin-cookie-milk-drinks-review-temp-hed/l-intro-1796280714.jpg",
+    heroImageAlt: "Dunkin' 2026 Sugar Cookie Milk holiday drinks",
+    items: [
+      {
+        slug: "sugar-cookie-cloud-latte",
+        name: "Sugar Cookie Cloud Latte",
+        group: "December 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Launched Dec 2, 2026",
+        summary:
+          "Espresso paired with Dunkin's new real-cookie-infused Sugar Cookie Milk and topped with Sweet Cold Foam.",
+        tags: ["coffee", "latte", "seasonal", "holiday"],
+      },
+      {
+        slug: "raspberry-sugar-cookie-cloud-latte",
+        name: "Raspberry Sugar Cookie Cloud Latte",
+        group: "December 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Launched Dec 2, 2026",
+        summary:
+          "Espresso, raspberry flavor, and Sugar Cookie Milk finished with Sweet Cold Foam and cinnamon sugar.",
+        tags: ["coffee", "latte", "seasonal", "holiday"],
+      },
+      {
+        slug: "sugar-cookie-matcha",
+        name: "Sugar Cookie Matcha",
+        group: "December 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Launched Dec 2, 2026",
+        summary:
+          "Sweetened matcha green tea blended into creamy Sugar Cookie Milk for a dessert-style holiday cup.",
+        tags: ["matcha", "seasonal", "holiday"],
+      },
+      {
+        slug: "sugar-cookie-milk-latte",
+        name: "Sugar Cookie Milk Latte",
+        group: "December 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Launched Dec 2, 2026",
+        summary:
+          "Classic espresso combined with Dunkin's creamy Sugar Cookie Milk without cold foam.",
+        tags: ["coffee", "latte", "seasonal", "holiday"],
+      },
+      {
+        slug: "iced-cookie-butter-oat-chai-latte",
+        name: "Iced Cookie Butter Oat Chai Latte",
+        group: "Holiday 2026 Lineup",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        oatMilk: true,
+        altMilk: "oat",
+        summary:
+          "Spiced chai layered with creamy Planet Oat oatmilk and brown-sugar cookie butter flavor.",
+        tags: ["chai", "oat-milk", "seasonal", "holiday"],
+      },
+      {
+        slug: "cookie-butter-cloud-latte",
+        name: "Cookie Butter Cloud Latte",
+        group: "Holiday 2026 Lineup",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Espresso with brown sugar cookie butter swirl, Cookie Butter Cold Foam, and speculoos crumbles.",
+        tags: ["coffee", "latte", "seasonal", "holiday"],
+      },
+      {
+        slug: "cookie-butter-cloud-dunkalatte",
+        name: "Cookie Butter Cloud Dunkalatte™",
+        group: "Holiday 2026 Lineup",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Dunkin's viral coffee-milk Dunkalatte upgraded with cookie butter cold foam and spiced cookie crumbles.",
+        tags: ["coffee", "latte", "seasonal", "holiday"],
+      },
+      {
+        slug: "peppermint-mocha-cloud-latte",
+        name: "Peppermint Mocha Cloud Latte",
+        group: "Holiday 2026 Lineup",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Peppermint and rich mocha espresso topped with Sweet Cold Foam and cocoa.",
+        tags: ["coffee", "chocolate", "seasonal", "holiday"],
+      },
+      {
+        slug: "toasted-white-chocolate-signature-latte",
+        name: "Toasted White Chocolate Signature Latte",
+        group: "Holiday 2026 Lineup",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Creamy toasted white chocolate espresso finished with whipped cream, caramel drizzle, and cinnamon sugar.",
+        tags: ["coffee", "chocolate", "seasonal", "holiday"],
+      },
+      {
+        slug: "cookie-butter-cold-brew",
+        name: "Cookie Butter Cold Brew",
+        group: "Holiday 2026 Lineup",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Ultra-smooth Dunkin' Cold Brew with brown sugar cookie notes and Cookie Butter Cold Foam (order with oatmilk instead of foam for dairy-free).",
+        tags: ["coffee", "cold-brew", "seasonal", "holiday"],
+      },
+      {
+        slug: "holiday-sprinkle-munchkins",
+        name: "Holiday Sprinkle MUNCHKINS®",
+        group: "Holiday 2026 Lineup",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Glazed donut hole treats rolled in festive red, green, and white holiday sprinkles.",
+        tags: ["donut", "seasonal", "holiday"],
+      },
+    ],
+  },
+
+  "dutch-bros": {
+    brandSlug: "dutch-bros",
+    brandName: "Dutch Bros",
+    catalogId: "catalog-dutch-bros",
+    title: "Seasonal Drinks & Rebel Tracker",
+    subtitle:
+      "Track Dutch Bros' 2026 holiday Rebels, mochas, and chai drops plus dairy-free oat, almond, and coconut milk picks.",
+    officialMenuUrl: "https://www.dutchbros.com/menu/seasonal-drinks/",
+    dairyFreeNote:
+      "Dairy-Free & Alt-Milk Watch: Dutch Bros stocks oat milk, almond milk, and coconut milk at every stand. Ask for no Soft Top® and swap chocolate milk for alt milk + dark chocolate sauce to keep holiday drinks dairy-free.",
+    lastVerifiedAt: "Dec 5, 2026",
+    heroImage:
+      "https://images.ctfassets.net/tesk7a84db2g/4pmSt7SizSSs0jhcarhg40/41b6654f0dab848a67e5e16687941477/Holiday_Trio_0.jpg",
+    heroImageAlt: "Dutch Bros festive holiday drink lineup",
+    items: [
+      {
+        slug: "merry-magic-rebel",
+        name: "Merry Magic Rebel",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        summary:
+          "Fruity holiday blend of blackberry, peach, and cherry in Dutch Bros' Rebel energy base (also available as Myst or lemonade) — naturally dairy-free.",
+        tags: ["rebel", "energy", "seasonal", "holiday", "dairy-free", "vegan"],
+      },
+      {
+        slug: "sprinkle-cookie-latte",
+        name: "Sprinkle Cookie Latte / Freeze",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Sweet sugar cookie espresso (or chai) finished with Soft Top® and holly sprinkles — order with oat or almond milk and no Soft Top for dairy-free.",
+        tags: ["coffee", "latte", "seasonal", "holiday"],
+      },
+      {
+        slug: "holiday-sugar-cookie-cake-pop",
+        name: "Holiday Sugar Cookie Cake Pop",
+        group: "Holiday 2026 New Drops",
+        status: "new-drop",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Tree-shaped sugar cookie cake pop dipped in white chocolate coating with festive drizzle and sprinkles.",
+        tags: ["bakery", "seasonal", "holiday"],
+      },
+      {
+        slug: "frosted-gingerbread",
+        name: "Frosted Gingerbread Latte / Chai",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Warm spiced gingerbread flavor available as an espresso latte or cozy chai, customizable with oat milk.",
+        tags: ["coffee", "chai", "seasonal", "holiday"],
+      },
+      {
+        slug: "jingle-nog",
+        name: "Jingle Nog Latte / Chai",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Rich holiday eggnog latte or chai topped with Soft Top® and holly sprinkles, hot or iced.",
+        tags: ["coffee", "chai", "seasonal", "holiday"],
+      },
+      {
+        slug: "hazelnut-truffle-mocha",
+        name: "Hazelnut Truffle Mocha",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Hazelnut and chocolate milk mocha topped with Soft Top® and caramel drizzle.",
+        tags: ["coffee", "chocolate", "seasonal", "holiday"],
+      },
+      {
+        slug: "candy-cane-mocha",
+        name: "Candy Cane Mocha",
+        group: "Holiday Classics",
+        status: "rotating",
+        windowLabel: "Holiday 2026",
+        summary:
+          "Peppermint mocha topped with Soft Top® and crushed candy cane sprinkles — available hot, iced, Cold Brew, or Freeze.",
+        tags: ["coffee", "chocolate", "seasonal", "holiday"],
+      },
+      {
+        slug: "oat-milk-kicker",
+        name: "Oat Milk Kicker",
+        group: "Year-Round Alt-Milk Favorites",
+        status: "permanent",
+        dairyFree: true,
+        oatMilk: true,
+        vegan: true,
+        glutenFree: true,
+        altMilk: "oat",
+        summary:
+          "Dutch Bros' signature Irish cream espresso customized with creamy oat milk for a smooth dairy-free pick-me-up.",
+        tags: ["coffee", "espresso", "oat-milk", "dairy-free", "vegan"],
+      },
+      {
+        slug: "coconut-milk-golden-eagle",
+        name: "Coconut Milk Golden Eagle (No Caramel Drizzle)",
+        group: "Year-Round Alt-Milk Favorites",
+        status: "permanent",
+        dairyFree: true,
+        altMilk: "coconut",
+        summary:
+          "Vanilla and caramel espresso made with coconut milk — a favorite plant-based spin on Dutch Bros' #1 drink.",
+        tags: ["coffee", "espresso", "coconut-milk", "dairy-free"],
+      },
+      {
+        slug: "electric-berry-rebel",
+        name: "Electric Berry Rebel",
+        group: "Year-Round Alt-Milk Favorites",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        summary:
+          "Blue raspberry and lime Rebel energy drink served iced or blended — 100% dairy-free.",
+        tags: ["rebel", "energy", "dairy-free", "vegan"],
+      },
+    ],
+  },
 };
 
 export function getBrandCatalog(slug: string): BrandCatalog | null {

@@ -15,9 +15,18 @@ import {
   useDietaryPreferences,
 } from "@/lib/dietary-preferences";
 
-type TrackerCategory = "all" | "bakery" | "ice-cream" | "grocery" | "dairy-free";
+type TrackerCategory =
+  | "all"
+  | "coffee"
+  | "bakery"
+  | "ice-cream"
+  | "grocery"
+  | "dairy-free";
 
 const CATEGORY_MAP: Record<string, Exclude<TrackerCategory, "all" | "dairy-free">> = {
+  starbucks: "coffee",
+  dunkin: "coffee",
+  "dutch-bros": "coffee",
   crumbl: "bakery",
   "levain-bakery": "bakery",
   "popup-bagels": "bakery",
@@ -32,6 +41,9 @@ const CATEGORY_MAP: Record<string, Exclude<TrackerCategory, "all" | "dairy-free"
 
 const DISPLAY_ORDER = [
   "crumbl",
+  "starbucks",
+  "dunkin",
+  "dutch-bros",
   "ben-and-jerrys",
   "aldi",
   "costco",
@@ -141,6 +153,7 @@ export function MenuTrackersHub() {
           {(
             [
               { id: "all", label: `All Trackers (${allCatalogs.length})` },
+              { id: "coffee", label: "Coffee & Drinks" },
               { id: "bakery", label: "Cookies & Bagels" },
               { id: "ice-cream", label: "Ice Cream" },
               { id: "grocery", label: "Grocery & Warehouse" },

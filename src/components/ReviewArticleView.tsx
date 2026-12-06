@@ -47,6 +47,8 @@ import { recordCardView } from "@/lib/trending";
 import { useCardSwipe } from "@/lib/useCardSwipe";
 import { recordPromoCodeCopy } from "@/lib/telemetry";
 import { matchesFollowedBrand, usePersonalization } from "@/lib/personalization";
+import { extractSpottedStores } from "@/lib/store-spotted";
+import { openSightingModal } from "@/lib/sightings";
 import {
   detectDietaryHeadsUp,
   getTextDietaryTags,
@@ -1079,6 +1081,47 @@ export function ReviewArticleView({
               </dl>
             </section>
           )}
+
+          {(() => {
+            const spottedStores = extractSpottedStores(
+              [
+                quickFacts.whereToGet,
+                article.title,
+                article.subtitle,
+                article.excerpt,
+                ...(article.body || []),
+              ]
+                .filter(Boolean)
+                .join(" "),
+              { excludeBrandSlug: article.brandSlug, maxStores: 6 }
+            );
+            if (spottedStores.length === 0) return null;
+            return (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-500/30 bg-teal-500/[0.06] px-4 py-3 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 font-extrabold text-teal-700 dark:text-teal-300 mr-1">
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    Spotted at:
+                  </span>
+                  {spottedStores.map((store) => (
+                    <span
+                      key={store.id}
+                      className="inline-flex items-center rounded-full border border-teal-500/35 bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-primary)]"
+                    >
+                      {store.label}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openSightingModal({ brandSlug: article.brandSlug })}
+                  className="text-[11px] font-extrabold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer shrink-0"
+                >
+                  Spotted it elsewhere? Tag a store →
+                </button>
+              </div>
+            );
+          })()}
 
           {/* 10-Point Craveability Scorecard (Zero Calorie Counting) */}
           {article.review && (

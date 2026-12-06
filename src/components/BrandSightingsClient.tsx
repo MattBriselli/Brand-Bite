@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Flame, MapPin, Send, UserCheck } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Flame, MapPin, Send, Store, UserCheck } from "lucide-react";
 import {
   fetchSightings,
   openSightingModal,
   SIGHTING_CREATED_EVENT,
   type CommunitySighting,
 } from "@/lib/sightings";
+import { extractSpottedStores } from "@/lib/store-spotted";
 
 interface BrandSightingsClientProps {
   brandSlug: string;
@@ -20,6 +21,25 @@ export function BrandSightingsClient({
 }: BrandSightingsClientProps) {
   const [sightings, setSightings] = useState<CommunitySighting[]>([]);
   const [loaded, setLoaded] = useState(false);
+
+  const spottedStoreCounts = useMemo(() => {
+    const counts = new Map<string, { id: string; label: string; count: number }>();
+    for (const s of sightings) {
+      const stores = extractSpottedStores(
+        [s.location, s.itemName, s.notes].filter(Boolean).join(" "),
+        { excludeBrandSlug: brandSlug }
+      );
+      for (const store of stores) {
+        const existing = counts.get(store.id);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          counts.set(store.id, { id: store.id, label: store.label, count: 1 });
+        }
+      }
+    }
+    return Array.from(counts.values()).sort((a, b) => b.count - a.count);
+  }, [sightings, brandSlug]);
 
   useEffect(() => {
     let active = true;
@@ -71,6 +91,29 @@ export function BrandSightingsClient({
           Report a {brandName} Sighting
         </button>
       </div>
+
+      {spottedStoreCounts.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-teal-500/30 bg-teal-500/[0.06] px-3.5 py-2.5 text-xs">
+          <span className="inline-flex items-center gap-1 font-extrabold text-teal-700 dark:text-teal-300">
+            <Store className="w-3.5 h-3.5" aria-hidden="true" />
+            Spotted at:
+          </span>
+          {spottedStoreCounts.map((store) => (
+            <span
+              key={store.id}
+              className="inline-flex items-center gap-1 rounded-full border border-teal-500/35 bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-primary)]"
+            >
+              <MapPin className="w-3 h-3 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+              {store.label}
+              {store.count > 1 && (
+                <span className="text-[10px] font-extrabold text-teal-600 dark:text-teal-400">
+                  ×{store.count}
+                </span>
+              )}
+            </span>
+          ))}
+        </div>
+      )}
 
       {sightings.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-8 text-center space-y-3">

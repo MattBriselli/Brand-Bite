@@ -22,6 +22,7 @@ import {
   trackSightingModalOpen,
   trackSightingSubmitted,
 } from "@/lib/analytics";
+import { QUICK_PICK_STORES } from "@/lib/store-spotted";
 
 const FOOD_CATEGORIES = CATEGORIES.filter(
   (c): c is Article["category"] => c !== "All Categories"
@@ -455,6 +456,45 @@ export function SubmitSightingModal() {
                     className="theme-input w-full rounded-xl border px-3 py-2.5 text-base sm:text-sm focus:outline-none"
                   />
                 </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[var(--text-secondary)] mr-0.5">
+                  Quick-tag store:
+                </span>
+                {QUICK_PICK_STORES.map((store) => {
+                  const selected = location
+                    .toLowerCase()
+                    .includes(store.label.toLowerCase());
+                  return (
+                    <button
+                      key={store.id}
+                      type="button"
+                      onClick={() => {
+                        if (selected) {
+                          const cleaned = location
+                            .replace(new RegExp(`${store.label}\\s*(?:—|-|,)?\\s*`, "i"), "")
+                            .trim();
+                          setLocation(cleaned);
+                        } else {
+                          const trimmed = location.trim();
+                          setLocation(
+                            trimmed
+                              ? `${store.label} — ${trimmed}`.slice(0, 60)
+                              : store.label
+                          );
+                        }
+                      }}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                        selected
+                          ? "bg-teal-600 text-white"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:border-teal-500/60 hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {store.shortLabel}
+                    </button>
+                  );
+                })}
               </div>
 
               <div>

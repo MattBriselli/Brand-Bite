@@ -16,6 +16,7 @@ import {
 
 const FEATURED_TRACKER_SLUGS = [
   "crumbl",
+  "starbucks",
   "ben-and-jerrys",
   "aldi",
   "costco",

@@ -8,12 +8,14 @@ import {
   Copy,
   ExternalLink,
   Loader2,
+  MapPin,
   Sparkles,
   Tag,
 } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { fetchArticleSubtitle } from "@/lib/upvotes";
 import { recordPromoCodeCopy } from "@/lib/telemetry";
+import { extractSpottedStores } from "@/lib/store-spotted";
 
 interface CardArticleBodyProps {
   /** Present for BrandBite Originals */
@@ -145,6 +147,38 @@ export function CardArticleBody({
     }
   };
 
+  const spottedStores = useMemo(() => {
+    const text = editorialArticle
+      ? [
+          editorialArticle.quickFacts?.whereToGet,
+          editorialArticle.title,
+          editorialArticle.subtitle,
+          editorialArticle.excerpt,
+          ...(editorialArticle.body || []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+      : excerpt;
+    return extractSpottedStores(text, {
+      excludeBrandSlug: editorialArticle?.brandSlug,
+      maxStores: 3,
+    });
+  }, [editorialArticle, excerpt]);
+
+  const storeBadges = spottedStores.length > 0 ? (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {spottedStores.map((store) => (
+        <span
+          key={store.id}
+          className="inline-flex items-center gap-1 rounded-full border border-teal-500/35 bg-teal-500/10 px-2 py-0.5 text-[10px] font-extrabold text-teal-700 dark:text-teal-300"
+        >
+          <MapPin className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+          Spotted at {store.shortLabel}
+        </span>
+      ))}
+    </div>
+  ) : null;
+
   // --- BrandBite Original: Clean 4-line card preview + inline "Continue reading" ---
   if (editorialArticle && Array.isArray(editorialArticle.body) && editorialArticle.body.length > 0) {
     const paragraphs = editorialArticle.body;
@@ -154,6 +188,8 @@ export function CardArticleBody({
 
     return (
       <div className="space-y-2.5">
+        {storeBadges}
+
         {promoCodes.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-dashed border-[var(--accent-brand)]/60 bg-[var(--bg-muted-card)] px-2.5 py-2 text-xs">
             <span className="inline-flex items-center gap-1 font-bold text-[var(--accent-brand)]">
@@ -241,6 +277,7 @@ export function CardArticleBody({
 
   return (
     <div className="space-y-2">
+      {storeBadges}
       <p
         className={`${
           previewOpen ? "" : "snippet"

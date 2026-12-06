@@ -1,8 +1,6 @@
 # BrandBite TODO & Ideas Backlog
 
-## Queued / Next Up
-- **Coffee Menu Trackers (`/trackers`)**: Starbucks, Dunkin', and Dutch Bros seasonal drinks + built-in alt-milk (oat, almond, soy, coconut) & dairy-free flags.
-- **Store-Spotted Badges**: Tag grocery drops across the whole site (Target, Kroger, Publix, Whole Foods, Trader Joe's, etc.) powered by Matty B's Aisle Hunts, article copy, and reader sightings.
+## Next Up
 - **Supermarket Roundup**: Stage & publish Matty B's next Aisle Hunt / Supermarket Roundup.
 
 ## Squirrel Away (Future Fun Projects)
