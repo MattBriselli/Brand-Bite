@@ -32,7 +32,8 @@
 - **Dual Publish Default & 3x/Day Cadence:** When Matty B asks to publish a new post, stage or publish it to the site and push platform-formatted social posts to Bluesky, Threads, and Instagram. Automated daily social schedule runs up to **3x/day** (morning, afternoon, evening).
 
 ## Discounts, Promo Codes & Outbound Links
-- **Always retain and display real promo codes:** Whenever covering discounts or sales, extract and prominently display any verified promo/discount codes found in source coverage (styled clearly with inline code badges on the site). Never fabricate or guess promo codes.
+- **Always retain and display real promo codes:** Whenever covering discounts or sales, extract and prominently display any verified public promo/discount codes found in source coverage (styled clearly with inline code badges on the site). Never fabricate or guess promo codes.
+- **NEVER publish single-use / sign-up inbox codes:** Never publish welcome, newsletter sign-up, first-order, birthday, or single-use/unique personal promo codes from the private drops inbox (`drops@eatbrandbite.com`) — they only work once and aren't shareable with readers. Only publish confirmed public campaign codes anyone can redeem.
 - **Social tease strategy (1 code + site CTA):** On social media deal posts, include **1 verified promo code** directly in the caption and clearly signal that **more codes and deal links are available on the site** (via clickable link on Threads/Bluesky, or *link in bio* on Instagram).
 - **Link out generously on site articles:** Always link directly to the relevant brand's deal, rewards, or order page inside site articles so readers can actually redeem offers immediately.
 

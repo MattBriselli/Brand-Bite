@@ -20,7 +20,68 @@ const ARTICLES_PATH = path.resolve(__dirname, "../src/data/articles.ts");
 const API_BASE = "https://api.eatbrandbite.com";
 
 const WELCOME_OR_TRANSACTIONAL_RE =
-  /\b(welcome|confirm your|verify your|email validation|verification code|one-time code|subscribed|subscription success|thank you for signing up|thanks for joining|thanks for subscribing|first order|first purchase|onboarding|password|reset your|order confirmation|receipt|say hello to|hi [a-z0-9' -]+ lover)\b/i;
+  /\b(welcome|confirm your|verify your|email validation|verification code|one-time code|subscribed|subscription success|thank you for signing up|thanks for joining|thanks for subscribing|first order|first purchase|new subscriber|welcome gift|birthday reward|onboarding|password|reset your|order confirmation|receipt|say hello to|hi [a-z0-9' -]+ lover)\b/i;
+
+const SINGLE_USE_CODE_CONTEXT_RE =
+  /\b(one[- ]time|single[- ]use|unique\s+(?:promo\s+)?code|personal\s+code|exclusive\s+to\s+you|just\s+for\s+you|valid\s+for\s+one\s+use|sign[- ]?up\s+(?:code|offer|discount|bonus|reward)|welcome\s+(?:code|offer|discount|gift)|first\s+(?:order|purchase)|new\s+subscribers?\s+only|thanks?\s+for\s+(?:signing\s+up|subscribing|joining)|birthday\s+(?:code|reward|treat))\b/i;
+
+const SIGNUP_OR_UNIQUE_CODE_NAME_RE =
+  /^(?:WELCOME|SIGNUP|JOIN|FIRST|HELLO|NEWBIE|NEWSUB|SUB|BDAY|BIRTHDAY|THANKYOU|THANKS)[A-Z0-9_-]*$/i;
+
+/**
+ * Returns true if a promo code looks like a randomly generated single-use token
+ * (e.g. "A7K9-M2P4", "X8F3K29PL", "BB-94KF2X") rather than a public campaign code
+ * (e.g. "TAKE20", "BLKFRI", "COOKIE26", "BOGO").
+ */
+export function isLikelySingleUseCode(code, textBody = "") {
+  const c = String(code || "").trim();
+  if (!c) return true;
+  if (SIGNUP_OR_UNIQUE_CODE_NAME_RE.test(c)) return true;
+  // Multi-segment hyphenated tokens or long high-entropy alphanumeric hashes
+  if (/^[A-Z0-9]{2,6}-[A-Z0-9]{3,8}(?:-[A-Z0-9]{2,8})?$/i.test(c)) return true;
+  const digits = (c.match(/\d/g) || []).length;
+  const letters = (c.match(/[A-Za-z]/g) || []).length;
+  if (c.length >= 9 && digits >= 3 && letters >= 3) return true;
+  // Alternating letter/digit transitions (e.g. "K4M9P2X7") indicate random tokens
+  const transitions = (c.match(/[A-Za-z]\d|\d[A-Za-z]/g) || []).length;
+  if (transitions >= 3) return true;
+
+  // Check surrounding 160-char window in email body for single-use / sign-up language
+  if (textBody) {
+    const idx = textBody.toUpperCase().indexOf(c.toUpperCase());
+    if (idx !== -1) {
+      const windowStart = Math.max(0, idx - 160);
+      const windowEnd = Math.min(textBody.length, idx + c.length + 160);
+      const surrounding = textBody.slice(windowStart, windowEnd);
+      if (SINGLE_USE_CODE_CONTEXT_RE.test(surrounding)) return true;
+    }
+  }
+  return false;
+}
+
+export function filterShareablePromoCodes(codes = [], textBody = "") {
+  const shareable = [];
+  const blocked = [];
+  for (const raw of codes || []) {
+    const clean = String(raw || "").trim();
+    if (!clean) continue;
+    if (isLikelySingleUseCode(clean, textBody)) {
+      blocked.push(clean);
+    } else {
+      shareable.push(clean);
+    }
+  }
+  return { shareable, blocked };
+}
+
+function scrubBlockedCodes(text, blockedCodes = []) {
+  let out = String(text || "");
+  for (const code of blockedCodes) {
+    const escaped = code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    out = out.replace(new RegExp(`\\b${escaped}\\b`, "gi"), "[private code omitted]");
+  }
+  return out;
+}
 
 const ACTIONABLE_DROP_SIGNAL_RE =
   /\b(new\b|limited[- ]time|limited edition|now available|introducing|just dropped|launch|launches|launching|returns?|back for|collab|collaboration|flavor|flavors|menu|bogo|buy one|free\b|%\s*off|\$\d+|promo code|coupon|deal|deals|special|holiday|seasonal|winter|spring|summer|fall|pumpkin|peppermint|matcha|oat milk|dairy[- ]free)\b/i;
@@ -87,8 +148,9 @@ export function isActionableDropEmail(email) {
   const body = String(email.textBody || "").trim();
   if (!subject || body.length < 140) return false;
   if (WELCOME_OR_TRANSACTIONAL_RE.test(subject)) return false;
-  if (WELCOME_OR_TRANSACTIONAL_RE.test(body.slice(0, 320))) return false;
-  const hasCodes = Array.isArray(email.codes) && email.codes.length > 0;
+  if (WELCOME_OR_TRANSACTIONAL_RE.test(body.slice(0, 1500))) return false;
+  const { shareable } = filterShareablePromoCodes(email.codes, body);
+  const hasCodes = shareable.length > 0;
   const hasSignal = ACTIONABLE_DROP_SIGNAL_RE.test(`${subject} ${body.slice(0, 1200)}`);
   return hasCodes || hasSignal;
 }
@@ -206,10 +268,14 @@ export async function loadActionableDropEmailItems({
       (email.links || [])[0] ||
       "https://eatbrandbite.com";
 
-    const paragraphs = buildEmailParagraphs(email.textBody);
-    const codes = Array.isArray(email.codes) ? email.codes : [];
+    const { shareable: codes, blocked: blockedCodes } = filterShareablePromoCodes(
+      email.codes,
+      email.textBody
+    );
+    const sanitizedTextBody = scrubBlockedCodes(email.textBody, blockedCodes);
+    const paragraphs = buildEmailParagraphs(sanitizedTextBody);
     const hasDeal =
-      codes.length > 0 || /\b(bogo|free|%\s*off|\$\d+\s*off|deal|promo|discount|rewards?)\b/i.test(`${email.subject} ${email.textBody.slice(0, 600)}`);
+      codes.length > 0 || /\b(bogo|free|%\s*off|\$\d+\s*off|deal|promo|discount|rewards?)\b/i.test(`${email.subject} ${sanitizedTextBody.slice(0, 600)}`);
     const hasLto = /\b(limited[- ]time|limited edition|seasonal|holiday|returns?|new\b|launches?|drops?)\b/i.test(email.subject);
     const type = hasDeal ? "Deal" : hasLto ? "Limited-Time Offer" : "News";
 
@@ -234,8 +300,8 @@ export async function loadActionableDropEmailItems({
       isCrossover: false,
       crossoverBrandSlugs: [],
       preExtracted: {
-        hasRichBody: paragraphs.length > 0 || String(email.textBody || "").length >= 160,
-        fullText: String(email.textBody || "").slice(0, 5000),
+        hasRichBody: paragraphs.length > 0 || sanitizedTextBody.length >= 160,
+        fullText: sanitizedTextBody.slice(0, 5000),
         paragraphs,
         promoCodes: codes,
         metaDescription: excerpt,
