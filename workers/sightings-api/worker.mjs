@@ -5489,37 +5489,71 @@ async function handleDropEmailsRequest(request, env, url) {
   }
 
   if (request.method === "DELETE") {
-    const id = cleanText(url.searchParams.get("id") || "", 80);
-    if (!id) {
-      return jsonResponse(request, { ok: false, error: "Missing email id" }, 400);
+    const queryId = cleanText(url.searchParams.get("id") || "", 80);
+    let ids = queryId ? [queryId] : [];
+    if (ids.length === 0) {
+      const body = await request.json().catch(() => null);
+      if (Array.isArray(body?.ids)) {
+        ids = Array.from(
+          new Set(
+            body.ids
+              .filter((x) => typeof x === "string")
+              .map((x) => cleanText(x, 80))
+              .filter(Boolean)
+          )
+        ).slice(0, 100);
+      }
     }
-    await env.DB.prepare(`DELETE FROM brand_drop_emails WHERE id = ?`)
-      .bind(id)
-      .run();
+    if (ids.length === 0) {
+      return jsonResponse(request, { ok: false, error: "Missing email id(s)" }, 400);
+    }
+    const stmts = ids.map((id) =>
+      env.DB.prepare(`DELETE FROM brand_drop_emails WHERE id = ?`).bind(id)
+    );
+    for (let i = 0; i < stmts.length; i += 50) {
+      await env.DB.batch(stmts.slice(i, i + 50));
+    }
     console.log(
       JSON.stringify({
         message: "drop_emails_mutation",
         method: "DELETE",
         actor,
-        id,
+        deletedCount: ids.length,
+        id: ids.length === 1 ? ids[0] : undefined,
         ipHash,
       })
     );
-    return jsonResponse(request, { ok: true, deleted: id }, 200);
+    return jsonResponse(
+      request,
+      { ok: true, deleted: ids.length === 1 ? ids[0] : ids.length, deletedCount: ids.length },
+      200
+    );
   }
 
   if (request.method === "PATCH") {
     const body = await request.json().catch(() => null);
     const ids = Array.isArray(body?.ids)
-      ? body.ids.filter((x) => typeof x === "string").slice(0, 50)
+      ? Array.from(
+          new Set(
+            body.ids
+              .filter((x) => typeof x === "string")
+              .map((x) => cleanText(x, 80))
+              .filter(Boolean)
+          )
+        ).slice(0, 100)
       : [];
+    if (ids.length === 0) {
+      return jsonResponse(request, { ok: false, error: "Missing email ids" }, 400);
+    }
     const nextProcessed = body?.processed === false ? 0 : 1;
-    for (const id of ids) {
-      await env.DB.prepare(
-        `UPDATE brand_drop_emails SET processed = ? WHERE id = ?`
+    const stmts = ids.map((id) =>
+      env.DB.prepare(`UPDATE brand_drop_emails SET processed = ? WHERE id = ?`).bind(
+        nextProcessed,
+        id
       )
-        .bind(nextProcessed, id)
-        .run();
+    );
+    for (let i = 0; i < stmts.length; i += 50) {
+      await env.DB.batch(stmts.slice(i, i + 50));
     }
     console.log(
       JSON.stringify({
@@ -5555,6 +5589,15 @@ async function handleDropEmailsRequest(request, env, url) {
          LIMIT ?`
       ).bind(limit);
 
+  const safeParseArr = (raw) => {
+    try {
+      const parsed = JSON.parse(raw || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
+
   const { results } = await stmt.all();
   const emails = (results || []).map((row) => ({
     id: row.id,
@@ -5564,9 +5607,9 @@ async function handleDropEmailsRequest(request, env, url) {
     subject: row.subject,
     receivedAt: row.received_at,
     textBody: row.text_body,
-    links: JSON.parse(row.extracted_links_json || "[]"),
-    images: JSON.parse(row.extracted_images_json || "[]"),
-    codes: JSON.parse(row.extracted_codes_json || "[]"),
+    links: safeParseArr(row.extracted_links_json),
+    images: safeParseArr(row.extracted_images_json),
+    codes: safeParseArr(row.extracted_codes_json),
     isConfirmation: Boolean(row.is_confirmation),
     processed: Boolean(row.processed),
   }));
