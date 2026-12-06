@@ -214,6 +214,14 @@ async function publishInstagramCarouselDirect({
  * Publish a photo post (or 2–10 image carousel when `carouselImages` has 2+ URLs)
  * directly to Instagram via Meta Graph API, with optional verified brand photo `user_tags`.
  */
+function sanitizeInstagramCaption(raw = "") {
+  return String(raw || "")
+    .replace(/\bhttps?:\/\/\S+/gi, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export async function publishToInstagramDirect({
   userId,
   accessToken,
@@ -222,11 +230,12 @@ export async function publishToInstagramDirect({
   carouselImages = [],
   userTags = [],
 }) {
+  const safeCaption = sanitizeInstagramCaption(caption);
   if (Array.isArray(carouselImages) && carouselImages.length >= 2) {
     const carouselRes = await publishInstagramCarouselDirect({
       userId,
       accessToken,
-      caption,
+      caption: safeCaption,
       carouselImages,
       userTags,
     });
@@ -258,7 +267,7 @@ export async function publishToInstagramDirect({
       const createContainer = async (withTags) => {
         const createBody = new URLSearchParams({
           image_url: imageUrl,
-          caption,
+          caption: safeCaption,
           access_token: accessToken,
           ...(withTags && userTagsJson ? { user_tags: userTagsJson } : {}),
         });

@@ -55,7 +55,75 @@ const VALID_FOOD_CATEGORIES = new Set([
   "Frozen & Grocery",
 ]);
 
-function mapToFoodCategory(cat = "") {
+const BRAND_PRIMARY_CATEGORY = {
+  mcdonalds: "Burgers & Sandwiches",
+  "burger-king": "Burgers & Sandwiches",
+  wendys: "Burgers & Sandwiches",
+  "shake-shack": "Burgers & Sandwiches",
+  "five-guys": "Burgers & Sandwiches",
+  "in-n-out": "Burgers & Sandwiches",
+  culvers: "Burgers & Sandwiches",
+  whataburger: "Burgers & Sandwiches",
+  sonic: "Burgers & Sandwiches",
+  "jack-in-the-box": "Burgers & Sandwiches",
+  arbys: "Burgers & Sandwiches",
+  subway: "Burgers & Sandwiches",
+  "jersey-mikes": "Burgers & Sandwiches",
+  "jimmy-johns": "Burgers & Sandwiches",
+  "chick-fil-a": "Chicken & Wings",
+  popeyes: "Chicken & Wings",
+  kfc: "Chicken & Wings",
+  wingstop: "Chicken & Wings",
+  "raising-canes": "Chicken & Wings",
+  "buffalo-wild-wings": "Chicken & Wings",
+  "taco-bell": "Tacos & Burritos",
+  chipotle: "Tacos & Burritos",
+  "del-taco": "Tacos & Burritos",
+  "taco-johns": "Tacos & Burritos",
+  dominos: "Pizza & Italian",
+  "pizza-hut": "Pizza & Italian",
+  "papa-johns": "Pizza & Italian",
+  "little-caesars": "Pizza & Italian",
+  "jets-pizza": "Pizza & Italian",
+  starbucks: "Coffee & Drinks",
+  dunkin: "Coffee & Drinks",
+  "dutch-bros": "Coffee & Drinks",
+  "7-brew": "Coffee & Drinks",
+  "tim-hortons": "Coffee & Drinks",
+  "ben-and-jerrys": "Cookies & Sweets",
+  "dairy-queen": "Cookies & Sweets",
+  "baskin-robbins": "Cookies & Sweets",
+  crumbl: "Cookies & Sweets",
+  "krispy-kreme": "Cookies & Sweets",
+  "insomnia-cookies": "Cookies & Sweets",
+  ihop: "Breakfast & Diners",
+  dennys: "Breakfast & Diners",
+  "first-watch": "Breakfast & Diners",
+  "waffle-house": "Breakfast & Diners",
+};
+
+function mapToFoodCategory(cat = "", brandSlug = "", title = "") {
+  const brandDefault = brandSlug ? BRAND_PRIMARY_CATEGORY[String(brandSlug).toLowerCase()] : null;
+  const titleLower = String(title || "").toLowerCase();
+
+  // If the feed item's category conflicts with a known chain's primary category and the title
+  // doesn't explicitly mention that conflicting category (e.g., McDonald's Grinch Meal tagged
+  // "Pizza & Italian" because the article mentioned Home Alone pizza fries), trust the brand default.
+  if (brandDefault && cat && cat !== brandDefault) {
+    const catKeywordMap = {
+      "Pizza & Italian": /\b(pizza|pasta|calzone|marinara|lasagna)\b/i,
+      "Tacos & Burritos": /\b(taco|burrito|quesadilla|nachos?|enchilada)\b/i,
+      "Coffee & Drinks": /\b(coffee|latte|espresso|matcha|cold brew|refresher|soda|lemonade|drink|tea|frappe|shake|slush)\b/i,
+      "Cookies & Sweets": /\b(cookie|cake|donut|doughnut|mcflurry|frosty|blizzard|ice cream|sundae|pie|brownie|candy|chocolate)\b/i,
+      "Breakfast & Diners": /\b(breakfast|pancake|waffle|mcmuffin|biscuit|croissant|hash\s*brown|bagel)\b/i,
+      "Chicken & Wings": /\b(chicken|wings?|nuggets?|tenders?|strips?)\b/i,
+    };
+    const re = catKeywordMap[cat];
+    if (!re || !re.test(titleLower)) {
+      return brandDefault;
+    }
+  }
+
   if (VALID_FOOD_CATEGORIES.has(cat)) return cat;
   const lower = String(cat).toLowerCase();
   if (/burger|sandwich|sub/.test(lower)) return "Burgers & Sandwiches";
@@ -66,7 +134,7 @@ function mapToFoodCategory(cat = "") {
   if (/coffee|drink|soda|tea|beverage/.test(lower)) return "Coffee & Drinks";
   if (/cookie|sweet|dessert|donut|doughnut|ice cream|bakery|candy/.test(lower)) return "Cookies & Sweets";
   if (/chip|crisp|snack/.test(lower)) return "Chips & Crisps";
-  return "Frozen & Grocery";
+  return brandDefault || "Frozen & Grocery";
 }
 
 function slugify(str = "") {
@@ -257,7 +325,7 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, pr
     type: articleType,
     brand: cleanBrand,
     brandSlug,
-    category: mapToFoodCategory(item.category),
+    category: mapToFoodCategory(item.category, brandSlug, finalTitle),
     publishedAt: todayEt,
     publishedTimestamp: new Date().toISOString(),
     publishedDateFormatted: formatEtDateDisplay(todayEt),
@@ -1378,33 +1446,69 @@ function parseTotalByteLength(res) {
   return Number.parseInt(res.headers.get("content-length") || "", 10);
 }
 
+function parseImageDimensionsFromBuffer(buf) {
+  if (!buf || buf.length < 24) return null;
+  // PNG: 8-byte signature + IHDR chunk (width at 16..19, height at 20..23)
+  if (
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47
+  ) {
+    const width = buf.readUInt32BE(16);
+    const height = buf.readUInt32BE(20);
+    if (width > 0 && height > 0) return { width, height };
+    return null;
+  }
+  // JPEG: scan SOF0/SOF1/SOF2/SOF3 markers (0xFFC0..0xFFC3)
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < buf.length) {
+      if (buf[offset] !== 0xff) {
+        offset++;
+        continue;
+      }
+      const marker = buf[offset + 1];
+      if (marker === 0xd9 || marker === 0xda) break; // EOI / SOS
+      if (
+        (marker >= 0xc0 && marker <= 0xc3) ||
+        (marker >= 0xc5 && marker <= 0xc7) ||
+        (marker >= 0xc9 && marker <= 0xcb) ||
+        (marker >= 0xcd && marker <= 0xcf)
+      ) {
+        const height = buf.readUInt16BE(offset + 5);
+        const width = buf.readUInt16BE(offset + 7);
+        if (width > 0 && height > 0) return { width, height };
+        return null;
+      }
+      const segLen = buf.readUInt16BE(offset + 2);
+      if (segLen < 2) break;
+      offset += 2 + segLen;
+    }
+  }
+  return null;
+}
+
 async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
   if (!looksLikeUsableImageUrl(url, usedImageUrls)) return null;
   const trimmed = url.trim();
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 6000);
+  const timeout = setTimeout(() => controller.abort(), 6500);
   const baseHeaders = {
     "User-Agent": "Mozilla/5.0 (compatible; BrandBite-SocialBot/1.0)",
     Accept: "image/jpeg, image/png;q=0.9, */*;q=0.1",
   };
   try {
-    let res = await fetch(trimmed, {
-      method: "HEAD",
+    // Fetch first 32KB via Range GET so we verify status, MIME, total size, AND width/height aspect ratio
+    const res = await fetch(trimmed, {
+      method: "GET",
       redirect: "follow",
       signal: controller.signal,
-      headers: baseHeaders,
+      headers: {
+        ...baseHeaders,
+        Range: "bytes=0-32767",
+      },
     });
-    if (res.status === 405 || res.status === 403) {
-      res = await fetch(trimmed, {
-        method: "GET",
-        redirect: "follow",
-        signal: controller.signal,
-        headers: {
-          ...baseHeaders,
-          Range: "bytes=0-1023",
-        },
-      });
-    }
     if (!res.ok) return null;
     const contentType = (res.headers.get("content-type") || "").toLowerCase();
     if (!contentType.includes("image/jpeg") && !contentType.includes("image/png")) {
@@ -1413,6 +1517,14 @@ async function validateSocialImageUrl(url, usedImageUrls = new Set()) {
     const totalBytes = parseTotalByteLength(res);
     if (Number.isFinite(totalBytes) && (totalBytes < 5000 || totalBytes > 8_000_000)) {
       return null;
+    }
+    const arrayBuf = await res.arrayBuffer();
+    const dims = parseImageDimensionsFromBuffer(Buffer.from(arrayBuf.slice(0, 32768)));
+    if (dims) {
+      if (dims.width < 320 || dims.height < 320) return null;
+      const ratio = dims.width / dims.height;
+      // Instagram requires aspect ratio between 4:5 (0.80) and 1.91:1 (1.91)
+      if (ratio < 0.78 || ratio > 1.92) return null;
     }
     return trimmed;
   } catch {
@@ -1784,8 +1896,9 @@ async function pickBestItem({
     }
   }
 
-  // Fallback to top candidate with BrandBite avatar only if no candidate had a valid photo anywhere
-  return buildItemPayload(eligible[0].item, DEFAULT_IMAGE_URL);
+  // Never fall back to the BrandBite avatar logo when no candidate has a verified product photo
+  console.warn("⚠️  No eligible candidate had a verified product photo — skipping automated post.");
+  return null;
 }
 
 function evaluateAfternoonInterest(items, now = new Date(), recentPublishedTopics = []) {
@@ -2373,8 +2486,7 @@ async function main() {
       [
         postPayload.imageUrl,
         ...(Array.isArray(postPayload.backupImageUrls) ? postPayload.backupImageUrls : []),
-        DEFAULT_IMAGE_URL,
-      ].filter(Boolean)
+      ].filter((u) => Boolean(u) && u !== DEFAULT_IMAGE_URL)
     )
   );
   const targetUrl =
