@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-07T03:17:51.236Z",
-  "totalItems": 1360,
+  "lastSyncedAt": "2026-12-07T06:17:53.368Z",
+  "totalItems": 1364,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 10
+      "count": 12
     },
     {
       "id": "coffee-sweets-wire",
@@ -114,7 +114,7 @@
       "url": "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 24
+      "count": 22
     },
     {
       "id": "trader-joes-new-drops",
@@ -154,7 +154,7 @@
       "url": "https://news.google.com/rss/search?q=site:prnewswire.com+(%22limited-time%22+OR+%22new+flavor%22+OR+%22launches+new%22)+(burger+OR+cookie+OR+snack+OR+coffee+OR+pizza+OR+taco+OR+donut)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.prnewswire.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "businesswire-food-drops",
@@ -346,10 +346,54 @@
       "url": "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 4
+      "count": 3
     }
   ],
   "items": [
+    {
+      "id": "burger-taco-wire-4f3e85f63a48",
+      "title": "McDonald’s has dropped a ‘Home Alone’ holiday meal: How to claim free collectible socks and pizza-flavored fries - Mashable",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRDhVcWlGTi1rYlBqRHFBMGZQWjZPZjYtLWhWM2ZETWQ2OXQ5SV91S3ZPTW1UdWJSaEtSczdjZ0h0Q2oyWUJTQk04RlY1cHQya0xMY2tKaWdmdURFdTUyY2ZSX3JGOGxodzlqMGxqRjJUdDJYTlVVb3U4S1JIcVNVUFhjX2RMclJxRWc?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-07T04:11:47.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "Deal",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Mashable • Filed under McDonald's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "McDonald's",
+        "Home Alone"
+      ],
+      "crossoverBrandSlugs": [
+        "mcdonalds"
+      ]
+    },
+    {
+      "id": "pizza-subs-wire-ccf45e524ccc",
+      "title": "Trump: 'Ready, willing, and able to help’ NYC clean up crime - New York Post",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWjUzUnFfb21WRVo5ZTNqUm9mZ1lSOEc1SV81M0xrT3RSVWJIU3BOdnZsOFhlZkw2Y25xRTV5dnVVNFRBZ2NBSndIWERVTFJURVFva2RmbWZEY0FfejZmWjhzbVhvNk44anF5WkhPdlRnNDZlUTh6QmRXcXBvY0QtQ1lNOHhiQmFUSGRrNUQ1bUkwTXpRV214eDR3?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-07T03:38:24.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by New York Post • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
     {
       "id": "chicken-wings-wire-81cf503b0f1c",
       "title": "KFC India launches limited-edition pants campaign - QSR Media Asia",
@@ -410,33 +454,6 @@
       "crossoverBrandSlugs": [
         "wendys",
         "subway"
-      ]
-    },
-    {
-      "id": "burger-taco-wire-4f3e85f63a48",
-      "title": "McDonald’s has dropped a ‘Home Alone’ holiday meal: How to claim free collectible socks and pizza-flavored fries - Mashable",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRDhVcWlGTi1rYlBqRHFBMGZQWjZPZjYtLWhWM2ZETWQ2OXQ5SV91S3ZPTW1UdWJSaEtSczdjZ0h0Q2oyWUJTQk04RlY1cHQya0xMY2tKaWdmdURFdTUyY2ZSX3JGOGxodzlqMGxqRjJUdDJYTlVVb3U4S1JIcVNVUFhjX2RMclJxRWc?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-07T01:12:55.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "McDonald's",
-      "brandSlug": "mcdonalds",
-      "type": "Deal",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Mashable • Filed under McDonald's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": [
-        "Brand Crossover"
-      ],
-      "isCrossover": true,
-      "crossoverBrands": [
-        "McDonald's",
-        "Home Alone"
-      ],
-      "crossoverBrandSlugs": [
-        "mcdonalds"
       ]
     },
     {
@@ -576,6 +593,23 @@
       "type": "News",
       "category": "Tacos & Burritos",
       "excerpt": "Reported by Fox News • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-23cf8a5a2f5a",
+      "title": "GOP NYC Councilwoman rips Mamdani, Dems over response to chef’s fatal subway beating: ‘Enemy of civilization’ - New York Post",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNOFNsZzNXS0VzR2tvaHJEanE3TXdJSHVxX3BQMEZRN3l2QXlaeXBNclIzekVGV3p0Y3pfRVFaaTkxSTJTNVdTaHZNVjhQVG1DdF91SG5xZ0FjY1ZGTVh4bV9WSGVJUlFYbFRnUFZBWFNNbFAtSHREbFJIRUhRNXlzcTVIWTliWndSUi1xX3VDOFR3WTVhajFNbkxwOVZDZDJPenNLbDJFdnhXazh1ZTB1M0hXZ0NVU2poelhtcFZyTHpKQ3RHNjdQV3dn?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-06T20:49:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by New York Post • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -11999,6 +12033,32 @@
       ]
     },
     {
+      "id": "prnewswire-food-drops-2ec9a9979615",
+      "title": "Quest Nutrition Breaks New Ground with its First-Ever Sweet Protein Chips in Collaboration with Cinnabon® - PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNOE44QkVpUjBXa3dZa2RQeGY0WVJ3QlNIMFpzaC0xUEhhTWgxM1IzUFdpcjI0TWZTaXFZMUNodFpsdXV3OFJxb1VSNlc1aFhqTUZhd3RxU1pMY05ldWVLY1ZhZnJna0xZbGh3Rnh4OFR0VEd5U0dRZHFLcDNhNmFXaDk5UnhFTFJncFBkdFkxX0ROVlZNSHVFT19wUnZVVUJYakh6LVV6SjBXLTZsQzZEWVhJQ1l4UC1sUnk4MDE2M3NuZHF5ckJUSHJyVklzRklrZndLVjNDVE1sMXpjU1puRl9pT0NobUQ1TFFXcEQ2NUtndw?oc=5",
+      "sourceId": "prnewswire-food-drops",
+      "sourceName": "PR Newswire Food & Beverage",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-12-01T15:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Cinnabon",
+      "brandSlug": "cinnabon",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by PR Newswire • Filed under Cinnabon (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Cinnabon"
+      ],
+      "crossoverBrandSlugs": [
+        "cinnabon"
+      ]
+    },
+    {
       "id": "cult-grocery-snacks-wire-e1c2d71ad2c5",
       "title": "The 10 Best New Products at Aldi in December - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xbGVYbG9lSTRQVzlrUzBvMDhwNHBqczRGN1h4SURQUFcwQS1XNlNmalZueHZjUTFJR19FZFhmSlByS0tmTmhqdXhMekp1SV9JX0JvUlBVS1U4TFdQUWxyMTNwMHN3TXFCdlhlNQ?oc=5",
@@ -17346,23 +17406,6 @@
       ]
     },
     {
-      "id": "diners-casual-wire-c83a0d93a6bb",
-      "title": "IHOP to Launch First-Ever Collectible Holiday Mug on November 30 - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVDhlNjVmcXpsZEdyNlRUaWtZNGdaX1hsaGRhc3IxUW1pQXZtM19UZ3lJV0txU1FmOHZPSEIzWmRhQzUycW1fRGNHWDhJMUdxRWoweTNITEN6SGQ3NWtrQUZjdjdDbjA4ajE4NG1xc01CX2tWeFpPdGtjWVVJVEVIcjAyUkZqWTkxSnlvdHM3S1FfZjhHempYUEZ2YkU?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-23T15:32:13.000Z",
-      "publishedFormatted": "Nov 23, 2026",
-      "brand": "IHOP",
-      "brandSlug": "ihop",
-      "type": "Limited-Time Offer",
-      "category": "Breakfast & Diners",
-      "excerpt": "Reported by Yahoo • Filed under IHOP (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "brandeating-1b77e000cd26",
       "title": "McDonald's Offers $2 Breakfast Sandwich and Free Medium Fries with Purchase Through End of 2026",
       "url": "https://www.brandeating.com/2026/11/mcdonalds-2-dollar-breakfast-sandwich-deal-and-free-medium-fries-deal-through-end-of-2026.html",
@@ -17422,6 +17465,23 @@
         "Reviews",
         "Top Feature"
       ]
+    },
+    {
+      "id": "diners-casual-wire-c83a0d93a6bb",
+      "title": "IHOP to Launch First-Ever Collectible Holiday Mug on November 30 - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVDhlNjVmcXpsZEdyNlRUaWtZNGdaX1hsaGRhc3IxUW1pQXZtM19UZ3lJV0txU1FmOHZPSEIzWmRhQzUycW1fRGNHWDhJMUdxRWoweTNITEN6SGQ3NWtrQUZjdjdDbjA4ajE4NG1xc01CX2tWeFpPdGtjWVVJVEVIcjAyUkZqWTkxSnlvdHM3S1FfZjhHempYUEZ2YkU?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "publishedFormatted": "Nov 23, 2026",
+      "brand": "IHOP",
+      "brandSlug": "ihop",
+      "type": "Limited-Time Offer",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Yahoo • Filed under IHOP (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "trader-joes-new-drops-91e37e238df8",
@@ -21074,23 +21134,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-384f57c0cdd5",
-      "title": "Can Cracker Barrel’s holiday menu keep consumers happy enough to support the chain? - Restaurant Business",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSEdvUFZtMGN6b245amlCSDBmTHFPdTdveXVhcURueXlFT1VaMXhwWl8tYndHZnVtRGMycVFPbjRJaU1iTUlubXA0VGZqTFlSaFE5RWJBQzZROC0xR2JVOG5wekYwZ2VhZWx5RVlrbVFRQ0I4amp5eVlpR1htQ0ViaURERkVBQVE3UkhxYWk0VjlaanFQam4tUG1CWU9TMWJCZE5RaldWT0RUMEh5dTFWZU9yUm5Jb2YyMTdxaVcwVW8zN2c3eXc?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-10-26T07:00:00.000Z",
-      "publishedFormatted": "Oct 26, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "Limited-Time Offer",
-      "category": "Chips & Crisps",
-      "excerpt": "Reported by Restaurant Business • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "regional-burger-mexican-wire-59a8b1109bc8",
       "title": "Chipotle brings back Smoked Brisket after two-year hiatus - Nation’s Restaurant News",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNaXRhYzdsS2lPdmRUOXloWmFJTTBhX09nSVdVbWpWanBtTmF3TVh6WkJXSTBvSDlWaml6VVNheHczaGhRZEZuX3lDUDBBY0xzQzByNTVmd0dvcy1YUnV1cHZoaDFxSnBHQlAzeGlMWm1oN0NoNU9YRkJLNHl4cUxZd1JhSXZlS2NUTnhuZXBHcHZoZ2s?oc=5",
@@ -21104,6 +21147,23 @@
       "type": "News",
       "category": "Tacos & Burritos",
       "excerpt": "Reported by Nation’s Restaurant News • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-384f57c0cdd5",
+      "title": "Can Cracker Barrel’s holiday menu keep consumers happy enough to support the chain? - Restaurant Business",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSEdvUFZtMGN6b245amlCSDBmTHFPdTdveXVhcURueXlFT1VaMXhwWl8tYndHZnVtRGMycVFPbjRJaU1iTUlubXA0VGZqTFlSaFE5RWJBQzZROC0xR2JVOG5wekYwZ2VhZWx5RVlrbVFRQ0I4amp5eVlpR1htQ0ViaURERkVBQVE3UkhxYWk0VjlaanFQam4tUG1CWU9TMWJCZE5RaldWT0RUMEh5dTFWZU9yUm5Jb2YyMTdxaVcwVW8zN2c3eXc?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-10-26T07:00:00.000Z",
+      "publishedFormatted": "Oct 26, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "Limited-Time Offer",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by Restaurant Business • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -22042,6 +22102,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Real Simple • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "regional-burger-mexican-wire-fff7151be15c",
+      "title": "Chipotle is bringing its Margaritas back to select cities - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORVJEWG92d1RxUXJxYklXeTFUdkZzY19Zc2tYLWJsWFcyY2JteXU4dl9DZDE3SmNleVR2Y0hOdmZaZzJreDNHZFJpNFFUV0pCcWdMU3Ztb0p4VWhJZnBEWnlUenZJYkdZN2xfZ0NWTTRoR2k4RjVKdzE1RnBmaldsbGFQLW9udjNSeXdZMGY4UzVmZGc?oc=5",
+      "sourceId": "regional-burger-mexican-wire",
+      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-09-28T07:00:00.000Z",
+      "publishedFormatted": "Sep 28, 2026",
+      "brand": "Chipotle",
+      "brandSlug": "chipotle",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -24839,23 +24916,6 @@
       "tags": []
     },
     {
-      "id": "regional-burger-mexican-wire-409f273b302b",
-      "title": "New menu item could be coming to Chipotle after the chain wraps testing - KTLA",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcjNWbF9Pb2VORUE2QmdmZEluYVFhVDR4SjhPUF9QTlBVTmcyVUs0WWxtQXlRSHVDZEFUMDJzbTBoZkxjV19BUFRlOG5ldG56UG5wbHE2MXF5SWFCWWpXXzBtX2F5WV9TVW1jX3FyT2EtbHdJa1FldFVGV0UtbVZHYUJPVzlsVG1YVDFkV3Qxdkg0REVhVU5qQ0tBY1pQam1XWDktVG130gGrAUFVX3lxTE4xUjhKTkZFY0UtejRGd3JrSjB6QlpjZnYxZHd6dlRLN2JKOXpIZTBvX1Q2ZTA2QTM3ckxpcWNtWVQwRHAxbUJBTU5oR2pRYWl6dXZTUWEtSGd1YWtZa1BHcEtPOWxWS2I2M3NEckdQZnhjaUVhM2F4UGYxbjFyb1JsejlaRFB4LU1QZDBKa1U1bzg5M0xOV3RyaEFYX21kTm9DX0p5blczWm4zNA?oc=5",
-      "sourceId": "regional-burger-mexican-wire",
-      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-05-26T07:00:00.000Z",
-      "publishedFormatted": "May 26, 2026",
-      "brand": "Chipotle",
-      "brandSlug": "chipotle",
-      "type": "Limited-Time Offer",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by KTLA • Filed under Chipotle (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-405e913f4f99",
       "title": "We Tried Everything At Costco’s Food Court & One Item Still Reigns Supreme - Delish",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JdEhuZFlhME5tSkxNSjhXWXFxOTA4ZHlKU0RYOTZuS2VBRjduQVRJc1J1YlY1MGxfS3dkejllcWpJLVI4TFpmWm1Bb2NVNnlodk9ESlkzcHNQU2llWXc1X2E1a0wwWXRfUWJvTFNGYmw?oc=5",
@@ -24869,6 +24929,23 @@
       "type": "Review",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Delish • Filed under Costco (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "regional-burger-mexican-wire-409f273b302b",
+      "title": "New menu item could be coming to Chipotle after the chain wraps testing - KTLA",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcjNWbF9Pb2VORUE2QmdmZEluYVFhVDR4SjhPUF9QTlBVTmcyVUs0WWxtQXlRSHVDZEFUMDJzbTBoZkxjV19BUFRlOG5ldG56UG5wbHE2MXF5SWFCWWpXXzBtX2F5WV9TVW1jX3FyT2EtbHdJa1FldFVGV0UtbVZHYUJPVzlsVG1YVDFkV3Qxdkg0REVhVU5qQ0tBY1pQam1XWDktVG130gGrAUFVX3lxTE4xUjhKTkZFY0UtejRGd3JrSjB6QlpjZnYxZHd6dlRLN2JKOXpIZTBvX1Q2ZTA2QTM3ckxpcWNtWVQwRHAxbUJBTU5oR2pRYWl6dXZTUWEtSGd1YWtZa1BHcEtPOWxWS2I2M3NEckdQZnhjaUVhM2F4UGYxbjFyb1JsejlaRFB4LU1QZDBKa1U1bzg5M0xOV3RyaEFYX21kTm9DX0p5blczWm4zNA?oc=5",
+      "sourceId": "regional-burger-mexican-wire",
+      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-05-26T07:00:00.000Z",
+      "publishedFormatted": "May 26, 2026",
+      "brand": "Chipotle",
+      "brandSlug": "chipotle",
+      "type": "Limited-Time Offer",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by KTLA • Filed under Chipotle (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
