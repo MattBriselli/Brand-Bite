@@ -64,6 +64,26 @@
   "dailyPosts": [
     {
       "date": "2026-12-07",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "sporked-85cd407447f2",
+      "brandSlug": "jenis-ice-cream",
+      "crossoverBrandSlugs": [],
+      "category": "Chips & Crisps",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "jenis-splendid-ice-creams-jenis-boozy-eggnog-ice-cream-2026-flav-2026-12-07",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2023/05/EXPLAINERS_WHOLE-FOODS_HEADER.jpg",
+      "label": "Jeni's Splendid Ice Creams — These Are The Holiday Items To Keep An Eye Our For At Whole Foods",
+      "publishedIds": {
+        "instagram": "18408990712205212",
+        "threads": "18119791745160421",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n44hrw7rdn2u"
+      },
+      "postedAt": "2026-12-07T23:17:32.443Z"
+    },
+    {
+      "date": "2026-12-07",
       "slot": "morning",
       "kind": "trend",
       "itemId": null,
@@ -434,6 +454,12 @@
       "threads": "18122086081801851",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n43mx5gdxk2s",
       "postedAt": "2026-12-07T15:17:20.336Z"
+    },
+    "jenis-splendid-ice-creams-jenis-boozy-eggnog-ice-cream-2026-flav-2026-12-07": {
+      "instagram": "18408990712205212",
+      "threads": "18119791745160421",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n44hrw7rdn2u",
+      "postedAt": "2026-12-07T23:17:32.443Z"
     }
   }
 }
