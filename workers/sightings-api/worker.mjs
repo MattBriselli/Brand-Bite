@@ -685,8 +685,8 @@ function sanitizeHeaderValue(raw) {
     .slice(0, 180);
 }
 
-function buildFeedbackMime({ from, fromName = "BrandBite Feedback", to, replyTo, subject, text, messageId }) {
-  const headers = [
+function buildFeedbackMime({ from, fromName = "BrandBite Feedback", to, replyTo, subject, text, html, messageId }) {
+  const baseHeaders = [
     `From: ${sanitizeHeaderValue(fromName)} <${from}>`,
     `To: ${to}`,
     ...(replyTo ? [`Reply-To: ${sanitizeHeaderValue(replyTo)}`] : []),
@@ -694,10 +694,32 @@ function buildFeedbackMime({ from, fromName = "BrandBite Feedback", to, replyTo,
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${messageId}@eatbrandbite.com>`,
     `MIME-Version: 1.0`,
+  ];
+  if (!html) {
+    return `${[
+      ...baseHeaders,
+      `Content-Type: text/plain; charset=UTF-8`,
+      `Content-Transfer-Encoding: 8bit`,
+    ].join("\r\n")}\r\n\r\n${text.replace(/\r?\n/g, "\r\n")}\r\n`;
+  }
+  const boundary = `bb_${messageId.replace(/[^a-zA-Z0-9]/g, "")}`;
+  const parts = [
+    `--${boundary}`,
     `Content-Type: text/plain; charset=UTF-8`,
     `Content-Transfer-Encoding: 8bit`,
+    ``,
+    text.replace(/\r?\n/g, "\r\n"),
+    `--${boundary}`,
+    `Content-Type: text/html; charset=UTF-8`,
+    `Content-Transfer-Encoding: 8bit`,
+    ``,
+    html.replace(/\r?\n/g, "\r\n"),
+    `--${boundary}--`,
   ];
-  return `${headers.join("\r\n")}\r\n\r\n${text.replace(/\r?\n/g, "\r\n")}\r\n`;
+  return `${[
+    ...baseHeaders,
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+  ].join("\r\n")}\r\n\r\n${parts.join("\r\n")}\r\n`;
 }
 
 async function sendFeedbackEmail(env, { id, topic, message, replyEmail, pagePath, createdAt }) {
@@ -5807,7 +5829,10 @@ async function buildDailyDigestReport(env) {
       for (const p of recentPosts) {
         const img = String(p.imageUrl || "");
         if (!img || /brandbite-avatar|logo|explainer|placeholder/i.test(img)) {
-          imageWarnings.push(`${p.label || p.originalSlug}: suspicious image (${img || "none"})`);
+          imageWarnings.push({
+            label: p.label || p.originalSlug || "Post",
+            url: p.originalSlug ? `https://eatbrandbite.com/reviews/${p.originalSlug}` : "https://eatbrandbite.com/live",
+          });
         }
       }
     }
@@ -5835,20 +5860,81 @@ async function buildDailyDigestReport(env) {
     dropEmailsCount: dropEmailRows.length,
   };
 
+  const escHtml = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const resolvePageTitle = async (path) => {
+    const cleanPath = String(path || "/").startsWith("/") ? String(path) : `/${path}`;
+    const fullUrl = `https://eatbrandbite.com${cleanPath}`;
+    const fallbackTitle = () => {
+      if (cleanPath === "/") return "Homepage";
+      if (cleanPath === "/deals") return "Deals";
+      if (cleanPath === "/live") return "Live Feed";
+      if (cleanPath === "/trackers") return "Trackers";
+      const seg = cleanPath.split("/").filter(Boolean).pop() || cleanPath;
+      return seg
+        .replace(/-\d{4}-\d{2}-\d{2}$/, "")
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    };
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      const res = await fetch(fullUrl, {
+        headers: { "User-Agent": "BrandBite-Daily-Digest/1.0" },
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const html = await res.text();
+        const ogMatch =
+          html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) ||
+          html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i) ||
+          html.match(/<title[^>]*>([^<]+)<\/title>/i);
+        if (ogMatch && ogMatch[1]) {
+          const decoded = ogMatch[1]
+            .replace(/&amp;/g, "&")
+            .replace(/&#x27;|&#39;|&apos;/g, "'")
+            .replace(/&quot;/g, '"')
+            .replace(/\s*[|—–-]\s*BrandBite.*$/i, "")
+            .trim();
+          if (decoded) return { title: decoded, url: fullUrl };
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    return { title: fallbackTitle(), url: fullUrl };
+  };
+
   const actionItems = [];
   if (ghRunsFailed.length > 0) {
     for (const f of ghRunsFailed.slice(0, 2)) {
-      actionItems.push(`- Fix failed workflow "${f.name}": ${f.url}`);
+      actionItems.push({
+        text: `- Fix failed workflow "${f.name}": ${f.url}`,
+        html: `Fix failed workflow <a href="${escHtml(f.url)}">${escHtml(f.name)}</a>`,
+      });
     }
   }
   if (imageWarnings.length > 0) {
-    actionItems.push(`- Swap ${imageWarnings.length} flagged post image(s): ${imageWarnings[0]}`);
+    const first = imageWarnings[0];
+    actionItems.push({
+      text: `- Swap ${imageWarnings.length} flagged post image(s): ${first.label} (${first.url})`,
+      html: `Swap ${imageWarnings.length} flagged post image(s): <a href="${escHtml(first.url)}">${escHtml(first.label)}</a>`,
+    });
   }
   if (feedbackRows.length > 0) {
     const f = feedbackRows[0];
-    actionItems.push(
-      `- Review ${feedbackRows.length} new reader feedback item(s) (latest: [${f.topic}] "${String(f.message || "").slice(0, 70)}")`
-    );
+    const fbUrl = `https://eatbrandbite.com${f.page_path || "/"}`;
+    const snippet = String(f.message || "").slice(0, 70);
+    actionItems.push({
+      text: `- Review ${feedbackRows.length} new reader feedback item(s): [${f.topic}] "${snippet}" (${fbUrl})`,
+      html: `Review ${feedbackRows.length} new reader feedback item(s) on <a href="${escHtml(fbUrl)}">${escHtml(f.page_path || "/")}</a>: [${escHtml(f.topic)}] &ldquo;${escHtml(snippet)}&rdquo;`,
+    });
   }
 
   let aiSuggestion = "";
@@ -5870,7 +5956,7 @@ async function buildDailyDigestReport(env) {
       });
       const candidate = String(aiRes?.response || "").trim().split(/\r?\n/)[0] || "";
       if (candidate && !/^none\b/i.test(candidate)) {
-        aiSuggestion = candidate.startsWith("-") ? candidate : `- ${candidate}`;
+        aiSuggestion = candidate.replace(/^[-•]\s*/, "").trim();
       }
     } catch {
       // Non-fatal
@@ -5884,12 +5970,8 @@ async function buildDailyDigestReport(env) {
   const viewsDeltaText =
     viewsDelta === null ? "" : ` (${viewsDelta >= 0 ? "+" : ""}${viewsDelta}% vs prior 24h)`;
 
-  const topArticle = topPathsRows.find((r) => r.path && r.path !== "/" && r.path !== "/live");
-  const topPageNote = topArticle
-    ? `Top page: ${topArticle.path} (${topArticle.views} views)`
-    : topPathsRows[0]
-    ? `Top page: ${topPathsRows[0].path} (${topPathsRows[0].views} views)`
-    : null;
+  const topArticle = topPathsRows.find((r) => r.path && r.path !== "/" && r.path !== "/live") || topPathsRows[0] || null;
+  const topPageResolved = topArticle ? await resolvePageTitle(topArticle.path) : null;
 
   const actionsTotal = cardClicks + outboundClicks + promoCopies + newsletterSignups;
   const engagementParts = [
@@ -5899,44 +5981,88 @@ async function buildDailyDigestReport(env) {
     newsletterSignups ? `${newsletterSignups} signups` : null,
   ].filter(Boolean);
 
-  const knowLines = [
-    `- Traffic: ${metricsSummary.views24h} views / ${metricsSummary.visits24h} visits${viewsDeltaText}.${topPageNote ? ` ${topPageNote}.` : ""}`,
-    `- Pushes: ${recentPosts.length} social post(s) live; ${ghRunsFailed.length === 0 ? `all ${ghRunsTotal} workflows green` : `${ghRunsFailed.length} of ${ghRunsTotal} workflows failed`}.`,
-    ...(engagementParts.length
-      ? [`- Engagement: ${engagementParts.join(", ")}.`]
-      : actionsTotal === 0
-      ? []
-      : []),
+  const actionsUrl = "https://github.com/MattBriselli/Brand-Bite/actions";
+  const inboxUrl = "https://eatbrandbite.com/drops-inbox";
+
+  const knowText = [
+    `- Traffic: ${metricsSummary.views24h} views / ${metricsSummary.visits24h} visits${viewsDeltaText}.${topPageResolved ? ` Top page: ${topPageResolved.title} (${topArticle.views} views) — ${topPageResolved.url}` : ""}`,
+    `- Pushes: ${recentPosts.length} social post(s) live; ${ghRunsFailed.length === 0 ? `all ${ghRunsTotal} workflows green` : `${ghRunsFailed.length} of ${ghRunsTotal} workflows failed`} (${actionsUrl})`,
+    ...(engagementParts.length && actionsTotal > 0 ? [`- Engagement: ${engagementParts.join(", ")}.`] : []),
     ...(dropEmailRows.length > 0
-      ? [`- Brand Inbox: ${dropEmailRows.length} new drop email(s) (latest: ${dropEmailRows[0].sender_domain}).`]
+      ? [`- Brand Inbox: ${dropEmailRows.length} new drop email(s) (latest: ${dropEmailRows[0].sender_domain}) — ${inboxUrl}`]
       : []),
   ];
 
-  const doLines =
+  const knowHtml = [
+    `<strong>Traffic:</strong> ${metricsSummary.views24h} views / ${metricsSummary.visits24h} visits${escHtml(viewsDeltaText)}.${
+      topPageResolved
+        ? ` Top page: <a href="${escHtml(topPageResolved.url)}">${escHtml(topPageResolved.title)}</a> (${topArticle.views} views).`
+        : ""
+    }`,
+    `<strong>Pushes:</strong> ${recentPosts.length} social post(s) live; <a href="${actionsUrl}">${
+      ghRunsFailed.length === 0
+        ? `all ${ghRunsTotal} workflows green`
+        : `${ghRunsFailed.length} of ${ghRunsTotal} workflows failed`
+    }</a>.`,
+    ...(engagementParts.length && actionsTotal > 0
+      ? [`<strong>Engagement:</strong> ${escHtml(engagementParts.join(", "))}.`]
+      : []),
+    ...(dropEmailRows.length > 0
+      ? [
+          `<strong><a href="${inboxUrl}">Brand Inbox</a>:</strong> ${dropEmailRows.length} new drop email(s) (latest: ${escHtml(dropEmailRows[0].sender_domain)}).`,
+        ]
+      : []),
+  ];
+
+  const doText =
     actionItems.length > 0
-      ? actionItems.slice(0, 3)
+      ? actionItems.slice(0, 3).map((a) => a.text)
       : aiSuggestion
-      ? [aiSuggestion]
+      ? [`- ${aiSuggestion}`]
       : ["- Nothing — everything is running cleanly."];
+
+  const doHtml =
+    actionItems.length > 0
+      ? actionItems.slice(0, 3).map((a) => a.html)
+      : aiSuggestion
+      ? [escHtml(aiSuggestion)]
+      : ["Nothing — everything is running cleanly."];
 
   const statusTag = actionItems.length > 0 ? "ACTION NEEDED" : "ALL GREEN";
   const subject = `[BrandBite Daily] ${todayStr} — ${statusTag}`;
 
-  const lines = [
+  const text = [
     `Daily 30-sec check-in from BrandBite's AI assistant (commissioned by Matt):`,
     ``,
     `1. WHAT YOU NEED TO KNOW`,
-    ...knowLines,
+    ...knowText,
     ``,
     `2. WHAT YOU NEED TO DO`,
-    ...doLines,
+    ...doText,
     ``,
     `— BrandBite AI Assistant`,
-  ];
+  ].join("\n");
+
+  const html = `<!doctype html>
+<html>
+<body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5;color:#111827;max-width:560px;margin:0;padding:12px 4px;">
+  <p style="margin:0 0 14px;color:#6b7280;font-size:13px;">Daily 30-sec check-in from BrandBite's AI assistant (commissioned by Matt):</p>
+  <h3 style="margin:0 0 6px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:#111827;">1. What you need to know</h3>
+  <ul style="margin:0 0 16px;padding-left:18px;">
+    ${knowHtml.map((item) => `<li style="margin:0 0 6px;">${item}</li>`).join("\n    ")}
+  </ul>
+  <h3 style="margin:0 0 6px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:#111827;">2. What you need to do</h3>
+  <ul style="margin:0 0 16px;padding-left:18px;">
+    ${doHtml.map((item) => `<li style="margin:0 0 6px;">${item}</li>`).join("\n    ")}
+  </ul>
+  <p style="margin:0;color:#6b7280;font-size:13px;">— BrandBite AI Assistant</p>
+</body>
+</html>`;
 
   return {
     subject,
-    text: lines.join("\n"),
+    text,
+    html,
     metrics: metricsSummary,
   };
 }
@@ -5962,6 +6088,7 @@ async function sendDailyDigestEmail(env, { dryRun = false } = {}) {
         replyTo: "digest@eatbrandbite.com",
         subject: report.subject,
         text: report.text,
+        html: report.html,
         messageId: msgId,
       });
       await env.FEEDBACK_EMAIL.send(new EmailMessage(fromEmail, toEmail, raw));
