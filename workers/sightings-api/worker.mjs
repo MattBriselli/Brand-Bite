@@ -685,9 +685,9 @@ function sanitizeHeaderValue(raw) {
     .slice(0, 180);
 }
 
-function buildFeedbackMime({ from, to, replyTo, subject, text, messageId }) {
+function buildFeedbackMime({ from, fromName = "BrandBite Feedback", to, replyTo, subject, text, messageId }) {
   const headers = [
-    `From: BrandBite Feedback <${from}>`,
+    `From: ${sanitizeHeaderValue(fromName)} <${from}>`,
     `To: ${to}`,
     ...(replyTo ? [`Reply-To: ${sanitizeHeaderValue(replyTo)}`] : []),
     `Subject: ${sanitizeHeaderValue(subject)}`,
@@ -4673,6 +4673,10 @@ export default {
       return handleDropEmailsRequest(request, env, url);
     }
 
+    if (url.pathname === "/admin/daily-digest") {
+      return handleDailyDigestRequest(request, env, url);
+    }
+
     if (url.pathname === "/profiles") {
       return handleProfilesRequest(request, env, url);
     }
@@ -5033,6 +5037,19 @@ export default {
           .run();
       } catch {
         // Non-fatal
+      }
+    }
+
+    // Daily morning executive digest email at 12:17 UTC (7:17 AM EST / 8:17 AM EDT),
+    // piggybacking on the existing 3h Cloudflare cron to stay within the Free plan's 5-cron limit.
+    const scheduledUtcHour = new Date(event.scheduledTime || Date.now()).getUTCHours();
+    if (event.cron === "17 */3 * * *" && scheduledUtcHour === 12) {
+      try {
+        await sendDailyDigestEmail(env, { dryRun: false });
+      } catch (digestErr) {
+        console.error(
+          JSON.stringify({ message: "daily_digest_cron_failed", error: String(digestErr) })
+        );
       }
     }
 
@@ -5639,4 +5656,336 @@ async function handleDropEmailsRequest(request, env, url) {
     },
     200
   );
+}
+
+async function buildDailyDigestReport(env) {
+  const now = new Date();
+  const h24Iso = new Date(now.getTime() - 24 * 3600 * 1000).toISOString();
+  const h48Iso = new Date(now.getTime() - 48 * 3600 * 1000).toISOString();
+  const todayStr = now.toISOString().slice(0, 10);
+  const yesterdayStr = new Date(now.getTime() - 24 * 3600 * 1000).toISOString().slice(0, 10);
+  const h24Hour = `${h24Iso.slice(0, 13)}:00:00Z`;
+  const h48Hour = `${h48Iso.slice(0, 13)}:00:00Z`;
+
+  const safeQuery = async (sql, bindings = []) => {
+    if (!env?.DB) return [];
+    try {
+      const stmt = env.DB.prepare(sql);
+      const res = bindings.length ? await stmt.bind(...bindings).all() : await stmt.all();
+      return res?.results || [];
+    } catch {
+      return [];
+    }
+  };
+
+  const [
+    pvNowRows,
+    pvPrevRows,
+    topPathsRows,
+    cardClicksRows,
+    outboundRows,
+    promoRows,
+    newsletterRows,
+    searchRows,
+    feedbackRows,
+    dropEmailRows,
+  ] = await Promise.all([
+    safeQuery(
+      `SELECT COALESCE(SUM(views), 0) AS views, COALESCE(SUM(visits), 0) AS visits
+       FROM auth_pageviews_hourly WHERE hour_bucket >= ?`,
+      [h24Hour]
+    ),
+    safeQuery(
+      `SELECT COALESCE(SUM(views), 0) AS views, COALESCE(SUM(visits), 0) AS visits
+       FROM auth_pageviews_hourly WHERE hour_bucket >= ? AND hour_bucket < ?`,
+      [h48Hour, h24Hour]
+    ),
+    safeQuery(
+      `SELECT path, SUM(views) AS views
+       FROM auth_pageviews_paths
+       WHERE day_bucket IN (?, ?)
+       GROUP BY path ORDER BY views DESC LIMIT 6`,
+      [yesterdayStr, todayStr]
+    ),
+    safeQuery(
+      `SELECT COUNT(*) AS cnt FROM card_clicks WHERE created_at >= ?`,
+      [h24Iso]
+    ),
+    safeQuery(
+      `SELECT COALESCE(SUM(clicks), 0) AS cnt FROM outbound_clicks_daily WHERE day_bucket IN (?, ?)`,
+      [yesterdayStr, todayStr]
+    ),
+    safeQuery(
+      `SELECT COALESCE(SUM(copies), 0) AS cnt FROM promo_code_copies WHERE day_bucket IN (?, ?)`,
+      [yesterdayStr, todayStr]
+    ),
+    safeQuery(
+      `SELECT COALESCE(SUM(signups), 0) AS cnt FROM newsletter_signups_daily WHERE day_bucket IN (?, ?)`,
+      [yesterdayStr, todayStr]
+    ),
+    safeQuery(
+      `SELECT query_norm, SUM(searches) AS cnt
+       FROM search_queries_daily WHERE day_bucket IN (?, ?)
+       GROUP BY query_norm ORDER BY cnt DESC LIMIT 5`,
+      [yesterdayStr, todayStr]
+    ),
+    safeQuery(
+      `SELECT topic, page_path, message FROM site_feedback WHERE created_at >= ? ORDER BY created_at DESC LIMIT 5`,
+      [h24Iso]
+    ),
+    safeQuery(
+      `SELECT sender_domain, subject FROM brand_drop_emails
+       WHERE received_at >= ? AND COALESCE(is_confirmation, 0) = 0
+       ORDER BY received_at DESC LIMIT 8`,
+      [h24Iso]
+    ),
+  ]);
+
+  const pvNow = pvNowRows[0] || { views: 0, visits: 0 };
+  const pvPrev = pvPrevRows[0] || { views: 0, visits: 0 };
+  const cardClicks = Number(cardClicksRows[0]?.cnt || 0);
+  const outboundClicks = Number(outboundRows[0]?.cnt || 0);
+  const promoCopies = Number(promoRows[0]?.cnt || 0);
+  const newsletterSignups = Number(newsletterRows[0]?.cnt || 0);
+
+  // Fetch GitHub Actions workflow runs (last 24h) + trend-alerts-history.json
+  let ghRunsTotal = 0;
+  let ghRunsFailed = [];
+  let recentPosts = [];
+  let imageWarnings = [];
+
+  const ghToken = (env.GH_WORKFLOW_TOKEN || "").trim();
+  if (ghToken) {
+    try {
+      const runsRes = await fetch(
+        `https://api.github.com/repos/MattBriselli/Brand-Bite/actions/runs?per_page=30`,
+        {
+          headers: {
+            Authorization: `Bearer ${ghToken}`,
+            Accept: "application/vnd.github+json",
+            "User-Agent": "BrandBite-Daily-Digest/1.0",
+          },
+        }
+      );
+      if (runsRes.ok) {
+        const runsJson = await runsRes.json();
+        const cutoffMs = now.getTime() - 24 * 3600 * 1000;
+        const recent = (runsJson.workflow_runs || []).filter(
+          (r) => Date.parse(r.created_at || "") >= cutoffMs
+        );
+        ghRunsTotal = recent.length;
+        ghRunsFailed = recent
+          .filter((r) => r.status === "completed" && r.conclusion !== "success" && r.conclusion !== "skipped")
+          .map((r) => ({
+            name: r.name,
+            conclusion: r.conclusion,
+            url: r.html_url,
+          }));
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  try {
+    const histRes = await fetch(
+      "https://raw.githubusercontent.com/MattBriselli/Brand-Bite/main/src/data/trend-alerts-history.json",
+      { headers: { "User-Agent": "BrandBite-Daily-Digest/1.0" } }
+    );
+    if (histRes.ok) {
+      const hist = await histRes.json();
+      const cutoffMs = now.getTime() - 24 * 3600 * 1000;
+      recentPosts = (hist.dailyPosts || []).filter(
+        (p) => Date.parse(p.postedAt || "") >= cutoffMs
+      );
+      for (const p of recentPosts) {
+        const img = String(p.imageUrl || "");
+        if (!img || /brandbite-avatar|logo|explainer|placeholder/i.test(img)) {
+          imageWarnings.push(`${p.label || p.originalSlug}: suspicious image (${img || "none"})`);
+        }
+      }
+    }
+  } catch {
+    // Non-fatal
+  }
+
+  const metricsSummary = {
+    date: todayStr,
+    views24h: Number(pvNow.views || 0),
+    visits24h: Number(pvNow.visits || 0),
+    viewsPrev24h: Number(pvPrev.views || 0),
+    visitsPrev24h: Number(pvPrev.visits || 0),
+    cardClicks,
+    outboundClicks,
+    promoCopies,
+    newsletterSignups,
+    topPaths: topPathsRows.map((r) => `${r.path} (${r.views})`),
+    searches: searchRows.map((r) => `${r.query_norm} (${r.cnt})`),
+    ghRunsTotal,
+    ghRunsFailedCount: ghRunsFailed.length,
+    recentPostsCount: recentPosts.length,
+    imageWarnings,
+    feedbackCount: feedbackRows.length,
+    dropEmailsCount: dropEmailRows.length,
+  };
+
+  let recommendations = [];
+  if (env?.AI) {
+    try {
+      const aiRes = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        messages: [
+          {
+            role: "system",
+            content:
+              "You are BrandBite's concise executive operations assistant. Given 24h site telemetry and push metrics, output 2 to 3 ultra-short bullet recommendations (max 18 words each, plain text starting with '- '). Focus on real anomalies, broken runs, image flags, or content wins. No preamble.",
+          },
+          {
+            role: "user",
+            content: JSON.stringify(metricsSummary),
+          },
+        ],
+        max_tokens: 180,
+      });
+      const rawText = String(aiRes?.response || "").trim();
+      recommendations = rawText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.startsWith("-") || l.startsWith("•"))
+        .slice(0, 3);
+    } catch {
+      // Fallback below
+    }
+  }
+
+  if (recommendations.length === 0) {
+    if (ghRunsFailed.length > 0) {
+      recommendations.push(`- Inspect ${ghRunsFailed.length} failed GitHub workflow run(s) first.`);
+    }
+    if (imageWarnings.length > 0) {
+      recommendations.push(`- Review ${imageWarnings.length} flagged post image(s) for generic art.`);
+    }
+    if (recommendations.length === 0) {
+      recommendations.push("- All pipelines ran green; keep monitoring top-performing pages and outbound clicks.");
+    }
+  }
+
+  const statusTag = ghRunsFailed.length > 0 || imageWarnings.length > 0 ? "ACTION NEEDED" : "ALL GREEN";
+  const subject = `[BrandBite Daily] ${todayStr} — ${statusTag} (${metricsSummary.views24h} views, ${recentPosts.length} posts)`;
+
+  const lines = [
+    `Matt commissioned BrandBite's automated AI assistant to send this daily 9 AM ET check-in.`,
+    ``,
+    `TRAFFIC & ENGAGEMENT (Last 24h, D1 Telemetry)`,
+    `- Pageviews: ${metricsSummary.views24h} (prev 24h: ${metricsSummary.viewsPrev24h}) | Visits: ${metricsSummary.visits24h} (prev: ${metricsSummary.visitsPrev24h})`,
+    `- Actions: ${cardClicks} card clicks | ${outboundClicks} outbound brand clicks | ${promoCopies} promo copies | ${newsletterSignups} newsletter signups`,
+    `- Top Pages: ${metricsSummary.topPaths.length ? metricsSummary.topPaths.join(", ") : "(none logged)"}`,
+    ...(metricsSummary.searches.length ? [`- Top Searches: ${metricsSummary.searches.join(", ")}`] : []),
+    ``,
+    `PUSHES & WORKFLOWS (Last 24h)`,
+    `- GitHub Actions: ${ghRunsTotal} runs (${ghRunsFailed.length} failed)`,
+    ...ghRunsFailed.map((f) => `  ! FAILED: ${f.name} (${f.conclusion}) — ${f.url}`),
+    `- Social Posts Published: ${recentPosts.length}`,
+    ...recentPosts.map((p) => {
+      const ch = p.publishedIds
+        ? Object.keys(p.publishedIds).filter((k) => p.publishedIds[k]).join("/")
+        : "logged";
+      return `  • [${p.slot || "post"}] ${p.label || p.originalSlug} (${ch})`;
+    }),
+    ...(imageWarnings.length ? [`- Image Warnings:`, ...imageWarnings.map((w) => `  ! ${w}`)] : []),
+    ``,
+    `INBOX & COMMUNITY`,
+    `- Brand Drop Emails (non-confirmation): ${dropEmailRows.length}`,
+    ...dropEmailRows.slice(0, 4).map((e) => `  • ${e.sender_domain}: ${e.subject}`),
+    `- Site Feedback: ${feedbackRows.length}`,
+    ...feedbackRows.map((f) => `  • [${f.topic}] ${f.page_path || "/"} — ${String(f.message || "").slice(0, 120)}`),
+    ``,
+    `RECOMMENDATIONS`,
+    ...recommendations,
+    ``,
+    `— BrandBite Automated AI Assistant`,
+    `(Filter tip: filter on from:digest@eatbrandbite.com or subject:"[BrandBite Daily]")`,
+  ];
+
+  return {
+    subject,
+    text: lines.join("\n"),
+    metrics: metricsSummary,
+  };
+}
+
+async function sendDailyDigestEmail(env, { dryRun = false } = {}) {
+  const report = await buildDailyDigestReport(env);
+  if (dryRun) {
+    return { ok: true, dryRun: true, sent: false, ...report };
+  }
+
+  const toEmail = (env?.DIGEST_TO_EMAIL || env?.FEEDBACK_TO_EMAIL || "").trim() || "mattbriselli@gmail.com";
+  const fromEmail = "digest@eatbrandbite.com";
+  const msgId = `digest-${Date.now()}`;
+  let sent = false;
+
+  if (env?.FEEDBACK_EMAIL && typeof env.FEEDBACK_EMAIL.send === "function") {
+    try {
+      const { EmailMessage } = await import("cloudflare:email");
+      const raw = buildFeedbackMime({
+        from: fromEmail,
+        fromName: "BrandBite Daily Digest",
+        to: toEmail,
+        replyTo: "digest@eatbrandbite.com",
+        subject: report.subject,
+        text: report.text,
+        messageId: msgId,
+      });
+      await env.FEEDBACK_EMAIL.send(new EmailMessage(fromEmail, toEmail, raw));
+      sent = true;
+    } catch (mimeErr) {
+      try {
+        await env.FEEDBACK_EMAIL.send({
+          from: { email: fromEmail, name: "BrandBite Daily Digest" },
+          to: toEmail,
+          replyTo: "digest@eatbrandbite.com",
+          subject: report.subject,
+          text: report.text,
+        });
+        sent = true;
+      } catch (structErr) {
+        console.error("Daily digest email send failed:", mimeErr, structErr);
+      }
+    }
+  }
+
+  console.log(
+    JSON.stringify({
+      message: "daily_digest_run",
+      sent,
+      to: toEmail,
+      subject: report.subject,
+    })
+  );
+  return { ok: sent, sent, to: toEmail, subject: report.subject, metrics: report.metrics };
+}
+
+async function handleDailyDigestRequest(request, env, url) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const expectedGh = (env.GH_WORKFLOW_TOKEN || "").trim();
+  const expectedDrop = (env.DROP_EMAILS_API_TOKEN || "").trim();
+  const authHeader = (request.headers.get("Authorization") || "")
+    .replace(/^Bearer\s+/i, "")
+    .trim();
+  const adminHeader = (request.headers.get("X-Admin-Token") || "").trim();
+  const provided = authHeader || adminHeader;
+
+  const valid =
+    Boolean(provided) &&
+    ((expectedGh && timingSafeEqualStrings(provided, expectedGh)) ||
+      (expectedDrop && timingSafeEqualStrings(provided, expectedDrop)));
+  if (!valid) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
+  }
+
+  const dryRun = url.searchParams.get("dryRun") === "1" || url.searchParams.get("dry_run") === "true";
+  const result = await sendDailyDigestEmail(env, { dryRun });
+  return jsonResponse(request, result, result.ok ? 200 : 500, { "Cache-Control": "no-store" });
 }
