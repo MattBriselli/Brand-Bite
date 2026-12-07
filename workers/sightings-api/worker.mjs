@@ -5775,7 +5775,13 @@ async function buildDailyDigestReport(env) {
         );
         ghRunsTotal = recent.length;
         ghRunsFailed = recent
-          .filter((r) => r.status === "completed" && r.conclusion !== "success" && r.conclusion !== "skipped")
+          .filter(
+            (r) =>
+              r.status === "completed" &&
+              r.conclusion !== "success" &&
+              r.conclusion !== "skipped" &&
+              r.name !== "Send BrandBite Daily Digest"
+          )
           .map((r) => ({
             name: r.name,
             conclusion: r.conclusion,
@@ -5829,81 +5835,103 @@ async function buildDailyDigestReport(env) {
     dropEmailsCount: dropEmailRows.length,
   };
 
-  let recommendations = [];
-  if (env?.AI) {
+  const actionItems = [];
+  if (ghRunsFailed.length > 0) {
+    for (const f of ghRunsFailed.slice(0, 2)) {
+      actionItems.push(`- Fix failed workflow "${f.name}": ${f.url}`);
+    }
+  }
+  if (imageWarnings.length > 0) {
+    actionItems.push(`- Swap ${imageWarnings.length} flagged post image(s): ${imageWarnings[0]}`);
+  }
+  if (feedbackRows.length > 0) {
+    const f = feedbackRows[0];
+    actionItems.push(
+      `- Review ${feedbackRows.length} new reader feedback item(s) (latest: [${f.topic}] "${String(f.message || "").slice(0, 70)}")`
+    );
+  }
+
+  let aiSuggestion = "";
+  if (actionItems.length === 0 && env?.AI) {
     try {
       const aiRes = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
         messages: [
           {
             role: "system",
             content:
-              "You are BrandBite's concise executive operations assistant. Given 24h site telemetry and push metrics, output 2 to 3 ultra-short bullet recommendations (max 18 words each, plain text starting with '- '). Focus on real anomalies, broken runs, image flags, or content wins. No preamble.",
+              "You advise a busy founder on BrandBite (a food-news site). Given 24h metrics, reply with either 'NONE' if nothing urgent needs attention, OR exactly ONE concrete action in <=16 words starting with '- '. Never invent issues.",
           },
           {
             role: "user",
             content: JSON.stringify(metricsSummary),
           },
         ],
-        max_tokens: 180,
+        max_tokens: 50,
       });
-      const rawText = String(aiRes?.response || "").trim();
-      recommendations = rawText
-        .split(/\r?\n/)
-        .map((l) => l.trim())
-        .filter((l) => l.startsWith("-") || l.startsWith("•"))
-        .slice(0, 3);
+      const candidate = String(aiRes?.response || "").trim().split(/\r?\n/)[0] || "";
+      if (candidate && !/^none\b/i.test(candidate)) {
+        aiSuggestion = candidate.startsWith("-") ? candidate : `- ${candidate}`;
+      }
     } catch {
-      // Fallback below
+      // Non-fatal
     }
   }
 
-  if (recommendations.length === 0) {
-    if (ghRunsFailed.length > 0) {
-      recommendations.push(`- Inspect ${ghRunsFailed.length} failed GitHub workflow run(s) first.`);
-    }
-    if (imageWarnings.length > 0) {
-      recommendations.push(`- Review ${imageWarnings.length} flagged post image(s) for generic art.`);
-    }
-    if (recommendations.length === 0) {
-      recommendations.push("- All pipelines ran green; keep monitoring top-performing pages and outbound clicks.");
-    }
-  }
+  const viewsDelta =
+    metricsSummary.viewsPrev24h > 0
+      ? Math.round(((metricsSummary.views24h - metricsSummary.viewsPrev24h) / metricsSummary.viewsPrev24h) * 100)
+      : null;
+  const viewsDeltaText =
+    viewsDelta === null ? "" : ` (${viewsDelta >= 0 ? "+" : ""}${viewsDelta}% vs prior 24h)`;
 
-  const statusTag = ghRunsFailed.length > 0 || imageWarnings.length > 0 ? "ACTION NEEDED" : "ALL GREEN";
-  const subject = `[BrandBite Daily] ${todayStr} — ${statusTag} (${metricsSummary.views24h} views, ${recentPosts.length} posts)`;
+  const topArticle = topPathsRows.find((r) => r.path && r.path !== "/" && r.path !== "/live");
+  const topPageNote = topArticle
+    ? `Top page: ${topArticle.path} (${topArticle.views} views)`
+    : topPathsRows[0]
+    ? `Top page: ${topPathsRows[0].path} (${topPathsRows[0].views} views)`
+    : null;
+
+  const actionsTotal = cardClicks + outboundClicks + promoCopies + newsletterSignups;
+  const engagementParts = [
+    outboundClicks ? `${outboundClicks} outbound` : null,
+    cardClicks ? `${cardClicks} card clicks` : null,
+    promoCopies ? `${promoCopies} promo copies` : null,
+    newsletterSignups ? `${newsletterSignups} signups` : null,
+  ].filter(Boolean);
+
+  const knowLines = [
+    `- Traffic: ${metricsSummary.views24h} views / ${metricsSummary.visits24h} visits${viewsDeltaText}.${topPageNote ? ` ${topPageNote}.` : ""}`,
+    `- Pushes: ${recentPosts.length} social post(s) live; ${ghRunsFailed.length === 0 ? `all ${ghRunsTotal} workflows green` : `${ghRunsFailed.length} of ${ghRunsTotal} workflows failed`}.`,
+    ...(engagementParts.length
+      ? [`- Engagement: ${engagementParts.join(", ")}.`]
+      : actionsTotal === 0
+      ? []
+      : []),
+    ...(dropEmailRows.length > 0
+      ? [`- Brand Inbox: ${dropEmailRows.length} new drop email(s) (latest: ${dropEmailRows[0].sender_domain}).`]
+      : []),
+  ];
+
+  const doLines =
+    actionItems.length > 0
+      ? actionItems.slice(0, 3)
+      : aiSuggestion
+      ? [aiSuggestion]
+      : ["- Nothing — everything is running cleanly."];
+
+  const statusTag = actionItems.length > 0 ? "ACTION NEEDED" : "ALL GREEN";
+  const subject = `[BrandBite Daily] ${todayStr} — ${statusTag}`;
 
   const lines = [
-    `Matt commissioned BrandBite's automated AI assistant to send this daily 9 AM ET check-in.`,
+    `Daily 30-sec check-in from BrandBite's AI assistant (commissioned by Matt):`,
     ``,
-    `TRAFFIC & ENGAGEMENT (Last 24h, D1 Telemetry)`,
-    `- Pageviews: ${metricsSummary.views24h} (prev 24h: ${metricsSummary.viewsPrev24h}) | Visits: ${metricsSummary.visits24h} (prev: ${metricsSummary.visitsPrev24h})`,
-    `- Actions: ${cardClicks} card clicks | ${outboundClicks} outbound brand clicks | ${promoCopies} promo copies | ${newsletterSignups} newsletter signups`,
-    `- Top Pages: ${metricsSummary.topPaths.length ? metricsSummary.topPaths.join(", ") : "(none logged)"}`,
-    ...(metricsSummary.searches.length ? [`- Top Searches: ${metricsSummary.searches.join(", ")}`] : []),
+    `1. WHAT YOU NEED TO KNOW`,
+    ...knowLines,
     ``,
-    `PUSHES & WORKFLOWS (Last 24h)`,
-    `- GitHub Actions: ${ghRunsTotal} runs (${ghRunsFailed.length} failed)`,
-    ...ghRunsFailed.map((f) => `  ! FAILED: ${f.name} (${f.conclusion}) — ${f.url}`),
-    `- Social Posts Published: ${recentPosts.length}`,
-    ...recentPosts.map((p) => {
-      const ch = p.publishedIds
-        ? Object.keys(p.publishedIds).filter((k) => p.publishedIds[k]).join("/")
-        : "logged";
-      return `  • [${p.slot || "post"}] ${p.label || p.originalSlug} (${ch})`;
-    }),
-    ...(imageWarnings.length ? [`- Image Warnings:`, ...imageWarnings.map((w) => `  ! ${w}`)] : []),
+    `2. WHAT YOU NEED TO DO`,
+    ...doLines,
     ``,
-    `INBOX & COMMUNITY`,
-    `- Brand Drop Emails (non-confirmation): ${dropEmailRows.length}`,
-    ...dropEmailRows.slice(0, 4).map((e) => `  • ${e.sender_domain}: ${e.subject}`),
-    `- Site Feedback: ${feedbackRows.length}`,
-    ...feedbackRows.map((f) => `  • [${f.topic}] ${f.page_path || "/"} — ${String(f.message || "").slice(0, 120)}`),
-    ``,
-    `RECOMMENDATIONS`,
-    ...recommendations,
-    ``,
-    `— BrandBite Automated AI Assistant`,
-    `(Filter tip: filter on from:digest@eatbrandbite.com or subject:"[BrandBite Daily]")`,
+    `— BrandBite AI Assistant`,
   ];
 
   return {
