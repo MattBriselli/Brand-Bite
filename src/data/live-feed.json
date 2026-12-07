@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-07T12:17:57.615Z",
-  "totalItems": 1389,
+  "lastSyncedAt": "2026-12-07T13:37:33.096Z",
+  "totalItems": 1406,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 5
+      "count": 10
     },
     {
       "id": "nosh",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 3
+      "count": 6
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 15
     },
     {
       "id": "coffee-sweets-wire",
@@ -162,7 +162,7 @@
       "url": "https://news.google.com/rss/search?q=site:businesswire.com+(restaurant+OR+snack+OR+coffee+OR+pizza+OR+ice+cream)+(limited-time+OR+flavor+OR+menu+OR+launches)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.businesswire.com",
       "status": "ok",
-      "count": 8
+      "count": 7
     },
     {
       "id": "cpg-breakfast-snacks-bevs-wire",
@@ -170,7 +170,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish+crackers%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 11
+      "count": 10
     },
     {
       "id": "fastfoodpost",
@@ -194,7 +194,7 @@
       "url": "https://www.eatthis.com/feed/",
       "homepage": "https://www.eatthis.com",
       "status": "ok",
-      "count": 0
+      "count": 1
     },
     {
       "id": "delish",
@@ -202,7 +202,7 @@
       "url": "https://www.delish.com/rss/all.xml/",
       "homepage": "https://www.delish.com",
       "status": "ok",
-      "count": 4
+      "count": 2
     },
     {
       "id": "foodbeast",
@@ -351,6 +351,215 @@
   ],
   "items": [
     {
+      "id": "sporked-6b3f911cae68",
+      "title": "3 Red Bull Mocktails That Make Your Drink Way More Interesting",
+      "url": "https://sporked.com/article/red-bull-mocktails/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-07T13:17:15.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Red Bull",
+      "brandSlug": "red-bull",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "There’s no shortage of Red Bull flavors out there (and just when you think the brand can’t cope with any more, it goes ahead and brings some of ‘em back ) – but sometimes, the people yearn for more. They yearn for a Red Bull that feels classy. That feels fancy. That feels like it’s part of a crafted drink.",
+      "image": "https://sporked.com/wp-content/uploads/2023/04/EXPLAINERS_RED-BULL-FLAVOR_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "cocktails",
+        "red bull"
+      ]
+    },
+    {
+      "id": "tastingtable-35d2930b0a27",
+      "title": "The Chick-Fil-A Employee Behavior Some Customers Complain About In The Drive-Thru",
+      "url": "https://www.tastingtable.com/2332949/chick-fil-a-employee-behavior-annoys-customers/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-07T13:10:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Chick-fil-A",
+      "brandSlug": "chick-fil-a",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Chick-fil-A is known for its speedy drive-through experience, but the way it keeps customers moving mostly assumes you know your order already.",
+      "image": "https://www.tastingtable.com/img/gallery/the-chick-fil-a-employee-behavior-some-customers-complain-about-in-the-drive-thru/l-intro-1796158521.jpg",
+      "tags": [
+        "Culture",
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "mashed-63abd5419f2b",
+      "title": "6 Best New Trader Joe's Items To Buy In December 2026",
+      "url": "https://www.mashed.com/2333829/trader-joes-best-new-items-from-december-2026/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-07T13:03:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "From crispy, crunchy goodness to savory delights and even something for a sweet tooth, these new items are sure to tempt you next time you're at TJ's.",
+      "image": "https://www.mashed.com/img/gallery/best-new-trader-joes-items-to-buy-in-december-2026/l-intro-1796238562.jpg",
+      "tags": [
+        "News",
+        "Trader Joe's",
+        "Shopping Tips"
+      ]
+    },
+    {
+      "id": "qsrmag-d669b653a68c",
+      "title": "What Really Makes a Restaurant Menu Work?",
+      "url": "https://www.qsrmagazine.com/story/what-really-makes-a-restaurant-menu-work/",
+      "sourceId": "qsrmag",
+      "sourceName": "QSR Magazine",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-07T13:02:26.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "This story was originally published on QSR. To receive daily news and insights, subscribe to our free daily QSR AM Jolt. A restaurant menu is one of the biggest marketing and influencing tools in a business. Does a big menu matter? A strong menu does more than show guests what’s available and how much items cost.",
+      "image": "https://www.qsrmagazine.com/wp-content/uploads/2026/12/FastFoodmenu.jpg",
+      "tags": [
+        "Story"
+      ]
+    },
+    {
+      "id": "fooddive-6c9d7a84137b",
+      "title": "[Podcast] Cold Chain 2026 – Evolving Under Pressure Episode 3",
+      "url": "https://www.fooddive.com/spons/podcast-cold-chain-2026-evolving-under-pressure-episode-3/876311/",
+      "sourceId": "fooddive",
+      "sourceName": "Food Dive (CPG & Snacks)",
+      "sourceBadgeColor": "#b45309",
+      "publishedAt": "2026-12-07T13:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "This podcast series examines the forces reshaping cold chain operations, from trade volatility and tariffs to AI adoption and supply chain resilience.",
+      "image": "https://imgproxy.divecdn.com/GiA2JSh4VVvSUcENe1TM4fYyTVplRUdxDuJFu9Y_QtU/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9MaW5lYWdlX1BvZGNhc3RfMTM0Nng3MjlfVjMuanBn.webp",
+      "tags": []
+    },
+    {
+      "id": "sporked-13a7550755d8",
+      "title": "Burger King’s Peanuts Collaboration Turned Sour — Because Of Its Beanies",
+      "url": "https://sporked.com/article/burger-king-peanuts-collab-beanie-controversy/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-07T12:56:21.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Ah, man. It was all going so well. From an outsider’s perspective, Burger King’s had an excellent year. The chain has spent the majority of 2026 knuckling down and improving things across the board in an effort to get back in its customers’ good books once more – and it’s worked.",
+      "image": "https://sporked.com/wp-content/uploads/2026/02/burger-king-updating-whopper.jpg",
+      "tags": [
+        "Restaurants",
+        "Fast Food",
+        "Food",
+        "Burger King",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Burger King",
+        "Peanuts"
+      ],
+      "crossoverBrandSlugs": [
+        "burger-king"
+      ]
+    },
+    {
+      "id": "eatthis-a55536ba6fee",
+      "title": "Which Arby’s Roast Beef Sandwich Gives You the Most Beef for Your Money?",
+      "url": "https://www.eatthis.com/arbys-roast-beef-sandwich-most-beef-money/",
+      "sourceId": "eatthis",
+      "sourceName": "Eat This, Not That!",
+      "sourceBadgeColor": "#059669",
+      "publishedAt": "2026-12-07T12:45:28.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Arby's",
+      "brandSlug": "arbys",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Arby’s famous roast beef is beloved by diners who can’t get enough of the iconic savory, meaty sandwiches, but which ones are best in terms of bang for your buck? The chain has several different items on the menu for fans who want just a straight sandwich, or for those who want to mix it up with a French dip or gyro.",
+      "image": "https://www.eatthis.com/wp-content/uploads/sites/4/2026/12/Arbys-classic-roast-beef.png?strip=all&w=640",
+      "tags": [
+        "Restaurants",
+        "Beef",
+        "Fast Food",
+        "Restaurant Chains"
+      ]
+    },
+    {
+      "id": "chicken-wings-wire-c7b107010aac",
+      "title": "The New Popeyes Sandwich Is Made for Gravy Lovers - Taste of Home",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBxVXdxT2pJMHZXS1BfUjRZTXd6OTJTV2hXbHRZc0I5Q1JjZS1OUWF3RHBmQnVBQU8tTmRCNGlBMTZRZWEwa0VqQ0pVYl82YmJNdjIxMi1ZckF0M2FVbEwya3p1SFFiVndQRjVSVmtIYWxIY1VTb0tFQVRMMzlvZUk?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-07T12:35:12.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Popeyes",
+      "brandSlug": "popeyes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Taste of Home • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "tastingtable-e054d70410fe",
+      "title": "Why You Might Hear A Cowbell Ring At McDonald's",
+      "url": "https://www.tastingtable.com/2333006/mcdonalds-cowbell-ring-quarter-pounder/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-07T12:30:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "McDonald's took a creative approach to ensuring the freshness of one of its burgers, so the next time you're in one of the chain's locations, listen closely.",
+      "image": "https://www.tastingtable.com/img/gallery/why-you-might-hear-a-cowbell-ring-at-mcdonalds/l-intro-1796160268.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "sporked-9882f306b5d5",
+      "title": "Little Debbie Just Dropped Two New Holiday Treats",
+      "url": "https://sporked.com/article/little-debbie-new-christmas-treats/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-07T12:29:05.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Little Debbie",
+      "brandSlug": "little-debbie",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Little Debbie’s been a little quiet in the run-up to the holidays this year, in terms of new releases. The snack brand seems to have been going at a relentless pace for much of 2026, and it continued doing so during fall, releasing its Hot Cocoa Mini Muffins and Big Chocolate Iced Honey Buns.",
+      "image": "https://sporked.com/wp-content/uploads/2026/03/little-debbie.jpg",
+      "tags": [
+        "Food",
+        "December Holidays",
+        "Desserts",
+        "Seasonal"
+      ]
+    },
+    {
       "id": "sporked-395c9c954b72",
       "title": "Sam’s Club’s Fan-Favorite Festive Bakery Treat Is Back",
       "url": "https://sporked.com/article/sams-club-holiday-cake-balls/",
@@ -460,9 +669,29 @@
       ]
     },
     {
-      "id": "chicken-wings-wire-d1094f4360f0",
-      "title": "Popeyes Is Turning A Fan-Favorite Gravy Hack Into A New Menu Item - Southern Living",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1tWWRwN2FKNldqMFZrV2R3ZGNIbDF3bUlyNEh4OWJYdjRhM1VkNnJXWFJpay1RMjRVYVdZZS1PNkppLXRjdFRYX2g4dldfZDlQMU05SE5NNzQwNU9KQmJvUXJySFF2bG5RQnd3X1NtUk8wVDBOM0E?oc=5",
+      "id": "tastingtable-62c62261768f",
+      "title": "The Jimmy John's Italian Sub To Order Instead Of The Pepe And Turkey Tom",
+      "url": "https://www.tastingtable.com/2327501/jimmy-johns-italian-sub-order-not-pepe-turkey-tom/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Jimmy John's",
+      "brandSlug": "jimmy-johns",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "While The Pepe and Turkey Tom may be iconic Jimmy John's orders, go beyond the classics with this Italian sub that is a genuine cut above.",
+      "image": "https://www.tastingtable.com/img/gallery/the-jimmy-johns-italian-sub-to-order-instead-of-the-pepe-and-turkey-tom/l-intro-1795561801.jpg",
+      "tags": [
+        "Culture",
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "chicken-wings-wire-ad6e0b5960e8",
+      "title": "Popeyes Is Turning A Fan-Favorite Gravy Hack Into A New Menu Item - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTkQ4SkJDWHJyNWV6VVc4c25JVTcwaTdjMWVXcWdNekRld2pSY0c5WENzUlFGdFhxdVFWRGJ1Z2ZxTGpyN21Mc3hyaDhkNV9nSGlPSktCc2VqZkZNUUlQSUtOcmdhMkF5SFVfa2J1cFZSdjg4UnFDX1VJMnJjMnRfcS05Q2RuZzBjRmtqczNqNDJUUjloQmlFYWxDajVyWFRJQ1Zr?oc=5",
       "sourceId": "chicken-wings-wire",
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
@@ -472,7 +701,7 @@
       "brandSlug": "popeyes",
       "type": "Limited-Time Offer",
       "category": "Chicken & Wings",
-      "excerpt": "Reported by Southern Living • Filed under Popeyes (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo • Filed under Popeyes (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -513,6 +742,32 @@
       ]
     },
     {
+      "id": "coffee-sweets-wire-3e79a4363791",
+      "title": "Dunkin' has new holiday menu and Play-Doh collaboration - WFMJ",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOV3E2c1NEY3B0bGl4bzFYNFBvVWlGY1htSUhnM1FxMnRHY29ta2RkQURyOWdCZ0wtTXhtSVNIdkgxRWg4SWdRcEpTRkZqRHV0aWhoZ2tzZ2I1T3hwYlNQZ1dRQUZ6U3E3RkJJZ2pYcFJ5RVpxby1BcndkMkpKWVFNMGY3d0xOaDVmd2Zuekt4Z29lcTd0dkY0MkhiUGVMZ2ZPemZaX1lfSjRXeExDWGlrOEZQaFYtbkZORmtjRVg2ZzZBbkZIeW42WnlQUURCN1E?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-07T11:48:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by WFMJ • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Dunkin'"
+      ],
+      "crossoverBrandSlugs": [
+        "dunkin"
+      ]
+    },
+    {
       "id": "burger-taco-wire-adc0656286ec",
       "title": "Burger King Germany Puts La Vie’s Vegan Bacon on Christmas Menu in 800+ Stores - Green Queen Media",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeW44bldWdkYzQVpSR3N2ZW1iRDRTeEhfZG9RaGZPY01IOVk3NlhFOFJac1hvYXF2amQ5NUhxaFFKdkFYZVQ4c0N2TEJIV1ZrdVdyWEI5QnlBb2tXVWo2U0RsQTFVTVV4SkxSdDJ6LVNzTUlsa2FDQ1FVRFhIWTJvWXpHWlRkTEVkaGl1d0tRSGhJZVEzYUw2cWt0Vk5taks5ckdBaw?oc=5",
@@ -530,21 +785,22 @@
       "tags": []
     },
     {
-      "id": "casual-convenience-coffee-wire-c9927939537c",
-      "title": "Who Makes The Better-Value Ribeye Steak: Texas Roadhouse Or LongHorn Steakhouse? - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcEl5UEtqX2hYRjhfSDZaLU5BdFNYeGVXX1JBekxjbE81eWhXZGM1eUZvcldUeXlrX09zaXF3cDA2dUM1STdyOHpxVU90UnVUVERFbG44Q1Nra1NoNmVJUmFlQk9EbExDMVBGTllmVFgydUdieDNfT0JvamcxSEFLQXk5UFRDUjg5WktuZUNwNk9LLWRpVGN1LQ?oc=5",
-      "sourceId": "casual-convenience-coffee-wire",
-      "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
-      "sourceBadgeColor": "#0d9488",
+      "id": "mashed-7c4a076bbae4",
+      "title": "Who Makes The Better-Value Ribeye Steak: Texas Roadhouse Or LongHorn Steakhouse?",
+      "url": "https://www.mashed.com/2332903/better-value-ribeye-steak-texas-roadhouse-longhorn-steakhouse/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
       "publishedAt": "2026-12-07T11:03:00.000Z",
       "publishedFormatted": "Dec 7, 2026",
       "brand": "Texas Roadhouse",
       "brandSlug": "texas-roadhouse",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Mashed • Filed under Texas Roadhouse (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
+      "excerpt": "Texas Roadhouse and LongHorn Steakhouse serve similarly sized ribeyes and some of the same customizations, but they don't offer the same bang for your buck.",
+      "image": "https://www.mashed.com/img/gallery/who-makes-the-better-value-ribeye-steak-texas-roadhouse-or-longhorn-steakhouse/l-intro-1796402705.jpg",
       "tags": [
+        "Texas Roadhouse",
         "Brand Crossover"
       ],
       "isCrossover": true,
@@ -714,6 +970,25 @@
       ]
     },
     {
+      "id": "mashed-1ceb9f580204",
+      "title": "Customers Say This Popular Chicken Chain Just Isn't What It Used To Be",
+      "url": "https://www.mashed.com/2319628/popular-chicken-chain-fallen-off-popeyes/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-07T03:03:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Popeyes",
+      "brandSlug": "popeyes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "One well-known chicken restaurant chain is apparently refocusing its efforts as customers say that its quality and service are on the decline.",
+      "image": "https://www.mashed.com/img/gallery/customers-say-this-popular-chicken-chain-just-isnt-what-it-used-to-be/l-intro-1794945956.jpg",
+      "tags": [
+        "Popeyes"
+      ]
+    },
+    {
       "id": "chicken-wings-wire-9a1fe6045a06",
       "title": "Burger King Japan takes on KFC Christmas with a new fried chicken barrel - SoraNews24",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcjYxU3lKV1BMTGd5Y3R4OGN6UjRjdjAxSUlmQjBRZlkyUTdxQjZHRVluRFphOE5DUG9jNW9WMjQ1SHptY2lHRER2T21TdEVybzVnMU9FcWNxZ3JFNl9WT1ZEZ1RnQ01ISHZCMWJBb1N0cEtoaVpValJIU285TWFWVzU1eVNMUm9zaHRhZ0xsNXF1Ukp3Y1pKcXVESUNCVEFqTGVxUGt1WXRrcnPSAbABQVVfeXFMTmVQdzBUd1laOUhROVNOdEk3Y0psRHpWblRaSDJlR1JhMkI3SVVDNFluOV9OQVpLRXAtdWNHeUVJR1ZLMDRXRktRRHFWTHhHOURKYVV4VEZiWDlHSy1qeGxPVlFfR0FSX3prdHRWcVVDaXJNSUIyVVc0bm9BcjlNaG1PMHhHQ2h3Y0JRSkVnVUdnLS1RWFpjdTlDMkZDdFVMNzExaTMxQkZjS2NzaEVkcWM?oc=5",
@@ -804,6 +1079,25 @@
       ]
     },
     {
+      "id": "mashed-b73f0c33450a",
+      "title": "Who Made Costco's Kirkland Signature Vintage Ale Beer?",
+      "url": "https://www.mashed.com/2333058/who-made-costco-kirkland-signature-vintage-ale-beer/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-07T01:03:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "The discontinued private label beer has slowly disappeared from shelves, but the craft brewery behind it hopes to partner with Costco again.",
+      "image": "https://www.mashed.com/img/gallery/who-made-costcos-kirkland-signature-vintage-ale-beer/l-intro-1796404809.jpg",
+      "tags": [
+        "Costco"
+      ]
+    },
+    {
       "id": "brandeating-7e410102bdbf",
       "title": "Crumbl Bakes New Holiday Cupcake Cookie and More",
       "url": "https://www.brandeating.com/2026/12/crumbl-bakes-new-holiday-cupcake-cookie.html",
@@ -825,21 +1119,23 @@
       ]
     },
     {
-      "id": "burger-taco-wire-cf78a182b96e",
-      "title": "One Of The Most Underrated Items On Burger King's Menu Costs Less Than $1 - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVk9LX2dZdExjc1hzNTBMTkE1UWVxYnJzaG5LOUlhZFF1aEx3UDY1WVFEaWNSdnhqN0QzODBYYVFhTHloUUdQeDM3MHF2UWtGaGdqX1pmU281RTVjcUNxd0JDMUhMSXdEdVR3V0V5TWFBdkc3VVZhNk9EY29EMmp1LWJRWjBoUWpQZUhLQ05ObHhVNDJwSnc?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
+      "id": "mashed-6199beee58cf",
+      "title": "One Of The Most Underrated Items On Burger King's Menu Costs Less Than $1",
+      "url": "https://www.mashed.com/2332907/most-underrated-burger-king-item-costs-less-than-one-dollar/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
       "publishedAt": "2026-12-07T00:03:00.000Z",
       "publishedFormatted": "Dec 7, 2026",
       "brand": "Burger King",
       "brandSlug": "burger-king",
       "type": "Deal",
       "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Mashed • Filed under Burger King (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
+      "excerpt": "Let's face it: You can't get much for a buck these days, but this fast food chain has one delicious dessert that fits the bill, and fans love it!",
+      "image": "https://www.mashed.com/img/gallery/one-of-the-most-underrated-items-on-burger-kings-menu-costs-less-than-1/l-intro-1796403607.jpg",
+      "tags": [
+        "Burger King"
+      ]
     },
     {
       "id": "dailymeal-8b6abf90a796",
@@ -921,6 +1217,28 @@
       ]
     },
     {
+      "id": "mashed-a836410c6ec1",
+      "title": "11 Trader Joe's Breads, Ranked Worst To Best",
+      "url": "https://www.mashed.com/2335097/trader-joes-bread-selection-ranked-worst-best/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-06T21:23:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Review",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "To see which breads are worth picking up at Trader Joe's, I tossed loaves and rolls into my cart like I was stocking a sandwich shop for this ranking.",
+      "image": "https://www.mashed.com/img/gallery/11-trader-joes-breads-ranked-worst-to-best/l-intro-1796319632.jpg",
+      "tags": [
+        "Grocery",
+        "Exclusives",
+        "Stores And Chains",
+        "Trader Joe's"
+      ]
+    },
+    {
       "id": "foodrepublic-0256eabbb50e",
       "title": "The Difference Between Burger King And Wendy's Beef",
       "url": "https://www.foodrepublic.com/2332167/burger-king-vs-wendys-beef/",
@@ -950,21 +1268,23 @@
       ]
     },
     {
-      "id": "burger-taco-wire-4c2f9aec8b31",
-      "title": "Double Cheeseburger Vs Quarter Pounder: How Different Are These McDonald's Burgers? - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRkdCQTZvT05ERmNzVGZoa3o2Y2RCQzI3d1UzR2dqdWM5YmFJV1pJaVhjeDBiZC11X0VhS05vTG5NV3FGVXo3WHdfLU1zY0wwcjR5M3NnM0oxTkdERzU3OW5MQjA5cTA2TU1DLS12RzdRUWNVU3FZc2ttWHF5dVBkaUJ6cmxBaHljTVdHRzc0VjRvdV9vSU1WSkpVRm91cUE?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
+      "id": "mashed-59c02e86e053",
+      "title": "Double Cheeseburger Vs Quarter Pounder: How Different Are These McDonald's Burgers?",
+      "url": "https://www.mashed.com/2332913/mcdonalds-burger-quarter-pounder-vs-double-cheeseburger-difference/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
       "publishedAt": "2026-12-06T21:03:00.000Z",
       "publishedFormatted": "Dec 6, 2026",
       "brand": "McDonald's",
       "brandSlug": "mcdonalds",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Mashed • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
+      "excerpt": "McDonald's menu features just under a dozen burgers in all, but the double cheeseburger and quarter pounder sound pretty similar. What's the difference?",
+      "image": "https://www.mashed.com/img/gallery/double-cheeseburger-vs-quarter-pounder-how-different-are-these-mcdonalds-burgers/l-intro-1796404228.jpg",
+      "tags": [
+        "McDonald's"
+      ]
     },
     {
       "id": "burger-taco-wire-296db6d9b5cd",
@@ -1235,6 +1555,25 @@
         "Food",
         "December Holidays",
         "Pasta"
+      ]
+    },
+    {
+      "id": "mashed-ad3b32c0ae5e",
+      "title": "Who Supplies Long John Silver's Fish Products?",
+      "url": "https://www.mashed.com/2332924/who-supplies-long-john-silvers-fish-products/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-06T18:03:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "Long John Silver's",
+      "brandSlug": "long-john-silvers",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "The fast food chain say that it's \"the only responsible pirate in the sea,\" so we did some research on where the company gets its fish from.",
+      "image": "https://www.mashed.com/img/gallery/who-supplies-long-john-silvers-fish-products/l-intro-1796412462.jpg",
+      "tags": [
+        "Fast Food"
       ]
     },
     {
@@ -1710,6 +2049,36 @@
       "excerpt": "Reported by TheStreet • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "mashed-f42100e3e894",
+      "title": "Who Makes The Better-Value Sausage Biscuit Breakfast Sandwich: McDonald's Or Chick-Fil-A?",
+      "url": "https://www.mashed.com/2333377/best-value-breakfast-sandwich-mcdonalds-vs-chick-fil-a/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-06T15:03:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Our writer evaluated these two beloved sandwiches side by side, and there was a clear winner, and we're here to break down the scorecard for you.",
+      "image": "https://www.mashed.com/img/gallery/who-makes-the-better-value-sausage-biscuit-breakfast-sandwich-mcdonalds-or-chick-fil-a/l-intro-1796407834.jpg",
+      "tags": [
+        "McDonald's",
+        "Chick-fil-A",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "McDonald's",
+        "Chick-fil-A"
+      ],
+      "crossoverBrandSlugs": [
+        "mcdonalds",
+        "chick-fil-a"
+      ]
     },
     {
       "id": "tastingtable-f817d672aac3",
@@ -4389,9 +4758,9 @@
       "tags": []
     },
     {
-      "id": "qsrmag-815b9b526911",
+      "id": "qsrmag-c6dc6e9dc55b",
       "title": "Dave’s Hot Chicken Celebrates Holidays with Rick and Morty-Inspired Menu",
-      "url": "https://www.qsrmagazine.com/growth/marketing-promotions/daves-hot-chicken-celebrates-holidays-with-rick-and-morty-inspired-menu/",
+      "url": "https://www.qsrmagazine.com/news/daves-hot-chicken-celebrates-holidays-with-rick-and-morty-inspired-menu/",
       "sourceId": "qsrmag",
       "sourceName": "QSR Magazine",
       "sourceBadgeColor": "#0f766e",
@@ -4404,7 +4773,7 @@
       "excerpt": "This story was originally published on QSR. To receive daily news and insights, subscribe to our free daily QSR AM Jolt. Dave’s Hot Chicken and Rick and Morty are celebrating the holidays with the Rickmas Meal, available starting December 8 for a limited time at participating Dave’s Hot Chicken locations.",
       "image": null,
       "tags": [
-        "Fast Casual"
+        "News"
       ]
     },
     {
@@ -10058,23 +10427,6 @@
       "tags": []
     },
     {
-      "id": "cult-grocery-snacks-wire-0bb13a1a6203",
-      "title": "The Costco Bakery’s 8 Best Desserts of All Time, According to Customers - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPT3ZJU29ibUtxSXNfSm5xYkluWDg3NlFGcl9ENC0tVWJWRkVwRXBHR0ZwcnA0aGZMZTJwNFZMa1RsZEh0Y3dTMXpGd19vQl9GMGR4cGNPTlBMSDRoMG9KRFA1ZC1kTGxRcEVjeVkyQ0xac0JiVENHaGlPSHVJQnJQSGFBMGdIUQ?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Allrecipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-35213a3aadcc",
       "title": "Cracker Barrel Q3 CY2026 deep dive: Menu enhancements and operational focus drive turnaround momentum - StockStory",
       "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOT0R1RTlxWE84Z1JtWHpNa3hQbTdpb2lhaHh6R2EwcDRRRFVXb2FCRXMzU1NfQVJmUGNXdmN4UElwdmVDNmZIT2tCVm13Y0V1MklZMk9kMHVHWi1ZRXZzUnJhZk9NMFR1ZmFCeFk5QzI4dXBPUTBPQ01hSTR0THZMODhHUFhXTVh4dEFuSHhqTnNuM282bjBkeERWaWlkWFpfV1lBWTViZDllMWNWOTZZNGxsSEVpZlhJdEQxZmlOeDZTeERrWm1nMEk5R2lJdVZJWEhia1NFVFBZemZjMFIyV3VDUFBpcGIyZ3NleXBZbGljNkRLMkZZ?oc=5",
@@ -10088,6 +10440,23 @@
       "type": "News",
       "category": "Chips & Crisps",
       "excerpt": "Reported by StockStory • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-0bb13a1a6203",
+      "title": "The Costco Bakery’s 8 Best Desserts of All Time, According to Customers - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPT3ZJU29ibUtxSXNfSm5xYkluWDg3NlFGcl9ENC0tVWJWRkVwRXBHR0ZwcnA0aGZMZTJwNFZMa1RsZEh0Y3dTMXpGd19vQl9GMGR4cGNPTlBMSDRoMG9KRFA1ZC1kTGxRcEVjeVkyQ0xac0JiVENHaGlPSHVJQnJQSGFBMGdIUQ?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Allrecipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -15616,12 +15985,12 @@
       ]
     },
     {
-      "id": "coffee-sweets-wire-7b32836ae50e",
+      "id": "official-qsr-coffee-press-7b32836ae50e",
       "title": "Starbucks launches Snowcap Marshmallow drink collection and Original Bearista Glass Cold Cup - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeFpZMHNHaVFhU2FoV2NLWFIxTmU1QVRnc1pJdGRSTXhyLTV6N0lic1U5eWtQREhoclBpS19NalpPUGNZTjE4VFF2anZMTTlfemE1X2h2NVhacHJRYnVKLS1HSWxMRXF5d2ZjZmQ3c1dvMmxKd2lCQ204UzJyWDdNSVFfY0hzWjdoWU5iUWtuSFlLNVJyZzZtWEkxV3ZuY20wX2pQSl82TWpoR0JDUnhLOUFtcDN0bnJzYVRSS0RuZ01lY0NCZlpORjhneWhvZnc?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
       "publishedAt": "2026-11-30T14:00:00.000Z",
       "publishedFormatted": "Nov 30, 2026",
       "brand": "Starbucks",
@@ -19329,23 +19698,6 @@
       ]
     },
     {
-      "id": "chicken-wings-wire-b1ac1a401b30",
-      "title": "A New Report Reveals America’s Most-Searched Chick-fil-A Menu Item — and It’s Not Chicken - Food & Wine",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQlpxTWxEOEJ6eFNSYmZxZmhnUDVqVnd2czlVR3FTa1FSekw4RUFtYlluRnNmS3RvdzlKckhfME5iRVR1SW9BSjBLQTJaYS01SV90eUstandNZU94UUlFaWlJV2NHSnZOYkR5ai15eGRzazAxZk1nbG9DajF0eDhrV2F0Z1JqcTNBUFdHbHE0ejZoRjl4UGhjYXFXMEI?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "publishedFormatted": "Nov 16, 2026",
-      "brand": "Chick-fil-A",
-      "brandSlug": "chick-fil-a",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Food & Wine • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "pizza-subs-wire-bef6d0d1c7af",
       "title": "Domino’s adds a new specialty pizza to the menu - Nation’s Restaurant News",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU1hTX3RaT3VKeUgzeGJSZWdQcTNWVnRROHRpb21RVlJ2MndaZklOQmY4bWNpd0NxY0pPQm82U2dXZGVXWk9rUDEzMGc4VEE5T3EwRmRyb1VGUFlXczlsdUN2NGh1WDVnOUVxNWZsSWdEWlRwMjFsZkhYWUJEdGRnb21VbTlZNlZsUWxZODdwMWc?oc=5",
@@ -19410,6 +19762,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-b1ac1a401b30",
+      "title": "A New Report Reveals America’s Most-Searched Chick-fil-A Menu Item — and It’s Not Chicken - Food & Wine",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQlpxTWxEOEJ6eFNSYmZxZmhnUDVqVnd2czlVR3FTa1FSekw4RUFtYlluRnNmS3RvdzlKckhfME5iRVR1SW9BSjBLQTJaYS01SV90eUstandNZU94UUlFaWlJV2NHSnZOYkR5ai15eGRzazAxZk1nbG9DajF0eDhrV2F0Z1JqcTNBUFdHbHE0ejZoRjl4UGhjYXFXMEI?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "publishedFormatted": "Nov 16, 2026",
+      "brand": "Chick-fil-A",
+      "brandSlug": "chick-fil-a",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Food & Wine • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
