@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-07",
+      "trendKey": "category-blitz-coffee-drinks",
+      "label": "Coffee & Drinks Blitz (3 brands)",
+      "firedAt": "2026-12-07T15:17:20.336Z"
+    },
+    {
       "date": "2026-12-05",
       "trendKey": "category-blitz-burgers-sandwiches",
       "label": "Burgers & Sandwiches Blitz (3 brands)",
@@ -56,6 +62,30 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-07",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "krispy-kreme",
+        "dunkin",
+        "coca-cola"
+      ],
+      "category": "Coffee & Drinks",
+      "type": "Trend",
+      "trendKey": "category-blitz-coffee-drinks",
+      "originalSlug": "category-blitz-coffee-drinks-2026-12-07",
+      "imageUrl": "https://krispykreme.myguestaccount.com/staticfiles/eb/bos1px-MID966-user/editor_images/7c923ad1-45bc-4098-afa7-b11224100a5a.png",
+      "label": "Special Day / Trend — Coffee & Drinks Blitz (3 brands)",
+      "publishedIds": {
+        "instagram": "18110634302633648",
+        "threads": "18122086081801851",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n43mx5gdxk2s"
+      },
+      "postedAt": "2026-12-07T15:17:20.336Z"
+    },
     {
       "date": "2026-12-06",
       "slot": "evening",
@@ -398,6 +428,12 @@
       "threads": "18017415050763770",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n3zxc775jq2b",
       "postedAt": "2026-12-06T23:17:11.898Z"
+    },
+    "category-blitz-coffee-drinks-2026-12-07": {
+      "instagram": "18110634302633648",
+      "threads": "18122086081801851",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n43mx5gdxk2s",
+      "postedAt": "2026-12-07T15:17:20.336Z"
     }
   }
 }
