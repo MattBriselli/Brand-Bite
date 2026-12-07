@@ -1,5 +1,7 @@
 "use client";
 
+import { recordOutboundClick } from "@/lib/telemetry";
+
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-5BRTRVG3EM";
 
@@ -38,6 +40,14 @@ export function trackOutboundDispatch(params: {
     source_name: params.sourceName,
     article_title: params.title.slice(0, 100),
     destination_url: params.url.slice(0, 100),
+  });
+  recordOutboundClick({
+    surface: "other",
+    brandSlug: params.brand
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+    targetUrl: params.url,
   });
 }
 

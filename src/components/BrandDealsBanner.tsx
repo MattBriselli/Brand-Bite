@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { WeeklySpecial } from "@/data/weekly-specials";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { OutboundLink } from "@/components/OutboundLink";
 import { recordPromoCodeCopy } from "@/lib/telemetry";
 
 export interface BrandPromoBadge {
@@ -122,15 +123,21 @@ export function BrandDealsBanner({
                   <span />
                 )}
 
-                <a
+                <OutboundLink
                   href={activeSpecial.menuUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  surface="brand_hub"
+                  brandSlug={
+                    brandSlug ||
+                    brandName
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, "-")
+                      .replace(/^-|-$/g, "")
+                  }
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-4 py-2 text-xs font-extrabold text-white transition-colors shrink-0"
                 >
                   {activeSpecial.linkKind === "menu" ? "Check Live Menu" : `Visit ${brandName}`}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                </OutboundLink>
               </div>
             </div>
           </div>

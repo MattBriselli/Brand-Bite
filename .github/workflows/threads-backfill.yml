@@ -2,10 +2,8 @@ name: Threads One-Time Backfill Queue
 
 on:
   schedule:
-    # Dec 6, 2026: 3:15 PM, 4:15 PM, 5:15 PM ET (skips 6:15 PM ET scheduled auto-post)
-    - cron: "15 20,21,22 6 12 *"
-    # Dec 7, 2026: 7:15 PM, 8:15 PM, 9:15 PM ET (+ 2 catch-up ticks in case of cron delay)
-    - cron: "15 0,1,2,3,4 7 12 *"
+    # Hourly on Dec 7–8, 2026 so GitHub cron lag never skips the remaining 4 items (gated by notBeforeUtc)
+    - cron: "0 * 7,8 12 *"
   workflow_dispatch:
     inputs:
       dry_run:
