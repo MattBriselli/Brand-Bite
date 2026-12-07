@@ -5979,8 +5979,8 @@ async function handleDailyDigestRequest(request, env, url) {
 
   const valid =
     Boolean(provided) &&
-    ((expectedGh && timingSafeEqualStrings(provided, expectedGh)) ||
-      (expectedDrop && timingSafeEqualStrings(provided, expectedDrop)));
+    ((expectedGh && provided === expectedGh) ||
+      (expectedDrop && provided === expectedDrop));
   if (!valid) {
     return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
   }
