@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const item of INITIAL_LIVE_FEED.items || []) {
     const ts = Date.parse(item.publishedAt);
     if (!Number.isFinite(ts)) continue;
-    const slugs = [item.brandSlug, ...(item.crossoverBrandSlugs || [])].filter(Boolean);
+    const slugs = new Set([item.brandSlug, ...(item.crossoverBrandSlugs || [])].filter(Boolean));
     for (const slug of slugs) {
       const prev = latestByBrand.get(slug) || 0;
       if (ts > prev) latestByBrand.set(slug, ts);
@@ -41,7 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const art of ARTICLES) {
     const ts = Date.parse(art.publishedTimestamp || art.publishedAt);
     if (!Number.isFinite(ts)) continue;
-    const slugs = [art.brandSlug, ...(art.crossoverBrandSlugs || [])].filter(Boolean);
+    const slugs = new Set(
+      [art.brandSlug, ...(art.tags || []), ...(art.crossoverBrandSlugs || [])].filter(Boolean)
+    );
     for (const slug of slugs) {
       const prev = latestByBrand.get(slug) || 0;
       if (ts > prev) latestByBrand.set(slug, ts);
