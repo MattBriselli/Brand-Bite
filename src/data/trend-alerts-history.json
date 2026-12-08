@@ -70,6 +70,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-08",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "mashed-17907531c3a7",
+      "brandSlug": "dominos",
+      "crossoverBrandSlugs": [
+        "dominos",
+        "little-caesars"
+      ],
+      "category": "Pizza & Italian",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "pizza-hut-leads-millennials-favorites-over-dominos-little-caesar-2026-12-08",
+      "imageUrl": "https://www.mashed.com/img/gallery/not-dominos-or-little-caesars-this-is-the-pizza-chain-millennials-love-the-most/l-intro-1796690244.jpg",
+      "label": "Domino's — Not Domino's Or Little Caesars: This Is The Pizza Chain Millennials Love The Most",
+      "publishedIds": {
+        "threads": "18120248087605668",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n465ilbmil2b"
+      },
+      "postedAt": "2026-12-08T15:18:38.270Z"
+    },
+    {
+      "date": "2026-12-08",
       "slot": "afternoon",
       "kind": "trend",
       "itemId": null,
@@ -495,6 +517,11 @@
       "threads": "18123671302765592",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n457srwimm2j",
       "postedAt": "2026-12-08T06:27:29.752Z"
+    },
+    "pizza-hut-leads-millennials-favorites-over-dominos-little-caesar-2026-12-08": {
+      "threads": "18120248087605668",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n465ilbmil2b",
+      "postedAt": "2026-12-08T15:18:38.270Z"
     }
   }
 }
