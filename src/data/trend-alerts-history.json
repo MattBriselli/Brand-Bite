@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-08",
+      "trendKey": "category-blitz-cookies-sweets",
+      "label": "Cookies & Sweets Blitz (4 brands)",
+      "firedAt": "2026-12-08T06:27:29.752Z"
+    },
+    {
       "date": "2026-12-07",
       "trendKey": "category-blitz-coffee-drinks",
       "label": "Coffee & Drinks Blitz (3 brands)",
@@ -62,6 +68,30 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-08",
+      "slot": "afternoon",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "reeses",
+        "little-debbie",
+        "sams-club",
+        "crumbl"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "Trend",
+      "trendKey": "category-blitz-cookies-sweets",
+      "originalSlug": "category-blitz-cookies-sweets-2026-12-08",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUsGG5d7xS4QadSrZMR3xfpgwwPAiX9YsLmLl23keggfipVc-PYsedl1_pnPWYXUxs2-4gwpyLH6jot7ByEI1hyphenhyphenEqpMQD2k08PkCfmHEQHb-GYAZcVd_rf2j90Cv3ZJ5N6O-7wT4iNIVE3vWUk4G1jHAOjmEuum31ULuVieYPFb3zX3XMy_bEExJlk52k/w800-h500-p-k-no-nu/crumbl-holiday-cupcake-cookie.jpg",
+      "label": "Special Day / Trend — Cookies & Sweets Blitz (4 brands)",
+      "publishedIds": {
+        "threads": "18123671302765592",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n457srwimm2j"
+      },
+      "postedAt": "2026-12-08T06:27:29.752Z"
+    },
     {
       "date": "2026-12-07",
       "slot": "evening",
@@ -460,6 +490,11 @@
       "threads": "18119791745160421",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n44hrw7rdn2u",
       "postedAt": "2026-12-07T23:17:32.443Z"
+    },
+    "category-blitz-cookies-sweets-2026-12-08": {
+      "threads": "18123671302765592",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n457srwimm2j",
+      "postedAt": "2026-12-08T06:27:29.752Z"
     }
   }
 }
