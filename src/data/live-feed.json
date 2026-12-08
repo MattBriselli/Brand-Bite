@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-08T18:17:54.522Z",
-  "totalItems": 1609,
+  "lastSyncedAt": "2026-12-08T18:36:43.561Z",
+  "totalItems": 1611,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -18,7 +18,8 @@
       "url": "https://www.theimpulsivebuy.com/wordpress/feed/",
       "homepage": "https://www.theimpulsivebuy.com",
       "status": "ok",
-      "count": 22
+      "error": "HTTP 429",
+      "count": 42
     },
     {
       "id": "sporked",
@@ -50,7 +51,8 @@
       "url": "https://www.nosh.com/feed/",
       "homepage": "https://www.nosh.com",
       "status": "ok",
-      "count": 12
+      "error": "HTTP 500",
+      "count": 24
     },
     {
       "id": "tastingtable",
@@ -218,7 +220,8 @@
       "url": "https://www.bevnet.com/feed/",
       "homepage": "https://www.bevnet.com",
       "status": "ok",
-      "count": 4
+      "error": "This operation was aborted",
+      "count": 8
     },
     {
       "id": "candy-chips-grocery-wire",
@@ -351,8 +354,56 @@
   ],
   "items": [
     {
+      "id": "sporked-b8a45ef378ae",
+      "title": "Burger King’s Holiday Box Is Sold Out: Will McDonald’s Have The Same Problem?",
+      "url": "https://sporked.com/article/burger-kings-holiday-box-is-sold-out-will-mcdonalds-have-the-same-problem/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-08T18:34:06.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "Limited-Time Offer",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Burger King fans are having a hard time getting their hands on Snoopy beanies, but McDonald’s seems determined not to have the same problem with its holiday merchandise. The fast-food giant has reportedly secured a whopping 38 million pairs of socks for its latest holiday promotion.",
+      "image": "https://sporked.com/wp-content/uploads/2026/11/NEWS-MCDONALDS-HOME-ALONE-MEAL-MENU-2026_HEADER.jpg",
+      "tags": [
+        "Restaurants",
+        "December Holidays",
+        "Fast Food",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Burger King",
+        "McDonald's"
+      ],
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "mcdonalds"
+      ]
+    },
+    {
+      "id": "cult-grocery-snacks-wire-58843d0fc36a",
+      "title": "7 Of The Best Costco Frozen Foods For Easy Dinners, According To Shoppers - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE43VEZLTVFoSlRrZURMampobWJTUm1JNzRxSWZMdDc4VDZmVm9abHh4SjZNT25yaFJ5OUxiWm1GUlpESWNnakE4RXZ5MU5kWW1vcVQzTXV0MTRrWkduYUNHWHJiQmpNeXNOM2taNEdpVUdZTXk1b2I0UmpB?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-12-08T18:33:07.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Southern Living • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "burger-taco-wire-92b577a6ab75",
-      "title": "Wendy's CEO Admits the Chain Got 2 Things Wrong. Now Some Menu Items Could Disappear - www.inc.com",
+      "title": "Wendy's CEO Admits the Chain Got 2 Things Wrong. Now Some Menu Items Could Disappear - Inc.com",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTElBeWJuWnJNeUFRa3hvT1pNWEdBekVuY3FGS2RoNG1SSEVpUVlmQkRuWHdXUkYybkRXTkxYRldHc3dmSWVRcldBd2NLbzk1QmpIYUdLc1M2Z0dxVklvdUZ3bnBQWEo4TWhUYjRSdmJZa3JqUGowV2lPQkh2SXhKaHVha3gyU0s5UUotU1RRWHVWeGgzbFJvNVdKdk9SbXhQc0dOT3pHVFJYM2M1ODdJNjBLbW0?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
@@ -363,7 +414,7 @@
       "brandSlug": "wendys",
       "type": "News",
       "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by www.inc.com • Filed under Wendy's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Inc.com • Filed under Wendy's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -628,6 +679,23 @@
         "News",
         "Fast Casual"
       ]
+    },
+    {
+      "id": "burger-taco-wire-6d336e57abca",
+      "title": "Here's How To Score Free Whoppers for a Year at a Minnesota Burger King - Duluth Country Radio",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9rMHZGb3RzS0tqMk1tSGppR2o2MkYyOE9ETjZSSkUtcEhYWEFsRjBIQ2U3ZE1pb3VCMENzSk9RWEcydWxvZDUtMHBieTlaVHhQWkE4TGVERU51NkE5ZG45cnYtenAwclIyTUln?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-08T17:05:29.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "Deal",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Duluth Country Radio • Filed under Burger King (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "nrn-49e9b688abb8",
@@ -935,9 +1003,9 @@
       ]
     },
     {
-      "id": "burger-taco-wire-6e9181972aba",
-      "title": "Taco Bell makes Nacho Fries a permanent menu item after 8 years of limited-time returns - KREM",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRTZnSUxpWm9Mak9DS2VGQ2ViUnRTYTBmZGVwTlN1TTczdThaUG8yakVoaDd6QWd1Y3BCQzM5NUg3UHRlUFNsWHZ1RFA0VkhmWmNwRG9FVXBGeTRWZnhtOFVmSXZZSVpZT3lHNFQ2cXR1R0d5UU9tRkx1a1JHUUVnVlBJXzhlN3p2SmIyNTRZTzhwSmNXNHU5TzVuZEhNdHpINUtqbV9NSlB2eENjN3RXelREem5NQ3ZpNW04NTVhbG9iOVhqMmMtT09lbS1zWktw?oc=5",
+      "id": "burger-taco-wire-40751e9302bb",
+      "title": "Taco Bell makes Nacho Fries a permanent menu item after 8 years of limited-time returns - WUSA9",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcjlOT0I3VkhoenZVV01WVFZNWDFGVDRHeVZScUpyVVJHLXdqdU5CTnl1MWtrV3FrUnBYeHZIUElqVmJURFl1Y0g3VWJFZjh6ODRVZlVNd2c4djlSdWVueDFEVHo3cnJrTEFRWUNSZWYxTnctX3c3dHFDeWcwb3JhYlo5bWVWaFFrekRZekJEdFFnSnlVenB2MzN3WTMzQ2ktcjdlMjFLQldVTGZyVjZfcHJnOF9ndDA3Unp0TmdnOEd0NVNLeW9wOTdxcUtHaVhRWlE?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -947,7 +1015,7 @@
       "brandSlug": "taco-bell",
       "type": "Limited-Time Offer",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by KREM • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by WUSA9 • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -5853,23 +5921,6 @@
       "tags": [
         "Cooking Tips"
       ]
-    },
-    {
-      "id": "cult-grocery-snacks-wire-58843d0fc36a",
-      "title": "7 Of The Best Costco Frozen Foods For Easy Dinners, According To Shoppers - Southern Living",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE43VEZLTVFoSlRrZURMampobWJTUm1JNzRxSWZMdDc4VDZmVm9abHh4SjZNT25yaFJ5OUxiWm1GUlpESWNnakE4RXZ5MU5kWW1vcVQzTXV0MTRrWkduYUNHWHJiQmpNeXNOM2taNEdpVUdZTXk1b2I0UmpB?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-12-06T14:58:00.000Z",
-      "publishedFormatted": "Dec 6, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Southern Living • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "mashed-eeac9643922c",
@@ -21198,23 +21249,6 @@
       "tags": []
     },
     {
-      "id": "fooddive-206c6522163b",
-      "title": "McCormick proposes Colman’s mustard sale to resolve UK concerns over Unilever deal",
-      "url": "https://www.fooddive.com/news/Mccormick-unilever-merger-antitrust-regulator/875743/",
-      "sourceId": "fooddive",
-      "sourceName": "Food Dive (CPG & Snacks)",
-      "sourceBadgeColor": "#b45309",
-      "publishedAt": "2026-11-25T16:00:00.000Z",
-      "publishedFormatted": "Nov 25, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "A market regulator previously warned that the transaction risks harming competitors in dry ingredients and sauces.",
-      "image": "https://imgproxy.divecdn.com/LGc3k0XsOcztdQ1MDM25MCoqk8ON_qISx787Y_08lVA/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9JTUdfMzAzMS5qcGc=.webp",
-      "tags": []
-    },
-    {
       "id": "impulsivebuy-8f2c5917cc36",
       "title": "REVIEW: Limited Edition Liquid Death Frosted Squeezed to Death Orange Pop-Tarts",
       "url": "https://www.theimpulsivebuy.com/wordpress/2026/11/25/liquid-death-frosted-squeezed-to-death-orange-pop-tarts-review/",
@@ -21243,6 +21277,23 @@
       "crossoverBrandSlugs": [
         "pop-tarts"
       ]
+    },
+    {
+      "id": "fooddive-206c6522163b",
+      "title": "McCormick proposes Colman’s mustard sale to resolve UK concerns over Unilever deal",
+      "url": "https://www.fooddive.com/news/Mccormick-unilever-merger-antitrust-regulator/875743/",
+      "sourceId": "fooddive",
+      "sourceName": "Food Dive (CPG & Snacks)",
+      "sourceBadgeColor": "#b45309",
+      "publishedAt": "2026-11-25T16:00:00.000Z",
+      "publishedFormatted": "Nov 25, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "A market regulator previously warned that the transaction risks harming competitors in dry ingredients and sauces.",
+      "image": "https://imgproxy.divecdn.com/LGc3k0XsOcztdQ1MDM25MCoqk8ON_qISx787Y_08lVA/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9JTUdfMzAzMS5qcGc=.webp",
+      "tags": []
     },
     {
       "id": "brandeating-52eb68b73d59",
@@ -28607,7 +28658,7 @@
     },
     {
       "id": "regional-burger-mexican-wire-5a3d7b41d134",
-      "title": "Chipotle’s bet on menu innovation is paying off - Restaurant Business",
+      "title": "Chipotle’s bet on menu innovation is paying off - Restaurant Business Magazine",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNYlZuLWlQd29NZHZsODdPVDdWTVhQRFBubkpaWHNVLW43dFRQZW1fbVBXVDVjMVVQOXdkaF9ZZG1pWlhjZ2hkcjdLbi1tNzczNTJvTWZKbVdKWTN2OEMzcTBxUDJ4aHhQWk9MaWZpVXlqQ2NycGl3RDlDWWNpTS1uTTlqY2tSeGJ0OFhv?oc=5",
       "sourceId": "regional-burger-mexican-wire",
       "sourceName": "Sliders, Regional Burgers & Mexican Wire",
@@ -28618,7 +28669,7 @@
       "brandSlug": "chipotle",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by Restaurant Business • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Restaurant Business Magazine • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
