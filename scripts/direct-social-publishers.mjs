@@ -28,7 +28,7 @@ export function pickThreadsTopicTag(category = "", type = "") {
   return "Fast Food";
 }
 
-async function pollContainerStatus(url, okValues, failValues, maxAttempts = 14, delayMs = 2500) {
+async function pollContainerStatus(url, okValues, failValues, maxAttempts = 12, delayMs = 4000) {
   for (let i = 0; i < maxAttempts; i++) {
     const res = await fetch(url);
     const data = await res.json().catch(() => ({}));
@@ -271,20 +271,32 @@ export async function publishToInstagramDirect({
           access_token: accessToken,
           ...(withTags && userTagsJson ? { user_tags: userTagsJson } : {}),
         });
-        const createRes = await fetch(
-          `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
-          { method: "POST", body: createBody }
-        );
-        const createData = await createRes.json().catch(() => ({}));
-        return {
-          ok: createRes.ok && Boolean(createData.id),
-          data: createData,
-          status: createRes.status,
-        };
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const createRes = await fetch(
+            `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+            { method: "POST", body: createBody }
+          );
+          const createData = await createRes.json().catch(() => ({}));
+          const isRateLimit =
+            createData.error?.code === 4 ||
+            /request limit reached|too many calls/i.test(createData.error?.message || "");
+          if (isRateLimit && attempt === 0) {
+            console.warn("⚠️  Meta Graph API transient rate limit; waiting 15s and retrying once...");
+            await sleep(15000);
+            continue;
+          }
+          return {
+            ok: createRes.ok && Boolean(createData.id),
+            data: createData,
+            status: createRes.status,
+            isRateLimit,
+          };
+        }
+        return { ok: false, data: {}, status: 429, isRateLimit: true };
       };
 
       let createAttempt = await createContainer(Boolean(userTagsJson));
-      if (!createAttempt.ok && userTagsJson) {
+      if (!createAttempt.ok && userTagsJson && !createAttempt.isRateLimit) {
         console.warn(
           `⚠️  Instagram rejected user_tags (${createAttempt.data.error?.message || `HTTP ${createAttempt.status}`}); retrying without photo tags...`
         );
