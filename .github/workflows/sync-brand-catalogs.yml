@@ -39,7 +39,7 @@ jobs:
           fi
           git config user.name "BrandBite Bot"
           git config user.email "bot@eatbrandbite.com"
-          git add src/data/brand-catalogs.ts public/catalogs.json public/llms.txt public/llms-full.txt
+          git add src/data/brand-catalogs.ts public/catalogs.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/reddit.xml public/live.xml public/polls.json
           git commit -m "Sync live brand menu trackers & archive expired drops"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin main
