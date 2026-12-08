@@ -55,7 +55,7 @@ export default function AboutPage() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" aria-hidden="true" />
             <span>
               <strong className="text-[var(--text-primary)]">Track Live Menu Drops &amp; Weekly Specials:</strong>{" "}
-              Follow rotating lineups like Crumbl&apos;s weekly cookies, Salt &amp; Straw, Jeni&apos;s, Insomnia Cookies, PopUp Bagels, and 169 national chains &amp; snack brands in one clean feed.
+              Follow rotating lineups like Crumbl&apos;s weekly cookies, Salt &amp; Straw, Jeni&apos;s, Insomnia Cookies, PopUp Bagels, and 236 national chains &amp; snack brands in one clean feed.
             </span>
           </li>
           <li className="flex items-start gap-2.5">

@@ -323,14 +323,14 @@ export function getCatalogItemDietaryTags(item: BrandCatalogItem): DietaryFilter
  */
 export function getTextDietaryTags(text: string): DietaryFilterId[] {
   if (!text) return [];
-  // Avoid matching negated mentions like "no dairy-free version", "not gluten-free", "isn't vegan"
+  // Avoid matching negated mentions like "no dairy-free or plant-based options", "not gluten-free", "isn't vegan"
   const cleaned = text
     .replace(
-      /\b(?:no|without|zero)\s+(?:dedicated\s+)?(?:dairy[- ]free|non[- ]dairy|vegan|gluten[- ]free|oat[- ]?milk|almond[- ]?milk|coconut[- ]?milk|soy[- ]?milk)\b/gi,
+      /\b(?:no|without|zero)\s+(?:dedicated\s+|announced\s+)?(?:dairy[- ]free|non[- ]dairy|plant[- ]based|vegan|gluten[- ]free|oat[- ]?milk|almond[- ]?milk|coconut[- ]?milk|soy[- ]?milk)(?:\s*(?:,|\/|\bor\b|\band\b)\s*(?:dairy[- ]free|non[- ]dairy|plant[- ]based|vegan|gluten[- ]free|oat[- ]?milk|almond[- ]?milk|coconut[- ]?milk|soy[- ]?milk))*\b/gi,
       ""
     )
     .replace(
-      /\b(?:not|isn't|aren't|is\s+not|are\s+not)\s+(?:certified\s+)?(?:dairy[- ]free|non[- ]dairy|vegan|gluten[- ]free)\b/gi,
+      /\b(?:not|isn't|aren't|is\s+not|are\s+not)\s+(?:certified\s+)?(?:dairy[- ]free|non[- ]dairy|plant[- ]based|vegan|gluten[- ]free)(?:\s*(?:,|\/|\bor\b|\band\b)\s*(?:dairy[- ]free|non[- ]dairy|plant[- ]based|vegan|gluten[- ]free))*\b/gi,
       ""
     );
 

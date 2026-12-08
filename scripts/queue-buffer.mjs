@@ -95,6 +95,13 @@ const BRAND_PRIMARY_CATEGORY = {
   "ben-and-jerrys": "Cookies & Sweets",
   "dairy-queen": "Cookies & Sweets",
   "baskin-robbins": "Cookies & Sweets",
+  "jenis-ice-cream": "Cookies & Sweets",
+  "salt-and-straw": "Cookies & Sweets",
+  "van-leeuwen": "Cookies & Sweets",
+  "haagen-dazs": "Cookies & Sweets",
+  "blue-bell": "Cookies & Sweets",
+  talenti: "Cookies & Sweets",
+  tillamook: "Cookies & Sweets",
   crumbl: "Cookies & Sweets",
   "krispy-kreme": "Cookies & Sweets",
   "insomnia-cookies": "Cookies & Sweets",
@@ -1694,7 +1701,7 @@ function looksLikeUsableImageUrl(url, usedImageUrls = new Set(), itemContext = n
   // Reject generic brand logos, explainer stock headers, storefront signage, and site placeholders
   // so product posts always show a real photo of the actual food/product
   if (
-    /(?:^|[/_-])(?:explainer|what-you-cant|logo|brand-logo|storefront|exterior|signage|default-share|placeholder|favicon|avatar|site-icon|generic-header)(?:[/_.-]|$)/i.test(
+    /(?:^|[/_-])(?:explainers?|what-you-cant|logo|brand-logo|storefront|exterior|signage|default-share|placeholder|favicon|avatar|site-icon|generic-header)(?:[/_.-]|$)/i.test(
       trimmed
     )
   ) {
