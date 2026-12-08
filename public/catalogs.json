@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T12:17:59.651Z",
+  "updatedAt": "2026-12-08T13:26:26.259Z",
   "siteUrl": "https://eatbrandbite.com",
   "brandCount": 15,
   "totalItems": 200,
@@ -13,15 +13,16 @@
       "subtitle": "Track every cookie and dessert in this week's rotating lineup alongside Crumbl's permanent classics and fan-favorite vault drops.",
       "officialMenuUrl": "https://crumblcookies.com/",
       "dairyFreeNote": "Dairy-Free Watch: Crumbl's current cookies and cakes are baked with dairy butter and cream — no dedicated dairy-free cookie line is on the menu yet.",
-      "lastVerifiedAt": "Dec 5, 2026",
+      "lastVerifiedAt": "Dec 8, 2026",
       "itemCount": 14,
       "items": [
         {
           "slug": "twinkies-cake",
           "name": "Twinkies® Cake",
           "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "Hostess® Collab • Nov 30 – Dec 5",
+          "archivedAt": "2026-12-08",
           "summary": "Golden sponge cake filled and topped with classic Hostess-inspired vanilla creme.",
           "dairyFree": false,
           "oatMilk": false
@@ -30,8 +31,9 @@
           "slug": "hostess-sno-balls-cookie",
           "name": "Hostess® Sno Balls Cookie",
           "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "Hostess® Collab • Nov 30 – Dec 5",
+          "archivedAt": "2026-12-08",
           "summary": "Rich chocolate cookie topped with fluffy marshmallow frosting and toasted pink coconut.",
           "dairyFree": false,
           "oatMilk": false
@@ -50,8 +52,9 @@
           "slug": "turtle-cheesecake",
           "name": "Turtle Cheesecake",
           "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "Nov 30 – Dec 5",
+          "archivedAt": "2026-12-08",
           "summary": "Cookies-and-cream crust cheesecake drizzled with caramel, fudge, and chopped pecans.",
           "dairyFree": false,
           "oatMilk": false
@@ -70,8 +73,9 @@
           "slug": "molten-lava-cookie",
           "name": "Molten Lava Cookie",
           "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "Nov 30 – Dec 5",
+          "archivedAt": "2026-12-08",
           "summary": "Warm dark chocolate cookie stuffed with gooey hot fudge and dusted with powdered sugar.",
           "dairyFree": false,
           "oatMilk": false
@@ -118,7 +122,8 @@
           "slug": "classic-pink-sugar",
           "name": "Classic Pink Sugar",
           "group": "Signature & Rotating Vault",
-          "status": "rotating",
+          "status": "new-drop",
+          "productUrl": "https://crumblcookies.com/",
           "summary": "Chilled vanilla sugar cookie crowned with sweet almond-scented pink frosting.",
           "dairyFree": false,
           "oatMilk": false
@@ -161,7 +166,7 @@
       "subtitle": "Every signature Levain Bakery cookie plus holiday drops — crisp on the outside, molten in the middle, and ready to rate.",
       "officialMenuUrl": "https://levainbakery.com/collections/our-cookies",
       "dairyFreeNote": "Dairy-Free Watch: Levain bakes a dedicated Vegan & Gluten-Free Chocolate Chip Walnut cookie made with creamy cashew butter (shared bakery equipment).",
-      "lastVerifiedAt": "Dec 5, 2026",
+      "lastVerifiedAt": "Dec 8, 2026",
       "itemCount": 9,
       "items": [
         {
@@ -651,7 +656,7 @@
       "subtitle": "Track Salt & Straw's 5-flavor December Holiday Series, NYT Cooking Cookie Week collabs, signature scoop-shop classics, and plant-based pints.",
       "officialMenuUrl": "https://saltandstraw.com/collections/all-flavors",
       "dairyFreeNote": "Dairy-Free Watch: Roughly one-fifth of Salt & Straw's menu is vegan year-round — including 'The Great Cookie Swap (v)' for December plus coconut-cream classics.",
-      "lastVerifiedAt": "Dec 5, 2026",
+      "lastVerifiedAt": "Dec 8, 2026",
       "itemCount": 14,
       "items": [
         {
@@ -715,8 +720,9 @@
           "slug": "nyt-cookie-week-peppermint-pinwheels",
           "name": "Peppermint Pinwheels (NYT Cookie Week)",
           "group": "NYT Cooking Collab",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "Limited Collab • Through Dec 6",
+          "archivedAt": "2026-12-08",
           "summary": "Cool mint cookie ice cream packed with crushed chocolate-mint pinwheel cookies.",
           "dairyFree": false,
           "oatMilk": false
@@ -819,7 +825,7 @@
       "subtitle": "Rate Jeni's 2026 Splendid Holiday Collection (including their first-ever holiday ice cream sandwich & J-Bar), signature pints, and dairy-free favorites.",
       "officialMenuUrl": "https://jenis.com/pages/all-flavors",
       "dairyFreeNote": "Dairy-Free Watch: Jeni's stocks 8 dedicated Dairy-Free pints & sorbets (coconut-cream based) — tap 'Dairy-Free' below to browse and rate them.",
-      "lastVerifiedAt": "Dec 5, 2026",
+      "lastVerifiedAt": "Dec 8, 2026",
       "itemCount": 18,
       "items": [
         {

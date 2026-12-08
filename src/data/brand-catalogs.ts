@@ -48,7 +48,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://crumblcookies.com/",
     dairyFreeNote:
       "Dairy-Free Watch: Crumbl's current cookies and cakes are baked with dairy butter and cream — no dedicated dairy-free cookie line is on the menu yet.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 8, 2026",
     heroImage: "https://sporked.com/wp-content/uploads/2026/11/crumbl-sno-ball-collab.jpg",
     heroImageAlt: "Crumbl Hostess collab cookies and weekly pink-box lineup",
     items: [
@@ -56,7 +56,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "twinkies-cake",
         name: "Twinkies® Cake",
         group: "This Week's Pink Box",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-08",
         windowLabel: "Hostess® Collab • Nov 30 – Dec 5",
         summary: "Golden sponge cake filled and topped with classic Hostess-inspired vanilla creme.",
         image: "https://crumbl.video/2e95ad63-cd36-4884-8942-d43bd83d92f3_TwinkieCake_FlyingAerial_TECH.png",
@@ -66,7 +67,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "hostess-sno-balls-cookie",
         name: "Hostess® Sno Balls Cookie",
         group: "This Week's Pink Box",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-08",
         windowLabel: "Hostess® Collab • Nov 30 – Dec 5",
         summary: "Rich chocolate cookie topped with fluffy marshmallow frosting and toasted pink coconut.",
         image: "https://crumbl.video/0230a00b-f092-4309-b4b5-4307ee964b4c_SnoballCookie_FlyingAerial_TECH.png",
@@ -86,7 +88,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "turtle-cheesecake",
         name: "Turtle Cheesecake",
         group: "This Week's Pink Box",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-08",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Cookies-and-cream crust cheesecake drizzled with caramel, fudge, and chopped pecans.",
         image: "https://crumbl.video/c5e41fb6-1e3f-4810-8f36-f5ae0a10ef50_TurtleCheesecake_LTO_FlyingAerial_TECH.png",
@@ -106,7 +109,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "molten-lava-cookie",
         name: "Molten Lava Cookie",
         group: "This Week's Pink Box",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-08",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Warm dark chocolate cookie stuffed with gooey hot fudge and dusted with powdered sugar.",
         image: "https://crumbl.video/922c94ea-6947-449e-9815-179d9138b881_MoltenLava_FlyingAerial_TECH.png",
@@ -151,9 +155,10 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "classic-pink-sugar",
         name: "Classic Pink Sugar",
         group: "Signature & Rotating Vault",
-        status: "rotating",
+        status: "new-drop",
         summary: "Chilled vanilla sugar cookie crowned with sweet almond-scented pink frosting.",
         image: "https://crumbl.video/0a6630d2-00c4-41c1-be24-a0856786ed56_ClassicPinkSugar_FlyingAerial_TECH.png",
+        productUrl: "https://crumblcookies.com/",
         tags: ["cookie"],
       },
       {
@@ -193,7 +198,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://levainbakery.com/collections/our-cookies",
     dairyFreeNote:
       "Dairy-Free Watch: Levain bakes a dedicated Vegan & Gluten-Free Chocolate Chip Walnut cookie made with creamy cashew butter (shared bakery equipment).",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 8, 2026",
     heroImage: "https://levainbakery.com/cdn/shop/files/PDP-Gallery-Assortment_Signature_3.png?v=1750092383&width=1200",
     heroImageAlt: "Levain Bakery signature 6 oz thick-baked cookies assortment",
     items: [
@@ -703,7 +708,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://saltandstraw.com/collections/all-flavors",
     dairyFreeNote:
       "Dairy-Free Watch: Roughly one-fifth of Salt & Straw's menu is vegan year-round — including 'The Great Cookie Swap (v)' for December plus coconut-cream classics.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 8, 2026",
     heroImage: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/SS_DEC26_PDP_PECAN_MACRO_1500x1500_11e94ff6-9147-451c-af76-87782c045f41.jpg?v=1795774614",
     heroImageAlt: "Salt & Straw December Holiday Series scoop and pint",
     items: [
@@ -769,7 +774,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "nyt-cookie-week-peppermint-pinwheels",
         name: "Peppermint Pinwheels (NYT Cookie Week)",
         group: "NYT Cooking Collab",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-08",
         windowLabel: "Limited Collab • Through Dec 6",
         summary: "Cool mint cookie ice cream packed with crushed chocolate-mint pinwheel cookies.",
         tags: ["ice-cream", "cookie", "chocolate", "seasonal"],
@@ -877,7 +883,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://jenis.com/pages/all-flavors",
     dairyFreeNote:
       "Dairy-Free Watch: Jeni's stocks 8 dedicated Dairy-Free pints & sorbets (coconut-cream based) — tap 'Dairy-Free' below to browse and rate them.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 8, 2026",
     heroImage: "https://jenis.com/cdn/shop/files/Holiday2026-Collections-GrandHoliday_1500x.jpg?v=1792596244",
     heroImageAlt: "Jeni's Splendid Ice Creams 2026 Holiday Collection pints",
     items: [
