@@ -2,11 +2,11 @@ import React from "react";
 import type { Metadata } from "next";
 import { HomeFeed } from "@/components/HomeFeed";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
+import { BRANDS } from "@/data/articles";
 
 export const metadata: Metadata = {
   title: "Live Fast-Food & Snack Feed + RSS | BrandBite",
-  description:
-    "Live stream of fast-food menu launches, limited-time items, drive-thru deals, and grocery snack drops across 236 brands — plus RSS at /live.xml.",
+  description: `Live stream of fast-food menu launches, limited-time items, drive-thru deals, and grocery snack drops across ${BRANDS.length} brands — plus RSS at /live.xml.`,
   alternates: {
     canonical: "/live",
     types: {

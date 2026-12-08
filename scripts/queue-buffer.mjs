@@ -1707,6 +1707,15 @@ function looksLikeUsableImageUrl(url, usedImageUrls = new Set(), itemContext = n
   ) {
     return false;
   }
+  // Reject recycled stock/archive CMS images uploaded 2+ years ago (e.g. /uploads/2023/05/ on a 2026 drop)
+  const cmsYearMatch = trimmed.match(/\/(?:wp-content\/)?uploads\/(20\d{2})\/\d{2}\//i);
+  if (cmsYearMatch) {
+    const uploadYear = Number.parseInt(cmsYearMatch[1], 10);
+    const currentYear = new Date().getUTCFullYear();
+    if (Number.isFinite(uploadYear) && uploadYear <= currentYear - 2) {
+      return false;
+    }
+  }
   // Reject bare <brand-slug>.jpg filenames (e.g. einstein-bros.jpg) that are generic brand stock photos
   if (isBareBrandStockFilename(trimmed, itemContext)) {
     return false;

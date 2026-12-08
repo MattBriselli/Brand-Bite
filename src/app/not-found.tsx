@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Compass, Flame, Home, Tag } from "lucide-react";
+import { BRANDS } from "@/data/articles";
 
 export default function NotFound() {
   return (
@@ -17,7 +18,7 @@ export default function NotFound() {
             We couldn&apos;t find that page
           </h1>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-            That drop may have moved or sold out. Jump back into the live feed or browse all 236 tracked brands.
+            That drop may have moved or sold out. Jump back into the live feed or browse all {BRANDS.length} tracked brands.
           </p>
         </div>
 

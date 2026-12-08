@@ -7,15 +7,14 @@ import {
   type EndingSoonDealItem,
 } from "@/components/DealsPromoStrip";
 import { BirthdayFreebiesGuide } from "@/components/BirthdayFreebiesGuide";
-import { ARTICLES } from "@/data/articles";
+import { ARTICLES, BRANDS } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
 import { parseDealExpirationMs } from "@/lib/deal-expiration";
 
 export const metadata: Metadata = {
   title: "Fast-Food Deals, Freebies & Verified Promo Codes | BrandBite",
-  description:
-    "Live fast-food deals, BOGO offers, app freebies, and verified promo codes across McDonald's, Burger King, Domino's, Wendy's, Taco Bell, and 236 chains — updated live.",
+  description: `Live fast-food deals, BOGO offers, app freebies, and verified promo codes across McDonald's, Burger King, Domino's, Wendy's, Taco Bell, and ${BRANDS.length} chains — updated live.`,
   alternates: {
     canonical: "/deals",
   },
@@ -154,8 +153,7 @@ export default function DealsPage() {
     "@type": "CollectionPage",
     name: "Fast-Food Deals & Verified Promo Codes",
     url: "https://eatbrandbite.com/deals",
-    description:
-      "Live fast-food deals, BOGO offers, freebies, and verified promo codes tracked across 236 national chains and snack brands.",
+    description: `Live fast-food deals, BOGO offers, freebies, and verified promo codes tracked across ${BRANDS.length} national chains and snack brands.`,
     isPartOf: { "@id": "https://eatbrandbite.com/#website" },
   };
 
