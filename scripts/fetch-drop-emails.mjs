@@ -20,7 +20,10 @@ const ARTICLES_PATH = path.resolve(__dirname, "../src/data/articles.ts");
 const API_BASE = "https://api.eatbrandbite.com";
 
 const WELCOME_OR_TRANSACTIONAL_RE =
-  /\b(welcome|confirm your|verify your|validate account|email validation|verification code|one-time code|login code|sign[- ]?in code|passcode|security code|auth(?:entication)? code|\d{4,8}\s+is your\b|privacy center|log into\b|subscribed|subscription success|subscription confirmed|thank you for signing up|thanks for joining|thanks for subscribing|thanks for creating|you['’]?re on the list|you['’]?re almost there|first order|first purchase|new subscriber|welcome gift|birthday reward|your .{0,30}coupon is ready|click to access your .{0,25}coupon|claim your .{0,25}coupon|onboarding|password|reset your|order confirmation|receipt|say hello to|hi [a-z0-9' -]+ lover)\b/i;
+  /\b(welcome|confirm your|verify your|validate account|email validation|verification code|one-time code|login code|sign[- ]?in code|passcode|security code|auth(?:entication)? code|\d{4,8}\s+is your\b|privacy center|log into\b|subscribed|subscription success|subscription confirmed|thank you for signing up|thanks for joining|thanks for subscribing|thanks for creating|you['’]?re on the list|you['’]?re almost there|you['’]?re officially (?:a|an|in)\b|your inbox just got|start enjoying your\b|membership now|welcome to our eclub|eclub|first (?:online )?order|first purchase|new subscriber|welcome gift|birthday reward|complimentary .{0,25}is on its way|don['’]?t forget your (?:free|welcome|reward)|your code expires|hey friend\b|your .{0,30}coupon is ready|click to access your .{0,25}coupon|claim your .{0,25}coupon|onboarding|password|reset your|order confirmation|receipt|say hello to|hi [a-z0-9' -]+ lover)\b/i;
+
+const GENERIC_APP_OR_LOYALTY_AD_RE =
+  /\b(download (?:the|our) .{0,30}app|get the .{0,25}app|make the most of your perks|easiest way to .{0,30}rewards|earn (?:crowns|points|stars|rewards)\b.{0,45}\b(?:find deals|redeem free food)|join .{0,25}rewards|unlock .{0,25}perks|with the .{0,20}app!?)\b/i;
 
 const SINGLE_USE_CODE_CONTEXT_RE =
   /\b(one[- ]time|single[- ]use|unique\s+(?:promo\s+)?code|personal\s+code|exclusive\s+to\s+you|just\s+for\s+you|valid\s+for\s+one\s+use|sign[- ]?up\s+(?:code|offer|discount|bonus|reward)|welcome\s+(?:code|offer|discount|gift)|first\s+(?:order|purchase)|new\s+subscribers?\s+only|thanks?\s+for\s+(?:signing\s+up|subscribing|joining)|birthday\s+(?:code|reward|treat))\b/i;
@@ -83,8 +86,28 @@ function scrubBlockedCodes(text, blockedCodes = []) {
   return out;
 }
 
-const ACTIONABLE_DROP_SIGNAL_RE =
-  /\b(new\b|limited[- ]time|limited edition|now available|introducing|just dropped|launch|launches|launching|returns?|back for|collab|collaboration|flavor|flavors|menu|bogo|buy one|free\b|%\s*off|\$\d+|promo code|coupon|deal|deals|special|holiday|seasonal|winter|spring|summer|fall|pumpkin|peppermint|matcha|oat milk|dairy[- ]free)\b/i;
+const CONCRETE_DEAL_SIGNAL_RE =
+  /\b(bogo|buy one[, ]+(?:and )?get one|\d{1,2}%\s*off|\$\d+(?:\.\d{2})?\s*(?:off|deal|meal|box|dozen|combo|bowl|pizza|burger|sandwich|drink|latte|coffee|taco|burrito|wings|sub|fries)|free\s+(?:shipping|delivery|donut|doughnut|coffee|latte|drink|fries|nuggets|burger|sandwich|taco|burrito|pizza|cookie|scoop|cone|shake|bagel|wings|sub|pancakes|entree|appetizer)\s+(?:with|on|today|through|until|this|every|when))\b/i;
+
+const CONCRETE_DROP_SIGNAL_RE =
+  /\b(limited[- ]time|limited edition|now available|introducing\b|just dropped|is back\b|returns?\s+(?:to|for)|new\s+[a-z0-9'&-]+(?:\s+[a-z0-9'&-]+){0,4}\s+(?:menu|flavor|flavors|drink|drinks|latte|burger|sandwich|pizza|donut|doughnut|cookie|cookies|ice cream|shake|nuggets|taco|bowl|collection|collab|collaboration|lineup|dozen))\b/i;
+
+function cleanEmailTextForScreening(textBody = "") {
+  return String(textBody || "")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/(?:\?\s*){4,}/g, " ")
+    .split(/\n+/)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(
+      (line) =>
+        line.length >= 20 &&
+        !/^(?:view online|view in browser|order now|menu|catering|locations|best sellers|privacy policy|unsubscribe|contact us|shop now|download now)$/i.test(
+          line
+        ) &&
+        !/unsubscribe|privacy policy|this email was sent to|all rights reserved/i.test(line)
+    )
+    .join("\n");
+}
 
 const SEGMENT_TO_CATEGORY = {
   "Fast Food": "Burgers & Sandwiches",
@@ -145,14 +168,29 @@ export function matchBrandForEmail(email, brands) {
 export function isActionableDropEmail(email) {
   if (!email || email.isConfirmation || email.processed) return false;
   const subject = String(email.subject || "").trim();
-  const body = String(email.textBody || "").trim();
-  if (!subject || body.length < 140) return false;
+  const rawBody = String(email.textBody || "").trim();
+  if (!subject || rawBody.length < 140) return false;
   if (WELCOME_OR_TRANSACTIONAL_RE.test(subject)) return false;
-  if (WELCOME_OR_TRANSACTIONAL_RE.test(body.slice(0, 1500))) return false;
-  const { shareable } = filterShareablePromoCodes(email.codes, body);
+  if (WELCOME_OR_TRANSACTIONAL_RE.test(rawBody.slice(0, 1800))) return false;
+
+  const cleanBody = cleanEmailTextForScreening(rawBody);
+  if (cleanBody.length < 100) return false;
+
+  const { shareable, blocked } = filterShareablePromoCodes(email.codes, rawBody);
+  // Reject welcome/personal code emails where every detected code was blocked as single-use/signup
+  if (blocked.length > 0 && shareable.length === 0) return false;
+
+  const screened = `${subject}\n${cleanBody.slice(0, 1400)}`;
   const hasCodes = shareable.length > 0;
-  const hasSignal = ACTIONABLE_DROP_SIGNAL_RE.test(`${subject} ${body.slice(0, 1200)}`);
-  return hasCodes || hasSignal;
+  const hasConcreteDeal = CONCRETE_DEAL_SIGNAL_RE.test(screened);
+  const hasConcreteDrop = CONCRETE_DROP_SIGNAL_RE.test(screened);
+
+  // Generic app-download / loyalty-program pitches feel like ads unless they carry a concrete public offer
+  if (GENERIC_APP_OR_LOYALTY_AD_RE.test(screened)) {
+    return hasCodes || hasConcreteDeal;
+  }
+
+  return hasCodes || hasConcreteDeal || hasConcreteDrop;
 }
 
 export async function verifyEmailImages(images = [], maxChecks = 6) {

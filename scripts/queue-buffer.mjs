@@ -961,7 +961,7 @@ const INTERNAL_LABEL_RE =
   /\b(?:wire|desk|menu drop|new drop|trend|blitz|wave|roundup|chains|brands)\b/i;
 
 const GENERIC_BOILERPLATE_RE =
-  /^(?:big day across drive-thrus|full breakdown of today'?s standout|everything to know about|here is the full breakdown|for the full announcement|check the official|see our full|originally reported|spotted this at your local)/i;
+  /^(?:big day across drive-thrus|full breakdown of today'?s standout|everything to know about|here is the full breakdown|for the full announcement|check the official|see our full|originally reported|spotted this at your local|while the exact pricing and availability|at this time, no dairy-free|stay tuned for more information)/i;
 
 function normalizeBrandMatchText(text = "") {
   return String(text || "")
@@ -1002,18 +1002,23 @@ function buildTagLineForEntity({ brand, brandSlug, crossoverBrandSlugs }) {
   return [...handles.slice(0, 3), ...brandTags.slice(0, 2)].filter(Boolean).join(" ");
 }
 
+const AD_FRAGMENT_SUBJECT_RE =
+  /\b(easiest way to|make the most of your perks|download (?:the|our) .{0,25}app|don'?t forget your|your inbox just got|you'?re officially|start enjoying your)\b/i;
+
 function buildTrendBulletLines(matchedItems = [], maxItems = 3, maxBulletLen = 120) {
   const seenBrands = new Set();
   const lines = [];
   for (const m of matchedItems) {
     const slug = m?.brandSlug || "";
     if (slug && slug !== "industry-wire" && seenBrands.has(slug)) continue;
-    if (slug) seenBrands.add(slug);
     const title = scrubCompetitors(String(m?.title || ""))
       .replace(/\s+[-–—]\s+[A-Za-z0-9 .,'&|]+$/, "")
       .replace(/\s+/g, " ")
       .trim();
     if (!title) continue;
+    // Never echo raw marketing email fragments / loyalty ads verbatim as social bullets
+    if (m?.sourceName === "Brand Direct" && AD_FRAGMENT_SUBJECT_RE.test(title)) continue;
+    if (slug) seenBrands.add(slug);
     const brand =
       m?.brand && !INTERNAL_LABEL_RE.test(m.brand) ? scrubCompetitors(m.brand) : "";
     const shortTitle = clampToBudget(title, maxBulletLen);
@@ -1027,6 +1032,26 @@ function buildTrendBulletLines(matchedItems = [], maxItems = 3, maxBulletLen = 1
     if (lines.length >= maxItems) break;
   }
   return lines;
+}
+
+function buildSynthesizedBodyBullets(bodyParagraphs = [], maxItems = 3, maxBulletLen = 160) {
+  const out = [];
+  for (const raw of bodyParagraphs) {
+    const clean = String(raw || "")
+      .replace(/^(?:what'?s on the menu|holiday treats|beverage shift|pricing and availability|dairy-free options|the deal|what'?s new):\s*/i, "")
+      .trim();
+    if (clean.length < 40 || GENERIC_BOILERPLATE_RE.test(clean)) continue;
+    // Skip generic "visit brand.com for more information" or "not yet known" filler
+    if (/\b(not yet known|can be found on their website|stay tuned for more information|no dairy-free or plant-based options have been announced)\b/i.test(clean)) {
+      continue;
+    }
+    const firstSentence = clampAtSentence(clean, maxBulletLen);
+    if (firstSentence.length >= 30) {
+      out.push(`• ${firstSentence}`);
+      if (out.length >= maxItems) break;
+    }
+  }
+  return out;
 }
 
 const VERIFIED_IG_USERNAME_SET = new Set(
@@ -1123,7 +1148,13 @@ function buildRichPlatformCaptions({
     )
     .filter((p) => p.length >= 45 && !GENERIC_BOILERPLATE_RE.test(p));
 
-  const trendBullets = trend ? buildTrendBulletLines(trend.matchedItems || [], 3, 125) : [];
+  const synthesizedBullets = trend ? buildSynthesizedBodyBullets(bodyParagraphs, 3, 160) : [];
+  const trendBullets =
+    synthesizedBullets.length > 0
+      ? synthesizedBullets
+      : trend
+      ? buildTrendBulletLines(trend.matchedItems || [], 3, 125)
+      : [];
 
   const excerptHead = excerpt.toLowerCase().slice(0, 36);
   const rankedDetails = bodyParagraphs
