@@ -323,8 +323,13 @@ export function getCatalogItemDietaryTags(item: BrandCatalogItem): DietaryFilter
  */
 export function getTextDietaryTags(text: string): DietaryFilterId[] {
   if (!text) return [];
-  // Avoid matching negated mentions like "no dairy-free or plant-based options", "not gluten-free", "isn't vegan"
+  // Strip editorial section headers ("Dairy-free options:", "Dairy-free watch:") and negated mentions
+  // ("no dairy-free or plant-based options", "not gluten-free", "isn't vegan") so disclaimers don't trigger badges
   const cleaned = text
+    .replace(
+      /(?:\*\*)?\b(?:dairy[- ]free|non[- ]dairy|plant[- ]based|vegan|gluten[- ]free)\s+(?:options?|watch|note|status|update|alternatives?)\s*:(?:\*\*)?/gi,
+      ""
+    )
     .replace(
       /\b(?:no|without|zero)\s+(?:dedicated\s+|announced\s+)?(?:dairy[- ]free|non[- ]dairy|plant[- ]based|vegan|gluten[- ]free|oat[- ]?milk|almond[- ]?milk|coconut[- ]?milk|soy[- ]?milk)(?:\s*(?:,|\/|\bor\b|\band\b)\s*(?:dairy[- ]free|non[- ]dairy|plant[- ]based|vegan|gluten[- ]free|oat[- ]?milk|almond[- ]?milk|coconut[- ]?milk|soy[- ]?milk))*\b/gi,
       ""
