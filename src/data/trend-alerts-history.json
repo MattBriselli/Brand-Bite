@@ -2,6 +2,12 @@
   "firedAlerts": [
     {
       "date": "2026-12-08",
+      "trendKey": "category-blitz-chicken-wings",
+      "label": "Chicken & Wings Blitz (4 brands)",
+      "firedAt": "2026-12-08T23:18:59.032Z"
+    },
+    {
+      "date": "2026-12-08",
       "trendKey": "category-blitz-cookies-sweets",
       "label": "Cookies & Sweets Blitz (4 brands)",
       "firedAt": "2026-12-08T06:27:29.752Z"
@@ -68,6 +74,30 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-08",
+      "slot": "evening",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "churchs-chicken",
+        "daves-hot-chicken",
+        "popeyes"
+      ],
+      "category": "Chicken & Wings",
+      "type": "Trend",
+      "trendKey": "category-blitz-chicken-wings",
+      "originalSlug": "category-blitz-chicken-wings-2026-12-08",
+      "imageUrl": "https://www.foodbeast.com/wp-content/uploads/2026/12/burger-king-peanuts-holiday-pop-up.png",
+      "label": "Special Day / Trend — Chicken & Wings Blitz (4 brands)",
+      "publishedIds": {
+        "threads": "17931018129437930",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n46ydqhg7p2a"
+      },
+      "postedAt": "2026-12-08T23:18:59.032Z"
+    },
     {
       "date": "2026-12-08",
       "slot": "morning",
@@ -522,6 +552,11 @@
       "threads": "18120248087605668",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n465ilbmil2b",
       "postedAt": "2026-12-08T15:18:38.270Z"
+    },
+    "category-blitz-chicken-wings-2026-12-08": {
+      "threads": "17931018129437930",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n46ydqhg7p2a",
+      "postedAt": "2026-12-08T23:18:59.032Z"
     }
   }
 }
