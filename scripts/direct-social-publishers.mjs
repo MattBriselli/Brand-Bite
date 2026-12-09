@@ -525,16 +525,32 @@ export async function publishToThreadsDirect({
         return { ok: false, error: lastError };
       }
 
-      // 3. Publish Threads container
+      // 3. Publish Threads container (retry once on Meta's eventual-consistency "resource does not exist" flake)
       const pubParams = new URLSearchParams({
         creation_id: createData.id,
         access_token: accessToken,
       });
-      const pubRes = await fetch(
-        `https://graph.threads.net/v1.0/${encodeURIComponent(userId)}/threads_publish`,
-        { method: "POST", body: pubParams }
-      );
-      const pubData = await pubRes.json().catch(() => ({}));
+      let pubRes;
+      let pubData = {};
+      for (let pubAttempt = 0; pubAttempt < 3; pubAttempt++) {
+        if (pubAttempt > 0) {
+          const delayMs = pubAttempt * 4000;
+          console.warn(
+            `⚠️  Threads publish transient error (${pubData.error?.message || `HTTP ${pubRes?.status}`}); waiting ${delayMs / 1000}s and retrying...`
+          );
+          await sleep(delayMs);
+        }
+        pubRes = await fetch(
+          `https://graph.threads.net/v1.0/${encodeURIComponent(userId)}/threads_publish`,
+          { method: "POST", body: pubParams }
+        );
+        pubData = await pubRes.json().catch(() => ({}));
+        if (pubRes.ok && pubData.id) break;
+        const transient = /resource does not exist|temporarily unavailable|try again/i.test(
+          pubData.error?.message || ""
+        );
+        if (!transient) break;
+      }
       if (!pubRes.ok || !pubData.id) {
         lastError = pubData.error?.message || `HTTP ${pubRes.status}`;
         if (i + 1 < imageAttempts.length) {
