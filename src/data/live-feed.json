@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-09T05:51:59.972Z",
-  "totalItems": 1659,
+  "lastSyncedAt": "2026-12-09T06:17:55.241Z",
+  "totalItems": 1660,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -74,7 +74,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Carl%27s+Jr%22+OR+%22Hardee%27s%22+OR+%22Freddy%27s%22+OR+%22Checkers+%26+Rally%27s%22+OR+%22White+Castle%22+OR+%22Del+Taco%22+OR+%22Chipotle%22+OR+%22Qdoba%22+OR+%22Portillo%27s%22+OR+%22Habit+Burger%22+OR+%22Smashburger%22+OR+%22Taco+John%27s%22)+(menu+OR+launch)+-hockey+-AHL+-NHL+-stock+-%22comp+growth%22+-%22Five+Nights%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 23
+      "count": 21
     },
     {
       "id": "chicken-wings-wire",
@@ -178,7 +178,8 @@
       "url": "https://www.fastfoodpost.com/feed/",
       "homepage": "https://www.fastfoodpost.com",
       "status": "ok",
-      "count": 10
+      "error": "HTTP 403",
+      "count": 15
     },
     {
       "id": "guiltyeats",
@@ -234,7 +235,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 16
+      "count": 15
     },
     {
       "id": "thetakeout",
@@ -1768,9 +1769,9 @@
       ]
     },
     {
-      "id": "burger-taco-wire-6e9181972aba",
-      "title": "Taco Bell makes Nacho Fries a permanent menu item after 8 years of limited-time returns - KREM",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRTZnSUxpWm9Mak9DS2VGQ2ViUnRTYTBmZGVwTlN1TTczdThaUG8yakVoaDd6QWd1Y3BCQzM5NUg3UHRlUFNsWHZ1RFA0VkhmWmNwRG9FVXBGeTRWZnhtOFVmSXZZSVpZT3lHNFQ2cXR1R0d5UU9tRkx1a1JHUUVnVlBJXzhlN3p2SmIyNTRZTzhwSmNXNHU5TzVuZEhNdHpINUtqbV9NSlB2eENjN3RXelREem5NQ3ZpNW04NTVhbG9iOVhqMmMtT09lbS1zWktw?oc=5",
+      "id": "burger-taco-wire-40751e9302bb",
+      "title": "Taco Bell makes Nacho Fries a permanent menu item after 8 years of limited-time returns - WUSA9",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcjlOT0I3VkhoenZVV01WVFZNWDFGVDRHeVZScUpyVVJHLXdqdU5CTnl1MWtrV3FrUnBYeHZIUElqVmJURFl1Y0g3VWJFZjh6ODRVZlVNd2c4djlSdWVueDFEVHo3cnJrTEFRWUNSZWYxTnctX3c3dHFDeWcwb3JhYlo5bWVWaFFrekRZekJEdFFnSnlVenB2MzN3WTMzQ2ktcjdlMjFLQldVTGZyVjZfcHJnOF9ndDA3Unp0TmdnOEd0NVNLeW9wOTdxcUtHaVhRWlE?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -1780,7 +1781,7 @@
       "brandSlug": "taco-bell",
       "type": "Limited-Time Offer",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by KREM • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by WUSA9 • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -19157,23 +19158,6 @@
       ]
     },
     {
-      "id": "chicken-wings-wire-7e1b3f6135f9",
-      "title": "KFC's Dune 12th Spice Menu Review: So Good, It Belongs At The God Emperor's Dinner Table - The Takeout",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYUTYwSDlZaXJ4aDdtcHF0Q1B5NENtNlFZMG84RTZ6eTBxb0FBb04yVnh1SFJKb3gzUVk1LTQzekpOU2l3WWFYMzFsRnJ2Sl94WG5zQ0lQUWFKZlRxNlRYUENWWUluclNaUm95bTgwNEplS01zTGc?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-11-30T21:50:14.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "Review",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by The Takeout • Filed under KFC (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "sporked-63667814bb50",
       "title": "The Best Ice Cream Flavor We Tried In 2026",
       "url": "https://sporked.com/article/the-best-ice-cream-flavor-we-tried-in-2026/",
@@ -20887,6 +20871,23 @@
       "type": "News",
       "category": "Chicken & Wings",
       "excerpt": "Reported by Delish • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-7e1b3f6135f9",
+      "title": "KFC's Dune 12th Spice Menu Review: So Good, It Belongs At The God Emperor's Dinner Table - The Takeout",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYUTYwSDlZaXJ4aDdtcHF0Q1B5NENtNlFZMG84RTZ6eTBxb0FBb04yVnh1SFJKb3gzUVk1LTQzekpOU2l3WWFYMzFsRnJ2Sl94WG5zQ0lQUWFKZlRxNlRYUENWWUluclNaUm95bTgwNEplS01zTGc?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "Review",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by The Takeout • Filed under KFC (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -23407,23 +23408,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-99038a461173",
-      "title": "Panda Express Just Quietly Released a New Limited-Time Menu Item - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE50ekdSc21KZm5WNnJuengwUHd3S0hrc1l1RWlyQklOOC1kdEdNaUU2LUNLYzJjNzg1RXRDNTZqNWFaWERybmUwODBteWJSNnZiQUUwS0JOM3pySVdoZW0xOTkxOWNaMG91S3hUSkJGaHVBZw?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-20T08:00:00.000Z",
-      "publishedFormatted": "Nov 20, 2026",
-      "brand": "Panda Express",
-      "brandSlug": "panda-express",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under Panda Express (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-c607390106a0",
       "title": "The Seasonal Trader Joe's Dessert That Some Fans Are Calling A 10/10: 'It Might Be My Favorite One' - The Takeout",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQOVRqQUUwOGkwWmVEOUJjNm0wRnJEcXFaSnhhV0MtMVhiVHBWWDEwWVVpYTgzU1c2N3gyWXgyc3NncEZaT01ORzZyY0pDT1hsc0ROVVlZdllnVTZzc2ZaWDk0dUJnejZVVzVfT0VPSmlYdGVhVGxXOXFlVHZwTXVkWQ?oc=5",
@@ -23471,6 +23455,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by MarketScale • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-99038a461173",
+      "title": "Panda Express Just Quietly Released a New Limited-Time Menu Item - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE50ekdSc21KZm5WNnJuengwUHd3S0hrc1l1RWlyQklOOC1kdEdNaUU2LUNLYzJjNzg1RXRDNTZqNWFaWERybmUwODBteWJSNnZiQUUwS0JOM3pySVdoZW0xOTkxOWNaMG91S3hUSkJGaHVBZw?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-20T08:00:00.000Z",
+      "publishedFormatted": "Nov 20, 2026",
+      "brand": "Panda Express",
+      "brandSlug": "panda-express",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under Panda Express (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -23714,23 +23715,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-ffe0b442d4b6",
-      "title": "Cracker Barrel Is Making Thanksgiving Dinner Easier Than Ever With Heat-And-Serve Meals - Southern Living",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYVJISzlBX0VqYXBqMTlpWVpGcUE0Mklqd2hrV0xKYVlvRXZzOE8weTNlQi1BSEtNajNhdnB5V0hMX1E4dnR5MkJvOFJjMVFBY3I2el9GRTFJeTJXNkZ5c2FhY0NLOF9DQkZTN2thdmhHVzg5V1BNRi1PZE1PUE52bERZaWU?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-19T08:00:00.000Z",
-      "publishedFormatted": "Nov 19, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "News",
-      "category": "Chips & Crisps",
-      "excerpt": "Reported by Southern Living • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "prnewswire-food-drops-1d272f0e7d48",
       "title": "Burger King® Unwraps a Limited-Time Peanuts Holiday Menu, Bringing Snoopy and the Gang to the Table This Season - PR Newswire",
       "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNQ0tfbXNHZ2dvLXBwM2pXTmZTa1hOajZ5dkNzclNDYzFoNTBKWnJrTzZ0VC11QzRiVVQ4MFFBLU5iZ2VEdjl3X1dGdTdiTTJvSEx5ZHNYRE84RkFRMU5DYV9MYUFNcmZYZG9GZFk0LW8zRWZhZ05mTnFsbUh2dS1WM1RXZnZvOTJKdVJpclVNbWxPUURiV0JWRElfUW5rM0kyQ2xmWXgycEJkYmkyUUFKOGR6V2phSjhPajhHczRoSHhqakdEa3ZKamFOb1Y1YUVxSU1DYUtReFM3V0V6anhWWjZBQlNBd20wcmpUdnJwVGRRZUNUeV9PZw?oc=5",
@@ -23771,6 +23755,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Sporked • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-ffe0b442d4b6",
+      "title": "Cracker Barrel Is Making Thanksgiving Dinner Easier Than Ever With Heat-And-Serve Meals - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYVJISzlBX0VqYXBqMTlpWVpGcUE0Mklqd2hrV0xKYVlvRXZzOE8weTNlQi1BSEtNajNhdnB5V0hMX1E4dnR5MkJvOFJjMVFBY3I2el9GRTFJeTJXNkZ5c2FhY0NLOF9DQkZTN2thdmhHVzg5V1BNRi1PZE1PUE52bERZaWU?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-19T08:00:00.000Z",
+      "publishedFormatted": "Nov 19, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by Southern Living • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -24364,6 +24365,23 @@
       ]
     },
     {
+      "id": "pizza-subs-wire-bef6d0d1c7af",
+      "title": "Domino’s adds a new specialty pizza to the menu - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU1hTX3RaT3VKeUgzeGJSZWdQcTNWVnRROHRpb21RVlJ2MndaZklOQmY4bWNpd0NxY0pPQm82U2dXZGVXWk9rUDEzMGc4VEE5T3EwRmRyb1VGUFlXczlsdUN2NGh1WDVnOUVxNWZsSWdEWlRwMjFsZkhYWUJEdGRnb21VbTlZNlZsUWxZODdwMWc?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "publishedFormatted": "Nov 16, 2026",
+      "brand": "Domino's",
+      "brandSlug": "dominos",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "candy-chips-grocery-wire-a997d26527cd",
       "title": "This Sam's Club Bakery Find Deserves More Attention Than It Gets - Mashed",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQVlDa253azN2NnAtVWwzZHNkTUZMMFJHWENZWTc4aThxY1VsRGxhbi1ySk1kWUdJS2p1N2V1SElVMF9NNzktS2NhODlVRHgtOEtUd2QxOGhpQXl3VHFLaHdpRGNXR3dlcnE0ZGZqLVQ1RzdWdVgwV3lnSjctSHluMDQxQmJUc3U5b1FGUTh3?oc=5",
@@ -24394,23 +24412,6 @@
       "type": "News",
       "category": "Chicken & Wings",
       "excerpt": "Reported by Food & Wine • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "pizza-subs-wire-bef6d0d1c7af",
-      "title": "Domino’s adds a new specialty pizza to the menu - Nation’s Restaurant News",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU1hTX3RaT3VKeUgzeGJSZWdQcTNWVnRROHRpb21RVlJ2MndaZklOQmY4bWNpd0NxY0pPQm82U2dXZGVXWk9rUDEzMGc4VEE5T3EwRmRyb1VGUFlXczlsdUN2NGh1WDVnOUVxNWZsSWdEWlRwMjFsZkhYWUJEdGRnb21VbTlZNlZsUWxZODdwMWc?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "publishedFormatted": "Nov 16, 2026",
-      "brand": "Domino's",
-      "brandSlug": "dominos",
-      "type": "News",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Nation’s Restaurant News • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -24632,23 +24633,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-eb61a8b2c9eb",
-      "title": "6 Cracker Barrel Appetizers, Ranked Worst To Best - Chowhound",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNmhLZFBNRTFTcFRLM1MtQ0Mwdm5fVkk1a2NxeVFQSnhDTzJNdFRDWkVrWU1LSEFFNDhqMk9JN2dDQ2ZNeHZ2RE1NU3NhV2hMeUowV3hBa0VMUlI2eGpfeU1ZUU8yQlJsWXl5eXN3QzcxVHZ1TmduaHRBbzQ3SjRKMGotMmVjRTE3?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-13T08:00:00.000Z",
-      "publishedFormatted": "Nov 13, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "Review",
-      "category": "Chips & Crisps",
-      "excerpt": "Reported by Chowhound • Filed under Cracker Barrel (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-881ce931478c",
       "title": "Trader Joe's Upcoming Frozen Dessert Is Giving Fans Sweet '90s Nostalgia — 'Bringing Me Back To Childhood' - The Takeout",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQd0I3X01fajllRnpyTXZONDhON3V2S0NreTRWU2xJTW9PR3R3Wjlma2pNWnRsMmZ4NHZOS21SbmxncnhnaVdQSHJpakhtcElmUGtOZEQzajh1OUptMHlBMnk2RV9mNTI5NS1uM1kteXdVNXdMT1B3TmhMQmlVMF9GeXAxaHM4QkM3YlVOZ25B?oc=5",
@@ -24662,6 +24646,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by The Takeout • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-eb61a8b2c9eb",
+      "title": "6 Cracker Barrel Appetizers, Ranked Worst To Best - Chowhound",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNmhLZFBNRTFTcFRLM1MtQ0Mwdm5fVkk1a2NxeVFQSnhDTzJNdFRDWkVrWU1LSEFFNDhqMk9JN2dDQ2ZNeHZ2RE1NU3NhV2hMeUowV3hBa0VMUlI2eGpfeU1ZUU8yQlJsWXl5eXN3QzcxVHZ1TmduaHRBbzQ3SjRKMGotMmVjRTE3?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-13T08:00:00.000Z",
+      "publishedFormatted": "Nov 13, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "Review",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by Chowhound • Filed under Cracker Barrel (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -24763,23 +24764,6 @@
       "tags": []
     },
     {
-      "id": "regional-burger-mexican-wire-73ad376eaa1c",
-      "title": "Carl’s Jr. Is Coming for McDonald’s With This Limited-Time Menu - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBmT3ZZUU9JWjRNTVI5RUMtcC05emluUHc5YkJpdmJONEQwa2FzNUlWMkpiTk1MZVUtamxWM1Bjd2Z3Z2FaMERROEZLN1NHczNEbWl2TW4zaGtkSDRCNHdRTDR5bFJUeDd3empSSmFtdDdEdjFZenloUU53?oc=5",
-      "sourceId": "regional-burger-mexican-wire",
-      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "publishedFormatted": "Nov 12, 2026",
-      "brand": "McDonald's",
-      "brandSlug": "mcdonalds",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-a1505b006ec7",
       "title": "Denny's wants to make the holidays easier with this ready-to-eat feast - USA Today",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQamxjei1KajUxQ1FoazFCQ1pSYXI4V0hxdDlXNTJPNHNnbGhkMnBGb3pCZ2tCWkRnZlM3em55a28zSlJ1X05qT3BWZEd1SC1BMUdxWGVGcUM2N1FYRWI3M09NeWRGNHVsM3dLZkNINVdtZ1ktamxJdFk5Y0dWQ0lhQjNlUUFQN0FHYWdRWXFMYTdkLXBIUElzaVJzRGgyWkxaOENVWjRBeWt1NzRiZUNReGlR?oc=5",
@@ -24844,6 +24828,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "regional-burger-mexican-wire-73ad376eaa1c",
+      "title": "Carl’s Jr. Is Coming for McDonald’s With This Limited-Time Menu - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBmT3ZZUU9JWjRNTVI5RUMtcC05emluUHc5YkJpdmJONEQwa2FzNUlWMkpiTk1MZVUtamxWM1Bjd2Z3Z2FaMERROEZLN1NHczNEbWl2TW4zaGtkSDRCNHdRTDR5bFJUeDd3empSSmFtdDdEdjFZenloUU53?oc=5",
+      "sourceId": "regional-burger-mexican-wire",
+      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "publishedFormatted": "Nov 12, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -28202,23 +28203,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-458f904fc17d",
-      "title": "Trader Joe’s New Fall Ice Cream Combines Two Beloved Desserts—and Shoppers Are Obsessed - Real Simple",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFRWUU90a0xhc1kxLWtPNHFBUm5OTmRSU2JIdFdSb2V3eFdpNE01M1pCVkdyUzl0aWtjTFNfeTF6dGxsbEgyc1MzWGtlVml5VGxrNEdxTFdxdFJMaGtrQ3lpQ1U1T3NMS3U3QmpfUXVDZWdKaktGN0lTSFA5aWdtX0dBLTV0QkpDNXdyUlhuaw?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-09-12T07:00:00.000Z",
-      "publishedFormatted": "Sep 12, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-1d3ffb0b5200",
       "title": "After closures, Denny's bets on a comeback - USA Today",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVGZZaUxqaEVFdnplUmdiR1gwYUVxRThTSlFJTzZ2UzVRWlFlXzVNVVQ4elczUTBNQ0dTd0Q3OXJDMVRCZjMxamtjNDl2c1Ztc1pZX3JKemU0RXN4ZzR6bnJWbDEtYm80Tm85b2lpX3YyaVdUREs0VGN6S0NEUmJjT0RIakhFUEVzUWs0UEg2NnI5alNIN0lCakI3WnoxNWU2QkE?oc=5",
@@ -28232,6 +28216,23 @@
       "type": "News",
       "category": "Breakfast & Diners",
       "excerpt": "Reported by USA Today • Filed under Denny's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-458f904fc17d",
+      "title": "Trader Joe’s New Fall Ice Cream Combines Two Beloved Desserts—and Shoppers Are Obsessed - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFRWUU90a0xhc1kxLWtPNHFBUm5OTmRSU2JIdFdSb2V3eFdpNE01M1pCVkdyUzl0aWtjTFNfeTF6dGxsbEgyc1MzWGtlVml5VGxrNEdxTFdxdFJMaGtrQ3lpQ1U1T3NMS3U3QmpfUXVDZWdKaktGN0lTSFA5aWdtX0dBLTV0QkpDNXdyUlhuaw?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-09-12T07:00:00.000Z",
+      "publishedFormatted": "Sep 12, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -28481,6 +28482,23 @@
       "type": "News",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Taste of Home • Filed under Dairy Queen (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "regional-burger-mexican-wire-2a9d8d99668d",
+      "title": "Beloved Mexican restaurant chain to debut first-ever sweet dip, queso fundido - MLive.com",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNbkUxbi15dDFfZ1lsSHVyWG5vZHdRa1VFZUo2RWV2bGk2bk0tZGE4UllfQlE3dXFMYlY4OVUzUm1nTERWcGNyMlFmVUw0MkNIVEdJbmZhME04T3gwdmxUWTJ2WHpnZFJnU19QRkRIUGZXM3ZXdFJmckJ2TzUxbDZOM2ZKVGpQNFhCazdiNC0wQ09VLVFnR3MzWjRpMUJ1aElpVllUbE81MnRnYUo5NC0tamRpV3FYdnZtR2Nvdw?oc=5",
+      "sourceId": "regional-burger-mexican-wire",
+      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-09-01T07:00:00.000Z",
+      "publishedFormatted": "Sep 1, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by MLive.com • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -30074,23 +30092,6 @@
       "tags": []
     },
     {
-      "id": "official-sitdown-grocery-press-55dfd3988204",
-      "title": "Red Lobster’s Crabfest Is Back with More Ways to Crab Than Ever Before - Red Lobster",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaURhdkU5NXl5cF9zbXVjSDk5X3l3aXhZREpwenVlc3I3d3JFN0IwQVJEN0ZYMHp1YTJwMEQ5VHFmdVlqVlNlSjdkT2RFZzJnWjdvVkFZOVh4a1NtTE9MUlVSaGZZVmJxT2MxSVFfYnhlYXVua2JDSXZ2S0o1ZzlxMDluWm1ZZUJFRVNSMFJjTkoxRngzX0xrbGF4TVRaV3lndS1OYmxkNmZnUlhDNWdPUWVuTElXcDhTTjVPa0FxLXh4WGs?oc=5",
-      "sourceId": "official-sitdown-grocery-press",
-      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
-      "sourceBadgeColor": "#6d28d9",
-      "publishedAt": "2026-06-29T07:00:00.000Z",
-      "publishedFormatted": "Jun 29, 2026",
-      "brand": "Red Lobster",
-      "brandSlug": "red-lobster",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-6548e26a2ea8",
       "title": "Sam's Club's New Sundae Is Inspired by an All-American Dessert — and Costs Under $2 - Food & Wine",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zUzBNWTlxWWh2VjBYUXFkajdYSk1xX2xUMVJNQllBOFh0eW1qZ25LamJ2dVBhZG42ZzJxdENDemlZei10Z0xWQXktMm1kUXdjdkRtalhNbVhMMnBRRzVHUU9INzQxU3RiTE9CTnY5QThNWVdwbFE?oc=5",
@@ -30104,6 +30105,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-sitdown-grocery-press-55dfd3988204",
+      "title": "Red Lobster’s Crabfest Is Back with More Ways to Crab Than Ever Before - Red Lobster",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaURhdkU5NXl5cF9zbXVjSDk5X3l3aXhZREpwenVlc3I3d3JFN0IwQVJEN0ZYMHp1YTJwMEQ5VHFmdVlqVlNlSjdkT2RFZzJnWjdvVkFZOVh4a1NtTE9MUlVSaGZZVmJxT2MxSVFfYnhlYXVua2JDSXZ2S0o1ZzlxMDluWm1ZZUJFRVNSMFJjTkoxRngzX0xrbGF4TVRaV3lndS1OYmxkNmZnUlhDNWdPUWVuTElXcDhTTjVPa0FxLXh4WGs?oc=5",
+      "sourceId": "official-sitdown-grocery-press",
+      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "sourceBadgeColor": "#6d28d9",
+      "publishedAt": "2026-06-29T07:00:00.000Z",
+      "publishedFormatted": "Jun 29, 2026",
+      "brand": "Red Lobster",
+      "brandSlug": "red-lobster",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
