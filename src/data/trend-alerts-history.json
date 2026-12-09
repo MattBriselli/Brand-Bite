@@ -75,6 +75,27 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-09",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "sporked-b8a45ef378ae",
+      "brandSlug": "burger-king",
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "mcdonalds"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "burger-king-peanuts-pack-2026-sold-out-mcdonalds-holiday-socks-2026-12-09",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2026/11/NEWS-MCDONALDS-HOME-ALONE-MEAL-MENU-2026_HEADER.jpg",
+      "label": "Burger King — Burger King’s Holiday Box Is Sold Out: Will McDonald’s Have The Same Problem?",
+      "publishedIds": {
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n47ujwstfn2a"
+      },
+      "postedAt": "2026-12-09T07:43:47.367Z"
+    },
+    {
       "date": "2026-12-08",
       "slot": "evening",
       "kind": "trend",
@@ -557,6 +578,10 @@
       "threads": "17931018129437930",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n46ydqhg7p2a",
       "postedAt": "2026-12-08T23:18:59.032Z"
+    },
+    "burger-king-peanuts-pack-2026-sold-out-mcdonalds-holiday-socks-2026-12-09": {
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n47ujwstfn2a",
+      "postedAt": "2026-12-09T07:43:47.367Z"
     }
   }
 }
