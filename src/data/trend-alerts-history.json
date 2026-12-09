@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-09",
+      "trendKey": "category-blitz-frozen-grocery",
+      "label": "Frozen & Grocery Blitz (3 brands)",
+      "firedAt": "2026-12-09T19:15:58.998Z"
+    },
+    {
       "date": "2026-12-08",
       "trendKey": "category-blitz-chicken-wings",
       "label": "Chicken & Wings Blitz (4 brands)",
@@ -74,6 +80,29 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-09",
+      "slot": "afternoon",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "subway",
+        "costco",
+        "aldi"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "category-blitz-frozen-grocery",
+      "originalSlug": "category-blitz-frozen-grocery-2026-12-09",
+      "imageUrl": "https://www.chowhound.com/img/gallery/16-costco-finds-that-make-incredible-holiday-gifts-in-2026/l-intro-1796832149.jpg",
+      "label": "Special Day / Trend — Frozen & Grocery Blitz (3 brands)",
+      "publishedIds": {
+        "threads": "18130590439677136",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4b37snv362s"
+      },
+      "postedAt": "2026-12-09T19:15:58.998Z"
+    },
     {
       "date": "2026-12-09",
       "slot": "evening",
@@ -582,6 +611,11 @@
     "burger-king-peanuts-pack-2026-sold-out-mcdonalds-holiday-socks-2026-12-09": {
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n47ujwstfn2a",
       "postedAt": "2026-12-09T07:43:47.367Z"
+    },
+    "category-blitz-frozen-grocery-2026-12-09": {
+      "threads": "18130590439677136",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4b37snv362s",
+      "postedAt": "2026-12-09T19:15:58.998Z"
     }
   }
 }
