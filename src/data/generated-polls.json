@@ -1,5 +1,44 @@
 [
   {
+    "id": "weekly-2026-12-10-drops",
+    "kind": "weekly",
+    "badge": "Weekly Poll • Dec 10–17",
+    "question": "Which holiday drop this week are you grabbing first?",
+    "subtitle": "Cast your vote in this week’s BrandBite Weekly Poll — tallies update live right here.",
+    "options": [
+      {
+        "id": "burger-king-burger-kings-holiday",
+        "label": "Burger King’s Holiday Box Is Sold Out: Will McDonald’s Have…",
+        "emoji": "🍔",
+        "brandSlug": "burger-king"
+      },
+      {
+        "id": "taco-bell-taco-bell-unveils-ne",
+        "label": "Taco Bell Unveils New Supreme Nacho Fries as Nacho Fries Join…",
+        "emoji": "🌮",
+        "brandSlug": "taco-bell"
+      },
+      {
+        "id": "mcdonalds-the-wild-frenzy-over",
+        "label": "McDonald's: The wild frenzy over McDonald’s Home Alone Happy…",
+        "emoji": "🍔",
+        "brandSlug": "mcdonalds"
+      },
+      {
+        "id": "trader-joes-one-of-the-best-stor",
+        "label": "Trader Joe's: One Of The Best Store-Bought Holiday Cookies Is…",
+        "emoji": "🛒",
+        "brandSlug": "trader-joes"
+      }
+    ],
+    "publishedAt": "2026-12-10T00:17:56.344Z",
+    "publishedFormatted": "Dec 10, 2026",
+    "closesAt": "2026-12-17T23:59:59.000Z",
+    "featured": true,
+    "relatedHref": "/live",
+    "relatedLabel": "See Live Feed"
+  },
+  {
     "id": "matchup-2026-12-04-best-cozy-winter-menu-ritual",
     "kind": "matchup",
     "badge": "Winter Matchup",
