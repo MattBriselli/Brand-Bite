@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-10",
+      "trendKey": "sales-wave",
+      "label": "Heavy Fast-Food Deal Wave (11 chains)",
+      "firedAt": "2026-12-10T19:17:40.269Z"
+    },
+    {
       "date": "2026-12-09",
       "trendKey": "category-blitz-frozen-grocery",
       "label": "Frozen & Grocery Blitz (3 brands)",
@@ -80,6 +86,37 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-10",
+      "slot": "afternoon",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "mrs-fields",
+        "la-colombe",
+        "baskin-robbins",
+        "lindt-chocolate",
+        "coca-cola",
+        "wendys",
+        "trader-joes",
+        "taco-bell",
+        "costco",
+        "burger-king",
+        "carls-jr"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "sales-wave",
+      "originalSlug": "sales-wave-2026-12-10",
+      "imageUrl": "https://baskinrobbins.myguestaccount.com/staticfiles/eb/bos1px-MID929-user/BOGOBevs_Email_LC.png",
+      "label": "Special Day / Trend — Heavy Fast-Food Deal Wave (11 chains)",
+      "publishedIds": {
+        "threads": "18216625825366593",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4dlsasyog2s"
+      },
+      "postedAt": "2026-12-10T19:17:40.269Z"
+    },
     {
       "date": "2026-12-10",
       "slot": "evening",
@@ -667,6 +704,11 @@
       "threads": "18445350430194058",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4cr4tsebb2s",
       "postedAt": "2026-12-10T11:20:46.078Z"
+    },
+    "sales-wave-2026-12-10": {
+      "threads": "18216625825366593",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4dlsasyog2s",
+      "postedAt": "2026-12-10T19:17:40.269Z"
     }
   }
 }
