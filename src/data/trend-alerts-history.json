@@ -82,6 +82,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-10",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "dailymeal-5e6f379955e9",
+      "brandSlug": "burger-king",
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "mcdonalds"
+      ],
+      "category": "Chicken & Wings",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "burger-king-original-chicken-sandwich-vs-mcdonalds-mcchicken-202-2026-12-10",
+      "imageUrl": "https://www.thedailymeal.com/img/gallery/the-difference-between-burger-king-and-mcdonalds-chicken-sandwiches/l-intro-1796405203.jpg",
+      "label": "Burger King — The Difference Between Burger King And McDonald's Chicken Sandwiches",
+      "publishedIds": {
+        "threads": "18445350430194058",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4cr4tsebb2s"
+      },
+      "postedAt": "2026-12-10T11:20:46.078Z"
+    },
+    {
+      "date": "2026-12-10",
       "slot": "morning",
       "kind": "item",
       "itemId": "sporked-b41bfc880678",
@@ -640,6 +662,11 @@
       "threads": "17998894410065580",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4c6eoyopx2u",
       "postedAt": "2026-12-10T05:45:07.349Z"
+    },
+    "burger-king-original-chicken-sandwich-vs-mcdonalds-mcchicken-202-2026-12-10": {
+      "threads": "18445350430194058",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4cr4tsebb2s",
+      "postedAt": "2026-12-10T11:20:46.078Z"
     }
   }
 }
