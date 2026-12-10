@@ -81,6 +81,25 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-10",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "sporked-b41bfc880678",
+      "brandSlug": "chipotle",
+      "crossoverBrandSlugs": [],
+      "category": "Tacos & Burritos",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "chipotle-cava-comeback-menu-2026-sweet-potatoes-more-2026-12-10",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2026/07/cava-chips.jpg",
+      "label": "Chipotle — These Limited-Edition Cava Favorites Are Making A Comeback",
+      "publishedIds": {
+        "threads": "17998894410065580",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4c6eoyopx2u"
+      },
+      "postedAt": "2026-12-10T05:45:07.349Z"
+    },
+    {
       "date": "2026-12-09",
       "slot": "afternoon",
       "kind": "trend",
@@ -616,6 +635,11 @@
       "threads": "18130590439677136",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4b37snv362s",
       "postedAt": "2026-12-09T19:15:58.998Z"
+    },
+    "chipotle-cava-comeback-menu-2026-sweet-potatoes-more-2026-12-10": {
+      "threads": "17998894410065580",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4c6eoyopx2u",
+      "postedAt": "2026-12-10T05:45:07.349Z"
     }
   }
 }
