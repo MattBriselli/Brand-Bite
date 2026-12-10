@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-10T09:17:55.850Z",
-  "totalItems": 1769,
+  "lastSyncedAt": "2026-12-10T09:44:12.414Z",
+  "totalItems": 1771,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 6
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 15
     },
     {
       "id": "coffee-sweets-wire",
@@ -498,6 +498,45 @@
       "excerpt": "Reported by Sun Herald • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "tastingtable-6564df293d7d",
+      "title": "Not Stuffed Crust Or Pan: This Is Domino's Best Pizza Style, Hands Down",
+      "url": "https://www.tastingtable.com/2334721/best-dominos-pizza-style-hand-tossed/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-10T04:40:00.000Z",
+      "publishedFormatted": "Dec 10, 2026",
+      "brand": "Domino's",
+      "brandSlug": "dominos",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Before you pay extra for stuffed crust or spring for a pan pizza, see which Domino's crust struck the best balance between chew, crispiness, and buttery flavor.",
+      "image": "https://www.tastingtable.com/img/gallery/not-stuffed-crust-or-pan-this-is-dominos-best-pizza-style-hands-down/l-intro-1796243502.jpg",
+      "tags": [
+        "Fast Food",
+        "Pizzerias"
+      ]
+    },
+    {
+      "id": "tastingtable-40e4716d22b3",
+      "title": "With Vidalia Onions, Ritz Crackers, And Cheese, You Have The Start Of An Overlooked Southern Pie That Might Be Worthy Of A Comeback",
+      "url": "https://www.tastingtable.com/2334506/southern-pie-onions-ritz-crackers-cheese/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-10T04:00:00.000Z",
+      "publishedFormatted": "Dec 10, 2026",
+      "brand": "Ritz",
+      "brandSlug": "ritz",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "With just a handful of ingredients - Vidalia onions being the center attraction - you can whip up a delicious, buttery, and sweet Southern favorite dish.",
+      "image": "https://www.tastingtable.com/img/gallery/with-vidalia-onions-ritz-crackers-and-cheese-you-have-the-start-of-an-overlooked-southern-pie-that-might-be-worthy-of-a-comeback/l-intro-1796246749.jpg",
+      "tags": [
+        "Cook"
+      ]
     },
     {
       "id": "tastingtable-a841b3b02d05",
@@ -26389,23 +26428,6 @@
       ]
     },
     {
-      "id": "candy-chips-grocery-wire-a997d26527cd",
-      "title": "This Sam's Club Bakery Find Deserves More Attention Than It Gets - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQVlDa253azN2NnAtVWwzZHNkTUZMMFJHWENZWTc4aThxY1VsRGxhbi1ySk1kWUdJS2p1N2V1SElVMF9NNzktS2NhODlVRHgtOEtUd2QxOGhpQXl3VHFLaHdpRGNXR3dlcnE0ZGZqLVQ1RzdWdVgwV3lnSjctSHluMDQxQmJUc3U5b1FGUTh3?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "publishedFormatted": "Nov 16, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Mashed • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "pizza-subs-wire-bef6d0d1c7af",
       "title": "Domino’s adds a new specialty pizza to the menu - Nation’s Restaurant News",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU1hTX3RaT3VKeUgzeGJSZWdQcTNWVnRROHRpb21RVlJ2MndaZklOQmY4bWNpd0NxY0pPQm82U2dXZGVXWk9rUDEzMGc4VEE5T3EwRmRyb1VGUFlXczlsdUN2NGh1WDVnOUVxNWZsSWdEWlRwMjFsZkhYWUJEdGRnb21VbTlZNlZsUWxZODdwMWc?oc=5",
@@ -26419,6 +26441,23 @@
       "type": "News",
       "category": "Pizza & Italian",
       "excerpt": "Reported by Nation’s Restaurant News • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-a997d26527cd",
+      "title": "This Sam's Club Bakery Find Deserves More Attention Than It Gets - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQVlDa253azN2NnAtVWwzZHNkTUZMMFJHWENZWTc4aThxY1VsRGxhbi1ySk1kWUdJS2p1N2V1SElVMF9NNzktS2NhODlVRHgtOEtUd2QxOGhpQXl3VHFLaHdpRGNXR3dlcnE0ZGZqLVQ1RzdWdVgwV3lnSjctSHluMDQxQmJUc3U5b1FGUTh3?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "publishedFormatted": "Nov 16, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Mashed • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
