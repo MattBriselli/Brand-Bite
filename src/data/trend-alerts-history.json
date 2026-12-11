@@ -87,6 +87,27 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-11",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "thetakeout-7660cc4b53ad",
+      "brandSlug": "little-debbie",
+      "crossoverBrandSlugs": [
+        "little-debbie"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "little-debbie-cookie-dough-bites-2026-new-collab-flavors-2026-12-11",
+      "imageUrl": "https://www.thetakeout.com/img/gallery/little-debbies-new-collab-brings-nostalgic-flavors-to-a-sweet-treat-you-know-and-love-this-is-good/l-intro-1796932413.jpg",
+      "label": "Little Debbie — Little Debbie's New Collab Brings Nostalgic Flavors To A Sweet Treat You Know And Love: 'This Is GOOD'",
+      "publishedIds": {
+        "threads": "18402190981200262",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4ev7jeml322"
+      },
+      "postedAt": "2026-12-11T07:39:11.493Z"
+    },
+    {
       "date": "2026-12-10",
       "slot": "afternoon",
       "kind": "trend",
@@ -709,6 +730,11 @@
       "threads": "18216625825366593",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4dlsasyog2s",
       "postedAt": "2026-12-10T19:17:40.269Z"
+    },
+    "little-debbie-cookie-dough-bites-2026-new-collab-flavors-2026-12-11": {
+      "threads": "18402190981200262",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4ev7jeml322",
+      "postedAt": "2026-12-11T07:39:11.493Z"
     }
   }
 }
