@@ -88,6 +88,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-11",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "sporked-8e3f2c9efa1c",
+      "brandSlug": "taco-bell",
+      "crossoverBrandSlugs": [],
+      "category": "Tacos & Burritos",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "taco-bell-shredded-beef-nacho-fries-2026-supreme-showdown-review-2026-12-11",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2026/12/NPR-TACO-BELL-NACHO-FRIES-SUPREME-SHREDDED-BEEF-2026_INSET-S.jpg",
+      "label": "Taco Bell — Which Taco Bell Beef-Loaded Nacho Fries Are Best? We Found Out",
+      "publishedIds": {
+        "threads": "18017802731761272",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4g4bqfg7z22"
+      },
+      "postedAt": "2026-12-11T19:18:12.343Z"
+    },
+    {
+      "date": "2026-12-11",
       "slot": "evening",
       "kind": "item",
       "itemId": "chowhound-c500e32ff43e",
@@ -759,6 +778,11 @@
       "threads": "17938722297142681",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4fe27f3uk2s",
       "postedAt": "2026-12-11T12:04:30.435Z"
+    },
+    "taco-bell-shredded-beef-nacho-fries-2026-supreme-showdown-review-2026-12-11": {
+      "threads": "18017802731761272",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4g4bqfg7z22",
+      "postedAt": "2026-12-11T19:18:12.343Z"
     }
   }
 }
