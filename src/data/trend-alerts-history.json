@@ -88,6 +88,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-11",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "chowhound-c500e32ff43e",
+      "brandSlug": "aldi",
+      "crossoverBrandSlugs": [],
+      "category": "Frozen & Grocery",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "aldi-holiday-appetizers-2026-12-options-to-try-now-2026-12-11",
+      "imageUrl": "https://www.chowhound.com/img/gallery/12-cant-skip-aldi-appetizers-for-holiday-hosting/l-intro-1796853773.jpg",
+      "label": "Aldi — 12 Can't-Skip Aldi Appetizers For Holiday Hosting",
+      "publishedIds": {
+        "threads": "17938722297142681",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4fe27f3uk2s"
+      },
+      "postedAt": "2026-12-11T12:04:30.435Z"
+    },
+    {
+      "date": "2026-12-11",
       "slot": "morning",
       "kind": "item",
       "itemId": "thetakeout-7660cc4b53ad",
@@ -735,6 +754,11 @@
       "threads": "18402190981200262",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4ev7jeml322",
       "postedAt": "2026-12-11T07:39:11.493Z"
+    },
+    "aldi-holiday-appetizers-2026-12-options-to-try-now-2026-12-11": {
+      "threads": "17938722297142681",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4fe27f3uk2s",
+      "postedAt": "2026-12-11T12:04:30.435Z"
     }
   }
 }
