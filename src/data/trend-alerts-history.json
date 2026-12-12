@@ -87,6 +87,25 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-12",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "foodbeast-dd83fb41db7b",
+      "brandSlug": "costco",
+      "crossoverBrandSlugs": [],
+      "category": "Cookies & Sweets",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "costco-toblerone-chocolate-cake-2026-14-dessert-steals-holiday-s-2026-12-12",
+      "imageUrl": "https://www.foodbeast.com/wp-content/uploads/2026/12/IMG_6669-1.jpg",
+      "label": "Costco — Costco’s Newest $14 Dessert Might Steal The Show At Your Holiday Dinner",
+      "publishedIds": {
+        "threads": "18080971208758415",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4hfzes4gz23"
+      },
+      "postedAt": "2026-12-12T07:45:19.371Z"
+    },
+    {
       "date": "2026-12-11",
       "slot": "afternoon",
       "kind": "item",
@@ -783,6 +802,11 @@
       "threads": "18017802731761272",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4g4bqfg7z22",
       "postedAt": "2026-12-11T19:18:12.343Z"
+    },
+    "costco-toblerone-chocolate-cake-2026-14-dessert-steals-holiday-s-2026-12-12": {
+      "threads": "18080971208758415",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4hfzes4gz23",
+      "postedAt": "2026-12-12T07:45:19.371Z"
     }
   }
 }
