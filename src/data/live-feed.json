@@ -1,7 +1,7 @@
 {
-  "lastSyncedAt": "2026-12-12T12:17:59.567Z",
-  "totalItems": 1985,
-  "archivedItems": 0,
+  "lastSyncedAt": "2026-12-12T14:52:38.190Z",
+  "totalItems": 1990,
+  "archivedItems": 1,
   "liveRunwayDays": 365,
   "sources": [
     {
@@ -18,7 +18,8 @@
       "url": "https://www.theimpulsivebuy.com/wordpress/feed/",
       "homepage": "https://www.theimpulsivebuy.com",
       "status": "ok",
-      "count": 22
+      "error": "HTTP 429",
+      "count": 52
     },
     {
       "id": "sporked",
@@ -42,7 +43,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 8
+      "count": 9
     },
     {
       "id": "nosh",
@@ -58,7 +59,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 3
+      "count": 4
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +91,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 17
+      "count": 16
     },
     {
       "id": "coffee-sweets-wire",
@@ -114,7 +115,7 @@
       "url": "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 21
+      "count": 22
     },
     {
       "id": "trader-joes-new-drops",
@@ -170,7 +171,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish+crackers%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 13
+      "count": 14
     },
     {
       "id": "fastfoodpost",
@@ -194,7 +195,7 @@
       "url": "https://www.eatthis.com/feed/",
       "homepage": "https://www.eatthis.com",
       "status": "ok",
-      "count": 0
+      "count": 1
     },
     {
       "id": "delish",
@@ -202,7 +203,7 @@
       "url": "https://www.delish.com/rss/all.xml/",
       "homepage": "https://www.delish.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "foodbeast",
@@ -234,7 +235,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 15
+      "count": 16
     },
     {
       "id": "thetakeout",
@@ -266,7 +267,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 3
+      "count": 2
     },
     {
       "id": "inspire-brands-press",
@@ -298,7 +299,7 @@
       "url": "https://www.jetspizza.com/feed/",
       "homepage": "https://www.jetspizza.com/press/",
       "status": "ok",
-      "count": 9
+      "count": 8
     },
     {
       "id": "papa-johns-press",
@@ -351,26 +352,137 @@
   ],
   "items": [
     {
-      "id": "chicken-wings-wire-3c8744d85113",
-      "title": "Give Your Popeyes Mac And Cheese A Spicy Flavor Boost With This Tip - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBaZXBOTWZJUmVCQTR0dk1vTmZmMGpZX2xSUGhhTXI1MlV3VmgtX0x3VGRGUGczWWJVUDFiSVdVSzFSUndqd1dtX1YtYXQyT2VqVEZMbHlCTnQ0VEg0SVV2U1o0LURKNFU2UkJkOUVFcXMzaWlJREg1TVp0RTQxZw?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
+      "id": "sporked-c276545f796d",
+      "title": "Pepsi May Take Mountain Dew Out Of Baja Blast In 2027",
+      "url": "https://sporked.com/article/mountain-dew-baja-blast-pepsi-survey/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-12T14:07:00.000Z",
+      "publishedFormatted": "Dec 12, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "I didn’t have this on my bingo card, folks: Mountain Dew may be losing custody of Baja Blast. Per a survey allegedly sent to consumers recently, Pepsi may try to split Baja Blast and its sub-spinoffs into their own soda brand, separate from the mountaintop where they were born. Where did this news come from?",
+      "image": "https://sporked.com/wp-content/uploads/2026/12/NEWS-MOUNTAIN-DEW-BAJA-BLAST-REMOVED-SURVEY-2026_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Beverages",
+        "Soda",
+        "Fast Food",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Taco Bell",
+        "Mountain Dew",
+        "Pepsi"
+      ],
+      "crossoverBrandSlugs": [
+        "taco-bell",
+        "mountain-dew",
+        "pepsi"
+      ]
+    },
+    {
+      "id": "delish-9cc7b5d20cae",
+      "title": "Sour Patch Kids Is Launching Its First-Ever Crunchy Candy—Here’s When You Can Try It",
+      "url": "https://www.delish.com/food-news/a74662428/sour-patch-kids-crunchers-new-candy-2027/",
+      "sourceId": "delish",
+      "sourceName": "Delish",
+      "sourceBadgeColor": "#d97706",
+      "publishedAt": "2026-12-12T14:00:00.000Z",
+      "publishedFormatted": "Dec 12, 2026",
+      "brand": "Sour Patch Kids",
+      "brandSlug": "sour-patch-kids",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "The plot (and the candy coating) thickens.",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/23da06c3-d27d-4eda-bec6-30d6ff42be19.jpg",
+      "tags": []
+    },
+    {
+      "id": "tastingtable-215e40f2fd27",
+      "title": "'Best Grilled Cheese Bread There Is' — The Aldi Bakery Gem That Delivers A Crispy, Cafe-Worthy Comfort Food",
+      "url": "https://www.tastingtable.com/2333695/aldi-bistro-bread-best-grilled-cheese/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-12T13:10:00.000Z",
+      "publishedFormatted": "Dec 12, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Aldi has an impressive selection of bread at even more impressive prices, but for a truly impressive grilled cheese sandwich, choose this variety.",
+      "image": "https://www.tastingtable.com/img/gallery/best-grilled-cheese-bread-there-is-the-aldi-bakery-gem-that-delivers-a-crispy-cafe-worthy-comfort-food/l-intro-1796478312.jpg",
+      "tags": [
+        "Cooking Tips"
+      ]
+    },
+    {
+      "id": "eatthis-074f961e8562",
+      "title": "Who Has the Better Filet Mignon Dinner, LongHorn or Outback?",
+      "url": "https://www.eatthis.com/better-filet-mignon-dinner-longhorn-outback/",
+      "sourceId": "eatthis",
+      "sourceName": "Eat This, Not That!",
+      "sourceBadgeColor": "#059669",
+      "publishedAt": "2026-12-12T12:30:11.000Z",
+      "publishedFormatted": "Dec 12, 2026",
+      "brand": "Outback Steakhouse",
+      "brandSlug": "outback-steakhouse",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Filet mignon is a tender, savory, lean cut of steak diners love, and any decent steakhouse will have a good filet on the menu. Both LongHorn Steakhouse and Outback Steakhouse have delicious filets on the menu, but which ones are better overall?",
+      "image": "https://www.eatthis.com/wp-content/uploads/sites/4/2026/08/FlosFilet.jpg-copy.jpg?quality=82&strip=all&w=640",
+      "tags": [
+        "Restaurants"
+      ]
+    },
+    {
+      "id": "mashed-e94010ae2486",
+      "title": "Give Your Popeyes Mac And Cheese A Spicy Flavor Boost With This Tip",
+      "url": "https://www.mashed.com/2339540/popeyes-mac-and-cheese-spicy-ordering-tip/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
       "publishedAt": "2026-12-12T12:03:00.000Z",
       "publishedFormatted": "Dec 12, 2026",
       "brand": "Popeyes",
       "brandSlug": "popeyes",
       "type": "News",
       "category": "Chicken & Wings",
-      "excerpt": "Reported by Mashed • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
+      "excerpt": "Social media is giving this DIY hack a 10/10, and we have to say, it sounds delicious. We'll tell you just what you need to order to up your Popeyes game.",
+      "image": "https://www.mashed.com/img/gallery/give-your-popeyes-mac-and-cheese-a-spicy-flavor-boost-with-this-tip/l-intro-1796752375.jpg",
+      "tags": [
+        "Popeyes"
+      ]
     },
     {
-      "id": "burger-taco-wire-98df31b95e99",
-      "title": "Taco Bell Is Finally Giving A Fan-Favorite Item A Permanent Spot On The Menu: ‘JUST MADE MY YEAR’ - Delish",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWHU1cTE1NTdwUkVLWC04bG9DZVRnT2JxZGYwUV9qUFpCcGh0TzB4QzNMTV8zbXZkMlZ4RkNqVHNjZ0VieXVaLURYX05WcnJJTmtuN0RXV3ljRGxYdzBvMFNvamFkMmVlNHA3anJ1N2JuNDYwVGppN2lMUVBOREpTVms1SzNsamtQaTdJR2c1LXhZVWVJajVMSWJQTQ?oc=5",
+      "id": "tastingtable-04bb8e31a5ee",
+      "title": "Make Wendy's-Style Burgers At Home With This Grocery Chain's Frozen Patties",
+      "url": "https://www.tastingtable.com/2337050/wendys-square-patties-dupe-walmart/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-12T12:00:00.000Z",
+      "publishedFormatted": "Dec 12, 2026",
+      "brand": "Wendy's",
+      "brandSlug": "wendys",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "While Wendy's has since moved away from its iconic square burgers, consumers say you can pick up patties from this grocery chain that compare quite favorably.",
+      "image": "https://www.tastingtable.com/img/gallery/make-wendys-style-burgers-at-home-with-this-grocery-chains-frozen-patties/l-intro-1796320048.jpg",
+      "tags": [
+        "Fast Food",
+        "Cooking Tips"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-9d90f676eb07",
+      "title": "Taco Bell Is Finally Giving A Fan-Favorite Item A Permanent Spot On The Menu: ‘JUST MADE MY YEAR’ - Yahoo Lifestyle Canada",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5UTjdLQUJYN2ZGRmpueWUtbG5JbGh6Y09UdXNMNGU4WUVKdDdvWkFUbC1wSkREVV9NVHJnUWFiaWFDQzRFa25NV3VVNmJQUEdDSEt6ZXR6eWlnRGI5OTFZTjhncEo5TnZodnExMW9DNWhKUGtEaE9CanNn?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -380,24 +492,7 @@
       "brandSlug": "taco-bell",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by Delish • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "burger-taco-wire-52002c160d39",
-      "title": "Make Wendy's-Style Burgers At Home With This Grocery Chain's Frozen Patties - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAwWFdrSS11R3k0YVVXWlJSVUhManR0N19wUElOSjZRc0EwUVNlYW5rS19FRDFKaVZuVlBZOWtDMkxaN21PamhGNUFjeFF4emwybFhvZXQ0QnVsTkRQSlRPbFBFdzJ3d0FWVzVxS3lacGxOOFEzQWIweXJ4cHk?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-12T12:00:00.000Z",
-      "publishedFormatted": "Dec 12, 2026",
-      "brand": "Wendy's",
-      "brandSlug": "wendys",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Tasting Table • Filed under Wendy's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo Lifestyle Canada • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -506,6 +601,23 @@
         "Exclusives",
         "Casual Dining"
       ]
+    },
+    {
+      "id": "chicken-wings-wire-eaa1198cd67e",
+      "title": "KFC Makes Sauce-Dripping Korean Streetwear Pants - WeRSM",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBQQllDR3pmME9oeWI4RmMtWndYSk1LTk1LWkpqQktRRDZTSWxpUzRyN3MwNzRjVFJjT0lHdjZSUlBtNzc1QjZ3WFhfNmxac0JtT0lSYWUteGw5Z3Q5YS14QmpMeUlKUl81?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-12T02:45:03.000Z",
+      "publishedFormatted": "Dec 12, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by WeRSM • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "burger-taco-wire-46a3d3465a9d",
@@ -860,6 +972,23 @@
       ]
     },
     {
+      "id": "burger-taco-wire-d5a0cde8bf73",
+      "title": "We tried the Taco Bell butter chicken menu items. Here's what we think - USA Today",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQWXB0WkhpcWgxYXBRTnpFRkRMQk1hR1dKd1FZcE9jSm5lNEpFNUdjc01qM01nRzJnYllhcmwwUkJ2Q1ZJUlhOcW5pUEtQcVV3b1RrNHVub0d3Tnp0QjFEbFNEU29OZ0hiaWpvdEtfclYyTzVRbDhrNUc4WXBJc015bV9xMTBUUjFZX2t2YkFvU21ubjluMk9ja21uWDhhUWQ3ZUpCWFlrNXBOU1BHR18zeE1JTkNQSHRaZF9GREtlTUF3NXg1cFZ2dmRUcw?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-11T19:30:00.000Z",
+      "publishedFormatted": "Dec 11, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Review",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by USA Today • Filed under Taco Bell (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "tastingtable-13d8ba6077d2",
       "title": "Transform Vanilla Pudding And Little Debbie Christmas Tree Cakes Into A Classic Treat",
       "url": "https://www.tastingtable.com/2336972/vanilla-pudding-little-debbie-christmas-tree-cakes-dirt-cups/",
@@ -877,23 +1006,6 @@
       "tags": [
         "Cooking Tips"
       ]
-    },
-    {
-      "id": "burger-taco-wire-d5a0cde8bf73",
-      "title": "We tried the Taco Bell butter chicken menu items. Here's what we think - USA Today",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQWXB0WkhpcWgxYXBRTnpFRkRMQk1hR1dKd1FZcE9jSm5lNEpFNUdjc01qM01nRzJnYllhcmwwUkJ2Q1ZJUlhOcW5pUEtQcVV3b1RrNHVub0d3Tnp0QjFEbFNEU29OZ0hiaWpvdEtfclYyTzVRbDhrNUc4WXBJc015bV9xMTBUUjFZX2t2YkFvU21ubjluMk9ja21uWDhhUWQ3ZUpCWFlrNXBOU1BHR18zeE1JTkNQSHRaZF9GREtlTUF3NXg1cFZ2dmRUcw?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-11T19:30:00.000Z",
-      "publishedFormatted": "Dec 11, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "Review",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by USA Today • Filed under Taco Bell (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "burger-taco-wire-fe4faee42e8b",
@@ -4245,6 +4357,23 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-ad730e6820cb",
+      "title": "7 Sam’s Club Store-Brand Picks Southerners Say Rival Big-Name Favorites - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51WTN4ZmZqOHduQ1dyRGE4UlU1OWNiZ2luSVY4RnhYYVNENnlaanN3VG9PcUFYZFlrbm5ubzJ2TzB1UlRzSmdPdEI2WVRfRXhLY2hIbzhGSWppMkhUXzdQeTMxSUphQQ?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-10T08:00:00.000Z",
+      "publishedFormatted": "Dec 10, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Southern Living • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "burger-taco-wire-ef5d100ee19d",
       "title": "McDonald’s Korea wins presidential award for sourcing local produce - Korea JoongAng Daily",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPV2EwMHdVX2thSmRqNW9FN1I5NTZkNTRUaVJPZDlQeVpFWGI1Ty1YNmI1ZlJ0OGYyM3JSYXFzWENaNnMyRDQwckpvdTMyYkpNaWRhVjVOMTdhQURjaXZ4VW44YVV3Q2tqV3g2YUl3ejhQNUpwUEJoNm41dlJYQVZfWl9GZm0yd20ydWJUdW5qQ3RiZHM3b19fMV90SGRiNkdrTzdkMG1vLXlUSWtwdmttMC1vc3pEcDRXa25V?oc=5",
@@ -6328,9 +6457,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-cf3ebe567ac1",
-      "title": "Warren Buffett Said Not Buying or Selling a Share of Coca-Cola or American Express Extended Berkshire's 'Rip Van Winkle Slumber.' Those Two Stocks Now Pay Greg Abel's Berkshire More Than $1.4 Billion a Year in Dividends - 24/7 Wall St.",
-      "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxOYTZNVGVXVTMwcy11dDgtM1FiWEpDeS1SRWNpN1Y0ZldvWm9lRU5SWTQ2ZTQ1YXRtNXhkSjNxMW92YV9kQzJQbTEzYUdoNW9uQmtBOXR1OEJRa04yX0xWeVFQblpweVZQZ1JUbE95VTdWSGRobU1FNXhJTXFKdjVyckxRcjdyRTRTWkM1REc1U3VYemtORnhSYXZYQVVvQ3gwMEhYWlBfaWNSS1lLUHVFcUhZRHBPckd5cElDZnpFLVRYMXRLZllYLXViX0VTZlhsdDM1OVZfenFFRGl3N1NaeUVUMm4tSXZmMDZNdThudjBGY1JiQkxCc1BvMFFRSWlFS1FMSEEzMHduQjJ2SDdGNDZETUMyLUw2MnJpS1hxZmNCV3c2RzZjWlFpbmlmTzVpWUVIN2pvZ2tDNmlNT0VmT1Q1b1hZcHg0dElia1R4ZXVRanI2?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-0ee8431eaccf",
+      "title": "Warren Buffett Said Not Buying or Selling a Share of Coca-Cola or American Express Extended Berkshire’s ‘Rip Van Winkle Slumber.’ Those Two Stocks Now Pay Greg Abel’s Berkshire More Than $1.4 Billion a Year in Dividends - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMy1KYVhvUk9XeGJqemhBUVFlYTY1RVA2czdEdmMyejN6eTlmLWZPYVllSVl1VG5JNEtVdHA0WjI3ZGdxcU5BQlY3VVd1YUhZWGxjZDNQWXpUOVZzVzNsdVdyS3RoRTRkeGNHdXRjOFNaUFl4dDBMMWpRMmhnRzM3MlB0MF9KbFFlVURJVmU5SHpYMEdVSWxCcFM3RQ?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -6340,7 +6469,7 @@
       "brandSlug": "coca-cola",
       "type": "Deal",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by 24/7 Wall St. • Filed under Coca-Cola (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo Finance • Filed under Coca-Cola (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -32980,23 +33109,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-89523d00b0f9",
-      "title": "Cracker Barrel announces country fried turkey sandwich and more for holiday menu lineup - Nation’s Restaurant News",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZVVoeEpoOTdTaEg1V2ZzY1FYSXNaVmtzWjZvaFp1cWd0U0lpSm9uUWctNk9MVDdBNnJvMExKYWFCT3k5QllacTRaQzBvOEhJcXFYSkhiVjUzQnBHWGVwSkJjQzhnZm8zeG5la3E5VW5sZmp5MVF4Ymh2bWZ4VU0xczJONTZmMTVjaDdrd0ZnS1U1ZjJnNVB4bGRQTUtwalNlTnFMTkFJTnlxdXVCZ0wwN1ZjWFpuNGJEZjhEOW9R?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-10-20T07:00:00.000Z",
-      "publishedFormatted": "Oct 20, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "Limited-Time Offer",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Nation’s Restaurant News • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-d70308c312d8",
       "title": "Salt & Straw's Tacolate gets a new flavor — no chocolate required - OregonLive.com",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd2RxUDJRLTdpMEprZXhfdkhtR1NRTUxmRFVCcG40OUlUT3lDMTExV1laeldzaEo2Yl95eWhpTDU1YU5LbDRmcUpZaGw5c2t0MWU4RVZ2WjZqV0lHNjJleUltUmUwRGpaSF9OcjVNeXJnZlBTLVFjMjBJN0EyQnBFbzMyZElmMGZVWEsw?oc=5",
@@ -33027,6 +33139,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-89523d00b0f9",
+      "title": "Cracker Barrel announces country fried turkey sandwich and more for holiday menu lineup - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZVVoeEpoOTdTaEg1V2ZzY1FYSXNaVmtzWjZvaFp1cWd0U0lpSm9uUWctNk9MVDdBNnJvMExKYWFCT3k5QllacTRaQzBvOEhJcXFYSkhiVjUzQnBHWGVwSkJjQzhnZm8zeG5la3E5VW5sZmp5MVF4Ymh2bWZ4VU0xczJONTZmMTVjaDdrd0ZnS1U1ZjJnNVB4bGRQTUtwalNlTnFMTkFJTnlxdXVCZ0wwN1ZjWFpuNGJEZjhEOW9R?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-10-20T07:00:00.000Z",
+      "publishedFormatted": "Oct 20, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "Limited-Time Offer",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -38712,28 +38841,6 @@
         "Christmas",
         "crust",
         "Detroit-style"
-      ]
-    },
-    {
-      "id": "jets-pizza-press-948d56501fc7",
-      "title": "The 12 Slices of Christmas: Jet’s Holiday Flavor Countdown",
-      "url": "https://www.jetspizza.com/corner-crunch/2025/the-12-slices-of-christmas-jets-holiday-flavor-countdown/",
-      "sourceId": "jets-pizza-press",
-      "sourceName": "Jet's Pizza Newsroom",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2025-12-12T14:13:21.000Z",
-      "publishedFormatted": "Dec 12, 2025",
-      "brand": "Jet's Pizza",
-      "brandSlug": "jets-pizza",
-      "type": "Limited-Time Offer",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Jet's Pizza Newsroom • Filed under Jet's Pizza (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": "https://www.jetspizza.com/wp-content/uploads/2020/06/SocialImage.png",
-      "tags": [
-        "Celebrate with Jet's",
-        "Best Detroit-style pizza",
-        "Christmas delivery",
-        "Detroit-Style pizza"
       ]
     }
   ]
