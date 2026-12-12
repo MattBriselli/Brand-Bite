@@ -88,6 +88,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-12",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "chowhound-a67dea2b6bf7",
+      "brandSlug": "sams-club",
+      "crossoverBrandSlugs": [],
+      "category": "Frozen & Grocery",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "sams-club-holiday-party-foods-2026-charcuterie-more-2026-12-12",
+      "imageUrl": "https://www.chowhound.com/img/gallery/19-holiday-party-foods-worth-picking-up-at-sams-club-in-2026/l-intro-1797088574.jpg",
+      "label": "Sam's Club — 19 Holiday Party Foods Worth Picking Up At Sam's Club In 2026",
+      "publishedIds": {
+        "threads": "18104311499452150",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4imqw35nu22"
+      },
+      "postedAt": "2026-12-12T19:18:27.643Z"
+    },
+    {
+      "date": "2026-12-12",
       "slot": "evening",
       "kind": "item",
       "itemId": "brandeating-12fef0e53371",
@@ -831,6 +850,11 @@
       "threads": "18158451463498318",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4hvjp4n5t2y",
       "postedAt": "2026-12-12T12:22:45.928Z"
+    },
+    "sams-club-holiday-party-foods-2026-charcuterie-more-2026-12-12": {
+      "threads": "18104311499452150",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4imqw35nu22",
+      "postedAt": "2026-12-12T19:18:27.643Z"
     }
   }
 }
