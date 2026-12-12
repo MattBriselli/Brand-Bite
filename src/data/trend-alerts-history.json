@@ -88,6 +88,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-12",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "brandeating-12fef0e53371",
+      "brandSlug": "olive-garden",
+      "crossoverBrandSlugs": [],
+      "category": "Pizza & Italian",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "olive-garden-apple-breadstick-pudding-2026-flavors-dates-2026-12-12",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFQJ-lgw6dBebe5AJLnZFoG_0Sl9bmh95kjKKOXr716VPVmCNKH3SghBS0w3UhisMkSv-Z2qXLeh5hROcxJUGfcLG1T95-LNE2TaxG-sxw-k2Zlq14r8lUV1a0tuynellFvjJ4EMyBKL6w7QuHuwgX5crjDNrnOOSq8bMJpyjyihdNbULlU1XbLMhykBE/w800-h500-p-k-no-nu/Olive-Garden-Apple-Breadstick-Pudding.jpg",
+      "label": "Olive Garden — Olive Garden Introduces New Apple Breadstick Pudding",
+      "publishedIds": {
+        "threads": "18158451463498318",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4hvjp4n5t2y"
+      },
+      "postedAt": "2026-12-12T12:22:45.928Z"
+    },
+    {
+      "date": "2026-12-12",
       "slot": "morning",
       "kind": "item",
       "itemId": "foodbeast-dd83fb41db7b",
@@ -807,6 +826,11 @@
       "threads": "18080971208758415",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4hfzes4gz23",
       "postedAt": "2026-12-12T07:45:19.371Z"
+    },
+    "olive-garden-apple-breadstick-pudding-2026-flavors-dates-2026-12-12": {
+      "threads": "18158451463498318",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4hvjp4n5t2y",
+      "postedAt": "2026-12-12T12:22:45.928Z"
     }
   }
 }
