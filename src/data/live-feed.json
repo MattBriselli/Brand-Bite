@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-11T23:38:35.145Z",
-  "totalItems": 1968,
+  "lastSyncedAt": "2026-12-12T00:17:52.761Z",
+  "totalItems": 1969,
   "archivedItems": 0,
   "liveRunwayDays": 365,
   "sources": [
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 15
     },
     {
       "id": "coffee-sweets-wire",
@@ -234,7 +234,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 17
+      "count": 14
     },
     {
       "id": "thetakeout",
@@ -350,6 +350,28 @@
     }
   ],
   "items": [
+    {
+      "id": "foodbeast-dd83fb41db7b",
+      "title": "Costco’s Newest $14 Dessert Might Steal The Show At Your Holiday Dinner",
+      "url": "https://www.foodbeast.com/news/the-toblerone-chocolate-cake-wants-to-be-the-centerpiece-of-your-holiday-dessert-table/",
+      "sourceId": "foodbeast",
+      "sourceName": "Foodbeast",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-12T00:14:19.000Z",
+      "publishedFormatted": "Dec 12, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "Deal",
+      "category": "Cookies & Sweets",
+      "excerpt": "If you’re looking to make your holidays a whole lot sweeter, Toblerone and Almondy just dropped a massive cake worthy of centerpiece status at your…",
+      "image": "https://www.foodbeast.com/wp-content/uploads/2026/12/IMG_6669-1.jpg",
+      "tags": [
+        "Products",
+        "Chocolate",
+        "Costco",
+        "Dessert"
+      ]
+    },
     {
       "id": "burger-taco-wire-4ea109e9e662",
       "title": "McDonald’s has dropped a ‘Home Alone’ holiday meal: How to claim free collectible socks and pizza-inspired sides - Mashable",
@@ -7428,9 +7450,9 @@
       ]
     },
     {
-      "id": "burger-taco-wire-6e9181972aba",
-      "title": "Taco Bell makes Nacho Fries a permanent menu item after 8 years of limited-time returns - KREM",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRTZnSUxpWm9Mak9DS2VGQ2ViUnRTYTBmZGVwTlN1TTczdThaUG8yakVoaDd6QWd1Y3BCQzM5NUg3UHRlUFNsWHZ1RFA0VkhmWmNwRG9FVXBGeTRWZnhtOFVmSXZZSVpZT3lHNFQ2cXR1R0d5UU9tRkx1a1JHUUVnVlBJXzhlN3p2SmIyNTRZTzhwSmNXNHU5TzVuZEhNdHpINUtqbV9NSlB2eENjN3RXelREem5NQ3ZpNW04NTVhbG9iOVhqMmMtT09lbS1zWktw?oc=5",
+      "id": "burger-taco-wire-40751e9302bb",
+      "title": "Taco Bell makes Nacho Fries a permanent menu item after 8 years of limited-time returns - WUSA9",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcjlOT0I3VkhoenZVV01WVFZNWDFGVDRHeVZScUpyVVJHLXdqdU5CTnl1MWtrV3FrUnBYeHZIUElqVmJURFl1Y0g3VWJFZjh6ODRVZlVNd2c4djlSdWVueDFEVHo3cnJrTEFRWUNSZWYxTnctX3c3dHFDeWcwb3JhYlo5bWVWaFFrekRZekJEdFFnSnlVenB2MzN3WTMzQ2ktcjdlMjFLQldVTGZyVjZfcHJnOF9ndDA3Unp0TmdnOEd0NVNLeW9wOTdxcUtHaVhRWlE?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -7440,7 +7462,7 @@
       "brandSlug": "taco-bell",
       "type": "Limited-Time Offer",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by KREM • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by WUSA9 • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -24195,6 +24217,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-78f71859c3cd",
+      "title": "The Ultimate 2026 Dunkin’® Holiday Gift Guide - Dunkin",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIWXJRNTE3V2ZNcWRYTkZEY29JQjg2ZEpsX0NUSHllMnRzWVladkRNTGpSU1JuX09OUzlCNjVGbXFjYWY0WEs4Rk04N3dmWkN4Z21fVXZOdnlqeGE5Q1ZNSURvdVJRMXdBMkQ3TlVaU2VUNFU?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Dunkin • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "candy-chips-grocery-wire-f0d816c0803d",
       "title": "Walmart's Sam's Club makes a food court change Costco should copy - TheStreet",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQd2pIS0VSdzVNUE04Q0JxemV5ajA3RTBzdDVQVy10ci1CS2doSTNTTURmSDR5S3pWVkZ3MUJpaXIyN0pad3NTT1hKWjJnWjhpRS1VV1c2cHF2cDAwZ0pfQTJPNjFnSlBNMjZ4NVI0Y2FZaVZ3S3NDNW5Ka0hfcF9OSU1jWThLYXNQY2tfTERR?oc=5",
@@ -24221,23 +24260,6 @@
         "costco",
         "sams-club"
       ]
-    },
-    {
-      "id": "official-qsr-coffee-press-78f71859c3cd",
-      "title": "The Ultimate 2026 Dunkin’® Holiday Gift Guide - Dunkin",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIWXJRNTE3V2ZNcWRYTkZEY29JQjg2ZEpsX0NUSHllMnRzWVladkRNTGpSU1JuX09OUzlCNjVGbXFjYWY0WEs4Rk04N3dmWkN4Z21fVXZOdnlqeGE5Q1ZNSURvdVJRMXdBMkQ3TlVaU2VUNFU?oc=5",
-      "sourceId": "official-qsr-coffee-press",
-      "sourceName": "Official Fast Food & Coffee Newsrooms",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "Dunkin'",
-      "brandSlug": "dunkin",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Dunkin • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "burger-taco-wire-1667c69a8004",
@@ -27934,23 +27956,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-c40b845ff437",
-      "title": "Trader Joe's Brings Back Beloved Ice Cream Treat After Years-Long Disappearance - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcVpxOTlKSy1HeExxT3otZzB2NDItdWxGYlVvZzBkLXBKdFNwSk5wY2dzNEZVOXM1OEdWSnFmTHNhUXYtcDJLMExqU080RlpjekJjZFI0ZG1CRXQtTTBWZURUdFI5dVI3Z2VkZkFQOXRzNHBNR2NwRURNS2p1RXJ0LVVZMHlQM0JMOWVXNkJaTjI?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-11-25T08:00:00.000Z",
-      "publishedFormatted": "Nov 25, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Yahoo • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-6bc61cac0887",
       "title": "10 Sam's Club Bakery Items That Freeze Best And 3 That Freeze The Worst - The Takeout",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPOEZZSjZ6ejBPZFlmMklPMFdRYm4tYnZxR0Rha3FEYTJJcXpIWnRvNEU2aHZsbXZ3QzdvTmpRT05QVkUwb3NzNTVBc0RfdHY3dzEzbktIN1J4ZC00eDVQeW1wVl96S2VsZFVCdVZpV0tpNnhvT0N5Z25SQ3ZMbFoxM3RR?oc=5",
@@ -27964,6 +27969,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by The Takeout • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-c40b845ff437",
+      "title": "Trader Joe's Brings Back Beloved Ice Cream Treat After Years-Long Disappearance - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcVpxOTlKSy1HeExxT3otZzB2NDItdWxGYlVvZzBkLXBKdFNwSk5wY2dzNEZVOXM1OEdWSnFmTHNhUXYtcDJLMExqU080RlpjekJjZFI0ZG1CRXQtTTBWZURUdFI5dVI3Z2VkZkFQOXRzNHBNR2NwRURNS2p1RXJ0LVVZMHlQM0JMOWVXNkJaTjI?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "publishedFormatted": "Nov 25, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Yahoo • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -28672,23 +28694,6 @@
       ]
     },
     {
-      "id": "casual-convenience-coffee-wire-c8ce4dc007b8",
-      "title": "Sweetgreen bets on cooking pop-ups to promote growing menu - Modern Retail",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1fUWRkNEt0cWoySWpfUi1ILXJpNTZIZVhkcXBBZExHcTZiSG9TUDJBd2otM3dVWGliUEVOQTN3Y3ZueU1taWZOT3pEV19wQ1ZXbDJnQ3hyMGx1U1FJYWFqdXo2SWJldEN6MGVtMDBwcUkyckU?oc=5",
-      "sourceId": "casual-convenience-coffee-wire",
-      "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-11-23T08:00:00.000Z",
-      "publishedFormatted": "Nov 23, 2026",
-      "brand": "Sweetgreen",
-      "brandSlug": "sweetgreen",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Modern Retail • Filed under Sweetgreen (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-qsr-coffee-press-6c13b27831ee",
       "title": "Limited-edition Starbucks and FriendsWithYou merch collection celebrates joy and friendship - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN1NtWVJrTk1lR2E2bG1uMk5oSERZVDR5Xzg2bXE0dFJVVU5JeW9yd1BBMGhtWHppbkZvMkNYdTZ6U1ZjNjl1LWdyYllEenV5NldnLVlQeTdxeXBrRElfMGNqNEFSX0hycURkcWtoYlotS0E5YlVZZGU1d1o0cXVtdDNlNHVVRVF3NGJ3Zlh0cmlPMmRFTEhFZXlUSTJTTWh0aWk1SVNUMlcxMXQ3NWlBbXhfRUczYXNxaWFrVFpvaHZubGlWUGM5QnlOWEp0UQ?oc=5",
@@ -28702,6 +28707,23 @@
       "type": "News",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "casual-convenience-coffee-wire-c8ce4dc007b8",
+      "title": "Sweetgreen bets on cooking pop-ups to promote growing menu - Modern Retail",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1fUWRkNEt0cWoySWpfUi1ILXJpNTZIZVhkcXBBZExHcTZiSG9TUDJBd2otM3dVWGliUEVOQTN3Y3ZueU1taWZOT3pEV19wQ1ZXbDJnQ3hyMGx1U1FJYWFqdXo2SWJldEN6MGVtMDBwcUkyckU?oc=5",
+      "sourceId": "casual-convenience-coffee-wire",
+      "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "publishedFormatted": "Nov 23, 2026",
+      "brand": "Sweetgreen",
+      "brandSlug": "sweetgreen",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Modern Retail • Filed under Sweetgreen (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -33757,23 +33779,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-454b5243fbe5",
-      "title": "Our #1 Jeni’s Ice Cream Flavor Is Finally Back - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBaYmFWa21wSURVdmRiWXdDbFR4bzg3eW1GcFNCck9rVHRBRzNTMUg4bTJFRkFQRW9veGo1d1dnaDhobVFPSnZxOGJ6U2ZLd2VUMlQzWXR6YldJUzVDR0V3UUs2UWFOX3dNbmlkdTJkVi1hZw?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-09-23T07:00:00.000Z",
-      "publishedFormatted": "Sep 23, 2026",
-      "brand": "Jeni's Splendid Ice Creams",
-      "brandSlug": "jenis-ice-cream",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-c710650b2e00",
       "title": "'My Prayers Have Been Answered': New Trader Joe's Dessert Has Shoppers Bursting With Anticipation - Chowhound",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbkZBMnBEQnFaUUJNR2xaamgwRGtORXhPZVhJNDU5TG9ILUY3RE9tQjYxQ1o5Sm44SFE1dzQ4SWFPWkExaDUxVGhIV085cjg2NWF0czlMbnBodEZaRERLck5FNXhHcm00MGFHOGNJTlZkenVaRzRmd2NKMzQweWRYUGRKY2tPYUU?oc=5",
@@ -33787,6 +33792,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Chowhound • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-454b5243fbe5",
+      "title": "Our #1 Jeni’s Ice Cream Flavor Is Finally Back - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBaYmFWa21wSURVdmRiWXdDbFR4bzg3eW1GcFNCck9rVHRBRzNTMUg4bTJFRkFQRW9veGo1d1dnaDhobVFPSnZxOGJ6U2ZLd2VUMlQzWXR6YldJUzVDR0V3UUs2UWFOX3dNbmlkdTJkVi1hZw?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-09-23T07:00:00.000Z",
+      "publishedFormatted": "Sep 23, 2026",
+      "brand": "Jeni's Splendid Ice Creams",
+      "brandSlug": "jenis-ice-cream",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
