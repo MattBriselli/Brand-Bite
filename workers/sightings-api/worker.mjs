@@ -6063,14 +6063,23 @@ async function buildDailyDigestReport(env) {
     subject,
     text,
     html,
+    allGreen: actionItems.length === 0,
     metrics: metricsSummary,
   };
 }
 
-async function sendDailyDigestEmail(env, { dryRun = false } = {}) {
+async function sendDailyDigestEmail(env, { dryRun = false, force = false } = {}) {
   const report = await buildDailyDigestReport(env);
   if (dryRun) {
     return { ok: true, dryRun: true, sent: false, ...report };
+  }
+
+  // Quiet mode: only email Matt when something actually needs action.
+  if (report.allGreen && !force) {
+    console.log(
+      JSON.stringify({ message: "daily_digest_skipped_all_green", subject: report.subject })
+    );
+    return { ok: true, sent: false, skipped: "all_green", subject: report.subject, metrics: report.metrics };
   }
 
   const toEmail = (env?.DIGEST_TO_EMAIL || env?.FEEDBACK_TO_EMAIL || "").trim() || "mattbriselli@gmail.com";
@@ -6141,6 +6150,7 @@ async function handleDailyDigestRequest(request, env, url) {
   }
 
   const dryRun = url.searchParams.get("dryRun") === "1" || url.searchParams.get("dry_run") === "true";
-  const result = await sendDailyDigestEmail(env, { dryRun });
+  const force = url.searchParams.get("force") === "1" || url.searchParams.get("force") === "true";
+  const result = await sendDailyDigestEmail(env, { dryRun, force });
   return jsonResponse(request, result, result.ok ? 200 : 500, { "Cache-Control": "no-store" });
 }
