@@ -87,6 +87,28 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-13",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "tastingtable-2bd4feefa298",
+      "brandSlug": "burger-king",
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "dunkin"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "burger-king-croissanwich-vs-dunkin-sausage-egg-cheese-2026-nutri-2026-12-13",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/which-is-actually-healthier-burger-king-or-dunkins-sausage-egg-and-cheese-croissant/l-intro-1796313716.jpg",
+      "label": "Burger King — Which Is Actually Healthier, Burger King Or Dunkin's Sausage, Egg, And Cheese Croissant?",
+      "publishedIds": {
+        "threads": "18391246060237111",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4jqlwmsu623"
+      },
+      "postedAt": "2026-12-13T05:59:56.396Z"
+    },
+    {
       "date": "2026-12-12",
       "slot": "afternoon",
       "kind": "item",
@@ -855,6 +877,11 @@
       "threads": "18104311499452150",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4imqw35nu22",
       "postedAt": "2026-12-12T19:18:27.643Z"
+    },
+    "burger-king-croissanwich-vs-dunkin-sausage-egg-cheese-2026-nutri-2026-12-13": {
+      "threads": "18391246060237111",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4jqlwmsu623",
+      "postedAt": "2026-12-13T05:59:56.396Z"
     }
   }
 }
