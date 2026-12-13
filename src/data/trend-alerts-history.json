@@ -88,6 +88,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-13",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "tastingtable-0b648f7e198c",
+      "brandSlug": "costco",
+      "crossoverBrandSlugs": [
+        "costco",
+        "aldi"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "costco-store-layout-changes-frustrating-shoppers-2026-2026-12-13",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/the-common-complaint-aldi-customers-make-about-the-inventory-is-the-same-at-costco/l-intro-1796577617.jpg",
+      "label": "Costco — The Common Complaint Aldi Customers Make About The Inventory Is The Same At Costco",
+      "publishedIds": {
+        "threads": "18353686420287314",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4l57ndqjw2a"
+      },
+      "postedAt": "2026-12-13T19:18:14.696Z"
+    },
+    {
+      "date": "2026-12-13",
       "slot": "evening",
       "kind": "item",
       "itemId": "email-drop_mxl7ngxa_ca69e874",
@@ -906,6 +928,11 @@
       "threads": "18121573453814904",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4k64jmfr62a",
       "postedAt": "2026-12-13T10:01:30.509Z"
+    },
+    "costco-store-layout-changes-frustrating-shoppers-2026-2026-12-13": {
+      "threads": "18353686420287314",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4l57ndqjw2a",
+      "postedAt": "2026-12-13T19:18:14.696Z"
     }
   }
 }
