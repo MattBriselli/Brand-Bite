@@ -88,6 +88,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-13",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "email-drop_mxl7ngxa_ca69e874",
+      "brandSlug": "starbucks",
+      "crossoverBrandSlugs": [],
+      "category": "Coffee & Drinks",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "starbucks-rewards-perks-2026-free-refills-easy-pickup-2026-12-13",
+      "imageUrl": "https://cloudassets.starbucks.com/is/image/sbuxcorp/FY26_WelcomeSeries_Step3_Email_HERO?fmt=png-alpha",
+      "label": "Starbucks — Thanks for choosing us",
+      "publishedIds": {
+        "threads": "18121573453814904",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4k64jmfr62a"
+      },
+      "postedAt": "2026-12-13T10:01:30.509Z"
+    },
+    {
+      "date": "2026-12-13",
       "slot": "morning",
       "kind": "item",
       "itemId": "tastingtable-2bd4feefa298",
@@ -882,6 +901,11 @@
       "threads": "18391246060237111",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4jqlwmsu623",
       "postedAt": "2026-12-13T05:59:56.396Z"
+    },
+    "starbucks-rewards-perks-2026-free-refills-easy-pickup-2026-12-13": {
+      "threads": "18121573453814904",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4k64jmfr62a",
+      "postedAt": "2026-12-13T10:01:30.509Z"
     }
   }
 }
