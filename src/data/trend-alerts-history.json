@@ -87,6 +87,26 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-14",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "sporked-613e62dbf4ca",
+      "brandSlug": "mcdonalds",
+      "crossoverBrandSlugs": [
+        "mcdonalds"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "mcdonalds-uno-x-anime-happy-meal-2026-decks-launch-date-2026-12-14",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2026/12/NEWS-MCDONALDS-UNO-X-ANIME-HAPPY-MEAL-2026_HEADER.jpg",
+      "label": "McDonald's — McDonald’s Is Replacing The Pokémon Happy Meal With Even More Anime",
+      "publishedIds": {
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4ma5wmfwu2r"
+      },
+      "postedAt": "2026-12-14T05:42:34.962Z"
+    },
+    {
       "date": "2026-12-13",
       "slot": "afternoon",
       "kind": "item",
@@ -933,6 +953,10 @@
       "threads": "18353686420287314",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4l57ndqjw2a",
       "postedAt": "2026-12-13T19:18:14.696Z"
+    },
+    "mcdonalds-uno-x-anime-happy-meal-2026-decks-launch-date-2026-12-14": {
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4ma5wmfwu2r",
+      "postedAt": "2026-12-14T05:42:34.962Z"
     }
   }
 }
