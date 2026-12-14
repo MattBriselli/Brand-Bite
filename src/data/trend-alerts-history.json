@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-14",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "label": "Burgers & Sandwiches Blitz (3 brands)",
+      "firedAt": "2026-12-14T19:18:57.207Z"
+    },
+    {
       "date": "2026-12-10",
       "trendKey": "sales-wave",
       "label": "Heavy Fast-Food Deal Wave (11 chains)",
@@ -86,6 +92,29 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-14",
+      "slot": "afternoon",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "noodles-rewards",
+        "taco-bell",
+        "culvers"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "Trend",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "originalSlug": "category-blitz-burgers-sandwiches-2026-12-14",
+      "imageUrl": "https://b48a0138f3.sdkmedia.net/pub/sa4z/0libfzoh/nwa/pgi/8n7/Slice%201%20%285%29_1.png",
+      "label": "Special Day / Trend — Burgers & Sandwiches Blitz (3 brands)",
+      "publishedIds": {
+        "threads": "18135046630868402",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4nnpwyey72p"
+      },
+      "postedAt": "2026-12-14T19:18:57.207Z"
+    },
     {
       "date": "2026-12-14",
       "slot": "evening",
@@ -984,6 +1013,11 @@
       "threads": "17961342618320495",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4mrap5tcg2s",
       "postedAt": "2026-12-14T10:49:27.004Z"
+    },
+    "category-blitz-burgers-sandwiches-2026-12-14": {
+      "threads": "18135046630868402",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4nnpwyey72p",
+      "postedAt": "2026-12-14T19:18:57.207Z"
     }
   }
 }
