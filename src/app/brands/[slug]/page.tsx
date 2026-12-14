@@ -70,7 +70,6 @@ export async function generateMetadata({
   const brandCatalog = getBrandCatalog(brand.slug);
 
   const hasSubstantiveCoverage =
-    wireItems.length >= 3 ||
     brandReviews.length > 0 ||
     Boolean(activeSpecial) ||
     Boolean(brandCatalog);

@@ -12,10 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const nowMs = now.getTime();
 
-  // Compute each brand's true latest timestamp + richness count so Google/AdSense only indexes
-  // substantive brand hubs (Original article, active Special, Menu Catalog, or >= 3 live dispatches).
+  // Compute each brand's true latest timestamp + richness set so Google/AdSense only indexes
+  // substantive brand hubs with original BrandBite content (Original article, active Special, or Menu Catalog).
+  // Wire-only hubs stay noindex,follow so syndicated link lists aren't flagged as thin content.
   const latestByBrand = new Map<string, number>();
-  const wireCountByBrand = new Map<string, number>();
   const richBrands = new Set<string>();
 
   for (const catalog of Object.values(BRAND_CATALOGS)) {
@@ -33,9 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of slugs) {
       const prev = latestByBrand.get(slug) || 0;
       if (ts > prev) latestByBrand.set(slug, ts);
-      const nextCount = (wireCountByBrand.get(slug) || 0) + 1;
-      wireCountByBrand.set(slug, nextCount);
-      if (nextCount >= 3) richBrands.add(slug);
     }
   }
   for (const art of ARTICLES) {
