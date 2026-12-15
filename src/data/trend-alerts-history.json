@@ -93,6 +93,25 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-15",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "thetakeout-0281e5f95756",
+      "brandSlug": "costco",
+      "crossoverBrandSlugs": [],
+      "category": "Frozen & Grocery",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "costco-kirkland-vs-walmart-great-value-deals-2026-eggs-milk-butt-2026-12-15",
+      "imageUrl": "https://www.thetakeout.com/img/gallery/kirkland-vs-great-value-which-actually-has-the-better-deal-on-eggs-milk-and-butter/l-intro-1796923861.jpg",
+      "label": "Costco — Kirkland Vs Great Value: Which Actually Has The Better Deal On Eggs, Milk, And Butter?",
+      "publishedIds": {
+        "threads": "18014238902779470",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4pftcv4by2n"
+      },
+      "postedAt": "2026-12-15T12:03:11.196Z"
+    },
+    {
       "date": "2026-12-14",
       "slot": "afternoon",
       "kind": "trend",
@@ -1018,6 +1037,11 @@
       "threads": "18135046630868402",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4nnpwyey72p",
       "postedAt": "2026-12-14T19:18:57.207Z"
+    },
+    "costco-kirkland-vs-walmart-great-value-deals-2026-eggs-milk-butt-2026-12-15": {
+      "threads": "18014238902779470",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4pftcv4by2n",
+      "postedAt": "2026-12-15T12:03:11.196Z"
     }
   }
 }
