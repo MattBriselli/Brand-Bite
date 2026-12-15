@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-15",
+      "trendKey": "category-blitz-coffee-drinks",
+      "label": "Coffee & Drinks Blitz (6 brands)",
+      "firedAt": "2026-12-15T16:52:16.609Z"
+    },
+    {
       "date": "2026-12-14",
       "trendKey": "category-blitz-burgers-sandwiches",
       "label": "Burgers & Sandwiches Blitz (3 brands)",
@@ -92,6 +98,32 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-15",
+      "slot": "evening",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "costco",
+        "dunkin",
+        "scooters-coffee",
+        "mcdonalds",
+        "chobani",
+        "coca-cola"
+      ],
+      "category": "Coffee & Drinks",
+      "type": "Trend",
+      "trendKey": "category-blitz-coffee-drinks",
+      "originalSlug": "category-blitz-coffee-drinks-2026-12-15",
+      "imageUrl": "https://www.qsrmagazine.com/wp-content/uploads/2026/12/scooterscoffeevacation.jpg",
+      "label": "Special Day / Trend — Coffee & Drinks Blitz (6 brands)",
+      "publishedIds": {
+        "threads": "18179413468453389",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4pvy7rwdj2i"
+      },
+      "postedAt": "2026-12-15T16:52:16.609Z"
+    },
     {
       "date": "2026-12-15",
       "slot": "morning",
@@ -1042,6 +1074,11 @@
       "threads": "18014238902779470",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4pftcv4by2n",
       "postedAt": "2026-12-15T12:03:11.196Z"
+    },
+    "category-blitz-coffee-drinks-2026-12-15": {
+      "threads": "18179413468453389",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4pvy7rwdj2i",
+      "postedAt": "2026-12-15T16:52:16.609Z"
     }
   }
 }
