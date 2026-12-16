@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-16",
+      "trendKey": "category-blitz-cookies-sweets",
+      "label": "Cookies & Sweets Blitz (4 brands)",
+      "firedAt": "2026-12-16T07:26:06.866Z"
+    },
+    {
       "date": "2026-12-15",
       "trendKey": "category-blitz-coffee-drinks",
       "label": "Coffee & Drinks Blitz (6 brands)",
@@ -98,6 +104,30 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-16",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "sams-club",
+        "reeses",
+        "haribo",
+        "trader-joes"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "Trend",
+      "trendKey": "category-blitz-cookies-sweets",
+      "originalSlug": "category-blitz-cookies-sweets-2026-12-16",
+      "imageUrl": "https://www.foodrepublic.com/img/gallery/trader-joes-limited-edition-holiday-treats-are-beloved-by-france/l-intro-1797273959.jpg",
+      "label": "Special Day / Trend — Cookies & Sweets Blitz (4 brands)",
+      "publishedIds": {
+        "threads": "18141726655736930",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4rgswewev2h"
+      },
+      "postedAt": "2026-12-16T07:26:06.866Z"
+    },
     {
       "date": "2026-12-15",
       "slot": "evening",
@@ -1084,6 +1114,11 @@
       "threads": "18023163977986459",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4rcq4rjwq2i",
       "postedAt": "2026-12-16T06:12:35.178Z"
+    },
+    "category-blitz-cookies-sweets-2026-12-16": {
+      "threads": "18141726655736930",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4rgswewev2h",
+      "postedAt": "2026-12-16T07:26:06.866Z"
     }
   }
 }
