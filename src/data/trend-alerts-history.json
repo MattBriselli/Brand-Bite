@@ -106,6 +106,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-16",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "email-drop_mxq9qlcf_99f273a1",
+      "brandSlug": "lindt-chocolate",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "lindt-chocolate-holiday-gifts-2026-free-shipping-30-off-deals-2026-12-16",
+      "imageUrl": "https://cdn.klaviyomail.com/company/Uxyj3M/images/1544fbf9-dff5-4182-92da-651219089bf2.png",
+      "label": "Lindt Chocolate — Hurry! Order TODAY for Christmas Delivery 🎄",
+      "publishedIds": {
+        "threads": "18113774549249423",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4t3zqtobh2y"
+      },
+      "postedAt": "2026-12-16T23:18:11.245Z"
+    },
+    {
+      "date": "2026-12-16",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "tastingtable-cb4d4d267b1a",
@@ -1146,6 +1165,11 @@
       "threads": "18125090116971144",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4sol5flpu2c",
       "postedAt": "2026-12-16T19:17:32.773Z"
+    },
+    "lindt-chocolate-holiday-gifts-2026-free-shipping-30-off-deals-2026-12-16": {
+      "threads": "18113774549249423",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4t3zqtobh2y",
+      "postedAt": "2026-12-16T23:18:11.245Z"
     }
   }
 }
