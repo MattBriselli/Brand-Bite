@@ -106,6 +106,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-16",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "tastingtable-cb4d4d267b1a",
+      "brandSlug": "dominos",
+      "crossoverBrandSlugs": [
+        "dominos",
+        "papa-johns"
+      ],
+      "category": "Pizza & Italian",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "dominos-predecessor-pizza-haven-1950s-2026-12-16",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/the-forgotten-1950s-pizza-delivery-chain-that-came-long-before-papa-johns-and-dominos/l-intro-1797252671.jpg",
+      "label": "Domino's — The Forgotten 1950s Pizza Delivery Chain That Came Long Before Papa Johns And Domino's",
+      "publishedIds": {
+        "threads": "18125090116971144",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4sol5flpu2c"
+      },
+      "postedAt": "2026-12-16T19:17:32.773Z"
+    },
+    {
+      "date": "2026-12-16",
       "slot": "morning",
       "kind": "trend",
       "itemId": null,
@@ -1119,6 +1141,11 @@
       "threads": "18141726655736930",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4rgswewev2h",
       "postedAt": "2026-12-16T07:26:06.866Z"
+    },
+    "dominos-predecessor-pizza-haven-1950s-2026-12-16": {
+      "threads": "18125090116971144",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4sol5flpu2c",
+      "postedAt": "2026-12-16T19:17:32.773Z"
     }
   }
 }
