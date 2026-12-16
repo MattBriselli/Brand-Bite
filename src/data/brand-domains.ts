@@ -119,6 +119,7 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "first-watch": "firstwatch.com",
   "freddys": "freddys.com",
   "gideons-bakehouse": "gideonsbakehouse.com",
+  "girl-scout-cookies": "girlscouts.org",
   "goldfish": "pepperidgefarm.com",
   "habit-burger": "habitburger.com",
   "hardees": "hardees.com",

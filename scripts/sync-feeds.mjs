@@ -585,6 +585,17 @@ const BRAND_MATCHERS = [
   { name: "La Colombe", slug: "la-colombe", patterns: [/\bla colombe\b/i] },
   { name: "Cheez-It", slug: "cheez-it", patterns: [/\bcheez-?its?\b/i] },
   {
+    name: "Girl Scout Cookies",
+    slug: "girl-scout-cookies",
+    patterns: [
+      /\bgirl scout cookies?\b/i,
+      /\bgirl scouts?\b.*\b(?:cookie|cookies|thin mint|samoas?|tagalongs?|caramel delites?|adventurefuls?|trefoils?|do-si-dos?|s'mores|flavor|lineup|season|collab)\b/i,
+      /\bthin mints?\b/i,
+      /\bcaramel delites?\b/i,
+      /\badventurefuls?\b/i,
+    ],
+  },
+  {
     name: "Goldfish",
     slug: "goldfish",
     patterns: [

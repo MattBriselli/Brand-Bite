@@ -1360,6 +1360,16 @@ export const BRANDS: BrandInfo[] = [
     "accentColor": "#dc2626"
   },
   {
+    "name": "Girl Scout Cookies",
+    "slug": "girl-scout-cookies",
+    "letter": "G",
+    "segment": "Packaged Snacks",
+    "headquarters": "New York, NY",
+    "signatureItem": "Thin Mints (Vegan), Samoas / Caramel deLites, Tagalongs & Adventurefuls",
+    "description": "Iconic annual Girl Scout Cookie lineup — from vegan Thin Mints and Samoas / Caramel deLites to limited-time seasonal flavors and fast-food/grocery crossovers.",
+    "accentColor": "#00ae58"
+  },
+  {
     "name": "Goldfish",
     "slug": "goldfish",
     "letter": "G",
