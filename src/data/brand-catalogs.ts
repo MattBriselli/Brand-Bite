@@ -2333,6 +2333,191 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       },
     ],
   },
+  "girl-scout-cookies": {
+    brandSlug: "girl-scout-cookies",
+    brandName: "Girl Scout Cookies",
+    catalogId: "catalog-girl-scout-cookies",
+    title: "2027 Cookie Season & Flavor Tracker",
+    subtitle:
+      "Rate every flavor in the 2027 Girl Scout Cookie lineup — including brand-new allergy-friendly Sparkables™ and Patch Pals™ dog cookies (launching Jan 12, 2027) plus classics from both Little Brownie Bakers and ABC Bakers.",
+    officialMenuUrl: "https://www.girlscouts.org/en/cookies/cookie-flavors.html",
+    dairyFreeNote:
+      "Dairy-Free & Vegan Watch: Thin Mints® (both bakers) and new 2027 Sparkables™ (Partake® collab, also gluten-free & top-9 allergen-free) are 100% vegan nationwide. ABC Bakers councils also offer vegan Lemonades®, Peanut Butter Patties®, Adventurefuls®, and gluten-free Caramel Chocolate Chip.",
+    lastVerifiedAt: "Dec 15, 2026",
+    heroImage:
+      "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/ParentPage%20Sept8-Jan12%20Phone%20500px%20x%20320px.jpg",
+    heroImageAlt: "2027 Girl Scout Cookies lineup featuring new Sparkables and Patch Pals",
+    items: [
+      {
+        slug: "girl-scout-sparkables",
+        name: "Girl Scout Sparkables™ (Partake® Collab)",
+        group: "New for 2027 Season",
+        status: "upcoming",
+        windowLabel: "Online Exclusive • Launches Jan 12, 2027",
+        dairyFree: true,
+        vegan: true,
+        glutenFree: true,
+        image:
+          "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/Sparkables%20Sept8-Jan12%20Phone%20500px%20x%20320px.jpg",
+        summary:
+          "Girl Scouts' first-ever top-9 allergen-free cookie: crunchy oatmeal chocolate chip cookies dotted with rainbow sprinkles (certified vegan & gluten-free).",
+        tags: ["cookie", "vegan", "dairy-free", "gluten-free", "chocolate", "seasonal"],
+      },
+      {
+        slug: "patch-pals-dog-cookies",
+        name: "Patch Pals™ (BARK Collab Dog Cookie)",
+        group: "New for 2027 Season",
+        status: "upcoming",
+        windowLabel: "Online Exclusive • Launches Jan 12, 2027",
+        summary:
+          "Soft-baked, blueberry muffin-inspired Girl Scout Cookies made specifically for dogs in four cute patch shapes (contains honey; canine treat only).",
+        tags: ["cookie", "seasonal", "dog-treat", "collab"],
+      },
+      {
+        slug: "thin-mints",
+        name: "Thin Mints®",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        summary:
+          "Crisp chocolate wafers dipped in a cool natural peppermint chocolaty coating — 100% vegan at both Little Brownie Bakers and ABC Bakers.",
+        tags: ["cookie", "chocolate", "mint", "vegan", "dairy-free", "classic"],
+      },
+      {
+        slug: "samoas-caramel-delites",
+        name: "Samoas® / Caramel deLites®",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        summary:
+          "Crisp cookie rings layered with chewy caramel, toasted coconut, and dark chocolaty stripes.",
+        tags: ["cookie", "caramel", "coconut", "chocolate", "classic"],
+      },
+      {
+        slug: "tagalongs-peanut-butter-patties",
+        name: "Tagalongs® / Peanut Butter Patties®",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        summary:
+          "Crispy cookies layered with creamy peanut butter and drenched in a chocolaty coating (ABC Bakers Peanut Butter Patties are vegan; Little Brownie Tagalongs contain dairy).",
+        tags: ["cookie", "peanut-butter", "chocolate", "vegan", "dairy-free", "classic"],
+      },
+      {
+        slug: "exploremores",
+        name: "Exploremores™",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        summary:
+          "Rocky road ice cream-inspired sandwich cookies filled with rich chocolate, marshmallow, and toasted almond-flavored crème.",
+        tags: ["cookie", "chocolate", "marshmallow", "almond"],
+      },
+      {
+        slug: "adventurefuls",
+        name: "Adventurefuls®",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        summary:
+          "Indulgent brownie-inspired cookies topped with caramel-flavored crème and a hint of sea salt (vegan at ABC Bakers councils).",
+        tags: ["cookie", "chocolate", "brownie", "caramel"],
+      },
+      {
+        slug: "do-si-dos-peanut-butter-sandwich",
+        name: "Do-si-dos® / Peanut Butter Sandwich",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        summary:
+          "Crisp and crunchy oatmeal sandwich cookies filled with creamy peanut butter.",
+        tags: ["cookie", "peanut-butter", "oatmeal", "classic"],
+      },
+      {
+        slug: "trefoils",
+        name: "Trefoils®",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        summary:
+          "Iconic, delicate shortbread cookies inspired by the original Girl Scout recipe.",
+        tags: ["cookie", "shortbread", "vanilla", "classic"],
+      },
+      {
+        slug: "lemonades",
+        name: "Lemonades® (ABC Bakers)",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        dairyFree: true,
+        vegan: true,
+        summary:
+          "Savory shortbread slices topped with a tangy lemon-flavored icing — 100% vegan from ABC Bakers.",
+        tags: ["cookie", "lemon", "vegan", "dairy-free"],
+      },
+      {
+        slug: "lemon-ups",
+        name: "Lemon-Ups® (Little Brownie Bakers)",
+        group: "2027 Core Lineup",
+        status: "permanent",
+        summary:
+          "Crispy lemon-flavored cookies baked with inspiring messages stamped on every cookie.",
+        tags: ["cookie", "lemon"],
+      },
+      {
+        slug: "toffee-tastic",
+        name: "Toffee-tastic® (Gluten-Free)",
+        group: "Gluten-Free Lineup",
+        status: "permanent",
+        glutenFree: true,
+        summary:
+          "Rich, buttery gluten-free cookies packed with sweet, crunchy golden toffee bits (Little Brownie Bakers).",
+        tags: ["cookie", "gluten-free", "toffee"],
+      },
+      {
+        slug: "caramel-chocolate-chip",
+        name: "Caramel Chocolate Chip (Gluten-Free)",
+        group: "Gluten-Free Lineup",
+        status: "permanent",
+        glutenFree: true,
+        dairyFree: true,
+        vegan: true,
+        summary:
+          "Chewy-crisp oat-flour gluten-free cookies loaded with caramel flavor, semisweet chocolate chips, and a hint of sea salt (ABC Bakers; vegan).",
+        tags: ["cookie", "gluten-free", "vegan", "dairy-free", "caramel", "chocolate"],
+      },
+      {
+        slug: "raspberry-rally",
+        name: "Raspberry Rally®",
+        group: "Cookie Vault (Retired)",
+        status: "archived",
+        archivedAt: "2023",
+        dairyFree: true,
+        vegan: true,
+        summary:
+          "Viral 2023 online-only thin, crispy raspberry-infused sister cookie to Thin Mints dipped in chocolaty coating.",
+        tags: ["cookie", "raspberry", "chocolate", "vegan", "dairy-free"],
+      },
+      {
+        slug: "girl-scout-smores",
+        name: "Girl Scout S'mores®",
+        group: "Cookie Vault (Retired)",
+        status: "archived",
+        archivedAt: "2025",
+        summary:
+          "Crunchy graham sandwich cookies filled with creamy chocolate and marshmallowy filling.",
+        tags: ["cookie", "smores", "chocolate", "marshmallow"],
+      },
+      {
+        slug: "toast-yay",
+        name: "Toast-Yay!®",
+        group: "Cookie Vault (Retired)",
+        status: "archived",
+        archivedAt: "2025",
+        dairyFree: true,
+        vegan: true,
+        summary:
+          "French toast-inspired cinnamon cookies dipped in sweet icing and shaped like miniature toast slices.",
+        tags: ["cookie", "cinnamon", "vegan", "dairy-free"],
+      },
+    ],
+  },
 };
 
 export function getBrandCatalog(slug: string): BrandCatalog | null {

@@ -1,5 +1,75 @@
 [
   {
+    "slug": "girl-scout-2027-season-first-box",
+    "badge": "Cookie Season 2027",
+    "seasonality": "winter",
+    "question": "2027 Girl Scout Cookie season kicks off Jan 12 — which box are you grabbing first?",
+    "subtitle": "Includes brand-new vegan & gluten-free Sparkables™ (Partake® collab) and Patch Pals™ dog cookies!",
+    "relatedHref": "/brands/girl-scout-cookies#menu-tracker",
+    "relatedLabel": "2027 Girl Scout Cookie Tracker",
+    "options": [
+      {
+        "id": "sparkables",
+        "label": "NEW Sparkables™ (Vegan, GF & Allergen-Free)",
+        "emoji": "🌈",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "thin-mints",
+        "label": "Thin Mints® (Classic Freezer Staple)",
+        "emoji": "🍫",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "samoas-caramel-delites",
+        "label": "Samoas® / Caramel deLites®",
+        "emoji": "🥥",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "exploremores",
+        "label": "Exploremores™ (Rocky Road Sandwich)",
+        "emoji": "🏔️",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "patch-pals",
+        "label": "NEW Patch Pals™ (Blueberry Dog Cookies!)",
+        "emoji": "🐶",
+        "brandSlug": "girl-scout-cookies"
+      }
+    ]
+  },
+  {
+    "slug": "girl-scout-baker-name-debate",
+    "badge": "Cookie Debate",
+    "seasonality": "any",
+    "question": "Which Girl Scout Cookie names did you grow up with?",
+    "subtitle": "Every U.S. council uses either Little Brownie Bakers or ABC Bakers — which team is your hometown?",
+    "relatedHref": "/brands/girl-scout-cookies#menu-tracker",
+    "relatedLabel": "Girl Scout Cookies Tracker",
+    "options": [
+      {
+        "id": "little-brownie",
+        "label": "Samoas®, Tagalongs® & Do-si-dos® (Little Brownie)",
+        "emoji": "🍪",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "abc-bakers",
+        "label": "Caramel deLites®, PB Patties® & Lemonades® (ABC)",
+        "emoji": "🍋",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "just-point",
+        "label": "I just point at the box color and grab Thin Mints",
+        "emoji": "💚",
+        "brandSlug": "girl-scout-cookies"
+      }
+    ]
+  },
+  {
     "slug": "best-dq-blizzard-flavor",
     "badge": "Ice Cream Debate",
     "seasonality": "any",

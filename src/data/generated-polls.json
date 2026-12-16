@@ -39,6 +39,50 @@
     "relatedLabel": "See Live Feed"
   },
   {
+    "id": "matchup-2026-12-16-best-girl-scout-cookie",
+    "kind": "matchup",
+    "badge": "Cookie Debate",
+    "question": "What's the #1 Girl Scout Cookie of all time?",
+    "subtitle": "2027 cookie season kicks off Jan 12 with new vegan & gluten-free Sparkables™ — settle the ultimate box debate first.",
+    "options": [
+      {
+        "id": "thin-mints",
+        "label": "Thin Mints® (Vegan)",
+        "emoji": "🍫",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "samoas-caramel-delites",
+        "label": "Samoas® / Caramel deLites®",
+        "emoji": "🥥",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "tagalongs-pb-patties",
+        "label": "Tagalongs® / Peanut Butter Patties®",
+        "emoji": "🥜",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "adventurefuls",
+        "label": "Adventurefuls® (Brownie Caramel)",
+        "emoji": "✨",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "do-si-dos-pb-sandwich",
+        "label": "Do-si-dos® / Peanut Butter Sandwich",
+        "emoji": "🍪",
+        "brandSlug": "girl-scout-cookies"
+      }
+    ],
+    "publishedAt": "2026-12-16T05:25:00.000Z",
+    "publishedFormatted": "Dec 16, 2026",
+    "closesAt": "2027-01-31T23:59:59.000Z",
+    "relatedHref": "/brands/girl-scout-cookies#menu-tracker",
+    "relatedLabel": "Rate All 16 Girl Scout Cookies"
+  },
+  {
     "id": "matchup-2026-12-04-best-cozy-winter-menu-ritual",
     "kind": "matchup",
     "badge": "Winter Matchup",

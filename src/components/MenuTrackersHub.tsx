@@ -29,6 +29,7 @@ const CATEGORY_MAP: Record<string, Exclude<TrackerCategory, "all" | "dairy-free"
   dunkin: "coffee",
   "dutch-bros": "coffee",
   crumbl: "bakery",
+  "girl-scout-cookies": "bakery",
   "levain-bakery": "bakery",
   "popup-bagels": "bakery",
   "insomnia-cookies": "bakery",
@@ -44,6 +45,7 @@ const CATEGORY_MAP: Record<string, Exclude<TrackerCategory, "all" | "dairy-free"
 
 const DISPLAY_ORDER = [
   "crumbl",
+  "girl-scout-cookies",
   "starbucks",
   "dunkin",
   "dutch-bros",
