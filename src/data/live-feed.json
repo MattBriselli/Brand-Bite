@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-15T21:17:53.757Z",
-  "totalItems": 2361,
+  "lastSyncedAt": "2026-12-16T00:17:56.324Z",
+  "totalItems": 2379,
   "archivedItems": 1,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 7
+      "count": 9
     },
     {
       "id": "nosh",
@@ -50,7 +50,7 @@
       "url": "https://www.nosh.com/feed/",
       "homepage": "https://www.nosh.com",
       "status": "ok",
-      "count": 14
+      "count": 15
     },
     {
       "id": "tastingtable",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 3
+      "count": 7
     },
     {
       "id": "burger-taco-wire",
@@ -98,7 +98,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Starbucks%22+OR+%22Dunkin%27%22+OR+%22Crumbl%22+OR+%22Krispy+Kreme%22+OR+%22Dairy+Queen%22+OR+%22Baskin-Robbins%22+OR+%22Dutch+Bros%22+OR+%227+Brew%22+OR+%22Auntie+Anne%27s%22+OR+%22Cinnabon%22+OR+%22Panera%22+OR+%22Paris+Baguette%22)+(menu+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 23
+      "count": 24
     },
     {
       "id": "diners-casual-wire",
@@ -154,7 +154,7 @@
       "url": "https://news.google.com/rss/search?q=site:prnewswire.com+(%22limited-time%22+OR+%22new+flavor%22+OR+%22launches+new%22)+(burger+OR+cookie+OR+snack+OR+coffee+OR+pizza+OR+taco+OR+donut)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.prnewswire.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "businesswire-food-drops",
@@ -162,7 +162,7 @@
       "url": "https://news.google.com/rss/search?q=site:businesswire.com+(restaurant+OR+snack+OR+coffee+OR+pizza+OR+ice+cream)+(limited-time+OR+flavor+OR+menu+OR+launches)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.businesswire.com",
       "status": "ok",
-      "count": 5
+      "count": 6
     },
     {
       "id": "cpg-breakfast-snacks-bevs-wire",
@@ -250,7 +250,7 @@
       "url": "https://www.thedailymeal.com/feed/",
       "homepage": "https://www.thedailymeal.com",
       "status": "ok",
-      "count": 6
+      "count": 5
     },
     {
       "id": "foodrepublic",
@@ -351,6 +351,311 @@
   ],
   "items": [
     {
+      "id": "thetakeout-66236db00381",
+      "title": "What's New At Costco In December 2026: Top Finds To Grab Fast",
+      "url": "https://www.thetakeout.com/2343789/new-costco-products-buy-december-2026/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "publishedFormatted": "Dec 16, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Costco has brought out a number of new products in December 2026. These are the ones which we think customers should be keeping on their radar.",
+      "image": "https://www.thetakeout.com/img/gallery/whats-new-at-costco-in-december-2026-top-finds-to-grab-fast/l-intro-1797014629.jpg",
+      "tags": [
+        "News",
+        "Stores And Chains"
+      ]
+    },
+    {
+      "id": "sporked-1d386d99347d",
+      "title": "We Tried La Colombe’s New Cookie Butter Flavor",
+      "url": "https://sporked.com/article/we-tried-la-colombes-new-cookie-butter-flavor/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-15T23:41:53.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "La Colombe",
+      "brandSlug": "la-colombe",
+      "type": "Review",
+      "category": "Coffee & Drinks",
+      "excerpt": "As we are deep in the holiday spirit now, we are embracing that pretty much everything we eat is covered in sugar, spice, and everything nice. And, of course, Biscoff cookies tick all of those boxes.",
+      "image": "https://sporked.com/wp-content/uploads/2026/11/la-colombe-cookie-butter-.jpg",
+      "tags": [
+        "Food",
+        "Beverages",
+        "Coffee",
+        "December Holidays"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-ab6830d52696",
+      "title": "Musicians Perform in Taco Bell Restaurants For $5.95 — LBB - LBB - Little Black Book",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Mci1sUTJHR2ZOY0p0a3NqVTk3NGhEcExzdWtxbUtjVnRQT3VLMDJtNGY5MWJIWkVJWV9DUHlFcFd6UGNJNkZneVdXUTB5X2dxck5MeFRfcTUxenhLamE4ajdOSll0SFVhVTc4OTFsRQ?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-15T23:37:17.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Deal",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Little Black Book • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "sporked-14862cc5d353",
+      "title": "This Is The Best Little Debbie Treat, Hands Down",
+      "url": "https://sporked.com/article/this-is-the-best-little-debbie-treat-hands-down/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-15T23:22:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Crumbl",
+      "brandSlug": "crumbl",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "As we’re beginning the third week of the Crumbl x Hostess flavor collaboration, snack cakes have been taking up an inordinate amount of space in my head. But as someone with an apparent and slightly alarming degree of loyalty to Little Debbie’s snack cakes, I’d have to say that throughout all the Crumbl taste tests and menu roundups it has been Little…",
+      "image": "https://sporked.com/wp-content/uploads/2026/03/little-debbie.jpg",
+      "tags": [
+        "Food",
+        "Cookies",
+        "Desserts",
+        "Snacks"
+      ]
+    },
+    {
+      "id": "tastingtable-36d3cc38308c",
+      "title": "10 Costco Bakery Items We Want To See In 2027",
+      "url": "https://www.tastingtable.com/2347245/costco-bakery-items-want-2027/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-15T23:20:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "You can count on Costco offering a new slate of bakery items in 2027. Here are some of the items that we, and other shoppers, hope to see in store.",
+      "image": "https://www.tastingtable.com/img/gallery/10-costco-bakery-items-we-want-to-see-in-2027/l-intro-1797367254.jpg",
+      "tags": [
+        "Costco"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-f0a57e4836a3",
+      "title": "Where Does Taco Bell Get Its Chicken? - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9VZXVBaWZ0S25CV0RHekRSaVRaUE1OeGtPX3RXeFE5U0lNcnZCTW9jSkp6WXJjdzd3OWt2MUpXWFJkYllocVJqUUlPX0RGXzgyQXNYRmhVdzVQVkMzQm11NTl1WmpuMXg4NTNJU19Eem10RUhVOEZsVkJKM2NyQQ?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-15T23:03:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Mashed • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "tastingtable-80e34e3bc246",
+      "title": "Costco Steaks Vs. A Butcher Shop: Which Offers The Best Value?",
+      "url": "https://www.tastingtable.com/2347376/costco-steaks-vs-butcher-shop-best-value/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-15T23:00:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Steaks aren't cheap, and where you shop can impact on the price - however, there are instances where you should visit the local butcher over Costco.",
+      "image": "https://www.tastingtable.com/img/gallery/costco-steaks-vs-a-butcher-shop-which-offers-the-best-value/l-intro-1797371475.jpg",
+      "tags": [
+        "Costco",
+        "Cook",
+        "Shopping Tips"
+      ]
+    },
+    {
+      "id": "tastingtable-b72026cdf489",
+      "title": "10 Trader Joe's Finds That Make Hot Chocolate 99% Better",
+      "url": "https://www.tastingtable.com/2347391/trader-joes-finds-make-hot-chocolate-better/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-15T23:00:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Winter marks the start of hot chocolate season, and these easy Trader Joe's upgrades make the classic rich drink even more delicious.",
+      "image": "https://www.tastingtable.com/img/gallery/10-trader-joes-finds-that-make-hot-chocolate-99-better/l-intro-1797371661.jpg",
+      "tags": [
+        "Trader Joe's",
+        "Shopping Tips",
+        "Non-Alcoholic"
+      ]
+    },
+    {
+      "id": "sporked-8c17606032df",
+      "title": "Ina Garten Swears By These Store-Bought Mashed Potatoes For The Holidays",
+      "url": "https://sporked.com/article/ina-garten-swears-by-these-store-bought-mashed-potatoes-for-the-holidays/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-15T22:52:40.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Although Ina Garten isn’t known as the queen of Christmas or holiday get-togethers to the same extent as Martha Stewart due to her inherently more relaxed approach to cooking altogether, she did something for the holidays a few years ago that made irrevocable change in the hosting landscape.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/LISTICLE_INA-GARTEN-STORE-BOUGHT-FOODS-2026_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Celebs",
+        "December Holidays",
+        "Seasonal"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-47ffe3266553",
+      "title": "McDonald's Breakfast Sandwiches Get A Major Upgrade With These 2 Simple Requests - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWGhXdmNsMnZ1VkQ3MmFLWDNtdkh3UHR3VUdxUVlHSVRyaV9Qc083dm5qYUFFU2hYSF9uVk1NcVN4OVR0Rk1tb1VtWmRzTFpVdExlZzJFYVJPc0ttRUtsNTFuVFA1Z0dsYXJhVG5hVHFVdlJCZDEyeHlSdVNGSS1lTGJqclNSMGtpNjZwZ2trYjdPdw?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-15T22:03:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Mashed • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "tastingtable-1510de4e1652",
+      "title": "This Creamy Trader Joe's Find Gives Fried Bologna Sandwiches A Gourmet Deli-Style Twist",
+      "url": "https://www.tastingtable.com/2341612/fried-bologna-sandwiches-trader-joes-unexpected-cheddar/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-15T22:00:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "For something a bit more gourmet that rivals your local deli, dress your homemade fried bologna sandwich with this Trader Joe's spread.",
+      "image": "https://www.tastingtable.com/img/gallery/this-creamy-trader-joes-find-gives-fried-bologna-sandwiches-a-gourmet-deli-style-twist/l-intro-1796855414.jpg",
+      "tags": [
+        "Trader Joe's",
+        "Cooking Tips"
+      ]
+    },
+    {
+      "id": "nosh-44b5f86f41a7",
+      "title": "Distribution: Jaju Pierogi Expands Across Channels",
+      "url": "https://www.nosh.com/news/2026/distribution-jaju-pierogi-expands-across-channels",
+      "sourceId": "nosh",
+      "sourceName": "NOSH (Packaged Snacks)",
+      "sourceBadgeColor": "#ea580c",
+      "publishedAt": "2026-12-15T21:48:07.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Jaju Pierogi has entered 300 Midwest Target stores as Top Seedz, Lorissa's Organic Snacks and SIMPLi all line up new distribution deals.",
+      "image": "https://d2azl42aua8mom.cloudfront.net/wp-content/uploads/2024/01/22162031/nosh_jaju_profile_thumbnail.jpg",
+      "tags": [
+        "Headlines",
+        "Top Feature",
+        "Distribution"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-3bdb83f1c7b7",
+      "title": "Burger King's Snoopy beanie rush follows past promotions, recalls - qz.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQb0JoRFRZRGhVUzVTWVVfUnBoZ1JJY050VHBrVUlRXy05ZkcycWlwVEs0RFY1cTR4NnYxVC00RlZwTUZMcU1XMVVOZ05Qa2lQajV4UW1yUTNzTTd3QUJReDFyNzBHd0M2U21pbUlwTm5zRVlrSjhhNS02SXZlSEtZQTA3VlJSRmVKNHlpbkY4c3BfQnFv?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-15T21:40:13.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by qz.com • Filed under Burger King (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Burger King",
+        "Peanuts"
+      ],
+      "crossoverBrandSlugs": [
+        "burger-king"
+      ]
+    },
+    {
+      "id": "sporked-df098ce243ed",
+      "title": "Tired Of Gingerbread? Try These 3 Holiday Cookies",
+      "url": "https://sporked.com/article/tired-of-gingerbread-try-these-3-holiday-cookies/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-15T21:24:44.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Each year, the holidays seem to be defined by a select few cookies that are admittedly delicious, but can feel a bit redundant when you’re going on 20+ years of the same flavors. And while we will always dedicate a day in the lead up to Christmas for making gingerbread houses and people, that’s not to say that those are the only cookies that we are making.",
+      "image": "https://sporked.com/wp-content/uploads/2024/03/EXPLAINER_SHORTBREAD-COOKIES_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Cookies",
+        "December Holidays",
+        "Desserts"
+      ]
+    },
+    {
+      "id": "nrn-8796e9a85604",
+      "title": "Four M&A benefits restaurant operators should consider in 2026",
+      "url": "https://www.nrn.com/mergers-acquisitions/four-m-a-benefits-restaurant-operators-should-consider-in-2026",
+      "sourceId": "nrn",
+      "sourceName": "Nation's Restaurant News",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-12-15T21:23:57.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Why operators should consider picking up new concepts, from benefits like diversification to growth potential.",
+      "image": "https://eu-images.contentstack.com/v3/assets/bltea7aee2fca050a19/blta96571dda8e57c69/6b21b1aadc42a927f8a85835/merger-and-acquisition-paperwork.webp?width=720&quality=80&disable=upscale",
+      "tags": []
+    },
+    {
       "id": "sporked-fcdd3ae92281",
       "title": "Delta Just Launched Its First Non-THC Energy Drinks, and I Got to Try Them Early",
       "url": "https://sporked.com/scooped/delta-cherry-limeade-pineapple-mango-energy-drinks-review/",
@@ -373,21 +678,24 @@
       ]
     },
     {
-      "id": "chicken-wings-wire-b548ab411725",
-      "title": "For A Tastier Spicy Chick-Fil-A Sandwich, Drizzle On This Tangy Sauce - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWTNYdmdsQ0ZJd1c2YUUwTmd3cklVMC1jTkhJRFBZV1BrcThfV2REMW1kanlkVk92a1hIZXB2c1lCTWl3Vi1mS0lrWVF2c3F1MThYc2pETUU5VVR5OGNEWWJveHVLN0xmSmNCYVhxNFZfTjNNc2lvZVB1enNqM3RicXgwcXdlY19yVHhMaXdTdGktNDBnTUE?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
+      "id": "tastingtable-9bb3e9cbb04e",
+      "title": "For A Tastier Spicy Chick-Fil-A Sandwich, Drizzle On This Tangy Sauce",
+      "url": "https://www.tastingtable.com/2341684/chick-fil-a-spicy-chicken-sandwich-hack-buffalo-sauce/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
       "publishedAt": "2026-12-15T21:00:00.000Z",
       "publishedFormatted": "Dec 15, 2026",
       "brand": "Chick-fil-A",
       "brandSlug": "chick-fil-a",
       "type": "News",
       "category": "Chicken & Wings",
-      "excerpt": "Reported by Tasting Table • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
+      "excerpt": "You may already adore Chick-fil-A's standard spicy chicken sandwich, but you can improve on that meal with this stellar sauce.",
+      "image": "https://www.tastingtable.com/img/gallery/for-a-tastier-spicy-chick-fil-a-sandwich-drizzle-on-this-tangy-sauce/l-intro-1796861701.jpg",
+      "tags": [
+        "Culture",
+        "Fast Food"
+      ]
     },
     {
       "id": "tastingtable-6b527a4cd096",
@@ -442,6 +750,25 @@
       "excerpt": "Fans aren’t ready to let their beef with the chain go.",
       "image": "https://hips.hearstapps.com/hmg-prod/images/826ebf14-1a45-42ab-bd18-6503377959d8.jpeg",
       "tags": []
+    },
+    {
+      "id": "mashed-72769a69eb57",
+      "title": "This Trader Joe's Bakery Item Was The Biggest Letdown In Our Ranking",
+      "url": "https://www.mashed.com/2341706/biggest-trader-joes-bakery-letdown-banana-walnut-bread/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-15T20:03:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "This Trader Joe's bakery item may sound tasty, but it unfortunately suffered in our ranking due to its unremarkable flavor and overly dense texture.",
+      "image": "https://www.mashed.com/img/gallery/this-trader-joes-bakery-item-was-the-biggest-letdown-in-our-ranking/l-intro-1796867398.jpg",
+      "tags": [
+        "Trader Joe's"
+      ]
     },
     {
       "id": "nrn-7fb96d790905",
@@ -537,21 +864,23 @@
       ]
     },
     {
-      "id": "chicken-wings-wire-8fe16f024897",
-      "title": "Which Fast Food Chain Offers The Better Value With Its Breakfast Menu, McDonald's Or Chick-Fil-A? - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdEFGal9sVllmdGVNaWFNaDRuN3lFZkgxb0dNY0JZUFVMQlNlV0U0RFRVSzZKUVF0cXFVd1hnOVhya1VOSXgwUWtJRnpDbmowVzg0Wk0xLUZFd3dkSjFnSlpTb3Vpc3NXRjBaTFh1Q09LTEtUWnV2NTlMRHFQUDRaZFFvTHR0eFNpTFE0dA?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
+      "id": "mashed-96bb0752e987",
+      "title": "Which Fast Food Chain Offers The Better Value With Its Breakfast Menu, McDonald's Or Chick-Fil-A?",
+      "url": "https://www.mashed.com/2341722/better-value-breakfast-menu-chick-fil-a-vs-mcdonalds/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
       "publishedAt": "2026-12-15T19:03:00.000Z",
       "publishedFormatted": "Dec 15, 2026",
       "brand": "McDonald's",
       "brandSlug": "mcdonalds",
       "type": "News",
       "category": "Breakfast & Diners",
-      "excerpt": "Reported by Mashed • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
+      "excerpt": "Both McDonald's and Chick-fil-A offer a sought-after breakfast menu, but one chain does better overall in terms of value due to prices and options.",
+      "image": "https://www.mashed.com/img/gallery/which-fast-food-chain-offers-the-better-value-with-its-breakfast-menu-mcdonalds-or-chick-fil-a/l-intro-1796867521.jpg",
       "tags": [
+        "McDonald's",
+        "Chick-fil-A",
         "Brand Crossover"
       ],
       "isCrossover": true,
@@ -888,6 +1217,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Complex • Filed under Jack in the Box (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-29447d2ee39f",
+      "title": "Van Leeuwen teams with Sweet Stash for Jingle Jams Sundae - Dairy Foods Magazine",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOG4tbXIza2g0clNwMDhLQ1JmT014UEpxWXR0TE1WQkRzMGU2bVZGUF93WldZaHRxTk1yNFQwTVdoLUdvdHFIY2l2Rl9jVDdHWDFEVGx5TmFhU3poSzM4SkNISUU4T3JtWDB2SFZwamJ5dGxTUDQ4SG8yY0VPdlptNVN0THI4Rl9wVU1PMktFeWFxZDAyQWFGQTJBWVdHM29i?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-12-15T16:31:40.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Van Leeuwen",
+      "brandSlug": "van-leeuwen",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Dairy Foods Magazine • Filed under Van Leeuwen (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -15651,23 +15997,6 @@
       ]
     },
     {
-      "id": "coffee-sweets-wire-b946f23e46ea",
-      "title": "Starbucks Just Gave Us a Sneak Peek at Its 2027 Winter Menu—and We’re Here for the Blueberry Cold Foam - Taste of Home",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1waEhGX3EzbVJhTG5SbEFSMXVsMTh5NVdidTBpVEcxbmdvZloyVFFzeTc4YVNYbjBRVmFEZGU0cTFrNEFiaHZ4NkVxUGdmZEdIdHNXM3RjRUo0ckhBV1Z0MDFvemtTd1R2dFJSdlkxYk8?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-08T00:37:49.000Z",
-      "publishedFormatted": "Dec 8, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Taste of Home • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "pizza-subs-wire-65007859450b",
       "title": "Domino’s Pizza to launch Ragu Steak Pizza as winter offering - Chosunbiz",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE93dVc0eEdQMzRZNEpDZVYzcVVTVGtFMnlZVzAwWjZrWUIxVXgxS3NmNXFWV3VTZ0dEOTVrNXJ2c0ZxTkM4MFNLRHozYjl4SG5oUldqWXFKd20xclRVSE5BX0xYbEhwMWhJN1FscmVuSnJicmQ0UmJtTGE4dHV5XzDSAZMBQVVfeXFMTmVha0FkeVZBVE03T1l1bFhUb2ZEMG90RnBQWF9PZDREUzZZOTNWbTFKdGVYWEdJNGNWdkgtd3QzakVqVkprdUpPRHNzWHRrSGNEUkRZNHBieFZ3ZGlRUkJIN3FVY1NmWHhkZDBqOG5WNWt6V2ZWZFRzMWZsRENLaXZpdFFacHgtT09GSnEzdEk1RVNZ?oc=5",
@@ -18100,6 +18429,23 @@
       "category": "Frozen & Grocery",
       "excerpt": "Trade shifts are reshaping the landscape, pushing R&D to make innovation investments work harder and deliver more.",
       "image": "https://imgproxy.divecdn.com/f-5-_k35L1O1G7zOAj-uKOoWh4CHF_YnyK26DP2s31g/g:ce/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Jbm5vdmF0aW9uX0NoYWxsZW5nZV9TcGVlZF9GZWF0dXJlZF9TdG9yeV9JbWFnZS5qcGc=.webp",
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-b946f23e46ea",
+      "title": "Starbucks Just Gave Us a Sneak Peek at Its 2027 Winter Menu—and We’re Here for the Blueberry Cold Foam - Taste of Home",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1waEhGX3EzbVJhTG5SbEFSMXVsMTh5NVdidTBpVEcxbmdvZloyVFFzeTc4YVNYbjBRVmFEZGU0cTFrNEFiaHZ4NkVxUGdmZEdIdHNXM3RjRUo0ckhBV1Z0MDFvemtTd1R2dFJSdlkxYk8?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Taste of Home • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
       "tags": []
     },
     {
@@ -35876,9 +36222,9 @@
       "tags": []
     },
     {
-      "id": "regional-burger-mexican-wire-3ffebcd85a4d",
-      "title": "Del Taco's Best Taco On The Menu Proves Nothing Outshines The Classics - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1YQzQxZkNRa0VxN1FLSmNSTHYwMzBtNGxUd1lCNV9aM0FGY3YybFBNTWdUdU1lZFRHZWtscnJHclFGaW5VSHFSR0RQa1h1NW05TlM1bTNnbWFDN0pOOGt5eWU4WURXcnh2Z05CV09oOTAtUQ?oc=5",
+      "id": "regional-burger-mexican-wire-039957978b5b",
+      "title": "Del Taco's Best Taco On The Menu Proves Nothing Outshines The Classics - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWFgtTTViTjFSSm0yOEhtdG43RXpJOWw1X0xLc2kxamhrb1g3RHpmMFNaaHhpRlJVZEtqY2hNaFpwWE9kWE5wNkR6ZUFDaHpITFBrTmRpVUl0NlBvcVdjYTdsYTZjQkdTMHVUbEhJUHI3QU9qTHc1TGYyMUJzV3g1WHR6X19xbEE?oc=5",
       "sourceId": "regional-burger-mexican-wire",
       "sourceName": "Sliders, Regional Burgers & Mexican Wire",
       "sourceBadgeColor": "#2563eb",
@@ -35888,7 +36234,7 @@
       "brandSlug": "del-taco",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by Tasting Table • Filed under Del Taco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo • Filed under Del Taco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -37940,6 +38286,23 @@
       "tags": []
     },
     {
+      "id": "diners-casual-wire-165aa4895581",
+      "title": "Applebee's Veterans Day menu: 7 free meals, how to get yours - Bergen Record",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZTZSLUgzRTd3X2VRTWtuX3VuVExCc3VyRl9IN01ldFM4ODNuczZuT01GSXNiVEhyYUthQ2tQbnZDa0hjWVZrUDNGOXBDN2hMSlhpb1lmODNicENZM084NW05US1kcHQ0WnVhRGVOeDhXMnVqeTVCZTkzamMtMWZ3eTlTN3U4OGlFX0lfdjhaMlJJVGtjaE9TOEE4eVU0MWw0Q0RsMkN1eGZlYk9Od3hvU1FRV2pNTUk?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-10T08:00:00.000Z",
+      "publishedFormatted": "Nov 10, 2026",
+      "brand": "Applebee's",
+      "brandSlug": "applebees",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Bergen Record • Filed under Applebee's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "official-qsr-coffee-press-60ad86e6ff8e",
       "title": "Commitment to inclusion and accessibility - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MUG84b2I2Z0s3aWJQdEFvZ3g2cGZBa1VDTC1KcHB4bk1zOTZGYWF3cmZ5Z2F3S0NCTEF5SXlXNDJZQWZfMG0xYXZyUWFIYldMOTVjSQ?oc=5",
@@ -37970,23 +38333,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by QSR Web • Filed under Carl's Jr. (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "diners-casual-wire-165aa4895581",
-      "title": "Applebee's Veterans Day menu: 7 free meals, how to get yours - Bergen Record",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZTZSLUgzRTd3X2VRTWtuX3VuVExCc3VyRl9IN01ldFM4ODNuczZuT01GSXNiVEhyYUthQ2tQbnZDa0hjWVZrUDNGOXBDN2hMSlhpb1lmODNicENZM084NW05US1kcHQ0WnVhRGVOeDhXMnVqeTVCZTkzamMtMWZ3eTlTN3U4OGlFX0lfdjhaMlJJVGtjaE9TOEE4eVU0MWw0Q0RsMkN1eGZlYk9Od3hvU1FRV2pNTUk?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-10T08:00:00.000Z",
-      "publishedFormatted": "Nov 10, 2026",
-      "brand": "Applebee's",
-      "brandSlug": "applebees",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Bergen Record • Filed under Applebee's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -38143,6 +38489,23 @@
       ]
     },
     {
+      "id": "rotating-bakeries-scoops-wire-5781bd4d9fd5",
+      "title": "Insomnia Cookies Has New Look and Bigger Vision for the Future - QSR Magazine",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZlNYZ3NOTU1DVmJadlFKd2lwdUozaU9SLW5RbnRVUWxCbnJPQTNoeXZwdmZ4ZTY1WjZZeHhJMXlvRjQ2Y3BIMUd1ZjlRLWJjclRRR2tqck1aSFVyd1UzczJ6OEZ6X2NQVV8xZVBTUWFPUVFBeEpObW9FeW04dDBNRTE1X1N0UHNzcHZsM1FNVWRZN3NzdGlobElFc1NoUQ?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-11-09T08:00:00.000Z",
+      "publishedFormatted": "Nov 9, 2026",
+      "brand": "Insomnia Cookies",
+      "brandSlug": "insomnia-cookies",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by QSR Magazine • Filed under Insomnia Cookies (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-0d9824a090e9",
       "title": "Insomnia Cookies rolls out new heated catering box to keep treats warm for up to three hours - PhillyVoice",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAtajBTeXFtUngzWEQ0TnlsT2FlVEN6S2h0bndPWmxwSjRjZmRCSWpHZWFUUzc2akVBMTh6VUhmNXZONVZ6cklQWjlnMW5VblpvQ1MzMjItNDhIZjU0SWVpTVpBeUszRC1BU0tWaHZYVm5JUWM?oc=5",
@@ -38250,23 +38613,6 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "rotating-bakeries-scoops-wire-5781bd4d9fd5",
-      "title": "Insomnia Cookies Has New Look and Bigger Vision for the Future - QSR Magazine",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZlNYZ3NOTU1DVmJadlFKd2lwdUozaU9SLW5RbnRVUWxCbnJPQTNoeXZwdmZ4ZTY1WjZZeHhJMXlvRjQ2Y3BIMUd1ZjlRLWJjclRRR2tqck1aSFVyd1UzczJ6OEZ6X2NQVV8xZVBTUWFPUVFBeEpObW9FeW04dDBNRTE1X1N0UHNzcHZsM1FNVWRZN3NzdGlobElFc1NoUQ?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "publishedFormatted": "Nov 9, 2026",
-      "brand": "Insomnia Cookies",
-      "brandSlug": "insomnia-cookies",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by QSR Magazine • Filed under Insomnia Cookies (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -38921,23 +39267,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-20aba56ff17f",
-      "title": "This New $1.99 Trader Joe’s Treat Solves a Problem Every Cookie Lover Knows Too Well - Real Simple",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZUFiTkxBek5neVJ3WWhVZkVKZGdMVl9MTXJfaDNTQjdicWFhNXh3c0Q2RklqTlp4dFpXOGZiN1FocTBQTGZLMUYtUkhIbDRsZGlqOGRLdkZOMllhZ1BBNDFFRXhaTkp1cENSaDdLR0lKbTBCcVlMQzg2MFd3MUxIcg?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-11-02T08:00:00.000Z",
-      "publishedFormatted": "Nov 2, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Deal",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-abd7407efab3",
       "title": "7 Brew debuts first food menu - Restaurant Dive",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaDhoeENWSnlLQ1pIdm10R19naTFTZFAzMUdxTUIydUpucU0ta2NGbzZJWEhnSFJrZUJwLVhoMjNFOGp3aUc4SHZKaDhXOG1HVFU2NDNOMXZxMTZjaWFMVG5mS2ZnVHNULTFMdjl5NVhmby1HT2ltM0FTY3pIU3laRFMyQjhCYmw2cDJyaUk0OVBLNU5QMHhRVA?oc=5",
@@ -38951,6 +39280,23 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Restaurant Dive • Filed under 7 Brew Drive-Thru Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-20aba56ff17f",
+      "title": "This New $1.99 Trader Joe’s Treat Solves a Problem Every Cookie Lover Knows Too Well - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZUFiTkxBek5neVJ3WWhVZkVKZGdMVl9MTXJfaDNTQjdicWFhNXh3c0Q2RklqTlp4dFpXOGZiN1FocTBQTGZLMUYtUkhIbDRsZGlqOGRLdkZOMllhZ1BBNDFFRXhaTkp1cENSaDdLR0lKbTBCcVlMQzg2MFd3MUxIcg?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-11-02T08:00:00.000Z",
+      "publishedFormatted": "Nov 2, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Deal",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -40455,6 +40801,23 @@
       "tags": []
     },
     {
+      "id": "cult-grocery-snacks-wire-2e39bfeb0388",
+      "title": "This New ALDI Product Is Better Than The Fan-Favorite Version From Buc-ee’s - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUG5helNfbHhYaTJoM3FxS3JwTkR3TERrY0tvZm9uTFEtejVzWGc1R1dPdlpTZEppZXROU3NpYWxxVV90VjJyVUE3WHVNOTdEaElMMWNUU0E4UXd2LWtEcFF0NnBJR0I5NFNfdTdLOEc0REFPT3J4eXVhXy03VEhQUjVnQS1kb0g0Wl9UV3ZkYWpNQQ?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-10-12T07:00:00.000Z",
+      "publishedFormatted": "Oct 12, 2026",
+      "brand": "Buc-ee's",
+      "brandSlug": "bucees",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Yahoo • Filed under Buc-ee's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "prnewswire-food-drops-5f58d5e9c0b8",
       "title": "Hunt Brothers® Pizza Celebrates 35th Anniversary with Dual Limited Time Offer - PR Newswire",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNOVdHaUpOUVBsR0t5a2MwRE04VEFLZDR0U3hVenBseUNGakdmVTBJc1M2b0J1MkVKNEp5WEU2N293RUg0UzNPeUl4SUlkdmJ3bDZ0VmNtQ1NRMEYxcU8tRnZ0Nm1iMXBha3VIQzNidUphdXdYa3YwWFlTaFBpUDhvZnh0Sjd0amUtcloxSTBUUFR0eVdBN081UW9fWXJ4aTdRRHhyNzQzb3d5dHlLSjNjUEp3RVRBak9jeXVqOWNsYU1WM0tNNEthaV9BVng?oc=5",
@@ -40602,23 +40965,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-96fd7498cb01",
-      "title": "Voodoo Doughnut Creates New Treats with Animation Studio LAIKA - QSR Magazine",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVWZjX1g2UTRzZmdwdHFwd29VUUZYck1JYnhPTHVrRE1FYWJXTGpiQzBIb2oxc2VVUWlYNXRYa1ZsemJWZlM2SllUTm5FcTVkUDFUcHRfazd5Z2hjUzQ1MHVMWlQ3WEg4a3NCM3FNV0Rfa0x0aUVKVUEtcWF1MWpLUVNpU01sOHp5SkUyamozcUVKMWo5WEUwdTFHZnE?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-10-08T07:00:00.000Z",
-      "publishedFormatted": "Oct 8, 2026",
-      "brand": "Voodoo Doughnut",
-      "brandSlug": "voodoo-doughnut",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by QSR Magazine • Filed under Voodoo Doughnut (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-5331494c15bb",
       "title": "Seventh Circuit’s Franco v. Chobani Decision Confirms That FDA Enforcement Discretion Is No Shield Against Consumer Class Actions - Skadden, Arps, Slate, Meagher & Flom",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR0s2dU9YWVBkUUI4Wnk4dmxMU1ZVOFNLRFVCZ2laazY5MTFxWnJ0eEFHak4ydGZWLXpSZXZwRnItdDMwc1FrNHN6LXJZT2FQUzRtS0laVUVNcHpxVXZsRC1IQkowMHNEOFlJc2lBbWNRSGhIOGdHY3I4RlVHVkVmdkFkdmd6dl9PT3JpNUgxalhRSjhJX24zVE4xLW0?oc=5",
@@ -40632,6 +40978,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Skadden, Arps, Slate, Meagher & Flom • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-96fd7498cb01",
+      "title": "Voodoo Doughnut Creates New Treats with Animation Studio LAIKA - QSR Magazine",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVWZjX1g2UTRzZmdwdHFwd29VUUZYck1JYnhPTHVrRE1FYWJXTGpiQzBIb2oxc2VVUWlYNXRYa1ZsemJWZlM2SllUTm5FcTVkUDFUcHRfazd5Z2hjUzQ1MHVMWlQ3WEg4a3NCM3FNV0Rfa0x0aUVKVUEtcWF1MWpLUVNpU01sOHp5SkUyamozcUVKMWo5WEUwdTFHZnE?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-10-08T07:00:00.000Z",
+      "publishedFormatted": "Oct 8, 2026",
+      "brand": "Voodoo Doughnut",
+      "brandSlug": "voodoo-doughnut",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by QSR Magazine • Filed under Voodoo Doughnut (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -40822,23 +41185,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-77a4824cf1cb",
-      "title": "The One Jimmy John’s Menu Item Dietitians Love - EatingWell",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5QbUdqV01jdW15eXI3YnNZblZxVms2azdlenl4ek54UXl3VklCd3J1SnNvZlhrVEplMUFrR0xnUHdUM1lrdFZfRVF1U3R6MklDb202SEM2b1Q3UWx0cE1tX3g3aEpnVmpjcTZOQnpELTBvVVU?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-10-04T07:00:00.000Z",
-      "publishedFormatted": "Oct 4, 2026",
-      "brand": "Jimmy John's",
-      "brandSlug": "jimmy-johns",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by EatingWell • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cpg-breakfast-snacks-bevs-wire-c5e638b97ff7",
       "title": "Not Pillsbury Or Duncan Hines: This Is America's Best-Selling Cake Mix Brand - Mashed",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU1hsMVc4WFdFVkE2OFdHR0ZfMEQ2Sl9QU2ZtSGpGMWc0X3dmU1YtVzVaUE5rOFQyRy1xVVltNzVyaG1SN0t6WWVxY2Zzb09YUUV1RGlXYTdQS29KS0pSc0c5Sjg5T0swZGk3UGl1U0x1anR5MHNCbEFXTm1FOFhNWDA1WTc?oc=5",
@@ -40852,6 +41198,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-77a4824cf1cb",
+      "title": "The One Jimmy John’s Menu Item Dietitians Love - EatingWell",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5QbUdqV01jdW15eXI3YnNZblZxVms2azdlenl4ek54UXl3VklCd3J1SnNvZlhrVEplMUFrR0xnUHdUM1lrdFZfRVF1U3R6MklDb202SEM2b1Q3UWx0cE1tX3g3aEpnVmpjcTZOQnpELTBvVVU?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-10-04T07:00:00.000Z",
+      "publishedFormatted": "Oct 4, 2026",
+      "brand": "Jimmy John's",
+      "brandSlug": "jimmy-johns",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by EatingWell • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -44077,9 +44440,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-7c8cb609015f",
-      "title": "The Best-Selling Boxed Brownie Mix At Walmart Isn't Pillsbury Or Betty Crocker - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcnlTNl9aal9CMmF3NHRkem9ySDA2QVQtVXRNUzZjR0huY1JpVnAwVllYRlZwU3F3akV6bEh0eWUxeWk4NkMyNDZobXV3RUxhS2M1S1NQTlZXWGdSUGxoT2piaEZXS19LcEtCZ2d1TzNmbnZLSjdBeGFnMXUyMksySXBCT3g2d2xRdVF2Q0xpcWZYYnk0dFZFNWVzbEhpX0gzQjdVNWNGR1JMbXNET2c?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-64f4471e014d",
+      "title": "The Best-Selling Boxed Brownie Mix At Walmart Isn't Pillsbury Or Betty Crocker - AOL.com",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE11YXhYbnc3VExFR0VhUlV5TWUtNU00V2V4ZldTd2NvMm9VLXZLUlYzdWFGMmFGWDRUOXQ0T2g5Yl9oSkdCVEtkaDRQakZXYzhYOW50aG9MTkVqOHNyWlQ5dk94RXN2Y2RqX01wZlIySV9SYTdMVFNrdFMybGpSYTQ?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -44089,7 +44452,7 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by AOL.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
