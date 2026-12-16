@@ -1,6 +1,7 @@
 # BrandBite TODO & Ideas Backlog
 
 ## Next Up
+- **Shareable Ratings Social Cards**: Make `/taste` and brand Menu Tracker ratings shareable on social media with an aesthetic, properly sized card (4:5 IG/FB feed & 9:16 Story) so readers can export and share their flavor verdicts.
 - **Supermarket Roundup**: Stage & publish Matty B's next Aisle Hunt / Supermarket Roundup.
 - **Reddit Integration**: Use Matty B's new Reddit account/community for BrandBite (e.g., cross-posting Matty B Reviews, Supermarket Roundups, Daily Bites, or community polls).
 
