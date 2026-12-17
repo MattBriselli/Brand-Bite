@@ -112,6 +112,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-17",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "sporked-889db7827557",
+      "brandSlug": "alani-nu",
+      "crossoverBrandSlugs": [],
+      "category": "Coffee & Drinks",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "alani-nu-peachy-sunrise-energy-2027-flavor-release-info-2026-12-17",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2026/12/NEWS-ALANI-NU-PEACHY-SUNRISE-2026_HEADER.jpg",
+      "label": "Alani Nu — We Know The First New Alani Nu Flavor Of 2027",
+      "publishedIds": {
+        "threads": "18444526531195795",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4v72ddzkj23"
+      },
+      "postedAt": "2026-12-17T19:17:50.853Z"
+    },
+    {
+      "date": "2026-12-17",
       "slot": "morning",
       "kind": "trend",
       "itemId": null,
@@ -1205,6 +1224,11 @@
       "threads": "18293353069294162",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4urq4yola2c",
       "postedAt": "2026-12-17T15:19:25.811Z"
+    },
+    "alani-nu-peachy-sunrise-energy-2027-flavor-release-info-2026-12-17": {
+      "threads": "18444526531195795",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4v72ddzkj23",
+      "postedAt": "2026-12-17T19:17:50.853Z"
     }
   }
 }
