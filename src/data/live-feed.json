@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-17T09:18:00.102Z",
-  "totalItems": 2524,
+  "lastSyncedAt": "2026-12-17T12:17:59.135Z",
+  "totalItems": 2534,
   "archivedItems": 1,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 7
+      "count": 8
     },
     {
       "id": "nosh",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 5
+      "count": 7
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 13
     },
     {
       "id": "coffee-sweets-wire",
@@ -234,7 +234,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 17
     },
     {
       "id": "thetakeout",
@@ -250,7 +250,7 @@
       "url": "https://www.thedailymeal.com/feed/",
       "homepage": "https://www.thedailymeal.com",
       "status": "ok",
-      "count": 5
+      "count": 6
     },
     {
       "id": "foodrepublic",
@@ -346,10 +346,130 @@
       "url": "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     }
   ],
   "items": [
+    {
+      "id": "sporked-e99954b83f87",
+      "title": "Kraft’s Giving Away Its Famous Mac And Cheese Powder For Free",
+      "url": "https://sporked.com/article/kraft-mac-and-cheese-powder-giveaway/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-17T12:11:38.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Kraft Mac & Cheese",
+      "brandSlug": "kraft-mac-and-cheese",
+      "type": "Deal",
+      "category": "Pizza & Italian",
+      "excerpt": "Kraft mac and cheese is a dish of two halves. On one hand, there’s the pasta: Perfectly passable pieces of macaroni, which function primarily as a vessel for flavor. On the other hand, there’s the flavor itself…the cheese powder. The supplier of all things good. Salty, umami, tangy, improbably yellow. The star of the show. The prima donna.",
+      "image": "https://sporked.com/wp-content/uploads/2025/11/NEWS_KRAFT-BLACK-FRIDAY-TV-BOX-2025_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Pasta",
+        "Snacks",
+        "Kraft"
+      ]
+    },
+    {
+      "id": "sporked-d881166c20f2",
+      "title": "Costco’s Latest Ice Cream Drop Looks Like Fried Chicken (Yes, Really)",
+      "url": "https://sporked.com/article/costco-frosty-fun-not-fried-drumsticks/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-17T12:00:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Now, call me old-fashioned, but I like my food to look like what it is. Apparently, though, food brands don’t feel the same. Thus, in the last couple of years – and kinda for longer than that, really) – we’ve had an influx of foods that look like other foods, and not only in forms like the ice cream taco, which approximate the shape and vibe of the savory…",
+      "image": "https://sporked.com/wp-content/uploads/2026/05/NEWS_COSTCO-CHICKEN-STRIPS-2026_HEADER.jpg",
+      "tags": [
+        "Grocery",
+        "Frozen",
+        "Ice Cream",
+        "Costco"
+      ]
+    },
+    {
+      "id": "dailymeal-08b7345d4f15",
+      "title": "The Big Change Panera Bread Made That's Disappointing Customers",
+      "url": "https://www.thedailymeal.com/2347520/change-panera-bread-less-appealing/",
+      "sourceId": "dailymeal",
+      "sourceName": "The Daily Meal",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-12-17T11:39:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Panera Bread",
+      "brandSlug": "panera-bread",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Panera Bread is going through a rocky stretch, and the company is making some changes. Unfortunately, many of these alterations have led to customer complaints.",
+      "image": "https://www.thedailymeal.com/img/gallery/the-big-change-panera-bread-made-thats-disappointing-customers/l-intro-1797394934.jpg",
+      "tags": [
+        "Panera"
+      ]
+    },
+    {
+      "id": "mashed-2700b26528b4",
+      "title": "9 Sam's Club Products That Consistently Disappoint Customers",
+      "url": "https://www.mashed.com/2346533/sams-club-members-mark-products-disappoint-customers/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-17T11:23:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "While there are plenty of products that impress customers at Sam's Club, some of its food items manage to leave shoppers feeling disappointed.",
+      "image": "https://www.mashed.com/img/gallery/9-sams-club-products-that-consistently-disappoint-customers/l-intro-1797345955.jpg",
+      "tags": [
+        "Sam’s Club"
+      ]
+    },
+    {
+      "id": "mashed-3db5e80727dd",
+      "title": "This Is The Hands Down Worst Fast Food Double Cheeseburger",
+      "url": "https://www.mashed.com/2343199/worst-fast-food-double-cheeseburger-sonic/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-17T11:03:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Sonic Drive-In",
+      "brandSlug": "sonic",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Our taste tester didn't love the burger from this fast food chain. It also came with bacon when he didn't ask for it. Find out which spot didn't hit the spot!",
+      "image": "https://www.mashed.com/img/gallery/this-is-the-hands-down-worst-fast-food-double-cheeseburger/l-intro-1796996449.jpg",
+      "tags": [
+        "Sonic Drive-In"
+      ]
+    },
+    {
+      "id": "tastingtable-fe208357ed1f",
+      "title": "The Tender, Beautifully Marbled Beef Cut Trader Joe's Shoppers Are Calling A 'Steal'",
+      "url": "https://www.tastingtable.com/2348730/trader-joes-angus-beef-boneless-rib-roast-affordable/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-17T10:35:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Trader Joe's is paradise for shoppers who love stumbling upon stellar deals, and this beefy seasonal find is bound to be a centerpiece on your holiday table.",
+      "image": "https://www.tastingtable.com/img/gallery/the-tender-beautifully-marbled-beef-cut-trader-joes-shoppers-are-calling-a-steal/l-intro-1797460038.jpg",
+      "tags": [
+        "Trader Joe's"
+      ]
+    },
     {
       "id": "foodbeast-257e2920933d",
       "title": "KiKat’s Newest Flavor Has Harry Potter Fans’ Names All Over It",
@@ -373,6 +493,25 @@
       ]
     },
     {
+      "id": "tastingtable-af5c1f4db911",
+      "title": "The Major Change At One Papa Johns Location That Caused Thousands Of Customers To Avoid The Pizza Chain",
+      "url": "https://www.tastingtable.com/2333069/papa-johns-delivery-customer-complaints-doordash/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-17T04:40:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Papa Johns",
+      "brandSlug": "papa-johns",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Redditors agree on a noticeable issue with Papa Johns deliveries lately, and it seems to stem from a radical but expected management decision.",
+      "image": "https://www.tastingtable.com/img/gallery/the-major-change-at-one-papa-johns-location-that-caused-thousands-of-customers-to-avoid-the-pizza-chain/l-intro-1796744029.jpg",
+      "tags": [
+        "Pizzerias"
+      ]
+    },
+    {
       "id": "pizza-subs-wire-74b3f2317a7c",
       "title": "Jersey Mike's Subs now open on Riley Fuzzel Road in Spring - Community Impact Newspaper",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVUE2TWUtTDhFdGhVLVFNdm8wcUFFc0kzWnJEdGFHZDB3aGpORmRQbTc3Z2lYcktsSE9Zc2lvNjI4c3RibGtsTVp4bExkU3hoWDF6X3dFdW53bEpDZDg1NlhRaW43WXVweU12RExVb25lZ2hkOFl5M2cxTlhmcnJrOU5jZ3FPeHBWTXhvSkhyM2tuU3JfenBxTUw4UkhQTndNdldFR1lOdlZpZVJz?oc=5",
@@ -390,6 +529,25 @@
       "tags": []
     },
     {
+      "id": "tastingtable-3341e205f592",
+      "title": "Aldi's Chicken Items Might Be From This Major Name Brand",
+      "url": "https://www.tastingtable.com/2346015/aldi-chicken-name-brand-tyson/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-17T03:00:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Recent reporting suggests that this major processor and manufacturer is still the powerhouse behind Aldi's frozen chicken brands.",
+      "image": "https://www.tastingtable.com/img/gallery/aldis-chicken-items-might-be-from-this-major-name-brand/l-intro-1796927481.jpg",
+      "tags": [
+        "Stores And Chains"
+      ]
+    },
+    {
       "id": "burger-taco-wire-9561f62b00f3",
       "title": "Taco Bell & Grubhub Team Up For a Special Heated Welcome Mat - Bleeding Cool News",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONGlqemVKNk5UbzBPOHd3d19Bd3UxRTJCWk45M2lhb0lBLUJUUms4Y214eGxrbXBOb0FrdUtvYmhiWl9OblNjdUNfUzFsdmt6Y1huV0NfRzgzY1lWY3ZpNHNJM1VwYldmNXdqMjY1Vk9ITkZSa0dnSVVGdEFzWG1wOEkyV2oyeHIyeUVveGwyMVdNaWQ1Mml2VzdqWlQ?oc=5",
@@ -405,6 +563,27 @@
       "excerpt": "Reported by Bleeding Cool News • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "mashed-7ea1558dc177",
+      "title": "Costco Vs Sam's Club Vodka: Which Store-Brand Bottle Has The Better Value?",
+      "url": "https://www.mashed.com/2342552/kirkland-signature-vs-members-mark-best-vodka/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-17T01:03:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Big box warehouses are great for more affordable options than name brands from higher-end stores, and this is especially true for spirits like vodka.",
+      "image": "https://www.mashed.com/img/gallery/costco-vs-sams-club-vodka-which-store-brand-bottle-has-the-better-value/l-intro-1796930305.jpg",
+      "tags": [
+        "Costco",
+        "Shopping Tips",
+        "Sam’s Club"
+      ]
     },
     {
       "id": "tastingtable-e47249cbdeab",
@@ -755,23 +934,6 @@
       ]
     },
     {
-      "id": "coffee-sweets-wire-543d8ac9eff8",
-      "title": "New year, new menu: Dunkin' unveils its winter drinks and donut lineup - 5newsonline.com",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPbV91Z2pXa2hta000RXhXTlVqVnQxWFdrQmdQSmpPR1N6SUh6a1NGWXRuZ0VseG95UV9McTYtTE5tamc3UTRoU0hRTDlvc3NGTkUzRWFHMGpyTWE0QmhUeE5fSjhRSktMM0RXaEw0NnUzczFPTGx1Nk93Y3pWUHpSRTRlMHZyLWtyWEU1MmhGaWV3c3RRbUJ5UHlFcmRmR1QwZ2xxWTR1c3FHb3hkUjhXcDNUYlljLWZ6UDZiMGhNWW5nMk80Q1pYMmhWTzUyaXNvVXc?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-16T20:53:47.000Z",
-      "publishedFormatted": "Dec 16, 2026",
-      "brand": "Dunkin'",
-      "brandSlug": "dunkin",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by 5newsonline.com • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "thetakeout-e6900c33aa7a",
       "title": "Costco Shoppers Just Spotted This Deal On A Cake Everyone Loves: 'On Sale Tastes Even Better'",
       "url": "https://www.thetakeout.com/2348591/costco-shoppers-spotted-tuxedo-cake-deal/",
@@ -790,6 +952,23 @@
         "News",
         "Stores And Chains"
       ]
+    },
+    {
+      "id": "coffee-sweets-wire-69e0cbf49fe3",
+      "title": "New year, new menu: Dunkin' unveils its winter drinks and donut lineup - WCNC",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNanlUVmhXVnItYWZxZEowcGROUHJsUnJhSVRnV3NvR01iQnVZMVpUY2xtTHFqQVNEU01GNGRRM3l6M2ZrLWZxS2xaYU9JUExScXZBMjJRNDZkbEJDRkVhMVVwTWlSb3A5QkNzeDlHNEI2YkYweE5OSEUycm51M18tVEtXb0NOZG8xWkZzX1c4blRrbTZzRkVuVlVOZTBEMWJKWndaR2M4SU9GMFpKMHhKanNKTXBKNWJxM3JTdHJtR1VCU25oVmo0Zg?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-16T20:48:00.000Z",
+      "publishedFormatted": "Dec 16, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by WCNC • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "fastfoodpost-0552d1716127",
@@ -2423,6 +2602,23 @@
       "tags": []
     },
     {
+      "id": "diners-casual-wire-6842bd400455",
+      "title": "First Watch is giving away free mystery-bag plushies — and your kids will want all 6 - MassLive.com",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMHhPZGN1ODdzelRZUV94WDNXckczYjluUGlXdllwZGtwOW0xYjBXMGYwbGF6TGRPaGNyVUJESFE5cFBVa2pJaXlmN0xKYm8wOXRUN1J0NFZ6Mm5mM1FGMnZDTWFvVWhSQXZSMHhROTdDZG16bnZ1dkFYWDNqUWFoQkVCSzQxLVBkWE5veW5vb2ZudzFnV1BTc1hEVENNcmxCckJiSC1sYXBDTnlDWHBILS05Z0lzTE5HWE1tNzFEZGc5VzZrNDJJeUhiRW5QZHNyTGw1UXpn?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-16T10:30:00.000Z",
+      "publishedFormatted": "Dec 16, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "Deal",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by MassLive.com • Filed under First Watch (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "burger-taco-wire-82741da55a63",
       "title": "McDonald’s vs. Burger King vs. Wendy’s vs. Sonic Drive-In: Which Chain Wins in 2026? - tandoorikitchen.com.au",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPeDVWellGazVjRVFvOVhiRVJzQTFub2xoNUhPcVhYMWp2bzVzRHVVRXNhN0JLcmhmOW9sQjhUVWxrZDFTd01SZ3JKd0ZiYnQ0TkNPemxfQmh2aVdsbUw5QktyZVYzVGxLSXU3NmVuaVZrT0w0SjlPQ0w3LS1jTEthWGhkTi1ZVzFnTzFRSA?oc=5",
@@ -4030,7 +4226,7 @@
     },
     {
       "id": "official-qsr-coffee-press-d484630e43a9",
-      "title": "Sweet Holiday Gift Ideas from Dunkin’® - Dunkin' Donuts",
+      "title": "Sweet Holiday Gift Ideas from Dunkin’® - Dunkin",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdVZ5aGVSeGVyQ1RtcmtfU1AzVTBHd0g4cXQxYnJFRHlTSWFrajdqSXJXWW13U0ZIUjBvSmtnaTZlQjJuSWVhSFd5UTAzZ2UwbzRaUlN3WWNxUGNwZnFjbVJLOURqelB2M3ZFdUo5aGdrMGZYRGp4dDk3M3h6R3UwdkpR?oc=5",
       "sourceId": "official-qsr-coffee-press",
       "sourceName": "Official Fast Food & Coffee Newsrooms",
@@ -4041,7 +4237,7 @@
       "brandSlug": "dunkin",
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Dunkin • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -6209,9 +6405,9 @@
       ]
     },
     {
-      "id": "coffee-sweets-wire-3d6b64dc053b",
-      "title": "Crumbl’s Rotating Menu for the Week of December 14, 2026 - Dickson County Source",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVXRxZXhZaDVSb2FKMnpUNkN6SmFTLVoyQWxGcHRUREllcG9jU3g2cUU4YlJnbC1YOGVzOU51aW5HdVc3ZjdhZ2phc3ppTXNfUTl1aWh4ajRKc1A0ZEJsNDNEcFFmNzRZb2ZoOW91N3JRMkxBeVNLZ0wwVnM0OHVnUTRrM3ZBLU9SZ0JkWW0tRzY?oc=5",
+      "id": "coffee-sweets-wire-5a3d9520fefd",
+      "title": "Crumbl’s Rotating Menu for the Week of December 14, 2026 - Rutherford Source",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOM2hmcndIUGZnWUNJdzVZVGpHUXRaZ1lULVRaeGFKelBEOERCdVJZamo5eDQtUWhVa0dXMGdHdnh3VjJ5Q0d6VjhUSFZBOEpQSHFhR3J0WEVEM1c0d3A2U05tcGpHb1g4cC1ueVFlbHRTcm1NekdFeGQ3eUV6dEJCV0pNcnpyOEFlYlFmTg?oc=5",
       "sourceId": "coffee-sweets-wire",
       "sourceName": "Coffee, Bakery & Sweets Wire",
       "sourceBadgeColor": "#be185d",
@@ -6221,7 +6417,7 @@
       "brandSlug": "crumbl",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by Dickson County Source • Filed under Crumbl (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Rutherford Source • Filed under Crumbl (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -20015,7 +20211,7 @@
     },
     {
       "id": "official-qsr-coffee-press-c5a73ff067e3",
-      "title": "Playful Gifts That Give Back From Dunkin'® and Play-Doh® - Dunkin' Donuts",
+      "title": "Playful Gifts That Give Back From Dunkin'® and Play-Doh® - Dunkin",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9OOFl0WnBxcTlORkt2U0pnU3N0X3FmaEtINF9XSVBUUFJ0dHE4ZmZBcmFkM0poLWdEU0ZSWHhWN2xnS0JaNmRIUmVVYy1YblNSWGswM3M4LXhhLVMzdUtMcTc4eGtOelNZeTRJQ0M2VmN1MHgxVjhZ?oc=5",
       "sourceId": "official-qsr-coffee-press",
       "sourceName": "Official Fast Food & Coffee Newsrooms",
@@ -20026,7 +20222,7 @@
       "brandSlug": "dunkin",
       "type": "News",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Dunkin • Filed under Dunkin' (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -37009,23 +37205,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-ac0cef6fafec",
-      "title": "Order This Underappreciated Jersey Mike's Secret Menu Item For A Refreshing Change Of Flavor - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORDFiVERYZ1FnQTRGOXZuemw5Qi1iLUczQXFhOUtwSUZ0ckE3aWo5VE1pMzlhTnlQaUxXYXQyRVZHVDBlTzZSeHk0d1BKb0RpdEg4ZmE4dU9xU18yMkpwdWZqUkdPemNtS2czY0htQVE1eTJOdXFRMUNBRmw4OUtDNTdzYnNnWmoxdDFkUFlJN25BNDRt?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-28T08:00:00.000Z",
-      "publishedFormatted": "Nov 28, 2026",
-      "brand": "Jersey Mike's",
-      "brandSlug": "jersey-mikes",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Tasting Table • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-ea254fc6ab81",
       "title": "We Tried A Pretty Big Dark Chocolate Peanut Butter Cup From Trader Joe’s - Sporked",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUNZOEZBLTJYUFEtY0xLajVUdHZRYmxJem4wajRRSmZMamJKbG9XUHcybnZwZEJIb3JlZGI3dkFIT2VKUU9ZbXByb3dJWlJFdmRFX01ZTmNEVkF4TU5kYnU4ODJSVEZ6em1NUDFlaXAtS3pOWWlOb2o4a3FxSlBua001MVFSMzV2bXBMVzFfbU9FSWc3N0dydFRfYm9vQjVaR1E?oc=5",
@@ -37039,6 +37218,23 @@
       "type": "Review",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Sporked • Filed under Trader Joe's (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-ac0cef6fafec",
+      "title": "Order This Underappreciated Jersey Mike's Secret Menu Item For A Refreshing Change Of Flavor - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORDFiVERYZ1FnQTRGOXZuemw5Qi1iLUczQXFhOUtwSUZ0ckE3aWo5VE1pMzlhTnlQaUxXYXQyRVZHVDBlTzZSeHk0d1BKb0RpdEg4ZmE4dU9xU18yMkpwdWZqUkdPemNtS2czY0htQVE1eTJOdXFRMUNBRmw4OUtDNTdzYnNnWmoxdDFkUFlJN25BNDRt?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-28T08:00:00.000Z",
+      "publishedFormatted": "Nov 28, 2026",
+      "brand": "Jersey Mike's",
+      "brandSlug": "jersey-mikes",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Tasting Table • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
