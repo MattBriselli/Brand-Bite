@@ -112,6 +112,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-17",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "tastingtable-f4e3e00e6eb6",
+      "brandSlug": "trader-joes",
+      "crossoverBrandSlugs": [],
+      "category": "Frozen & Grocery",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "trader-joes-vegetable-fried-rice-3-taste-deals-2026-2026-12-17",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/this-3-grocery-store-brand-fried-rice-rivals-takeout-its-been-a-fan-favorite-for-over-10-years/l-intro-1796936871.jpg",
+      "label": "Trader Joe's — This $3 Grocery Store Brand Fried Rice Rivals Takeout (It's Been A Fan Favorite For Over 10 Years)",
+      "publishedIds": {
+        "threads": "18248834401315799",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4vmi53wkg23"
+      },
+      "postedAt": "2026-12-17T23:18:04.567Z"
+    },
+    {
+      "date": "2026-12-17",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "sporked-889db7827557",
@@ -1229,6 +1248,11 @@
       "threads": "18444526531195795",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4v72ddzkj23",
       "postedAt": "2026-12-17T19:17:50.853Z"
+    },
+    "trader-joes-vegetable-fried-rice-3-taste-deals-2026-2026-12-17": {
+      "threads": "18248834401315799",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4vmi53wkg23",
+      "postedAt": "2026-12-17T23:18:04.567Z"
     }
   }
 }
