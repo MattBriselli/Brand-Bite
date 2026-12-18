@@ -1,5 +1,44 @@
 [
   {
+    "id": "weekly-2026-12-18-drops",
+    "kind": "weekly",
+    "badge": "Weekly Poll • Dec 18–25",
+    "question": "Which holiday drop this week are you grabbing first?",
+    "subtitle": "Cast your vote in this week’s BrandBite Weekly Poll — tallies update live right here.",
+    "options": [
+      {
+        "id": "taco-bell-taco-bell-brings-bac",
+        "label": "Taco Bell Brings Back Quesarito and Debuts Ghost Pepper Version",
+        "emoji": "🌮",
+        "brandSlug": "taco-bell"
+      },
+      {
+        "id": "costco-costcos-best-winter-",
+        "label": "Costco's Best Winter Holiday Item Of 2026 Is An Iconic Cozy…",
+        "emoji": "🥤",
+        "brandSlug": "costco"
+      },
+      {
+        "id": "mcdonalds-mcdonalds-home-alone",
+        "label": "McDonald's: McDonald’s ‘Home Alone’ holiday meal: How to claim…",
+        "emoji": "🍕",
+        "brandSlug": "mcdonalds"
+      },
+      {
+        "id": "starbucks-starbucks-has-one-mo",
+        "label": "Starbucks Has One More Holiday Surprise Up Its Sleeve With The…",
+        "emoji": "☕",
+        "brandSlug": "starbucks"
+      }
+    ],
+    "publishedAt": "2026-12-18T00:17:52.790Z",
+    "publishedFormatted": "Dec 18, 2026",
+    "closesAt": "2026-12-25T23:59:59.000Z",
+    "featured": true,
+    "relatedHref": "/live",
+    "relatedLabel": "See Live Feed"
+  },
+  {
     "id": "weekly-2026-12-10-drops",
     "kind": "weekly",
     "badge": "Weekly Poll • Dec 10–17",
@@ -34,7 +73,7 @@
     "publishedAt": "2026-12-10T00:17:56.344Z",
     "publishedFormatted": "Dec 10, 2026",
     "closesAt": "2026-12-17T23:59:59.000Z",
-    "featured": true,
+    "featured": false,
     "relatedHref": "/live",
     "relatedLabel": "See Live Feed"
   },
