@@ -2,6 +2,12 @@
   "firedAlerts": [
     {
       "date": "2026-12-18",
+      "trendKey": "category-blitz-frozen-grocery",
+      "label": "Frozen & Grocery Blitz (4 brands)",
+      "firedAt": "2026-12-18T23:17:48.582Z"
+    },
+    {
+      "date": "2026-12-18",
       "trendKey": "sales-wave",
       "label": "Heavy Fast-Food Deal Wave (12 chains)",
       "firedAt": "2026-12-18T19:17:34.214Z"
@@ -116,6 +122,30 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-18",
+      "slot": "evening",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "costco",
+        "chobani",
+        "trader-joes",
+        "subway"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "category-blitz-frozen-grocery",
+      "originalSlug": "category-blitz-frozen-grocery-2026-12-18",
+      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/02549a76-42d0-4d63-9cc4-9bc1f9bcfe47.jpeg",
+      "label": "Special Day / Trend — Frozen & Grocery Blitz (4 brands)",
+      "publishedIds": {
+        "threads": "18143239723632041",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4y4wi47j62v"
+      },
+      "postedAt": "2026-12-18T23:17:48.582Z"
+    },
     {
       "date": "2026-12-18",
       "slot": "afternoon",
@@ -1322,6 +1352,11 @@
       "threads": "18129379360921525",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4xpj3yfnp2i",
       "postedAt": "2026-12-18T19:17:34.214Z"
+    },
+    "category-blitz-frozen-grocery-2026-12-18": {
+      "threads": "18143239723632041",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4y4wi47j62v",
+      "postedAt": "2026-12-18T23:17:48.582Z"
     }
   }
 }
