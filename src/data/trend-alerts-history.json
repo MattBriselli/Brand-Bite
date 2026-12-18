@@ -111,6 +111,27 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-18",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "foodbeast-1f4fc75fe5ea",
+      "brandSlug": "mcdonalds",
+      "crossoverBrandSlugs": [
+        "mcdonalds"
+      ],
+      "category": "Pizza & Italian",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "mcdonalds-home-alone-meal-2026-fries-sauce-socks-2026-12-18",
+      "imageUrl": "https://www.foodbeast.com/wp-content/uploads/2026/11/Endcard_USOptionDisney.png",
+      "label": "McDonald's — McDonald’s Just Turned Home Alone Into A Holiday Meal",
+      "publishedIds": {
+        "threads": "17921998344498797",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4xc56ggjf2n"
+      },
+      "postedAt": "2026-12-18T15:18:13.890Z"
+    },
+    {
       "date": "2026-12-17",
       "slot": "evening",
       "kind": "item",
@@ -1253,6 +1274,11 @@
       "threads": "18248834401315799",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4vmi53wkg23",
       "postedAt": "2026-12-17T23:18:04.567Z"
+    },
+    "mcdonalds-home-alone-meal-2026-fries-sauce-socks-2026-12-18": {
+      "threads": "17921998344498797",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4xc56ggjf2n",
+      "postedAt": "2026-12-18T15:18:13.890Z"
     }
   }
 }
