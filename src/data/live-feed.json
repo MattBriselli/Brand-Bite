@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-18T21:17:58.127Z",
-  "totalItems": 2715,
+  "lastSyncedAt": "2026-12-18T22:03:46.303Z",
+  "totalItems": 2716,
   "archivedItems": 1,
   "liveRunwayDays": 365,
   "sources": [
@@ -18,7 +18,8 @@
       "url": "https://www.theimpulsivebuy.com/wordpress/feed/",
       "homepage": "https://www.theimpulsivebuy.com",
       "status": "ok",
-      "count": 24
+      "error": "HTTP 429",
+      "count": 70
     },
     {
       "id": "sporked",
@@ -154,7 +155,7 @@
       "url": "https://news.google.com/rss/search?q=site:prnewswire.com+(%22limited-time%22+OR+%22new+flavor%22+OR+%22launches+new%22)+(burger+OR+cookie+OR+snack+OR+coffee+OR+pizza+OR+taco+OR+donut)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.prnewswire.com",
       "status": "ok",
-      "count": 7
+      "count": 6
     },
     {
       "id": "businesswire-food-drops",
@@ -234,7 +235,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 17
     },
     {
       "id": "thetakeout",
@@ -350,6 +351,28 @@
     }
   ],
   "items": [
+    {
+      "id": "sporked-e18d83582795",
+      "title": "OREO Is Getting A Brand New Look In 2027",
+      "url": "https://sporked.com/article/oreo-is-getting-a-brand-new-look-in-2027/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-18T21:45:00.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Oreo",
+      "brandSlug": "oreo",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Don’t worry — your favorite Oreos aren’t going anywhere next year. But something big is about to happen with the iconic brand of sandwich cookies. And thanks to an internet leak, we just got our first look at what’s in store for 2027. Back in September 2026, Oreo’s parent company Mondelez International revealed that changes were coming for the Oreo brand.",
+      "image": "https://sporked.com/wp-content/uploads/2024/09/NEWS_0-SUGAR-OREOS_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Cookies",
+        "oreo",
+        "oreo cookies"
+      ]
+    },
     {
       "id": "nrn-dc4023d26e14",
       "title": "Inside Candace Nelson’s journey from cupcakes to pizza to social media star",
@@ -1052,6 +1075,23 @@
       ]
     },
     {
+      "id": "trader-joes-new-drops-263a7543c86d",
+      "title": "Trader Joe’s Discontinues Fan-Favorite Holiday Appetizer - WBZ NewsRadio 1030",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPX3U4cjN4cGNtUGlsM29rRmhMbERDdGNkMG9seEROLXFySHlSemJKYWRDTUdYTWpMM0h6XzlvOEh5ZTVhMEJHZXhiY0RNQmo1MXRyYk10b3IzYWRoajN2cnJaVFdFSWlZNHdLWnhMOGFlT1loSXlwVW5hS2Y4eFlzdlFoYTJqRkhRU1Z1TlRtRGR1OVQ2bWdTVkZLcml3MUM0bkdjZkdrZ3JhNW8?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-12-18T16:04:45.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by WBZ NewsRadio 1030 • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "impulsivebuy-0e69b7d0399f",
       "title": "REVIEW: Alani Nu Winter Wonderland Energy Drink (2026)",
       "url": "https://www.theimpulsivebuy.com/wordpress/2026/12/18/alani-nu-winter-wonderland-energy-drink-2026-review/",
@@ -1153,23 +1193,6 @@
       "crossoverBrandSlugs": [
         "burger-king"
       ]
-    },
-    {
-      "id": "trader-joes-new-drops-e4cadaa4e9e3",
-      "title": "Trader Joe’s Discontinues Fan-Favorite Holiday Appetizer - 700WLW",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcnlRSFliblRQaWV4UGlpX0JqNmlXMjJFRVIxN3o0aEFZbVlCMVEzaHRaOUEzcDdvZGNOcWVaZWI0eTIxQnZ0Sm15R0pIajdlU3MtdlRHNGJQdDd3MmsyQjVTMWFiRXRTcERpZUFpaUcyZTlWVGRlTDgyb2RwaTBLblZCRUhzczJhNUg0WmZ6Q2VlUkJDYmNMbi1Bc2hEN1ByTVRj?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-12-18T15:34:00.000Z",
-      "publishedFormatted": "Dec 18, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by 700WLW • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "tastingtable-fed118a78d98",
@@ -36754,23 +36777,6 @@
       "tags": []
     },
     {
-      "id": "fooddive-5fad2bee878e",
-      "title": "General Mills brings Cinnamon Toast Crunch to the snack aisle",
-      "url": "https://www.fooddive.com/news/cinnamon-toast-crunch-snack-cereal-general-mills/875900/",
-      "sourceId": "fooddive",
-      "sourceName": "Food Dive (CPG & Snacks)",
-      "sourceBadgeColor": "#b45309",
-      "publishedAt": "2026-12-01T14:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "Cinnamon Toast Crunch",
-      "brandSlug": "cinnamon-toast-crunch",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "The Big Squares, which are three times the size of the original, come in a resealable pouch for on-the-go consumers.",
-      "image": "https://imgproxy.divecdn.com/gD3Ue50GIHVV1m6eEZ9wBateV1tiqQbeZSiHgIh_-5w/g:nowe:42:381/c:2911:1645/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9DaW5uYW1vbl9Ub2FzdF9DcnVuY2hfQmlnX1NxYXVyZXNfSEVST18xLWZvdG9yLTIwMjYxMTMwMTQ1MzMxLmpwZw==.webp",
-      "tags": []
-    },
-    {
       "id": "impulsivebuy-58b1e75daf32",
       "title": "New Trader Joe’s Products Spotted — December 1, 2026",
       "url": "https://www.theimpulsivebuy.com/wordpress/2026/12/01/new-trader-joes-products-spotted-december-1-2026/",
@@ -36788,6 +36794,23 @@
       "tags": [
         "Spotted on Shelves"
       ]
+    },
+    {
+      "id": "fooddive-5fad2bee878e",
+      "title": "General Mills brings Cinnamon Toast Crunch to the snack aisle",
+      "url": "https://www.fooddive.com/news/cinnamon-toast-crunch-snack-cereal-general-mills/875900/",
+      "sourceId": "fooddive",
+      "sourceName": "Food Dive (CPG & Snacks)",
+      "sourceBadgeColor": "#b45309",
+      "publishedAt": "2026-12-01T14:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Cinnamon Toast Crunch",
+      "brandSlug": "cinnamon-toast-crunch",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "The Big Squares, which are three times the size of the original, come in a resealable pouch for on-the-go consumers.",
+      "image": "https://imgproxy.divecdn.com/gD3Ue50GIHVV1m6eEZ9wBateV1tiqQbeZSiHgIh_-5w/g:nowe:42:381/c:2911:1645/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9DaW5uYW1vbl9Ub2FzdF9DcnVuY2hfQmlnX1NxYXVyZXNfSEVST18xLWZvdG9yLTIwMjYxMTMwMTQ1MzMxLmpwZw==.webp",
+      "tags": []
     },
     {
       "id": "fooddive-37a381e721b4",
@@ -46779,23 +46802,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-89523d00b0f9",
-      "title": "Cracker Barrel announces country fried turkey sandwich and more for holiday menu lineup - Nation’s Restaurant News",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZVVoeEpoOTdTaEg1V2ZzY1FYSXNaVmtzWjZvaFp1cWd0U0lpSm9uUWctNk9MVDdBNnJvMExKYWFCT3k5QllacTRaQzBvOEhJcXFYSkhiVjUzQnBHWGVwSkJjQzhnZm8zeG5la3E5VW5sZmp5MVF4Ymh2bWZ4VU0xczJONTZmMTVjaDdrd0ZnS1U1ZjJnNVB4bGRQTUtwalNlTnFMTkFJTnlxdXVCZ0wwN1ZjWFpuNGJEZjhEOW9R?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-10-20T07:00:00.000Z",
-      "publishedFormatted": "Oct 20, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "Limited-Time Offer",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Nation’s Restaurant News • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cpg-breakfast-snacks-bevs-wire-be6ba9d86f7b",
       "title": "Don't Always Reach For Betty Crocker Or Pillsbury: The Best Gluten-Free Brownies Are From This Overlooked Boxed Mix - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQc2NHLWFERnJuV1BZNUZGSmNoOXg1TzVpa25JSzVCaFJrNEo3S19tUG84c1paT2VuQnNnSnJKcnBRNnlhNmliZW1uNUlZekNQbnZCaXlRZnVaaFNjc2dJODNlVllGamlnbDNGUm5la3podWdBdU92VlNEMFJXMFhFbnpfZEprdHpyWGIzVXVadWJ0bndOc1QxcDVsOA?oc=5",
@@ -46809,6 +46815,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-89523d00b0f9",
+      "title": "Cracker Barrel announces country fried turkey sandwich and more for holiday menu lineup - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZVVoeEpoOTdTaEg1V2ZzY1FYSXNaVmtzWjZvaFp1cWd0U0lpSm9uUWctNk9MVDdBNnJvMExKYWFCT3k5QllacTRaQzBvOEhJcXFYSkhiVjUzQnBHWGVwSkJjQzhnZm8zeG5la3E5VW5sZmp5MVF4Ymh2bWZ4VU0xczJONTZmMTVjaDdrd0ZnS1U1ZjJnNVB4bGRQTUtwalNlTnFMTkFJTnlxdXVCZ0wwN1ZjWFpuNGJEZjhEOW9R?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-10-20T07:00:00.000Z",
+      "publishedFormatted": "Oct 20, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "Limited-Time Offer",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
