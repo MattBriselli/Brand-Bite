@@ -124,6 +124,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-19",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "delish-5e796a2e604d",
+      "brandSlug": "panda-express",
+      "crossoverBrandSlugs": [
+        "panda-express",
+        "pf-changs"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "panda-express-vs-p-f-changs-taste-test-results-2026-2026-12-19",
+      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/a7b041e4-b8d3-4581-8a3a-6d5dd0d8775e.jpeg",
+      "label": "Panda Express — I Tried 8 Dishes At Panda Express & P.F. Chang’s—Is The Price Difference Worth It?",
+      "publishedIds": {
+        "threads": "18141934714814836",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n52ng5pqpm2h"
+      },
+      "postedAt": "2026-12-19T23:18:08.067Z"
+    },
+    {
+      "date": "2026-12-19",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "tastingtable-b9dc9a690805",
@@ -1410,6 +1432,11 @@
       "threads": "17909871357355956",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n527xae3iq22",
       "postedAt": "2026-12-19T19:17:10.376Z"
+    },
+    "panda-express-vs-p-f-changs-taste-test-results-2026-2026-12-19": {
+      "threads": "18141934714814836",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n52ng5pqpm2h",
+      "postedAt": "2026-12-19T23:18:08.067Z"
     }
   }
 }
