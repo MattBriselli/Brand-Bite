@@ -124,6 +124,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-19",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "tastingtable-b9dc9a690805",
+      "brandSlug": "taco-bell",
+      "crossoverBrandSlugs": [
+        "taco-bell",
+        "kfc"
+      ],
+      "category": "Tacos & Burritos",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "mcdonalds-outperforms-kfc-taco-bell-2026-sales-locations-compare-2026-12-19",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/the-major-fast-food-chain-that-outperforms-kfc-and-taco-bell-combined/l-intro-1797023582.jpg",
+      "label": "Taco Bell — The Major Fast Food Chain That Outperforms KFC And Taco Bell Combined",
+      "publishedIds": {
+        "threads": "17909871357355956",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n527xae3iq22"
+      },
+      "postedAt": "2026-12-19T19:17:10.376Z"
+    },
+    {
+      "date": "2026-12-19",
       "slot": "morning",
       "kind": "item",
       "itemId": "delish-bd54cbe6ebc3",
@@ -1383,6 +1405,11 @@
       "threads": "18357156523267873",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4zskdym7t2c",
       "postedAt": "2026-12-19T15:17:24.668Z"
+    },
+    "mcdonalds-outperforms-kfc-taco-bell-2026-sales-locations-compare-2026-12-19": {
+      "threads": "17909871357355956",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n527xae3iq22",
+      "postedAt": "2026-12-19T19:17:10.376Z"
     }
   }
 }
