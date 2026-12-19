@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-19T18:17:59.014Z",
-  "totalItems": 2768,
+  "lastSyncedAt": "2026-12-19T19:08:23.583Z",
+  "totalItems": 2769,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 9
+      "count": 8
     },
     {
       "id": "nosh",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 8
+      "count": 7
     },
     {
       "id": "burger-taco-wire",
@@ -234,7 +234,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 16
+      "count": 15
     },
     {
       "id": "thetakeout",
@@ -250,7 +250,7 @@
       "url": "https://www.thedailymeal.com/feed/",
       "homepage": "https://www.thedailymeal.com",
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     {
       "id": "foodrepublic",
@@ -705,6 +705,23 @@
       "tags": [
         "Costco"
       ]
+    },
+    {
+      "id": "chicken-wings-wire-701e93e3f053",
+      "title": "Popeyes® Unveils Dunk N'dust, A Chef-Crafted Chicken Innovation Bringing A New Dimension To Bold Louisiana Flavors - Mena FN",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQMzRyTzFiX0VnVXJWNVFMdWZ2RGt2NnJSWUQ0aHpnV3FFQVpkTU94bWQtWlFKc1dPMVZad1V4Zi14TjhfRk96UmFNUkJwQTkxZzBPYUdkVWhNWW1oUThDMW41RExDTDAwbWdrb0dMaU5FcHA5UTZudEJSRm40MlhXNTIwb2p3YVpBNmVndjdyTm5QWFpvQ2taM1Vsd1AzLVBzUUl1bEs1YnZxSVkzSDBqRERVSjBDMWFhdF9JbjdHaHIxRnB2UG9vRWVSTVdEVjFRLWRvTHkza0E?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-19T15:35:33.000Z",
+      "publishedFormatted": "Dec 19, 2026",
+      "brand": "Popeyes",
+      "brandSlug": "popeyes",
+      "type": "Limited-Time Offer",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Mena FN • Filed under Popeyes (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "thetakeout-85593c8fc76d",
@@ -1933,6 +1950,23 @@
       ]
     },
     {
+      "id": "trader-joes-new-drops-263a7543c86d",
+      "title": "Trader Joe’s Discontinues Fan-Favorite Holiday Appetizer - WBZ NewsRadio 1030",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPX3U4cjN4cGNtUGlsM29rRmhMbERDdGNkMG9seEROLXFySHlSemJKYWRDTUdYTWpMM0h6XzlvOEh5ZTVhMEJHZXhiY0RNQmo1MXRyYk10b3IzYWRoajN2cnJaVFdFSWlZNHdLWnhMOGFlT1loSXlwVW5hS2Y4eFlzdlFoYTJqRkhRU1Z1TlRtRGR1OVQ2bWdTVkZLcml3MUM0bkdjZkdrZ3JhNW8?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-12-18T16:04:45.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by WBZ NewsRadio 1030 • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "impulsivebuy-0e69b7d0399f",
       "title": "REVIEW: Alani Nu Winter Wonderland Energy Drink (2026)",
       "url": "https://www.theimpulsivebuy.com/wordpress/2026/12/18/alani-nu-winter-wonderland-energy-drink-2026-review/",
@@ -2034,23 +2068,6 @@
       "crossoverBrandSlugs": [
         "burger-king"
       ]
-    },
-    {
-      "id": "trader-joes-new-drops-1615d2aecc5e",
-      "title": "Trader Joe’s Discontinues Fan-Favorite Holiday Appetizer - 106.7 Lite FM",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSm9vZGZDMHNhVHIwWXpVVzFwNGxXZUZzbjhxTDhHYzZ2UHRCdFYzSFFNY0ZtcWdWWlk5NnVxakNDSU10ZkE3UlAtZVkwVURReXhBNlJSa1BCSm5HVldFWmQ1cmRJY0JtWDZUdnl1YmotNnZtbUJISzQtMk41ck5ZT3VTMDZzMW9EQkw5VV9VdlBhczhybWdfQUFHT1Q2dVJnTEJB?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-12-18T15:34:00.000Z",
-      "publishedFormatted": "Dec 18, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by 106.7 Lite FM • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "tastingtable-fed118a78d98",
@@ -34844,6 +34861,23 @@
       "tags": []
     },
     {
+      "id": "diners-casual-wire-11d4f8e9fc30",
+      "title": "Cracker Barrel’s recovery is just getting started - Restaurant Business",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZHZpR3FVVFJUUG1pUGJ2UUNHaTdBWVFnLVJJUVlwVjJPUHZWSmg2WHpyR0dFdThTR2hYSXVJSWlYTUNydmtrTU9BSWZ6TzB4WEtCQkVyLXF0MGpRTkRKSGlmdVhXV0M0czYtQllFWGpOOTZtejhZVXhHNW5Dckx0ZXF2eElvbzNLdmVYcDVvNFBpY0VYXzU1Rg?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by Restaurant Business • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-666e3b061c74",
       "title": "National Cookie Day 2026: Best deals from Insomnia Cookies, Dunkin' - Pensacola News Journal",
       "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPSXhFemlaeDV6LUhjRmE1OWxJeFN2b3lUTkl2bnVuT0NxMFFxWkJXOWdLd1d3ZVowUzNRLXRtX0RGcGxxOXdZMTdvcmpOLTZESFhCcXkzZC1IWHdob3VEVHhPRlNfWF9wVGhfeEcwVlNaNl9WUWhBelR1ZzdlM0stZ2dyYmF2WG5DX1pPZWNvM2hLNG41eV9xSy1zYVdqOV94akUwWVlVZmxmZmRoakVhSUlKUGtBMnFScjRfSUJ4Z04yS3ZlOUhVZXZ2YlBPU2d3Q1hyRnkzVjhhbm1KX19nT1owd2RRa1EwSmFXQkZxZk1vUlZx?oc=5",
@@ -34870,23 +34904,6 @@
         "dunkin",
         "insomnia-cookies"
       ]
-    },
-    {
-      "id": "diners-casual-wire-11d4f8e9fc30",
-      "title": "Cracker Barrel’s recovery is just getting started - Restaurant Business",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZHZpR3FVVFJUUG1pUGJ2UUNHaTdBWVFnLVJJUVlwVjJPUHZWSmg2WHpyR0dFdThTR2hYSXVJSWlYTUNydmtrTU9BSWZ6TzB4WEtCQkVyLXF0MGpRTkRKSGlmdVhXV0M0czYtQllFWGpOOTZtejhZVXhHNW5Dckx0ZXF2eElvbzNLdmVYcDVvNFBpY0VYXzU1Rg?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "News",
-      "category": "Chips & Crisps",
-      "excerpt": "Reported by Restaurant Business • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "candy-chips-grocery-wire-6ec0c571b5f8",
