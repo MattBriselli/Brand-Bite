@@ -123,6 +123,27 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-19",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "delish-bd54cbe6ebc3",
+      "brandSlug": "burger-king",
+      "crossoverBrandSlugs": [
+        "burger-king"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "burger-king-snoopy-beanie-giveaway-2026-free-hats-how-to-get-one-2026-12-19",
+      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/85a38a98-648a-4020-9eab-85aca8a480df.jpg",
+      "label": "Burger King — Burger King Is Giving Away 100,000 Free Snoopy Beanies—Here’s How To Get One",
+      "publishedIds": {
+        "threads": "18357156523267873",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4zskdym7t2c"
+      },
+      "postedAt": "2026-12-19T15:17:24.668Z"
+    },
+    {
       "date": "2026-12-18",
       "slot": "evening",
       "kind": "trend",
@@ -1357,6 +1378,11 @@
       "threads": "18143239723632041",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4y4wi47j62v",
       "postedAt": "2026-12-18T23:17:48.582Z"
+    },
+    "burger-king-snoopy-beanie-giveaway-2026-free-hats-how-to-get-one-2026-12-19": {
+      "threads": "18357156523267873",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n4zskdym7t2c",
+      "postedAt": "2026-12-19T15:17:24.668Z"
     }
   }
 }
