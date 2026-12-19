@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-18T22:03:46.303Z",
-  "totalItems": 2716,
+  "lastSyncedAt": "2026-12-19T00:17:56.559Z",
+  "totalItems": 2721,
   "archivedItems": 1,
   "liveRunwayDays": 365,
   "sources": [
@@ -18,8 +18,7 @@
       "url": "https://www.theimpulsivebuy.com/wordpress/feed/",
       "homepage": "https://www.theimpulsivebuy.com",
       "status": "ok",
-      "error": "HTTP 429",
-      "count": 70
+      "count": 24
     },
     {
       "id": "sporked",
@@ -43,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 9
+      "count": 10
     },
     {
       "id": "nosh",
@@ -91,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 21
+      "count": 22
     },
     {
       "id": "coffee-sweets-wire",
@@ -347,10 +346,109 @@
       "url": "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 7
+      "count": 6
     }
   ],
   "items": [
+    {
+      "id": "foodbeast-b48eeb1907e4",
+      "title": "Jack In The Box’s New Sprite Plays A Trick On Your Taste Buds",
+      "url": "https://www.foodbeast.com/news/jack-in-the-box-chill-sprite-smashberry/",
+      "sourceId": "foodbeast",
+      "sourceName": "Foodbeast",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-18T23:43:15.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Jack in the Box",
+      "brandSlug": "jack-in-the-box",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "After several rounds of testing, Coca-Cola figured out how to make the last sip of a Sprite feel colder than the first. Jack in the…",
+      "image": "https://www.foodbeast.com/wp-content/uploads/2026/12/Sprite.jpg",
+      "tags": [
+        "Eating Out",
+        "Innovation",
+        "beverages",
+        "Coca-Cola"
+      ]
+    },
+    {
+      "id": "coffee-sweets-wire-b38751084229",
+      "title": "Dunkin’ banana milk and protein drinks arrive Dec. 30 - CT Insider",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObEVaNkVxdHUzWjczXy10RWdJdl9SMkZ6ay1YcHVOMXkxcmtVOUhKc1A4U2dXUzBoV1k5Y3paT09BakZ2bE9SMlRwZ0U2enJNSkJ3OUlTTXd2NjNxTUlRYnhHUDVfbXd5TTBMUjZUenliNkhXb1F0cmRYYTFiRG9jZENyaEpJdkZZTFBTM3JMRE1hQmtWVmNENldVbk8?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-18T23:26:04.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by CT Insider • Filed under Dunkin' (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "sporked-a418202e47ee",
+      "title": "We Tried KFC’s 12th Spice Meal",
+      "url": "https://sporked.com/article/we-tried-kfcs-12th-spice-meal/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-18T23:15:15.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "Review",
+      "category": "Chicken & Wings",
+      "excerpt": "At this point, I’m sure you’re aware that there are two big movies hitting theaters this weekend. And, whether or not you are making an effort to run out and see Dune 3 or Avengers: Doomsday first, one thing is for sure: both movies are going to extraordinary lengths in collaborating with restaurants across the United States to celebrate their debut.",
+      "image": "https://sporked.com/wp-content/uploads/2026/11/NEWS-KFC-DUNE-PART-3-12TH-SPICE-MEAL-2026_HEADER.jpg",
+      "tags": [
+        "Restaurants",
+        "Fast Food",
+        "Food",
+        "Seasonal"
+      ]
+    },
+    {
+      "id": "mashed-5996862a99a6",
+      "title": "The Frozen Breakfast Staple That's 22% Cheaper At Aldi Vs Dollar Tree",
+      "url": "https://www.mashed.com/2351118/frozen-breakfast-staple-cheaper-22-pecent-cheaper-aldi-than-dollar-tree/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-18T23:03:00.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "With busy holiday households and kids home for an extended school break, getting the most bang for your breakfast buck can go far.",
+      "image": "https://www.mashed.com/img/gallery/the-frozen-breakfast-staple-thats-22-cheaper-at-aldi-vs-dollar-tree/l-intro-1797623863.jpg",
+      "tags": [
+        "Aldi"
+      ]
+    },
+    {
+      "id": "tastingtable-0c33bba9dbaf",
+      "title": "Grilled Cheese Burrito Vs Beefy 5-Layer Burrito: Which Taco Bell Item Deserves Your Order?",
+      "url": "https://www.tastingtable.com/2337038/grilled-cheese-burrito-vs-five-layer-burrito-better-taco-bell-item/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-18T23:00:00.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Seasoned beef and plenty of cheese are a good start for any Taco Bell burrito. In our taste test, the sauce and texture mattered more than we expected.",
+      "image": "https://www.tastingtable.com/img/gallery/grilled-cheese-burrito-vs-beefy-5-layer-burrito-which-taco-bell-item-deserves-your-order/l-intro-1796397185.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
     {
       "id": "sporked-e18d83582795",
       "title": "OREO Is Getting A Brand New Look In 2027",
@@ -8111,23 +8209,6 @@
       ]
     },
     {
-      "id": "diners-casual-wire-6d5d5850cd77",
-      "title": "Cava brings back menu favorites, adds digital-only salmon bowl - Fast Casual",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM1JPeW9rNE9tZ0F6NHhSWUVSb1M4RjR6ckM2S3ZjV24zNUF3TjdQemJWbGZwMXhNX1M4ekhCWUlLazJWUmhJemtlNWRGQUt2azdUYmhMZU50SUZLbEpSeUxkZWM5aWV1cVAtS0h0dVVqajFPYXMyanFtOWgtUEVXcXI5QzRzTlNkM3lMRVhSbUVPSzY5bk9sZXB3?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-12-15T11:00:00.000Z",
-      "publishedFormatted": "Dec 15, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Fast Casual • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "burger-taco-wire-1a42bdcf3006",
       "title": "This surprising new Culver’s burger has fans raving — but you may have to hunt one down to try it - AL.com",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNN0Rjc1poeVpmSXh3dFMyaTlSZU9WeWJNUnR5Y3kzS3F1dkhObEZMNHV4eFdvTURMVTVabkVPYU1qb1lRT01mc3ctSFNiUFJGMlpVRDFwVExnWE9oMjU4a0JZbDN2anlfeTVlbmp1VDJ0ZGJFQVV6cHdLZWMzaVl5WHZaNHlKSFZKVnpoSkhtWmJna1JSOFRDWjJZRWhROVZqTzhmaFQwZjM0MElPeEltQzNxSzJmU0p1NVlrWmF5SkZlUTcwNnB3TlRZZ9IB3wFBVV95cUxQSWhXMjVDMUk5cWU3OEJYMVEwRGpqTGtKNEZmd1l5dVZKdm1fUEJJbTMzb2hsSE1ZM0FiNjVDaG1mbWtBSUN4SjE4QmllcG9oUDY1YW5TYXpXV1llR3hhV01nN1hqWllXQ0pyTldEak1BUHpEcGxiWGF1WDdMMFdvaVJkOGNEX3NxLVc0U0FvQUx0bEVxa0EyZWhjbDNER2EyNnNiaGpvcUY2RzMyYTdLOHpZWDJ3d0VHdU1uU3kzVnI0anFqbGdvY204T1NfYTh4ZE40V1dHUlZOaGtUME9v?oc=5",
@@ -8141,6 +8222,23 @@
       "type": "News",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by AL.com • Filed under Culver's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-6d5d5850cd77",
+      "title": "Cava brings back menu favorites, adds digital-only salmon bowl - Fast Casual",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPM1JPeW9rNE9tZ0F6NHhSWUVSb1M4RjR6ckM2S3ZjV24zNUF3TjdQemJWbGZwMXhNX1M4ekhCWUlLazJWUmhJemtlNWRGQUt2azdUYmhMZU50SUZLbEpSeUxkZWM5aWV1cVAtS0h0dVVqajFPYXMyanFtOWgtUEVXcXI5QzRzTlNkM3lMRVhSbUVPSzY5bk9sZXB3?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-15T11:00:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Fast Casual • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -29314,23 +29412,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-cad4121f9b72",
-      "title": "7 Brew’s Holiday Menu Has A Fruity Twist - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBTWHdRMnB5Z2toMy1zalRUd2swSVBJUG9jSzNPY1oyMlVZZmlydTktdTdIZU55YnRIYk0tY0lneTE5dllYUFFsZnJwaFV1RU9XT2hFWXVzczNRUnl6?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-04T08:00:00.000Z",
-      "publishedFormatted": "Dec 4, 2026",
-      "brand": "7 Brew Drive-Thru Coffee",
-      "brandSlug": "7-brew",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Sporked • Filed under 7 Brew Drive-Thru Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-ea57f0e401bd",
       "title": "Insomnia Cookies Celebrates National Cookie Day With a New Flavor and It's Only Available for 24 Hours - Parade Magazine",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNHJwN3Z2Y3ZTQ25iWkVfNm9yTlBfNDZWbWpZNXdtazlFRFoxcmprVDNBemx4YmFCckFIUWY0VFh6VlVqQkhZenJSVVVHUlRCUzJQV2N1WGVIckl2cXRtTXk0N0RLb0k4MGc1OXNrb3hSUXlhckMwYjlCVm96blpaMWJUakRVdG1zQzB6VUUyWjZTVkRsck5NX3pXTUFKVENmUVRkVVhxakZHTzJzazY1RG9GejJDRXp0OU5jYXh0UXhHLW8?oc=5",
@@ -29344,6 +29425,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Parade Magazine • Filed under Insomnia Cookies (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-cad4121f9b72",
+      "title": "7 Brew’s Holiday Menu Has A Fruity Twist - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBTWHdRMnB5Z2toMy1zalRUd2swSVBJUG9jSzNPY1oyMlVZZmlydTktdTdIZU55YnRIYk0tY0lneTE5dllYUFFsZnJwaFV1RU9XT2hFWXVzczNRUnl6?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-04T08:00:00.000Z",
+      "publishedFormatted": "Dec 4, 2026",
+      "brand": "7 Brew Drive-Thru Coffee",
+      "brandSlug": "7-brew",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Sporked • Filed under 7 Brew Drive-Thru Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -36777,6 +36875,23 @@
       "tags": []
     },
     {
+      "id": "fooddive-5fad2bee878e",
+      "title": "General Mills brings Cinnamon Toast Crunch to the snack aisle",
+      "url": "https://www.fooddive.com/news/cinnamon-toast-crunch-snack-cereal-general-mills/875900/",
+      "sourceId": "fooddive",
+      "sourceName": "Food Dive (CPG & Snacks)",
+      "sourceBadgeColor": "#b45309",
+      "publishedAt": "2026-12-01T14:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Cinnamon Toast Crunch",
+      "brandSlug": "cinnamon-toast-crunch",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "The Big Squares, which are three times the size of the original, come in a resealable pouch for on-the-go consumers.",
+      "image": "https://imgproxy.divecdn.com/gD3Ue50GIHVV1m6eEZ9wBateV1tiqQbeZSiHgIh_-5w/g:nowe:42:381/c:2911:1645/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9DaW5uYW1vbl9Ub2FzdF9DcnVuY2hfQmlnX1NxYXVyZXNfSEVST18xLWZvdG9yLTIwMjYxMTMwMTQ1MzMxLmpwZw==.webp",
+      "tags": []
+    },
+    {
       "id": "impulsivebuy-58b1e75daf32",
       "title": "New Trader Joe’s Products Spotted — December 1, 2026",
       "url": "https://www.theimpulsivebuy.com/wordpress/2026/12/01/new-trader-joes-products-spotted-december-1-2026/",
@@ -36794,23 +36909,6 @@
       "tags": [
         "Spotted on Shelves"
       ]
-    },
-    {
-      "id": "fooddive-5fad2bee878e",
-      "title": "General Mills brings Cinnamon Toast Crunch to the snack aisle",
-      "url": "https://www.fooddive.com/news/cinnamon-toast-crunch-snack-cereal-general-mills/875900/",
-      "sourceId": "fooddive",
-      "sourceName": "Food Dive (CPG & Snacks)",
-      "sourceBadgeColor": "#b45309",
-      "publishedAt": "2026-12-01T14:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "Cinnamon Toast Crunch",
-      "brandSlug": "cinnamon-toast-crunch",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "The Big Squares, which are three times the size of the original, come in a resealable pouch for on-the-go consumers.",
-      "image": "https://imgproxy.divecdn.com/gD3Ue50GIHVV1m6eEZ9wBateV1tiqQbeZSiHgIh_-5w/g:nowe:42:381/c:2911:1645/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9DaW5uYW1vbl9Ub2FzdF9DcnVuY2hfQmlnX1NxYXVyZXNfSEVST18xLWZvdG9yLTIwMjYxMTMwMTQ1MzMxLmpwZw==.webp",
-      "tags": []
     },
     {
       "id": "fooddive-37a381e721b4",
@@ -46802,23 +46900,6 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-be6ba9d86f7b",
-      "title": "Don't Always Reach For Betty Crocker Or Pillsbury: The Best Gluten-Free Brownies Are From This Overlooked Boxed Mix - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQc2NHLWFERnJuV1BZNUZGSmNoOXg1TzVpa25JSzVCaFJrNEo3S19tUG84c1paT2VuQnNnSnJKcnBRNnlhNmliZW1uNUlZekNQbnZCaXlRZnVaaFNjc2dJODNlVllGamlnbDNGUm5la3podWdBdU92VlNEMFJXMFhFbnpfZEprdHpyWGIzVXVadWJ0bndOc1QxcDVsOA?oc=5",
-      "sourceId": "cpg-breakfast-snacks-bevs-wire",
-      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-10-20T07:00:00.000Z",
-      "publishedFormatted": "Oct 20, 2026",
-      "brand": "Pillsbury",
-      "brandSlug": "pillsbury",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-89523d00b0f9",
       "title": "Cracker Barrel announces country fried turkey sandwich and more for holiday menu lineup - Nation’s Restaurant News",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZVVoeEpoOTdTaEg1V2ZzY1FYSXNaVmtzWjZvaFp1cWd0U0lpSm9uUWctNk9MVDdBNnJvMExKYWFCT3k5QllacTRaQzBvOEhJcXFYSkhiVjUzQnBHWGVwSkJjQzhnZm8zeG5la3E5VW5sZmp5MVF4Ymh2bWZ4VU0xczJONTZmMTVjaDdrd0ZnS1U1ZjJnNVB4bGRQTUtwalNlTnFMTkFJTnlxdXVCZ0wwN1ZjWFpuNGJEZjhEOW9R?oc=5",
@@ -46832,6 +46913,23 @@
       "type": "Limited-Time Offer",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Nation’s Restaurant News • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cpg-breakfast-snacks-bevs-wire-be6ba9d86f7b",
+      "title": "Don't Always Reach For Betty Crocker Or Pillsbury: The Best Gluten-Free Brownies Are From This Overlooked Boxed Mix - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQc2NHLWFERnJuV1BZNUZGSmNoOXg1TzVpa25JSzVCaFJrNEo3S19tUG84c1paT2VuQnNnSnJKcnBRNnlhNmliZW1uNUlZekNQbnZCaXlRZnVaaFNjc2dJODNlVllGamlnbDNGUm5la3podWdBdU92VlNEMFJXMFhFbnpfZEprdHpyWGIzVXVadWJ0bndOc1QxcDVsOA?oc=5",
+      "sourceId": "cpg-breakfast-snacks-bevs-wire",
+      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-10-20T07:00:00.000Z",
+      "publishedFormatted": "Oct 20, 2026",
+      "brand": "Pillsbury",
+      "brandSlug": "pillsbury",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -47600,23 +47698,6 @@
       ]
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-c5e638b97ff7",
-      "title": "Not Pillsbury Or Duncan Hines: This Is America's Best-Selling Cake Mix Brand - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU1hsMVc4WFdFVkE2OFdHR0ZfMEQ2Sl9QU2ZtSGpGMWc0X3dmU1YtVzVaUE5rOFQyRy1xVVltNzVyaG1SN0t6WWVxY2Zzb09YUUV1RGlXYTdQS29KS0pSc0c5Sjg5T0swZGk3UGl1U0x1anR5MHNCbEFXTm1FOFhNWDA1WTc?oc=5",
-      "sourceId": "cpg-breakfast-snacks-bevs-wire",
-      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-10-04T07:00:00.000Z",
-      "publishedFormatted": "Oct 4, 2026",
-      "brand": "Pillsbury",
-      "brandSlug": "pillsbury",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Mashed • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "pizza-subs-wire-77a4824cf1cb",
       "title": "The One Jimmy John’s Menu Item Dietitians Love - EatingWell",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5QbUdqV01jdW15eXI3YnNZblZxVms2azdlenl4ek54UXl3VklCd3J1SnNvZlhrVEplMUFrR0xnUHdUM1lrdFZfRVF1U3R6MklDb202SEM2b1Q3UWx0cE1tX3g3aEpnVmpjcTZOQnpELTBvVVU?oc=5",
@@ -47630,6 +47711,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by EatingWell • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cpg-breakfast-snacks-bevs-wire-c5e638b97ff7",
+      "title": "Not Pillsbury Or Duncan Hines: This Is America's Best-Selling Cake Mix Brand - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU1hsMVc4WFdFVkE2OFdHR0ZfMEQ2Sl9QU2ZtSGpGMWc0X3dmU1YtVzVaUE5rOFQyRy1xVVltNzVyaG1SN0t6WWVxY2Zzb09YUUV1RGlXYTdQS29KS0pSc0c5Sjg5T0swZGk3UGl1U0x1anR5MHNCbEFXTm1FOFhNWDA1WTc?oc=5",
+      "sourceId": "cpg-breakfast-snacks-bevs-wire",
+      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-10-04T07:00:00.000Z",
+      "publishedFormatted": "Oct 4, 2026",
+      "brand": "Pillsbury",
+      "brandSlug": "pillsbury",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Mashed • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -52482,23 +52580,6 @@
       "tags": []
     },
     {
-      "id": "cult-grocery-snacks-wire-454b115e1fec",
-      "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-02-05T08:00:00.000Z",
-      "publishedFormatted": "Feb 5, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-qsr-coffee-press-70fcec19b009",
       "title": "Score a Free Starbucks Coffee on Monday, Feb. 9 - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GWUVBNUJtT1pxWFdza0UteW05WFVuQUdMUFhfS3VKdFB2Q292d25pcS1jTUtsZENKaThvd0VpRjdkY3ZrNUtFLWUwWF9sUDF2aTg3eEpEYw?oc=5",
@@ -52512,6 +52593,23 @@
       "type": "Deal",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-454b115e1fec",
+      "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-02-05T08:00:00.000Z",
+      "publishedFormatted": "Feb 5, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
