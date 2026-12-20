@@ -116,23 +116,32 @@ export default function DealsPage() {
     }
 
     for (const entry of structured) {
-      const clean = entry.code.trim();
-      if (!clean || seenCodes.has(clean.toUpperCase())) continue;
-      seenCodes.add(clean.toUpperCase());
-      activeCodes.push({
-        code: clean,
-        brand: entry.label || art.brand,
-        brandSlug: art.brandSlug,
-        articleSlug: art.slug,
-        label: art.title,
-        href: `/reviews/${art.slug}`,
-        isExternal: false,
-        expiresAtMs,
-      });
+      const parts = entry.code
+        .split(/[,;|·]+/)
+        .map((c) => c.trim())
+        .filter((c) => c.length >= 3 && c.length <= 24 && !/\s{2,}/.test(c));
+      for (const clean of parts) {
+        if (seenCodes.has(clean.toUpperCase())) continue;
+        seenCodes.add(clean.toUpperCase());
+        activeCodes.push({
+          code: clean,
+          brand: entry.label || art.brand,
+          brandSlug: art.brandSlug,
+          articleSlug: art.slug,
+          label: art.title,
+          href: `/reviews/${art.slug}`,
+          isExternal: false,
+          expiresAtMs,
+        });
+      }
     }
     if (structured.length === 0 && art.dealCode) {
-      const clean = art.dealCode.trim();
-      if (clean && !clean.includes("·") && !seenCodes.has(clean.toUpperCase())) {
+      const parts = art.dealCode
+        .split(/[,;|·]+/)
+        .map((c) => c.trim())
+        .filter((c) => c.length >= 3 && c.length <= 24 && !/\s{2,}/.test(c));
+      for (const clean of parts) {
+        if (seenCodes.has(clean.toUpperCase())) continue;
         seenCodes.add(clean.toUpperCase());
         activeCodes.push({
           code: clean,

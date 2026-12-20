@@ -117,7 +117,7 @@ const BIRTHDAY_FREEBIES: BirthdayFreebie[] = [
   },
   {
     brand: "Panera Bread",
-    brandSlug: "panera",
+    brandSlug: "panera-bread",
     category: "food",
     perk: "Free pastry, bakery sweet, or $2 off order",
     requirement: "MyPanera Rewards",

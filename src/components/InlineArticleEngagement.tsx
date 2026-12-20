@@ -157,9 +157,9 @@ export function InlineArticleEngagement({ article }: InlineArticleEngagementProp
         </div>
 
         {/* 1-5 Star Buttons + Notify Me */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
           <div
-            className="grid grid-cols-5 sm:inline-flex items-center gap-1.5 flex-1 sm:flex-initial"
+            className="grid grid-cols-5 sm:inline-flex items-center gap-1.5 w-full sm:w-auto"
             role="group"
             aria-label={`Rate ${article.title} from 1 to 5 stars`}
           >
@@ -192,7 +192,7 @@ export function InlineArticleEngagement({ article }: InlineArticleEngagementProp
             type="button"
             onClick={handleToggleWatch}
             aria-pressed={isWatching}
-            className={`h-9 px-3 rounded-xl border text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
+            className={`h-9 px-3 rounded-xl border text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 w-full sm:w-auto ${
               isWatching
                 ? "border-[var(--accent-brand)] bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]"
                 : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
