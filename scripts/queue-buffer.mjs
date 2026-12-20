@@ -298,7 +298,40 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, pr
     });
   }
 
-  const verifiedCode = quickFacts?.promoCode || extracted?.promoCodes?.[0];
+function normalizePromoFields(quickFacts, fallbackCodes = []) {
+  const seen = new Set();
+  const structured = [];
+  const pushCode = (raw, label) => {
+    for (const part of String(raw || "").split(/[,;|·]+/)) {
+      const clean = part.trim();
+      if (!clean || clean.length < 3 || clean.length > 24 || /\s{2,}/.test(clean)) continue;
+      const key = clean.toUpperCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      structured.push(label ? { code: clean, label } : { code: clean });
+    }
+  };
+  if (Array.isArray(quickFacts?.promoCodes)) {
+    for (const entry of quickFacts.promoCodes) {
+      if (entry?.code) pushCode(entry.code, entry.label);
+    }
+  }
+  if (quickFacts?.promoCode) pushCode(quickFacts.promoCode);
+  for (const c of fallbackCodes || []) pushCode(c);
+
+  const primary = structured[0]?.code || null;
+  let nextQuickFacts = quickFacts ? { ...quickFacts } : null;
+  if (nextQuickFacts) {
+    if (primary) nextQuickFacts.promoCode = primary;
+    else delete nextQuickFacts.promoCode;
+    if (structured.length > 1) nextQuickFacts.promoCodes = structured;
+  }
+  return { verifiedCode: primary, quickFacts: nextQuickFacts };
+}
+
+  const normalizedPromo = normalizePromoFields(quickFacts, extracted?.promoCodes || []);
+  const verifiedCode = normalizedPromo.verifiedCode;
+  quickFacts = normalizedPromo.quickFacts;
   finalSubtitle = ensureRichMetaDescription(finalSubtitle, {
     brand: cleanBrand,
     body,
@@ -498,7 +531,23 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     );
   }
 
-  const verifiedCode = quickFacts?.promoCode || allPromoCodes[0];
+  const trendPromoSeen = new Set();
+  const trendPromoStructured = [];
+  for (const raw of [quickFacts?.promoCode, ...(allPromoCodes || [])]) {
+    for (const part of String(raw || "").split(/[,;|·]+/)) {
+      const clean = part.trim();
+      if (!clean || clean.length < 3 || clean.length > 24 || /\s{2,}/.test(clean)) continue;
+      if (trendPromoSeen.has(clean.toUpperCase())) continue;
+      trendPromoSeen.add(clean.toUpperCase());
+      trendPromoStructured.push({ code: clean });
+    }
+  }
+  const verifiedCode = trendPromoStructured[0]?.code || null;
+  if (quickFacts) {
+    if (verifiedCode) quickFacts.promoCode = verifiedCode;
+    else delete quickFacts.promoCode;
+    if (trendPromoStructured.length > 1) quickFacts.promoCodes = trendPromoStructured;
+  }
   subtitle = ensureRichMetaDescription(subtitle, {
     brand: topBrandNames.join(", ") || cleanRoundupBrand,
     body,

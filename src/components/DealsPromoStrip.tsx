@@ -319,7 +319,7 @@ export function DealsPromoStrip({
               return (
                 <div
                   key={item.code}
-                  className={`h-full rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors ${
+                  className={`h-full rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 overflow-hidden transition-colors ${
                     item.urgency.isEndingSoon
                       ? "border-rose-500/40 bg-rose-500/[0.04] hover:border-rose-500"
                       : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)]"
@@ -389,15 +389,15 @@ export function DealsPromoStrip({
                       handleCopyCode(e, item.code, item.brandSlug, item.articleSlug)
                     }
                     aria-label={`Copy promo code ${item.code}`}
-                    className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-dashed px-2.5 py-1.5 font-mono text-xs font-extrabold transition-colors cursor-pointer ${
+                    className={`shrink-0 max-w-[52%] inline-flex items-center gap-1.5 rounded-lg border border-dashed px-2.5 py-1.5 font-mono text-xs font-extrabold transition-colors cursor-pointer ${
                       isCopied
                         ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                         : "border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] text-[var(--accent-brand)] hover:bg-[var(--accent-brand)]/10"
                     }`}
                   >
-                    <span>{isCopied ? "Copied!" : item.code}</span>
+                    <span className="truncate">{isCopied ? "Copied!" : item.code}</span>
                     {isCopied ? (
-                      <Check className="w-3 h-3" aria-hidden="true" />
+                      <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
                     ) : (
                       <Copy className="w-3 h-3" aria-hidden="true" />
                     )}

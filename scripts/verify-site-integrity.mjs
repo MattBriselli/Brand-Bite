@@ -1,0 +1,187 @@
+#!/usr/bin/env node
+/**
+ * BrandBite Pre-Build Site Integrity Verifier
+ *
+ * Catches systemic data & reference drift BEFORE Next.js builds or deploys:
+ *  1. Every `brandSlug` in BirthdayFreebiesGuide, brand-catalogs, weekly-specials,
+ *     generated-polls, evergreen-poll-pool, and auto-originals exists in canonical BRANDS.
+ *  2. Every local `/images/...` path referenced in articles, auto-originals, or catalogs exists in `public/`.
+ *  3. Every auto-original has a valid FoodCategory, non-generic product image, no unsplit
+ *     comma-separated multi-code strings, and zero forbidden editorial copy.
+ *  4. Core JSON data & public feeds parse cleanly with unique slugs.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+const ALLOWED_SPECIAL_SLUGS = new Set(["industry-wire"]);
+const VALID_CATEGORIES = new Set([
+  "Burgers & Sandwiches",
+  "Chicken & Wings",
+  "Tacos & Burritos",
+  "Pizza & Italian",
+  "Breakfast & Diners",
+  "Coffee & Drinks",
+  "Cookies & Sweets",
+  "Chips & Crisps",
+  "Frozen & Grocery",
+]);
+const FORBIDDEN_COPY_RE = /Matt Briselli|Snack Wire|\bAI-powered\b|\bAI-free\b|\bnot AI\b/i;
+const GENERIC_IMAGE_RE =
+  /(?:^|[/_-])(?:explainers?|what-you-cant|brandbite-avatar|brand-logo|storefront|exterior|signage|default-share|placeholder|favicon|generic-header)(?:[/_.-]|$)/i;
+
+const errors = [];
+
+function readText(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath), "utf8");
+}
+
+function readJson(relPath) {
+  const full = path.join(ROOT, relPath);
+  try {
+    return JSON.parse(fs.readFileSync(full, "utf8"));
+  } catch (err) {
+    errors.push(`Invalid JSON in ${relPath}: ${err.message}`);
+    return null;
+  }
+}
+
+function checkLocalImage(sourceLabel, imgPath) {
+  if (!imgPath || typeof imgPath !== "string") return;
+  if (!imgPath.startsWith("/")) return;
+  const clean = imgPath.split(/[?#]/)[0];
+  const full = path.join(ROOT, "public", clean);
+  if (!fs.existsSync(full)) {
+    errors.push(`Missing local image (${sourceLabel}): ${imgPath}`);
+  }
+}
+
+// 1. Canonical BRANDS slugs from src/data/articles.ts
+const articlesRaw = readText("src/data/articles.ts");
+const brandsSectionStart = articlesRaw.indexOf("export const BRANDS");
+const brandsSection = brandsSectionStart >= 0 ? articlesRaw.slice(brandsSectionStart) : articlesRaw;
+const canonicalBrandSlugs = new Set(
+  [...brandsSection.matchAll(/"slug":\s*"([^"]+)"/g)].map((m) => m[1])
+);
+if (canonicalBrandSlugs.size < 100) {
+  errors.push(`Failed to parse canonical BRANDS from src/data/articles.ts (found ${canonicalBrandSlugs.size})`);
+}
+
+function checkBrandSlug(sourceLabel, slug) {
+  if (!slug || typeof slug !== "string") return;
+  if (ALLOWED_SPECIAL_SLUGS.has(slug)) return;
+  if (!canonicalBrandSlugs.has(slug)) {
+    errors.push(`Unknown brandSlug "${slug}" in ${sourceLabel}`);
+  }
+}
+
+// 2. Check BirthdayFreebiesGuide.tsx brandSlugs
+const bfgRaw = readText("src/components/BirthdayFreebiesGuide.tsx");
+for (const m of bfgRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
+  checkBrandSlug("src/components/BirthdayFreebiesGuide.tsx", m[1]);
+}
+
+// 3. Check brand-catalogs.ts brandSlugs & local images
+const catalogsRaw = readText("src/data/brand-catalogs.ts");
+for (const m of catalogsRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
+  checkBrandSlug("src/data/brand-catalogs.ts", m[1]);
+}
+for (const m of catalogsRaw.matchAll(/(?:heroImage|image):\s*"(\/images\/[^"]+)"/g)) {
+  checkLocalImage("src/data/brand-catalogs.ts", m[1]);
+}
+
+// 4. Check weekly-specials.ts brandSlugs & local images
+const specialsRaw = readText("src/data/weekly-specials.ts");
+for (const m of specialsRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
+  checkBrandSlug("src/data/weekly-specials.ts", m[1]);
+}
+for (const m of specialsRaw.matchAll(/image:\s*"(\/images\/[^"]+)"/g)) {
+  checkLocalImage("src/data/weekly-specials.ts", m[1]);
+}
+
+// 5. Check static ARTICLES local images
+for (const m of articlesRaw.matchAll(/(?:image|src):\s*"(\/images\/[^"]+)"/g)) {
+  checkLocalImage("src/data/articles.ts", m[1]);
+}
+
+// 6. Check auto-originals.json
+const autoOriginals = readJson("src/data/auto-originals.json");
+if (Array.isArray(autoOriginals)) {
+  const seenOrigSlugs = new Set();
+  for (const o of autoOriginals) {
+    if (!o?.slug) {
+      errors.push("auto-originals.json entry missing slug");
+      continue;
+    }
+    if (seenOrigSlugs.has(o.slug)) {
+      errors.push(`Duplicate auto-original slug: ${o.slug}`);
+    }
+    seenOrigSlugs.add(o.slug);
+
+    checkBrandSlug(`auto-originals.json (${o.slug})`, o.brandSlug);
+    if (!VALID_CATEGORIES.has(o.category)) {
+      errors.push(`Invalid category "${o.category}" in auto-originals.json (${o.slug})`);
+    }
+    if (o.image) {
+      checkLocalImage(`auto-originals.json (${o.slug})`, o.image);
+      if (GENERIC_IMAGE_RE.test(o.image)) {
+        errors.push(`Generic/stock/logo image in auto-originals.json (${o.slug}): ${o.image}`);
+      }
+    }
+    if (o.dealCode && /[,;|]/.test(o.dealCode)) {
+      errors.push(`Unsplit multi-code dealCode in auto-originals.json (${o.slug}): "${o.dealCode}"`);
+    }
+    if (o.quickFacts?.promoCode && /[,;|]/.test(o.quickFacts.promoCode)) {
+      errors.push(
+        `Unsplit multi-code quickFacts.promoCode in auto-originals.json (${o.slug}): "${o.quickFacts.promoCode}"`
+      );
+    }
+    if (Array.isArray(o.quickFacts?.promoCodes)) {
+      for (const pc of o.quickFacts.promoCodes) {
+        if (pc?.code && /[,;|]/.test(pc.code)) {
+          errors.push(
+            `Unsplit multi-code quickFacts.promoCodes entry in auto-originals.json (${o.slug}): "${pc.code}"`
+          );
+        }
+      }
+    }
+    const fullText = `${o.title || ""} ${o.subtitle || ""} ${(o.body || []).join(" ")}`;
+    if (FORBIDDEN_COPY_RE.test(fullText)) {
+      errors.push(`Forbidden editorial copy in auto-originals.json (${o.slug})`);
+    }
+  }
+}
+
+// 7. Check polls JSON files
+for (const pollFile of ["src/data/generated-polls.json", "src/data/evergreen-poll-pool.json"]) {
+  const polls = readJson(pollFile);
+  if (Array.isArray(polls)) {
+    const seenIds = new Set();
+    for (const p of polls) {
+      const key = p.id || p.slug;
+      if (seenIds.has(key)) errors.push(`Duplicate poll key "${key}" in ${pollFile}`);
+      seenIds.add(key);
+      for (const opt of p.options || []) {
+        if (opt.brandSlug) checkBrandSlug(`${pollFile} (${key})`, opt.brandSlug);
+      }
+    }
+  }
+}
+
+// 8. Check live-feed.json parses cleanly
+readJson("src/data/live-feed.json");
+
+if (errors.length > 0) {
+  console.error(`❌ Site integrity check failed (${errors.length} issue${errors.length === 1 ? "" : "s"}):`);
+  for (const e of errors) console.error(`   - ${e}`);
+  process.exit(1);
+}
+
+console.log(
+  `✅ Site integrity verified (${canonicalBrandSlugs.size} brands, ${
+    Array.isArray(autoOriginals) ? autoOriginals.length : 0
+  } auto-originals, 0 broken slugs/images/multi-codes).`
+);

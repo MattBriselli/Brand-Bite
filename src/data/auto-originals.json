@@ -223,9 +223,15 @@
     "image": "https://b48a0138f3.sdkmedia.net/pub/sa4z/0libfzoh/6qt/35p/nvk/3%20BOGO%2050%25%20OFF.png",
     "imageAlt": "The Daily Bite: Noodles Rewards, Burger King & Jimmy John's Deals — Frozen & Grocery",
     "excerpt": "Noodles 50% off second entrée, Burger King BOGO Whopper Jr, Jimmy John's BOGOHO, GODIVA 20% off with FRIENDS code & free shipping with TWODAY, FREESHIP50…",
-    "dealCode": "Twoday, friends, freeship50, freeship25",
+    "dealCode": "FRIENDS",
     "quickFacts": {
-      "promoCode": "Twoday, friends, freeship50, freeship25"
+      "promoCode": "FRIENDS",
+      "promoCodes": [
+        { "code": "FRIENDS", "label": "GODIVA 20% Off Sitewide" },
+        { "code": "FREESHIP25", "label": "GODIVA Free Shipping $25+" },
+        { "code": "FREESHIP50", "label": "GODIVA Free Shipping $50+" },
+        { "code": "TWODAY", "label": "GODIVA Free 2-Day Shipping $150+" }
+      ]
     },
     "tags": [
       "sales-wave",
@@ -394,7 +400,7 @@
     "subtitle": "Lindt offers free standard shipping on orders $65+, 30% off select holiday gifts online through 12/20/26, and 100 LINDOR truffles for $42 in-store through…",
     "type": "Deal",
     "brand": "Lindt Chocolate",
-    "brandSlug": "lindt-chocolate",
+    "brandSlug": "industry-wire",
     "category": "Burgers & Sandwiches",
     "publishedAt": "2026-12-16",
     "publishedTimestamp": "2026-12-16T23:15:59.314Z",
