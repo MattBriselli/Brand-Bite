@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-20T12:17:57.594Z",
-  "totalItems": 2797,
+  "lastSyncedAt": "2026-12-20T12:26:37.317Z",
+  "totalItems": 2798,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "id": "burger-taco-wire",
@@ -114,7 +114,7 @@
       "url": "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 23
+      "count": 20
     },
     {
       "id": "trader-joes-new-drops",
@@ -154,7 +154,7 @@
       "url": "https://news.google.com/rss/search?q=site:prnewswire.com+(%22limited-time%22+OR+%22new+flavor%22+OR+%22launches+new%22)+(burger+OR+cookie+OR+snack+OR+coffee+OR+pizza+OR+taco+OR+donut)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.prnewswire.com",
       "status": "ok",
-      "count": 8
+      "count": 7
     },
     {
       "id": "businesswire-food-drops",
@@ -350,6 +350,25 @@
     }
   ],
   "items": [
+    {
+      "id": "tastingtable-90f18876b11d",
+      "title": "Cracker Barrel Vs Texas Roadhouse Country Fried Steak: Which Is The Better Value?",
+      "url": "https://www.tastingtable.com/2346678/texas-roadhouse-vs-cracker-barrel-country-fried-steak-value/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-20T12:20:00.000Z",
+      "publishedFormatted": "Dec 20, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Cracker Barrel and Texas Roadhouse both sell country-fried steak, but which chain does it better? We tried both to see which one is the better value.",
+      "image": "https://www.tastingtable.com/img/gallery/cracker-barrel-vs-texas-roadhouse-country-fried-steak-which-is-the-better-value/l-intro-1797349835.jpg",
+      "tags": [
+        "Casual Dining"
+      ]
+    },
     {
       "id": "dailymeal-6cf0a6f90c6a",
       "title": "17 Aldi Frozen Appetizers To Look For This New Year's Eve 2026",
@@ -35373,6 +35392,23 @@
       "tags": []
     },
     {
+      "id": "diners-casual-wire-11d4f8e9fc30",
+      "title": "Cracker Barrel’s recovery is just getting started - Restaurant Business",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZHZpR3FVVFJUUG1pUGJ2UUNHaTdBWVFnLVJJUVlwVjJPUHZWSmg2WHpyR0dFdThTR2hYSXVJSWlYTUNydmtrTU9BSWZ6TzB4WEtCQkVyLXF0MGpRTkRKSGlmdVhXV0M0czYtQllFWGpOOTZtejhZVXhHNW5Dckx0ZXF2eElvbzNLdmVYcDVvNFBpY0VYXzU1Rg?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by Restaurant Business • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-666e3b061c74",
       "title": "National Cookie Day 2026: Best deals from Insomnia Cookies, Dunkin' - Pensacola News Journal",
       "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPSXhFemlaeDV6LUhjRmE1OWxJeFN2b3lUTkl2bnVuT0NxMFFxWkJXOWdLd1d3ZVowUzNRLXRtX0RGcGxxOXdZMTdvcmpOLTZESFhCcXkzZC1IWHdob3VEVHhPRlNfWF9wVGhfeEcwVlNaNl9WUWhBelR1ZzdlM0stZ2dyYmF2WG5DX1pPZWNvM2hLNG41eV9xSy1zYVdqOV94akUwWVlVZmxmZmRoakVhSUlKUGtBMnFScjRfSUJ4Z04yS3ZlOUhVZXZ2YlBPU2d3Q1hyRnkzVjhhbm1KX19nT1owd2RRa1EwSmFXQkZxZk1vUlZx?oc=5",
@@ -35399,23 +35435,6 @@
         "dunkin",
         "insomnia-cookies"
       ]
-    },
-    {
-      "id": "diners-casual-wire-11d4f8e9fc30",
-      "title": "Cracker Barrel’s recovery is just getting started - Restaurant Business",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZHZpR3FVVFJUUG1pUGJ2UUNHaTdBWVFnLVJJUVlwVjJPUHZWSmg2WHpyR0dFdThTR2hYSXVJSWlYTUNydmtrTU9BSWZ6TzB4WEtCQkVyLXF0MGpRTkRKSGlmdVhXV0M0czYtQllFWGpOOTZtejhZVXhHNW5Dckx0ZXF2eElvbzNLdmVYcDVvNFBpY0VYXzU1Rg?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "News",
-      "category": "Chips & Crisps",
-      "excerpt": "Reported by Restaurant Business • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "candy-chips-grocery-wire-6ec0c571b5f8",
@@ -49576,23 +49595,6 @@
       ]
     },
     {
-      "id": "cult-grocery-snacks-wire-67c43c27067d",
-      "title": "I'm a recipe developer, mom, and Aldi devotee. I buy these 11 products on every shopping trip. - Business Insider",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQOFZSQnZMSGhLN24tNkhRa2hyN0JVZW5Rbm9hMldJYnlWcTRHREpkNExvQjlSOWRQdllIZFZJWU5nd0FWenpHVWtiUEtiUGtZRlZnQS1HLWV0MjM0eHpieEt3UjkxXzRvTmJsaV9JMXRQaWlKS0pTWmxIaUVDZ3FCWVFybjlCQlE5ajF2ejlZbUdleWsyM3NIMXFObw?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-09-24T07:00:00.000Z",
-      "publishedFormatted": "Sep 24, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Business Insider • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "businesswire-food-drops-612b9d2e3b63",
       "title": "with a Month-Long Bash at MUSEUM OF ICE CREAM, Mixing the Ultimate Cake and Ice Cream Duo - Business Wire",
       "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPTTFlX0N4bGxsbXVEdk93QS1wWkZnY1MxdF9nRktSTnBNRkRHazdJRXhoUG5Zdjh3NmQ3SkJuenJiY0daT0RobHIyR0FUT003MU95eWNaSTQyVTZITDVVYVZPSkxZTm05dnhGdW5mWkFFZUE5LXEzRTVvTzBueU9fUVF3N1l2VkpaendILURfOVloVVQzdTNiY0hlY2dpRnV1VzROLW5yTFJjWkNBTl9jbVMtM0FjTEFwSXg3eFJuNzAxcXV4emFMUHNYZWl6dlAwRTROd1k5aG5EY0I4WG5WdU9OZVpRcE5lTXRMUmhZS1hoYzEzeGFwZUxnMGNEUQ?oc=5",
@@ -49606,6 +49608,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Business Wire • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-67c43c27067d",
+      "title": "I'm a recipe developer, mom, and Aldi devotee. I buy these 11 products on every shopping trip. - Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQOFZSQnZMSGhLN24tNkhRa2hyN0JVZW5Rbm9hMldJYnlWcTRHREpkNExvQjlSOWRQdllIZFZJWU5nd0FWenpHVWtiUEtiUGtZRlZnQS1HLWV0MjM0eHpieEt3UjkxXzRvTmJsaV9JMXRQaWlKS0pTWmxIaUVDZ3FCWVFybjlCQlE5ajF2ejlZbUdleWsyM3NIMXFObw?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-09-24T07:00:00.000Z",
+      "publishedFormatted": "Sep 24, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Business Insider • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -54077,23 +54096,6 @@
       ]
     },
     {
-      "id": "cult-grocery-snacks-wire-454b115e1fec",
-      "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-02-05T08:00:00.000Z",
-      "publishedFormatted": "Feb 5, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cpg-breakfast-snacks-bevs-wire-92a6669f7155",
       "title": "Little Debbie Releases Boston Creme Pies, Spring Strawberry Delights and Cinnamon Sticky Buns - Parade Magazine",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNb1Q4a3QxYmwyNGRRb1RpeVdFS2lZV3ZxMjJVWTVYZ3I0akNyNG1JWGxEUlN4Zk42QkVlQXJsZFZQRFJ3a05rYWpsMkVGVDgxNUl4eU5Pa0Jidlg2TTRnb0ctSUFneUxieGo1NEw4SmVfS0lFWERibkFWWnNzR2ZqMzlPS2J3cW14WF8zYTlLOUhSUWVhYTRjcGRoM2pELXBmMkVn?oc=5",
@@ -54124,6 +54126,23 @@
       "type": "Deal",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-454b115e1fec",
+      "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-02-05T08:00:00.000Z",
+      "publishedFormatted": "Feb 5, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
