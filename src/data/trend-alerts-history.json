@@ -123,6 +123,28 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-20",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "tastingtable-a8f0f532d27f",
+      "brandSlug": "lays",
+      "crossoverBrandSlugs": [
+        "lays",
+        "ritz"
+      ],
+      "category": "Chips & Crisps",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "lays-rival-planters-peanuts-2026-why-boomers-love-them-more-2026-12-20",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/the-salty-snack-brand-boomers-love-more-than-lays-and-ritz/l-intro-1796921096.jpg",
+      "label": "Lay's — The Salty Snack Brand Boomers Love More Than Lay's And Ritz",
+      "publishedIds": {
+        "threads": "18093046745299774",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n54czs53m42n"
+      },
+      "postedAt": "2026-12-20T15:17:43.235Z"
+    },
+    {
       "date": "2026-12-19",
       "slot": "evening",
       "kind": "item",
@@ -1437,6 +1459,11 @@
       "threads": "18141934714814836",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n52ng5pqpm2h",
       "postedAt": "2026-12-19T23:18:08.067Z"
+    },
+    "lays-rival-planters-peanuts-2026-why-boomers-love-them-more-2026-12-20": {
+      "threads": "18093046745299774",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n54czs53m42n",
+      "postedAt": "2026-12-20T15:17:43.235Z"
     }
   }
 }
