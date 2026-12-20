@@ -32,6 +32,7 @@ import { trackReviewRead } from "@/lib/analytics";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { InlinePollsSection } from "@/components/InlinePollsSection";
+import { InlineArticleEngagement } from "@/components/InlineArticleEngagement";
 import { CopyableTitle } from "@/components/CopyableTitle";
 import { FollowBrandButton } from "@/components/FollowBrandButton";
 import { showCopyToast } from "@/components/CopyToastHost";
@@ -1258,6 +1259,7 @@ export function ReviewArticleView({
                     ))}
                   </div>
                 )}
+                {idx === 0 && <InlineArticleEngagement article={article} />}
                 {idx === 1 && article.body.length >= 4 && midArticlePick && (
                   <aside aria-label="Recommended Original" className="my-6">
                     <Link
