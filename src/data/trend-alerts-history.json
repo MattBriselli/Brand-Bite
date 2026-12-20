@@ -124,6 +124,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-20",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "mashed-80e76e9f7cbd",
+      "brandSlug": "aldi",
+      "crossoverBrandSlugs": [],
+      "category": "Breakfast & Diners",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "aldi-cranberry-glazed-donuts-2026-price-details-2026-12-20",
+      "imageUrl": "https://www.mashed.com/img/gallery/make-your-holiday-breakfast-sweeter-with-this-frozen-aldi-find/l-intro-1797450703.jpg",
+      "label": "Aldi — Make Your Holiday Breakfast Sweeter With This Frozen Aldi Find",
+      "publishedIds": {
+        "threads": "18119125759847079",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n54qh4le5d22"
+      },
+      "postedAt": "2026-12-20T19:17:41.626Z"
+    },
+    {
+      "date": "2026-12-20",
       "slot": "morning",
       "kind": "item",
       "itemId": "tastingtable-a8f0f532d27f",
@@ -1464,6 +1483,11 @@
       "threads": "18093046745299774",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n54czs53m42n",
       "postedAt": "2026-12-20T15:17:43.235Z"
+    },
+    "aldi-cranberry-glazed-donuts-2026-price-details-2026-12-20": {
+      "threads": "18119125759847079",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n54qh4le5d22",
+      "postedAt": "2026-12-20T19:17:41.626Z"
     }
   }
 }
