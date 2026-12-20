@@ -124,6 +124,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-20",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "thetakeout-5c92abe692af",
+      "brandSlug": "aldi",
+      "crossoverBrandSlugs": [],
+      "category": "Frozen & Grocery",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "aldi-lidl-holiday-treats-2026-try-skip-guide-2026-12-20",
+      "imageUrl": "https://www.thetakeout.com/img/gallery/8-lidl-holiday-treats-to-try-and-7-to-skip/l-intro-1797778342.jpg",
+      "label": "Aldi — 8 Lidl Holiday Treats To Try, And 7 To Skip",
+      "publishedIds": {
+        "threads": "18123192653048733",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n555uu7jfy22"
+      },
+      "postedAt": "2026-12-20T23:18:03.554Z"
+    },
+    {
+      "date": "2026-12-20",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "mashed-80e76e9f7cbd",
@@ -1488,6 +1507,11 @@
       "threads": "18119125759847079",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n54qh4le5d22",
       "postedAt": "2026-12-20T19:17:41.626Z"
+    },
+    "aldi-lidl-holiday-treats-2026-try-skip-guide-2026-12-20": {
+      "threads": "18123192653048733",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n555uu7jfy22",
+      "postedAt": "2026-12-20T23:18:03.554Z"
     }
   }
 }
