@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-21T06:17:56.812Z",
-  "totalItems": 2853,
+  "lastSyncedAt": "2026-12-21T09:17:56.964Z",
+  "totalItems": 2856,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 19
+      "count": 20
     },
     {
       "id": "coffee-sweets-wire",
@@ -338,7 +338,7 @@
       "url": "https://news.google.com/rss/search?q=(site:news.kraftheinzcompany.com+OR+site:pepsico.com/our-stories+OR+site:coca-colacompany.com/media-center+OR+site:generalmills.com/news+OR+site:thehersheycompany.com/en_us/home/newsroom+OR+site:ferrero.com+OR+site:mondelezinternational.com/news+OR+site:benjerry.com/about-us/media-center+OR+site:kellanova.com/us/en/news)+when:45d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 5
+      "count": 4
     },
     {
       "id": "official-sitdown-grocery-press",
@@ -350,6 +350,23 @@
     }
   ],
   "items": [
+    {
+      "id": "chicken-wings-wire-a05aa3b3520f",
+      "title": "Popeyes launches new Dunk N’Dust chicken range - MediaBrief",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ2I4QmxCWTJtUWJHTXc1ZVNJV3N5UkEtMnVtNFE3el9xX05mdzQtRG04cUxiRGpwMTFtbVhySDRTc0hoLVNGQm9kNnYtekJXUjhkM3lGM2lySXZZQ0huQzJtM2JGTFBFdEpOMVI5d1htYnZXZGxVa3U5U0pzMGowdjhlbVc2c3g2OVF3RDZiczdCQlBLdHl4Rg?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-21T06:18:29.000Z",
+      "publishedFormatted": "Dec 21, 2026",
+      "brand": "Popeyes",
+      "brandSlug": "popeyes",
+      "type": "Limited-Time Offer",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by MediaBrief • Filed under Popeyes (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
     {
       "id": "tastingtable-e0fa016a7c86",
       "title": "5 Texas Roadhouse Changes Coming In 2027",
@@ -2570,23 +2587,6 @@
       ]
     },
     {
-      "id": "coffee-sweets-wire-e5c8c5dd4db8",
-      "title": "Dunkin’ banana milk and protein drinks arrive Dec. 30 - New Haven Register",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPajNMZmg2cHh3ZF9BblhxZlNCOHFIUEFUVE9rOVhBOUdVSEFTVlZBR1J1MGt3Zi12dGMxQTRKX2Fzd0h3eGtYRlAzM1lMb3dmczlmTTRyQkllWFpqcmxlMUdqZVlFVUI4cklKclVtQVZRZXhOeExwZWFQQjhCM2hXWkN0UnY2VW4yWEcwcFVXUWJuLU9pVk05X2dEY0RUUQ?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-19T02:11:22.000Z",
-      "publishedFormatted": "Dec 19, 2026",
-      "brand": "Dunkin'",
-      "brandSlug": "dunkin",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by New Haven Register • Filed under Dunkin' (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-169cc982af19",
       "title": "I Tried the $2 Food Court Pizza at Costco and Sam’s Club—One Delivered Far More Flavor - Serious Eats",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPaFc3X3VGbldjcmdNMTZ3clJOUXMtZ3dDbDlqTUtyZnVJQ3N6YlhnLXItOEFDeHBpNjRvcDE4NG40bXg1cEluaXVaZWJXa0RUU29zS1Bab3QxM05IRF9TOTZuNmYzMHhBRVRHWE1aYk5BTDZ4R0hqSm1rV0hGZXRDRWdFdy1RZVNSMnJVYw?oc=5",
@@ -2652,6 +2652,23 @@
         "beverages",
         "Coca-Cola"
       ]
+    },
+    {
+      "id": "coffee-sweets-wire-b38751084229",
+      "title": "Dunkin’ banana milk and protein drinks arrive Dec. 30 - CT Insider",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObEVaNkVxdHUzWjczXy10RWdJdl9SMkZ6ay1YcHVOMXkxcmtVOUhKc1A4U2dXUzBoV1k5Y3paT09BakZ2bE9SMlRwZ0U2enJNSkJ3OUlTTXd2NjNxTUlRYnhHUDVfbXd5TTBMUjZUenliNkhXb1F0cmRYYTFiRG9jZENyaEpJdkZZTFBTM3JMRE1hQmtWVmNENldVbk8?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-18T23:26:04.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by CT Insider • Filed under Dunkin' (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "sporked-a418202e47ee",
@@ -3540,23 +3557,6 @@
       ]
     },
     {
-      "id": "trader-joes-new-drops-3db042986ba8",
-      "title": "Trader Joe’s Discontinues Fan-Favorite Holiday Appetizer - 102.7 KIIS-FM",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOE5wWHg0c0l0bTRZRUwtZjRnSlctVmpaLVFfZVVQMUt4VjJyX01rdzRFeF9CWmo0c2xSS1B2ZTNlMDUtSTYweHNmSElaOU1zeXFuNFJFNTBvWW1JT1FvdnBoYWFfY2JrMjhaTkFDUWd1S0pDN1VMUnF5ZWI4Y0VKVlQ2QTVOaGg1WjZtdTBjM3ZlZ05CS1dXU0hnMGR5Y2VxQUJV?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-12-18T15:34:00.000Z",
-      "publishedFormatted": "Dec 18, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by 102.7 KIIS-FM • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-e4cadaa4e9e3",
       "title": "Trader Joe’s Discontinues Fan-Favorite Holiday Appetizer - 700WLW",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcnlRSFliblRQaWV4UGlpX0JqNmlXMjJFRVIxN3o0aEFZbVlCMVEzaHRaOUEzcDdvZGNOcWVaZWI0eTIxQnZ0Sm15R0pIajdlU3MtdlRHNGJQdDd3MmsyQjVTMWFiRXRTcERpZUFpaUcyZTlWVGRlTDgyb2RwaTBLblZCRUhzczJhNUg0WmZ6Q2VlUkJDYmNMbi1Bc2hEN1ByTVRj?oc=5",
@@ -3570,6 +3570,23 @@
       "type": "Limited-Time Offer",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by 700WLW • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-3db042986ba8",
+      "title": "Trader Joe’s Discontinues Fan-Favorite Holiday Appetizer - 102.7 KIIS-FM",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOE5wWHg0c0l0bTRZRUwtZjRnSlctVmpaLVFfZVVQMUt4VjJyX01rdzRFeF9CWmo0c2xSS1B2ZTNlMDUtSTYweHNmSElaOU1zeXFuNFJFNTBvWW1JT1FvdnBoYWFfY2JrMjhaTkFDUWd1S0pDN1VMUnF5ZWI4Y0VKVlQ2QTVOaGg1WjZtdTBjM3ZlZ05CS1dXU0hnMGR5Y2VxQUJV?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-12-18T15:34:00.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by 102.7 KIIS-FM • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -26940,40 +26957,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-c03899e75589",
-      "title": "Starbucks’ menu innovation inspires afternoon sales - Food Business News",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLXNhanIwT29VOVR2ZWJBcHhkQ254VjlOLWp6RDlURWhKREVMa3VMMGZLaUZPS2M0RkN6T3FSbm5ScmNja2R1ZTVEcmpQT1VUOVlBejBxSFZuM0ljRGxEdVVEaVd2Z1pKRXY2aUlZQzUwM1JERlpuVjF6NGdVUVlTVFlBRDlpSy1FdGcwUUxuT2J2NTdqTktMVUhFT0x2Y2c?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Food Business News • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "coffee-sweets-wire-b946f23e46ea",
-      "title": "Starbucks Just Gave Us a Sneak Peek at Its 2027 Winter Menu—and We’re Here for the Blueberry Cold Foam - Taste of Home",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1waEhGX3EzbVJhTG5SbEFSMXVsMTh5NVdidTBpVEcxbmdvZloyVFFzeTc4YVNYbjBRVmFEZGU0cTFrNEFiaHZ4NkVxUGdmZEdIdHNXM3RjRUo0ckhBV1Z0MDFvemtTd1R2dFJSdlkxYk8?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Taste of Home • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-959db36100ea",
       "title": "Denny’s Accused of Coordinating Menu Prices With Help of AI Tool - Bloomberg Law News",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT3NsTVNBSW1OQlU4NlBnV2w5YlpSc1hoemdhZlBrYmxwNjFsakV2dzFrQ2h2TVRQaFd3VVdlYkFNVUVGU1dZaGJzUENjc215ZVJfV05BTVNybFYyTjg3OHBNdFJmZEZROHh6WEQzUUVwajJCWmFaaGRQT0hkVjBkMVROa3prWDIyZUM5WEtiRnRJdHRPaUFoT2VIeFpfZENHMkNUNGd3?oc=5",
@@ -27004,6 +26987,40 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-c03899e75589",
+      "title": "Starbucks’ menu innovation inspires afternoon sales - Food Business News",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLXNhanIwT29VOVR2ZWJBcHhkQ254VjlOLWp6RDlURWhKREVMa3VMMGZLaUZPS2M0RkN6T3FSbm5ScmNja2R1ZTVEcmpQT1VUOVlBejBxSFZuM0ljRGxEdVVEaVd2Z1pKRXY2aUlZQzUwM1JERlpuVjF6NGdVUVlTVFlBRDlpSy1FdGcwUUxuT2J2NTdqTktMVUhFT0x2Y2c?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Food Business News • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-b946f23e46ea",
+      "title": "Starbucks Just Gave Us a Sneak Peek at Its 2027 Winter Menu—and We’re Here for the Blueberry Cold Foam - Taste of Home",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1waEhGX3EzbVJhTG5SbEFSMXVsMTh5NVdidTBpVEcxbmdvZloyVFFzeTc4YVNYbjBRVmFEZGU0cTFrNEFiaHZ4NkVxUGdmZEdIdHNXM3RjRUo0ckhBV1Z0MDFvemtTd1R2dFJSdlkxYk8?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Taste of Home • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -36416,23 +36433,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-43a2ec2b891f",
-      "title": "Dunkin' launches sugar cookie milk, more holiday drinks - Rock Hill Herald",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9KbGJLNTVXVld3NGVDQkVYWkVGOGpZb3E0Ul9mYUVsNTU4a0F5YUdFbmZHbFBpVENFbHViLWJUbExnYm5jY1I3SFNIMmNPWWhhQWs1YjBlYVBDZ0hnZmlBZkJSbGRJYkhKWGFkTzZMazkyZw?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "Dunkin'",
-      "brandSlug": "dunkin",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Rock Hill Herald • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-11d4f8e9fc30",
       "title": "Cracker Barrel’s recovery is just getting started - Restaurant Business",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZHZpR3FVVFJUUG1pUGJ2UUNHaTdBWVFnLVJJUVlwVjJPUHZWSmg2WHpyR0dFdThTR2hYSXVJSWlYTUNydmtrTU9BSWZ6TzB4WEtCQkVyLXF0MGpRTkRKSGlmdVhXV0M0czYtQllFWGpOOTZtejhZVXhHNW5Dckx0ZXF2eElvbzNLdmVYcDVvNFBpY0VYXzU1Rg?oc=5",
@@ -36446,6 +36446,23 @@
       "type": "News",
       "category": "Chips & Crisps",
       "excerpt": "Reported by Restaurant Business • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-43a2ec2b891f",
+      "title": "Dunkin' launches sugar cookie milk, more holiday drinks - Rock Hill Herald",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9KbGJLNTVXVld3NGVDQkVYWkVGOGpZb3E0Ul9mYUVsNTU4a0F5YUdFbmZHbFBpVENFbHViLWJUbExnYm5jY1I3SFNIMmNPWWhhQWs1YjBlYVBDZ0hnZmlBZkJSbGRJYkhKWGFkTzZMazkyZw?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Rock Hill Herald • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -48207,6 +48224,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-522733f6a71f",
+      "title": "Fried Chicken & Biscuits in Pickens, SC | Bojangles 605 Ann St, Pickens, SC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQenVMVTRDd2V2eTNjM0FxOXJDNHJJdXhwWnBGOFo0SU5PV1hMb0lPQlNpcDhteml5X2c2MDNsMTVLQ2Joal9CNVNEbm9TRV96QXdOT2pSazJDSFM0X2pPU3hnLXh0TVRZUjlhVTRERlN6T2lKMFhSVWN5TFVVMTJzU3hwcXhiLXN5YVZIbXVNcFRhNTNJ?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-01T13:20:22.000Z",
+      "publishedFormatted": "Nov 1, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "candy-chips-grocery-wire-c8e07c622131",
       "title": "13 Popular Sam's Club Bakery Items, Ranked From Worst To Best - The Takeout",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaUJ1TWlRQkh3eV9FZVNEci1FS3JhTDFGMmsxS19GVndLdWtXYV9Ba0lRcE1ZakhpdDlXNVVEd2JkdzFKdUk4VnIyRndpc3N2UTZRY1podDlfUlA5RzBldFVmcjIzZzZydHE0YQ?oc=5",
@@ -49622,6 +49656,23 @@
       "type": "News",
       "category": "Tacos & Burritos",
       "excerpt": "Reported by Tasting Table • Filed under Del Taco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-f8df2fc9f6d5",
+      "title": "Applebee’s Is Releasing 2 New Versions of a Fan-Favorite Menu Item—but Only for a Limited Time - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWFBkVG5aajlxNTVLVWpNZVRtUi0tTmdVd0ZQWDNERG1WZ0FVTUNLUGROZ2RzYVA0dzJvQVdvTUlQemxuSGFRNlZCSGpDQ0F4cXJlN1BNdUUtcGhIa1lNR3k1ZDB3X3FtTlNQRnMzY1NhWmdHdndkT1lYb2c3T2Nrazhscw?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-10-14T07:00:00.000Z",
+      "publishedFormatted": "Oct 14, 2026",
+      "brand": "Applebee's",
+      "brandSlug": "applebees",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under Applebee's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -52270,23 +52321,6 @@
       ]
     },
     {
-      "id": "businesswire-food-drops-61d4de0212b9",
-      "title": "Philadelphia Cream Cheese and Ziggi's Coffee Reimagine a Beloved Breakfast Duo with First-Ever Philadelphia Everything Bagel Latte - Business Wire",
-      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxQOUFwU3Z2bEVwOW9LVlNJd2tlMWNLRGFzWnQxYmZjdEFoM3dGMVE3Q21xVWhxYVVtSUtVeEdqMmRoSzFwNHVVemE1RkJfVVNnUWpHLWFFTFV0Ml9VVlZxWGJnZGtEVkwyMFJTZ0FDZ0Z6cExiMm54OVBVbXlJcGJrTmVibUwzOVhNN2w0bl9XYjJuQ29SN1hMcXZoZGpYaEE3cVlhQk9mY0kyeHNFTzVCNHNCQ1dBdkFtV2w1TTVycy0xNnI0ZnlrbjllX1RneUNDb00wYm5aN3BCdWxHdENYTzhjd09SWnFQS3pYd0FDZVByVC12R3FRangzQzlJV3pyMC0zOFRacHpsWndGQ0NrdXlCMEE?oc=5",
-      "sourceId": "businesswire-food-drops",
-      "sourceName": "Brand Press Releases Wire",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-08-11T07:00:00.000Z",
-      "publishedFormatted": "Aug 11, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
-      "type": "News",
-      "category": "Breakfast & Diners",
-      "excerpt": "Reported by Business Wire • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "pizza-subs-wire-5e433c56866c",
       "title": "Solo Dining: Why Domino’s Newest Menu Item Could Be a Stroke of Genius - PMQ Pizza",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSDE2Q0phMTVoZjZTdmExbXNna1J5RTFNRWRKbDZTMEhtRnI2TVA0TERxQ2h1Tk1zakloREZsT0VGUWVmcVJCMDZnWVF1eE1nRkQyaUxzSUlJYUJZZlY5RUgzOTEwSDRqbDJNTGMybHkxQ0NzeGdKQnhTT1pXdDFaV29NOA?oc=5",
@@ -52317,6 +52351,23 @@
       "type": "News",
       "category": "Pizza & Italian",
       "excerpt": "Reported by Domino's • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "businesswire-food-drops-61d4de0212b9",
+      "title": "Philadelphia Cream Cheese and Ziggi's Coffee Reimagine a Beloved Breakfast Duo with First-Ever Philadelphia Everything Bagel Latte - Business Wire",
+      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxQOUFwU3Z2bEVwOW9LVlNJd2tlMWNLRGFzWnQxYmZjdEFoM3dGMVE3Q21xVWhxYVVtSUtVeEdqMmRoSzFwNHVVemE1RkJfVVNnUWpHLWFFTFV0Ml9VVlZxWGJnZGtEVkwyMFJTZ0FDZ0Z6cExiMm54OVBVbXlJcGJrTmVibUwzOVhNN2w0bl9XYjJuQ29SN1hMcXZoZGpYaEE3cVlhQk9mY0kyeHNFTzVCNHNCQ1dBdkFtV2w1TTVycy0xNnI0ZnlrbjllX1RneUNDb00wYm5aN3BCdWxHdENYTzhjd09SWnFQS3pYd0FDZVByVC12R3FRangzQzlJV3pyMC0zOFRacHpsWndGQ0NrdXlCMEE?oc=5",
+      "sourceId": "businesswire-food-drops",
+      "sourceName": "Brand Press Releases Wire",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-08-11T07:00:00.000Z",
+      "publishedFormatted": "Aug 11, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Business Wire • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -53589,9 +53640,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-64f4471e014d",
-      "title": "The Best-Selling Boxed Brownie Mix At Walmart Isn't Pillsbury Or Betty Crocker - AOL.com",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE11YXhYbnc3VExFR0VhUlV5TWUtNU00V2V4ZldTd2NvMm9VLXZLUlYzdWFGMmFGWDRUOXQ0T2g5Yl9oSkdCVEtkaDRQakZXYzhYOW50aG9MTkVqOHNyWlQ5dk94RXN2Y2RqX01wZlIySV9SYTdMVFNrdFMybGpSYTQ?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-7c8cb609015f",
+      "title": "The Best-Selling Boxed Brownie Mix At Walmart Isn't Pillsbury Or Betty Crocker - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcnlTNl9aal9CMmF3NHRkem9ySDA2QVQtVXRNUzZjR0huY1JpVnAwVllYRlZwU3F3akV6bEh0eWUxeWk4NkMyNDZobXV3RUxhS2M1S1NQTlZXWGdSUGxoT2piaEZXS19LcEtCZ2d1TzNmbnZLSjdBeGFnMXUyMksySXBCT3g2d2xRdVF2Q0xpcWZYYnk0dFZFNWVzbEhpX0gzQjdVNWNGR1JMbXNET2c?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -53601,7 +53652,7 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by AOL.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -54288,6 +54339,23 @@
       "tags": []
     },
     {
+      "id": "pizza-subs-wire-a6e8715d7ee0",
+      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-04-28T07:00:00.000Z",
+      "publishedFormatted": "Apr 28, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "casual-convenience-coffee-wire-27353d5d7c73",
       "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - thestreet.com",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWDhQMFBXWmNIYUVrcjZBb2E2OWZxMGdjRGRoYk5XVk5KX2U5UUFRdk5OaUNfNFVld1RJVmc4U1NGUDRDUXYyU01TZWdONGRZYk9oTkxsSDdZYndrd0dYYlVhN1A3VjN1elBhYmpJNUZfZU1ualkxN2JuYTRzWFVoMHQtS3V6ZnhPNUhhNnE3b0xac2F3b25SWmU2Ui1wbVBPUlh1Zw?oc=5",
@@ -54314,23 +54382,6 @@
         "chipotle",
         "sweetgreen"
       ]
-    },
-    {
-      "id": "pizza-subs-wire-a6e8715d7ee0",
-      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-04-28T07:00:00.000Z",
-      "publishedFormatted": "Apr 28, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "pizza-subs-wire-d23356ab3587",
