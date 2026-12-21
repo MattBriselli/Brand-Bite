@@ -124,6 +124,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-21",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "dailymeal-9c671b14e2ae",
+      "brandSlug": "culvers",
+      "crossoverBrandSlugs": [
+        "culvers",
+        "freddys"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "culvers-butterburgers-2026-beef-seasoning-differences-2026-12-21",
+      "imageUrl": "https://www.thedailymeal.com/img/gallery/the-difference-between-freddys-and-culvers-burgers/l-intro-1797870641.jpg",
+      "label": "Culver's — The Difference Between Freddy's And Culver's Burgers",
+      "publishedIds": {
+        "threads": "18103731305428704",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n57awkostj2r"
+      },
+      "postedAt": "2026-12-21T19:18:01.560Z"
+    },
+    {
+      "date": "2026-12-21",
       "slot": "morning",
       "kind": "item",
       "itemId": "thetakeout-cc7a80e7b54d",
@@ -1536,6 +1558,11 @@
       "threads": "18144216043723604",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n56tinirpn2a",
       "postedAt": "2026-12-21T15:17:35.618Z"
+    },
+    "culvers-butterburgers-2026-beef-seasoning-differences-2026-12-21": {
+      "threads": "18103731305428704",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n57awkostj2r",
+      "postedAt": "2026-12-21T19:18:01.560Z"
     }
   }
 }
