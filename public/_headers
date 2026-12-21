@@ -3,3 +3,12 @@
 
 /drops-inbox/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+
+/rss.xml
+  X-Robots-Tag: noindex, follow
+
+/live.xml
+  X-Robots-Tag: noindex, follow
+
+/reddit.xml
+  X-Robots-Tag: noindex, follow

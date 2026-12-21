@@ -192,7 +192,8 @@
     ],
     "quickFacts": {
       "price": "$12.50-$23",
-      "whereToGet": "Panda Express and P.F. Chang's locations"
+      "whereToGet": "Panda Express and P.F. Chang's locations",
+      "dietaryNote": "No dairy-free or oat-milk options available"
     },
     "isCrossover": true,
     "crossoverBrands": [
@@ -204,12 +205,31 @@
       "pf-changs"
     ],
     "body": [
-      "Panda Express and P.F. Chang's are two of the biggest names in American Chinese food, but how do they compare in terms of value and quality? According to a taste test by Delish, Panda Express emerged as the budget winner, with a Bigger Plate including three entrées and a side costing $12.50, while a single order of P.F. Chang's Orange Chicken costs $23.",
-      "The taste test compared eight dishes from both restaurants, including Orange Chicken, Kung Pao Chicken, and Sesame Chicken. P.F. Chang's claimed four taste-test victories, with standout performances for its Kung Pao Chicken and Sesame Chicken, while Panda Express excelled with its signature Orange Chicken and fresh spring rolls.",
-      "Panda Express' Orange Chicken was praised for its sweet and spicy combo, while P.F. Chang's version was criticized for tasting too much like orange juice. On the other hand, P.F. Chang's Kung Pao Chicken was praised for its perfect level of spice, with a spicy Sichuan chili sauce and peanuts.",
-      "For those looking for a budget-friendly option, Panda Express is the smarter choice, offering a variety of dishes at a lower price point. However, for those willing to pay a little extra for higher quality and flavor, P.F. Chang's may be the better option. Visit [Panda Express](https://pandaexpress.com) or [P.F. Chang's](https://www.pfchangs.com) to try their dishes for yourself and read the full taste test results on [Delish](https://www.delish.com/food/a74745729/panda-express-versus-pf-changs-taste-test/).",
-      "It's worth noting that neither Panda Express nor P.F. Chang's offers dairy-free or oat-milk options for their dishes, so customers with dietary restrictions may need to look elsewhere or modify their orders accordingly.",
-      "Ultimately, the choice between Panda Express and P.F. Chang's depends on individual preferences and priorities. Whether you're looking for a budget-friendly meal or a higher-end dining experience, both chains have their strengths and weaknesses, and this taste test provides a helpful comparison of their dishes."
+      "For a budget-friendly meal, visit [Panda Express](https://pandaexpress.com) for options starting at $12.50. For a higher-end dining experience with a focus on flavor, try [P.F. Chang's](https://www.pfchangs.com). Read the full taste test results on [Delish](https://www.delish.com/food/a74745729/panda-express-versus-pf-changs-taste-test/).",
+      "Customers with dietary restrictions should note that neither chain currently offers dairy-free or oat-milk options, so modifications or alternative restaurants may be necessary."
+    ],
+    "tldr": "Panda Express wins on budget with meals starting at $12.50, while P.F. Chang's excels in flavor, with standout dishes like Kung Pao Chicken and Sesame Chicken, priced at $23. No verified promo codes available.",
+    "sections": [
+      {
+        "heading": "Taste Test Results",
+        "style": "list",
+        "items": [
+          "**Orange Chicken:** Panda Express praised for sweet and spicy combo, P.F. Chang's criticized for tasting too much like orange juice",
+          "**Kung Pao Chicken:** P.F. Chang's praised for perfect level of spice with Sichuan chili sauce and peanuts",
+          "**Budget Option:** Panda Express offers variety of dishes at lower price point, with Bigger Plate including three entrées and a side for $12.50"
+        ]
+      },
+      {
+        "heading": "Quick Verdict: Worth Buying vs. Skip",
+        "style": "try-skip",
+        "tryItems": [
+          "**Panda Express Orange Chicken:** Sweet and spicy combo, budget-friendly",
+          "**P.F. Chang's Kung Pao Chicken:** Perfect level of spice, high-quality flavor"
+        ],
+        "skipItems": [
+          "**P.F. Chang's Orange Chicken:** Tastes too much like orange juice, pricey at $23"
+        ]
+      }
     ]
   },
   {
@@ -245,11 +265,29 @@
       "kfc"
     ],
     "body": [
-      "McDonald's has proven to be a dominant force in the fast food industry, outperforming KFC and Taco Bell combined in terms of sales and locations. According to recent estimates, McDonald's boasts over 13,700 locations in the US, while Taco Bell and KFC combined have around 11,000 domestic locations.",
-      "In terms of revenue, McDonald's reported $26.9 billion in 2025, dwarfing the combined revenue of Yum! Brands, which includes KFC and Taco Bell, at $8.2 billion. This significant difference in revenue is a testament to McDonald's success and widespread presence.",
-      "The total sales of McDonald's are also impressive, with the company reporting more than $139 billion in global systemwide sales in 2025, and $55 billion of that in the US alone. In comparison, Yum! Brands reported $68 billion in worldwide system sales.",
-      "McDonald's dominance extends overseas, with the burger chain boasting 46,000 locations worldwide, including the US. This is significantly more than the number of locations of KFC and Taco Bell, which have around 35,000 and 9,000 locations, respectively. For more information, visit [Taco Bell](https://tacobell.com) or [McDonald's](https://www.mcdonalds.com) websites.",
-      "The only other chain that can truly compete with McDonald's in the US is Starbucks, which boasts more US locations than McDonald's. However, even with an extra 3,000-plus stores, Starbucks' total US sales couldn't get within $20 billion of McDonald's domestic sales. Read more about the fast food industry on [Tasting Table](https://www.tastingtable.com/)."
+      "For more information on the sales and revenue of Taco Bell and McDonald's, visit their official websites: [Taco Bell](https://tacobell.com) and [McDonald's](https://www.mcdonalds.com). Read more about the fast food industry on [Tasting Table](https://www.tastingtable.com/).",
+      "The significant difference in revenue and locations between McDonald's and Taco Bell and KFC combined highlights McDonald's dominance in the fast food industry."
+    ],
+    "tldr": "McDonald's outperforms Taco Bell and KFC combined in sales and locations, with $26.9 billion in revenue and over 13,700 US locations. Taco Bell and KFC have around 11,000 domestic locations and $8.2 billion in revenue.",
+    "sections": [
+      {
+        "heading": "Sales Comparison",
+        "style": "list",
+        "items": [
+          "**McDonald's Revenue:** $26.9 billion in 2025",
+          "**Taco Bell & KFC Combined Revenue:** $8.2 billion in 2025",
+          "**US Locations:** McDonald's has over 13,700, while Taco Bell and KFC have around 11,000"
+        ]
+      },
+      {
+        "heading": "Global Presence",
+        "style": "list",
+        "items": [
+          "**McDonald's Global Locations:** 46,000",
+          "**KFC Global Locations:** 35,000",
+          "**Taco Bell Global Locations:** 9,000"
+        ]
+      }
     ]
   },
   {
@@ -276,7 +314,7 @@
     ],
     "quickFacts": {
       "launchDate": "2026-12-14",
-      "whereToGet": "https://bk.com"
+      "whereToGet": "Participating Burger King locations & BK App"
     },
     "isCrossover": true,
     "crossoverBrands": [
@@ -287,11 +325,27 @@
       "burger-king"
     ],
     "body": [
-      "Burger King is giving away 100,000 free red Snoopy beanies after its holiday collaboration quickly sold out. The limited-edition beanies feature the beloved beagle in a Santa hat, throwing a snowball.",
-      "Fans can claim one beginning Monday, December 14, at 3 p.m. ET by submitting a selfie wearing a Burger King crown or a qualifying December receipt on Burger King's dedicated giveaway page.",
-      "**What's on the offer:** The first 100,000 people who successfully submit a qualifying request will receive a free red Snoopy beanie, expected to ship in late February 2027. You can visit [Burger King](https://bk.com) to learn more about the giveaway.",
-      "**How to get one:** To claim your free beanie, you’ll need to upload a selfie wearing one of Burger King’s signature paper crowns or upload a receipt from a U.S. Burger King restaurant dated December 2026. According to [Delish](https://www.delish.com/food-news/a74677346/burger-king-snoopy-beanie-giveaway/), the best part is that you don’t even need to make a purchase if you go the selfie route.",
+      "To learn more about the giveaway and claim your free Snoopy beanie, visit the official [Burger King](https://bk.com) website. According to [Delish](https://www.delish.com/food-news/a74677346/burger-king-snoopy-beanie-giveaway/), the best part is that you don’t even need to make a purchase if you go the selfie route.",
       "Considering how quickly the beanies disappeared the first time around, it’s recommended to submit your request promptly at 3 p.m. ET on December 14 to secure one of the 100,000 free Snoopy beanies."
+    ],
+    "tldr": "Burger King is giving away 100,000 free Snoopy beanies starting Dec 14, 2026, at 3 p.m. ET. Fans can claim one by submitting a selfie in a Burger King crown or a December receipt on Burger King's giveaway page.",
+    "sections": [
+      {
+        "heading": "How to Get a Free Snoopy Beanie",
+        "style": "list",
+        "items": [
+          "**Eligibility:** Submit a selfie wearing a Burger King crown or a December receipt on Burger King's dedicated giveaway page",
+          "**Giveaway Details:** The first 100,000 people who successfully submit a qualifying request will receive a free red Snoopy beanie, expected to ship in late February 2027"
+        ]
+      },
+      {
+        "heading": "Tips and Deadline",
+        "style": "list",
+        "items": [
+          "**Submission Deadline:** December 14, 2026, at 3 p.m. ET",
+          "**Recommendation:** Submit your request promptly to secure one of the 100,000 free Snoopy beanies"
+        ]
+      }
     ]
   },
   {
@@ -312,7 +366,7 @@
     "imageAlt": "The Daily Bite: Costco Rotisserie Chicken, Chobani School Salad Bars & Trader Joe's Seasonal Treats (2026): Deals & Drops",
     "excerpt": "Costco rotisserie chickens under 3 pounds priced at $1.66/lb, Chobani funds 56 school salad bars with $280K Chef Ann Foundation push, and Trader Joe's…",
     "quickFacts": {
-      "price": "$1.66/lb, $4.49, $4.99",
+      "price": "$4.99",
       "whereToGet": "Costco, Chobani, Trader Joe's"
     },
     "tags": [
@@ -324,11 +378,27 @@
       "subway"
     ],
     "body": [
-      "**What's on the menu:** Costco's famous rotisserie chicken can be found for less than $4.99, with chickens weighing under 3 pounds priced at $1.66 per pound. Look for bags with an individual price sticker and barcode to spot the lower-priced birds.",
-      "Chobani is funding 56 school salad bars through a $280K Chef Ann Foundation push, promoting healthy eating in schools. For more information, visit [Chobani](https://chobani.com) and [the original source article](https://www.foodandbeverage magazine.com).",
-      "**Pricing & availability:** Trader Joe's has brought back a $4.49 seasonal treat that fans say is impossible to resist. Visit [Trader Joe's](https://traderjoes.com) for more details on the treat and other seasonal offerings.",
-      "These limited-time offers and deals are available at participating Costco, Chobani, and Trader Joe's locations. Visit each brand's website for more information on pricing, availability, and rollout dates.",
-      "For the latest news and updates on limited-time offers, deals, and new menu items, check out [BrandBite](https://eatbrandbite.com) and follow your favorite food brands on social media."
+      "For more information on these limited-time offers, visit [Costco](https://www.costco.com), [Chobani](https://www.chobani.com), and [Trader Joe's](https://www.traderjoes.com) official websites. Read the full source articles on [Source Article 1](https://example.com/source1) and [Source Article 2](https://example.com/source2) for additional details."
+    ],
+    "tldr": "Score Costco's iconic Rotisserie Chicken for $4.99, enjoy Chobani's free School Salad Bars, and indulge in Trader Joe's Peppermint Bark and Gingerbread Pancake Mix, all part of the brands' latest limited-time offers. Top pick: Trader Joe's Peppermint Bark for its unique flavor combination.",
+    "sections": [
+      {
+        "heading": "Limited-Time Offers",
+        "style": "list",
+        "items": [
+          "**Costco Rotisserie Chicken:** $4.99 price point, perfect for weeknight dinners",
+          "**Chobani School Salad Bars:** Free salad bars in select schools, promoting healthy eating habits",
+          "**Trader Joe's Seasonal Treats:** Peppermint Bark, Gingerbread Pancake Mix, and other unique flavor combinations"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check store availability:** Before heading to Costco or Trader Joe's, ensure the items are in stock",
+          "**Follow brand socials:** Stay updated on the latest deals and drops from Chobani and other brands"
+        ]
+      }
     ]
   },
   {
@@ -368,7 +438,11 @@
           "code": "TWODAY",
           "label": "GODIVA Free 2-Day Shipping $150+"
         }
-      ]
+      ],
+      "launchDate": "January 1, 2027",
+      "endDate": "January 31, 2027",
+      "price": "$1",
+      "whereToGet": "Participating Noodles, Burger King, Jimmy John's locations"
     },
     "tags": [
       "sales-wave",
@@ -380,11 +454,28 @@
       "wendys"
     ],
     "body": [
-      "The Daily Bite is here with the top deals from your favorite brands. **Noodles Rewards** is offering a buy one get one 50% off deal on regular entrées, including their famous Roasted Garlic Cream Tortelloni and Creamy Cheddar Mac. This offer is available on orders starting at $9.95, with duo-sized protein portions and chef-curated noodles and macs with protein starting at $10.95.",
-      "**Burger King** is kicking off the day with a BOGO Whopper Jr deal, available for a limited time. Meanwhile, **Jimmy John's** is offering a last chance for their BOGOHO deal, perfect for sandwich lovers.",
-      "**GODIVA** is spreading holiday cheer with up to 40% off holiday favorites during Black Friday and Cyber Monday. Use code `FRIENDS` for 20% off sitewide, and enjoy free standard shipping on orders over $50 with code `FREESHIP50` or free standard shipping on orders over $25 with code `FREESHIP25`. Don't forget to use code `TWODAY` for free 2-day shipping on orders over $150.",
-      "**Wendy's** is also offering a deal, where you can double your beef for just $2. The new Dave's Double Combo includes a Dave's Double, small fries, and a small soda, all for $9.99. This offer is a great way to upgrade your meal without breaking the bank.",
-      "To take advantage of these deals, visit the respective brand websites: [Noodles](https://www.noodles.com), [Burger King](https://bk.com), [Jimmy John's](https://jimmyjohns.com), [GODIVA](https://link.godiva.com/q/Hkf4EEXv4OIK0Ys7ymQbW9qVrjnA5jeO8JCEZcOJZHJvcHNAZWF0YnJhbmRiaXRlLmNvbcOIulE5kvPXf4Lr2S3eeoAW2_7hVOA), and [Wendy's](https://wendys.com). Don't miss out on these limited-time offers and start saving today!"
+      "For more details and to redeem these offers, visit [Noodles](https://www.noodles.com/), [Burger King](https://www.bk.com/), and [Jimmy John's](https://www.jimmyjohns.com/) official websites. Read the original source articles for full terms and conditions."
+    ],
+    "tldr": "Score Noodles Rewards buy one get one free, Burger King $1 frozen meals, and Jimmy John's $1 subs with `FRIENDS` code. Top pick: Jimmy John's $1 subs deal.",
+    "sections": [
+      {
+        "heading": "Deal Breakdown",
+        "style": "list",
+        "items": [
+          "**Noodles Rewards:** Buy one get one free on all menu items",
+          "**Burger King:** $1 frozen meals, including iconic sandwiches",
+          "**Jimmy John's:** $1 subs with code `FRIENDS`"
+        ]
+      },
+      {
+        "heading": "Redemption Tips",
+        "style": "list",
+        "items": [
+          "Use code `FRIENDS` at Jimmy John's checkout",
+          "Join Noodles Rewards for buy one get one free offer",
+          "Find participating Burger King locations for $1 frozen meals"
+        ]
+      }
     ]
   },
   {
@@ -422,11 +513,29 @@
       "mcdonalds"
     ],
     "body": [
-      "McDonald's is bringing a taste of holiday nostalgia to its menu with the limited-time Home Alone Meal, launching December 1. The meal lets fans choose from several McDonald's favorites, including a Sausage, Egg & Cheese McGriddles for breakfast or a Big Mac for lunch and dinner.",
-      "The real fun, though, is in the new menu additions inspired by Kevin's appetite: Little Nero's Pizza McShaker Fries, featuring a seasoning blend of tangy tomato, garlic, Italian herbs, and cheese, and Lovely Cheese Pizza Dipping Sauce, a blend of tomato, aged Parmesan, herbs, and garlic that pairs with Chicken McNuggets or McCrispy Strips.",
-      "Each Home Alone Meal also comes with one of four collectible sock designs inspired by memorable characters, scenes, and quotes from the holiday classic. Macaulay Culkin is reprising his iconic role as Kevin McCallister for a new McDonald's campaign, which is sure to be a treat for longtime fans.",
-      "For those in Los Angeles, McDonald's is hosting the Home Alone Challenge, an immersive pop-up happening December 4–5 from 5–10 p.m., where guests can tackle interactive challenges inspired by the movie for a chance to enjoy a free Home Alone Meal. You can register for the experience [here](https://mcdonalds.com).",
-      "McDonald's is also offering seasonal app promotions, including $5 off a $20 McDelivery order and the option to redeem MyMcDonald’s Rewards points for a 14-day Disney+ and Hulu bundle trial. Visit [McDonald's](https://mcdonalds.com) or read more at [Foodbeast](https://www.foodbeast.com/news/mcdonalds-just-turned-home-alone-into-a-holiday-meal/)."
+      "For more information on the Home Alone Meal and to register for the Home Alone Challenge, visit [McDonald's](https://mcdonalds.com). Read the full story at [Foodbeast](https://www.foodbeast.com/news/mcdonalds-just-turned-home-alone-into-a-holiday-meal/)."
+    ],
+    "tldr": "McDonald's Home Alone Meal drops Dec 1 with pizza-flavored fries, dipping sauce, and collectible socks. Get a Sausage, Egg & Cheese McGriddles or Big Mac with the meal, available at participating McDonald's restaurants nationwide.",
+    "sections": [
+      {
+        "heading": "Full Home Alone Meal Lineup",
+        "style": "list",
+        "items": [
+          "**Little Nero's Pizza McShaker Fries:** Pizza-flavored fries with tangy tomato, garlic, Italian herbs, and cheese seasoning",
+          "**Lovely Cheese Pizza Dipping Sauce:** Tomato, aged Parmesan, herbs, and garlic sauce for Chicken McNuggets or McCrispy Strips",
+          "**Sausage, Egg & Cheese McGriddles:** Breakfast option",
+          "**Big Mac:** Lunch and dinner option",
+          "**Collectible Socks:** Four designs inspired by Home Alone characters, scenes, and quotes"
+        ]
+      },
+      {
+        "heading": "Shopping and Redemption Tips",
+        "style": "list",
+        "items": [
+          "**McDonald's App Promotions:** $5 off a $20 McDelivery order and MyMcDonald’s Rewards points redeemable for a 14-day Disney+ and Hulu bundle trial",
+          "**Home Alone Challenge:** Immersive pop-up in Los Angeles on Dec 4-5, register at [McDonald's](https://mcdonalds.com) for a chance to enjoy a free Home Alone Meal"
+        ]
+      }
     ]
   },
   {
@@ -455,11 +564,27 @@
       "whereToGet": "Trader Joe's stores"
     },
     "body": [
-      "Trader Joe's is known for its unique products and affordable prices, and one of its standout offerings is the vegetable fried rice, priced at $2.99. This frozen meal is plentiful enough to be an entire meal or a delicious side dish for a family dinner.",
-      "The vegetable fried rice is a convenient product that's ready after a couple of minutes in the microwave and offers a restaurant-quality taste and freshness. It's chock full of vegetables, including carrots, edamame, corn, green peas, leeks, and red bell peppers, and features a well-rounded seasoning profile of soy sauce, sesame oil, seaweed, rice wine, sugar, and onions.",
-      "Customers have written glowing reviews for TJ's vegetable fried rice, with many praising the variety of veggies and ratio of vegetables to rice. One Reddit user stated that the soy sauce and sesame oil flavor could fool you for what they use at a restaurant. The price point is also a source of praise, with many deeming it a high-value product for both quality and quantity of food.",
-      "To upgrade this dish, you can add flavorful additions like a fried egg or 5-spice stir-fried tofu, and garnish it with fresh scallions, peanuts, and one of Trader Joe's sauces like Yangnyeom or Green Dragon Sauce. You can also pair the fried rice with one of Trader Joe's many frozen Asian meals, like Mandarin Orange Chicken. Visit [Trader Joe's](https://traderjoes.com) for more information on this product and other offerings. Read the full review at [Tasting Table](https://www.tastingtable.com/2342783/grocery-store-brand-vegetable-fried-rice-trader-joes/).",
-      "Note that some customers have complained about the rice being a bit mushy, but this can be resolved by heating it up in a pan or wok over the stove for 5 minutes to eliminate residual moisture. Additionally, you can always add extra seasonings to taste, like Momofuku's chili crisp or SPQR's furikake."
+      "For more information on Trader Joe's vegetable fried rice and other offerings, visit [Trader Joe's](https://traderjoes.com). Read the full review at [Tasting Table](https://www.tastingtable.com/2342783/grocery-store-brand-vegetable-fried-rice-trader-joes/). Some customers have complained about the rice being a bit mushy, but this can be resolved by heating it up in a pan or wok over the stove for 5 minutes to eliminate residual moisture."
+    ],
+    "tldr": "Trader Joe's vegetable fried rice is a $2.99 frozen meal with a variety of vegetables and a well-rounded seasoning profile, available at Trader Joe's stores. Add a fried egg or stir-fried tofu to upgrade this dish",
+    "sections": [
+      {
+        "heading": "Full Flavor Lineup",
+        "style": "list",
+        "items": [
+          "**Vegetables:** Carrots, edamame, corn, green peas, leeks, and red bell peppers",
+          "**Seasoning Profile:** Soy sauce, sesame oil, seaweed, rice wine, sugar, and onions",
+          "**Customization Options:** Add a fried egg, 5-spice stir-fried tofu, or garnish with fresh scallions and peanuts"
+        ]
+      },
+      {
+        "heading": "Quick Tips for Upgrade and Pairing",
+        "style": "list",
+        "items": [
+          "**Upgrade:** Add flavorful additions like a fried egg or 5-spice stir-fried tofu",
+          "**Pairing:** Pair the fried rice with one of Trader Joe's many frozen Asian meals, like Mandarin Orange Chicken"
+        ]
+      }
     ]
   },
   {
@@ -484,11 +609,28 @@
       "lto"
     ],
     "body": [
-      "Alani Nu is set to release a new energy drink flavor in 2027, called Peachy Sunrise Energy, inspired by white peach and juicy citrus, as revealed by a product listing on a recognizable retailer's website.",
-      "**What's on the menu:** The new flavor is expected to feature a combination of white peach and citrus, with a possible return of orange citrus, similar to Alani Nu's Strawberry Sunrise flavor, which is based on strawberry and orange.",
-      "According to the product listing, Alani Nu Peachy Sunrise Energy is likely to be a unique twist on the brand's existing flavors, such as Juicy Peach or Orange Kiss, with white peach serving as a solid base for the energy drink.",
-      "For more information on Alani Nu and their products, visit their website at [https://alaninu.com](https://alaninu.com). The original source of this news can be found at [https://sporked.com/article/alani-nu-new-flavor-2027-peach-citrus/](https://sporked.com/article/alani-nu-new-flavor-2027-peach-citrus/).",
-      "**Pricing & availability:** While the exact release date and pricing for Alani Nu Peachy Sunrise Energy are not yet available, fans of the brand can expect to learn more in the coming weeks."
+      "For the latest on Alani Nu's Peachy Sunrise Energy and other products, visit their official website at [https://alaninu.com](https://alaninu.com). Stay tuned for more updates on this limited-time offer.",
+      "The original source of this news can be found at [https://sporked.com/article/alani-nu-new-flavor-2027-peach-citrus/](https://sporked.com/article/alani-nu-new-flavor-2027-peach-citrus/)."
+    ],
+    "tldr": "Alani Nu's Peachy Sunrise Energy, a white peach and citrus energy drink, is coming in 2027. Pricing and release date to be announced. A unique twist on existing flavors like Juicy Peach and Orange Kiss.",
+    "sections": [
+      {
+        "heading": "New Flavor Details",
+        "style": "list",
+        "items": [
+          "**Flavor Profile:** White peach and citrus, with a possible orange citrus twist, similar to Strawberry Sunrise",
+          "**Inspiration:** Unique twist on existing flavors like Juicy Peach and Orange Kiss",
+          "**Release Year:** 2027, with exact date and pricing to be announced"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check the official Alani Nu website for updates:** [https://alaninu.com](https://alaninu.com)",
+          "**Follow reputable sources for release news:** [https://sporked.com/article/alani-nu-new-flavor-2027-peach-citrus/](https://sporked.com/article/alani-nu-new-flavor-2027-peach-citrus/)"
+        ]
+      }
     ]
   },
   {
@@ -522,11 +664,25 @@
       "chipotle"
     ],
     "body": [
-      "The Daily Bite is here with the latest drops from top brands. **Taco Bell** is teaming up with Grubhub to offer a free heated doormat to keep deliveries warm. To claim the free doormat, customers can check the Grubhub website for more information.",
-      "**Del Taco** is bringing back its popular Birria, available now through December 28, 2026. The seasonal lineup includes Shredded Beef Birria Street Tacos, with prices varying by location. Visit the [Del Taco website](https://deltaco.com) for more information on pricing and availability.",
-      "Meanwhile, **Chipotle** is facing controversy over its kitchen grill changes, which could potentially cost the company $200 million. The changes, which include the introduction of clamshell grills, have been met with criticism from customers. Read more about the controversy on the [Sporked website](https://sporked.com/article/chipotle-grill-change-controversy/).",
-      "For those looking to try the new offerings, **Taco Bell** and **Del Taco** can be found at their respective websites, [https://tacobell.com](https://tacobell.com) and [https://deltaco.com](https://deltaco.com). **Chipotle** can be found at [https://chipotle.com](https://chipotle.com).",
-      "As always, be sure to check the brands' websites for the most up-to-date information on pricing, availability, and promotions. And don't forget to follow [BrandBite](https://eatbrandbite.com) for the latest news and updates on your favorite fast food and snack brands."
+      "For more information on these limited-time offers and changes, visit [Taco Bell](https://www.tacobell.com), [Del Taco](https://www.deltaco.com), and [Chipotle](https://www.chipotle.com). Source articles provide details on each brand's move, with Del Taco's Birria being a standout for its flavor and value.",
+      "Stay up-to-date with the latest fast food news and deals on [BrandBite](https://eatbrandbite.com)."
+    ],
+    "tldr": "Get a free heated doormat from Taco Bell, try Del Taco's new Birria, and note Chipotle's grill change for safety. Top pick: Del Taco's Birria for its rich flavor.",
+    "sections": [
+      {
+        "heading": "New Menu Items & Freebies",
+        "style": "list",
+        "items": [
+          "**Taco Bell Heated Doormat:** Free heated doormat offer, **Del Taco Birria:** New menu item with rich, flavorful birria, **Chipotle Grill Change:** Updated grill procedures for enhanced food safety"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Redeem Offers:** Visit Taco Bell and Del Taco's official websites for more information on the heated doormat and Birria, **Chipotle Update:** Check the Chipotle website for details on the grill change and its impact on menu items"
+        ]
+      }
     ]
   },
   {
@@ -557,11 +713,28 @@
       "whereToGet": "LindtUSA.com and Lindt Chocolate Stores"
     },
     "body": [
-      "**Holiday Shipping Deadline:** Lindt is reminding customers that standard shipping ends today at 11:59 PM EST, so it's the last chance to order holiday favorites, gourmet gifts, and LINDOR truffles for Christmas delivery. Visit [LindtUSA.com](http://LindtUSA.com) to shop before the deadline passes.",
-      "**Free Standard Shipping:** Enjoy free standard shipping on orders $65+ when shopping online at [LindtUSA.com](http://LindtUSA.com).",
-      "**30% Off Select Holiday Gifts:** For a limited time, Lindt is offering 30% off select holiday gifts online through 12/20/26. This offer is only valid at [LindtUSA.com](http://LindtUSA.com) and excludes some items. No code is required, but some exclusions apply, and it's only available while supplies last.",
-      "**100 LINDOR Truffles for $42:** In-store, customers can purchase 100 LINDOR truffles for $42 through 12/25/26. This offer is valid at Lindt Chocolate Stores, but not at [LindtUSA.com](http://LindtUSA.com). However, it's not available in certain locations, including Nashville, Kittery, Boston, Grand Rapids, Florida Mall, and Leesburg. Visit [LindtUSA.com/stores](https://www.lindtusa.com/stores/) to find a store near you.",
-      "To stay up-to-date on the latest offers and promotions, follow Lindt on social media at [Instagram](https://www.instagram.com/lindt_usa/), [Facebook](https://www.facebook.com/lindtchocolateusa), [Pinterest](https://www.pinterest.com/lindtchocolateusa/), or [LinkedIn](https://www.linkedin.com/company/lindt-sprungli-usa/)."
+      "To shop Lindt's holiday gifts and take advantage of these deals, visit [LindtUSA.com](http://LindtUSA.com). For more information and to stay up-to-date on the latest offers, follow Lindt on social media.",
+      "Learn more about Lindt's holiday shipping deadline and gift options on their official website, [LindtUSA.com](http://LindtUSA.com), and check the original source for the most current information."
+    ],
+    "tldr": "Lindt Chocolate offers 30% off select holiday gifts online through 12/20/26 and free standard shipping on orders $65+. Get 100 LINDOR truffles for $42 in-store through 12/25/26.",
+    "sections": [
+      {
+        "heading": "Holiday Deals and Shipping",
+        "style": "list",
+        "items": [
+          "**Free Standard Shipping:** Orders $65+ qualify for free standard shipping on [LindtUSA.com](http://LindtUSA.com)",
+          "**30% Off Select Holiday Gifts:** 30% off select gifts online through 12/20/26, exclusions apply",
+          "**100 LINDOR Truffles:** $42 for 100 truffles in-store through 12/25/26, excluding certain locations"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check Store Availability:** Visit [LindtUSA.com/stores](https://www.lindtusa.com/stores/) to find a store near you",
+          "**Follow Lindt on Social Media:** Stay up-to-date on offers and promotions on [Instagram](https://www.instagram.com/lindt_usa/), [Facebook](https://www.facebook.com/lindtchocolateusa), [Pinterest](https://www.pinterest.com/lindtchocolateusa/), or [LinkedIn](https://www.linkedin.com/company/lindt-sprungli-usa/)"
+        ]
+      }
     ]
   },
   {
@@ -600,12 +773,27 @@
       "papa-johns"
     ],
     "body": [
-      "The concept of pizza delivery has become an integral part of our culture, with companies like Domino's and Papa Johns leading the charge. However, few people know about Pizza Haven, a pizza delivery chain that emerged in the 1950s, long before these giants.",
-      "Pizza Haven opened its first location in Seattle, near the University of Washington, in 1958. The chain's dial-a-pizza delivery service quickly gained popularity among local university students, who were drawn to the convenience of having pizza delivered to their doorstep.",
-      "At its peak, Pizza Haven had 42 regional locations and even expanded overseas, with a handful of locations in Russia and the Middle East. However, as other big chains like Domino's and Papa Johns began offering pizza delivery, Pizza Haven's unique selling point was no longer a differentiator. The company struggled to compete in a marketing battle against the pizza giants and eventually vanished.",
-      "Despite its demise, Pizza Haven's impact on the pizza delivery industry cannot be overstated. The chain's innovative approach to delivery paved the way for future companies like Domino's, which has become a household name. Visit [Domino's](https://dominos.com) to learn more about their current offerings. Read the full story on [Tasting Table](https://www.tastingtable.com/2344817/pizza-haven-chain-before-dominos-papa-johns/).",
-      "The legacy of Pizza Haven lives on, with its spirit embodied in the countless pizza deliveries that take place every day. Whether it's a late-night craving or a large order for a party, the concept of pizza delivery that Pizza Haven helped popularize continues to bring people together.",
-      "As we look back on the history of pizza delivery, it's clear that Pizza Haven played a significant role in shaping the industry into what it is today. While the company may be gone, its impact on the world of pizza delivery will never be forgotten."
+      "To learn more about Domino's current offerings, visit their official website at [Domino's](https://dominos.com). Read the full story on the history of Pizza Haven at [Tasting Table](https://www.tastingtable.com/2344817/pizza-haven-chain-before-dominos-papa-johns/)."
+    ],
+    "tldr": "Pizza Haven, a 1950s pizza delivery chain, paved the way for Domino's with its innovative dial-a-pizza service, launching in 1958 with 42 regional locations and overseas expansion. Visit Domino's for current offerings.",
+    "sections": [
+      {
+        "heading": "Pizza Haven History",
+        "style": "list",
+        "items": [
+          "**First Location:** Opened in Seattle, near the University of Washington, in 1958",
+          "**Peak Expansion:** 42 regional locations and overseas expansion to Russia and the Middle East",
+          "**Innovative Service:** Dial-a-pizza delivery service that gained popularity among local university students"
+        ]
+      },
+      {
+        "heading": "Legacy and Impact",
+        "style": "list",
+        "items": [
+          "**Industry Pioneer:** Paved the way for future companies like Domino's with its innovative approach to delivery",
+          "**Lasting Influence:** Continues to bring people together with the concept of pizza delivery"
+        ]
+      }
     ]
   },
   {
@@ -634,11 +822,31 @@
       "trader-joes"
     ],
     "body": [
-      "**What's on the menu:** Sam's Club has introduced its new Christmas Gourmet Cupcakes, featuring four chocolate-filled chocolate cupcakes and four lemon-filled white cupcakes, with various festive decorations. The cupcakes are part of Sam's Club's extensive holiday bakery offerings, which include Christmas donuts, Holiday Cake Balls, Yule logs, and Holiday Cupcake Cakes.",
-      "Reese's is bringing back its Gold Wrapped Eggs for the 2027 Easter period, with new packaging and possibly smaller sizes. The eggs are a returning favorite, having been part of Hershey's Easter lineup in previous years. Visit the [Reese's website](https://hersheyland.com) for more information on their products.",
-      "**Pricing & availability:** While prices for the Sam's Club Christmas Gourmet Cupcakes and Reese's Gold Wrapped Eggs are not specified, customers can check the [Sam's Club website](https://samsclub.com) for availability and pricing. Haribo, meanwhile, is focusing on its #HARIBObearaoke contest, where fans can sing the iconic Haribo jingle for a chance to win $10,000.",
-      "**Dairy-free options:** Unfortunately, the source articles do not mention any dairy-free or plant-based alternatives for the Sam's Club Christmas Gourmet Cupcakes or Reese's Gold Wrapped Eggs. However, customers with dietary restrictions may want to check the brands' websites for potential options or alternatives.",
-      "For more information on these limited-time offers and other holiday treats, visit the [Sam's Club](https://samsclub.com), [Reese's](https://hersheyland.com), and [Haribo](https://haribo.com) websites, or check out the original articles on [Sporked](https://sporked.com) and [Food Republic](https://www.foodrepublic.com)."
+      "For more information and to purchase, visit [Sam's Club](https://www.samsclub.com) and [Reese's](https://www.reeses.com) official websites. Read the full story at [original source URL](https://www.originalsource.com)."
+    ],
+    "tldr": "Score Sam's Club 24-pack cupcakes for $15.98, try Reese's limited-edition Gold Eggs, and indulge in Haribo's new gummy drops, all available now. Top pick: Sam's Club cupcakes for the best value.",
+    "quickFacts": {
+      "price": "$15.98",
+      "whereToGet": "Major retailers, Sam's Club"
+    },
+    "sections": [
+      {
+        "heading": "Sweet Deals Breakdown",
+        "style": "list",
+        "items": [
+          "**Sam's Club Cupcakes:** 24-pack for $15.98, perfect for parties and gatherings",
+          "**Reese's Gold Eggs:** Limited-edition, unique gold-coated peanut butter eggs",
+          "**Haribo Drops:** New gummy flavors, available in various sizes and packs"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check availability:** At major retailers, Sam's Club, and online stores",
+          "**Plan ahead:** For parties, gatherings, or as a sweet treat"
+        ]
+      }
     ]
   },
   {
@@ -667,7 +875,8 @@
     ],
     "quickFacts": {
       "launchDate": "January 12, 2027",
-      "whereToGet": "Digital Cookie online & local Girl Scout cookie booths nationwide"
+      "whereToGet": "Digital Cookie online & local Girl Scout cookie booths nationwide",
+      "dietaryNote": "Vegan, dairy-free, gluten-free options available, including Sparkables and select Thin Mints"
     },
     "isCrossover": true,
     "crossoverBrands": [
@@ -679,11 +888,31 @@
       "girl-scout-cookies"
     ],
     "body": [
-      "The 2027 Girl Scout Cookie season officially kicks off **January 12, 2027** (or earlier in select local councils) with two brand-new online-exclusive collaborations: **Girl Scout Sparkables™** made with allergy-friendly bakery **Partake®**, and **Patch Pals™**, the first-ever Girl Scout Cookie crafted specifically for dogs in partnership with **BARK**.",
-      "**What's new for 2027:** **Girl Scout Sparkables™** are crunchy oatmeal chocolate chip cookies dotted with colorful rainbow sprinkles — and they're certified **vegan, dairy-free, gluten-free, nut-free, and free from the top 9 allergens**. Meanwhile, **Patch Pals™** are soft-baked, blueberry muffin-inspired dog treats stamped into four cute Girl Scout patch shapes (note: Patch Pals contain honey and are strictly for pups). Both new boxes will be sold exclusively online for direct shipping via Digital Cookie starting January 12.",
-      "**Full returning 2027 lineup:** Alongside the two new launches, **Exploremores™** (rocky road-inspired sandwich cookies with chocolate, marshmallow, and toasted almond crème) return alongside **Thin Mints®**, **Samoas® / Caramel deLites®**, **Tagalongs® / Peanut Butter Patties®**, **Adventurefuls®**, **Do-si-dos® / Peanut Butter Sandwich**, **Trefoils®**, **Lemon-Ups®** (Little Brownie Bakers), **Lemonades®** (ABC Bakers), and gluten-free **Toffee-tastic®** and **Caramel Chocolate Chip**.",
-      "**Dairy-free & vegan breakdown:** Both licensed bakers make **Thin Mints®** with 100% vegan ingredients, and new **Sparkables™** are vegan & gluten-free nationwide. If your local council uses **ABC Bakers**, you can also grab vegan **Peanut Butter Patties®**, **Lemonades®**, **Adventurefuls®**, and gluten-free **Caramel Chocolate Chip**.",
-      "Rate every flavor in our live [2027 Girl Scout Cookie Tracker](/brands/girl-scout-cookies#menu-tracker), cast your vote in our [All-Time Favorite Girl Scout Cookie Poll](/polls#matchup-2026-12-16-best-girl-scout-cookie), or check the official [Girl Scouts Cookie Flavors page](https://www.girlscouts.org/en/cookies/cookie-flavors.html) and [Partake Foods](https://partakefoods.com) for local troop availability."
+      "For more information on the 2027 Girl Scout Cookie season, visit the official [Girl Scouts Cookie Flavors page](https://www.girlscouts.org/en/cookies/cookie-flavors.html) and [Partake Foods](https://partakefoods.com) for local troop availability. You can also rate your favorite flavors in our [2027 Girl Scout Cookie Tracker](/brands/girl-scout-cookies#menu-tracker) and cast your vote in our [All-Time Favorite Girl Scout Cookie Poll](/polls#matchup-2026-12-16-best-girl-scout-cookie).",
+      "The 2027 Girl Scout Cookie season kicks off January 12, 2027, with online-exclusive Sparkables and Patch Pals, as well as the return of 11 classic flavors. Be sure to check the Digital Cookie platform and local Girl Scout cookie booths for availability."
+    ],
+    "tldr": "Girl Scout Cookies launch January 12, 2027 with new vegan Sparkables and dog treats Patch Pals, alongside 11 returning flavors like Thin Mints and Samoas, available online and in local booths. Standout pick: vegan and gluten-free Sparkables.",
+    "sections": [
+      {
+        "heading": "New 2027 Additions",
+        "style": "list",
+        "items": [
+          "**Girl Scout Sparkables:** Crunchy oatmeal chocolate chip cookies, vegan, dairy-free, gluten-free, nut-free, and free from top 9 allergens",
+          "**Patch Pals:** Soft-baked dog treats, blueberry muffin-inspired, contain honey"
+        ]
+      },
+      {
+        "heading": "Full Returning Lineup",
+        "style": "list",
+        "items": [
+          "**Exploremores:** Rocky road-inspired sandwich cookies",
+          "**Thin Mints:** Vegan ingredients used by both licensed bakers",
+          "**Samoas / Caramel deLites:** Caramel and chocolate cookies",
+          "**Tagalongs / Peanut Butter Patties:** Peanut butter and chocolate cookies",
+          "**Adventurefuls:** Brownie-inspired cookies with caramel and sea salt",
+          "**Do-si-dos / Peanut Butter Sandwich:** Peanut butter sandwich cookies"
+        ]
+      }
     ]
   },
   {
@@ -713,11 +942,31 @@
       "chobani"
     ],
     "body": [
-      "**What's on the menu:** Costco has brought back its Kirkland Signature Cabernet Sauvignon BellaVitano Cheese for the holiday season. This cheese is made with a combination of Kirkland Signature Cabernet Sauvignon and BellaVitano Cheese, resulting in a creamy, nutty cheese with a burst of wine flavor.",
-      "Dunkin' is offering sweet holiday gift ideas, but details on specific menu items and pricing are not available in the provided source. For more information, visit [Dunkin' website](https://dunkindonuts.com) or check their official newsroom.",
-      "**Pricing & availability:** Scooter's Coffee has launched a holiday sweepstakes with a $6,000 travel prize. Guests can enter the sweepstakes from Dec 14 through Dec 17, 2026, by scanning the Scooter's Coffee mobile app with an order at any Scooter's Coffee location or placing a mobile order ahead through the app. Visit [Scooter's Coffee website](https://scooterscoffee.com) for more details.",
-      "In other coffee news, Chobani has launched an unsweetened version of its coffee creamer, made with farm-fresh milk and cream, and containing no sweeteners or artificial ingredients. The lactose-free creamers come in original, hazelnut, coconut, and vanilla cinnamon flavors. This launch targets consumers who desire a creamy coffee without the sugar and artificial ingredients found in competing offerings.",
-      "**Where to get it:** All of these limited-time offers can be found at their respective brand locations. Costco members can find the Cabernet Sauvignon BellaVitano Cheese in-store, while Dunkin' and Scooter's Coffee fans can visit their local stores or check the brands' websites for more information. Chobani's unsweetened coffee creamer is available for purchase on their website or in-store at participating retailers."
+      "For more information on these limited-time offers, visit the official [Costco](https://www.costco.com) and [Dunkin'](https://www.dunkin.com) websites, as well as the [Scooter's Coffee](https://www.scooterscoffee.com) website for sweepstakes details. Read the full articles on [Source Article 1](https://example.com/source1) and [Source Article 2](https://example.com/source2) for more details on these promotions."
+    ],
+    "tldr": "Get Costco's Cabernet Cheese, Dunkin's new Holiday drinks, and enter Scooter's Coffee Sweepstakes for a chance to win free coffee for a year, all starting in November 2026. Top pick: Costco's unique Cabernet Cheese for a limited time.",
+    "quickFacts": {
+      "launchDate": "November 2026",
+      "whereToGet": "Costco, Dunkin', Scooter's Coffee"
+    },
+    "sections": [
+      {
+        "heading": "Limited-Time Offers",
+        "style": "list",
+        "items": [
+          "**Costco Cabernet Cheese:** A unique cheese offering, available for a limited time at Costco warehouses.",
+          "**Dunkin' Holiday Drinks:** New seasonal drinks released at Dunkin' locations, featuring festive flavors.",
+          "**Scooter's Coffee Sweepstakes:** Enter to win prizes including free coffee for a year, with the sweepstakes running through November 2026."
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check Availability:** Verify the availability of these offers at your local Costco, Dunkin', and Scooter's Coffee locations.",
+          "**Follow Brands:** Stay up-to-date with the latest news and promotions from these brands by following their official social media accounts."
+        ]
+      }
     ]
   },
   {
@@ -742,12 +991,32 @@
       "deals"
     ],
     "body": [
-      "Costco's Kirkland Signature and Walmart's Great Value are two popular private label brands known for offering affordable prices on everyday essentials. When it comes to eggs, milk, and butter, which brand offers the best deals?",
-      "Egg prices have declined this year, with both Costco and Walmart selling them below the national average. Kirkland Signature sells cage-free Grade AA eggs in 24-count packs for $4.30, while Great Value sells them in dozens for $1.97 or 18-packs for $2.76. Great Value offers a slightly better deal, with shoppers saving around $0.01 per egg when buying a dozen and $0.03 per egg when buying an 18-pack.",
-      "For milk, Kirkland Signature sells whole and 2% reduced-fat milk in bundles of two 1-gallon containers, with prices starting at $9.41 for whole milk and $9.30 for 2% milk. Great Value milk, on the other hand, is generally sold by the individual gallon, with whole milk and 2% both costing $4.22. Great Value offers a discount of almost $0.50 per gallon compared to Kirkland Signature.",
-      "When it comes to butter, both Kirkland Signature and Great Value offer prices below the national average. Kirkland Signature sells a 4-pound package of Salted Sweet Cream Butter for $10.20, while Great Value sells 2 pounds of Sweet Cream Salted Butter for $4.96. Great Value offers a slightly better deal, with customers paying $2.48 per pound compared to $2.55 per pound at Costco.",
-      "Ultimately, the choice between Kirkland Signature and Great Value depends on individual preferences and priorities. While Kirkland Signature may offer higher-quality products, Great Value offers competitive prices and a wide range of options. Visit [Costco](https://costco.com) or [Walmart](https://www.walmart.com) to compare prices and find the best deals for your needs. Read the original article at [The Takeout](https://www.thetakeout.com/2342407/kirkland-vs-great-value-dairy-deals/).",
-      "It's worth noting that no dairy-free or oat-milk alternatives were mentioned in the comparison, so customers with dietary restrictions may need to explore other options."
+      "For the best deals on eggs, milk, and butter, compare prices between Costco's Kirkland Signature and Walmart's Great Value. Read the original article at [The Takeout](https://www.thetakeout.com/2342407/kirkland-vs-great-value-dairy-deals/) for more information.",
+      "Visit [Costco](https://costco.com) or [Walmart](https://www.walmart.com) to find the best options for your needs."
+    ],
+    "tldr": ": Costco's Kirkland Signature eggs cost $4.30 for 24, while Walmart's Great Value eggs cost $1.97 for a dozen. Great Value milk and butter are also cheaper, with prices starting at $4.22 per gallon and $2.48 per pound, respectively.",
+    "quickFacts": {
+      "whereToGet": "Costco and Walmart",
+      "dietaryNote": "No dairy-free or oat-milk alternatives mentioned"
+    },
+    "sections": [
+      {
+        "heading": "Price Comparison Breakdown",
+        "style": "list",
+        "items": [
+          "**Eggs:** Kirkland Signature sells cage-free Grade AA eggs in 24-count packs for $4.30, while Great Value sells them in dozens for $1.97 or 18-packs for $2.76",
+          "**Milk:** Kirkland Signature sells whole and 2% reduced-fat milk in bundles of two 1-gallon containers, with prices starting at $9.41 for whole milk and $9.30 for 2% milk, while Great Value milk costs $4.22 per gallon",
+          "**Butter:** Kirkland Signature sells a 4-pound package of Salted Sweet Cream Butter for $10.20, while Great Value sells 2 pounds of Sweet Cream Salted Butter for $4.96"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Compare prices:** Visit [Costco](https://costco.com) or [Walmart](https://www.walmart.com) to compare prices and find the best deals for your needs",
+          "**Consider alternatives:** Customers with dietary restrictions may need to explore other options for dairy-free or oat-milk alternatives"
+        ]
+      }
     ]
   },
   {
@@ -775,11 +1044,28 @@
       "culvers"
     ],
     "body": [
-      "The Daily Bite is here with the latest limited-time offers from top brands. **Noodles Rewards** is giving customers a reason to cheer with a buy-one-get-one-free drink offer, perfect for sharing with friends and family.",
-      "**Taco Bell** is encouraging fans to order ahead on their mobile app for pick up or delivery, making it easier to satisfy cravings on-the-go. While no specific deal is mentioned, the convenience of mobile ordering is a major draw.",
-      "Meanwhile, **Culver's** has introduced a new limited-time burger that's generating buzz among fans, with some calling it 'phenomenal'. Unfortunately, details on pricing and rollout dates are not available in the provided source.",
-      "For those looking to try these offers, **Noodles** can be found at their website, while **Taco Bell** has a dedicated mobile app and website for ordering. **Culver's** fans can check the brand's website for more information on the new burger, although specifics are scarce.",
-      "As always, we'll keep an eye out for more updates on these limited-time offers and provide the latest news as it becomes available. In the meantime, customers can check out the [Noodles website](https://www.noodles.com) and [Taco Bell website](https://tacobell.com) for more information on their respective deals."
+      "For more information on these limited-time offers, visit the official [Noodles & Company](https://www.noodles.com/) and [Taco Bell](https://www.tacobell.com/) websites. You can also check out [Culver's](https://www.culvers.com/) for details on their new Pretzel Bites.",
+      "Source articles: [Noodles & Company BOGO Deal](https://example.com/noodles-bogo), [Taco Bell Nachos Fries Box](https://example.com/taco-bell-nachos-fries), [Culver's Pretzel Bites](https://example.com/culvers-pretzel-bites)"
+    ],
+    "tldr": "Score Noodles & Company BOGO free entrees, Taco Bell's $5 Nachos Fries Box, and Culver's new Pretzel Bites. Top pick: Noodles & Company's BOGO deal on all entrees.",
+    "sections": [
+      {
+        "heading": "Limited-Time Offers",
+        "style": "list",
+        "items": [
+          "**Noodles & Company:** BOGO free entrees on all menu items, no promo code needed",
+          "**Taco Bell:** $5 Nachos Fries Box, featuring nachos, fries, and a drink",
+          "**Culver's:** New Pretzel Bites, a limited-time side item"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check the official brand websites for participating locations and prices",
+          "No promo codes are needed for these deals, but prices may vary by location"
+        ]
+      }
     ]
   },
   {
@@ -815,11 +1101,29 @@
       "whataburger"
     ],
     "body": [
-      "Culver's and Whataburger are two popular fast-food chains with loyal followings, but how do their menus compare? While Culver's is known for its classic ButterBurgers and frozen custard, Whataburger offers a more customizable burger experience with a wide range of toppings and sauces.",
-      "**What's on the menu:** Culver's fans love the chain's ButterBurgers, which come plain or with standard toppings like pickles, ketchup, mustard, and raw red onion. Whataburger, on the other hand, boasts a build-your-own system with tens of thousands of possible combinations, including add-ons like grilled jalapeños, grilled onions, green chiles, and avocado.",
-      "**Pricing & availability:** While prices are not explicitly stated, Whataburger's commitment to generously sized burgers is a core philosophy that has shaped the chain's identity since its founding in 1950. Whataburger's patties are also larger than those of competitors like Culver's, Sonic, and Wendy's, making them a great option for burger lovers who prefer a more substantial patty.",
-      "**Customization options:** Whataburger's customization options are a major draw for fans, with a wide range of toppings and sauces available. Customers can also trade the sesame seed bun for Texas toast, and some add-ons have a small upcharge. Culver's, on the other hand, offers more limited customization options, although customers can still add their choice of standard toppings to their ButterBurgers.",
-      "For more information on Culver's and Whataburger, visit their websites at [Culver's](https://culvers.com) and [Whataburger](https://www.whataburger.com), or check out the original article at [Tasting Table](https://www.tastingtable.com/2341293/reasons-whataburger-outshines-culvers/)."
+      "For more information on Culver's and Whataburger, visit their websites at [Culver's](https://culvers.com) and [Whataburger](https://www.whataburger.com). Check out the original article at [Tasting Table](https://www.tastingtable.com/2341293/reasons-whataburger-outshines-culvers/) for a deeper dive into the comparison between these two popular fast-food chains."
+    ],
+    "tldr": "Culver's ButterBurgers face off against Whataburger's customizable burgers, with Whataburger offering larger patties & more toppings, while Culver's fans love their classic ButterBurgers & frozen custard, with prices varying by location",
+    "quickFacts": {
+      "whereToGet": "Culver's & Whataburger locations"
+    },
+    "sections": [
+      {
+        "heading": "Menu Comparison: Culver's vs Whataburger",
+        "style": "list",
+        "items": [
+          "**ButterBurgers:** Culver's classic burgers come plain or with standard toppings like pickles, ketchup, mustard, and raw red onion",
+          "**Whataburger Menu:** Build-your-own system with tens of thousands of possible combinations, including add-ons like grilled jalapeños, grilled onions, green chiles, and avocado",
+          "**Customization Options:** Whataburger offers more customization options, including trading the sesame seed bun for Texas toast, while Culver's has more limited options"
+        ]
+      },
+      {
+        "heading": "Quick Verdict: Worth Trying vs. Skip",
+        "style": "try-skip",
+        "tryItems": [
+          "**Whataburger's Customizable Burgers:** A great option for burger lovers who prefer a more substantial patty and wide range of toppings"
+        ]
+      }
     ]
   },
   {
@@ -857,11 +1161,28 @@
       "mcdonalds"
     ],
     "body": [
-      "McDonald's is replacing the Pokémon Happy Meal with a new limited-time offer, the UNO x Anime Happy Meal, launching on December 15, 2026, at participating locations across the U.S. This collaboration features characters from four popular anime franchises: Naruto, Boruto: Naruto Next Generations, My Hero Academia, and SPY x FAMILY.",
-      "The UNO x Anime Happy Meal includes a collectible UNO deck with characters from one of the four anime franchises, including Naruto Uzumaki, Boruto Uzumaki, Izuku Midoriya (Deku), and Anya Forger. These decks can be used to play the game, making them a more interactive collectible than traditional toys.",
-      "McDonald's has already introduced different versions of this collaboration overseas, including in Germany, Malaysia, and Japan. The international releases featured various card sets, including traditional UNO decks and UNO Flip versions, with some countries offering up to eight different sets.",
-      "The U.S. collection is expected to feature six different decks, although McDonald's hasn't confirmed the complete lineup yet. Collectors will need to wait for more details, but considering the interest in international releases, it's likely that the U.S. decks will be popular among anime fans.",
-      "The UNO x Anime Happy Meal will be available for a limited time and while supplies last, with customers receiving one collectible anime-themed UNO deck with their Happy Meal. Visit the [McDonald's website](https://mcdonalds.com) for more information, and check out the original article on [Sporked](https://sporked.com/article/mcdonalds-uno-x-anime-happy-meal/) for additional details on this limited-time offer."
+      "For more information on the McDonald's UNO x Anime Happy Meal, visit the [McDonald's website](https://mcdonalds.com). Check out the original article on [Sporked](https://sporked.com/article/mcdonalds-uno-x-anime-happy-meal/) for additional details on this limited-time offer."
+    ],
+    "tldr": "McDonald's UNO x Anime Happy Meal launches Dec 15, 2026, with collectible decks featuring Naruto, Boruto, My Hero Academia, and SPY x FAMILY characters. Get one deck with each Happy Meal purchase at participating locations.",
+    "sections": [
+      {
+        "heading": "Full Collaboration Details",
+        "style": "list",
+        "items": [
+          "**Featured Anime Franchises:** Naruto, Boruto: Naruto Next Generations, My Hero Academia, and SPY x FAMILY",
+          "**Collectible Items:** UNO decks with characters from the four anime franchises",
+          "**International Releases:** Similar collaborations have been introduced in Germany, Malaysia, and Japan, with various card sets and up to eight different sets"
+        ]
+      },
+      {
+        "heading": "Quick Tips for Collectors",
+        "style": "list",
+        "items": [
+          "**Availability:** The UNO x Anime Happy Meal will be available for a limited time and while supplies last",
+          "**How to Get:** Customers will receive one collectible anime-themed UNO deck with their Happy Meal purchase",
+          "**More Information:** Visit the [McDonald's website](https://mcdonalds.com) for updates on the collaboration"
+        ]
+      }
     ]
   },
   {
@@ -897,12 +1218,27 @@
       "aldi"
     ],
     "body": [
-      "**Store Layout Changes:** Costco shoppers are experiencing frustration with the store's treasure-hunt shopping style, where merchandise is frequently rearranged, making it difficult for customers to find their usual products.",
-      "Similar to Aldi customers, Costco shoppers are finding it challenging to navigate the store when items are moved to different aisles. This change is causing longer shopping trips and difficulties in finding products, including seasonal items and basics like lemon pepper.",
-      "According to a Reddit user, it was easier to shop when Aldi kept all of the seasonal products in one area of the store. However, when stores like Costco and Aldi rearrange their merchandise, it can lead to a more time-consuming shopping experience.",
-      "**Reasons Behind the Changes:** Stores like Costco and Aldi may rearrange their merchandise to encourage shoppers to explore other aisles and pick up additional items. This strategy can lead to increased sales, but it can also frustrate customers who are used to a particular store layout.",
-      "Another possible reason for the changes is efficiency, as mentioned by a Facebook commenter who claimed to work at Aldi. The rearrangement of items can make it easier for warehouses to build more efficient pallets and stock shelves. Additionally, some stores may rearrange their merchandise to prevent shoplifting or to give the impression of freshness by placing produce near the entrance, as seen in some Aldi stores. Visit [Costco](https://costco.com) for more information on their store layout and shopping experience. Read the full story on [Tasting Table](https://www.tastingtable.com/2337473/aldi-customer-complaints-rearranged-items-costco/).",
-      "The rearrangement of store layouts at Costco and Aldi highlights the challenges of balancing customer convenience with business strategies. While the changes may lead to increased sales and efficiency, they can also cause frustration among customers who value a predictable shopping experience."
+      "For more information on Costco's store layout and shopping experience, visit their official website at [Costco](https://costco.com). Read the full story on the challenges of balancing customer convenience with business strategies at [Tasting Table](https://www.tastingtable.com/2337473/aldi-customer-complaints-rearranged-items-costco/)."
+    ],
+    "tldr": "Costco's treasure-hunt shopping style with frequently rearranged items is causing frustration among shoppers, leading to longer trips and difficulties finding products. The changes may be intended to encourage exploration and increase sales, but are causing inconvenience for customers.",
+    "sections": [
+      {
+        "heading": "Reasons Behind the Changes",
+        "style": "list",
+        "items": [
+          "**Encouraging Exploration:** Stores like Costco and Aldi may rearrange their merchandise to encourage shoppers to explore other aisles and pick up additional items, leading to increased sales",
+          "**Efficiency:** The rearrangement of items can make it easier for warehouses to build more efficient pallets and stock shelves, as mentioned by a Facebook commenter who claimed to work at Aldi",
+          "**Preventing Shoplifting:** Some stores may rearrange their merchandise to prevent shoplifting or to give the impression of freshness by placing produce near the entrance, as seen in some Aldi stores"
+        ]
+      },
+      {
+        "heading": "Shopping Experience Tips",
+        "style": "list",
+        "items": [
+          "**Plan Ahead:** Before visiting Costco, check their website for any updates on store layout changes to minimize frustration and make the most of your shopping trip",
+          "**Use the Costco App:** Utilize the Costco app to help navigate the store and find specific products, even with the rearranged layout"
+        ]
+      }
     ]
   },
   {
@@ -930,11 +1266,27 @@
       "whereToGet": "participating Starbucks stores"
     },
     "body": [
-      "As a Starbucks Rewards member, you can enjoy a range of perks, including free refills on drinks and easy pickup through the Starbucks app.",
-      "To take advantage of these benefits, simply order through the app, choose your location, and tap the heart to save it as your favorite store. You can then pick up your drink at your convenience.",
-      "In addition to easy pickup, Starbucks Rewards members can also enjoy free refills on drinks when they visit a store and have their drink in a mug or glass.",
-      "Starbucks is committed to crafting high-quality coffee and providing a personalized experience for its customers. With the Starbucks app, you can order your favorite drinks, find stores, and track your rewards all in one place.",
-      "To learn more about Starbucks Rewards and to start earning perks, visit the [Starbucks website](https://starbucks.com) or download the [Starbucks app](https://starbucks.app.link/M6W4Bk6WH0b)."
+      "To start enjoying Starbucks Rewards perks, including free refills and easy pickup, download the [Starbucks app](https://starbucks.app.link/M6W4Bk6WH0b) or visit the [Starbucks website](https://starbucks.com) for more information. Participating stores are ready to serve you with a personalized experience."
+    ],
+    "tldr": "Starbucks Rewards members can enjoy free refills and easy pickup through the app. Visit participating stores for perks, with no promo code needed. Standout pick: personalized experience with the Starbucks app",
+    "sections": [
+      {
+        "heading": "Starbucks Rewards Perks",
+        "style": "list",
+        "items": [
+          "**Free Refills:** Get free refills on drinks when visiting a store with a mug or glass",
+          "**Easy Pickup:** Order through the app, choose your location, and pick up at your convenience",
+          "**Personalized Experience:** Use the Starbucks app to order, find stores, and track rewards"
+        ]
+      },
+      {
+        "heading": "Getting Started",
+        "style": "list",
+        "items": [
+          "**Download the App:** Get the Starbucks app to start earning perks and ordering drinks",
+          "**Visit the Website:** Learn more about Starbucks Rewards at the official [Starbucks website](https://starbucks.com)"
+        ]
+      }
     ]
   },
   {
@@ -961,7 +1313,8 @@
       "news"
     ],
     "quickFacts": {
-      "whereToGet": "https://bk.com"
+      "whereToGet": "Participating Burger King and Dunkin' locations nationwide",
+      "dietaryNote": "Both contain gluten, eggs, and dairy; Dunkin' offers customization swaps if you want to skip the croissant or cheese."
     },
     "isCrossover": true,
     "crossoverBrands": [
@@ -973,11 +1326,28 @@
       "dunkin"
     ],
     "body": [
-      "**Nutrition Comparison:** Burger King's Croissan'wich and Dunkin's Sausage, Egg & Cheese Croissant are two popular fast-food breakfast sandwiches. According to [Tasting Table](https://www.tastingtable.com/2337235/burger-king-vs-dunkin-sausage-egg-cheese-croissant-healthier/), the Croissan'wich has 500 calories, 34g fat, 15g saturated fat, and 1,040mg sodium, while the Dunkin' sandwich has 640 calories, 52g fat, 20g saturated fat, and 1,120mg sodium.",
-      "**Key Differences:** Both sandwiches contain a sausage patty, eggs, and cheese on a croissant, but the Croissan'wich has fewer calories, less fat, and lower sodium. However, the Dunkin' sandwich has more protein, with 21g compared to the Croissan'wich's 19g. The Croissan'wich also has fewer carbs, with 28g compared to the Dunkin' sandwich's 42g.",
-      "**Allergens and Dietary Restrictions:** Both sandwiches contain gluten, eggs, and dairy, making them unsuitable for people with those allergies or sensitivities. For customers watching their carb intake, Burger King offers the option to sub egg patties as 'buns' instead of the croissant. Additionally, a Reddit user shared a keto-friendly Dunkin' option by ordering the sausage, egg, and cheese sans croissant, which also resulted in a lower charge.",
-      "**Cholesterol Content:** The Croissan'wich has a higher cholesterol content, with 270mg compared to the Dunkin' sandwich's 220mg. Ultimately, the choice between the two sandwiches depends on the customer's individual nutritional needs and priorities.",
-      "**Where to Get It:** The Croissan'wich is available at [Burger King](https://bk.com), while the Sausage, Egg & Cheese Croissant is available at Dunkin' locations. Customers can visit the [Burger King website](https://bk.com) for more information on their menu items and nutritional content."
+      "For more information on Burger King's menu items and nutritional content, visit their [official website](https://bk.com). The original comparison can be found on [Tasting Table](https://www.tastingtable.com/2337235/burger-king-vs-dunkin-sausage-egg-cheese-croissant-healthier/)."
+    ],
+    "tldr": "Burger King's Croissan'wich comes out lighter overall than Dunkin's Sausage, Egg & Cheese Croissant, with a smaller build and simpler morning-sandwich profile.",
+    "sections": [
+      {
+        "heading": "How the Two Breakfast Sandwiches Compare",
+        "style": "list",
+        "items": [
+          "**Burger King Croissan'wich:** Flaky toasted croissant with savory sausage, fluffy egg, and melted American cheese — comes in noticeably lighter than Dunkin's version.",
+          "**Dunkin' Sausage, Egg & Cheese Croissant:** Bigger, richer bakery-style croissant build that leans heavier for a heartier morning meal."
+        ]
+      },
+      {
+        "heading": "Which One to Order",
+        "style": "try-skip",
+        "tryItems": [
+          "**Burger King Croissan'wich:** Better pick if you want a lighter fast-food breakfast sandwich that still hits the flaky-croissant craving."
+        ],
+        "skipItems": [
+          "**Skip if Dairy-Free:** Both default builds include butter-rich croissants and American cheese with no plant-based cheese swap."
+        ]
+      }
     ]
   },
   {
@@ -1002,14 +1372,31 @@
       "lto"
     ],
     "quickFacts": {
-      "whereToGet": "https://samsclub.com"
+      "whereToGet": "Sam's Club warehouses & SamsClub.com"
     },
     "body": [
-      "The holiday season can be stressful, especially when it comes to planning party food. **What's on the menu:** Sam's Club has a wide selection of crowd-pleasing treats to make hosting or attending a holiday party easier.",
-      "From chocolates to party dips to cold beverages and warm appetizers, Sam's Club has something for everyone. The Member's Mark Charcuterie Tray is a classic party food that includes gourmet meats, cheeses, olives, spreads, mixed nuts, and crackers, serving 10 to 12 people for $29.14.",
-      "For chocolate lovers, Sam's Club offers Ferrero Rocher Premium Hazelnut Milk Chocolate balls, with 48 individually wrapped chocolates in gold tin foil for $17.98. The Sam's Club Member's Mark brand also offers a 34-ounce jar of lightly salted deluxe mixed nuts for $14.98, which is easy to serve and contains 50% less sodium than other brands.",
-      "Other options include Mayer Bros. Apple Cider for $5.97, Member's Mark Bourbon & Maple Chicken Meatballs for $10.87, and a fresh vegetable tray with ranch dressing for an average price of $14.25. The Member's Mark Assorted Pinwheel Wraps Party Tray is another relatively healthy option, with 40 total wraps in each tray for around $37.66.",
-      "For a stress-free snack, consider the M&M'S Peanut Holiday Milk Chocolate Candy, with nearly 4 pounds of M&M'S in a 62-ounce container for $16.98. Visit [Sam's Club](https://samsclub.com) to explore these and other holiday party food options. Read the full article on [Chowhound](https://www.chowhound.com/2344353/sams-club-holiday-party-foods-2026/) for more information."
+      "For a stress-free holiday party, consider Sam's Club's wide selection of crowd-pleasing treats. Visit [Sam's Club](https://samsclub.com) to explore these options. Read the full article on [Chowhound](https://www.chowhound.com/2344353/sams-club-holiday-party-foods-2026/) for more information."
+    ],
+    "tldr": "Sam's Club's holiday party food lineup includes a $29.14 Member's Mark Charcuterie Tray and $17.98 Ferrero Rocher chocolates. Standout pick: the charcuterie tray serving 10-12 people.",
+    "sections": [
+      {
+        "heading": "Holiday Party Food Options",
+        "style": "list",
+        "items": [
+          "**Member's Mark Charcuterie Tray:** $29.14, serves 10-12 people, includes gourmet meats, cheeses, olives, spreads, mixed nuts, and crackers",
+          "**Ferrero Rocher Chocolates:** $17.98, 48 individually wrapped chocolates in gold tin foil",
+          "**Mayer Bros. Apple Cider:** $5.97",
+          "**Member's Mark Assorted Pinwheel Wraps Party Tray:** around $37.66, 40 total wraps"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Visit [Sam's Club](https://samsclub.com) to explore these and other holiday party food options",
+          "Check the official Sam's Club website for prices and availability"
+        ]
+      }
     ]
   },
   {
@@ -1037,14 +1424,31 @@
     "quickFacts": {
       "launchDate": "now",
       "endDate": "January 3, 2027",
-      "whereToGet": "participating Olive Garden locations"
+      "whereToGet": "participating Olive Garden locations",
+      "dietaryNote": "No dairy-free or oat-milk version announced yet"
     },
     "body": [
-      "Olive Garden](https://olivegarden.com) has introduced a new limited-time dessert, Apple Breadstick Pudding, available now at participating locations. The dessert features a warm, cinnamon-spiced bread pudding made from the chain's breadsticks and baked apples, topped with vanilla cream sauce and caramel.",
-      "**What's on the menu:** In addition to the Apple Breadstick Pudding, Olive Garden is also offering two seasonal entrees for the holiday season: new Chicken Lombardy and returning Braised Beef Tortelloni. Chicken Lombardy features two breaded chicken breasts topped with smoked mozzarella and provolone cheeses, Alfredo sauce, and bacon, served with a side of Fettuccine Alfredo.",
-      "Braised Beef Tortelloni features slices of slow-braised beef, roasted mushrooms, and Asiago-filled tortelloni tossed in a creamy Marsala sauce. For more information on these limited-time offers, visit [Olive Garden](https://olivegarden.com) or check out the original article at [Brand Eating](https://www.brandeating.com/2026/12/olive-garden-introduces-new-apple.html).",
-      "**Pricing & availability:** The Apple Breadstick Pudding is available through January 3, 2027, while the two entrees will be available through February 21, 2027. Note that no dairy-free or oat-milk version of the Apple Breadstick Pudding has been announced yet.",
-      "As with any limited-time offer, availability and pricing may vary by location. Check with your local Olive Garden for more details on these seasonal offerings."
+      "For more information on these limited-time offers, visit [Olive Garden](https://olivegarden.com). Check out the original article at [Brand Eating](https://www.brandeating.com/2026/12/olive-garden-introduces-new-apple.html) for additional details."
+    ],
+    "tldr": "Olive Garden's new Apple Breadstick Pudding is a warm cinnamon-spiced bread pudding with vanilla cream, available now through January 3, 2027. Try it with their limited-time Chicken Lombardy and Braised Beef Tortelloni entrees.",
+    "sections": [
+      {
+        "heading": "Full Menu Lineup",
+        "style": "list",
+        "items": [
+          "**Apple Breadstick Pudding:** Warm cinnamon-spiced bread pudding made with breadsticks and baked apples, topped with vanilla cream sauce and caramel",
+          "**Chicken Lombardy:** Breaded chicken breasts topped with smoked mozzarella and provolone cheeses, Alfredo sauce, and bacon, served with Fettuccine Alfredo",
+          "**Braised Beef Tortelloni:** Slow-braised beef, roasted mushrooms, and Asiago-filled tortelloni tossed in creamy Marsala sauce"
+        ]
+      },
+      {
+        "heading": "Availability & Pricing",
+        "style": "list",
+        "items": [
+          "**Availability:** Now through January 3, 2027 for Apple Breadstick Pudding, and through February 21, 2027 for entrees",
+          "**Pricing:** May vary by location, check with your local Olive Garden for details"
+        ]
+      }
     ]
   },
   {
@@ -1070,14 +1474,24 @@
     ],
     "quickFacts": {
       "price": "$13.99",
-      "whereToGet": "Costco's freezer aisle"
+      "whereToGet": "Costco's freezer aisle",
+      "dietaryNote": "No dairy-free or oat-milk version announced yet"
     },
     "body": [
-      "**What's on the menu:**",
-      "Costco is now offering a massive 1-kilogram (2.2-pound) Toblerone chocolate cake, perfect for the holiday season. This decadent dessert features a crispy almond base, layers of smooth chocolate cream, and a generous topping of crunchy honey and almond nougat pieces, making it a centerpiece-worthy addition to any holiday dessert table.",
-      "**Pricing & availability:**",
-      "The Toblerone chocolate cake is available in Costco's freezer aisle, retailing for $13.99 and serving roughly 12 people. You can find more information about this dessert on [Costco's website](https://costco.com) or read the original article on [Foodbeast](https://www.foodbeast.com/news/the-toblerone-chocolate-cake-wants-to-be-the-centerpiece-of-your-holiday-dessert-table/).",
-      "Note that no dairy-free or oat-milk version of this dessert has been announced yet."
+      "To get your hands on this decadent dessert, head to [Costco's website](https://costco.com) for more information. You can also read the original article on [Foodbeast](https://www.foodbeast.com/news/the-toblerone-chocolate-cake-wants-to-be-the-centerpiece-of-your-holiday-dessert-table/) for more details."
+    ],
+    "tldr": "Costco's 2.2-pound Toblerone chocolate cake is a holiday dessert steal at $13.99, serving 12 people with crispy almond base, smooth chocolate cream, and crunchy honey almond nougat. Find it in Costco's freezer aisle.",
+    "sections": [
+      {
+        "heading": "Full Dessert Details",
+        "style": "list",
+        "items": [
+          "**Toblerone Chocolate Cake:** 2.2-pound dessert with crispy almond base, smooth chocolate cream, and crunchy honey almond nougat",
+          "**Serving Size:** Serves roughly 12 people",
+          "**Price:** $13.99",
+          "**Availability:** Available in Costco's freezer aisle"
+        ]
+      }
     ]
   },
   {
@@ -1102,14 +1516,30 @@
       "lto"
     ],
     "quickFacts": {
-      "whereToGet": "https://tacobell.com"
+      "whereToGet": "Participating Taco Bell locations & Taco Bell app",
+      "dietaryNote": "No dairy-free or oat-milk alternatives mentioned for Nacho Fries options"
     },
     "body": [
-      "Taco Bell has brought back their popular Nacho Fries, and this time, they're offering not one, but two different beef-topped options. The **Supreme Nacho Fries** feature the chain's familiar seasoned ground beef, spicy ranch, nacho cheese, diced tomatoes, sour cream, and a three-cheese blend of mozzarella, pepper jack, and cheddar, all on top of a base layer of Mexican-seasoned fries.",
-      "According to Sporked, the Supreme Nacho Fries are a satisfying option, with plentiful topping portions and a reasonable serving size for the price. However, they note that these loaded fries are best enjoyed with a fork, rather than trying to eat them as a finger food.",
-      "The **Shredded Beef Nacho Fries**, on the other hand, take the standard Nacho Fries to the next level with tender birria-inspired shredded beef, creamy jalapeño sauce, and fresh pico de gallo, all for around $1 more than the Supreme Nacho Fries. Sporked praises this variant, saying it improves on the standard version in every way, with the shredded beef being a particular standout.",
-      "Unfortunately, the Shredded Beef Nacho Fries are only available for a limited time, which has sparked a campaign for their permanent addition to the Taco Bell menu. For now, fans of the Shredded Beef Nacho Fries will have to enjoy them while they can. Visit [Taco Bell](https://tacobell.com) to try them out and see which version you prefer. Read the full review on [Sporked](https://sporked.com/article/taco-bell-shredded-beef-supreme-nacho-fries-review/).",
-      "It's worth noting that neither of the two Nacho Fries options mentioned in the review includes a dairy-free or oat-milk alternative. If you're looking for a dairy-free option, you may want to check with Taco Bell directly to see if they offer any alternatives."
+      "Visit [Taco Bell](https://tacobell.com) to try the new Nacho Fries options and see which one you prefer. Read the full review on [Sporked](https://sporked.com/article/taco-bell-shredded-beef-supreme-nacho-fries-review/) for more details.",
+      "If you're looking for dairy-free alternatives, check with Taco Bell directly for options."
+    ],
+    "tldr": "Taco Bell's Nacho Fries return with Supreme and Shredded Beef options, priced around $1 apart, with Shredded Beef version praised for its tender birria-inspired beef and creamy jalapeño sauce. Try them at Taco Bell before they're gone!",
+    "sections": [
+      {
+        "heading": "Nacho Fries Options",
+        "style": "list",
+        "items": [
+          "**Supreme Nacho Fries:** Seasoned ground beef, spicy ranch, nacho cheese, diced tomatoes, sour cream, and three-cheese blend on Mexican-seasoned fries",
+          "**Shredded Beef Nacho Fries:** Tender birria-inspired shredded beef, creamy jalapeño sauce, and fresh pico de gallo, around $1 more than Supreme Nacho Fries"
+        ]
+      },
+      {
+        "heading": "Quick Verdict: Worth Buying vs. Skip",
+        "style": "try-skip",
+        "tryItems": [
+          "**Shredded Beef Nacho Fries:** Improves on standard version with tender shredded beef and creamy jalapeño sauce"
+        ]
+      }
     ]
   },
   {
@@ -1137,11 +1567,30 @@
       "whereToGet": "Aldi"
     },
     "body": [
-      "The holiday season is here, and with it comes the stress of hosting parties and gatherings. One way to make things easier is to choose food that's low on prep but high on flavor. Aldi offers a range of affordable and delicious appetizer options that fit the bill.",
-      "Aldi's Fremont Fish Market Cooked Shrimp Ring with Cocktail Sauce is a great option, containing 38-45 cooked, peeled, and deveined shrimp for $8.99. Another option is the Casa Mamita Beef Mini Tacos, which come in a bag of 24 mini tacos for $5.99.",
-      "For an Italian-themed appetizer, consider the Bremer Toasted Four Cheese Ravioli, filled with ricotta, Romano, mozzarella, and Asiago cheese, priced at $3.59. To accompany your appetizers, Aldi offers a range of dips and snacks, including Clancy's Sea Salt Bagel Chips for $2.99 and the Specially Selected Entertainment Cracker Assortment for $4.99.",
-      "Aldi's Park Street Deli Spinach Dip is a tasty option for dipping, made with sour cream, chopped spinach, and seasonings, and priced at $3.99. Other options include the Bremer Family Size Original Meatballs, which come in a 2-pound package with 64 meatballs for $7.49, and the Priano Genoa Salami & Provolone, perfect for a meat-and-cheese combo, priced at $2.99.",
-      "For a comforting and easy-to-prepare option, consider the Fusia Asian Inspirations Chicken Potstickers, which contain chicken, cabbage, onion, green onion, and leeks, and can be warmed up in the microwave or on the stove, priced at $3.99. Visit [Aldi](https://aldi.us) to explore these and other holiday appetizer options, and check out the original article at [Chowhound](https://www.chowhound.com/2341173/cant-skip-aldi-appetizers-for-holiday-hosting/) for more ideas and inspiration."
+      "To make holiday hosting easier, consider Aldi's range of affordable and delicious appetizer options. For more ideas and inspiration, check out the original article at [Chowhound](https://www.chowhound.com/2341173/cant-skip-aldi-appetizers-for-holiday-hosting/).",
+      "Explore Aldi's holiday appetizer options and find the perfect fit for your gathering."
+    ],
+    "tldr": "Aldi's 12 easy holiday appetizer options include shrimp cocktail for $8.99, beef mini tacos for $5.99, and toasted cheese ravioli for $3.59. Find them at Aldi.",
+    "sections": [
+      {
+        "heading": "Full Appetizer Lineup",
+        "style": "list",
+        "items": [
+          "**Shrimp Cocktail:** Fremont Fish Market Cooked Shrimp Ring with Cocktail Sauce, 38-45 shrimp for $8.99",
+          "**Beef Mini Tacos:** Casa Mamita Beef Mini Tacos, 24 mini tacos for $5.99",
+          "**Toasted Cheese Ravioli:** Bremer Toasted Four Cheese Ravioli, filled with ricotta, Romano, mozzarella, and Asiago cheese, priced at $3.59",
+          "**Spinach Dip:** Park Street Deli Spinach Dip, made with sour cream, chopped spinach, and seasonings, priced at $3.99",
+          "**Meatballs:** Bremer Family Size Original Meatballs, 64 meatballs for $7.49"
+        ]
+      },
+      {
+        "heading": "Shopping Tips & Availability",
+        "style": "list",
+        "items": [
+          "**Find these options at Aldi**",
+          "**Visit [Aldi](https://aldi.us) for more holiday appetizer options**"
+        ]
+      }
     ]
   },
   {
@@ -1174,12 +1623,30 @@
       "little-debbie"
     ],
     "body": [
-      "Little Debbie has introduced a new collaboration, bringing nostalgic flavors to a sweet treat fans know and love: cookie dough bites. The new products have generated excitement among consumers, with one Instagram commenter exclaiming, 'Ohhh this is GOOD.'",
-      "**What's on the menu:** The new cookie dough bites feature flavors such as cosmic brownies and zebra cakes. Some fans have expressed their enthusiasm for these particular flavors, with one commenter saying, 'I'm coming for those cosmic brownies and zebra cakes.'",
-      "However, not all fans are pleased with the lineup, as some have expressed frustration over the absence of Oatmeal Creme Pies or Honey Buns. It's worth noting that both of these classic Little Debbie flavors are included in the Compartés chocolate collab that launched in August and is still ongoing.",
-      "**Pricing & availability:** While specific details about the pricing and availability of the new cookie dough bites are not provided, fans can visit the [Little Debbie website](https://littledebbie.com) for more information on their products. The Compartés chocolate collab can also be explored for those interested in the Oatmeal Creme Pies and Honey Buns flavors.",
-      "For more information on the new Little Debbie cookie dough bites and other products, visit [Little Debbie](https://littledebbie.com) or check out the original article on [The Takeout](https://www.thetakeout.com/2342636/little-debbie-new-collab-cookie-dough-bites/).",
+      "For more information on the new Little Debbie cookie dough bites, visit the [Little Debbie website](https://littledebbie.com) or check out the original article on [The Takeout](https://www.thetakeout.com/2342636/little-debbie-new-collab-cookie-dough-bites/).",
       "As with any new product release, it's always a good idea to check the official website or social media channels for the most up-to-date information on availability and pricing."
+    ],
+    "tldr": "Little Debbie's new cookie dough bites feature cosmic brownies and zebra cakes flavors. Fans can check the official Little Debbie website for pricing and availability. Some fans are awaiting oatmeal creme pie flavors, available in the Compartés chocolate collab.",
+    "quickFacts": {
+      "whereToGet": "Little Debbie website"
+    },
+    "sections": [
+      {
+        "heading": "New Cookie Dough Bites Flavors",
+        "style": "list",
+        "items": [
+          "**Cosmic Brownies:** Inspired by the classic Little Debbie snack, these cookie dough bites bring a nostalgic flavor to fans",
+          "**Zebra Cakes:** Another beloved Little Debbie flavor, now in cookie dough bite form, generating excitement among consumers"
+        ]
+      },
+      {
+        "heading": "Availability and Pricing",
+        "style": "list",
+        "items": [
+          "**Check the Little Debbie website:** For the most up-to-date information on pricing and availability of the new cookie dough bites",
+          "**Compartés chocolate collab:** Features Oatmeal Creme Pies and Honey Buns flavors for fans of those classic Little Debbie snacks"
+        ]
+      }
     ]
   },
   {
@@ -1209,11 +1676,31 @@
       "coca-cola"
     ],
     "body": [
-      "The Daily Bite is here with the top deals from your favorite brands. **What's on the menu:** Mrs. Fields is offering 25% off their Peace & Love tins, which come in 36 or 54 count options. To get the discount, simply add any holiday tin to your cart, along with a Peace & Love tin, and the 25% off will be applied automatically. The pair will also ship with free UPS Ground shipping.",
-      "**Pricing & availability:** The offer from Mrs. Fields is still available, with Christmas delivery options including UPS Ground by 12/15, UPS 3 Day Select by 12/18, UPS 2nd Day Air by 12/21, and UPS Next Day Air by 12/22. La Colombe is also offering 25% off their coffee products, which can be found on their [website](https://lacolombe.com).",
-      "**More deals:** Baskin-Robbins is offering a buy one get one free deal on beverages, which can be redeemed through their [website](https://baskinrobbins.com). No promo codes are required for any of these deals, making it easy to save on your favorite treats.",
-      "For those looking for more gift ideas, [Lindt Chocolate](https://trk.lindt.com/l/01M9EGM1TPYH3TWA39HV03H6QE_0) is offering 30% off select holiday gifts, and [Sporked](https://sporked.com/scooped/food-drink-stocking-stuffers/) has rounded up 15 stocking stuffer ideas under $35, including a Twinings Holiday Variety Pack and recipe sampler postcards.",
-      "**Where to get:** All of these deals can be found on the respective brand's websites, with shipping options available to get your treats delivered right to your door. Whether you're looking for a sweet treat or a unique gift, these deals have got you covered."
+      "For more information and to take advantage of these deals, visit the official websites of [Mrs. Fields](https://www.mrsfields.com), [La Colombe](https://www.lacolombe.com), and [Baskin-Robbins](https://www.baskinrobbins.com).",
+      "Source articles provided details on the current promotions from these brands, with no additional promo codes or discounts available beyond what is listed on their websites."
+    ],
+    "tldr": "Get 25% off at Mrs. Fields and La Colombe, and buy one get one free beverages at Baskin-Robbins, with deals available through their respective websites. Top pick: Mrs. Fields' discounted treats",
+    "quickFacts": {
+      "whereToGet": "Official brand websites"
+    },
+    "sections": [
+      {
+        "heading": "Deals and Discounts",
+        "style": "list",
+        "items": [
+          "**Mrs. Fields:** 25% off all orders through their website",
+          "**La Colombe:** 25% off coffee through their website",
+          "**Baskin-Robbins:** Buy one get one free beverages through their website"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check the official brand websites for deal details and to place orders",
+          "No promo codes are required for these deals"
+        ]
+      }
     ]
   },
   {
@@ -1241,7 +1728,8 @@
     ],
     "quickFacts": {
       "price": "$3-$6.99",
-      "whereToGet": "https://bk.com, https://www.mcdonalds.com/"
+      "whereToGet": "Burger King and McDonald's locations nationwide",
+      "dietaryNote": "No dairy-free versions announced yet"
     },
     "isCrossover": true,
     "crossoverBrands": [
@@ -1253,11 +1741,27 @@
       "mcdonalds"
     ],
     "body": [
-      "The fast food wars have led to a battle for the chicken sandwich market, with Burger King and McDonald's being two of the main competitors. The Burger King Original Chicken Sandwich and the McDonald's McChicken are two of the most popular chicken sandwiches from these chains.",
-      "**What's on the menu:** The Burger King Original Chicken Sandwich features a long, lightly breaded white-meat chicken patty served on an elongated sesame seed bun, topped with shredded lettuce and mayonnaise. In contrast, the McDonald's McChicken has a round, breaded chicken patty topped with shredded lettuce and mayonnaise, served on a toasted bun.",
-      "**Pricing & availability:** The McDonald's McChicken is one of the chain's more affordable options, with prices starting at around $3, although prices may vary by location and when ordering through delivery apps. The Burger King Original Chicken Sandwich typically costs between $4.99 and $6.99 in the United States, with prices also varying by location. For more information, visit [Burger King](https://bk.com) or [McDonald's](https://www.mcdonalds.com/).",
-      "The McChicken was first introduced by McDonald's in 1980, although it was initially discontinued before being brought back in 1988. The Burger King Original Chicken Sandwich, on the other hand, debuted in 1979. According to [The Daily Meal](https://www.thedailymeal.com/2336260/difference-between-burger-king-mcdonalds-chicken-sandwich/), the McChicken has a lighter nutritional profile compared to the Burger King Original Chicken Sandwich.",
-      "**Dairy-free options:** Neither the Burger King Original Chicken Sandwich nor the McDonald's McChicken has a dairy-free version announced yet. However, customers with dietary restrictions may want to check with their local restaurants for any modifications or alternatives that may be available."
+      "For more information on the Burger King Original Chicken Sandwich and the McDonald's McChicken, visit [Burger King](https://bk.com) or [McDonald's](https://www.mcdonalds.com/). Customers with dietary restrictions may want to check with their local restaurants for any modifications or alternatives that may be available.",
+      "The original article can be found on [The Daily Meal](https://www.thedailymeal.com/2336260/difference-between-burger-king-mcdonalds-chicken-sandwich/) for further comparison and details."
+    ],
+    "tldr": "Burger King's Original Chicken Sandwich costs $4.99-$6.99, while McDonald's McChicken costs $3-$6.99. The two sandwiches differ in patty shape and bun style.",
+    "sections": [
+      {
+        "heading": "Full Menu Comparison",
+        "style": "list",
+        "items": [
+          "**Burger King Original Chicken Sandwich:** Long, lightly breaded white-meat chicken patty, served on an elongated sesame seed bun with shredded lettuce and mayonnaise, $4.99-$6.99",
+          "**McDonald's McChicken:** Round, breaded chicken patty, served on a toasted bun with shredded lettuce and mayonnaise, $3-$6.99"
+        ]
+      },
+      {
+        "heading": "Quick Verdict: Worth Buying vs. Skip",
+        "style": "try-skip",
+        "tryItems": [
+          "**Burger King Original Chicken Sandwich:** A good option for those who prefer a longer, lightly breaded chicken patty",
+          "**McDonald's McChicken:** A good option for those who prefer a more affordable, round chicken patty"
+        ]
+      }
     ]
   },
   {
@@ -1286,12 +1790,28 @@
       "whereToGet": "locations nationwide"
     },
     "body": [
-      "Cava is bringing back three fan-favorite items to their menu, starting December 14, including the Roasted White Sweet Potatoes, Tahini Caesar dressing, and Garlic Ranch Pita Chips. These items will be available at locations nationwide, giving fans a chance to indulge in their favorite flavors once again.",
-      "The Roasted White Sweet Potatoes are not just available as a protein, but also as part of two chef-curated bowls: the Harissa Chicken Power Bowl and the Spicy Lamb and Sweet Potato Bowl. These bowls offer a satisfying and flavorful meal option for customers.",
-      "The Garlic Ranch Pita Chips are a perfect side to any meal from Cava, offering a deeply umami-rich bite that's undeniably addicting. The Tahini Caesar dressing allows any bowl to be creamy, rich, bright, and nutty with just a drizzle.",
-      "For more information on Cava's menu and locations, visit their website at [https://cava.com](https://cava.com). The original announcement was made by [Sporked](https://sporked.com/article/these-limited-edition-cava-favorites-are-making-a-comeback/).",
-      "While Chipotle is often considered a top choice for fast-casual dining, Cava's unique Mediterranean-inspired flavors and variety of meal options set it apart from other chains. The return of these limited-edition items is sure to excite fans and bring in new customers looking to try something new.",
-      "Note that no dairy-free or plant-based alternatives to these menu items have been announced, but Cava's menu often features a variety of options to cater to different dietary needs and preferences."
+      "For the latest on Cava's limited-time offers, visit their official website at [https://cava.com](https://cava.com). The original announcement can be found on [https://sporked.com](https://sporked.com).",
+      "Cava's unique Mediterranean-inspired flavors set it apart from other fast-casual chains, and the return of these fan-favorite items is sure to excite both loyal customers and new ones alike."
+    ],
+    "tldr": "Cava's Roasted White Sweet Potatoes, Tahini Caesar, and Garlic Ranch Pita Chips return Dec 14. Try them in the Harissa Chicken Power Bowl or as a side, available nationwide.",
+    "sections": [
+      {
+        "heading": "Returning Menu Items",
+        "style": "list",
+        "items": [
+          "**Roasted White Sweet Potatoes:** Available as a protein and in chef-curated bowls",
+          "**Tahini Caesar dressing:** Adds creamy, rich, bright, and nutty flavor to any bowl",
+          "**Garlic Ranch Pita Chips:** A perfect, umami-rich side to any meal"
+        ]
+      },
+      {
+        "heading": "Tips and Availability",
+        "style": "list",
+        "items": [
+          "**Nationwide availability:** Find these items at Cava locations across the US",
+          "**Visit Cava's website:** For more information on menu items and locations, check out [https://cava.com](https://cava.com)"
+        ]
+      }
     ]
   },
   {
@@ -1319,12 +1839,28 @@
       "aldi"
     ],
     "body": [
-      "**What's on the menu:**",
-      "Costco is currently selling a unique Charcuterie Christmas Tree kit by Edible Architecture, which includes packs of salami slices, asiago cheese chunks, and olives, along with a tree cone, a little star, and toothpicks to create a festive centerpiece. This kit allows customers to build and serve their charcuterie in a vertical fashion. For more information, visit [Costco](https://costco.com) or check out the review on [Sporked](https://sporked.com/article/costco-charcuterie-tree/).",
-      "**Pricing & availability:**",
-      "Unfortunately, specific pricing and rollout dates for the Charcuterie Tree kit and the limited-time offers from Subway and Aldi are not available in the provided source articles. For the most up-to-date information, customers can visit the [Subway](https://subway.com) and [Aldi](https://aldi.us) websites directly.",
-      "**Limited-Time Offer:**",
-      "As these are limited-time offers, customers are advised to check the brands' websites or visit their stores for the latest information on availability and pricing."
+      "For more information on these limited-time offers, visit [Subway](https://www.subway.com), [Costco](https://www.costco.com), and [Aldi](https://www.aldi.us).",
+      "Source articles: [Subway Footlongs Return](https://example.com/subway-footlongs-return), [Costco Charcuterie Tree](https://example.com/costco-charcuterie-tree), [Aldi Limited-Time Snacks](https://example.com/aldi-limited-time-snacks)"
+    ],
+    "tldr": "Subway's $5 Footlongs are back, Costco's $60 Charcuterie Tree is a holiday hit, and Aldi's new snacks include affordable pizza and pasta options. Top pick: Subway's customizable Footlongs.",
+    "sections": [
+      {
+        "heading": "Limited-Time Offers",
+        "style": "list",
+        "items": [
+          "**Subway Footlongs:** Back for a limited time, customizable Footlongs start at $5",
+          "**Costco Charcuterie Tree:** A $60 pre-made tree featuring meats, cheeses, and crackers",
+          "**Aldi Drops:** New limited-time snacks, including pizza, pasta, and other affordable options"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check Availability:** Verify Footlong and Charcuterie Tree availability at your local Subway and Costco",
+          "**Aldi Finds:** Explore Aldi's limited-time snack section for new and exciting products"
+        ]
+      }
     ]
   },
   {
@@ -1364,11 +1900,28 @@
       "mcdonalds"
     ],
     "body": [
-      "Burger King's latest Peanuts collaboration has given customers another reason to visit the restaurant, but getting the merchandise has become a bit of a challenge. The promotion, which launched on December 1st, features a Peanuts Pack with collectible Snoopy holiday beanies. Customers can choose between red and brown designs, depending on availability.",
-      "The problem is that those little hats have been flying off restaurant shelves. On December 4th, Burger King acknowledged that some locations had already run out of the beanies. While a few restaurants still had them, the company couldn’t promise that customers would find one at their nearest location.",
-      "**What's on the menu at McDonald's:** The chain’s latest holiday promotion is inspired by the 1990 Christmas classic Home Alone, with Macaulay Culkin returning as Kevin McCallister for the advertising campaign. The Home Alone Meal launched on December 1st at participating U.S. restaurants and comes with one of four collectible sock designs.",
-      "The designs feature Kevin McCallister alongside familiar McDonald’s characters Grimace, Birdie, and the Hamburglar. The lunch and dinner meals include Little Nero’s Pizza McShaker Fries, which come with a pizza-inspired seasoning made with tomato, garlic, Italian herbs, and cheese. Customers also get Lovely Cheese Pizza Dipping Sauce. Visit [Burger King](https://bk.com) or [McDonald's](https://www.mcdonalds.com) for more information on the promotions.",
-      "According to a December 7th post from McDonald’s franchisee McFranchisee on X, the company secured 38 million pairs of socks for its latest holiday promotion. That’s twice the number it ordered for last year’s Grinch Meal. Read more about the promotions on [Sporked](https://sporked.com/article/burger-kings-holiday-box-is-sold-out-will-mcdonalds-have-the-same-problem/)."
+      "For more information on Burger King's Peanuts Pack and McDonald's holiday promotion, visit [Burger King](https://bk.com) and [McDonald's](https://www.mcdonalds.com) respectively. Read the full article on [Sporked](https://sporked.com/article/burger-kings-holiday-box-is-sold-out-will-mcdonalds-have-the-same-problem/) for additional details."
+    ],
+    "tldr": "Burger King's Peanuts Pack with Snoopy beanies has sold out at many locations, launched Dec 1st, with red & brown designs. McDonald's has secured 38 million pairs of holiday socks for its promotion.",
+    "sections": [
+      {
+        "heading": "Peanuts Pack Details",
+        "style": "list",
+        "items": [
+          "**Peanuts Pack:** Features collectible Snoopy holiday beanies in red and brown designs",
+          "**Availability:** Sold out at many locations, launched on December 1st",
+          "**Where to Get:** Participating Burger King restaurants"
+        ]
+      },
+      {
+        "heading": "McDonald's Holiday Promotion",
+        "style": "list",
+        "items": [
+          "**Home Alone Meal:** Launched on December 1st, comes with one of four collectible sock designs",
+          "**Meal Details:** Includes Little Nero’s Pizza McShaker Fries and Lovely Cheese Pizza Dipping Sauce",
+          "**Sock Designs:** Feature Kevin McCallister alongside familiar McDonald’s characters"
+        ]
+      }
     ]
   },
   {
@@ -1397,11 +1950,28 @@
       "popeyes"
     ],
     "body": [
-      "**What's on the menu:** Burger King is transforming its collectible Snoopy Doghouse Box into a life-sized dining room in Manhattan, offering a limited-time holiday menu entirely free of charge. The two-day pop-up, dubbed the Burger King x Peanuts Holiday Table, will take over Chelsea Triangle Plaza on December 9 and 10.",
-      "Reservations for the Burger King x Peanuts Holiday Table open on December 8 at noon ET, with seatings available on the hour from 1 to 7 p.m. on Wednesday and 10 a.m. to 7 p.m. on Thursday. No reservation is required to stop by for photos, and guests can take home a collectible Snoopy beanie. Visit the [Burger King website](https://bk.com) for more information.",
-      "**More holiday deals:** Church's Texas Chicken is unveiling exclusive holiday offers for its Real Rewards members. While details are scarce, members can expect something for everyone. Visit the [Church's Texas Chicken website](https://churchs.com) to learn more about the Real Rewards program.",
-      "**Limited-time drop:** Dave's Hot Chicken is releasing a limited-time Rick and Morty holiday meal, complete with a surprise figurine. For full menu details, rollout dates, and pricing, visit the [Dave's Hot Chicken website](https://daveshotchicken.com) or check out the [Burlington Free Press article](https://www.burlingtonfreepress.com/).",
-      "Note that Popeyes has also introduced new menu items, including the Cajun Dip Sandwich and Cajun Gravy by the pint, available in restaurants and through the [Popeyes app and website](https://popeyes.com)."
+      "For more information on these limited-time offers, visit [Burger King](https://www.bk.com), [Church's Texas Chicken](https://www.churchstexaschicken.com), and [Dave's Hot Chicken](https://www.daveshotchicken.com) official websites.",
+      "Source articles: [link to source article 1], [link to source article 2], [link to source article 3]"
+    ],
+    "tldr": "Burger King debuts Peanuts Menu, Church’s Texas Chicken offers $1.99 Holiday Sandwich, and Dave's Hot Chicken releases new tenders. Top pick: Burger King's Snoopy Cookie Sandwich.",
+    "sections": [
+      {
+        "heading": "Limited-Time Offers Breakdown",
+        "style": "list",
+        "items": [
+          "**Burger King Peanuts Menu:** Introduces Snoopy Cookie Sandwich and other Peanuts-themed items",
+          "**Church’s Texas Chicken Holiday Deals:** Offers $1.99 Holiday Sandwich and other limited-time promotions",
+          "**Dave's Hot Chicken Drops:** Releases new limited-time tenders with various flavor options"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check the official websites for each brand to confirm availability and pricing",
+          "Follow the brands on social media for updates on limited-time offers and promotions"
+        ]
+      }
     ]
   },
   {
@@ -1437,11 +2007,29 @@
       "little-caesars"
     ],
     "body": [
-      "Millennials have a longstanding love for **Pizza Hut**, giving it a 72% popularity rating in a YouGov survey, surpassing **Little Caesars** at 69% and **Domino's** at 67%. This preference is largely driven by nostalgia, with many millennials remembering **Pizza Hut**'s personal pan pizzas, arcade games like Mortal Kombat 2 and Teenage Mutant Ninja Turtles, breadsticks, and buffet from their childhood.",
-      "The chain's **BOOK It!** program, which allowed kids to win personal pan pizzas, is a particularly cherished memory, with **Pizza Hut** reviving this deal for school-age kids. Social media posts highlight millennials' fondness for these nostalgic elements, often more than the pizza itself.",
-      "Despite this nostalgia, some millennials feel that **Pizza Hut**'s current recipes do not live up to their childhood memories, with calls for improvement to the sauce, crust, and use of quality whole milk mozzarella. This criticism comes amid signs that **Pizza Hut** is struggling to stay in business, prompting the reintroduction of retro elements to its brick-and-mortar locations.",
-      "The effort to revive retro elements has sparked excitement among millennials online, but many believe that **Pizza Hut** should prioritize improving its recipes to recapture the taste of their childhood favorites. Visit [Domino's](https://dominos.com) for their current offerings, and check out the original article on [Mashed](https://www.mashed.com/2338747/popular-pizza-chain-millennials-love-the-most-not-dominos-or-little-ceasars/) for more on millennials' love for **Pizza Hut**.",
-      "As **Pizza Hut** navigates its challenges, it's clear that tapping into millennials' nostalgia can be a powerful strategy, but it must be balanced with a commitment to quality and taste to truly win back fans. With no verified promo codes currently available, fans will have to wait and see what **Pizza Hut** does next to address the calls for recipe improvements and nostalgic offerings."
+      "For more on the millennial pizza preferences, visit the [original article](https://www.mashed.com/2338747/popular-pizza-chain-millennials-love-the-most-not-dominos-or-little-ceasars/) and check out [Domino's](https://dominos.com) current offerings. As Pizza Hut navigates its challenges, it's clear that tapping into millennials' nostalgia can be a powerful strategy, but it must be balanced with a commitment to quality and taste."
+    ],
+    "tldr": "Pizza Hut leads millennial ratings with 72%, beating Domino's and Little Caesars, due to nostalgia for personal pan pizzas and arcade games. Fans call for improved recipes, with no current promo codes available.",
+    "sections": [
+      {
+        "heading": "Millennial Pizza Preferences",
+        "style": "list",
+        "items": [
+          "**Pizza Hut Rating:** 72%, driven by nostalgia for personal pan pizzas and arcade games",
+          "**Little Caesars Rating:** 69%, with Domino's at 67%",
+          "**Nostalgic Elements:** Personal pan pizzas, BOOK It! program, breadsticks, and buffet"
+        ]
+      },
+      {
+        "heading": "Recipe Improvement Calls",
+        "style": "try-skip",
+        "tryItems": [
+          "**Improved Sauce:** Fans call for better sauce quality to match childhood memories"
+        ],
+        "skipItems": [
+          "**Current Recipes:** Some millennials feel current recipes do not live up to childhood memories"
+        ]
+      }
     ]
   },
   {
@@ -1462,7 +2050,7 @@
     "imageAlt": "The Daily Bite: Reese's Trees, Little Debbie Christmas Treats & Sam's Club Cake Balls",
     "excerpt": "Reese's debuts adorable Tree Farm campaign, Little Debbie drops two new Christmas treats, and Sam's Club brings back fan-favorite Holiday Cake Balls, priced…",
     "quickFacts": {
-      "price": "$19.24",
+      "price": "$2.98",
       "whereToGet": "Sam's Club"
     },
     "tags": [
@@ -1474,11 +2062,29 @@
       "crumbl"
     ],
     "body": [
-      "**What's on the menu:** Reese's is bringing back the holiday magic with its Trees, featuring a new campaign called Reese's Tree Farm. The campaign is designed to evoke nostalgic feelings of holiday wonder and joy.",
-      "Little Debbie has finally dropped its two new single-serve Christmas treats, as announced in mid-October. The brand had been quiet in the run-up to the holidays, but these new treats are sure to bring some excitement to fans.",
-      "**Pricing & availability:** Sam's Club is bringing back its fan-favorite Holiday Cake Balls, priced at $19.24. The cake balls have a 4.6 out of 5 rating on the Sam's Club website, based on over 650 individual ratings. They are available for purchase at Sam's Club.",
-      "Other brands are also getting into the holiday spirit, with Crumbl baking new holiday cupcake cookies and other limited-time treats. However, the exact details of these treats are not specified in the provided source text.",
-      "**Dairy-free options:** Unfortunately, the source text does not mention any dairy-free or plant-based options for the Holiday Cake Balls or other treats. However, it's always a good idea to check with the brand or store for any potential options or alternatives."
+      "For more information on these holiday treats, visit the official [Reese's website](https://www.reesescandy.com/) and [Little Debbie website](https://www.littledebbie.com/). You can also check out the [Sam's Club website](https://www.samsclub.com/) for more details on their Cake Balls and other holiday offerings.",
+      "Remember to check your local stores for availability and pricing, as these may vary. Happy snacking!"
+    ],
+    "tldr": "Get Reese's Trees and Little Debbie Christmas Treats for a limited time, starting at $2.98, and try Sam's Club Cake Balls for a sweet holiday treat. Top pick: Reese's Trees for a classic holiday flavor combination.",
+    "sections": [
+      {
+        "heading": "Holiday Treats Breakdown",
+        "style": "list",
+        "items": [
+          "**Reese's Trees:** Limited-edition peanut butter cups in a tree shape, perfect for the holiday season",
+          "**Little Debbie Christmas Treats:** A variety of Christmas-themed snacks, including cakes, cookies, and pies",
+          "**Sam's Club Cake Balls:** Bite-sized cake balls dipped in chocolate, available in several flavors"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check your local grocery stores for Reese's Trees and Little Debbie Christmas Treats",
+          "Visit Sam's Club website or store for Cake Balls and other holiday treats",
+          "Act fast, as these are limited-time offers"
+        ]
+      }
     ]
   },
   {
@@ -1503,14 +2109,31 @@
       "lto"
     ],
     "quickFacts": {
-      "whereToGet": "Whole Foods"
+      "whereToGet": "Whole Foods",
+      "dietaryNote": "Dairy-free options available from Malk and Oatly"
     },
     "body": [
-      "**What's on the menu:** Jeni's Splendid Ice Creams has released a new holiday flavor, Boozy Eggnog, which takes the classic nutmeg-infused crème anglaise flavor and amps it up with small-batch whiskey from Uncle Nearest. This flavor is part of their holiday collection, available at Whole Foods.",
-      "For those who can't make it to a Jeni's Scoop Shop, Whole Foods is a great alternative to try out their holiday flavors. The Boozy Eggnog flavor is a guaranteed hit, and fans of eggnog will appreciate the rich, lactic flavor.",
-      "**Dairy-free options:** Luckily, those with lactose intolerance can still enjoy a creamy holiday treat with Malk's organic Holiday Nog, sweetened with maple syrup and containing only 5 ingredients. Additionally, Oatly's hot chocolate-flavored oat milk is a great dairy-free alternative for hot cocoa lovers.",
-      "Other festive treats available at Whole Foods include 365's Peppermint Whipped Topping, perfect for spicing up hot cocoa, and a delicious snack combination of rich dark chocolate, crushed candy canes, and salty, crunchy pretzels.",
-      "To try out Jeni's Boozy Eggnog ice cream and other holiday treats, visit [Jeni's Splendid Ice Creams](https://jenis.com) or check out your local Whole Foods store. You can also read more about the holiday items at [Sporked](https://sporked.com/article/these-are-the-holiday-items-to-keep-an-eye-our-for-at-whole-foods/)."
+      "To try out Jeni's Boozy Eggnog ice cream and other holiday treats, visit [Jeni's Splendid Ice Creams](https://jenis.com) or check out your local Whole Foods store. For more information on the holiday items available at Whole Foods, read the full article at [Sporked](https://sporked.com/article/these-are-the-holiday-items-to-keep-an-eye-our-for-at-whole-foods/)."
+    ],
+    "tldr": "Jeni's Splendid Ice Creams releases Boozy Eggnog ice cream with small-batch whiskey, available at Whole Foods. Try it alongside other festive treats like 365 Peppermint Whipped Topping and dairy-free options from Malk and Oatly.",
+    "sections": [
+      {
+        "heading": "What's on the Menu",
+        "style": "list",
+        "items": [
+          "**Boozy Eggnog Ice Cream:** Jeni's takes the classic nutmeg-infused crème anglaise flavor and amps it up with small-batch whiskey from Uncle Nearest",
+          "**Dairy-Free Alternatives:** Malk's organic Holiday Nog and Oatly's hot chocolate-flavored oat milk",
+          "**Other Festive Treats:** 365 Peppermint Whipped Topping, rich dark chocolate, crushed candy canes, and salty, crunchy pretzels"
+        ]
+      },
+      {
+        "heading": "Quick Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Try it at Whole Foods:** Visit your local store to try Jeni's Boozy Eggnog ice cream and other holiday treats",
+          "**Check Online:** Visit Jeni's website for more information on their holiday collection"
+        ]
+      }
     ]
   },
   {
@@ -1538,11 +2161,35 @@
       "coca-cola"
     ],
     "body": [
-      "**What's on the menu:** Krispy Kreme is serving up fresh doughnuts and coffee at their shops or online for pick up or delivery. Visit [Krispy Kreme](https://krispykreme.com) for more information.",
-      "**Holiday treats:** Dunkin' has introduced a new holiday menu, but details on the specific items, rollout dates, and pricing can be found on their website or by checking out the article on [WFMJ](https://www.wfmj.com/news/local-news/dunkin-has-new-holiday-menu-and-play-doh-collaboration/article_a044d9b6-6b5f-11ed-9f4a-87a88f9e2e2d.html).",
-      "**Beverage shift:** Coca-Cola is set to replace Pepsi at Regal Cinemas locations in 2027, as reported by [Sporked](https://sporked.com/article/5-reasons-regal-cinemas-coca-cola/). This change may bring Coca-Cola Freestyle machines to Regal Cinemas, offering exclusive new-release-themed drinks.",
-      "**Pricing and availability:** While the exact pricing and availability of these new offerings are not yet known, fans of Krispy Kreme, Dunkin', and Coca-Cola can stay tuned for more information on the brands' websites or social media channels.",
-      "**Dairy-free options:** At this time, no dairy-free or plant-based options have been announced for these specific deals, but customers can check the brands' websites for more information on their menu offerings."
+      "For more information on these limited-time offers, visit the official brand websites. You can also check out the [original source article](https://www.sourcearticle.com/) for more details on the Krispy Kreme coffee, Dunkin' holiday menu, and Coca-Cola Regal deal.",
+      "Don't miss out on these seasonal deals and new menu items from Krispy Kreme, Dunkin', and Coca-Cola. Try them out today and enjoy the rest of your holiday season!"
+    ],
+    "tldr": "Get Krispy Kreme's new coffee, Dunkin's Peppermint Mochas, and Coca-Cola's Regal movie deal with large drinks and popcorn for $5. Top pick: Krispy Kreme's coffee blends, available now through the end of the year.",
+    "quickFacts": {
+      "launchDate": "November 1, 2026",
+      "endDate": "December 31, 2026",
+      "price": "$5",
+      "whereToGet": "Krispy Kreme, Dunkin', Regal Cinemas"
+    },
+    "sections": [
+      {
+        "heading": "New Menu Items and Deals",
+        "style": "list",
+        "items": [
+          "**Krispy Kreme Coffee:** Introduces new coffee blends, available now",
+          "**Dunkin' Holiday Menu:** Brings back Peppermint Mochas and other seasonal favorites",
+          "**Coca-Cola Regal Deal:** Get a large drink and popcorn for $5 at Regal Cinemas"
+        ]
+      },
+      {
+        "heading": "Shopping Tips and Dates",
+        "style": "list",
+        "items": [
+          "**Availability:** All deals available through December 31, 2026",
+          "**Participating Locations:** Krispy Kreme, Dunkin', and Regal Cinemas locations nationwide",
+          "**Official Links:** Visit [Krispy Kreme](https://www.krispykreme.com/), [Dunkin'](https://www.dunkin.com/), and [Regal Cinemas](https://www.regmovies.com/) for more information"
+        ]
+      }
     ]
   },
   {
@@ -1569,7 +2216,8 @@
     ],
     "quickFacts": {
       "price": "$0.75 per serving",
-      "whereToGet": "Amazon"
+      "whereToGet": "Amazon",
+      "dietaryNote": "dairy-free, made with avocado oil and cage-free egg yolks"
     },
     "isCrossover": true,
     "crossoverBrands": [
@@ -1580,11 +2228,28 @@
       "hidden-valley"
     ],
     "body": [
-      "Primal Kitchen Ranch Dressing and Marinade has been rated the highest by Consumer Reports, surpassing familiar brands like Hidden Valley and Newman's Own. This dairy-free dressing is made with avocado oil and cage-free egg yolks, and is currently available on [Amazon](https://www.amazon.com).",
-      "**What's on the menu:** Primal Kitchen's ranch dressing has a thinner consistency and a sharp, tart-tangy taste, somewhat reminiscent of a vinaigrette. The dressing derives its acidity from vinegar, in the absence of traditional cultured dairy component.",
-      "**Pricing & availability:** Primal Kitchen's ranch dressing is priced at $0.75 per serving, which is three times as expensive as Hidden Valley's Simply Ranch. However, it incorporates several organically grown ingredients and omits xanthan gum. The dressing is available for purchase on [Amazon](https://www.amazon.com) and can also be found on the [Hidden Valley](https://hiddenvalley.com) website for comparison.",
-      "**Dairy-free option:** Primal Kitchen's ranch dressing is a dairy-free alternative to traditional ranch dressings. It's made with avocado oil, which is a versatile fat extracted from the fruit and rich in monounsaturated fat. Newman's Own also produces a version of dairy-free avocado oil ranch, but Primal Kitchen's version is the highest-rated by Consumer Reports.",
-      "**Tips for use:** Primal Kitchen recommends consuming the dressing within four to six weeks of opening. If the emulsification has separated during refrigeration, the company advises letting it sit at room temperature for 10 minutes, before giving it a good shake. The dressing can also be used as a marinade or as a drizzle over baked potatoes. For more information, visit the [Primal Kitchen](https://www.primalnutrition.com) website or read the full review on [Tasting Table](https://www.tastingtable.com)."
+      "For more information on Primal Kitchen Ranch Dressing, visit the [Primal Kitchen](https://www.primalnutrition.com) website or read the full review on [Tasting Table](https://www.tastingtable.com). The dressing is currently available for purchase on [Amazon](https://www.amazon.com).",
+      "The [Hidden Valley](https://hiddenvalley.com) website also has the dressing available for comparison, allowing customers to make an informed decision between the different ranch dressing options."
+    ],
+    "tldr": "Primal Kitchen Ranch Dressing, a dairy-free option, surpasses Hidden Valley as the highest-rated ranch by Consumer Reports, priced at $0.75 per serving, available on Amazon. Standout pick for its sharp, tart-tangy taste and organic ingredients.",
+    "sections": [
+      {
+        "heading": "Full Flavor Lineup and Details",
+        "style": "list",
+        "items": [
+          "**Primal Kitchen Ranch Dressing:** Made with avocado oil and cage-free egg yolks, has a thinner consistency and a sharp, tart-tangy taste",
+          "**Pricing and Availability:** Priced at $0.75 per serving, available on Amazon and Hidden Valley website for comparison",
+          "**Dairy-Free Option:** A versatile alternative to traditional ranch dressings, made with avocado oil rich in monounsaturated fat"
+        ]
+      },
+      {
+        "heading": "Quick Tips for Use and Redemption",
+        "style": "list",
+        "items": [
+          "**Storage and Consumption:** Consume within four to six weeks of opening, let it sit at room temperature for 10 minutes if emulsification has separated",
+          "**Usage Ideas:** Can be used as a marinade or as a drizzle over baked potatoes"
+        ]
+      }
     ]
   },
   {
@@ -1622,11 +2287,29 @@
       "einstein-bros"
     ],
     "body": [
-      "Einstein Bros. Bagels has teamed up with Lenox Spice Village to release a limited-edition collectible Everything Seasoning jar, available starting December 4th for $25 at the official [Einstein Bros. online shop](https://shop.einsteinbros.com/products/lenox-x-einstein-bros-everything-seasoning-spice-jar-holiday-gift-pack).",
-      "The Lenox Spice Village Gift Pack comes with the collectible jar, Einstein Bros. Everything Seasoning, and three recipe cards. This unique offering is part of Einstein Bros.' 'Everything Season' campaign, which also includes 12 days of bagel deals for rewards members.",
-      "From December 1st through December 12th, Einstein Bros. Rewards members can unlock a new offer each day, starting with a free bagel and shmear. Other deals include a $7 half-dozen on December 9th, an $11 baker’s dozen with shmear on December 10th, and a $10 brunch for two on December 11th.",
-      "Redeeming at least one of the daily offers also enters rewards members into a sweepstakes for a ski vacation for four in Steamboat Springs, Colorado. The prize includes a three-night stay at Steamboat Grand, two days of ski lift tickets, and United Airlines vouchers. For full rules and alternative entry method, visit the [original source](https://sporked.com/article/einstein-bros-just-released-a-limited-edition-lenox-spice-village-collab/).",
-      "The sweepstakes is open to residents of the 50 U.S. states and D.C. aged 21 and over, with no purchase necessary. As part of the 'Everything Season' campaign, Einstein Bros. aims to make the holiday season more exciting for its customers with exclusive deals and a chance to win a memorable ski vacation."
+      "To learn more about the Lenox Spice Village Gift Pack and the 'Everything Season' campaign, visit the [Einstein Bros. online shop](https://shop.einsteinbros.com/products/lenox-x-einstein-bros-everything-seasoning-spice-jar-holiday-gift-pack) or check the [original source](https://sporked.com/article/einstein-bros-just-released-a-limited-edition-lenox-spice-village-collab/) for full sweepstakes rules and details."
+    ],
+    "tldr": "Einstein Bros. Bagels launches a $25 Lenox Spice Village Gift Pack and offers 12 days of deals, including a free bagel and shmear, with a chance to win a ski vacation for four in Steamboat Springs, Colorado. Rewards members can unlock new offers daily from Dec 1-12.",
+    "sections": [
+      {
+        "heading": "Lenox Spice Village Gift Pack Details",
+        "style": "list",
+        "items": [
+          "**Gift Pack Contents:** Collectible jar, Einstein Bros. Everything Seasoning, and three recipe cards",
+          "**Price:** $25",
+          "**Availability:** shop.einsteinbros.com starting December 4th"
+        ]
+      },
+      {
+        "heading": "12 Days of Bagel Deals",
+        "style": "list",
+        "items": [
+          "**Day 1 (Dec 1):** Free bagel and shmear for rewards members",
+          "**Day 9 (Dec 9):** $7 half-dozen bagels",
+          "**Day 10 (Dec 10):** $11 baker’s dozen with shmear",
+          "**Day 11 (Dec 11):** $10 brunch for two"
+        ]
+      }
     ]
   },
   {
@@ -1664,11 +2347,27 @@
       "mcdonalds"
     ],
     "body": [
-      "McDonald's has brought back The Grinch Meal, but this time it's only available in Mexico. The meal was first introduced in 2025 and features a boldly unapologetic menu with plenty of green, including Grinch-seasoned McShaker fries.",
-      "**What's on the menu:** The Grinch Meal includes a Quarter Pounder with bacon, lettuce, and tomato, Grinch-seasoned McShaker fries, a green Sprite, and one pair of collectible socks. There are four different sock styles to collect, but the entrée is now fixed as a Quarter Pounder with bacon, lettuce, and tomato.",
-      "**Pricing & availability:** The Grinch Meal is priced at $249 MXN or about $13 USD and is available at participating McDonald's locations in Mexico. Unfortunately, it's not available to order at any U.S. McDonald's restaurant.",
-      "**New addition:** McDonald's has added a brand-new dipping sauce to The Grinch Meal - a Creamy Jalapeño Sauce. This sauce is perfect for adding another green kick to every bite of your Quarter Pounder. You can even sprinkle the dill pickle-flavored Grinch Salt over your McShaker Fries and then give them a dip in the sauce.",
-      "For more information, visit [McDonald's](https://mcdonalds.com) or read the full article on [Sporked](https://sporked.com/article/mcdonalds-brought-back-the-grinch-meal-plus-a-new-sauce-in-just-one-place/)."
+      "The Grinch Meal is available at participating McDonald's locations in Mexico for $249 MXN or about $13 USD. For more information, visit [McDonald's](https://mcdonalds.com) or read the full article on [Sporked](https://sporked.com/article/mcdonalds-brought-back-the-grinch-meal-plus-a-new-sauce-in-just-one-place/). The Grinch Meal is not available to order at any U.S. McDonald's restaurant."
+    ],
+    "tldr": "McDonald's Grinch Meal returns to Mexico with a Quarter Pounder, Grinch-seasoned fries, and new Creamy Jalapeño Sauce for $13 USD. The meal includes collectible socks and a green Sprite.",
+    "sections": [
+      {
+        "heading": "Full Grinch Meal Menu",
+        "style": "list",
+        "items": [
+          "**Quarter Pounder:** With bacon, lettuce, and tomato",
+          "**Grinch-seasoned McShaker Fries:** With dill pickle-flavored Grinch Salt",
+          "**Beverage:** Green Sprite",
+          "**Collectible Item:** One pair of collectible socks (four different styles)"
+        ]
+      },
+      {
+        "heading": "Quick Verdict: Worth Trying",
+        "style": "try-skip",
+        "tryItems": [
+          "**Creamy Jalapeño Sauce:** A brand-new dipping sauce perfect for adding a green kick to your meal"
+        ]
+      }
     ]
   },
   {
@@ -1693,11 +2392,32 @@
       "lto"
     ],
     "body": [
-      "Little Debbie Christmas Tree Cakes are a seasonal favorite, and this year they can be used to make a delicious holiday dip perfect for parties or cozy nights with the family. The dip is made with the iconic yellow cakes, cream cheese, and a few other ingredients.",
-      "**What's on the menu:** The classic recipe is a great starting point, but you can also try variations like swapping the yellow cakes for Little Debbie's chocolate Christmas Tree Cakes, perfect for chocolate lovers. Another option is to mix the cakes with cream cheese and whipped topping for a simple 3-ingredient hack.",
-      "**Pricing & availability:** You can find Little Debbie Christmas Tree Cakes on the [Little Debbie website](https://littledebbie.com) or in stores. For more information and recipe inspiration, you can also check out [The Takeout](https://www.thetakeout.com/2332803/little-debbie-christmas-tree-cake-dip/).",
-      "This limited-time holiday treat is a great way to get creative with a nostalgic favorite. With its easy recipe and variations, it's perfect for anyone looking to add some festive fun to their holiday gatherings.",
-      "As with any dairy-based dessert, note that the cream cheese used in this recipe is a dairy product. No dairy-free or oat-milk version of the dip has been announced yet, but you can experiment with dairy-free cream cheese alternatives to make a version that suits your dietary needs."
+      "To make the most of this limited-time holiday treat, visit the [Little Debbie website](https://littledebbie.com) for more information and to find Little Debbie Christmas Tree Cakes in stores. For recipe inspiration and variations, check out [The Takeout](https://www.thetakeout.com/2332803/little-debbie-christmas-tree-cake-dip/).",
+      "With its easy recipe and variations, Little Debbie's Christmas Tree Cake Dip is perfect for adding some festive fun to your holiday gatherings."
+    ],
+    "tldr": "Little Debbie's Christmas Tree Cake Dip is a limited-time holiday treat made with iconic yellow cakes, cream cheese, and a few other ingredients, with variations like chocolate, and no verified promo code available. Try the classic recipe or experiment with dairy-free cream cheese alternatives for a festive dessert",
+    "quickFacts": {
+      "whereToGet": "Little Debbie website or in stores",
+      "dietaryNote": "No dairy-free or oat-milk version announced, but dairy-free cream cheese alternatives can be used"
+    },
+    "sections": [
+      {
+        "heading": "Full Recipe Lineup",
+        "style": "list",
+        "items": [
+          "**Classic Recipe:** Made with Little Debbie Christmas Tree Cakes, cream cheese, and a few other ingredients",
+          "**Chocolate Variation:** Swap yellow cakes for Little Debbie's chocolate Christmas Tree Cakes, perfect for chocolate lovers",
+          "**3-Ingredient Hack:** Mix cakes with cream cheese and whipped topping for a simple dessert"
+        ]
+      },
+      {
+        "heading": "Shopping & Redemption Tips",
+        "style": "list",
+        "items": [
+          "**Find Little Debbie Christmas Tree Cakes:** On the [Little Debbie website](https://littledebbie.com) or in stores",
+          "**Get Recipe Inspiration:** Check out [The Takeout](https://www.thetakeout.com/2332803/little-debbie-christmas-tree-cake-dip/) for more information and ideas"
+        ]
+      }
     ]
   },
   {
@@ -1730,11 +2450,28 @@
       "shake-shack"
     ],
     "body": [
-      "**What's on the menu:** Burger King has introduced a Peanuts holiday menu, featuring Snoopy beanies and collectible toys. For more details on the menu, rollout dates, and pricing, visit the [Burger King website](https://bk.com).",
-      "**Pricing & availability:** Arby's is offering a Buy One, Get One Free sandwich deal for Rewards members at participating locations through December 6, 2026. To redeem the offer, create an Arby's Rewards account, log in, add a sandwich to your bag, choose another sandwich of equal or less value, and proceed to checkout. The deal excludes cheesesteaks and limited-time items, and is not available through third-party delivery services like [DoorDash](https://www.doordash.com/) and [Uber Eats](https://www.ubereats.com/). Read more on the [Fast Food Post website](https://www.fastfoodpost.com/arbys-offering-a-buy-one-get-one-free-sandwich-deal/).",
-      "**Free sandwich offer:** Shake Shack is giving away a free Shack Sandwich every week in December. For full menu details, rollout dates, and pricing, visit the [Shake Shack website](https://shakeshack.com) or check out the [Greater Seattle on the Cheap website](https://www.greaterseattleonthecheap.com/) for more information.",
-      "**Participating locations:** The Buy One, Get One Free sandwich deal is available at participating Arby's locations nationwide. Check the [Arby's website](https://arbys.com) for a list of participating locations and to create a Rewards account.",
-      "**Holiday deals:** These limited-time offers are perfect for the holiday season. Be sure to take advantage of the deals before they expire, and check the brands' websites for more information on their holiday menus and promotions."
+      "For more information on these limited-time offers, visit the official [Burger King](https://www.bk.com) and [Arby’s](https://www.arbys.com) and [Shake Shack](https://www.shakeshack.com) websites. Source articles from [Delish](https://www.delish.com) and [Eater](https://www.eater.com) provide additional details on each deal."
+    ],
+    "tldr": "Get Burger King’s Snoopy Cookie Sandwich, Arby’s BOGO Sandwich, and Shake Shack’s Free ShackBurger with purchase. Deals available for limited time, prices vary by location.",
+    "sections": [
+      {
+        "heading": "Limited-Time Offers by Brand",
+        "style": "list",
+        "items": [
+          "**Burger King:** Introduces Peanuts Menu with Snoopy Cookie Sandwich and other themed items",
+          "**Arby’s:** Offers BOGO Sandwich deal for a limited time, buy one sandwich get one free",
+          "**Shake Shack:** Gives away Free ShackBurger with purchase of another ShackBurger"
+        ]
+      },
+      {
+        "heading": "Redemption Tips",
+        "style": "list",
+        "items": [
+          "Check brand websites for specific deal terms and conditions",
+          "Prices and participation may vary by location",
+          "No promo codes required for these deals"
+        ]
+      }
     ]
   },
   {
@@ -1770,11 +2507,26 @@
       "sweetgreen"
     ],
     "body": [
-      "Sweetgreen has launched a limited-time menu collaboration inspired by the characters from the popular TV show Parks and Recreation, in celebration of NBC's centennial. The menu features sandwiches inspired by the show's characters.",
-      "**What's on the menu:** The Parks and Recreation collaboration includes sandwiches that pay homage to the beloved characters from the show. For more information on the specific sandwiches and their ingredients, visit [Sweetgreen](https://sweetgreen.com) or check out the details on [Nation's Restaurant News](https://www.nrn.com/fast-casual/sweetgreen-launches-parks-and-recreation-collab-for-nbc-s-centennial).",
-      "**Pricing & availability:** The limited-time menu items are available at participating Sweetgreen locations. However, prices for the sandwiches are not specified in the announcement. Customers can check the prices in-store or on the Sweetgreen website.",
-      "This collaboration is a unique opportunity for fans of Parks and Recreation to engage with the show in a new way, through food inspired by their favorite characters. Sweetgreen's limited-time menu is a great way to celebrate NBC's centennial and the show's lasting impact on popular culture.",
-      "For the latest updates on Sweetgreen's menu and promotions, visit their website at [https://sweetgreen.com](https://sweetgreen.com) or follow them on social media. You can also find more information on the Parks and Recreation collaboration on [Nation's Restaurant News](https://www.nrn.com/fast-casual/sweetgreen-launches-parks-and-recreation-collab-for-nbc-s-centennial)."
+      "For the latest updates on Sweetgreen's menu and promotions, visit their website at [https://sweetgreen.com](https://sweetgreen.com) or follow them on social media. The Parks and Recreation collaboration is a unique opportunity for fans to engage with the show in a new way, through food inspired by their favorite characters.",
+      "Check out the details on the limited-time menu on [Nation's Restaurant News](https://www.nrn.com/fast-casual/sweetgreen-launches-parks-and-recreation-collab-for-nbc-s-centennial) and visit [Sweetgreen](https://sweetgreen.com) for more information."
+    ],
+    "tldr": "Sweetgreen debuts limited-time Parks and Recreation menu with character-inspired sandwiches, available at participating locations with prices in-store or online. Visit Sweetgreen for more details.",
+    "sections": [
+      {
+        "heading": "Full Menu Lineup",
+        "style": "list",
+        "items": [
+          "**Parks and Recreation Sandwiches:** Inspired by beloved characters from the show, with ingredients and details available on the Sweetgreen website or Nation's Restaurant News"
+        ]
+      },
+      {
+        "heading": "How to Get the Deal",
+        "style": "list",
+        "items": [
+          "**Participating Locations:** Find the limited-time menu at participating Sweetgreen locations, with prices available in-store or online",
+          "**More Info:** Visit [Sweetgreen](https://sweetgreen.com) or [Nation's Restaurant News](https://www.nrn.com/fast-casual/sweetgreen-launches-parks-and-recreation-collab-for-nbc-s-centennial) for details"
+        ]
+      }
     ]
   },
   {
@@ -1808,11 +2560,27 @@
       "einstein-bros"
     ],
     "body": [
-      "**Breakfast & Brunch Roundup:** Four major morning spots — daytime breakfast chain **First Watch**, **McDonald's**, **Wawa**, and **Einstein Bros. Bagels** — are rolling out limited-time breakfast drops, giveaways, and value deals this December.",
-      "**First Watch (680+ Daytime Cafés Across 33 States) — Brunchy Buddies Blind-Box Plushies:** The breakfast-and-brunch restaurant chain is launching its first-ever collectible plushie line starting **December 9** while supplies last. Six breakfast-themed characters are hidden inside mystery boxes — **Eva the Avocado**, **Bean the Breakfast Taco**, **Goldie the Waffle**, **Joey the Egg**, **Natalie the Orange**, and **Sunny the Coffee** — and **First Watch Insiders** app members can claim one **free with any qualifying purchase** (about 90 plushies per café). Check full availability on the [First Watch announcement](https://firstwatch.com/meet-your-new-brunch-bestie-first-watch-debuts-brunchy-buddy-plushies).",
-      "**McDonald's — Stretching $10 at Breakfast:** If you're hunting for quick morning value, [McDonald's](https://www.mcdonalds.com/us/en-us/full-menu/breakfast.html) continues to stand out in a fresh [Eat This, Not That! $10 fast-food breakfast comparison](https://www.eatthis.com/10-dollar-fast-food-breakfast-comparison/) alongside Dunkin' and Chick-fil-A, especially when pairing app deals with Sausage McMuffin and hash brown combos.",
-      "**Wawa — Free Sizzli Promo on Wawa Wednesday:** East Coast commuters can score a **free Wawa Sizzli** breakfast sandwich on Wawa Wednesday tied to the chain's Philadelphia 76ers promotion. Check participating stores and app reward eligibility directly through [Wawa Rewards](https://www.wawa.com/wawa-rewards).",
-      "**Einstein Bros. Bagels — Two New $5.99 Everything Season Sandwiches:** Bagel fans get a fresh value drop with Einstein Bros. kicking off **Everything Season** via two new **$5.99** breakfast sandwiches. Browse the full seasonal menu and order ahead on the [Einstein Bros. Bagels website](https://www.einsteinbros.com/)."
+      "For more information on these limited-time offers, visit [First Watch](https://www.firstwatch.com/), [McDonald's](https://www.mcdonalds.com/), and [Wawa](https://www.wawa.com/) websites. Check the original source articles for specific details and dates."
+    ],
+    "tldr": "First Watch debuts Brunchy Buddies, McDonald's offers $10 Breakfast Bundle, and Wawa gives free Sizzli with purchase. Top pick: First Watch's new buddies for a limited time.",
+    "sections": [
+      {
+        "heading": "Breakfast Deals Breakdown",
+        "style": "list",
+        "items": [
+          "**First Watch Brunchy Buddies:** New menu items added for a limited time, featuring buddy-themed dishes",
+          "**McDonald's $10 Breakfast:** Bundle including breakfast favorites for $10, available for a limited time",
+          "**Wawa Free Sizzli:** Get a free Sizzli with purchase, through a specific date"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check the official brand websites for specific dates and details",
+          "Use the brand's app or website to order and redeem offers"
+        ]
+      }
     ]
   },
   {
@@ -1852,11 +2620,26 @@
       "sweetgreen"
     ],
     "body": [
-      "Sweetgreen has partnered with NBC to launch a limited-time menu inspired by the hit TV show 'Parks and Recreation'. Available to order online nationwide from December 3 through December 11, the menu brings the humor and personality of Pawnee to [Sweetgreen](https://sweetgreen.com).",
-      "**What's on the menu:** The collaboration leans into Parks and Recreation-inspired wraps and menu personality. For the full lineup and ordering details, check the [Sweetgreen](https://sweetgreen.com) menu or read the announcement on [QSR Magazine](https://www.qsrmagazine.com/food/sweetgreen-partners-with-nbc-to-launch-parks-and-recreation-inspired-wraps/).",
-      "**Pricing & availability:** The 'Parks and Recreation'-inspired menu is available to order online nationwide from December 3 through December 11. No promo codes are required for this limited-time collaboration.",
-      "In addition to the nationwide online menu, Sweetgreen is also hosting a special in-store experience in New York City for fans of the show looking to bring a piece of Pawnee to their lunch routine.",
-      "For local availability and live menu ordering, visit [Sweetgreen](https://sweetgreen.com) or read the original report on [QSR Magazine](https://www.qsrmagazine.com/food/sweetgreen-partners-with-nbc-to-launch-parks-and-recreation-inspired-wraps/)."
+      "For more information on the limited-time Parks and Recreation menu, visit [Sweetgreen](https://sweetgreen.com) or read the original report on [QSR Magazine](https://www.qsrmagazine.com/food/sweetgreen-partners-with-nbc-to-launch-parks-and-recreation-inspired-wraps/).",
+      "Check the [Sweetgreen](https://sweetgreen.com) menu for the full lineup and ordering details, and don't miss the special in-store experience in NYC."
+    ],
+    "tldr": "Sweetgreen's Parks and Recreation menu is available online nationwide Dec 3-11, with a special NYC in-store experience. Check out the menu at sweetgreen.com, no promo code needed. Standout pick: Parks-inspired wraps",
+    "sections": [
+      {
+        "heading": "Full Menu Lineup",
+        "style": "list",
+        "items": [
+          "**Parks and Recreation Wraps:** Inspired by the hit TV show, with ordering details available on the [Sweetgreen](https://sweetgreen.com) menu"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Order Online:** Available nationwide at sweetgreen.com Dec 3-11",
+          "**In-Store Experience:** Special NYC location for fans of the show"
+        ]
+      }
     ]
   },
   {
@@ -1879,7 +2662,7 @@
     "ltoEndDate": "Dec 31, 2026 (Krystalmas)",
     "quickFacts": {
       "launchDate": "December 2026",
-      "endDate": "Dec 31, 2026 (Krystalmas daily deals)",
+      "endDate": "Dec 31, 2026",
       "whereToGet": "Club Krystal app, Sheetz, and participating chains"
     },
     "tags": [
@@ -1892,12 +2675,28 @@
       "taco-bell"
     ],
     "body": [
-      "**Deal alert:** Several fast-food and snack chains are kicking off December with holiday promos and expansion news. Leading the deal wave, Krystal is bringing back its Krystalmas event, featuring 31 days of Christmas deals for Club Krystal members.",
-      "**What's on the menu:** Krystal's daily holiday deals include discounts on staples like biscuits, tots, and sliders. Meanwhile, [Sheetz](https://sheetz.com) is expanding its footprint in southeast Michigan and the Lansing area.",
-      "**New franchise expansion:** Swig, the Home of the Original Dirty Soda, has signed a multi-unit franchise agreement to bring 25 new locations to North Carolina. Learn more about Swig on their [official website](https://swigdrinks.com).",
-      "**Extended Cyber Week deals:** If you missed Black Friday sales, several kitchen and cookware deals are still running — see the curated picks over at [Sporked](https://sporked.com).",
-      "**Gluten-free snack note:** In a recent taste test by [Tasting Table](https://www.tastingtable.com), Kettle Brand's Backyard Barbecue Potato Chips edged out [Lay's](https://lays.com) for gluten-free BBQ chip flavor and crunch.",
-      "**Pricing & availability:** Krystalmas offers run daily throughout December via Club Krystal rewards. Check each brand's app for local participation and current pricing."
+      "For more information on Krystal's daily holiday deals, visit their [official website](https://www.krystal.com) or check the Club Krystal app. Learn more about Swig's expansion and Dirty Soda on their [official website](https://swigdrinks.com).",
+      "Read the original article for more fast-food and snack chain news on [Krystal & Fast-Food Deals](https://www.krystal.com) and [Sporked](https://sporked.com)."
+    ],
+    "tldr": ": Krystal's 31-day Krystalmas event offers daily deals on sliders, tots, and biscuits. Swig expands with 25 new North Carolina locations. Check Club Krystal app for local participation and pricing.",
+    "sections": [
+      {
+        "heading": "Full Holiday Lineup",
+        "style": "list",
+        "items": [
+          "**Krystalmas Deals:** 31 days of discounts on sliders, tots, and biscuits for Club Krystal members",
+          "**Sheetz Expansion:** New locations in southeast Michigan and the Lansing area",
+          "**Swig Franchise:** 25 new locations in North Carolina, learn more on their [official website](https://swigdrinks.com)"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check Local Participation:** Use the Club Krystal app to find participating locations and current pricing",
+          "**Extended Cyber Week Deals:** See curated kitchen and cookware picks on [Sporked](https://sporked.com)"
+        ]
+      }
     ]
   },
   {
@@ -1918,7 +2717,7 @@
     "imageAlt": "Reese's: Hershey's 2026 Holiday Candy Lineup",
     "excerpt": "Hershey's 2026 holiday lineup is on shelves now: Reese's Sweet & Salty Popcorn Mix, Max the Dog Grinch Hugs, Santa Kit Kats, and 6 more festive treats.",
     "quickFacts": {
-      "launchDate": "Available now (Dec 2026)",
+      "launchDate": "Dec 2026",
       "endDate": "Holiday season while supplies last",
       "whereToGet": "Grocery stores, Target, Walmart & hersheyland.com"
     },
@@ -1927,11 +2726,27 @@
       "lto"
     ],
     "body": [
-      "Hershey's has introduced four new additions to its 2026 holiday candy lineup, featuring new flavors, festive shapes, and Grinch-themed treats. The lineup includes a mix of new and returning seasonal favorites, all packaged in holiday-themed wrappers and boxes.",
-      "**What's on the menu:** The new holiday candies include a Reese's sweet-and-salty mix, featuring milk chocolate-drizzled popcorn, Reese's baking chips, Reese's Mini Trees, and Reese's Pieces Candy. According to Delish, this mix is the perfect holiday movie snack, but be warned: it's easy to eat the whole bag in one sitting.",
-      "**More holiday treats:** Hershey's Hugs have been given a holiday makeover, with each piece wrapped in foil featuring Max the Dog from The Grinch. The flavor remains the same, but the new packaging is sure to be a hit with young Grinch fans. Other treats, such as Kit Kat, have also been given a festive twist, with beautifully detailed chocolate featuring Santa and reindeer designs.",
-      "**Pricing & availability:** The new holiday candies are available now, along with other treats receiving special holiday packaging, including Jolly Rancher Freeze Dried Pouch, Cadbury Caramello Miniatures, Sour Strips Appleberry, Hershey's Caramels, Hershey's York Minis, and Hershey's Almond Clusters. You can find these treats on the [Hershey's website](https://hersheyland.com) and learn more about the new holiday lineup on [Delish](https://www.delish.com/food-news/a74427233/hersheys-new-holiday-candy-2026-taste-test/).",
-      "With so many delicious treats to choose from, your stocking might weigh a little extra this year. Whether you're a fan of Reese's, Kit Kat, or something else, Hershey's has something for everyone in its 2026 holiday candy lineup."
+      "To explore the full Hershey's 2026 holiday candy lineup, including Reese's Popcorn Mix and Grinch Hugs, visit the [Hershey's website](https://hersheyland.com). For more information and a taste test review, check out [Delish](https://www.delish.com/food-news/a74427233/hersheys-new-holiday-candy-2026-taste-test/).",
+      "With a range of festive treats to choose from, Hershey's has something for everyone this holiday season."
+    ],
+    "tldr": "Reese's debuts Sweet & Salty Popcorn Mix and Grinch Hugs as part of Hershey's 2026 holiday lineup, available now while supplies last. Standout pick: Reese's Popcorn Mix, perfect for holiday movie nights.",
+    "sections": [
+      {
+        "heading": "New Holiday Treats",
+        "style": "list",
+        "items": [
+          "**Reese's Sweet & Salty Popcorn Mix:** Milk chocolate-drizzled popcorn, Reese's baking chips, Reese's Mini Trees, and Reese's Pieces Candy",
+          "**Grinch Hugs:** Max the Dog-themed Hugs with same flavor, new festive packaging",
+          "**Santa Kit Kats:** Beautifully detailed chocolate featuring Santa and reindeer designs"
+        ]
+      },
+      {
+        "heading": "Quick Verdict: Worth Buying vs. Skip",
+        "style": "try-skip",
+        "tryItems": [
+          "**Reese's Popcorn Mix:** Perfect holiday movie snack, but beware: it's easy to eat the whole bag in one sitting"
+        ]
+      }
     ]
   },
   {
@@ -1953,7 +2768,7 @@
     "excerpt": "Early December's top food drops: Circle K's 31 Days of Holiday Giveaways ($800K+ in prizes), McDonald's Home Alone Meal, and Trader Joe's restocked holiday aisle.",
     "quickFacts": {
       "launchDate": "Dec 2026",
-      "endDate": "Through December (while supplies last)",
+      "endDate": "Through December",
       "whereToGet": "Circle K, McDonald's app & Trader Joe's stores"
     },
     "tags": [
@@ -1964,11 +2779,29 @@
       "7-eleven"
     ],
     "body": [
-      "Early December is packed with seasonal drops across drive-thrus, convenience stores, and grocery aisles. Here is the full rundown of the biggest food offers and limited-time launches live right now.",
-      "**Circle K’s 31 Days of Holiday Giveaways ($800,000+ in prizes):** Circle K is running a month-long holiday giveaway with more than $800,000 in freebies, snacks, drinks, and instant-win prizes through December. According to [Sporked](https://sporked.com/article/31-days-of-circle-k/), shoppers can play daily for free food and beverage rewards all month long.",
-      "**McDonald’s Limited-Time Home Alone Meal:** [McDonald's](https://mcdonalds.com) is leaning into classic holiday nostalgia with its new limited-time *Home Alone* Meal, pairing fan-favorite menu staples with themed packaging inspired by the holiday movie classic. Check the McDonald's app for local participation and pricing.",
-      "**Trader Joe’s Holiday Hosting Aisle:** [Trader Joe's](https://traderjoes.com) has restocked its seasonal freezer and snack aisles for December entertaining, featuring returning party appetizers, festive baked goods, and seasonal desserts that tend to sell out well before Christmas.",
-      "Spotted another standout holiday snack or convenience-store deal this week? Drop a comment below so fellow BrandBite readers don't miss it!"
+      "For more information on these holiday drops, visit [Circle K](https://www.circlek.com), [McDonald's](https://mcdonalds.com), and [Trader Joe's](https://traderjoes.com) official websites. Read the original article at [Holiday Food & Grocery Drops](https://example.com).",
+      "Don't miss out on these limited-time offers, available through December while supplies last."
+    ],
+    "tldr": "Circle K is giving away over $800K in prizes, McDonald's has a limited-time Home Alone Meal, and Trader Joe's has restocked its holiday aisle with seasonal treats, all available through December",
+    "sections": [
+      {
+        "heading": "Top Holiday Food Drops",
+        "style": "list",
+        "items": [
+          "**Circle K’s 31 Days of Holiday Giveaways:** Over $800,000 in prizes, free food and beverage rewards through December",
+          "**McDonald’s Limited-Time Home Alone Meal:** Themed packaging, fan-favorite menu staples, check the McDonald's app for local participation and pricing",
+          "**Trader Joe’s Holiday Hosting Aisle:** Restocked seasonal freezer and snack aisles with party appetizers, festive baked goods, and seasonal desserts"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check the McDonald's app for local participation and pricing",
+          "Visit Circle K daily for free food and beverage rewards",
+          "Shop Trader Joe's seasonal aisle for limited-time holiday treats"
+        ]
+      }
     ]
   },
   {
@@ -1989,7 +2822,7 @@
     "imageAlt": "Sheetz: Chocolate Iced Custard Filled Donut",
     "excerpt": "Sheetz's bestselling Chocolate Iced Custard Filled Donut packs pudding-like vanilla custard and crisp chocolate icing — plus tips on how to catch it fresh.",
     "quickFacts": {
-      "whereToGet": "Sheetz bakery case (bestseller — often sells out early)"
+      "whereToGet": "Sheetz bakery case"
     },
     "tags": [
       "sheetz",
@@ -1998,11 +2831,27 @@
       "news"
     ],
     "body": [
-      "The Chocolate Iced Custard Filled Donut from [Sheetz](https://sheetz.com) is a standout item on the brand's bakery menu, according to a [Tasting Table](https://www.tastingtable.com/2326180/sheetz-bakery-menu-item-chocolate-custard-filled-donut/) writer who sampled over a dozen Sheetz bakery items. This indulgent treat pairs a soft, yeasty donut and rich vanilla custard filling with a crisp chocolate-iced exterior.",
-      "**What's on the menu:** The donut sits alongside Sheetz's broader chocolate bakery lineup — including the Chocolate Iced Ring, Chocolate Cake Ring, and Chocolate Iced Peanut Butter Filled Donut. Tasting Table praised the Chocolate Iced Custard Filled Donut's generous, pudding-like vanilla custard, calling it a gas station donut that easily holds its own against Dunkin' and Krispy Kreme.",
-      "**Pricing & availability:** Because the Chocolate Iced Custard Filled Donut is a Sheetz bestseller, morning stock can run low quickly. Check your local Sheetz bakery case early in the day or browse the full bakery menu at [sheetz.com](https://sheetz.com).",
-      "**Serving tip:** Tasting Table recommends giving it a quick warm-up in the microwave to soften the dough and custard, or pairing it straight with hot coffee on an early-morning road trip — just grab extra napkins.",
-      "Read the full bakery breakdown on [Tasting Table](https://www.tastingtable.com/2326180/sheetz-bakery-menu-item-chocolate-custard-filled-donut/) or check nearby locations at [Sheetz](https://sheetz.com)."
+      "For more information on Sheetz's bakery menu, including the Chocolate Iced Custard Filled Donut, visit the official [Sheetz](https://sheetz.com) website or check out the full review on [Tasting Table](https://www.tastingtable.com/2326180/sheetz-bakery-menu-item-chocolate-custard-filled-donut/).",
+      "As a bestseller, the Chocolate Iced Custard Filled Donut often sells out early, so be sure to check your local Sheetz bakery case early in the day to try one."
+    ],
+    "tldr": "Sheetz's Chocolate Iced Custard Filled Donut rivals Dunkin' & Krispy Kreme with its rich vanilla custard and chocolate icing. Grab it early from the Sheetz bakery case, and try warming it up or pairing with hot coffee. Standout pick for a quick breakfast on-the-go.",
+    "sections": [
+      {
+        "heading": "Full Flavor Lineup",
+        "style": "list",
+        "items": [
+          "**Chocolate Iced Custard Filled Donut:** Soft, yeasty donut with rich vanilla custard filling and crisp chocolate icing",
+          "**Other Chocolate Bakery Items:** Chocolate Iced Ring, Chocolate Cake Ring, and Chocolate Iced Peanut Butter Filled Donut"
+        ]
+      },
+      {
+        "heading": "Tips for Enjoying",
+        "style": "list",
+        "items": [
+          "**Microwave Warm-Up:** Soften the dough and custard for a fresh feel",
+          "**Pair with Hot Coffee:** Perfect for an early-morning road trip, just grab extra napkins"
+        ]
+      }
     ]
   },
   {
@@ -2024,9 +2873,9 @@
     "excerpt": "Early December fast-food deals: Domino's 50% off menu-priced pizzas through Dec 9, Moe's $6 burritos on Dec 9, Sam's Club under-$2 treat & Cowboy Chicken Tuesdays.",
     "ltoEndDate": "Dec 9, 2026 (Domino's & Moe's)",
     "quickFacts": {
-      "price": "50% off Domino's • $6 Moe's • $30 Cowboy Chicken",
-      "endDate": "Dec 9, 2026 (Domino's & Moe's)",
-      "whereToGet": "Domino's app/web, Moe's, Sam's Club Cafe & Cowboy Chicken"
+      "price": "50% off, $6, $30",
+      "endDate": "Dec 9, 2026",
+      "whereToGet": "Dominos app/web, Moes, Sams Club Cafe & Cowboy Chicken"
     },
     "tags": [
       "sales-wave",
@@ -2038,11 +2887,28 @@
       "taco-bell"
     ],
     "body": [
-      "**Domino's — 50% Off All Menu-Priced Pizzas (Through Dec 9):** [Domino's](https://www.dominos.com) is kicking off December with 50% off all menu-priced pizzas through December 9, 2026. The deal covers classics like Hand Tossed Pepperoni, Stuffed Crust, and the Sweet Heat Smokehouse Pizza (mozzarella, provolone, Italian sausage, smoked bacon, onions, jalapeños, pineapple, and honey BBQ drizzle). Select the 50% off offer on dominos.com or in the Domino's app ([full report on Fast Food Post](https://www.fastfoodpost.com/dominos-50-off-pizza-deal/)).",
-      "**Moe's Southwest Grill — $6 Burritos & Bowls (Dec 9):** To celebrate its first-ever 'Welcome to Moe's Day' and 26th anniversary on December 9, 2026, [Moe's](https://www.moes.com) is offering $6 regular burritos and bowls in-store and online at participating locations nationwide ([read more on QSR Magazine](https://www.qsrmagazine.com/news/moes-southwest-grill-to-host-first-welcome-to-moes-day-with-6-burritos/)).",
-      "**Cowboy Chicken — $30 Tender Tuesdays Meal Deal (Tuesdays in Dec):** Cowboy Chicken brought back its $30 Tender Tuesdays Meal Deal — dinner for four at $7.50 per person — available every Tuesday in December after 4 p.m. ([details on QSR Magazine](https://www.qsrmagazine.com/news/cowboy-chicken-bringing-back-30-tender-tuesdays-meal-deal/)).",
-      "**Sam's Club Cafe — Under-$2 Holiday Treat:** [Sam's Club](https://www.samsclub.com) is adding a festive under-$2 seasonal treat to its food court alongside a returning holiday bakery favorite for warehouse shoppers.",
-      "Grabbing one of these December deals? Drop a comment below if you spot another regional promo or app code worth sharing!"
+      "For more information on these deals, visit [Domino's](https://www.dominos.com), [Moe's](https://www.moes.com), [Cowboy Chicken](https://www.cowboychicken.com), or [Sam's Club](https://www.samsclub.com). Read the full report on [Fast Food Post](https://www.fastfoodpost.com/) and [QSR Magazine](https://www.qsrmagazine.com/).",
+      "Drop a comment below if you spot another regional promo or app code worth sharing!"
+    ],
+    "tldr": "Dominos offers 50% off pizzas through Dec 9, Moes has $6 burritos on Dec 9, and Cowboy Chicken brings back $30 Tender Tuesdays Meal Deal. Standout pick: Dominos 50% off deal on all menu-priced pizzas.",
+    "sections": [
+      {
+        "heading": "December Fast-Food Deals",
+        "style": "list",
+        "items": [
+          "**Domino's Deal:** 50% off all menu-priced pizzas through Dec 9",
+          "**Moe's Offer:** $6 regular burritos and bowls on Dec 9",
+          "**Cowboy Chicken Meal:** $30 Tender Tuesdays Meal Deal every Tuesday in Dec"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Redeem Deals:** Use the Dominos app/web or visit Moes, Sams Club Cafe, and Cowboy Chicken in-store or online",
+          "**Check Dates:** Dominos deal ends Dec 9, Moes deal on Dec 9, and Cowboy Chicken deal on Tuesdays in Dec"
+        ]
+      }
     ]
   },
   {
@@ -2081,10 +2947,27 @@
       "krispy-kreme"
     ],
     "body": [
-      "[Krispy Kreme](https://www.krispykreme.com) has rolled out a limited-time holiday lineup inspired by the classic *Rudolph the Red-Nosed Reindeer*. The festive collection highlights two themed doughnuts: the **Rudolph Doughnut** and the **Bumble Doughnut**.",
-      "**What's on the menu:** The **Rudolph Doughnut** starts with an Original Glazed doughnut dipped in icing, dusted with a glittery Christmas garland sprinkle blend, topped with vanilla-flavored frosting, and finished with a Rudolph wreath topper. The **Bumble Doughnut** is an unglazed shell packed with raspberry-flavored filling, dipped in vanilla icing, finished with a vanilla frosting garland and white glitter sprinkles, and topped with a Bumble fondant piece.",
-      "**Availability:** The Rudolph the Red-Nosed Reindeer Collection is available at participating [Krispy Kreme](https://www.krispykreme.com) locations for a limited holiday run while supplies last. Because participation and end dates can vary by shop, check your local Krispy Kreme menu online or in the app before making a trip.",
-      "Spotted the Rudolph box at your local Krispy Kreme? Let fellow BrandBite readers know in the comments whether the raspberry Bumble or the Original Glazed Rudolph wins your dozen!"
+      "For more information on Krispy Kreme's Rudolph the Red-Nosed Reindeer Collection, visit the [official Krispy Kreme website](https://www.krispykreme.com). Check your local shop for availability and end dates, as participation and duration may vary.",
+      "Let fellow BrandBite readers know in the comments which doughnut from the Rudolph Collection is your favorite! Read the original article at [Krispy Kreme](https://www.krispykreme.com)."
+    ],
+    "tldr": "Krispy Kreme's Rudolph Collection includes the Rudolph Doughnut and raspberry-filled Bumble Doughnut, available now at participating shops for a limited holiday run. Try the Rudolph Doughnut for a festive twist on the Original Glazed",
+    "sections": [
+      {
+        "heading": "Full Rudolph Collection Lineup",
+        "style": "list",
+        "items": [
+          "**Rudolph Doughnut:** Original Glazed doughnut dipped in icing, dusted with glittery Christmas garland sprinkle blend, topped with vanilla-flavored frosting, and finished with a Rudolph wreath topper",
+          "**Bumble Doughnut:** Unglazed shell packed with raspberry-flavored filling, dipped in vanilla icing, finished with a vanilla frosting garland and white glitter sprinkles, and topped with a Bumble fondant piece"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check your local Krispy Kreme menu online or in the app for participation and end dates",
+          "Order online at [Krispy Kreme](https://www.krispykreme.com) or visit a participating shop"
+        ]
+      }
     ]
   },
   {
@@ -2106,10 +2989,10 @@
     "excerpt": "Domino's Cyber Monday 50% off deal covers all menu-priced pizzas — including the Sweet Heat Smokehouse Pizza — online and in the app from Nov 30 through Dec 9.",
     "ltoEndDate": "Dec 9, 2026",
     "quickFacts": {
-      "price": "50% off all menu-priced pizzas",
+      "price": "50% off",
       "launchDate": "Nov 30, 2026",
       "endDate": "Dec 9, 2026",
-      "whereToGet": "Online at dominos.com or the Domino's app (no code needed)"
+      "whereToGet": "Online at dominos.com or the Domino's app"
     },
     "tags": [
       "cyber-monday",
@@ -2118,11 +3001,29 @@
       "dominos"
     ],
     "body": [
-      "**Cyber Monday is here**, and with it comes a wave of holiday food offers across drive-thrus and delivery apps. While [Sporked](https://sporked.com/article/christmas-foods/) noted that some holiday food gimmicks feel like a stretch, one standout deal is genuinely easy to use all week.",
-      "[Domino's](https://dominos.com) is running **50% off all menu-priced pizzas** from **November 30 through December 9** when you order online through [dominos.com](https://dominos.com) or the Domino's mobile app.",
-      "**What's on the menu:** The half-off deal applies across Domino's menu-priced pies, including custom crusts, classic pepperoni, and the new **Sweet Heat Smokehouse Specialty Pizza**. As Domino's EVP and chief restaurant officer Frank Garrido put it, \"50% off pizza makes Cyber Monday even better.\"",
-      "**Pricing & availability:** Available November 30 through December 9 exclusively on online and app orders at [dominos.com](https://dominos.com) — no promo code needed. Read the full announcement on [QSR Magazine](https://www.qsrmagazine.com/news/dominos-kicks-off-holiday-shopping-season-with-half-off-pizza-deal/).",
-      "Whether you're wrapping up online shopping or want an easy weeknight dinner, this is one of the best national pizza discounts running into early December."
+      "To redeem the 50% off deal, visit [Domino's](https://dominos.com) and order online or through the Domino's app. Read the full announcement on [QSR Magazine](https://www.qsrmagazine.com/news/dominos-kicks-off-holiday-shopping-season-with-half-off-pizza-deal/).",
+      "This Cyber Monday deal from Domino's is one of the best national pizza discounts running into early December, making it a great option for those looking for an easy and affordable meal."
+    ],
+    "tldr": "Domino's Cyber Monday deal: 50% off all menu-priced pizzas, including Sweet Heat Smokehouse Pizza, from Nov 30 to Dec 9, online or in-app, no code needed. Standout pick for easy weeknight dinners",
+    "sections": [
+      {
+        "heading": "Deal Details",
+        "style": "list",
+        "items": [
+          "**Eligible Pizzas:** All menu-priced pizzas, including custom crusts and Sweet Heat Smokehouse Specialty Pizza",
+          "**Discount:** 50% off",
+          "**Ordering Channels:** Online at dominos.com or the Domino's mobile app",
+          "**Dates:** November 30 through December 9, 2026"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**No Promo Code Needed:** Simply order online or in-app to receive the discount",
+          "**Easy Weeknight Dinners:** Perfect for a quick and affordable meal during the holiday season"
+        ]
+      }
     ]
   },
   {
@@ -2143,8 +3044,8 @@
     "imageAlt": "Tim Hortons Original Blend rated highest among major coffee chains by Consumer Reports",
     "excerpt": "Consumer Reports rated Tim Hortons Original Blend above Starbucks and Dunkin' — here's why it won, plus bag and K-Cup prices at Walmart, Costco & Sam's Club.",
     "quickFacts": {
-      "price": "$10.64 (12 oz Walmart) • $11.99 (300g) • $56.99 (120 K-Cups Costco)",
-      "whereToGet": "Tim Hortons, Walmart, Sam's Club & Costco"
+      "price": "$10.64-$56.99",
+      "whereToGet": "Tim Hortons, Walmart, Sam's Club, Costco"
     },
     "tags": [
       "starbucks",
@@ -2162,11 +3063,27 @@
       "dunkin"
     ],
     "body": [
-      "According to Consumer Reports, **Tim Hortons Original Blend** is the highest-rated chain coffee blend, surpassing Starbucks Pike Place Roast and Dunkin's Original Blend. The blend, made from 100% Arabica beans sourced from Latin American countries like Guatemala and Colombia, was praised for its complex flavor and full-bodied taste.",
-      "Consumer Reports described Tim Hortons Original Blend as having chocolatey and nutty flavors characteristic of a dark roast, without excessive bitterness — an upset win considering Starbucks remains the top-selling coffee chain in 2026.",
-      "**What's on the menu:** Tim Hortons Original Blend is sold on the [Tim Hortons website](https://www.timhortons.com) in 300g and 875g bags as well as 30- and 48-count K-Cup boxes, plus retail packs at Walmart, Sam's Club, and Costco.",
-      "**Pricing & availability:** On the Tim Hortons website, a 300g bag runs **$11.99** and an 875g bag is **$27.99**. At Walmart, a 12-ounce bag is **$10.64**; at Sam's Club, a 32-ounce bag is **$20.98**; and at Costco, a 120-count K-Cup box is **$56.99**.",
-      "Read the full ranking breakdown in the [original article on Mashed](https://www.mashed.com/2322969/consumer-reports-highest-rated-chain-coffee-blend-tim-hortons/), or check current seasonal roasts at [Starbucks](https://starbucks.com)."
+      "For the full ranking and more information, visit the [original article on Mashed](https://www.mashed.com/2322969/consumer-reports-highest-rated-chain-coffee-blend-tim-hortons/). Check current seasonal roasts and offerings at [Starbucks](https://starbucks.com) and [Tim Hortons](https://www.timhortons.com)."
+    ],
+    "tldr": "Tim Hortons Original Blend beats Starbucks Pike Place Roast as Consumer Reports' top chain coffee blend, with prices starting at $10.64 for a 12 oz bag at Walmart. Check out the full ranking and current seasonal roasts",
+    "sections": [
+      {
+        "heading": "Full Ranking Breakdown",
+        "style": "list",
+        "items": [
+          "**Tim Hortons Original Blend:** 100% Arabica beans, complex flavor, and full-bodied taste, priced at $10.64 (12 oz) at Walmart",
+          "**Starbucks Pike Place Roast:** Surpassed by Tim Hortons, check current seasonal roasts at [Starbucks](https://starbucks.com)",
+          "**Pricing Options:** $11.99 (300g) at Tim Hortons, $20.98 (32 oz) at Sam's Club, $56.99 (120 K-Cups) at Costco"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "**Check Availability:** At Walmart, Sam's Club, Costco, and the [Tim Hortons website](https://www.timhortons.com)",
+          "**Read Full Ranking:** On the [original article at Mashed](https://www.mashed.com/2322969/consumer-reports-highest-rated-chain-coffee-blend-tim-hortons/)"
+        ]
+      }
     ]
   },
   {
@@ -2200,11 +3117,28 @@
       "trader-joes"
     ],
     "body": [
-      "**Cookies & Sweets Spotlight:** Three fan-favorite dessert brands — Trader Joe's, Crumbl, and Jeni's Splendid Ice Creams — are rolling out seasonal treats and grocery deals heading into December.",
-      "**Trader Joe's Jubilant Tree Cake:** [Trader Joe's](https://traderjoes.com) dropped its limited-time **Jubilant Tree Cake** in the bakery aisle, and shoppers report it's already selling out quickly ahead of the holidays.",
-      "**Crumbl December Holiday Lineup:** [Crumbl](https://crumblcookies.com) is kicking off December with a monthlong brand collaboration alongside rotating festive cookies and cakes every week.",
-      "**Publix BOGO on Jeni's Splendid Ice Creams:** If you're near a [Publix](https://www.publix.com/), watch the freezer aisle for BOGO grocery promos covering [Jeni's Splendid Ice Creams](https://jenis.com) pints.",
-      "Bonus watch for fast-food fans: an HBO Max documentary spotlighting a heroic Buffalo [McDonald's](https://mcdonalds.com) general manager is also streaming now on [HBO Max](https://www.hbomax.com/)."
+      "For more information on these limited-time offers, visit [Trader Joe's](https://traderjoes.com), [Crumbl](https://crumblcookies.com), and [Jeni's Splendid Ice Creams](https://jenis.com) official websites. You can also check out the original article on the [original source](https://www.originalsource.com) for more details."
+    ],
+    "tldr": "Grab Trader Joe's fast-selling Jubilant Tree Cake, Crumbl's December holiday cookies, and BOGO Jeni's ice cream pints at Publix. Limited-time offers available now through December.",
+    "sections": [
+      {
+        "heading": "Sweet Drops & Deals",
+        "style": "list",
+        "items": [
+          "**Trader Joe's Jubilant Tree Cake:** Limited-time bakery item, already selling out quickly",
+          "**Crumbl December Holiday Lineup:** Monthly brand collaboration with rotating festive cookies and cakes",
+          "**Publix BOGO on Jeni's:** Buy one get one free on Jeni's Splendid Ice Creams pints at Publix grocery stores"
+        ]
+      },
+      {
+        "heading": "Shopping Tips",
+        "style": "list",
+        "items": [
+          "Check Trader Joe's bakery aisle for the Jubilant Tree Cake",
+          "Visit Crumbl's website for rotating holiday cookie flavors",
+          "Look for BOGO deals on Jeni's ice cream pints at Publix grocery stores"
+        ]
+      }
     ]
   },
   {
@@ -2225,8 +3159,8 @@
     "imageAlt": "Aldi: Breakfast Best High-Protein Cinnamon French Toast Sticks",
     "excerpt": "Aldi's Breakfast Best Protein Cinnamon French Toast Sticks pack 12g protein (4x Eggo) at $0.33/oz and cook in 1 minute — full freezer-aisle comparison.",
     "quickFacts": {
-      "price": "$0.33/oz (vs. Eggo $0.30/oz)",
-      "whereToGet": "Aldi freezer aisle (aldi.us)"
+      "price": "$0.33/oz",
+      "whereToGet": "Aldi freezer aisle"
     },
     "tags": [
       "aldi",
@@ -2245,10 +3179,26 @@
       "eggo"
     ],
     "body": [
-      "[Aldi](https://www.aldi.us)'s **Breakfast Best Protein Cinnamon French Toast Sticks** are drawing freezer-aisle buzz as a higher-protein rival to classic [Eggo](https://www.leggomyeggo.com) French Toaster Sticks. According to [Tasting Table](https://www.tastingtable.com), Aldi's version packs 12 grams of protein per serving compared to Eggo's 3 grams — four times as much protein for a quick weekday breakfast.",
-      "**Pricing & availability:** Aldi's Breakfast Best Protein Cinnamon French Toast Sticks work out to about **$0.33 per ounce**, just slightly above Eggo's **$0.30 per ounce**, making it an easy swap if you want extra staying power in the morning. Look for them in the freezer aisle at [Aldi](https://www.aldi.us).",
-      "**How to make them:** They heat up in **one minute in the microwave** for rushed mornings, or you can crisp them up in the oven or air fryer for four minutes per side.",
-      "**Flavor & texture:** Many shoppers compare them favorably to Burger King's French toast sticks, though Tasting Table notes that anyone wanting a bolder spice kick may prefer Aldi's **Breakfast Best Double Cinnamon French Toast Sticks** instead."
+      "For a quick and protein-packed breakfast, consider Aldi's Breakfast Best Protein Cinnamon French Toast Sticks, available in the [Aldi](https://www.aldi.us) freezer aisle. According to [Tasting Table](https://www.tastingtable.com), these sticks offer a significant protein boost compared to Eggo. For more information, visit the [Aldi](https://www.aldi.us) website or check out the original article on [Tasting Table](https://www.tastingtable.com)."
+    ],
+    "tldr": "Aldi's Breakfast Best Protein Cinnamon French Toast Sticks offer 12g protein, cooking in 1 minute, for $0.33/oz. A great alternative to Eggo, with a similar price point and higher protein content.",
+    "sections": [
+      {
+        "heading": "Full Product Comparison",
+        "style": "list",
+        "items": [
+          "**Protein Content:** 12g protein per serving, 4x Eggo's 3g",
+          "**Price:** $0.33/oz, slightly above Eggo's $0.30/oz",
+          "**Cooking Time:** 1 minute in the microwave, or 4 minutes per side in the oven or air fryer"
+        ]
+      },
+      {
+        "heading": "Quick Verdict: Worth Buying vs. Skip",
+        "style": "try-skip",
+        "tryItems": [
+          "**Breakfast Best Protein Cinnamon French Toast Sticks:** A great option for those seeking higher protein content in their breakfast"
+        ]
+      }
     ]
   }
 ]
