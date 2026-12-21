@@ -259,7 +259,9 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, pr
 
   let finalTitle = cleanTitle;
   let seoTitle;
+  let tldr;
   let quickFacts;
+  let sections;
   let finalSubtitle =
     cleanEditorialMeta(extracted?.metaDescription) ||
     (rawSourceExcerpt && rawSourceExcerpt.length >= 24 && !/^reported by/i.test(rawSourceExcerpt)
@@ -283,9 +285,15 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, pr
     finalTitle = synthesized.title;
     if (synthesized.seoTitle) seoTitle = synthesized.seoTitle;
     if (synthesized.subtitle) finalSubtitle = cleanEditorialMeta(synthesized.subtitle);
+    if (synthesized.tldr) tldr = synthesized.tldr;
     if (synthesized.quickFacts) quickFacts = synthesized.quickFacts;
+    if (Array.isArray(synthesized.sections) && synthesized.sections.length > 0) {
+      sections = synthesized.sections;
+    }
     body = synthesized.body;
-    console.log(`✨ Synthesized full-context article: "${finalTitle}" (${body.length} paragraphs)`);
+    console.log(
+      `✨ Synthesized scannable article: "${finalTitle}" (${sections ? `${sections.length} sections, ` : ""}${body.length} paragraphs)`
+    );
   } else {
     body = buildExtractiveFallbackBody({
       brand: cleanBrand,
@@ -378,7 +386,9 @@ function normalizePromoFields(quickFacts, fallbackCodes = []) {
     tags,
     ...(verifiedCode ? { dealCode: verifiedCode } : {}),
     ...(quickFacts?.endDate ? { ltoEndDate: quickFacts.endDate } : {}),
+    ...(tldr ? { tldr } : {}),
     ...(quickFacts ? { quickFacts } : {}),
+    ...(sections ? { sections } : {}),
     ...(item.isCrossover
       ? {
           isCrossover: true,
@@ -455,7 +465,9 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
 
   let body = null;
   let seoTitle;
+  let tldr;
   let quickFacts;
+  let sections;
   const topBrandNames = roundupSources
     .map((s) => s.brand)
     .filter((b) => b && !/featured drop|wire|desk/i.test(b))
@@ -496,9 +508,15 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
       seoTitle = synthesized.seoTitle.replace(/\s*\([^)]*$/, "").replace(/[,;:\-–—\s]+$/, "").trim();
     }
     if (synthesized.subtitle) subtitle = cleanEditorialMeta(synthesized.subtitle);
+    if (synthesized.tldr) tldr = synthesized.tldr;
     if (synthesized.quickFacts) quickFacts = synthesized.quickFacts;
+    if (Array.isArray(synthesized.sections) && synthesized.sections.length > 0) {
+      sections = synthesized.sections;
+    }
     body = synthesized.body;
-    console.log(`✨ Synthesized full-context roundup: "${title}" (${body.length} paragraphs)`);
+    console.log(
+      `✨ Synthesized scannable roundup: "${title}" (${sections ? `${sections.length} sections, ` : ""}${body.length} paragraphs)`
+    );
   } else {
     body = [
       `**The Daily Bite:** Here is today's verified roundup of standout ${foodCategory.toLowerCase()} drops and offers rolling out right now:`,
@@ -574,7 +592,9 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     excerpt: subtitle,
     ...(verifiedCode ? { dealCode: verifiedCode } : {}),
     ...(quickFacts?.endDate ? { ltoEndDate: quickFacts.endDate } : {}),
+    ...(tldr ? { tldr } : {}),
     ...(quickFacts ? { quickFacts } : {}),
+    ...(sections ? { sections } : {}),
     tags: Array.from(
       new Set([
         trend.trendKey,
@@ -1192,8 +1212,20 @@ function buildRichPlatformCaptions({
   );
   const excerpt = GENERIC_BOILERPLATE_RE.test(rawExcerpt) ? "" : rawExcerpt;
 
-  // Pull concrete detail paragraphs from synthesized article body (skipping boilerplate & vague filler)
-  const bodyParagraphs = (Array.isArray(article?.body) ? article.body : [])
+  // Pull concrete detail paragraphs from synthesized article tldr, sections, and body (skipping boilerplate & vague filler)
+  const rawSectionLines = Array.isArray(article?.sections)
+    ? article.sections.flatMap((sec) => [
+        ...(Array.isArray(sec?.items) ? sec.items : []),
+        ...(Array.isArray(sec?.tryItems) ? sec.tryItems : []),
+        ...(Array.isArray(sec?.skipItems) ? sec.skipItems : []),
+      ])
+    : [];
+  const rawDetailBlocks = [
+    ...(article?.tldr ? [article.tldr] : []),
+    ...rawSectionLines,
+    ...(Array.isArray(article?.body) ? article.body : []),
+  ];
+  const bodyParagraphs = rawDetailBlocks
     .map((p) =>
       stripVagueFillerSentences(
         stripMarkdownForSocial(scrubCompetitors(p))

@@ -39,6 +39,15 @@ export interface ArticleQuickFacts {
   promoCode?: string;
   promoCodes?: PromoCodeEntry[];
   whereToGet?: string;
+  dietaryNote?: string;
+}
+
+export interface ArticleSection {
+  heading: string;
+  style?: "list" | "try-skip";
+  items?: string[];
+  tryItems?: string[];
+  skipItems?: string[];
 }
 
 export interface Article {
@@ -66,7 +75,9 @@ export interface Article {
   crossoverBrandSlugs?: string[];
   ltoEndDate?: string;
   dealCode?: string;
+  tldr?: string;
   quickFacts?: ArticleQuickFacts;
+  sections?: ArticleSection[];
   review?: ReviewSpec;
   gallery?: { src: string; alt: string; caption?: string }[];
   body: string[];

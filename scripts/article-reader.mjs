@@ -364,24 +364,35 @@ export async function synthesizeRichArticle({
         data?.ok &&
         typeof data.title === "string" &&
         data.title.length >= 16 &&
-        Array.isArray(data.body) &&
-        data.body.length >= 3
+        ((Array.isArray(data.sections) && data.sections.length >= 1) ||
+          (Array.isArray(data.body) && data.body.length >= 3))
       ) {
         const cleanSubtitle = String(data.subtitle || "")
           .replace(SOURCE_REPRINT_PREFIX_RE, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        const cleanTldr = String(data.tldr || "")
+          .replace(SOURCE_REPRINT_PREFIX_RE, "")
+          .replace(/\.,(?=\S)/g, ". ")
           .replace(/\s+/g, " ")
           .trim();
         return {
           title: data.title.trim(),
           seoTitle: String(data.seoTitle || "").trim() || undefined,
           subtitle: cleanSubtitle,
+          ...(cleanTldr.length >= 24 ? { tldr: cleanTldr } : {}),
           quickFacts:
             data.quickFacts && typeof data.quickFacts === "object" && Object.keys(data.quickFacts).length > 0
               ? data.quickFacts
               : undefined,
-          body: data.body
-            .map((p) => String(p).replace(/\.,(?=\S)/g, ". ").trim())
-            .filter(Boolean),
+          ...(Array.isArray(data.sections) && data.sections.length > 0
+            ? { sections: data.sections }
+            : {}),
+          body: Array.isArray(data.body)
+            ? data.body
+                .map((p) => String(p).replace(/\.,(?=\S)/g, ". ").trim())
+                .filter(Boolean)
+            : [],
           synthesizedByAi: true,
         };
       }

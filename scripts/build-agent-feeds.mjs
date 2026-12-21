@@ -347,7 +347,28 @@ async function main() {
 
   const handAuthored = parseArticles(articlesSrc);
   const autoOriginals = JSON.parse(autoOriginalsRaw || "[]").map((a) => {
-    const inlineCodes = (a.body || []).flatMap((p) =>
+    const sectionLines = Array.isArray(a.sections)
+      ? a.sections.flatMap((sec) => {
+          const lines = [];
+          if (sec?.heading) lines.push(`**${sec.heading}**`);
+          if (Array.isArray(sec?.tryItems) && sec.tryItems.length > 0) {
+            lines.push(...sec.tryItems.map((i) => `- Worth Buying: ${i}`));
+          }
+          if (Array.isArray(sec?.skipItems) && sec.skipItems.length > 0) {
+            lines.push(...sec.skipItems.map((i) => `- Skip: ${i}`));
+          }
+          if (Array.isArray(sec?.items) && sec.items.length > 0) {
+            lines.push(...sec.items.map((i) => `- ${i}`));
+          }
+          return lines;
+        })
+      : [];
+    const combinedBody = [
+      ...(a.tldr ? [String(a.tldr)] : []),
+      ...sectionLines,
+      ...(Array.isArray(a.body) ? a.body.map(String) : []),
+    ];
+    const inlineCodes = combinedBody.flatMap((p) =>
       Array.from(String(p).matchAll(/`([A-Z0-9]{4,16})`/g)).map((x) => x[1])
     );
     const structuredCodes = (a.quickFacts?.promoCodes || []).map((c) =>
@@ -368,7 +389,7 @@ async function main() {
       excerpt: a.excerpt || "",
       image: a.image || null,
       codes,
-      body: Array.isArray(a.body) ? a.body.map(String) : [],
+      body: combinedBody,
     };
   });
   const seenSlugs = new Set();

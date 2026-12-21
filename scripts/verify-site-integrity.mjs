@@ -148,7 +148,12 @@ if (Array.isArray(autoOriginals)) {
         }
       }
     }
-    const fullText = `${o.title || ""} ${o.subtitle || ""} ${(o.body || []).join(" ")}`;
+    const sectionText = Array.isArray(o.sections)
+      ? o.sections
+          .flatMap((s) => [s?.heading || "", ...(s?.items || []), ...(s?.tryItems || []), ...(s?.skipItems || [])])
+          .join(" ")
+      : "";
+    const fullText = `${o.title || ""} ${o.subtitle || ""} ${o.tldr || ""} ${o.quickFacts?.dietaryNote || ""} ${sectionText} ${(o.body || []).join(" ")}`;
     if (FORBIDDEN_COPY_RE.test(fullText)) {
       errors.push(`Forbidden editorial copy in auto-originals.json (${o.slug})`);
     }

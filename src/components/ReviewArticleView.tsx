@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Copy,
   Flame,
+  Leaf,
   ListChecks,
   MapPin,
   Receipt,
@@ -548,6 +549,7 @@ export function ReviewArticleView({
     price: article.quickFacts?.price || article.review?.pricePaid,
     promoCode: article.quickFacts?.promoCode || article.dealCode,
     whereToGet: article.quickFacts?.whereToGet || article.review?.availability,
+    dietaryNote: article.quickFacts?.dietaryNote,
   };
   const hasQuickFacts = Boolean(
     !article.review &&
@@ -555,7 +557,8 @@ export function ReviewArticleView({
         quickFacts.endDate ||
         quickFacts.price ||
         quickFactsPromoCodes.length > 0 ||
-        quickFacts.whereToGet)
+        quickFacts.whereToGet ||
+        quickFacts.dietaryNote)
   );
 
   const jsonLd = {
@@ -969,7 +972,23 @@ export function ReviewArticleView({
             )}
           </header>
 
-          {/* Front-loaded Quick Facts (Price, Dates, Promo Code, Where to Get It) */}
+          {/* 10-Second Takeaway (Front-loaded TL;DR for scannable BrandBite Originals) */}
+          {article.tldr && (
+            <section
+              aria-label="10-Second Takeaway"
+              className="rounded-r-2xl rounded-l-md border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-brand)] bg-amber-500/[0.07] dark:bg-amber-400/[0.08] px-4 sm:px-5 py-3.5 sm:py-4 space-y-1.5"
+            >
+              <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>10-Second Takeaway</span>
+              </div>
+              <p className="text-sm sm:text-[15px] font-medium text-[var(--text-primary)] leading-relaxed">
+                {renderRichParagraph(article.tldr, copiedCode, handleCopyPromo)}
+              </p>
+            </section>
+          )}
+
+          {/* Front-loaded Quick Facts (Price, Dates, Promo Code, Where to Get It, Dietary) */}
           {hasQuickFacts && (
             <section
               aria-label="Quick Facts"
@@ -1075,6 +1094,19 @@ export function ReviewArticleView({
                       </dt>
                       <dd className="font-bold text-[var(--text-primary)] mt-0.5">
                         {quickFacts.whereToGet}
+                      </dd>
+                    </div>
+                  </div>
+                )}
+                {quickFacts.dietaryNote && (
+                  <div className="flex items-start gap-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2.5">
+                    <Leaf className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <dt className="text-[11px] font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                        Dietary / Dairy-Free Note
+                      </dt>
+                      <dd className="font-bold text-[var(--text-primary)] mt-0.5">
+                        {quickFacts.dietaryNote}
                       </dd>
                     </div>
                   </div>
@@ -1223,6 +1255,76 @@ export function ReviewArticleView({
             </div>
           )}
 
+          {/* Structured Scannable Sections (Try/Skip Verdicts & Bulleted Breakdowns) */}
+          {Array.isArray(article.sections) && article.sections.length > 0 && (
+            <div className="space-y-6">
+              {article.sections.map((section, sIdx) => {
+                const isTrySkip =
+                  section.style === "try-skip" &&
+                  ((section.tryItems && section.tryItems.length > 0) ||
+                    (section.skipItems && section.skipItems.length > 0));
+                return (
+                  <React.Fragment key={sIdx}>
+                    <section className="space-y-3">
+                      <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                        {section.heading}
+                      </h2>
+                      {isTrySkip ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                          {section.tryItems && section.tryItems.length > 0 && (
+                            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 space-y-2.5">
+                              <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                Worth Buying
+                              </h3>
+                              <ul className="space-y-2 text-sm text-[var(--text-primary)] leading-relaxed">
+                                {section.tryItems.map((item, i) => (
+                                  <li key={i} className="flex items-start gap-2">
+                                    <span className="text-emerald-600 dark:text-emerald-400 font-black mt-0.5">+</span>
+                                    <span>{renderRichParagraph(item, copiedCode, handleCopyPromo)}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {section.skipItems && section.skipItems.length > 0 && (
+                            <div className="rounded-2xl border border-red-500/30 bg-red-500/[0.06] p-4 space-y-2.5">
+                              <h3 className="text-xs font-extrabold uppercase tracking-wider text-red-700 dark:text-red-400 flex items-center gap-1.5">
+                                <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                Easy Skips
+                              </h3>
+                              <ul className="space-y-2 text-sm text-[var(--text-primary)] leading-relaxed">
+                                {section.skipItems.map((item, i) => (
+                                  <li key={i} className="flex items-start gap-2">
+                                    <span className="text-red-600 dark:text-red-400 font-black mt-0.5">–</span>
+                                    <span>{renderRichParagraph(item, copiedCode, handleCopyPromo)}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <ul className="space-y-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 text-sm sm:text-[15px] text-[var(--text-primary)] leading-relaxed">
+                          {(section.items || []).map((item, i) => (
+                            <li key={i} className="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent-brand)] shrink-0"
+                              />
+                              <span>{renderRichParagraph(item, copiedCode, handleCopyPromo)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                    {sIdx === 0 && <InlineArticleEngagement article={article} />}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          )}
+
           {/* Editorial Body (with tasteful mid-article Original callout on longer pieces) */}
           <div className="space-y-5 text-base text-[var(--text-primary)] leading-relaxed">
             {article.body.map((paragraph, idx) => (
@@ -1259,7 +1361,9 @@ export function ReviewArticleView({
                     ))}
                   </div>
                 )}
-                {idx === 0 && <InlineArticleEngagement article={article} />}
+                {idx === 0 && !(Array.isArray(article.sections) && article.sections.length > 0) && (
+                  <InlineArticleEngagement article={article} />
+                )}
                 {idx === 1 && article.body.length >= 4 && midArticlePick && (
                   <aside aria-label="Recommended Original" className="my-6">
                     <Link
