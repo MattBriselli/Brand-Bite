@@ -124,6 +124,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-21",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "thetakeout-52593aff5f60",
+      "brandSlug": "sour-patch-kids",
+      "crossoverBrandSlugs": [
+        "sour-patch-kids",
+        "nerds"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "Review",
+      "trendKey": null,
+      "originalSlug": "sour-patch-kids-crunchers-2027-new-candy-review-details-2026-12-21",
+      "imageUrl": "https://www.thetakeout.com/img/gallery/review-sour-patch-kids-goes-hard-with-its-new-crunchers-candy-but-can-it-compete-with-nerds-gummy-clusters/l-intro-1797867250.jpg",
+      "label": "Sour Patch Kids — Review: Sour Patch Kids Goes Hard With Its New Crunchers Candy, But Can It Compete With Nerds Gummy Clusters?",
+      "publishedIds": {
+        "threads": "17962920168336902",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n57oe3ejvm2a"
+      },
+      "postedAt": "2026-12-21T23:18:15.710Z"
+    },
+    {
+      "date": "2026-12-21",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "dailymeal-9c671b14e2ae",
@@ -1563,6 +1585,11 @@
       "threads": "18103731305428704",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n57awkostj2r",
       "postedAt": "2026-12-21T19:18:01.560Z"
+    },
+    "sour-patch-kids-crunchers-2027-new-candy-review-details-2026-12-21": {
+      "threads": "17962920168336902",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n57oe3ejvm2a",
+      "postedAt": "2026-12-21T23:18:15.710Z"
     }
   }
 }
