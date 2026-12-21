@@ -123,6 +123,25 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-21",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "thetakeout-cc7a80e7b54d",
+      "brandSlug": "costco",
+      "crossoverBrandSlugs": [],
+      "category": "Pizza & Italian",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "costco-frozen-pizzas-under-15-2026-6-deals-to-find-now-2026-12-21",
+      "imageUrl": "https://www.thetakeout.com/img/gallery/6-costco-frozen-pizzas-under-15-to-find-on-your-next-shopping-trip/l-intro-1797361012.jpg",
+      "label": "Costco — 6 Costco Frozen Pizzas Under $15 To Find On Your Next Shopping Trip",
+      "publishedIds": {
+        "threads": "18144216043723604",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n56tinirpn2a"
+      },
+      "postedAt": "2026-12-21T15:17:35.618Z"
+    },
+    {
       "date": "2026-12-20",
       "slot": "evening",
       "kind": "item",
@@ -1512,6 +1531,11 @@
       "threads": "18123192653048733",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n555uu7jfy22",
       "postedAt": "2026-12-20T23:18:03.554Z"
+    },
+    "costco-frozen-pizzas-under-15-2026-6-deals-to-find-now-2026-12-21": {
+      "threads": "18144216043723604",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n56tinirpn2a",
+      "postedAt": "2026-12-21T15:17:35.618Z"
     }
   }
 }
