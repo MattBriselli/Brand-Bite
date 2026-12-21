@@ -68,6 +68,7 @@ export const BRAND_LOGO_BG: Record<string, string> = {
 export const BRAND_DOMAINS: Record<string, string> = {
   "7-brew": "7brew.com",
   "aldi": "aldi.us",
+  "lidl": "www.lidl.com",
   "andys-frozen-custard": "eatandys.com",
   "applebees": "applebees.com",
   "arbys": "arbys.com",
@@ -87,7 +88,7 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "checkers-rallys": "checkers.com",
   "cheetos": "cheetos.com",
   "cheez-it": "cheezit.com",
-  "chick-fil-a": "chick-fil-a.com",
+  "chick-fil-a": "www.chick-fil-a.com",
   "chilis": "chilis.com",
   "chipotle": "chipotle.com",
   "chips-ahoy": "chipsahoy.com",

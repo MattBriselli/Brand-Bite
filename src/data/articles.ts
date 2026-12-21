@@ -2171,14 +2171,14 @@ export const BRANDS: BrandInfo[] = [
     "accentColor": "#facc15"
   },
   {
-    "name": "Church's Texas Chicken",
-    "slug": "churchs-texas-chicken",
-    "letter": "C",
-    "segment": "Fast Food",
-    "headquarters": "Atlanta, GA",
-    "signatureItem": "Honey-Butter Biscuits, Spicy Fried Chicken & Fried Okra",
-    "description": "Bold Southern fried chicken chain famous for Honey-Butter Biscuits, jalapeño bombers, and value-packed Texas chicken deals.",
-    "accentColor": "#dc2626"
+    "name": "Lidl",
+    "slug": "lidl",
+    "letter": "L",
+    "segment": "Grocery",
+    "headquarters": "Arlington, VA",
+    "signatureItem": "Favorina Holiday Treats, Fresh Bakery Croissants & Weekly Specials",
+    "description": "European-style discount grocer known for fresh in-store bakery items, budget seasonal Favorina holiday treats, and rotating weekly food drops.",
+    "accentColor": "#0050aa"
   },
   {
     "name": "Wetzel's Pretzels",

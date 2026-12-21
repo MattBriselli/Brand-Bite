@@ -473,13 +473,14 @@ export function HomeFeed({
           setFeedMode(savedSurfaceMode);
         }
         if (
+          !initialType &&
           !hasDirectFilterParam &&
           typeof saved.selectedSourceId === "string" &&
           saved.selectedSourceId
         ) {
           setSelectedSourceId(saved.selectedSourceId);
         }
-        if (!hasDirectFilterParam && typeof saved.searchQuery === "string") {
+        if (!initialType && !hasDirectFilterParam && typeof saved.searchQuery === "string") {
           setSearchQuery(saved.searchQuery);
         }
         if (
@@ -491,13 +492,14 @@ export function HomeFeed({
         ) {
           setSelectedType(saved.selectedType);
         }
-        if (!hasDirectFilterParam && typeof saved.onlyFollowing === "boolean") {
+        if (!initialType && !hasDirectFilterParam && typeof saved.onlyFollowing === "boolean") {
           setOnlyFollowing(saved.onlyFollowing);
         }
-        if (!hasDirectFilterParam && typeof saved.onlyCrossovers === "boolean") {
+        if (!initialType && !hasDirectFilterParam && typeof saved.onlyCrossovers === "boolean") {
           setOnlyCrossovers(saved.onlyCrossovers);
         }
         if (
+          !initialType &&
           !hasDirectFilterParam &&
           (saved.timeRange === "all" ||
             saved.timeRange === "week" ||
@@ -506,6 +508,7 @@ export function HomeFeed({
           setTimeRange(saved.timeRange);
         }
         if (
+          !initialType &&
           !hasDirectFilterParam &&
           typeof saved.selectedCategory === "string" &&
           (saved.selectedCategory === "All Categories" ||
@@ -589,13 +592,17 @@ export function HomeFeed({
         ...prev,
         [modeKey]: feedMode,
         [densityKey]: viewDensity,
-        selectedSourceId,
-        searchQuery,
-        ...(initialType ? {} : { selectedType }),
-        onlyFollowing,
-        onlyCrossovers,
-        timeRange,
-        selectedCategory,
+        ...(initialType
+          ? {}
+          : {
+              selectedSourceId,
+              searchQuery,
+              selectedType,
+              onlyFollowing,
+              onlyCrossovers,
+              timeRange,
+              selectedCategory,
+            }),
         selectedLetter,
       };
       delete nextPayload.feedMode;
@@ -2943,7 +2950,7 @@ export function HomeFeed({
                     setSelectedBrandSlug(val);
                     trackBrandFilter(val);
                   }}
-                  className="theme-input w-full lg:w-44 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                  className="theme-input appearance-none w-full lg:w-44 rounded-xl border px-3 py-2 text-xs font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="all">All Brands</option>
                   {followedSet.size > 0 &&
@@ -2993,7 +3000,7 @@ export function HomeFeed({
                     setSelectedType(val);
                     trackFeedFilterSelect({ filterKind: "type", filterValue: val });
                   }}
-                  className="theme-input w-full lg:w-auto lg:min-w-[11rem] rounded-xl border pl-3 pr-8 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                  className="theme-input appearance-none w-full lg:w-auto lg:min-w-[11rem] rounded-xl border pl-3 pr-8 py-2 text-xs font-bold focus:outline-none cursor-pointer"
                 >
                   {ARTICLE_TYPES.map((type) => {
                     const count =
@@ -3031,7 +3038,7 @@ export function HomeFeed({
                       filterValue: val,
                     });
                   }}
-                  className="theme-input w-full lg:w-auto lg:min-w-[10.5rem] rounded-xl border pl-3 pr-8 py-2 text-xs font-bold focus:outline-none cursor-pointer"
+                  className="theme-input appearance-none w-full lg:w-auto lg:min-w-[10.5rem] rounded-xl border pl-3 pr-8 py-2 text-xs font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="all">All Time ({timeRangeCounts.all})</option>
                   <option value="week">Last 7 Days ({timeRangeCounts.week})</option>

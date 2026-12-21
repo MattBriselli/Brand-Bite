@@ -185,7 +185,7 @@ function renderRichParagraph(
           key={`bold-${keyIdx++}`}
           className="font-extrabold text-[var(--text-primary)]"
         >
-          {match[4]}
+          {renderRichParagraph(match[4], copiedCode, onCopy)}
         </strong>
       );
     }
@@ -1075,12 +1075,11 @@ export function ReviewArticleView({
                         {quickFacts.endDate && !quickFacts.launchDate ? "Ends" : "Dates"}
                       </dt>
                       <dd className="font-bold text-[var(--text-primary)] mt-0.5">
-                        {[
-                          quickFacts.launchDate ? `Starts ${quickFacts.launchDate}` : null,
-                          quickFacts.endDate ? `Ends ${quickFacts.endDate}` : null,
-                        ]
-                          .filter(Boolean)
-                          .join(" • ")}
+                        {quickFacts.launchDate && quickFacts.endDate
+                          ? `Starts ${quickFacts.launchDate} • Ends ${quickFacts.endDate.replace(/^Ends\s+/i, "")}`
+                          : quickFacts.launchDate
+                          ? `Starts ${quickFacts.launchDate}`
+                          : quickFacts.endDate?.replace(/^Ends\s+/i, "")}
                       </dd>
                     </div>
                   </div>
