@@ -59,6 +59,18 @@ export function isOwnerAnalyticsSession(): boolean {
   }
 }
 
+const PROD_TELEMETRY_HOSTS = new Set(["eatbrandbite.com", "www.eatbrandbite.com"]);
+
+/**
+ * Returns true on localhost, LAN IPs, Firebase staging (`*.web.app` / `*.firebaseapp.com`),
+ * or any non-production hostname so local dev and bug bashes never pollute production analytics.
+ */
+export function isNonProductionHost(): boolean {
+  if (typeof window === "undefined") return true;
+  const host = (window.location?.hostname || "").toLowerCase();
+  return !PROD_TELEMETRY_HOSTS.has(host);
+}
+
 /**
  * Returns true in SSR or automated WebDriver browsers (Playwright, Puppeteer, Selenium, etc.)
  * so telemetry beacons are never sent from synthetic runs.
@@ -76,7 +88,7 @@ export function sendTelemetryBeacon(
   payload: Record<string, unknown>,
   options?: { preferSendBeacon?: boolean }
 ): void {
-  if (isAutomatedBrowser() || isOwnerAnalyticsSession()) return;
+  if (isNonProductionHost() || isAutomatedBrowser() || isOwnerAnalyticsSession()) return;
 
   const url = `${API_BASE}${endpointPath.startsWith("/") ? endpointPath : `/${endpointPath}`}`;
   const body = JSON.stringify(payload);

@@ -1,7 +1,11 @@
 "use client";
 
 import { readGoogleSession } from "@/lib/google-auth";
-import { isAutomatedBrowser, isOwnerAnalyticsSession } from "@/lib/telemetry";
+import {
+  isAutomatedBrowser,
+  isNonProductionHost,
+  isOwnerAnalyticsSession,
+} from "@/lib/telemetry";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_SIGHTINGS_API_URL || "https://api.eatbrandbite.com/sightings"
@@ -48,7 +52,7 @@ export function recordCardView(params: {
   cardType?: string;
   idToken?: string | null;
 }): void {
-  if (isAutomatedBrowser() || !params.itemId) return;
+  if (isNonProductionHost() || isAutomatedBrowser() || !params.itemId) return;
   const itemId = params.itemId.trim().toLowerCase().slice(0, 120);
   if (!itemId) return;
 
@@ -105,7 +109,14 @@ function getClientId(): string {
 }
 
 export function recordCardClick(itemId: string, brandSlug: string): void {
-  if (typeof window === "undefined" || !itemId || isAutomatedBrowser() || isOwnerAnalyticsSession()) return;
+  if (
+    typeof window === "undefined" ||
+    !itemId ||
+    isNonProductionHost() ||
+    isAutomatedBrowser() ||
+    isOwnerAnalyticsSession()
+  )
+    return;
   const normalizedId = itemId.toLowerCase();
   if (recordedClicksThisSession.has(normalizedId)) return;
   recordedClicksThisSession.add(normalizedId);

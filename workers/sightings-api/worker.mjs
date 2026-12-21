@@ -17,6 +17,31 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:3000",
 ]);
 
+// Only real production web origins are permitted to record telemetry/click metrics in D1.
+// Local dev (`localhost`), Firebase staging (`*.web.app` / `*.firebaseapp.com`), and preview
+// origins silently no-op (204) so local testing and bug bashes never pollute production analytics.
+const TELEMETRY_PROD_ORIGINS = new Set([
+  "https://eatbrandbite.com",
+  "https://www.eatbrandbite.com",
+]);
+
+function isNonProductionTelemetryRequest(request) {
+  const origin = (request.headers.get("Origin") || "").trim();
+  if (origin && !TELEMETRY_PROD_ORIGINS.has(origin)) {
+    return true;
+  }
+  const referer = (request.headers.get("Referer") || "").trim();
+  if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (!TELEMETRY_PROD_ORIGINS.has(refOrigin)) return true;
+    } catch {
+      // Ignore malformed Referer
+    }
+  }
+  return false;
+}
+
 const ALLOWED_TYPES = new Map([
   ["Limited-Time Offer", "Limited-Time Offer"],
   ["New Menu Drop", "News"],
@@ -3314,6 +3339,9 @@ async function handleClicksRequest(request, env) {
   if (origin && !ALLOWED_ORIGINS.has(origin)) {
     return jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403);
   }
+  if (isNonProductionTelemetryRequest(request) || isBotTelemetryRequest(request)) {
+    return noContentTelemetryResponse(request);
+  }
 
   let rawBody;
   try {
@@ -3936,7 +3964,7 @@ async function parseTelemetryPost(request, maxBytes = 1024) {
   if (origin && !ALLOWED_ORIGINS.has(origin)) {
     return { response: jsonResponse(request, { ok: false, error: "Forbidden origin." }, 403) };
   }
-  if (isBotTelemetryRequest(request)) {
+  if (isNonProductionTelemetryRequest(request) || isBotTelemetryRequest(request)) {
     return { response: noContentTelemetryResponse(request) };
   }
   try {

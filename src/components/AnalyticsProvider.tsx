@@ -7,6 +7,7 @@ import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { AUTH_CHANGED_EVENT, readGoogleSession } from "@/lib/google-auth";
 import {
   isAutomatedBrowser,
+  isNonProductionHost,
   isOwnerAnalyticsSession,
   syncAnalyticsOptOutFromUrl,
 } from "@/lib/telemetry";
@@ -58,7 +59,9 @@ export function AnalyticsProvider() {
     }
 
     const syncExclusion = () => {
-      setExcludeThirdParty(isAutomatedBrowser() || isOwnerAnalyticsSession());
+      setExcludeThirdParty(
+        isNonProductionHost() || isAutomatedBrowser() || isOwnerAnalyticsSession()
+      );
       setAnalyticsReady(true);
     };
     syncExclusion();
@@ -67,7 +70,7 @@ export function AnalyticsProvider() {
   }, []);
 
   useEffect(() => {
-    if (!pathname || isAutomatedBrowser()) return;
+    if (!pathname || isNonProductionHost() || isAutomatedBrowser()) return;
     if (pathname === "/drops-inbox" || pathname.startsWith("/drops-inbox/")) return;
     syncAnalyticsOptOutFromUrl();
     const session = readGoogleSession();

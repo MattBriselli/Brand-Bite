@@ -258,3 +258,40 @@ test("Pageview and card-view telemetry preserve owner authState for isolated own
   assert.equal(cvRes.status, 202);
   assert.equal(dbCv.calls[0].bound[8], "owner");
 });
+
+test("Localhost and staging origins return 204 with zero D1 writes across all telemetry endpoints and /clicks", async () => {
+  const nonProdOrigins = [
+    "http://localhost:3000",
+    "https://brandbite-feed.web.app",
+    "https://brandbite-feed.firebaseapp.com",
+  ];
+  const samples = [
+    ...TELEMETRY_SAMPLES,
+    ["/clicks", { itemId: "item-1", brandSlug: "taco-bell", clientId: "local-dev" }],
+  ];
+
+  for (const origin of nonProdOrigins) {
+    for (const [path, body] of samples) {
+      const db = createMockDb();
+      const res = await worker.fetch(makeReq(path, body, { origin }), { DB: db });
+      assert.equal(res.status, 204, `Expected 204 for ${path} from ${origin}`);
+      assert.equal(db.calls.length, 0, `Expected 0 D1 calls for ${path} from ${origin}`);
+    }
+  }
+
+  // Also block when Origin is omitted (e.g. same-site/scripted) but Referer is localhost
+  const dbRef = createMockDb();
+  const reqWithLocalReferer = new Request("https://api.eatbrandbite.com/telemetry/pageview", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "CF-Connecting-IP": "203.0.113.10",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/131.0.0.0 Safari/537.36",
+      Referer: "http://localhost:3000/deals",
+    },
+    body: JSON.stringify({ path: "/deals", authState: "logged_out", sessionId: "dev" }),
+  });
+  const refRes = await worker.fetch(reqWithLocalReferer, { DB: dbRef });
+  assert.equal(refRes.status, 204);
+  assert.equal(dbRef.calls.length, 0);
+});
