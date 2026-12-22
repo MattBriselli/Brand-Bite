@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-22",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "label": "Burgers & Sandwiches Blitz (3 brands)",
+      "firedAt": "2026-12-22T15:17:20.486Z"
+    },
+    {
       "date": "2026-12-18",
       "trendKey": "category-blitz-frozen-grocery",
       "label": "Frozen & Grocery Blitz (4 brands)",
@@ -122,6 +128,29 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-22",
+      "slot": "morning",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "hersheys",
+        "jimmy-johns",
+        "wienerschnitzel"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "Trend",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "originalSlug": "category-blitz-burgers-sandwiches-2026-12-22",
+      "imageUrl": "https://l.hersheys.com/custloads/1095463636/Hershey_December_2_2026/img_13_mob.png",
+      "label": "Special Day / Trend — Burgers & Sandwiches Blitz (3 brands)",
+      "publishedIds": {
+        "threads": "18151657090577584",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5bdx75ray2r"
+      },
+      "postedAt": "2026-12-22T15:17:20.486Z"
+    },
     {
       "date": "2026-12-21",
       "slot": "evening",
@@ -1590,6 +1619,11 @@
       "threads": "17962920168336902",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n57oe3ejvm2a",
       "postedAt": "2026-12-21T23:18:15.710Z"
+    },
+    "category-blitz-burgers-sandwiches-2026-12-22": {
+      "threads": "18151657090577584",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5bdx75ray2r",
+      "postedAt": "2026-12-22T15:17:20.486Z"
     }
   }
 }
