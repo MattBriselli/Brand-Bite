@@ -130,6 +130,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-22",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "tastingtable-65f186061744",
+      "brandSlug": "burger-king",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "burger-king-cheesy-tots-more-best-ltos-ever-2026-2026-12-22",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/9-best-limited-time-burger-king-menu-items-ever/l-intro-1796945036.jpg",
+      "label": "Burger King — 9 Best Limited-Time Burger King Menu Items Ever",
+      "publishedIds": {
+        "threads": "18042689945903269",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5c6rp2cf32c"
+      },
+      "postedAt": "2026-12-22T23:17:34.773Z"
+    },
+    {
+      "date": "2026-12-22",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "sporked-2c59a85fb22c",
@@ -1650,6 +1669,11 @@
       "threads": "18112796687252929",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5bre3zud623",
       "postedAt": "2026-12-22T19:17:20.594Z"
+    },
+    "burger-king-cheesy-tots-more-best-ltos-ever-2026-2026-12-22": {
+      "threads": "18042689945903269",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5c6rp2cf32c",
+      "postedAt": "2026-12-22T23:17:34.773Z"
     }
   }
 }
