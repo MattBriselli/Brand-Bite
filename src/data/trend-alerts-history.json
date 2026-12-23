@@ -130,6 +130,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-23",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "tastingtable-469edec75bd5",
+      "brandSlug": "cracker-barrel",
+      "crossoverBrandSlugs": [],
+      "category": "Chips & Crisps",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "cracker-barrel-free-biscuits-to-go-2026-score-extra-buttermilk-b-2026-12-23",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/dont-leave-cracker-barrel-without-asking-your-server-for-this-one-free-perk/l-intro-1796767033.jpg",
+      "label": "Cracker Barrel — Don't Leave Cracker Barrel Without Asking Your Server For This One Free Perk",
+      "publishedIds": {
+        "threads": "18122755295008606",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5ebta4wup26"
+      },
+      "postedAt": "2026-12-23T19:17:17.155Z"
+    },
+    {
+      "date": "2026-12-23",
       "slot": "morning",
       "kind": "item",
       "itemId": "tastingtable-1a567123ff66",
@@ -1701,6 +1720,11 @@
       "threads": "17918153811588980",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5dugp6kxu23",
       "postedAt": "2026-12-23T15:17:46.184Z"
+    },
+    "cracker-barrel-free-biscuits-to-go-2026-score-extra-buttermilk-b-2026-12-23": {
+      "threads": "18122755295008606",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5ebta4wup26",
+      "postedAt": "2026-12-23T19:17:17.155Z"
     }
   }
 }
