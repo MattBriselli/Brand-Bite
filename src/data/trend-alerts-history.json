@@ -130,6 +130,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-23",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "tastingtable-85c77d217173",
+      "brandSlug": "mcdonalds",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "mcdonalds-swiss-king-burger-2026-cheese-season-details-menu-2026-12-23",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/the-seasonal-european-mcdonalds-burger-we-wish-was-on-us-menus/l-intro-1797501393.jpg",
+      "label": "McDonald's — The Seasonal European McDonald's Burger We Wish Was On US Menus",
+      "publishedIds": {
+        "threads": "18131889685882486",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5epa4uqwg2t"
+      },
+      "postedAt": "2026-12-23T23:17:09.721Z"
+    },
+    {
+      "date": "2026-12-23",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "tastingtable-469edec75bd5",
@@ -1725,6 +1744,11 @@
       "threads": "18122755295008606",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5ebta4wup26",
       "postedAt": "2026-12-23T19:17:17.155Z"
+    },
+    "mcdonalds-swiss-king-burger-2026-cheese-season-details-menu-2026-12-23": {
+      "threads": "18131889685882486",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5epa4uqwg2t",
+      "postedAt": "2026-12-23T23:17:09.721Z"
     }
   }
 }
