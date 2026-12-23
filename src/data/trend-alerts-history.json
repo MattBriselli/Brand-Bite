@@ -129,6 +129,28 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-23",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "tastingtable-1a567123ff66",
+      "brandSlug": "costco",
+      "crossoverBrandSlugs": [
+        "costco",
+        "sams-club"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "costco-holiday-ham-2026-prices-sizes-deals-vs-sams-club-2026-12-23",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/which-store-offers-the-best-2026-holiday-ham-for-your-buck-costco-or-sams-club/l-intro-1796763468.jpg",
+      "label": "Costco — Which Store Offers The Best 2026 Holiday Ham For Your Buck, Costco Or Sam's Club?",
+      "publishedIds": {
+        "threads": "17918153811588980",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5dugp6kxu23"
+      },
+      "postedAt": "2026-12-23T15:17:46.184Z"
+    },
+    {
       "date": "2026-12-22",
       "slot": "evening",
       "kind": "item",
@@ -1674,6 +1696,11 @@
       "threads": "18042689945903269",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5c6rp2cf32c",
       "postedAt": "2026-12-22T23:17:34.773Z"
+    },
+    "costco-holiday-ham-2026-prices-sizes-deals-vs-sams-club-2026-12-23": {
+      "threads": "17918153811588980",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5dugp6kxu23",
+      "postedAt": "2026-12-23T15:17:46.184Z"
     }
   }
 }
