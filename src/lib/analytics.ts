@@ -48,6 +48,7 @@ export function trackOutboundDispatch(params: {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, ""),
     targetUrl: params.url,
+    skipGa4: true,
   });
 }
 

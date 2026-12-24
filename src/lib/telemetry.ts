@@ -114,6 +114,18 @@ export function sendTelemetryBeacon(
   });
 }
 
+function mirrorToGa4(eventName: string, params?: Record<string, string>): void {
+  if (isNonProductionHost() || isAutomatedBrowser() || isOwnerAnalyticsSession()) return;
+  if (typeof window === "undefined") return;
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag !== "function") return;
+  try {
+    gtag("event", eventName, params);
+  } catch {
+    // Ignore analytics runtime errors (e.g., ad blockers)
+  }
+}
+
 export function recordPromoCodeCopy(params: {
   brandSlug?: string;
   promoCode: string;
@@ -122,15 +134,24 @@ export function recordPromoCodeCopy(params: {
   const promoCode = (params.promoCode || "").trim().toUpperCase().slice(0, 40);
   if (promoCode.length < 2) return;
 
+  const brandSlug = (params.brandSlug || "industry-wire").trim().toLowerCase().slice(0, 64);
+  const articleSlug = (params.articleSlug || "").trim().toLowerCase().slice(0, 120);
+
   sendTelemetryBeacon("/telemetry/promo-copy", {
-    brandSlug: (params.brandSlug || "industry-wire").trim().toLowerCase().slice(0, 64),
+    brandSlug,
     promoCode,
-    articleSlug: (params.articleSlug || "").trim().toLowerCase().slice(0, 120),
+    articleSlug,
+  });
+  mirrorToGa4("promo_code_copy", {
+    brand_slug: brandSlug,
+    promo_code: promoCode,
+    ...(articleSlug ? { article_slug: articleSlug } : {}),
   });
 }
 
 export function recordAuthFunnelStep(step: AuthFunnelStep): void {
   sendTelemetryBeacon("/telemetry/auth-funnel", { step });
+  mirrorToGa4("auth_funnel_step", { step });
 }
 
 export function recordSearchQuery(params: {
@@ -167,6 +188,7 @@ export function recordShareClick(params: {
   const channel = (params.channel || "copy_link").trim().toLowerCase().slice(0, 32);
 
   sendTelemetryBeacon("/telemetry/share", { path, channel });
+  mirrorToGa4("share_click", { path: path.slice(0, 100), channel });
 }
 
 export type OutboundSurface =
@@ -183,6 +205,7 @@ export function recordOutboundClick(params: {
   brandSlug?: string;
   itemSlug?: string;
   targetUrl: string;
+  skipGa4?: boolean;
 }): void {
   if (!params.targetUrl) return;
   const brandSlug = (params.brandSlug || "unknown")
@@ -206,4 +229,12 @@ export function recordOutboundClick(params: {
     },
     { preferSendBeacon: true }
   );
+  if (!params.skipGa4) {
+    mirrorToGa4("outbound_click", {
+      surface: params.surface,
+      brand_slug: brandSlug || "unknown",
+      ...(itemSlug ? { item_slug: itemSlug } : {}),
+      destination_url: params.targetUrl.slice(0, 100),
+    });
+  }
 }
