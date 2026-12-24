@@ -130,6 +130,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-24",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "impulsivebuy-fbd0c486b768",
+      "brandSlug": "7-eleven",
+      "crossoverBrandSlugs": [
+        "7-eleven",
+        "trolli"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Review",
+      "trendKey": null,
+      "originalSlug": "7-eleven-trolli-spicy-mango-slurpee-2026-spotted-in-store-2026-12-24",
+      "imageUrl": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/12/trospimansp.jpeg?resize=600%2C750&ssl=1",
+      "label": "7-Eleven — SPOTTED: Trolli Spicy Mango Slurpee",
+      "publishedIds": {
+        "threads": "17915979066569190",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5h7okcjug26"
+      },
+      "postedAt": "2026-12-24T23:17:00.315Z"
+    },
+    {
+      "date": "2026-12-24",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "impulsivebuy-f198d6385b9c",
@@ -1800,6 +1822,11 @@
       "threads": "18125539565062046",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5gsbf25sp2t",
       "postedAt": "2026-12-24T19:16:56.410Z"
+    },
+    "7-eleven-trolli-spicy-mango-slurpee-2026-spotted-in-store-2026-12-24": {
+      "threads": "17915979066569190",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5h7okcjug26",
+      "postedAt": "2026-12-24T23:17:00.315Z"
     }
   }
 }
