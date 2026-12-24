@@ -373,5 +373,15 @@ CREATE TABLE IF NOT EXISTS brand_drop_emails (
 CREATE INDEX IF NOT EXISTS idx_brand_drop_emails_received
   ON brand_drop_emails (received_at DESC);
 
+-- Rolling 48h salted hashes of owner IPs (shared with God Mode) so logged-out / incognito
+-- owner & QA sessions on the owner's network never pollute public analytics.
+CREATE TABLE IF NOT EXISTS owner_ip_hashes (
+  ip_hash TEXT PRIMARY KEY,
+  source TEXT NOT NULL DEFAULT 'god_mode',
+  updated_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+
+
 
 

@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "./worker.mjs";
 
-function createMockDb() {
+function createMockDb({ ownerIpMatch = false } = {}) {
   const calls = [];
+  const ownerIpCalls = [];
+  const isOwnerIpSql = (sql) => /owner_ip_hashes/i.test(sql);
   const makeStmt = (sql, bound = []) => ({
     sql,
     bound,
@@ -11,40 +13,45 @@ function createMockDb() {
       return makeStmt(sql, args);
     },
     async run() {
-      calls.push({ kind: "run", sql, bound });
+      (isOwnerIpSql(sql) ? ownerIpCalls : calls).push({ kind: "run", sql, bound });
       return { success: true, meta: { changes: 1 } };
     },
     async all() {
-      calls.push({ kind: "all", sql, bound });
+      (isOwnerIpSql(sql) ? ownerIpCalls : calls).push({ kind: "all", sql, bound });
       return { results: [] };
     },
     async first() {
-      calls.push({ kind: "first", sql, bound });
+      (isOwnerIpSql(sql) ? ownerIpCalls : calls).push({ kind: "first", sql, bound });
+      if (isOwnerIpSql(sql)) {
+        return ownerIpMatch ? { hit: 1 } : null;
+      }
       return null;
     },
   });
 
   return {
     calls,
+    ownerIpCalls,
     prepare(sql) {
       return makeStmt(sql);
     },
     async batch(stmts) {
       for (const s of stmts) {
-        calls.push({ kind: "batch", sql: s.sql, bound: s.bound });
+        (isOwnerIpSql(s.sql) ? ownerIpCalls : calls).push({ kind: "batch", sql: s.sql, bound: s.bound });
       }
       return stmts.map(() => ({ success: true, meta: { changes: 1 } }));
     },
   };
 }
 
-function makeReq(path, body, { ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", origin = "https://eatbrandbite.com" } = {}) {
+function makeReq(path, body, { ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", origin = "https://eatbrandbite.com", cookie = "" } = {}) {
   const headers = new Headers({
     "Content-Type": "application/json",
     "CF-Connecting-IP": "203.0.113.10",
   });
   if (ua !== null) headers.set("User-Agent", ua);
   if (origin) headers.set("Origin", origin);
+  if (cookie) headers.set("Cookie", cookie);
   return new Request(`https://api.eatbrandbite.com${path}`, {
     method: "POST",
     headers,
@@ -294,4 +301,54 @@ test("Localhost and staging origins return 204 with zero D1 writes across all te
   const refRes = await worker.fetch(reqWithLocalReferer, { DB: dbRef });
   assert.equal(refRes.status, 204);
   assert.equal(dbRef.calls.length, 0);
+});
+
+test("Known owner IP auto-classifies logged_out pageviews as owner and drops event telemetry", async () => {
+  const dbPv = createMockDb({ ownerIpMatch: true });
+  const pvRes = await worker.fetch(
+    makeReq("/telemetry/pageview", { path: "/deals", authState: "logged_out", sessionId: "fresh-incognito" }),
+    { DB: dbPv }
+  );
+  assert.equal(pvRes.status, 202);
+  assert.equal(dbPv.calls[0].bound[1], "owner");
+  assert.equal(dbPv.calls[1].bound[1], "owner");
+
+  const dbSearch = createMockDb({ ownerIpMatch: true });
+  const searchRes = await worker.fetch(
+    makeReq("/telemetry/search", { query: "mcdonalds", resultsCount: 5 }),
+    { DB: dbSearch }
+  );
+  assert.equal(searchRes.status, 204);
+  assert.equal(dbSearch.calls.length, 0);
+});
+
+test("Pageview telemetry drops Next.js and static asset paths with 204", async () => {
+  const db = createMockDb();
+  for (const assetPath of ["/_next/static/chunks/app/layout-9270235fed68ddf3.js", "/favicon.ico", "/robots.txt"]) {
+    const res = await worker.fetch(
+      makeReq("/telemetry/pageview", { path: assetPath, authState: "logged_out", sessionId: "test" }),
+      { DB: db }
+    );
+    assert.equal(res.status, 204, `Expected 204 for ${assetPath}`);
+  }
+  assert.equal(db.calls.length, 0);
+});
+
+test("bb_owner=1 cookie classifies logged_out pageviews as owner and drops event telemetry", async () => {
+  const dbPv = createMockDb();
+  const pvRes = await worker.fetch(
+    makeReq("/telemetry/pageview", { path: "/polls", authState: "logged_out", sessionId: "fresh" }, { cookie: "bb_owner=1" }),
+    { DB: dbPv }
+  );
+  assert.equal(pvRes.status, 202);
+  assert.equal(dbPv.calls[0].bound[1], "owner");
+  assert.equal(dbPv.ownerIpCalls.length, 1);
+
+  const dbOutbound = createMockDb();
+  const outRes = await worker.fetch(
+    makeReq("/telemetry/outbound-click", { surface: "deals", brandSlug: "wendys", targetUrl: "https://wendys.com" }, { cookie: "bb_owner=1" }),
+    { DB: dbOutbound }
+  );
+  assert.equal(outRes.status, 204);
+  assert.equal(dbOutbound.calls.length, 0);
 });

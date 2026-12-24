@@ -7,6 +7,31 @@ const API_BASE = (
 ).replace(/\/sightings\/?$/, "");
 
 export const ANALYTICS_OPT_OUT_KEY = "ignore_analytics";
+const OWNER_COOKIE_NAME = "bb_owner";
+
+function setOwnerCookie(enabled: boolean): void {
+  if (typeof document === "undefined") return;
+  try {
+    const host = (window.location?.hostname || "").toLowerCase();
+    const isProdDomain = host === "eatbrandbite.com" || host.endsWith(".eatbrandbite.com");
+    const domainPart = isProdDomain ? "; Domain=.eatbrandbite.com" : "";
+    const securePart = window.location?.protocol === "https:" ? "; Secure" : "";
+    const maxAge = enabled ? 31536000 : 0;
+    const value = enabled ? "1" : "";
+    document.cookie = `${OWNER_COOKIE_NAME}=${value}; Path=/${domainPart}; Max-Age=${maxAge}; SameSite=Lax${securePart}`;
+  } catch {
+    // Ignore cookie errors in restricted contexts
+  }
+}
+
+function hasOwnerCookie(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    return /(?:^|;\s*)bb_owner=1(?:;|$)/.test(document.cookie || "");
+  } catch {
+    return false;
+  }
+}
 
 export type AuthFunnelStep =
   | "interstitial_shown"
@@ -26,8 +51,10 @@ export function syncAnalyticsOptOutFromUrl(): "muted" | "enabled" | null {
     if (param !== "1" && param !== "0") return null;
     if (param === "1") {
       localStorage.setItem(ANALYTICS_OPT_OUT_KEY, "1");
+      setOwnerCookie(true);
     } else {
       localStorage.removeItem(ANALYTICS_OPT_OUT_KEY);
+      setOwnerCookie(false);
     }
     url.searchParams.delete(ANALYTICS_OPT_OUT_KEY);
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
@@ -40,10 +67,11 @@ export function syncAnalyticsOptOutFromUrl(): "muted" | "enabled" | null {
 export function isAnalyticsIgnored(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return localStorage.getItem(ANALYTICS_OPT_OUT_KEY) === "1";
+    if (localStorage.getItem(ANALYTICS_OPT_OUT_KEY) === "1") return true;
   } catch {
-    return false;
+    // Fall through to cookie check
   }
+  return hasOwnerCookie();
 }
 
 /**
@@ -72,12 +100,26 @@ export function isNonProductionHost(): boolean {
 }
 
 /**
- * Returns true in SSR or automated WebDriver browsers (Playwright, Puppeteer, Selenium, etc.)
- * so telemetry beacons are never sent from synthetic runs.
+ * Returns true in SSR or automated/headless browsers (Playwright, Puppeteer, Selenium,
+ * HeadlessChrome, etc.) so telemetry beacons are never sent from synthetic runs.
  */
 export function isAutomatedBrowser(): boolean {
   if (typeof window === "undefined") return true;
-  if (typeof navigator !== "undefined" && navigator.webdriver === true) {
+  if (typeof navigator !== "undefined") {
+    if (navigator.webdriver === true) return true;
+    const ua = navigator.userAgent || "";
+    if (/HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS/i.test(ua)) {
+      return true;
+    }
+  }
+  const w = window as unknown as Record<string, unknown>;
+  if (
+    "__playwright__binding__" in w ||
+    "__pwInitScripts" in w ||
+    "__puppeteer_evaluation_script__" in w ||
+    "callPhantom" in w ||
+    "_phantom" in w
+  ) {
     return true;
   }
   return false;

@@ -3932,6 +3932,61 @@ async function handleArticlePreviewRequest(request, url) {
 const TELEMETRY_BOT_UA_REGEX =
   /bot|crawl|spider|slurp|mediapartners-google|adsbot-google|apis-google|google-read-aloud|google-inspectiontool|google-extended|chatgpt-user|perplexity-user|claude-user|meta-externalagent|anthropic-ai|headlesschrome|playwright|puppeteer|lighthouse|gtmetrix|pingdom|uptimerobot/i;
 
+const STATIC_TELEMETRY_PATH_REGEX =
+  /^\/(?:_next|api|cdn-cgi)(?:\/|$)|^\/(?:favicon\.ico|robots\.txt|sitemap[^/]*\.xml|manifest\.webmanifest|sw\.js)$|\.(?:js|mjs|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|txt|xml)$/i;
+
+const OWNER_IP_TTL_MS = 48 * 60 * 60 * 1000;
+
+async function computeOwnerIpHash(ip) {
+  const clean = String(ip || "").trim().toLowerCase();
+  if (!clean || clean === "0.0.0.0") return "";
+  const bytes = new TextEncoder().encode(`owner-ip-v1:${clean}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function hasOwnerCookie(request) {
+  const cookie = request.headers.get("Cookie") || "";
+  return /(?:^|;\s*)bb_owner=1(?:;|$)/.test(cookie);
+}
+
+async function recordOwnerIpHash(env, ip, source = "brandbite") {
+  if (!env?.DB) return;
+  try {
+    const ipHash = await computeOwnerIpHash(ip);
+    if (!ipHash) return;
+    const now = Date.now();
+    await env.DB.prepare(
+      `INSERT INTO owner_ip_hashes (ip_hash, source, updated_at, expires_at)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(ip_hash) DO UPDATE SET
+         source = excluded.source,
+         updated_at = excluded.updated_at,
+         expires_at = excluded.expires_at`
+    )
+      .bind(ipHash, source, now, now + OWNER_IP_TTL_MS)
+      .run();
+  } catch {
+    // Non-blocking owner IP recording
+  }
+}
+
+async function isKnownOwnerIp(env, ip) {
+  if (!env?.DB) return false;
+  try {
+    const ipHash = await computeOwnerIpHash(ip);
+    if (!ipHash) return false;
+    const row = await env.DB.prepare(
+      `SELECT 1 AS hit FROM owner_ip_hashes WHERE ip_hash = ? AND expires_at > ? LIMIT 1`
+    )
+      .bind(ipHash, Date.now())
+      .first();
+    return Boolean(row?.hit);
+  } catch {
+    return false;
+  }
+}
+
 const AUTH_FUNNEL_STEPS = new Set([
   "interstitial_shown",
   "auth_started",
@@ -3956,7 +4011,7 @@ function noContentTelemetryResponse(request) {
   });
 }
 
-async function parseTelemetryPost(request, maxBytes = 1024) {
+async function parseTelemetryPost(request, maxBytes = 1024, env = null, options = null) {
   if (request.method !== "POST") {
     return { response: jsonResponse(request, { ok: false, error: "Method not allowed" }, 405) };
   }
@@ -3966,6 +4021,12 @@ async function parseTelemetryPost(request, maxBytes = 1024) {
   }
   if (isNonProductionTelemetryRequest(request) || isBotTelemetryRequest(request)) {
     return { response: noContentTelemetryResponse(request) };
+  }
+  if (options?.dropOwner) {
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    if (hasOwnerCookie(request) || (env && (await isKnownOwnerIp(env, ip)))) {
+      return { response: noContentTelemetryResponse(request) };
+    }
   }
   try {
     const text = await request.text();
@@ -3983,19 +4044,30 @@ async function handlePageviewTelemetryRequest(request, env) {
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
-  const authState =
-    raw?.authState === "owner"
-      ? "owner"
-      : raw?.authState === "logged_in"
-        ? "logged_in"
-        : "logged_out";
   const rawPath = typeof raw?.path === "string" ? raw.path.split("?")[0].split("#")[0].trim() : "/";
   const path = (rawPath.startsWith("/") ? rawPath : `/${rawPath}`).slice(0, 120) || "/";
-  if (path === "/drops-inbox" || path.startsWith("/drops-inbox/")) {
+  if (
+    path === "/drops-inbox" ||
+    path.startsWith("/drops-inbox/") ||
+    STATIC_TELEMETRY_PATH_REGEX.test(path)
+  ) {
     return noContentTelemetryResponse(request);
   }
   const sessionId = cleanText(raw?.sessionId || "", 64);
   const country = String(request.cf?.country || "XX").toUpperCase().slice(0, 2);
+  const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+
+  let authState =
+    raw?.authState === "owner" || hasOwnerCookie(request)
+      ? "owner"
+      : raw?.authState === "logged_in"
+        ? "logged_in"
+        : "logged_out";
+  if (authState === "owner") {
+    await recordOwnerIpHash(env, ip, "brandbite");
+  } else if (await isKnownOwnerIp(env, ip)) {
+    authState = "owner";
+  }
 
   try {
     const now = new Date();
@@ -4003,7 +4075,6 @@ async function handlePageviewTelemetryRequest(request, env) {
     hourDate.setUTCMinutes(0, 0, 0);
     const hourBucket = hourDate.toISOString().replace(".000Z", "Z");
     const dayBucket = hourBucket.slice(0, 10);
-    const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
     const visitorHash = await hashIp(`${ip}:${sessionId || "anon"}`, `${env.IP_HASH_SALT || "brandbite"}:pv:${dayBucket}`);
 
     const visRes = await env.DB.prepare(
@@ -4071,19 +4142,24 @@ async function handleCardViewTelemetryRequest(request, env) {
     }
   }
 
-  const isOwner = raw?.authState === "owner" || verifiedIsAuthor;
-  const authState = isOwner
+  const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
+  const isOwner = raw?.authState === "owner" || verifiedIsAuthor || hasOwnerCookie(request);
+  let authState = isOwner
     ? "owner"
     : pseudoId
       ? "logged_in"
       : raw?.authState === "logged_in"
         ? "logged_in"
         : "logged_out";
+  if (authState === "owner") {
+    await recordOwnerIpHash(env, ip, "brandbite");
+  } else if (await isKnownOwnerIp(env, ip)) {
+    authState = "owner";
+  }
 
   try {
     const nowIso = new Date().toISOString();
     const dayBucket = nowIso.slice(0, 10);
-    const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
     const viewerKey = pseudoId
       ? `u:${pseudoId}`
       : `a:${await hashIp(`${ip}:${sessionId || "anon"}`, `${env.IP_HASH_SALT || "brandbite"}:cv:${dayBucket}`)}`;
@@ -4126,7 +4202,7 @@ async function handleCardViewTelemetryRequest(request, env) {
 }
 
 async function handlePromoCopyTelemetryRequest(request, env) {
-  const parsed = await parseTelemetryPost(request, 512);
+  const parsed = await parseTelemetryPost(request, 512, env, { dropOwner: true });
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
@@ -4161,7 +4237,7 @@ async function handlePromoCopyTelemetryRequest(request, env) {
 }
 
 async function handleAuthFunnelTelemetryRequest(request, env) {
-  const parsed = await parseTelemetryPost(request, 256);
+  const parsed = await parseTelemetryPost(request, 256, env, { dropOwner: true });
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
@@ -4189,7 +4265,7 @@ async function handleAuthFunnelTelemetryRequest(request, env) {
 }
 
 async function handleSearchTelemetryRequest(request, env) {
-  const parsed = await parseTelemetryPost(request, 512);
+  const parsed = await parseTelemetryPost(request, 512, env, { dropOwner: true });
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
@@ -4227,7 +4303,7 @@ async function handleSearchTelemetryRequest(request, env) {
 }
 
 async function handleNewsletterSignupTelemetryRequest(request, env) {
-  const parsed = await parseTelemetryPost(request, 256);
+  const parsed = await parseTelemetryPost(request, 256, env, { dropOwner: true });
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
@@ -4259,7 +4335,7 @@ async function handleNewsletterSignupTelemetryRequest(request, env) {
 }
 
 async function handleShareTelemetryRequest(request, env) {
-  const parsed = await parseTelemetryPost(request, 512);
+  const parsed = await parseTelemetryPost(request, 512, env, { dropOwner: true });
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
@@ -4312,7 +4388,7 @@ const VALID_OUTBOUND_SURFACES = new Set([
 ]);
 
 async function handleOutboundClickTelemetryRequest(request, env) {
-  const parsed = await parseTelemetryPost(request, 512);
+  const parsed = await parseTelemetryPost(request, 512, env, { dropOwner: true });
   if (parsed.response) return parsed.response;
   const raw = parsed.raw;
 
