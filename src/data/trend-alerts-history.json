@@ -130,6 +130,28 @@
   "dailyPosts": [
     {
       "date": "2026-12-24",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "impulsivebuy-f198d6385b9c",
+      "brandSlug": "dunkin",
+      "crossoverBrandSlugs": [
+        "dunkin",
+        "reeses"
+      ],
+      "category": "Coffee & Drinks",
+      "type": "Review",
+      "trendKey": null,
+      "originalSlug": "dunkin-reeses-puffs-peanut-butter-mocha-cereal-2026-review-price-2026-12-24",
+      "imageUrl": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/12/rpdunkpbmoccer1.jpeg?resize=600%2C600&ssl=1",
+      "label": "Dunkin' — REVIEW: Reese’s Puffs Dunkin’ Peanut Butter Mocha Cereal",
+      "publishedIds": {
+        "threads": "18125539565062046",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5gsbf25sp2t"
+      },
+      "postedAt": "2026-12-24T19:16:56.410Z"
+    },
+    {
+      "date": "2026-12-24",
       "slot": "morning",
       "kind": "item",
       "itemId": "foodrepublic-3c93c9feeaa1",
@@ -1773,6 +1795,11 @@
       "threads": "17943396261406871",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5gevcy5lb2y",
       "postedAt": "2026-12-24T15:17:44.007Z"
+    },
+    "dunkin-reeses-puffs-peanut-butter-mocha-cereal-2026-review-price-2026-12-24": {
+      "threads": "18125539565062046",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5gsbf25sp2t",
+      "postedAt": "2026-12-24T19:16:56.410Z"
     }
   }
 }
