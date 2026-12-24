@@ -129,6 +129,25 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-24",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "foodrepublic-3c93c9feeaa1",
+      "brandSlug": "culvers",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "culvers-new-menu-items-2026-burgers-custard-more-2026-12-24",
+      "imageUrl": "https://www.foodrepublic.com/img/gallery/every-new-menu-item-culvers-dropped-in-2026/l-intro-1798025315.jpg",
+      "label": "Culver's — Every New Menu Item Culver's Dropped In 2026",
+      "publishedIds": {
+        "threads": "17943396261406871",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5gevcy5lb2y"
+      },
+      "postedAt": "2026-12-24T15:17:44.007Z"
+    },
+    {
       "date": "2026-12-23",
       "slot": "evening",
       "kind": "item",
@@ -1749,6 +1768,11 @@
       "threads": "18131889685882486",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5epa4uqwg2t",
       "postedAt": "2026-12-23T23:17:09.721Z"
+    },
+    "culvers-new-menu-items-2026-burgers-custard-more-2026-12-24": {
+      "threads": "17943396261406871",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5gevcy5lb2y",
+      "postedAt": "2026-12-24T15:17:44.007Z"
     }
   }
 }
