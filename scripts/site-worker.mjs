@@ -24,9 +24,13 @@ export default {
       headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     }
 
-    // Smart edge caching: immutable static chunks vs fresh machine-readable feeds
+    // Smart edge caching: immutable static chunks (200 only!) vs fresh machine-readable feeds
     if (url.pathname.startsWith("/_next/static/")) {
-      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      if (assetResponse.status === 200) {
+        headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      } else {
+        headers.set("Cache-Control", "no-store");
+      }
     } else if (
       url.pathname === "/llms.txt" ||
       url.pathname === "/llms-full.txt" ||
