@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-24T01:30:42.306Z",
-  "totalItems": 3157,
+  "lastSyncedAt": "2026-12-24T03:17:57.256Z",
+  "totalItems": 3160,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 7
+      "count": 8
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 20
+      "count": 19
     },
     {
       "id": "coffee-sweets-wire",
@@ -154,7 +154,7 @@
       "url": "https://news.google.com/rss/search?q=site:prnewswire.com+(%22limited-time%22+OR+%22new+flavor%22+OR+%22launches+new%22)+(burger+OR+cookie+OR+snack+OR+coffee+OR+pizza+OR+taco+OR+donut)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.prnewswire.com",
       "status": "ok",
-      "count": 10
+      "count": 9
     },
     {
       "id": "businesswire-food-drops",
@@ -350,6 +350,71 @@
     }
   ],
   "items": [
+    {
+      "id": "tastingtable-3b739ff41cbb",
+      "title": "Stir In This Trader Joe's Spread For Tuna Salad With Double The Flavor And Creaminess",
+      "url": "https://www.tastingtable.com/2348951/tuna-salad-upgrade-trader-joes-eggplant-spread/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-24T03:00:00.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Tuna and mayo are a classic combo for a reason, but one Trader Joe's ingredient gives you an easy, mayo-free way to make tuna salad extra creamy.",
+      "image": "https://www.tastingtable.com/img/gallery/stir-in-this-trader-joes-spread-for-tuna-salad-with-double-the-flavor-and-creaminess/l-intro-1797448442.jpg",
+      "tags": [
+        "Trader Joe's",
+        "Shopping Tips",
+        "Cooking Tips"
+      ]
+    },
+    {
+      "id": "sporked-0ea97dcdf365",
+      "title": "Alani Nu Tropical Slush Will Say Aloha In 2027",
+      "url": "https://sporked.com/article/alani-nu-tropical-slush-reveal/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-24T02:32:02.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "Alani Nu",
+      "brandSlug": "alani-nu",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "We only talked about 2027’s Alani Nu Peachy Sunrise a few days ago, and we’re already here with a second nu energy drink to talk about! We’ve all got presents to wrap and Chinese food orders to plan, so let’s skip the pretense. What is the new flavor?",
+      "image": "https://sporked.com/wp-content/uploads/2026/12/NEWS-ALANI-NU-TROPICAL-SLUSH-2026_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Beverages",
+        "Grocery",
+        "alani nu"
+      ]
+    },
+    {
+      "id": "sporked-6a569ec81b53",
+      "title": "No One Knows What This Weird McDonald’s Tweet Means (We Have A Guess)",
+      "url": "https://sporked.com/article/no-one-knows-what-this-weird-mcdonalds-tweet-means-we-have-a-guess/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-24T02:20:54.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "When it comes to fast food, I think we can all agree that McDonald’s is the international giant that looms over the entire landscape. And so, with every new launch or even rumor of one, we have our ears peeled and curiosity piqued.",
+      "image": "https://sporked.com/wp-content/uploads/2026/12/NEWS-MCDONALDS-2026_HEADER.jpg",
+      "tags": [
+        "Restaurants",
+        "Fast Food",
+        "Food",
+        "collaboration"
+      ]
+    },
     {
       "id": "tastingtable-f493ab47a736",
       "title": "Hershey's Vs Ghirardelli: Which Milk Chocolate Bar Is Better?",
@@ -32696,23 +32761,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-959db36100ea",
-      "title": "Denny’s Accused of Coordinating Menu Prices With Help of AI Tool - Bloomberg Law News",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT3NsTVNBSW1OQlU4NlBnV2w5YlpSc1hoemdhZlBrYmxwNjFsakV2dzFrQ2h2TVRQaFd3VVdlYkFNVUVGU1dZaGJzUENjc215ZVJfV05BTVNybFYyTjg3OHBNdFJmZEZROHh6WEQzUUVwajJCWmFaaGRQT0hkVjBkMVROa3prWDIyZUM5WEtiRnRJdHRPaUFoT2VIeFpfZENHMkNUNGd3?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "Denny's",
-      "brandSlug": "dennys",
-      "type": "News",
-      "category": "Breakfast & Diners",
-      "excerpt": "Reported by Bloomberg Law News • Filed under Denny's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-sitdown-grocery-press-42d5f64a21df",
       "title": "NEW Red Lobster Feast FOUR Me™ Debuts Nationwide, Serving Up a Complete Feast for Just $12.99 - Red Lobster",
       "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQWTcyMUI3MGU5YjVXeFZNYjlLLTd5SWxHTEc0aDA3VmhmaWl2Qjh5ek1PdWhPdl9WQlJBOEZqY3E2RTdtOExTYUxtdEVHOHpnWERpVFBpb3B3VEpZeFJiQUVLNGtXb0JkZTdlam5SMm5Ca3d6b1dlNDdWWHRwMFd2NmVHdzNDNmV4MkNWR01BSU40anAyLVYyWkZFZnA1Q28tazNfYVNqYXJITXdRM0dBMExSVlZYM3VZaTRDdWp0a185Yk1WcHVjRmRGR2YtQmNRc0NxSGxnLUVVUWpONnc?oc=5",
@@ -32726,6 +32774,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-959db36100ea",
+      "title": "Denny’s Accused of Coordinating Menu Prices With Help of AI Tool - Bloomberg Law News",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT3NsTVNBSW1OQlU4NlBnV2w5YlpSc1hoemdhZlBrYmxwNjFsakV2dzFrQ2h2TVRQaFd3VVdlYkFNVUVGU1dZaGJzUENjc215ZVJfV05BTVNybFYyTjg3OHBNdFJmZEZROHh6WEQzUUVwajJCWmFaaGRQT0hkVjBkMVROa3prWDIyZUM5WEtiRnRJdHRPaUFoT2VIeFpfZENHMkNUNGd3?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Denny's",
+      "brandSlug": "dennys",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Bloomberg Law News • Filed under Denny's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -48141,6 +48206,23 @@
       "tags": []
     },
     {
+      "id": "rotating-bakeries-scoops-wire-f0f41a29b828",
+      "title": "Salt & Straw is dropping 7 new flavors for NYT Cooking's big Cookie Week - OregonLive.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNd3hmLTJCa0tSRVM3N2MyQzhtTngyMUV2OURWTHR5XzNhRU1mdWZBWTdGOTFJc2pqcVVURXZvaWRvd1M1QUlSUl9YMGo0a0xxbWFGV1hUQmRJaVJaWUhnWkZsWjVWLXZlZUpDb3liMHBZeUpFTzRmU29yWVh1dXBCd1kyMjlTMjV0Qi1PRkFyVE5kVnRxQXllSVZqT3hCSWJMNDZFZE1SaF94X21ITXhIdHlhU2dUTGJwZGc?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Salt & Straw",
+      "brandSlug": "salt-and-straw",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by OregonLive.com • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-e2f8cfc71303",
       "title": "KFC is adding a 12th spice to its secret recipe for 'Dune: Part Three': Menu items, collectibles, and more - Mashable",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB6RHY2V2VCNkpUS2RWaEFWbUM0TjVKU3pYTXp3Y3hXd0kxelZIZjV6eE0tUWUxMU4wRFh2T3NJX1Q4Wl9taWFGR09Ra1lzWDhDTTFrd2kxbmFnNnRWRktyeWlfLUQ?oc=5",
@@ -48239,23 +48321,6 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Real Simple • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "rotating-bakeries-scoops-wire-f0f41a29b828",
-      "title": "Salt & Straw is dropping 7 new flavors for NYT Cooking's big Cookie Week - OregonLive.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNd3hmLTJCa0tSRVM3N2MyQzhtTngyMUV2OURWTHR5XzNhRU1mdWZBWTdGOTFJc2pqcVVURXZvaWRvd1M1QUlSUl9YMGo0a0xxbWFGV1hUQmRJaVJaWUhnWkZsWjVWLXZlZUpDb3liMHBZeUpFTzRmU29yWVh1dXBCd1kyMjlTMjV0Qi1PRkFyVE5kVnRxQXllSVZqT3hCSWJMNDZFZE1SaF94X21ITXhIdHlhU2dUTGJwZGc?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "Salt & Straw",
-      "brandSlug": "salt-and-straw",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by OregonLive.com • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -55518,6 +55583,23 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-1cc4d1878f51",
+      "title": "Sam's Club Vs Costco: Whose Bakery Has The Better Cookies? - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPT0JxYVVxWnozMmNhNkVpTDJsc01OWU91UkdVMllpSVFNV0tjaUFqV2lVb3JIdkhkSDBybFJ3eTZZSFNSbWZZSWNBTzJvVnNTR3dyckhHX1BtUlU5NkZSaVFTZ1ZkellRSVkzbUVyaVVyd1dFNnlEa05YQU93b1pmM1dZX0FtR05H?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-10-14T07:00:00.000Z",
+      "publishedFormatted": "Oct 14, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Mashed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-b11ad3dfe80b",
       "title": "National Dessert Day gets a New York twist with a collaboration between Mimi’s and Magnolia Bakery - amNewYork",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNeWI2SmlYcklUc2NlVERBTVBhNTFkcGw4ZFJaMXZFNW54enV2TVV2Y2U0VmZkYU0yaldJajlqY2o1cDY3M0tPOGU4bHRLb2tOU3VJUzlQMjMyRHV5Z2VzUmVobHhnSFJ0Ulh5X3QyMUtqcFVFMUNYUUhWbFBTZkVUdUVDQTJYbzUwQkxYNzFrX2NTZkhwWGRfSDFKaUtwaENUeWxKTg?oc=5",
@@ -55542,23 +55624,6 @@
       "crossoverBrandSlugs": [
         "magnolia-bakery"
       ]
-    },
-    {
-      "id": "candy-chips-grocery-wire-1cc4d1878f51",
-      "title": "Sam's Club Vs Costco: Whose Bakery Has The Better Cookies? - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPT0JxYVVxWnozMmNhNkVpTDJsc01OWU91UkdVMllpSVFNV0tjaUFqV2lVb3JIdkhkSDBybFJ3eTZZSFNSbWZZSWNBTzJvVnNTR3dyckhHX1BtUlU5NkZSaVFTZ1ZkellRSVkzbUVyaVVyd1dFNnlEa05YQU93b1pmM1dZX0FtR05H?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-10-14T07:00:00.000Z",
-      "publishedFormatted": "Oct 14, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Mashed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "diners-casual-wire-f8df2fc9f6d5",
