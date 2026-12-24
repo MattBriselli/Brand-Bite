@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-24T10:29:17.261Z",
-  "totalItems": 3168,
+  "lastSyncedAt": "2026-12-24T12:17:57.588Z",
+  "totalItems": 3171,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 20
+      "count": 19
     },
     {
       "id": "coffee-sweets-wire",
@@ -162,7 +162,7 @@
       "url": "https://news.google.com/rss/search?q=site:businesswire.com+(restaurant+OR+snack+OR+coffee+OR+pizza+OR+ice+cream)+(limited-time+OR+flavor+OR+menu+OR+launches)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.businesswire.com",
       "status": "ok",
-      "count": 6
+      "count": 5
     },
     {
       "id": "cpg-breakfast-snacks-bevs-wire",
@@ -351,6 +351,44 @@
   ],
   "items": [
     {
+      "id": "mashed-b1ceb8482f70",
+      "title": "Pack More Protein Into Your McDonald's Breakfast Sandwich By Requesting These 2 Add-Ons",
+      "url": "https://www.mashed.com/2343214/mcdonalds-breakfast-sandwich-add-on-more-protein/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-24T11:03:00.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "When you want your morning meal to pack in the protein, consider adding a couple of meaty add-ons while ordering your favorite McDonald's breakfast sandwich.",
+      "image": "https://www.mashed.com/img/gallery/pack-more-protein-in-your-mcdonalds-breakfast-sandwich-by-requesting-these-2-add-ons/l-intro-1797619685.jpg",
+      "tags": [
+        "McDonald's"
+      ]
+    },
+    {
+      "id": "tastingtable-f22f4d749580",
+      "title": "3 Ordering Tips To Get The Best Burger King Breakfast Burrito",
+      "url": "https://www.tastingtable.com/2349891/burger-king-breakfast-burrito-ordering-tips/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-24T11:00:00.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Burger King lets you customize your meals in a wide variety of ways, and that applies to its breakfast burritos, too. Try these tips next time you order one.",
+      "image": "https://www.tastingtable.com/img/gallery/3-ordering-tips-to-get-the-best-burger-king-breakfast-burrito/l-intro-1797540393.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
       "id": "diners-casual-wire-8abe318e4c1c",
       "title": "Where can you eat on Christmas Day 2026? Restaurants serving special menu, including IHOP, Denny's and Waf - The Economic Times",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOckdmeHBGUW4yWFptSVo5QkNVRkhrQTY0WXU3eEpqT0JxS3NxbWhqdHpLVVJNWkFIeXZzSEQ5aHExVUc1eGVac0lHRk0zYVlPckxzLVFRNVFLVnpKaHVMQlFVN1RYRlpZU2pCdnYzWEttMWRJaVp2bmotVVBzd1ZLS0dmMk9RY1ExM1BrRWM4ak0yMWlxemJUNThzUG9uU0x4SXg4d1FDVmhQX2p4ZDJBTmxfZFN3Ml9SaWtzTFJUcjNvcndnSGg4bTYwTnlkOGQtLWhaVzRsRjVfSjhDNHZTdDd5ekJGd9IB6wFBVV95cUxOMWNtSVRKZGlmT2NFaU90d2tOSk9LZkJvUzhvRjdtZmhQdnpiVkdONDktNnlnWnNWTTVaVDAxcmE4MmpXdGU0c3Yxc2pPYmZOb2c4Y1hmNXN6U0JQMHRMRng1Xy03TUo2S19FYTlvSlJWRDlJcTI0RmhyNHVUZDYxSnJBN0lJQk9BU2hQQWZZa3F2ZWJUbkh6WlF4bUdYVlJhR2x1ZE5rOWk3VUFCV1BLZUpvVnFYZnRBN1RydEZSb3pMZEhkQ0QzbE9MVDM4M1FBWjNyODJDTGRkS1ZwRmw2MWJJVjlQTG1JZ0p3?oc=5",
@@ -399,6 +437,40 @@
       ]
     },
     {
+      "id": "chicken-wings-wire-41a67c8360af",
+      "title": "Chick-fil-A will do something in 2026 it only does 2 times a year - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTG1vNG94VzRLY2x2MkpPa3p6WFYydk00QnVfZDNBVDZkMmQxcGdLY2tGT1hLMEdUbFVZVkFjbVQ1WVk5ZDc3VVp4eTJjRHB1YS12clIxR3lJd2VEU3FwREROekx0aEV5SzQ3X293UXMwSFQ3bGZ5aXhPR05zSUpFWnlMMHlUUlRtb1BjODRDaE0xOTc5b2tockR3?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-24T08:00:00.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "Chick-fil-A",
+      "brandSlug": "chick-fil-a",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Yahoo Finance • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-b3d8b8ceb7be",
+      "title": "KFC Japan and Final Fantasy announce 40th anniversary exhibition and menu - Lifestyle Asia Hong Kong",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOX2h6d2tkc2FMQ2I4UTNLR3ZDbkY5MFFWYVBodHpOLUREZTVfdDNoeURfZ0RrR2tDZmh4dG1xSWkxRm4xTDVVdEx0OEdCQlp0VEtLQmFIRC1pWEx3alpnVXZINTRYbUdNTklpazJ3eHBySzY4MVllUC1kYXRPWmF0MEFvTXVuQ19fVG5GSFBOUmVfZFE5RldZUVhKMEEteHhxNnE5UXRUeXhGamw5VTA1RGVoME9EXy1BQXgtNWRJY0N1d9IBxwFBVV95cUxNaU5GZHN0bkpBWU5GaEtmVEFjY01ySnFKeXBJRm9PS1VIdmgzUFRnU3VEa2lsa2dEZkNrSENVS05hUnMweV9pRFlXajN3ZFd4N2FkRkY3SXBlN2VvVGx3ZUo1VUFaQWVBQWIzQndfcHZFRmhuUUZIRU1rUzNuYkxDc0RMZXJCQk1ubDJMOU1QMUlfbGVQQkh1ejRDbmdzMzlLMmp3SThDZEp4eEF3Q21LNlRzVXRiQ29YeTBGS2RiQlBBUnB3U3Jr?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-24T06:35:00.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Lifestyle Asia Hong Kong • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "burger-taco-wire-e95af67c73c1",
       "title": "McDonald’s answers major question for Christmas 2026 - TheStreet",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObElFMXNOTEI1OGNjbDktZHE4cGRtdmJqSkdLVDhIb2REaG41cklMd01HN3lJZll4eUZZQ25hMVAxdnd0eU9KY0hnWEtqZWJNUUd2LWhzVEN2OHRDa0lHNE9MYzN1U0I4RThQZEkwTVdSWUQ1SGVJQktaa1N2MGZUVmR6T1lzSThLeDFv?oc=5",
@@ -412,23 +484,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by TheStreet • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "chicken-wings-wire-006feb80a6dd",
-      "title": "Chick-fil-A will do something in 2026 it only does 2 times a year - TheStreet",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZjNRMzJkM19uUmtRYWRoWTZRM1d3UU4zbmF6dDdySmp4SkNCQzhsdS1UUTV5cGxFZUZIVldxX3M5N1Ytb3JIX3dvMW9BWEFmSGVsVmswaUhzUjQtbV83NE1rTXhCM0JwMmFudklhTldPZmJCSHhLUTcyeHp1aDN6TWptMGtWbWtzUXc?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "publishedFormatted": "Dec 24, 2026",
-      "brand": "Chick-fil-A",
-      "brandSlug": "chick-fil-a",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by TheStreet • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -2295,7 +2350,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -5365,23 +5420,6 @@
       ]
     },
     {
-      "id": "nrn-d804c3c77077",
-      "title": "The year in Menu Tracker: Highlights of new menu items at chain restaurants in 2026",
-      "url": "https://www.nrn.com/food-trends/the-year-in-menu-tracker-highlights-of-new-menu-items-at-chain-restaurants-in-2026",
-      "sourceId": "nrn",
-      "sourceName": "Nation's Restaurant News",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-12-21T16:00:00.000Z",
-      "publishedFormatted": "Dec 21, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "From burgers in skillets to new sauces, plus protein and pickles, operators did their best to drum up attention for their brands.",
-      "image": "https://eu-images.contentstack.com/v3/assets/bltea7aee2fca050a19/bltaeccd6334a14a38d/6b256ce7aeb998c6d517f6eb/best_of_menu_tracker_26.png?width=720&quality=80&disable=upscale",
-      "tags": []
-    },
-    {
       "id": "burger-taco-wire-f750a9a76a51",
       "title": "Taco Bell expands value menu with beef and chicken offerings - The National Provisioner",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRHlWbVoyU1I0ZGZtaWNKQXROdnp4bXF5WENxcDBwcjZFb0VVQnJpOFc4VVFFeHM2dk90MHhwaUh1WE94VXlCWVl2Y3V1cU9pOFk2U2Q1d0g4YnpmeFBxYmRHbmd3Y0dKVkFfWnplaVZoM3VLRWV0ZUdsdnI4aUp2QUVNbDBxQjF0Xzd4TzlUX3U5VXN3QS1jU0RLOV83a3Vma2pfVUtubjB4VkYyUkhJ?oc=5",
@@ -5396,6 +5434,23 @@
       "category": "Tacos & Burritos",
       "excerpt": "Reported by The National Provisioner • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
+      "tags": []
+    },
+    {
+      "id": "nrn-d804c3c77077",
+      "title": "The year in Menu Tracker: Highlights of new menu items at chain restaurants in 2026",
+      "url": "https://www.nrn.com/food-trends/the-year-in-menu-tracker-highlights-of-new-menu-items-at-chain-restaurants-in-2026",
+      "sourceId": "nrn",
+      "sourceName": "Nation's Restaurant News",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-12-21T16:00:00.000Z",
+      "publishedFormatted": "Dec 21, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "From burgers in skillets to new sauces, plus protein and pickles, operators did their best to drum up attention for their brands.",
+      "image": "https://eu-images.contentstack.com/v3/assets/bltea7aee2fca050a19/bltaeccd6334a14a38d/6b256ce7aeb998c6d517f6eb/best_of_menu_tracker_26.png?width=720&quality=80&disable=upscale",
       "tags": []
     },
     {
@@ -12737,9 +12792,9 @@
       ]
     },
     {
-      "id": "coffee-sweets-wire-1f76b85b52f4",
-      "title": "New year, new menu: Dunkin' unveils its winter drinks and donut lineup - 13WMAZ",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNG92UmZCWVBremtQOTY3V0F6SUdTMEpwWWxfTFRYcEd3Y25JWXVPRFFaVExkSG1XbzZuMk1RNlRVMkwzNjB6YnBJbDBGV3ZOaWlYM282MDQzeXlKMWQwbkJJelpFX2p2VFhVc2t1WWt5TUowTWx5aGRYQmJ5Wm01Y2xNemRZcE5rd09LRjVPU0VWMGp5Z2tIUWI4X255TmVwUDMyMEttbHRHalkzZWQ0bUFPZk5jSGZZSW9uUnR1S05OUzNkbDRhV0RkSQ?oc=5",
+      "id": "coffee-sweets-wire-55f6dff23676",
+      "title": "New year, new menu: Dunkin' unveils its winter drinks and donut lineup - 9News",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQX3NRMW5LVFFzVUpuUXhtc1F3SDhJZHlmYldNUDFhYWhpWVM2azMzVHR6NDVoSmcwNjFRTTViUF9vcExMeFdBcFllc0dLZnVCWVlxX2dtVVljMDNYSi05bjBMcWJaQURzdGxwcENJMjljbm5TNjB2N0I4MHBEck9UVzVJUGJZR25HeTBqS0hMRUdleE5PZlRwaXprTVN2X0Riajc0VnpUYUNUdW5yUjl2MndsMWlOQjVKUWY4T0lxa3QtRUdoS1dwSU1n?oc=5",
       "sourceId": "coffee-sweets-wire",
       "sourceName": "Coffee, Bakery & Sweets Wire",
       "sourceBadgeColor": "#be185d",
@@ -12749,7 +12804,7 @@
       "brandSlug": "dunkin",
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by 13WMAZ • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by 9News • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -32882,23 +32937,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-c03899e75589",
-      "title": "Starbucks’ menu innovation inspires afternoon sales - Food Business News",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLXNhanIwT29VOVR2ZWJBcHhkQ254VjlOLWp6RDlURWhKREVMa3VMMGZLaUZPS2M0RkN6T3FSbm5ScmNja2R1ZTVEcmpQT1VUOVlBejBxSFZuM0ljRGxEdVVEaVd2Z1pKRXY2aUlZQzUwM1JERlpuVjF6NGdVUVlTVFlBRDlpSy1FdGcwUUxuT2J2NTdqTktMVUhFT0x2Y2c?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Food Business News • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-b029ce2872db",
       "title": "As A Former Starbucks Barista, I Tried Every New Holiday Item, And The Best One Isn’t Even Coffee - BuzzFeed",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBESUNnelpaeTJkUFRoLUl2T3daTkQwMnRncjBZX1VuQ2pzSjVtVGNmYVlMblRiNXBHaE9hYWZ5RG9QT3phQzhqN3AwRDRLZjBtQ21wdUg2V3pJSlU2VXlUcVJYWEVXR093Y2lWZW1mZG8zQ3NKZTlRdGtBSQ?oc=5",
@@ -32916,19 +32954,19 @@
       "tags": []
     },
     {
-      "id": "official-sitdown-grocery-press-42d5f64a21df",
-      "title": "NEW Red Lobster Feast FOUR Me™ Debuts Nationwide, Serving Up a Complete Feast for Just $12.99 - Red Lobster",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQWTcyMUI3MGU5YjVXeFZNYjlLLTd5SWxHTEc0aDA3VmhmaWl2Qjh5ek1PdWhPdl9WQlJBOEZqY3E2RTdtOExTYUxtdEVHOHpnWERpVFBpb3B3VEpZeFJiQUVLNGtXb0JkZTdlam5SMm5Ca3d6b1dlNDdWWHRwMFd2NmVHdzNDNmV4MkNWR01BSU40anAyLVYyWkZFZnA1Q28tazNfYVNqYXJITXdRM0dBMExSVlZYM3VZaTRDdWp0a185Yk1WcHVjRmRGR2YtQmNRc0NxSGxnLUVVUWpONnc?oc=5",
-      "sourceId": "official-sitdown-grocery-press",
-      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
-      "sourceBadgeColor": "#6d28d9",
+      "id": "coffee-sweets-wire-c03899e75589",
+      "title": "Starbucks’ menu innovation inspires afternoon sales - Food Business News",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLXNhanIwT29VOVR2ZWJBcHhkQ254VjlOLWp6RDlURWhKREVMa3VMMGZLaUZPS2M0RkN6T3FSbm5ScmNja2R1ZTVEcmpQT1VUOVlBejBxSFZuM0ljRGxEdVVEaVd2Z1pKRXY2aUlZQzUwM1JERlpuVjF6NGdVUVlTVFlBRDlpSy1FdGcwUUxuT2J2NTdqTktMVUhFT0x2Y2c?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
       "publishedAt": "2026-12-07T08:00:00.000Z",
       "publishedFormatted": "Dec 7, 2026",
-      "brand": "Red Lobster",
-      "brandSlug": "red-lobster",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Food Business News • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -32946,6 +32984,23 @@
       "type": "News",
       "category": "Breakfast & Diners",
       "excerpt": "Reported by Bloomberg Law News • Filed under Denny's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-sitdown-grocery-press-42d5f64a21df",
+      "title": "NEW Red Lobster Feast FOUR Me™ Debuts Nationwide, Serving Up a Complete Feast for Just $12.99 - Red Lobster",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQWTcyMUI3MGU5YjVXeFZNYjlLLTd5SWxHTEc0aDA3VmhmaWl2Qjh5ek1PdWhPdl9WQlJBOEZqY3E2RTdtOExTYUxtdEVHOHpnWERpVFBpb3B3VEpZeFJiQUVLNGtXb0JkZTdlam5SMm5Ca3d6b1dlNDdWWHRwMFd2NmVHdzNDNmV4MkNWR01BSU40anAyLVYyWkZFZnA1Q28tazNfYVNqYXJITXdRM0dBMExSVlZYM3VZaTRDdWp0a185Yk1WcHVjRmRGR2YtQmNRc0NxSGxnLUVVUWpONnc?oc=5",
+      "sourceId": "official-sitdown-grocery-press",
+      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "sourceBadgeColor": "#6d28d9",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Red Lobster",
+      "brandSlug": "red-lobster",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -52668,6 +52723,23 @@
       "tags": []
     },
     {
+      "id": "diners-casual-wire-7ee381ca0f48",
+      "title": "First Watch is launching a mobile-exclusive weekday menu - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOXzJFcG53eEdSb2MtT2xHaTVyUnl1R3JCRG1tU2d5dzR0LUVBcFdSU2Zma0Y1dElGZm9zYUhMN3IwVUt2VkRoUEl1V3hRMDEyWHl3WXNwb2h6SDhsVm15U3ZPbzcyUnpjVnNST3NQa0NJWkV1NHRScjZkMGhCSUdxR0NONUh2NHJxQ2tRODNxZ0EzWk5Y?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "publishedFormatted": "Nov 12, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under First Watch (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "candy-chips-grocery-wire-d4ecdab70e4a",
       "title": "The Best Sam’s Club Bakery Items Of 2026 (So Far) - Sporked",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOX0k5Tmp2REZkbW5fNlFEQlRWRVB4enBSVTN3NFZROFp6NWdFNW12cG85dklqRllVYXVkdFFRd1M2RUhSYUpNLW9sMS10WHc4MGF2UDlSeGpSOUZQcF8zN1pZcE9LXzdvUTkwWGo5ZGJkMHE5aDlSR0x2YnNySWFoaA?oc=5",
@@ -52698,23 +52770,6 @@
       "type": "News",
       "category": "Breakfast & Diners",
       "excerpt": "Reported by QSR Web • Filed under Hardee's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "diners-casual-wire-7ee381ca0f48",
-      "title": "First Watch is launching a mobile-exclusive weekday menu - Nation’s Restaurant News",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOXzJFcG53eEdSb2MtT2xHaTVyUnl1R3JCRG1tU2d5dzR0LUVBcFdSU2Zma0Y1dElGZm9zYUhMN3IwVUt2VkRoUEl1V3hRMDEyWHl3WXNwb2h6SDhsVm15U3ZPbzcyUnpjVnNST3NQa0NJWkV1NHRScjZkMGhCSUdxR0NONUh2NHJxQ2tRODNxZ0EzWk5Y?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "publishedFormatted": "Nov 12, 2026",
-      "brand": "First Watch",
-      "brandSlug": "first-watch",
-      "type": "News",
-      "category": "Breakfast & Diners",
-      "excerpt": "Reported by Nation’s Restaurant News • Filed under First Watch (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -53401,23 +53456,6 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-f8d21d556d25",
-      "title": "I Don’t Drink Much Soda, but I Always Keep Coca-Cola Around for Making Rich, Glossy Glazes for Chicken and Ham - Serious Eats",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBMMnRLTjdMWEJ1V1RMTnoyMXZXNndrMWdVR2VvVDRkMDkxaF9Gczg2bFVzLXRTZ2Y4X2JreTdFVkU1N0tBd1VKZFZWSktEbDFRdkdoZTJNRTZVLTc2TmNfTW5hVkQtQ0tzQS1paENPVU9MRXVjcGg3bktsNA?oc=5",
-      "sourceId": "cpg-breakfast-snacks-bevs-wire",
-      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-11-07T08:00:00.000Z",
-      "publishedFormatted": "Nov 7, 2026",
-      "brand": "Coca-Cola",
-      "brandSlug": "coca-cola",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Serious Eats • Filed under Coca-Cola (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-098821a82c2e",
       "title": "Customers Have One Big Complaint About Costco's Bakery Items (Hint: It's Not Mold) - www.foodrepublic.com",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPN0lWMlE3OGZPTUpiNmlsYWJKcFJtN3Vvak8xdGdwRHRLWF91VGFCRk83dnhuRGhiSE5TS3VzM203VlBzMnV6Mzh1SnJYS3ZscmdySWlBWWM3d0FMM051M25LeWdJTnZoT0pUbmtWWlp1b0tjeGFaNjI1TXVhWDltNXJGZmpuSVhwemY1UkRSRk4zeWZqb1Atd3BoWElSOW8?oc=5",
@@ -53431,6 +53469,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by www.foodrepublic.com • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cpg-breakfast-snacks-bevs-wire-f8d21d556d25",
+      "title": "I Don’t Drink Much Soda, but I Always Keep Coca-Cola Around for Making Rich, Glossy Glazes for Chicken and Ham - Serious Eats",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBMMnRLTjdMWEJ1V1RMTnoyMXZXNndrMWdVR2VvVDRkMDkxaF9Gczg2bFVzLXRTZ2Y4X2JreTdFVkU1N0tBd1VKZFZWSktEbDFRdkdoZTJNRTZVLTc2TmNfTW5hVkQtQ0tzQS1paENPVU9MRXVjcGg3bktsNA?oc=5",
+      "sourceId": "cpg-breakfast-snacks-bevs-wire",
+      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-11-07T08:00:00.000Z",
+      "publishedFormatted": "Nov 7, 2026",
+      "brand": "Coca-Cola",
+      "brandSlug": "coca-cola",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Serious Eats • Filed under Coca-Cola (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
