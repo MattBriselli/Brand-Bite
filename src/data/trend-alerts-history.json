@@ -129,6 +129,28 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-25",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "foodrepublic-cb9c1a78d0f9",
+      "brandSlug": "taco-bell",
+      "crossoverBrandSlugs": [
+        "taco-bell",
+        "mcdonalds"
+      ],
+      "category": "Breakfast & Diners",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "taco-bell-breakfast-quesadilla-bacon-heavier-than-egg-mcmuffin-2-2026-12-25",
+      "imageUrl": "https://www.foodrepublic.com/img/gallery/the-taco-bell-breakfast-order-thats-heartier-than-a-mcdonalds-egg-mcmuffin/l-intro-1797582217.jpg",
+      "label": "Taco Bell — The Taco Bell Breakfast Order That's Heartier Than A McDonald's Egg McMuffin",
+      "publishedIds": {
+        "threads": "17907999354676155",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5iveowrkd2t"
+      },
+      "postedAt": "2026-12-25T15:17:46.170Z"
+    },
+    {
       "date": "2026-12-24",
       "slot": "evening",
       "kind": "item",
@@ -1827,6 +1849,11 @@
       "threads": "17915979066569190",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5h7okcjug26",
       "postedAt": "2026-12-24T23:17:00.315Z"
+    },
+    "taco-bell-breakfast-quesadilla-bacon-heavier-than-egg-mcmuffin-2-2026-12-25": {
+      "threads": "17907999354676155",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5iveowrkd2t",
+      "postedAt": "2026-12-25T15:17:46.170Z"
     }
   }
 }
