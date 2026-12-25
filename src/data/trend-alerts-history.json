@@ -130,6 +130,29 @@
   "dailyPosts": [
     {
       "date": "2026-12-25",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "tastingtable-05b194afac4b",
+      "brandSlug": "pizza-hut",
+      "crossoverBrandSlugs": [
+        "pizza-hut",
+        "dominos",
+        "papa-johns"
+      ],
+      "category": "Pizza & Italian",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "papa-johns-crust-beats-dominos-pizza-hut-2026-freshness-wins-2026-12-25",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/why-dominos-and-pizza-huts-dough-flops-when-compared-to-papa-johns/l-intro-1797521885.jpg",
+      "label": "Pizza Hut — Why Domino's And Pizza Hut's Dough Flops When Compared To Papa Johns",
+      "publishedIds": {
+        "threads": "17982817218214123",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5jq6g6gzi2y"
+      },
+      "postedAt": "2026-12-25T23:17:26.489Z"
+    },
+    {
+      "date": "2026-12-25",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "email-drop_my32h4pd_0fb55f58",
@@ -1878,6 +1901,11 @@
       "threads": "18131429908926937",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5jcrhjupf23",
       "postedAt": "2026-12-25T19:17:32.190Z"
+    },
+    "papa-johns-crust-beats-dominos-pizza-hut-2026-freshness-wins-2026-12-25": {
+      "threads": "17982817218214123",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5jq6g6gzi2y",
+      "postedAt": "2026-12-25T23:17:26.489Z"
     }
   }
 }
