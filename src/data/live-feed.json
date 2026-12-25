@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-25T00:17:57.107Z",
-  "totalItems": 3205,
+  "lastSyncedAt": "2026-12-25T01:23:17.887Z",
+  "totalItems": 3207,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -250,7 +250,7 @@
       "url": "https://www.thedailymeal.com/feed/",
       "homepage": "https://www.thedailymeal.com",
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     {
       "id": "foodrepublic",
@@ -258,7 +258,7 @@
       "url": "https://www.foodrepublic.com/feed/",
       "homepage": "https://www.foodrepublic.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "id": "chowhound",
@@ -266,7 +266,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 3
+      "count": 2
     },
     {
       "id": "inspire-brands-press",
@@ -330,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 14
+      "count": 15
     },
     {
       "id": "official-cpg-snacks-press",
@@ -350,6 +350,54 @@
     }
   ],
   "items": [
+    {
+      "id": "sporked-b42d82f237ad",
+      "title": "How Costco’s Food Court Pizza Is Really Made",
+      "url": "https://sporked.com/article/how-costcos-food-court-pizza-is-really-made/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-25T00:30:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Every once in a while you get to see something truly beautiful on your timeline. That’s what I experienced when I came across a Reel on Instagram from user @sawwwwwmyaa. In it, she showed a full version of how Costco’s food court pizza is really made. While I have seen it in person, I still couldn’t look away. It is truly mesmerizing stuff.",
+      "image": "https://sporked.com/wp-content/uploads/2026/03/costco-ivf.jpg",
+      "tags": [
+        "Grocery"
+      ]
+    },
+    {
+      "id": "foodrepublic-cb9c1a78d0f9",
+      "title": "The Taco Bell Breakfast Order That's Heartier Than A McDonald's Egg McMuffin",
+      "url": "https://www.foodrepublic.com/2350199/taco-bell-breakfast-order-heartier-than-mcdonalds-egg-mcmuffin/",
+      "sourceId": "foodrepublic",
+      "sourceName": "Food Republic",
+      "sourceBadgeColor": "#b45309",
+      "publishedAt": "2026-12-25T00:17:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "You might be surprised that Taco Bell has breakfast (so long as it's not a franchise that's opted out of serving it), and it's heartier than McDonald's too.",
+      "image": "https://www.foodrepublic.com/img/gallery/the-taco-bell-breakfast-order-thats-heartier-than-a-mcdonalds-egg-mcmuffin/l-intro-1797582217.jpg",
+      "tags": [
+        "Fast Food",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Taco Bell",
+        "McDonald's"
+      ],
+      "crossoverBrandSlugs": [
+        "taco-bell",
+        "mcdonalds"
+      ]
+    },
     {
       "id": "chowhound-f47cb4562adb",
       "title": "7 Biggest Changes Coming To McDonald's In 2027",
@@ -1178,23 +1226,6 @@
       ]
     },
     {
-      "id": "chicken-wings-wire-41a67c8360af",
-      "title": "Chick-fil-A will do something in 2026 it only does 2 times a year - Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTG1vNG94VzRLY2x2MkpPa3p6WFYydk00QnVfZDNBVDZkMmQxcGdLY2tGT1hLMEdUbFVZVkFjbVQ1WVk5ZDc3VVp4eTJjRHB1YS12clIxR3lJd2VEU3FwREROekx0aEV5SzQ3X293UXMwSFQ3bGZ5aXhPR05zSUpFWnlMMHlUUlRtb1BjODRDaE0xOTc5b2tockR3?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-24T08:00:00.000Z",
-      "publishedFormatted": "Dec 24, 2026",
-      "brand": "Chick-fil-A",
-      "brandSlug": "chick-fil-a",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Yahoo Finance • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "chicken-wings-wire-b3d8b8ceb7be",
       "title": "KFC Japan and Final Fantasy announce 40th anniversary exhibition and menu - Lifestyle Asia Hong Kong",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOX2h6d2tkc2FMQ2I4UTNLR3ZDbkY5MFFWYVBodHpOLUREZTVfdDNoeURfZ0RrR2tDZmh4dG1xSWkxRm4xTDVVdEx0OEdCQlp0VEtLQmFIRC1pWEx3alpnVXZINTRYbUdNTklpazJ3eHBySzY4MVllUC1kYXRPWmF0MEFvTXVuQ19fVG5GSFBOUmVfZFE5RldZUVhKMEEteHhxNnE5UXRUeXhGamw5VTA1RGVoME9EXy1BQXgtNWRJY0N1d9IBxwFBVV95cUxNaU5GZHN0bkpBWU5GaEtmVEFjY01ySnFKeXBJRm9PS1VIdmgzUFRnU3VEa2lsa2dEZkNrSENVS05hUnMweV9pRFlXajN3ZFd4N2FkRkY3SXBlN2VvVGx3ZUo1VUFaQWVBQWIzQndfcHZFRmhuUUZIRU1rUzNuYkxDc0RMZXJCQk1ubDJMOU1QMUlfbGVQQkh1ejRDbmdzMzlLMmp3SThDZEp4eEF3Q21LNlRzVXRiQ29YeTBGS2RiQlBBUnB3U3Jr?oc=5",
@@ -1225,6 +1256,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by TheStreet • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-006feb80a6dd",
+      "title": "Chick-fil-A will do something in 2026 it only does 2 times a year - TheStreet",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZjNRMzJkM19uUmtRYWRoWTZRM1d3UU4zbmF6dDdySmp4SkNCQzhsdS1UUTV5cGxFZUZIVldxX3M5N1Ytb3JIX3dvMW9BWEFmSGVsVmswaUhzUjQtbV83NE1rTXhCM0JwMmFudklhTldPZmJCSHhLUTcyeHp1aDN6TWptMGtWbWtzUXc?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-24T05:00:00.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "Chick-fil-A",
+      "brandSlug": "chick-fil-a",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by TheStreet • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -1656,23 +1704,6 @@
       "category": "Frozen & Grocery",
       "excerpt": "Four early and mid-stage concepts that have recently announced franchising.",
       "image": "https://eu-images.contentstack.com/v3/assets/bltea7aee2fca050a19/blt71241923b4b257f5/6b2c2160577f9e2c830e66da/01_Slide-Clementines.jpeg?width=720&quality=80&disable=upscale",
-      "tags": []
-    },
-    {
-      "id": "burger-taco-wire-12e59648f695",
-      "title": "Taco Bell Rings In 2027 With $3 Concert Tickets, Luxe Menu Additions 12/23/2026 - MediaPost",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTkRIX2dwUUt4Z3Bzb0FjcHJQaHhkWDRRQzlRMUlLc2xSYmdlcnhrQmFyQUNRS2pVLUlFbXZYdXVwYlItRzZfcGZBY1FscWxFV0JQdk9OQ2E0bUIzQk5odFVqLVRaZ1VtYXBFRDlBdVJ2T2IxbkxFSE4xTlNFLVZYY3YtYWY3QnU1c0dCSjhwN05pbjc3a3o4SW80RDlMZm5fcV84N29Ld3lxLTNoUEJzV0VaQUYzbjlkXzdBajVKSQ?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-23T19:20:51.000Z",
-      "publishedFormatted": "Dec 23, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "Deal",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by MediaPost • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
       "tags": []
     },
     {
@@ -2630,6 +2661,23 @@
       ]
     },
     {
+      "id": "burger-taco-wire-96afd4b9506f",
+      "title": "Taco Bell Rings In 2027 With $3 Concert Tickets, Luxe Menu Additions 12/23/2026 - MediaPost",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaG4yMEd2NUJlQVhwd195OTdVbUF6aDVJSmJQSV81a09fUUZmQXc5NHQ3TlNzZ2NaYmVWcEZmbURVSlNKNHZGUmtSeElnOVdlUmx0TGh5OHRqbl9fT0s2anhPMl80bjRsTGsxUE4teC1WQzlDX3A2Q25SSFFOS1Izb3VhLWFNcDZQSnhoMDR1M1NnX3dHQnM3V3doR05zNXd6MDNkcko0SVRzM1k?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-23T03:12:28.000Z",
+      "publishedFormatted": "Dec 23, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Deal",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by MediaPost • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "mashed-00c02a1908fe",
       "title": "4 Ordering Tips To Get The Best Waffle House Breakfast",
       "url": "https://www.mashed.com/2348205/ordering-tips-best-waffle-house-breakfast/",
@@ -3108,7 +3156,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -5501,23 +5549,6 @@
       "tags": []
     },
     {
-      "id": "official-qsr-coffee-press-9905346c9799",
-      "title": "Dual-Sided Plancha Grill FAQ - Chipotle",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1YN002T1lmWnphS21GNUR1REg5OUlmZS0tejV4U1dvSTRXWnVMYjNjemdmRXBpVFRKSU53aVVIVzQxZnh1Vmx2Q0FveUZVeDBIMmpNVEdWYXdNbWRCa3A4SjJR?oc=5",
-      "sourceId": "official-qsr-coffee-press",
-      "sourceName": "Official Fast Food & Coffee Newsrooms",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-12-21T18:12:40.000Z",
-      "publishedFormatted": "Dec 21, 2026",
-      "brand": "Chipotle",
-      "brandSlug": "chipotle",
-      "type": "News",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by Chipotle • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "delish-5bd825c0d28f",
       "title": "Taco Bell Is Changing Its $3 Value Menu—But 3 Items Aren’t Coming Back",
       "url": "https://www.delish.com/food-news/a74761789/taco-bell-value-menu-update-2027/",
@@ -6984,6 +7015,23 @@
       "type": "News",
       "category": "Tacos & Burritos",
       "excerpt": "Reported by AOL.com • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-9905346c9799",
+      "title": "Dual-Sided Plancha Grill FAQ - Chipotle",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1YN002T1lmWnphS21GNUR1REg5OUlmZS0tejV4U1dvSTRXWnVMYjNjemdmRXBpVFRKSU53aVVIVzQxZnh1Vmx2Q0FveUZVeDBIMmpNVEdWYXdNbWRCa3A4SjJR?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-21T08:00:00.000Z",
+      "publishedFormatted": "Dec 21, 2026",
+      "brand": "Chipotle",
+      "brandSlug": "chipotle",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Chipotle • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
