@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-25T09:17:54.440Z",
-  "totalItems": 3210,
+  "lastSyncedAt": "2026-12-25T10:41:07.745Z",
+  "totalItems": 3211,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -226,7 +226,8 @@
       "url": "https://news.google.com/rss/search?q=(%22Nerds+Gummy%22+OR+%22Snickers%22+OR+%22Twix%22+OR+%22Skittles%22+OR+%22Haribo%22+OR+%22Ruffles%22+OR+%22Fritos%22+OR+%22Tostitos%22+OR+%22Cinnamon+Toast+Crunch%22+OR+%22Chobani%22+OR+%22Favorite+Day%22+OR+(%22Sam%27s+Club%22+(food+OR+bakery+OR+cafe+OR+snack+OR+dessert+OR+sundae))+OR+(%22Red+Bull%22+(flavor+OR+edition+OR+%22energy+drink%22+OR+can+OR+grocery)))+(new+OR+flavor)+-F1+-%22Formula+1%22+-MLS+-%22Red+Bull+New+York%22+-soccer+-soundtrack&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 24
+      "error": "HTTP 429",
+      "count": 61
     },
     {
       "id": "casual-convenience-coffee-wire",
@@ -350,6 +351,23 @@
     }
   ],
   "items": [
+    {
+      "id": "burger-taco-wire-843e3d78467e",
+      "title": "This fast food chain is fostering meaningful cultural exchange with tacos - PennLive.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUnNNVTZWTjZySWNCX3RTaG9OdjRvLWZQRjktdi1JUkowV3JjTlpZTlBsdllmSzRER3pKS0JWZFk1UGVMb3RwaUw3Y1NpQ1dWUmZkb1VYNndXX0o5Rk1RbC13NFpTV2phVl9DZGxqQ2tJeWwzVk9zNGhOc1RLOGljRkpzZ3FHSFJ1ZlotSGh4Y2I1czJ1R2p6ZmRwN2JmU3ZuTDZGUGNXR3dCcVZVNGg2enk4Q29fSzQ?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-25T10:10:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by PennLive.com • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
     {
       "id": "burger-taco-wire-52a992758933",
       "title": "McDonald's Japan to Launch Second Wave of Its Demon Slayer: Kimetsu no Yaiba Collaboration With Six Menu Items on January 6 - Japan Anime News",
@@ -3199,7 +3217,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -13124,23 +13142,6 @@
       "tags": []
     },
     {
-      "id": "burger-taco-wire-0edb147c626d",
-      "title": "One Of Whataburger’s Most-Requested Burgers Is Returning To The Menu - Southern Living",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGJoMWw1ejdpUkVXYVM5VV8zSlBiVE1nZER1SkNZbk85cF9TYW5OeEt2ZVgzZ0dLcmVFRGNPOVU3akRVdjRlNG1lcy1fWlJpTUJEbnVlb0JnRDBTVUJCYTdQNThnU1BBX053NHluMk91UzB0SnJGd2kyaVh6b19lZkppTWRTR0Z3SjR2T2dCMkpzMXNGdGpr?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-17T08:00:00.000Z",
-      "publishedFormatted": "Dec 17, 2026",
-      "brand": "Whataburger",
-      "brandSlug": "whataburger",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Southern Living • Filed under Whataburger (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-841c216a14f7",
       "title": "Sam’s Club Brought Back the Platter That ‘Makes Hosting So Much Easier’ - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVkdrbl9vbzlwaHUzOEc2T2xnUVBQLXB6T1pCYTR4MWJfLU1EWWpjS0VWbXRrWkFUNUdfYmhxMzdvZU8tVnlOR25FT2xUODVCVDB5WGdKQ0U1U3VkX2t2djk3Vks1VS1JYlp4NDE5MmQ0bUozenQ4UWR6RU12NWdYZ09HSGVMY0pQT0E?oc=5",
@@ -13154,6 +13155,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Allrecipes • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "burger-taco-wire-0edb147c626d",
+      "title": "One Of Whataburger’s Most-Requested Burgers Is Returning To The Menu - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGJoMWw1ejdpUkVXYVM5VV8zSlBiVE1nZER1SkNZbk85cF9TYW5OeEt2ZVgzZ0dLcmVFRGNPOVU3akRVdjRlNG1lcy1fWlJpTUJEbnVlb0JnRDBTVUJCYTdQNThnU1BBX053NHluMk91UzB0SnJGd2kyaVh6b19lZkppTWRTR0Z3SjR2T2dCMkpzMXNGdGpr?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-17T08:00:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Whataburger",
+      "brandSlug": "whataburger",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Southern Living • Filed under Whataburger (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -33735,23 +33753,6 @@
       "tags": []
     },
     {
-      "id": "chicken-wings-wire-923b0e2ce67d",
-      "title": "Popeyes turns viral gravy-dunking hack into official menu offering - Fox News",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQTY0eUoyZlFSMElzMExoM3BUZEdpMXNVVHpia2dCX2Z0N0ZtTzNXUUlJVFVYTzJlTGRkTndjbDZqMUNoZEJRVnRkTnVGa1hNVmlraGhMeDJ6SExBeEMwdW03Si1iWEVadjFqVjFmM2ZlZE1rcndwWmRzTEVLdW9IS0V2cjExbUIxa1dOdUxDSGo4c21xQmJER0l4RDPSAaIBQVVfeXFMTnEyZzQ5UWczOE50WENVWVF3dnlWWW82UDdWNzdWVjNraUc1U1Y3cmxhRFZLM2R0TGs0ZFowV2lKMHhOUEo3SEwyZWVlN3NRaVdEN09xUW4wWEFwaHdOeFg0M25kM29USlpBN01sNFVWNHJpZ0loU2dHWC1PZWFyRC1fOVA5NnpMZlp4UXhtUF9PVk50T1N2Q193RHYxWU1WbC13?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "Popeyes",
-      "brandSlug": "popeyes",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Fox News • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-b946f23e46ea",
       "title": "Starbucks Just Gave Us a Sneak Peek at Its 2027 Winter Menu—and We’re Here for the Blueberry Cold Foam - Taste of Home",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1waEhGX3EzbVJhTG5SbEFSMXVsMTh5NVdidTBpVEcxbmdvZloyVFFzeTc4YVNYbjBRVmFEZGU0cTFrNEFiaHZ4NkVxUGdmZEdIdHNXM3RjRUo0ckhBV1Z0MDFvemtTd1R2dFJSdlkxYk8?oc=5",
@@ -33833,6 +33834,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-923b0e2ce67d",
+      "title": "Popeyes turns viral gravy-dunking hack into official menu offering - Fox News",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQTY0eUoyZlFSMElzMExoM3BUZEdpMXNVVHpia2dCX2Z0N0ZtTzNXUUlJVFVYTzJlTGRkTndjbDZqMUNoZEJRVnRkTnVGa1hNVmlraGhMeDJ6SExBeEMwdW03Si1iWEVadjFqVjFmM2ZlZE1rcndwWmRzTEVLdW9IS0V2cjExbUIxa1dOdUxDSGo4c21xQmJER0l4RDPSAaIBQVVfeXFMTnEyZzQ5UWczOE50WENVWVF3dnlWWW82UDdWNzdWVjNraUc1U1Y3cmxhRFZLM2R0TGs0ZFowV2lKMHhOUEo3SEwyZWVlN3NRaVdEN09xUW4wWEFwaHdOeFg0M25kM29USlpBN01sNFVWNHJpZ0loU2dHWC1PZWFyRC1fOVA5NnpMZlp4UXhtUF9PVk50T1N2Q193RHYxWU1WbC13?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Popeyes",
+      "brandSlug": "popeyes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Fox News • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -43194,6 +43212,40 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-6ec0c571b5f8",
+      "title": "9 Of The Best Sam’s Club Deals To Shop This December - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1VMTJXV1pmendYMzVMczBCdHJPX3ZybHFYWVB6MjNxZ0xlUkczOGZpTFFZcjktYXR6SGc5c042ZGYybnJJWmtHYmFjRlZqTUNRclpwSHVfR0wza2N2RU9TdHJLd21TeUdsc2hnX2xmSVhwa0R1N1lPTg?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Southern Living • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-e15d86f95b79",
+      "title": "Sam's Club Drops New Festive Food Court Item — And One Treat Returns To The Bakery - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWkF2Uy1LV2NNWTdZZFhhUkpIVThGZjBJNE43X0t2eTlmQkJ4aXpDZERzSEdZZmRTRnhJS0hEQmhFaUNuWVh4ZTc1c3Z1RzJiU05DcS1YU2ktdWY3T00yUHZVRFZCOFFlLUtmQmc4U2lUU1NZS0dfXzVQLUJaLVFxaXRQY2tvMXlKem5tdmFNWQ?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Tasting Table • Filed under Sam's Club (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-d22c8e34ed22",
       "title": "I Tried the KFC Dune Meal, and My Favorite Part Was Dessert - Taste of Home",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13Y2J1M1dYdlE5TFdNX09IdXVBV1R1ZUZhS1NoRWdYMXpVaEtUaEFJUV9nekVxOXRUVEhhVVgxRU1VMTRRVGx5cmIyMHc2ajVIZ1hKRjhzckl2ZlNvT0t3MnJha1VnWGl5?oc=5",
@@ -43422,40 +43474,6 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by PR Newswire • Filed under Fast-Food & Snack Desk (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-6ec0c571b5f8",
-      "title": "9 Of The Best Sam’s Club Deals To Shop This December - Southern Living",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1VMTJXV1pmendYMzVMczBCdHJPX3ZybHFYWVB6MjNxZ0xlUkczOGZpTFFZcjktYXR6SGc5c042ZGYybnJJWmtHYmFjRlZqTUNRclpwSHVfR0wza2N2RU9TdHJLd21TeUdsc2hnX2xmSVhwa0R1N1lPTg?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Southern Living • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-e15d86f95b79",
-      "title": "Sam's Club Drops New Festive Food Court Item — And One Treat Returns To The Bakery - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWkF2Uy1LV2NNWTdZZFhhUkpIVThGZjBJNE43X0t2eTlmQkJ4aXpDZERzSEdZZmRTRnhJS0hEQmhFaUNuWVh4ZTc1c3Z1RzJiU05DcS1YU2ktdWY3T00yUHZVRFZCOFFlLUtmQmc4U2lUU1NZS0dfXzVQLUJaLVFxaXRQY2tvMXlKem5tdmFNWQ?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "Limited-Time Offer",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Tasting Table • Filed under Sam's Club (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -46893,6 +46911,51 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-8238cb5c0247",
+      "title": "Sam's Club's New Holiday Treat Has Shoppers Running To The Food Court: 'I Need To Try This!' - The Takeout",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYmVsTWFFeE9yQ2RURW5WTkE0Y1VSeE1ORVl3YmFnWXBBdVVIY05FelJCWVd1OTQtalJwVWtuZDM0MEtRLVh5N0FOOEFMTV9SVlQzQzAtY3NMbXpEclpYbi1nWllPX3oxUnBBNDJlYV9WVXVlM1A5V0pwalFZclE1NzA0d0lRZmdVbHZfeEVUeThsMTNzSFRV?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by The Takeout • Filed under Sam's Club (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-f0d816c0803d",
+      "title": "Walmart's Sam's Club makes a food court change Costco should copy - TheStreet",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQd2pIS0VSdzVNUE04Q0JxemV5ajA3RTBzdDVQVy10ci1CS2doSTNTTURmSDR5S3pWVkZ3MUJpaXIyN0pad3NTT1hKWjJnWjhpRS1VV1c2cHF2cDAwZ0pfQTJPNjFnSlBNMjZ4NVI0Y2FZaVZ3S3NDNW5Ka0hfcF9OSU1jWThLYXNQY2tfTERR?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by TheStreet • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Costco",
+        "Sam's Club"
+      ],
+      "crossoverBrandSlugs": [
+        "costco",
+        "sams-club"
+      ]
+    },
+    {
       "id": "burger-taco-wire-0d4b7cdc63aa",
       "title": "Culver’s Just Dropped 2 Limited-Time Menu Items—and We’re Already Planning Our Next Visit - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBIRzRyb3BJV0hsVEZsQ1E2VnBsVWkwSUd5RWRPNU4xYmNDZFlPci1sLWtZa3dzaGhPdkM5dGM1QWxuaTVIeTJuMU9SVDhaQ002V2ZrV2RNR1hpMVpoLV9ObG9kNGNucHFFalh5OFcwLWJ1YXJUVjlZ?oc=5",
@@ -46942,51 +47005,6 @@
       "excerpt": "Reported by Food Network • Filed under Dunkin' (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-8238cb5c0247",
-      "title": "Sam's Club's New Holiday Treat Has Shoppers Running To The Food Court: 'I Need To Try This!' - The Takeout",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYmVsTWFFeE9yQ2RURW5WTkE0Y1VSeE1ORVl3YmFnWXBBdVVIY05FelJCWVd1OTQtalJwVWtuZDM0MEtRLVh5N0FOOEFMTV9SVlQzQzAtY3NMbXpEclpYbi1nWllPX3oxUnBBNDJlYV9WVXVlM1A5V0pwalFZclE1NzA0d0lRZmdVbHZfeEVUeThsMTNzSFRV?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by The Takeout • Filed under Sam's Club (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-f0d816c0803d",
-      "title": "Walmart's Sam's Club makes a food court change Costco should copy - TheStreet",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQd2pIS0VSdzVNUE04Q0JxemV5ajA3RTBzdDVQVy10ci1CS2doSTNTTURmSDR5S3pWVkZ3MUJpaXIyN0pad3NTT1hKWjJnWjhpRS1VV1c2cHF2cDAwZ0pfQTJPNjFnSlBNMjZ4NVI0Y2FZaVZ3S3NDNW5Ka0hfcF9OSU1jWThLYXNQY2tfTERR?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by TheStreet • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": [
-        "Brand Crossover"
-      ],
-      "isCrossover": true,
-      "crossoverBrands": [
-        "Costco",
-        "Sam's Club"
-      ],
-      "crossoverBrandSlugs": [
-        "costco",
-        "sams-club"
-      ]
     },
     {
       "id": "official-qsr-coffee-press-78f71859c3cd",
@@ -49248,6 +49266,23 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-4d3a0a2b0f69",
+      "title": "Sam’s Club Has a New Bakery Item Fans Are Calling a ‘Must Have at the Holiday Table’ - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQ0ItOXZ1M3k5ZEVWVUtqQkhyZUJnX1lObHJRLXlUQ0lhZmoxYnJMZWZCMlJXd19pUkJJWGs3NWlRYlRIbU9WOFdwS1RXUzMzdGdob3g3VnMwdHdpdVZCMmZhX1Y5bkc5bjZna3N1QTVPUkhvcFN2c0xOYkhnbjFnUE96RUFrWExBUWp2a0NhMA?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Allrecipes • Filed under Sam's Club (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-e2f8cfc71303",
       "title": "KFC is adding a 12th spice to its secret recipe for 'Dune: Part Three': Menu items, collectibles, and more - Mashable",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB6RHY2V2VCNkpUS2RWaEFWbUM0TjVKU3pYTXp3Y3hXd0kxelZIZjV6eE0tUWUxMU4wRFh2T3NJX1Q4Wl9taWFGR09Ra1lzWDhDTTFrd2kxbmFnNnRWRktyeWlfLUQ?oc=5",
@@ -49363,23 +49398,6 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Real Simple • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-4d3a0a2b0f69",
-      "title": "Sam’s Club Has a New Bakery Item Fans Are Calling a ‘Must Have at the Holiday Table’ - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQ0ItOXZ1M3k5ZEVWVUtqQkhyZUJnX1lObHJRLXlUQ0lhZmoxYnJMZWZCMlJXd19pUkJJWGs3NWlRYlRIbU9WOFdwS1RXUzMzdGdob3g3VnMwdHdpdVZCMmZhX1Y5bkc5bjZna3N1QTVPUkhvcFN2c0xOYkhnbjFnUE96RUFrWExBUWp2a0NhMA?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "Limited-Time Offer",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Allrecipes • Filed under Sam's Club (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -50768,23 +50786,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-21ff0417700d",
-      "title": "Trader Joe’s Brings Back Beloved Ice Cream Treat After Years-Long Disappearance - Parade Magazine",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGt2MXhyQ1k1b1duemltRTJEVGQ3X3NBaW9WSjhhRlNhRzI2QWRQaExNVjhlZGZ0VWNyTW95R3I5WVQ1SW45Uzc5UGowN3Zid1JFbGJKMFcyRXdCcjZLU0c1SXlpWFI3N1VqdzRJbmNJaWxZUU1JN0RtTjBNWWhIM0E4Tm5wbjV4V2dFRXNHTjBoNndfNllfZXBRZWZINHhrV3JhcQ?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-11-25T08:00:00.000Z",
-      "publishedFormatted": "Nov 25, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Parade Magazine • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-7b3852b0b860",
       "title": "Sam’s Club’s New Holiday Sundae Combines Two Classic Desserts for Less Than $2 - Food & Wine",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAtbHhQZjRUMDJvVmJoUV9RTzMyaFdUdkZiOXZ3ZEk0NkJuSDhKSDQtcEdBVDB4OXBCaXVJYzdkeVBKcGZhT05vR0ltSk9BcG9DZ3RjMzBXWEsxdXVNOXg4TXB0WnI4aklQTmhKVGlOUlBTUW9o?oc=5",
@@ -50798,6 +50799,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-21ff0417700d",
+      "title": "Trader Joe’s Brings Back Beloved Ice Cream Treat After Years-Long Disappearance - Parade Magazine",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSGt2MXhyQ1k1b1duemltRTJEVGQ3X3NBaW9WSjhhRlNhRzI2QWRQaExNVjhlZGZ0VWNyTW95R3I5WVQ1SW45Uzc5UGowN3Zid1JFbGJKMFcyRXdCcjZLU0c1SXlpWFI3N1VqdzRJbmNJaWxZUU1JN0RtTjBNWWhIM0E4Tm5wbjV4V2dFRXNHTjBoNndfNllfZXBRZWZINHhrV3JhcQ?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "publishedFormatted": "Nov 25, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Parade Magazine • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -51177,6 +51195,23 @@
       ]
     },
     {
+      "id": "candy-chips-grocery-wire-d29299afbe2d",
+      "title": "Governor Shapiro, Chobani CEO Ulukaya, and Agriculture Secretary Redding Pack Food at Second Harvest Food Bank, Ask Pennsylvanians Who Can to Give Back This Holiday Season - Forth.News",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5wNEJBdThiN3pxbmZfNTFYTDBMWWxQMFVld2tIMHI3di1HVG5ndldHVm5pQmxXRTBuY0U0ekNheVliOExOTmt4OEJYYlNTTnRYazBEeUV4dTJlVFZEOUtfWWY5NlExMWs?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-24T08:00:00.000Z",
+      "publishedFormatted": "Nov 24, 2026",
+      "brand": "Chobani",
+      "brandSlug": "chobani",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Forth.News • Filed under Chobani (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-2b3a7c0d8102",
       "title": "Jimmy John’s Christmas Vacation Feast: Full Menu and What’s Included - tandoorikitchen.com.au",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKX1BnQWZlRjZxMVU1MF9fZ0F1TWZPLU83MHlrVFZRQmtRYjY5T290bGJPS2o4RHYzU2ZubVRVcnl0ak9qWDNxZGtmSlE3dzBfWU1sS080RkxlQWNQSHlwb0hDZl9JcE5QMm05NmY1ZEVJSER5MHc?oc=5",
@@ -51258,23 +51293,6 @@
       "type": "Limited-Time Offer",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Martha Stewart • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-d29299afbe2d",
-      "title": "Governor Shapiro, Chobani CEO Ulukaya, and Agriculture Secretary Redding Pack Food at Second Harvest Food Bank, Ask Pennsylvanians Who Can to Give Back This Holiday Season - Forth.News",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5wNEJBdThiN3pxbmZfNTFYTDBMWWxQMFVld2tIMHI3di1HVG5ndldHVm5pQmxXRTBuY0U0ekNheVliOExOTmt4OEJYYlNTTnRYazBEeUV4dTJlVFZEOUtfWWY5NlExMWs?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-24T08:00:00.000Z",
-      "publishedFormatted": "Nov 24, 2026",
-      "brand": "Chobani",
-      "brandSlug": "chobani",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Forth.News • Filed under Chobani (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -52053,6 +52071,23 @@
       ]
     },
     {
+      "id": "candy-chips-grocery-wire-685c4f5e0bb4",
+      "title": "Chobani’s planned Keurig plant conversion skews Lehigh Valley’s 2026 food numbers - MarketScale",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZGNvb29XWktzQ3RRSDRLRDEtVDM1d2IwczZSSS1mWGNlSG80RGRqM0JUNXBReE1lOFJEck51cU1TMWQ5Q3BkOFpYdV94c2hlZmw3S1dQOEVDeXkxNmhSb3c5QkdGUzZRbnZrWXZuMXdNNEpOblBCLU1ZLV9IVThVUXZWcUphYUNWSFZkNnpHdlY2Z21EUEc5ZG9WQ3JUeEY2UzZGWDlZR3RmcjR0eXZRZ096LXFPQ0lxU3VfOS1uWktSaU0?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-20T08:00:00.000Z",
+      "publishedFormatted": "Nov 20, 2026",
+      "brand": "Chobani",
+      "brandSlug": "chobani",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by MarketScale • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-6c7a2bfa8388",
       "title": "Prospecting: Domino’s Times New Pizza Launch Ahead Of Thanksgiving. - Insideradio.com",
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNSndXaHFSSDNlckRuR09yYU00UXBzLWFnSTZfQmNOR3VnSjFnNGZUVE1jRDF5Y2JHLVdZckYzblFMSmsyNGpRVWNRQlNQOEd0TWxTb3VoZTVVM1dnNnkwRGZkdUJpdjJ2bkVTTUFYQTBUZHQ3amtIYlQyQlhaaTVjeVhFV0xLS1dkM3ZkczBULThFNDdaU25RSFNYWGNhMTdVVC0yV0NIWlYtRXgwRTFmLW1US0JUa1V2UVNRZGJBU0RtWnZnSzFuNkRWYm10d21yWW1hdDBpcjdiLXBxcTFFYTh3?oc=5",
@@ -52151,23 +52186,6 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by MediaPost • Filed under Insomnia Cookies (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-685c4f5e0bb4",
-      "title": "Chobani’s planned Keurig plant conversion skews Lehigh Valley’s 2026 food numbers - MarketScale",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZGNvb29XWktzQ3RRSDRLRDEtVDM1d2IwczZSSS1mWGNlSG80RGRqM0JUNXBReE1lOFJEck51cU1TMWQ5Q3BkOFpYdV94c2hlZmw3S1dQOEVDeXkxNmhSb3c5QkdGUzZRbnZrWXZuMXdNNEpOblBCLU1ZLV9IVThVUXZWcUphYUNWSFZkNnpHdlY2Z21EUEc5ZG9WQ3JUeEY2UzZGWDlZR3RmcjR0eXZRZ096LXFPQ0lxU3VfOS1uWktSaU0?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-20T08:00:00.000Z",
-      "publishedFormatted": "Nov 20, 2026",
-      "brand": "Chobani",
-      "brandSlug": "chobani",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by MarketScale • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -52404,6 +52422,23 @@
       ]
     },
     {
+      "id": "candy-chips-grocery-wire-9da104092f14",
+      "title": "The High-Protein Sam’s Club Food Court Find You May Have Missed - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5adDVNeXJWM3FOS0ppbGd4UGt2SHdOa293VVM1WFVCMVBrVHJRM01hQmZRYTFhM1JENExYT3V1TkUwWWgtZ2RMdHMtNGpKUEtKUk1xUnRCNFUya0ZiX0Zn?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-19T08:00:00.000Z",
+      "publishedFormatted": "Nov 19, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Sporked • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-d5e1e86466c3",
       "title": "When does Jimmy John's Christmas Vacation meal come out? What's in it? - Asbury Park Press",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNd2RxdzZLS3JRUDdscWdzTWJ4OFRWV2l0WUFuMm5rVHpIVldjNjRVVWJJbVFDTjk3eUk3ZnptOUVJZDA3SGNfaGRCaU1PckpEUHI3MlF2QWw0VC0xZlBTTkZpcXpWeFQtWGpmNUNSY1ZMQm1wZnJ6REJ0NE92TlhJZTBmWTdoYXJwMXI5T01HM045OGh4c0NIZFhVTjRMbWN3OEVaN2hfS2FPYjFVRkZodGpabVdONWhWWWxCZnQ3N2x1QQ?oc=5",
@@ -52502,23 +52537,6 @@
       "type": "News",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by https://docksiderestaurant.com.au/ • Filed under Coca-Cola (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-9da104092f14",
-      "title": "The High-Protein Sam’s Club Food Court Find You May Have Missed - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5adDVNeXJWM3FOS0ppbGd4UGt2SHdOa293VVM1WFVCMVBrVHJRM01hQmZRYTFhM1JENExYT3V1TkUwWWgtZ2RMdHMtNGpKUEtKUk1xUnRCNFUya0ZiX0Zn?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-19T08:00:00.000Z",
-      "publishedFormatted": "Nov 19, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Sporked • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -53156,6 +53174,40 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-a997d26527cd",
+      "title": "This Sam's Club Bakery Find Deserves More Attention Than It Gets - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQVlDa253azN2NnAtVWwzZHNkTUZMMFJHWENZWTc4aThxY1VsRGxhbi1ySk1kWUdJS2p1N2V1SElVMF9NNzktS2NhODlVRHgtOEtUd2QxOGhpQXl3VHFLaHdpRGNXR3dlcnE0ZGZqLVQ1RzdWdVgwV3lnSjctSHluMDQxQmJUc3U5b1FGUTh3?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "publishedFormatted": "Nov 16, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Mashed • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-12fe416cac8f",
+      "title": "India scrutinises Red Bull’s sugar levels as ‘energy drink’ dispute escalates - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMXZ1eVROenBoZGx1Yllra2E3R29WVy1uMU5UejhFTFhVNHBNcE1oZjFIQkRrNi1OcklVaGtTSGQzU2pNSmwwcUZpTWtXMzh6S2VUZDdub0E1NUxrVWVvSGR0b2Q1cThGTVo4dGVpNXNXWXZ0NW1jaVgtU2V5bzdEeFZyY3VNQk9vd19IbTZxZjBmLWdVOFZNelFNcTliZE8tbjNPX3VYT3RZZ3dJYVJQWS1BT2xINDJ1LTFr?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "publishedFormatted": "Nov 16, 2026",
+      "brand": "Red Bull",
+      "brandSlug": "red-bull",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Reuters • Filed under Red Bull (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-e235406a6a33",
       "title": "Chicago hot dog king Portillo's closes 3 Houston-area restaurants - CultureMap Houston",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQnRPQzNzaS1CeEFlUVZKWTdNbXFNYVBORk9ON0NpYjFlNUc4OHFnR2NZVG9Sa2VUd0NOcFJ5XzVaZlBMVDl5cENBd0ZWSjVrT2NESFRsU1lzcFhBcVVEYkFuWGRoZklJWWxER1Rkb0lOcjJBb1pLRUtwUF9LamwyZG9RMjZYZ2dWXzhnUkZ1VkVoWFotcFc1QU54aV9WVFU?oc=5",
@@ -53224,36 +53276,36 @@
       "tags": []
     },
     {
-      "id": "candy-chips-grocery-wire-a997d26527cd",
-      "title": "This Sam's Club Bakery Find Deserves More Attention Than It Gets - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQVlDa253azN2NnAtVWwzZHNkTUZMMFJHWENZWTc4aThxY1VsRGxhbi1ySk1kWUdJS2p1N2V1SElVMF9NNzktS2NhODlVRHgtOEtUd2QxOGhpQXl3VHFLaHdpRGNXR3dlcnE0ZGZqLVQ1RzdWdVgwV3lnSjctSHluMDQxQmJUc3U5b1FGUTh3?oc=5",
+      "id": "candy-chips-grocery-wire-3e9a5fc4f59b",
+      "title": "7 Items To Buy From the Sam’s Club Bakery Section (And 3 To Skip) - Parade Magazine",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YcWpvLXFuM2p0YUt1X3Y1M3RrU2RabUtKOEhoMllCZTBZVEFzZXhMZXFxNUhhUUY3M1d3ekg3eFc4M0JBR1lhblJfNVRYZ1c3bV9manJxeGZVZ2FPSm1YWno4dw?oc=5",
       "sourceId": "candy-chips-grocery-wire",
       "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
       "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "publishedFormatted": "Nov 16, 2026",
+      "publishedAt": "2026-11-15T08:00:00.000Z",
+      "publishedFormatted": "Nov 15, 2026",
       "brand": "Sam's Club",
       "brandSlug": "sams-club",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by Mashed • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Parade Magazine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
     {
-      "id": "candy-chips-grocery-wire-12fe416cac8f",
-      "title": "India scrutinises Red Bull’s sugar levels as ‘energy drink’ dispute escalates - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMXZ1eVROenBoZGx1Yllra2E3R29WVy1uMU5UejhFTFhVNHBNcE1oZjFIQkRrNi1OcklVaGtTSGQzU2pNSmwwcUZpTWtXMzh6S2VUZDdub0E1NUxrVWVvSGR0b2Q1cThGTVo4dGVpNXNXWXZ0NW1jaVgtU2V5bzdEeFZyY3VNQk9vd19IbTZxZjBmLWdVOFZNelFNcTliZE8tbjNPX3VYT3RZZ3dJYVJQWS1BT2xINDJ1LTFr?oc=5",
+      "id": "candy-chips-grocery-wire-e5bf246aa345",
+      "title": "The 7 Sam's Club Bakery Items Worth Bringing Home—and the 3 to Leave Behind - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMkJzZkVPamQ5cXA0RWFEMXF4aW1mQ1FIQWwxQzJmREhkcHZ5N1l5cU5oTFpJb2t6emRlWnhhN29BekNWb0VFMUtfaXJIZmZfaTZpUzNVY3FjdkczR0pVQ2l2SFNwZVJEMThkUEJaR0tVc3R1bmNQaWQ0aU53eHRXdV84WUxKcXc?oc=5",
       "sourceId": "candy-chips-grocery-wire",
       "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
       "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "publishedFormatted": "Nov 16, 2026",
-      "brand": "Red Bull",
-      "brandSlug": "red-bull",
+      "publishedAt": "2026-11-15T08:00:00.000Z",
+      "publishedFormatted": "Nov 15, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
       "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Reuters • Filed under Red Bull (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Yahoo • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -53305,40 +53357,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Tasting Table • Filed under Chili's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-3e9a5fc4f59b",
-      "title": "7 Items To Buy From the Sam’s Club Bakery Section (And 3 To Skip) - Parade Magazine",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YcWpvLXFuM2p0YUt1X3Y1M3RrU2RabUtKOEhoMllCZTBZVEFzZXhMZXFxNUhhUUY3M1d3ekg3eFc4M0JBR1lhblJfNVRYZ1c3bV9manJxeGZVZ2FPSm1YWno4dw?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-15T08:00:00.000Z",
-      "publishedFormatted": "Nov 15, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Parade Magazine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-e5bf246aa345",
-      "title": "The 7 Sam's Club Bakery Items Worth Bringing Home—and the 3 to Leave Behind - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMkJzZkVPamQ5cXA0RWFEMXF4aW1mQ1FIQWwxQzJmREhkcHZ5N1l5cU5oTFpJb2t6emRlWnhhN29BekNWb0VFMUtfaXJIZmZfaTZpUzNVY3FjdkczR0pVQ2l2SFNwZVJEMThkUEJaR0tVc3R1bmNQaWQ0aU53eHRXdV84WUxKcXc?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-15T08:00:00.000Z",
-      "publishedFormatted": "Nov 15, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Yahoo • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -53555,6 +53573,23 @@
       "tags": []
     },
     {
+      "id": "diners-casual-wire-7ee381ca0f48",
+      "title": "First Watch is launching a mobile-exclusive weekday menu - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOXzJFcG53eEdSb2MtT2xHaTVyUnl1R3JCRG1tU2d5dzR0LUVBcFdSU2Zma0Y1dElGZm9zYUhMN3IwVUt2VkRoUEl1V3hRMDEyWHl3WXNwb2h6SDhsVm15U3ZPbzcyUnpjVnNST3NQa0NJWkV1NHRScjZkMGhCSUdxR0NONUh2NHJxQ2tRODNxZ0EzWk5Y?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "publishedFormatted": "Nov 12, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under First Watch (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "candy-chips-grocery-wire-d4ecdab70e4a",
       "title": "The Best Sam’s Club Bakery Items Of 2026 (So Far) - Sporked",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOX0k5Tmp2REZkbW5fNlFEQlRWRVB4enBSVTN3NFZROFp6NWdFNW12cG85dklqRllVYXVkdFFRd1M2RUhSYUpNLW9sMS10WHc4MGF2UDlSeGpSOUZQcF8zN1pZcE9LXzdvUTkwWGo5ZGJkMHE5aDlSR0x2YnNySWFoaA?oc=5",
@@ -53568,6 +53603,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Sporked • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-bd9c213c762a",
+      "title": "This $23 Champagne From Sam’s Club Is the Budget-Friendly Bottle You Need for the Holidays - Food & Wine",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1DUGZRcFo4ODB5OW50NFBzWDc3UUdwU0hzVzdNMmJ4NmVHNlQtTzZQNGh3eWRxOTdZY1VVNnZ6cVhTLV92ZXV5VHY2ZGhEZC1iZmkzS3htdUlGczNYOFhGMXF6R19pTmdzdWZuSGY1enZidTJfNS1jSw?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "publishedFormatted": "Nov 12, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -53640,23 +53692,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-7ee381ca0f48",
-      "title": "First Watch is launching a mobile-exclusive weekday menu - Nation’s Restaurant News",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOXzJFcG53eEdSb2MtT2xHaTVyUnl1R3JCRG1tU2d5dzR0LUVBcFdSU2Zma0Y1dElGZm9zYUhMN3IwVUt2VkRoUEl1V3hRMDEyWHl3WXNwb2h6SDhsVm15U3ZPbzcyUnpjVnNST3NQa0NJWkV1NHRScjZkMGhCSUdxR0NONUh2NHJxQ2tRODNxZ0EzWk5Y?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "publishedFormatted": "Nov 12, 2026",
-      "brand": "First Watch",
-      "brandSlug": "first-watch",
-      "type": "News",
-      "category": "Breakfast & Diners",
-      "excerpt": "Reported by Nation’s Restaurant News • Filed under First Watch (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-a1505b006ec7",
       "title": "Denny's wants to make the holidays easier with this ready-to-eat feast - USA Today",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQamxjei1KajUxQ1FoazFCQ1pSYXI4V0hxdDlXNTJPNHNnbGhkMnBGb3pCZ2tCWkRnZlM3em55a28zSlJ1X05qT3BWZEd1SC1BMUdxWGVGcUM2N1FYRWI3M09NeWRGNHVsM3dLZkNINVdtZ1ktamxJdFk5Y0dWQ0lhQjNlUUFQN0FHYWdRWXFMYTdkLXBIUElzaVJzRGgyWkxaOENVWjRBeWt1NzRiZUNReGlR?oc=5",
@@ -53687,23 +53722,6 @@
       "type": "News",
       "category": "Pizza & Italian",
       "excerpt": "Reported by Tasting Table • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-bd9c213c762a",
-      "title": "This $23 Champagne From Sam’s Club Is the Budget-Friendly Bottle You Need for the Holidays - Food & Wine",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1DUGZRcFo4ODB5OW50NFBzWDc3UUdwU0hzVzdNMmJ4NmVHNlQtTzZQNGh3eWRxOTdZY1VVNnZ6cVhTLV92ZXV5VHY2ZGhEZC1iZmkzS3htdUlGczNYOFhGMXF6R19pTmdzdWZuSGY1enZidTJfNS1jSw?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "publishedFormatted": "Nov 12, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -54322,23 +54340,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-6ab012d26d0e",
-      "title": "Super-Thick Chocolate Chip Cookies Recipe, à la Levain Bakery - Serious Eats",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5zZGJFS2JFWXNHcWp3WllEQzdQUlpobjFqQWpjMWtpRlBlMmVNZUJKRHktWlVRR290QjAwbndhdk5tbWVxUHJmMjBkN2VQRVdPbHgyR2JuekI5SENaUG1FYlBXSWFuLTY5VWNsNEhuYUFMRExYTVNr?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-11-07T08:00:00.000Z",
-      "publishedFormatted": "Nov 7, 2026",
-      "brand": "Levain Bakery",
-      "brandSlug": "levain-bakery",
-      "type": "News",
-      "category": "Chips & Crisps",
-      "excerpt": "Reported by Serious Eats • Filed under Levain Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-c4240a067890",
       "title": "HARIBO Is Launching 5 New Gummies & They’re Coming To Dollar Tree First - Sporked",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTl8xSk9YQU05QmhCOGtIZXY1VDlmM0ZqUXZtd0ZuZVk0RkM2dW1YUVB2WC1OOUN6XzJVQ0ZuZHBkMXpKTGpXdWd0VmJjbkU2amZNZnVoY1lPYlBFVHdxNW9Ocm90dC14VDByT3NWdkE2RW9wenlydnFDcmtQdE4zZ093LW5BSEFVQWNpTnZDeXZmYXkwVHppOWhpSlh3Zw?oc=5",
@@ -54356,6 +54357,23 @@
       "tags": []
     },
     {
+      "id": "rotating-bakeries-scoops-wire-6ab012d26d0e",
+      "title": "Super-Thick Chocolate Chip Cookies Recipe, à la Levain Bakery - Serious Eats",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5zZGJFS2JFWXNHcWp3WllEQzdQUlpobjFqQWpjMWtpRlBlMmVNZUJKRHktWlVRR290QjAwbndhdk5tbWVxUHJmMjBkN2VQRVdPbHgyR2JuekI5SENaUG1FYlBXSWFuLTY5VWNsNEhuYUFMRExYTVNr?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-11-07T08:00:00.000Z",
+      "publishedFormatted": "Nov 7, 2026",
+      "brand": "Levain Bakery",
+      "brandSlug": "levain-bakery",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by Serious Eats • Filed under Levain Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-ab8fa5b04959",
       "title": "Freddy's launches value menu in select markets - meat+poultry",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYVUySzB1Z0hQMnI2ZlBYZlBZcXBURTdXbFZ2ZWF3cUJlTEJmMldJWXJFaTR2NjFUMWNXdEtQa1p2NlpUUkF5ZEF0ekNjakRxejRvMUkwMWFzSDlnclhuRVdSWDc3VTNlMXZrUnVmZG1IRFQ2dno2ZE5XZjNNUWx1SFlYaFU5QXAwYmIzSF9uM0hGdw?oc=5",
@@ -54369,6 +54387,23 @@
       "type": "Limited-Time Offer",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by meat+poultry • Filed under Freddy's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-186f77d061d4",
+      "title": "Chobani: A Different Company, Same Ethos - Food Processing",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRnJMbHZVUXRDLWZUS2kwRWpEOVc2ZE5CMnI1MmNsRG14ejZ3MmJTRUpENzBoLVVIcU02MS1VLXVrYVhXVzJLVHo0MldYalRROGY0SEFZRGRvTUdKU1cxNWJHQmxJS0pIT2U4TE9aaTVsMUZ2aXhQVmlYMDlncERCczVuZG9QbExtTDh3M29DQUJfNWk3VmsxN01ndHdUODlvMm9tdmk5R09xWE9pSFRaLXZlTmpuZw?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-06T08:00:00.000Z",
+      "publishedFormatted": "Nov 6, 2026",
+      "brand": "Chobani",
+      "brandSlug": "chobani",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Food Processing • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -54450,23 +54485,6 @@
         "coca-cola",
         "dr-pepper"
       ]
-    },
-    {
-      "id": "candy-chips-grocery-wire-186f77d061d4",
-      "title": "Chobani: A Different Company, Same Ethos - Food Processing",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRnJMbHZVUXRDLWZUS2kwRWpEOVc2ZE5CMnI1MmNsRG14ejZ3MmJTRUpENzBoLVVIcU02MS1VLXVrYVhXVzJLVHo0MldYalRROGY0SEFZRGRvTUdKU1cxNWJHQmxJS0pIT2U4TE9aaTVsMUZ2aXhQVmlYMDlncERCczVuZG9QbExtTDh3M29DQUJfNWk3VmsxN01ndHdUODlvMm9tdmk5R09xWE9pSFRaLXZlTmpuZw?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-06T08:00:00.000Z",
-      "publishedFormatted": "Nov 6, 2026",
-      "brand": "Chobani",
-      "brandSlug": "chobani",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Food Processing • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "coffee-sweets-wire-e6db765871a8",
@@ -54961,6 +54979,36 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-fc204d64f682",
+      "title": "Pop-Tarts, Cheerios and Snickers pair up for new launches - BakeryAndSnacks.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOeHF0WEVrUWxaV045SDAxVUFNTUtjdTQxYkdQNnllMDhtd1FHblpROW5Rc3c2bElfVUtJUWltQkFuUWh2MFJGYlFpdUxKYk1COWJ2SEVBazNweVdwYW1RN2laMEFDd2lMM2RLZ29Eczl3UTg3STFfRjBXRU9SblBPUm5JeFN6OC14M3FKR01KWTZ5MlhERGZKZ0NFb1ZuTTBFYmxOU2VPSWFaWFN2MW9BWg?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-11-02T08:00:00.000Z",
+      "publishedFormatted": "Nov 2, 2026",
+      "brand": "Pop-Tarts",
+      "brandSlug": "pop-tarts",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by BakeryAndSnacks.com • Filed under Pop-Tarts (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Pop-Tarts",
+        "Snickers",
+        "Cheerios"
+      ],
+      "crossoverBrandSlugs": [
+        "pop-tarts",
+        "snickers",
+        "cheerios"
+      ]
+    },
+    {
       "id": "casual-convenience-coffee-wire-5b15cce7a131",
       "title": "Florida woman goes to Texas Roadhouse for a baked potato. Then she reads the fine print at the bottom of the menu: 'Slightly disappointed' - The Mary Sue",
       "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPS2F0RHFHZnZNMzM1dHRYcDNCWHFxVERCaHB5a2N5MElGWnhQdzZLT19nelNNOEtYYlpLZGZWMnhyZHViUE03Tmg3NTh6XzBwOFZCT2hTUHQ4N1dBT3RlX0tPdWlZV2FXNWhMZWZ6SUJtUkptRV90bU03aXpJTXJWZU9zQ1lPV3IwUG5DdVRNYmxNbWVuOEtlWXNRQmVwRjZuTXE1WEp0VzFwOGEtUDk5UVpZRlVaNE9NUERYRl9URlVpV3FESjN2OW8xRVE4T19Ec3g0VTV6Wld1UXVDaVlHcy0yT2p4NXlxMXZROE5Nd3ZmZWpQ?oc=5",
@@ -55055,36 +55103,6 @@
       "excerpt": "Reported by SILive.com • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-fc204d64f682",
-      "title": "Pop-Tarts, Cheerios and Snickers pair up for new launches - BakeryAndSnacks.com",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOeHF0WEVrUWxaV045SDAxVUFNTUtjdTQxYkdQNnllMDhtd1FHblpROW5Rc3c2bElfVUtJUWltQkFuUWh2MFJGYlFpdUxKYk1COWJ2SEVBazNweVdwYW1RN2laMEFDd2lMM2RLZ29Eczl3UTg3STFfRjBXRU9SblBPUm5JeFN6OC14M3FKR01KWTZ5MlhERGZKZ0NFb1ZuTTBFYmxOU2VPSWFaWFN2MW9BWg?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-11-02T08:00:00.000Z",
-      "publishedFormatted": "Nov 2, 2026",
-      "brand": "Pop-Tarts",
-      "brandSlug": "pop-tarts",
-      "type": "Limited-Time Offer",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by BakeryAndSnacks.com • Filed under Pop-Tarts (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": [
-        "Brand Crossover"
-      ],
-      "isCrossover": true,
-      "crossoverBrands": [
-        "Pop-Tarts",
-        "Snickers",
-        "Cheerios"
-      ],
-      "crossoverBrandSlugs": [
-        "pop-tarts",
-        "snickers",
-        "cheerios"
-      ]
     },
     {
       "id": "chicken-wings-wire-ff8c44103ae2",
@@ -56864,23 +56882,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-825ad0fc9946",
-      "title": "Trader Joe’s Has a New $4 Snack I Can’t Stop Eating - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE41bWRhVHd5ZnRuR1FNLTRJS0F3ZXd5bnpjWng1aTcxVDRnZFBvY1ZwM2ttZ2pYYUx3c0Q0OGtSbHhuOEhIVk9UUHZhOFVKakVCQUl6V2Fta3JzRHJKME95X29RNDdaQ1lCdTJVeHNHbGtIeGs?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-10-11T07:00:00.000Z",
-      "publishedFormatted": "Oct 11, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-ac35f7812425",
       "title": "When Agency Guidance Isn’t Enough: How the Seventh Circuit’s Chobani… - Kelley Drye & Warren LLP",
       "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOOU4zaVZ2d05LZjExN1VMeEhQeDNweE5GMzFrOG5PNndyRHdzcWdCRzVJVklpZ0VwTnQtWmk4T1QtSGcxODNxYVNmLXdtd1JBLXpfaXZGVXNfSXBYdGRGYlpSVW1HUVRwUWZCNnZld1BQUjhjMU40dXo4TFNSei1fNE8yTzZhclF1T21Xd0taVEJwU0NQb2dpSmhlcmZCS05wY3ZGbWRLUkVpRjBoUUJHNVlzNWN3b3hUS2VfSmFMaHlvUlE5Wk95YTBDUDdZdUp1OW5JbGwtSHNvWVNsbm1QU1BEenFqYVN4b0F0Z3k3UEhDcWFlVnk2RUNSakFCUE0?oc=5",
@@ -56894,6 +56895,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Kelley Drye & Warren LLP • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-825ad0fc9946",
+      "title": "Trader Joe’s Has a New $4 Snack I Can’t Stop Eating - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE41bWRhVHd5ZnRuR1FNLTRJS0F3ZXd5bnpjWng1aTcxVDRnZFBvY1ZwM2ttZ2pYYUx3c0Q0OGtSbHhuOEhIVk9UUHZhOFVKakVCQUl6V2Fta3JzRHJKME95X29RNDdaQ1lCdTJVeHNHbGtIeGs?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-10-11T07:00:00.000Z",
+      "publishedFormatted": "Oct 11, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -56960,6 +56978,23 @@
       ]
     },
     {
+      "id": "candy-chips-grocery-wire-5331494c15bb",
+      "title": "Seventh Circuit’s Franco v. Chobani Decision Confirms That FDA Enforcement Discretion Is No Shield Against Consumer Class Actions - Skadden, Arps, Slate, Meagher & Flom",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR0s2dU9YWVBkUUI4Wnk4dmxMU1ZVOFNLRFVCZ2laazY5MTFxWnJ0eEFHak4ydGZWLXpSZXZwRnItdDMwc1FrNHN6LXJZT2FQUzRtS0laVUVNcHpxVXZsRC1IQkowMHNEOFlJc2lBbWNRSGhIOGdHY3I4RlVHVkVmdkFkdmd6dl9PT3JpNUgxalhRSjhJX24zVE4xLW0?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-10-08T07:00:00.000Z",
+      "publishedFormatted": "Oct 8, 2026",
+      "brand": "Chobani",
+      "brandSlug": "chobani",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Skadden, Arps, Slate, Meagher & Flom • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "official-sitdown-grocery-press-5ba5c3d2afe7",
       "title": "Red Lobster Brings More Value to the Table this October with $1 Appetizers, NEW Late Night Happy Hour and Kids Eat Free for Halloween - Red Lobster",
       "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNWHAweXlfWndNSFZFdUNNZV9RWlBXblE4LUQ4NVZTbThGZ0FUZmktZFZDRkxuMGpIY1lyekV3a05semw4Qm5KNnlzSU1WUFByc3NTZjZVY3BkRXl3Wm5HNVJ0SHdQT3NINHlKM1R4QXdxZXdPRGVIbzB0MG40a2psVnZEcGFpa1hld3VXYmRmelNyckZxQ210RDBuLUxac2tpV2JPVVF2Y1M0M2RHQ1pxQVJmcEE4NHVJMmp2TGloZnIyN2ZYQWZmaURESmc3X2pIS3BSQjN3S1M1aXZMRTh2NTdlZnI1WHE0UFJrclBRLThrNUYtb0trSHA5cHNTM0I1Y0Vzamh0eEptT3lGQkVYUWtrODRFdw?oc=5",
@@ -57024,23 +57059,6 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by OregonLive.com • Filed under Voodoo Doughnut (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-5331494c15bb",
-      "title": "Seventh Circuit’s Franco v. Chobani Decision Confirms That FDA Enforcement Discretion Is No Shield Against Consumer Class Actions - Skadden, Arps, Slate, Meagher & Flom",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR0s2dU9YWVBkUUI4Wnk4dmxMU1ZVOFNLRFVCZ2laazY5MTFxWnJ0eEFHak4ydGZWLXpSZXZwRnItdDMwc1FrNHN6LXJZT2FQUzRtS0laVUVNcHpxVXZsRC1IQkowMHNEOFlJc2lBbWNRSGhIOGdHY3I4RlVHVkVmdkFkdmd6dl9PT3JpNUgxalhRSjhJX24zVE4xLW0?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-10-08T07:00:00.000Z",
-      "publishedFormatted": "Oct 8, 2026",
-      "brand": "Chobani",
-      "brandSlug": "chobani",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Skadden, Arps, Slate, Meagher & Flom • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -57316,6 +57334,23 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-2b838566edd4",
+      "title": "Sam’s Club’s October Finds Are Here — These Are the 6 We Can’t Wait to Try - Food & Wine",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE05dnNoalpQYkllTVJWckkwSXdJa3pXd1VvVk45bjdqRjFqU1Jla0JpcnhidTBBZUpaVVhzU0pSSGZrWkRIYUhrd0RVbzVmZnZNZDU4OG5QYzJ2cFdubFMwdXFBTk1IYmlld1hMYUhqaU5JajNpVjJhaQ?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-10-01T07:00:00.000Z",
+      "publishedFormatted": "Oct 1, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "official-cpg-snacks-press-ebe6e17404bf",
       "title": "Reese's is on the Hunt to Find the Trick-or-Treatiest Street in America - The Hershey Company",
       "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONlZaaDlYT2ZqTy1zMkZjZDB5VC1VZ2FyZjJ1RU5ZOWItUURYMDlOM1dkQVY4NFJ0V3lBZGtRcGlhNkNPaXhKai1NdTltZHVtYkRIVEFDV19uTkZPSVdObEdlYTdvNExRZEZrU1RqRnYxdDFBbWIzTEVrZWpZdTd2ak11YnNUaW1LM2ZOaUxwM1pjdDZPem5KVGJ4Qmtaa205WHR0RlVwRUQ1cG53dmdlM1pMZzFSbHczeTVLZVBWb010OUxjZFl3cVZsWm14dThaSFVMbjd2YnV6Z1dvbmY2SlJ1RUtNN25fZlE?oc=5",
@@ -57410,23 +57445,6 @@
         "coca-cola",
         "dr-pepper"
       ]
-    },
-    {
-      "id": "candy-chips-grocery-wire-2b838566edd4",
-      "title": "Sam’s Club’s October Finds Are Here — These Are the 6 We Can’t Wait to Try - Food & Wine",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE05dnNoalpQYkllTVJWckkwSXdJa3pXd1VvVk45bjdqRjFqU1Jla0JpcnhidTBBZUpaVVhzU0pSSGZrWkRIYUhrd0RVbzVmZnZNZDU4OG5QYzJ2cFdubFMwdXFBTk1IYmlld1hMYUhqaU5JajNpVjJhaQ?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-10-01T07:00:00.000Z",
-      "publishedFormatted": "Oct 1, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "regional-burger-mexican-wire-3e011fc91f8c",
@@ -57765,9 +57783,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
-      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-c2a70edbdfdb",
+      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDZHd0sxd2JobFZRZDRzZTExYjZhckJqaTB3M1IxaG9YU2pXSGR6NERWS0VKdHVrOVdqR0ZFVFI4R0tLcFhFSzV2UzZMektCOVZnOEI1YUVuV3ZGZnFMUjV1R1VQYzBpQ2tjSjEwN2w0aFQ0THpfWkZZOEcwVVRQNFM5Q3JyazFVTW1PQWZlWURoZw?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -57777,7 +57795,24 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by www.foodrepublic.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-9cd779da4eab",
+      "title": "Sam’s Club Has a ‘Decadent’ New Bakery Treat That Fans Call a ‘10 Out of 10’ - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01SnkzZDRGMWhrc2FCYmVTZXU0Njg4YjFMeXNPdjlPUkxSa2Vxc3FkaF83X0lLODF5RXljUVJGbEZHNEw3dEZCeFZXcDR2RnhKdUlGdVROMlhUYmtoajRlbnVoSVJkVUlqVHJqQVNHYUxkdGtnSkE?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-09-22T07:00:00.000Z",
+      "publishedFormatted": "Sep 22, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Allrecipes • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -57812,23 +57847,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Real Simple • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "candy-chips-grocery-wire-9cd779da4eab",
-      "title": "Sam’s Club Has a ‘Decadent’ New Bakery Treat That Fans Call a ‘10 Out of 10’ - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01SnkzZDRGMWhrc2FCYmVTZXU0Njg4YjFMeXNPdjlPUkxSa2Vxc3FkaF83X0lLODF5RXljUVJGbEZHNEw3dEZCeFZXcDR2RnhKdUlGdVROMlhUYmtoajRlbnVoSVJkVUlqVHJqQVNHYUxkdGtnSkE?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-09-22T07:00:00.000Z",
-      "publishedFormatted": "Sep 22, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Allrecipes • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60296,6 +60314,23 @@
       "tags": []
     },
     {
+      "id": "candy-chips-grocery-wire-6548e26a2ea8",
+      "title": "Sam's Club's New Sundae Is Inspired by an All-American Dessert — and Costs Under $2 - Food & Wine",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zUzBNWTlxWWh2VjBYUXFkajdYSk1xX2xUMVJNQllBOFh0eW1qZ25LamJ2dVBhZG42ZzJxdENDemlZei10Z0xWQXktMm1kUXdjdkRtalhNbVhMMnBRRzVHUU9INzQxU3RiTE9CTnY5QThNWVdwbFE?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-06-29T07:00:00.000Z",
+      "publishedFormatted": "Jun 29, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-9e4cf61a796d",
       "title": "Canada Settles the Debate: Introducing the SubDog™ - Yes, It’s a Sandwich - Subway Newsroom",
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSndxMFgwOXdyVDBNS0xqTWFUQk9LQjVEQ2psQlVONzltanYxVFhwM1dJY2ZZdFB0VVEwLXFKX1BnQ2V5R01pakxuZThicTdsQkIybWEzUlRkcFRmRDNBZ2k5VjNHY3poZjhmVG1QY1JZR18waUdQSmdSaXA2dURod2RKWFdObjA4TEhWZWhRZi1idjZaZ3JNaVNqUXJwUFRxcnkwUkZxVHZtd1hCRWYwanI3X1Zhck9hT1JB?oc=5",
@@ -60356,23 +60391,6 @@
         "coca-cola",
         "dr-pepper"
       ]
-    },
-    {
-      "id": "candy-chips-grocery-wire-6548e26a2ea8",
-      "title": "Sam's Club's New Sundae Is Inspired by an All-American Dessert — and Costs Under $2 - Food & Wine",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zUzBNWTlxWWh2VjBYUXFkajdYSk1xX2xUMVJNQllBOFh0eW1qZ25LamJ2dVBhZG42ZzJxdENDemlZei10Z0xWQXktMm1kUXdjdkRtalhNbVhMMnBRRzVHUU9INzQxU3RiTE9CTnY5QThNWVdwbFE?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-06-29T07:00:00.000Z",
-      "publishedFormatted": "Jun 29, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "official-sitdown-grocery-press-55dfd3988204",
