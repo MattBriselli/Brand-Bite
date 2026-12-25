@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-25T10:41:07.745Z",
-  "totalItems": 3211,
+  "lastSyncedAt": "2026-12-25T12:18:00.025Z",
+  "totalItems": 3217,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -226,8 +226,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Nerds+Gummy%22+OR+%22Snickers%22+OR+%22Twix%22+OR+%22Skittles%22+OR+%22Haribo%22+OR+%22Ruffles%22+OR+%22Fritos%22+OR+%22Tostitos%22+OR+%22Cinnamon+Toast+Crunch%22+OR+%22Chobani%22+OR+%22Favorite+Day%22+OR+(%22Sam%27s+Club%22+(food+OR+bakery+OR+cafe+OR+snack+OR+dessert+OR+sundae))+OR+(%22Red+Bull%22+(flavor+OR+edition+OR+%22energy+drink%22+OR+can+OR+grocery)))+(new+OR+flavor)+-F1+-%22Formula+1%22+-MLS+-%22Red+Bull+New+York%22+-soccer+-soundtrack&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "error": "HTTP 429",
-      "count": 61
+      "count": 24
     },
     {
       "id": "casual-convenience-coffee-wire",
@@ -351,6 +350,81 @@
     }
   ],
   "items": [
+    {
+      "id": "eatthis-c70ff645f032",
+      "title": "10 Restaurant Chains That Ruled Family Dining in the 1970s",
+      "url": "https://www.eatthis.com/restaurant-chains-household-names-seventies/",
+      "sourceId": "eatthis",
+      "sourceName": "Eat This, Not That!",
+      "sourceBadgeColor": "#059669",
+      "publishedAt": "2026-12-25T12:15:49.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Where do you want to go for dinner? If you traveled back in time to the 1970s and asked the same question, you might be surprised by how many familiar restaurant names you’d hear. McDonald’s and KFC were major players then, just like they are now. Others, though, didn’t make it through the next half-century.",
+      "image": "https://www.eatthis.com/wp-content/uploads/sites/4/2022/10/howard-johnsons-restaurant.jpg?quality=82&strip=all&w=640",
+      "tags": [
+        "Restaurants"
+      ]
+    },
+    {
+      "id": "tastingtable-f9d0adee386d",
+      "title": "6 Refrigerated Pastas From Costco, Ranked",
+      "url": "https://www.tastingtable.com/2350265/costco-refrigerated-pasta-ranked/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-25T11:20:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "Review",
+      "category": "Pizza & Italian",
+      "excerpt": "We scoured Costco's refrigerated aisle in search of best pastas. Most options were good, but our favorite was flavor-packed stuffed pasta. And it's not lobster!",
+      "image": "https://www.tastingtable.com/img/gallery/6-refrigerated-pastas-from-costco-ranked/l-intro-1797598473.jpg",
+      "tags": [
+        "Costco",
+        "Reviews"
+      ]
+    },
+    {
+      "id": "tastingtable-e63da5e9ce28",
+      "title": "The Hearty Filet-O-Fish Rival That Beats McDonald's By Miles",
+      "url": "https://www.tastingtable.com/2350601/hearty-filet-o-fish-rival-beats-mcdonalds-captain-ds/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-25T11:00:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "According to Tasting Table's reviewer, one hearty fast food fish sandwich outshone the McDonald's Filet-O-Fish in every category - size, texture, and taste.",
+      "image": "https://www.tastingtable.com/img/gallery/the-hearty-filet-o-fish-rival-that-beats-mcdonalds-by-miles/l-intro-1797613035.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "pizza-subs-wire-883474124446",
+      "title": "The Best Sandwich at Firehouse Subs, According to the Brand’s President - Yahoo Lifestyle Canada",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQmlDSWZqOFNsZ1NKT3dRakNOdTN0Q2ZXeWNEX0NycjdfamdMTW4xR08wUHFCU3BCWHAtOVlSMmg0cDhpeW5ndzhjSUlHcDFqN1FfUEJobVdsRXZOTGdhSHFmbFlWQmpIdEo1THh1UTdPdDhCd2RLUmdXR21sZlMyNWU5VmFra3c?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-25T11:00:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Firehouse Subs",
+      "brandSlug": "firehouse-subs",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Yahoo Lifestyle Canada • Filed under Firehouse Subs (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
     {
       "id": "burger-taco-wire-843e3d78467e",
       "title": "This fast food chain is fostering meaningful cultural exchange with tacos - PennLive.com",
@@ -3542,6 +3616,23 @@
       "tags": []
     },
     {
+      "id": "burger-taco-wire-3bd369fce3c3",
+      "title": "Taco Bell launches revamped value menu with 10 items under $3 - AL.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSHRuR0o5cllKZGFjcy1ZazFMTW1TMExGNUNCS19xbmZ4X01vemJiVFdPOFhhVXJkM0E1UUFRaUYxaFE2azg0M3Z5cXdFY3FpemRJUlpzZUdTNHdPczdDREFpdXpLWGJjWFdpNWotelhlTlBVUGVuMVgtMG1VQUJOUDdoZlJ1VkhuVUNjbGI0SkZIRFdGZU9HUFBLd3p6d9IBsgFBVV95cUxQc0xNZ3V0dmJ2WWNFZTBiRDN6YmtBOEgxSHBZbDd6aUlpWUtSZ1U2a2VHODVjX3lWaEJ2Rk84SHlEMVBvREoxZGJsank0UEpWUklSM0E1UkVhckxneFZTckFsUk1PMU5ySHBkOEd4eVJOX05MNmJRVUlQM19qbXJmblp2VnEzbDU4YVQ0UkJKOGlKMVNyTWp3ejJ4YTB3QjVNWUVrYnh0dFhTT2RhV0kyM093?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-22T18:33:00.000Z",
+      "publishedFormatted": "Dec 22, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Deal",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by AL.com • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "qsrmag-9f61badf8836",
       "title": "Can Insomnia Cookies Bake Up More Growth?",
       "url": "https://www.qsrmagazine.com/story/can-insomnia-cookies-bake-up-more-growth/",
@@ -3601,23 +3692,6 @@
         "Trader Joe's",
         "Non-Alcoholic"
       ]
-    },
-    {
-      "id": "burger-taco-wire-3bd369fce3c3",
-      "title": "Taco Bell launches revamped value menu with 10 items under $3 - AL.com",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSHRuR0o5cllKZGFjcy1ZazFMTW1TMExGNUNCS19xbmZ4X01vemJiVFdPOFhhVXJkM0E1UUFRaUYxaFE2azg0M3Z5cXdFY3FpemRJUlpzZUdTNHdPczdDREFpdXpLWGJjWFdpNWotelhlTlBVUGVuMVgtMG1VQUJOUDdoZlJ1VkhuVUNjbGI0SkZIRFdGZU9HUFBLd3p6d9IBsgFBVV95cUxQc0xNZ3V0dmJ2WWNFZTBiRDN6YmtBOEgxSHBZbDd6aUlpWUtSZ1U2a2VHODVjX3lWaEJ2Rk84SHlEMVBvREoxZGJsank0UEpWUklSM0E1UkVhckxneFZTckFsUk1PMU5ySHBkOEd4eVJOX05MNmJRVUlQM19qbXJmblp2VnEzbDU4YVQ0UkJKOGlKMVNyTWp3ejJ4YTB3QjVNWUVrYnh0dFhTT2RhV0kyM093?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-22T18:23:00.000Z",
-      "publishedFormatted": "Dec 22, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "Deal",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by AL.com • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "foodrepublic-4e94fed2bf7d",
@@ -24564,23 +24638,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-71c8ecbcb528",
-      "title": "NYC-based Magnolia Bakery expanding into Connecticut with three locations - New Haven Register",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONFdHSkV0emtaSlkwaFB3NFBLZkQyZ0IxWG90Y3BENHVwQ1A1MHVacHlqSkxRRGRSWWJYSkUzU0RXRG9zaEJFSmUtdnVoOFhuYnFTQ1U0ZlNGZUd5MFVHU0w5RE95LV9sNVJPQmJadVQ2OWxYN3pzbEZlRmdEREZ6dUtkbWdJaUVEYnVaRGpHbDZBeE0?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "publishedFormatted": "Dec 11, 2026",
-      "brand": "Magnolia Bakery",
-      "brandSlug": "magnolia-bakery",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by New Haven Register • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-493a3573a23b",
       "title": "Magnolia Bakery announces 3 new Connecticut locations - WTNH.com",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX09yZnhxcjQwV3RyZERPZ3ZFODlFYjBuOGhfbXR0OVllOExwM1dfd3VSd1Z0Y1daZldDTXl6M3VDUWZKd0VvS3RvYzE5UzFiZkw0WERPN0pqYnIyQk9qa0p3TnI5V3VBLWlhY0EtMVpuYkxhQXhrcXc4SWl0WUpwQWhoaHo1cklmQmF0QXB0NlRTQ1RRTzlv0gGcAUFVX3lxTE9fRVpxc0ZieDVwalBEYWhvUUVGNDY0SWMydDg2UjA1ZUN6dmcxS2tCT0ZlZlpaa2VWUU5NaDE2d3FfdUFOVmNsZWJWWkx3aFYycFNSQWtJVWp0NXIzdlhGNGxjLVpSRGJmeURJQ1VzSldpRVZiNDdIQ1l6aDRHYlA3dTQwYWFWMlA3LUgxQXB4UXA2c3NjSk1EeW9QcA?oc=5",
@@ -24594,6 +24651,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by WTNH.com • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-390438ccee3d",
+      "title": "NYC-based Magnolia Bakery expanding into Connecticut with three locations - CT Insider",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY2FXeURhR2xqSmZkcDNJVThPeUhtYUlDMUhzOS1wSFhGay1mRVVfcWlnRzduZDhRZU11NjBXUWNIWk9ielBndWFFWEQzbWF4cVVXenI5cXRMaTFEX2VzSFlYWDg3MjRBcHlnQXlQWGZrdXB5Tmd2Znl2OWhvSE5ISzJuTnR5dmx4SlQ4dnBUazRWZw?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "publishedFormatted": "Dec 11, 2026",
+      "brand": "Magnolia Bakery",
+      "brandSlug": "magnolia-bakery",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by CT Insider • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -54979,6 +55053,23 @@
       "tags": []
     },
     {
+      "id": "casual-convenience-coffee-wire-5b15cce7a131",
+      "title": "Florida woman goes to Texas Roadhouse for a baked potato. Then she reads the fine print at the bottom of the menu: 'Slightly disappointed' - The Mary Sue",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPS2F0RHFHZnZNMzM1dHRYcDNCWHFxVERCaHB5a2N5MElGWnhQdzZLT19nelNNOEtYYlpLZGZWMnhyZHViUE03Tmg3NTh6XzBwOFZCT2hTUHQ4N1dBT3RlX0tPdWlZV2FXNWhMZWZ6SUJtUkptRV90bU03aXpJTXJWZU9zQ1lPV3IwUG5DdVRNYmxNbWVuOEtlWXNRQmVwRjZuTXE1WEp0VzFwOGEtUDk5UVpZRlVaNE9NUERYRl9URlVpV3FESjN2OW8xRVE4T19Ec3g0VTV6Wld1UXVDaVlHcy0yT2p4NXlxMXZROE5Nd3ZmZWpQ?oc=5",
+      "sourceId": "casual-convenience-coffee-wire",
+      "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-11-02T08:00:00.000Z",
+      "publishedFormatted": "Nov 2, 2026",
+      "brand": "Texas Roadhouse",
+      "brandSlug": "texas-roadhouse",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by The Mary Sue • Filed under Texas Roadhouse (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "candy-chips-grocery-wire-fc204d64f682",
       "title": "Pop-Tarts, Cheerios and Snickers pair up for new launches - BakeryAndSnacks.com",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOeHF0WEVrUWxaV045SDAxVUFNTUtjdTQxYkdQNnllMDhtd1FHblpROW5Rc3c2bElfVUtJUWltQkFuUWh2MFJGYlFpdUxKYk1COWJ2SEVBazNweVdwYW1RN2laMEFDd2lMM2RLZ29Eczl3UTg3STFfRjBXRU9SblBPUm5JeFN6OC14M3FKR01KWTZ5MlhERGZKZ0NFb1ZuTTBFYmxOU2VPSWFaWFN2MW9BWg?oc=5",
@@ -55007,23 +55098,6 @@
         "snickers",
         "cheerios"
       ]
-    },
-    {
-      "id": "casual-convenience-coffee-wire-5b15cce7a131",
-      "title": "Florida woman goes to Texas Roadhouse for a baked potato. Then she reads the fine print at the bottom of the menu: 'Slightly disappointed' - The Mary Sue",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPS2F0RHFHZnZNMzM1dHRYcDNCWHFxVERCaHB5a2N5MElGWnhQdzZLT19nelNNOEtYYlpLZGZWMnhyZHViUE03Tmg3NTh6XzBwOFZCT2hTUHQ4N1dBT3RlX0tPdWlZV2FXNWhMZWZ6SUJtUkptRV90bU03aXpJTXJWZU9zQ1lPV3IwUG5DdVRNYmxNbWVuOEtlWXNRQmVwRjZuTXE1WEp0VzFwOGEtUDk5UVpZRlVaNE9NUERYRl9URlVpV3FESjN2OW8xRVE4T19Ec3g0VTV6Wld1UXVDaVlHcy0yT2p4NXlxMXZROE5Nd3ZmZWpQ?oc=5",
-      "sourceId": "casual-convenience-coffee-wire",
-      "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-11-02T08:00:00.000Z",
-      "publishedFormatted": "Nov 2, 2026",
-      "brand": "Texas Roadhouse",
-      "brandSlug": "texas-roadhouse",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by The Mary Sue • Filed under Texas Roadhouse (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "regional-burger-mexican-wire-9d1053a4b35a",
@@ -55248,6 +55322,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-31T13:15:39.000Z",
+      "publishedFormatted": "Oct 31, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-d7d7f08a36ca",
+      "title": "Fried Chicken & Biscuits in Lenoir City, TN | Bojangles 301 Market Dr, Lenoir City, TN - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObHYtTjVRUWdwQjZaVE1COW1CRU1kckhKb2F1U3htTEw0cEhaX0VKNzRRMFM2cDYzMHFPd3p4SFJXUl9ZRV9CWmFoLThTWFhmbG5zVDZyUUs0QzhPZFJLT3dxaDlrMXg0amsxRDBqTFdBeGtkZUlfaklZemROOUc2U3ZiQXZlaEwyV29VQWI4a0FjUQ?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-31T12:29:17.000Z",
       "publishedFormatted": "Oct 31, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
@@ -55599,6 +55690,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-30T05:47:38.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-6eaa49d1b960",
+      "title": "Fried Chicken & Biscuits in Hampton, VA | Bojangles 1015 W Mercury Blvd, Hampton, VA - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNN1JqUktWVGt2Mk12UFl6ZzRldXJzM3FVTTU2dDBDUjRpU09oa29nNUl5dU0tay1aU3NCU3hpb3hVd254aDlESVViak1iQlFQVEpDV3hJR2ZUemhEWFdLa2c3eUJLZzFtaF90dDB0XzhwRUFPSEhBeHREeTNfLW5oV19BbkxYQnBQRmhzY0I0Yw?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T05:10:31.000Z",
       "publishedFormatted": "Oct 30, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
@@ -56017,6 +56125,23 @@
       "tags": []
     },
     {
+      "id": "trader-joes-new-drops-40215b7fd490",
+      "title": "This Award-Winning Trader Joe’s Cheese Is Finally Back—and It Deserves a Spot on Your Holiday Cheese Board - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcG1NaTg2MTZJWTlsWV9QVVJZTk1QcFE5UmstWFRwQ0V0UDM5UFFaWGJHQ1JRdFMyX2x5dW80Wk5BMmdIQXZKbXdCZk96NjQ1QmRyY2xkdTREU3FjbWJ5RnNIbjhORHlMcnlkZ3pxY1c2SlFPenlJa2Y1bE9HR25qaFd4SkNMWW9DOEJaZHdPbWdSQ0U?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-10-28T07:00:00.000Z",
+      "publishedFormatted": "Oct 28, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "coffee-sweets-wire-6f12a1f07ca0",
       "title": "Dunkin’ Holiday Menu Brings Back Cookie Butter and Toasted White Chocolate Drinks - People.com",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbUVSWEhUbUpvSVVvU3YwUGp6U3hrWWlQN0MzcGItREd6RHpUanVnczd6N2l3eUpKZGNfSUhaTVoyaV8yLVk5VFliS3p1VUZ0eDBPWUlhOTNzdzVQVzI1cm5DNnRJSUVONUh0TlB2SmVPOFowQXJhdzNfczFYZTFteGlsQnloclVqaS1qM21UTTBsSlM5eG9rd0VCSmlnRHF1TmJUTk9vLW5oZ1pJVG9YWjJqYnZBRDVDWWh6Z3pxYnV1aXphSUQta2NZM1R1TVdReGQ3RkhScTQ?oc=5",
@@ -56047,23 +56172,6 @@
       "type": "News",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "trader-joes-new-drops-40215b7fd490",
-      "title": "This Award-Winning Trader Joe’s Cheese Is Finally Back—and It Deserves a Spot on Your Holiday Cheese Board - Real Simple",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcG1NaTg2MTZJWTlsWV9QVVJZTk1QcFE5UmstWFRwQ0V0UDM5UFFaWGJHQ1JRdFMyX2x5dW80Wk5BMmdIQXZKbXdCZk96NjQ1QmRyY2xkdTREU3FjbWJ5RnNIbjhORHlMcnlkZ3pxY1c2SlFPenlJa2Y1bE9HR25qaFd4SkNMWW9DOEJaZHdPbWdSQ0U?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-10-28T07:00:00.000Z",
-      "publishedFormatted": "Oct 28, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -56978,23 +57086,6 @@
       ]
     },
     {
-      "id": "candy-chips-grocery-wire-5331494c15bb",
-      "title": "Seventh Circuit’s Franco v. Chobani Decision Confirms That FDA Enforcement Discretion Is No Shield Against Consumer Class Actions - Skadden, Arps, Slate, Meagher & Flom",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR0s2dU9YWVBkUUI4Wnk4dmxMU1ZVOFNLRFVCZ2laazY5MTFxWnJ0eEFHak4ydGZWLXpSZXZwRnItdDMwc1FrNHN6LXJZT2FQUzRtS0laVUVNcHpxVXZsRC1IQkowMHNEOFlJc2lBbWNRSGhIOGdHY3I4RlVHVkVmdkFkdmd6dl9PT3JpNUgxalhRSjhJX24zVE4xLW0?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-10-08T07:00:00.000Z",
-      "publishedFormatted": "Oct 8, 2026",
-      "brand": "Chobani",
-      "brandSlug": "chobani",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Skadden, Arps, Slate, Meagher & Flom • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-sitdown-grocery-press-5ba5c3d2afe7",
       "title": "Red Lobster Brings More Value to the Table this October with $1 Appetizers, NEW Late Night Happy Hour and Kids Eat Free for Halloween - Red Lobster",
       "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNWHAweXlfWndNSFZFdUNNZV9RWlBXblE4LUQ4NVZTbThGZ0FUZmktZFZDRkxuMGpIY1lyekV3a05semw4Qm5KNnlzSU1WUFByc3NTZjZVY3BkRXl3Wm5HNVJ0SHdQT3NINHlKM1R4QXdxZXdPRGVIbzB0MG40a2psVnZEcGFpa1hld3VXYmRmelNyckZxQ210RDBuLUxac2tpV2JPVVF2Y1M0M2RHQ1pxQVJmcEE4NHVJMmp2TGloZnIyN2ZYQWZmaURESmc3X2pIS3BSQjN3S1M1aXZMRTh2NTdlZnI1WHE0UFJrclBRLThrNUYtb0trSHA5cHNTM0I1Y0Vzamh0eEptT3lGQkVYUWtrODRFdw?oc=5",
@@ -57008,6 +57099,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-5331494c15bb",
+      "title": "Seventh Circuit’s Franco v. Chobani Decision Confirms That FDA Enforcement Discretion Is No Shield Against Consumer Class Actions - Skadden, Arps, Slate, Meagher & Flom",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR0s2dU9YWVBkUUI4Wnk4dmxMU1ZVOFNLRFVCZ2laazY5MTFxWnJ0eEFHak4ydGZWLXpSZXZwRnItdDMwc1FrNHN6LXJZT2FQUzRtS0laVUVNcHpxVXZsRC1IQkowMHNEOFlJc2lBbWNRSGhIOGdHY3I4RlVHVkVmdkFkdmd6dl9PT3JpNUgxalhRSjhJX24zVE4xLW0?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-10-08T07:00:00.000Z",
+      "publishedFormatted": "Oct 8, 2026",
+      "brand": "Chobani",
+      "brandSlug": "chobani",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Skadden, Arps, Slate, Meagher & Flom • Filed under Chobani (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -57334,23 +57442,6 @@
       "tags": []
     },
     {
-      "id": "candy-chips-grocery-wire-2b838566edd4",
-      "title": "Sam’s Club’s October Finds Are Here — These Are the 6 We Can’t Wait to Try - Food & Wine",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE05dnNoalpQYkllTVJWckkwSXdJa3pXd1VvVk45bjdqRjFqU1Jla0JpcnhidTBBZUpaVVhzU0pSSGZrWkRIYUhrd0RVbzVmZnZNZDU4OG5QYzJ2cFdubFMwdXFBTk1IYmlld1hMYUhqaU5JajNpVjJhaQ?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-10-01T07:00:00.000Z",
-      "publishedFormatted": "Oct 1, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-cpg-snacks-press-ebe6e17404bf",
       "title": "Reese's is on the Hunt to Find the Trick-or-Treatiest Street in America - The Hershey Company",
       "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONlZaaDlYT2ZqTy1zMkZjZDB5VC1VZ2FyZjJ1RU5ZOWItUURYMDlOM1dkQVY4NFJ0V3lBZGtRcGlhNkNPaXhKai1NdTltZHVtYkRIVEFDV19uTkZPSVdObEdlYTdvNExRZEZrU1RqRnYxdDFBbWIzTEVrZWpZdTd2ak11YnNUaW1LM2ZOaUxwM1pjdDZPem5KVGJ4Qmtaa205WHR0RlVwRUQ1cG53dmdlM1pMZzFSbHczeTVLZVBWb010OUxjZFl3cVZsWm14dThaSFVMbjd2YnV6Z1dvbmY2SlJ1RUtNN25fZlE?oc=5",
@@ -57364,6 +57455,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by The Hershey Company • Filed under Reese's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "candy-chips-grocery-wire-2b838566edd4",
+      "title": "Sam’s Club’s October Finds Are Here — These Are the 6 We Can’t Wait to Try - Food & Wine",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE05dnNoalpQYkllTVJWckkwSXdJa3pXd1VvVk45bjdqRjFqU1Jla0JpcnhidTBBZUpaVVhzU0pSSGZrWkRIYUhrd0RVbzVmZnZNZDU4OG5QYzJ2cFdubFMwdXFBTk1IYmlld1hMYUhqaU5JajNpVjJhaQ?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-10-01T07:00:00.000Z",
+      "publishedFormatted": "Oct 1, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
