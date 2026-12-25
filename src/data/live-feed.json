@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-25T18:17:57.510Z",
-  "totalItems": 3231,
+  "lastSyncedAt": "2026-12-25T18:45:50.203Z",
+  "totalItems": 3233,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -226,7 +226,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Nerds+Gummy%22+OR+%22Snickers%22+OR+%22Twix%22+OR+%22Skittles%22+OR+%22Haribo%22+OR+%22Ruffles%22+OR+%22Fritos%22+OR+%22Tostitos%22+OR+%22Cinnamon+Toast+Crunch%22+OR+%22Chobani%22+OR+%22Favorite+Day%22+OR+(%22Sam%27s+Club%22+(food+OR+bakery+OR+cafe+OR+snack+OR+dessert+OR+sundae))+OR+(%22Red+Bull%22+(flavor+OR+edition+OR+%22energy+drink%22+OR+can+OR+grocery)))+(new+OR+flavor)+-F1+-%22Formula+1%22+-MLS+-%22Red+Bull+New+York%22+-soccer+-soundtrack&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 24
+      "count": 22
     },
     {
       "id": "casual-convenience-coffee-wire",
@@ -234,7 +234,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 16
+      "count": 19
     },
     {
       "id": "thetakeout",
@@ -250,7 +250,7 @@
       "url": "https://www.thedailymeal.com/feed/",
       "homepage": "https://www.thedailymeal.com",
       "status": "ok",
-      "count": 2
+      "count": 3
     },
     {
       "id": "foodrepublic",
@@ -350,6 +350,26 @@
     }
   ],
   "items": [
+    {
+      "id": "dailymeal-fdf335ced340",
+      "title": "10 Popular Dutch Bros Coffee Drinks, Ranked From Worst To Best",
+      "url": "https://www.thedailymeal.com/2353157/popular-dutch-bros-coffee-drinks-ranked/",
+      "sourceId": "dailymeal",
+      "sourceName": "The Daily Meal",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-12-25T18:19:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Dutch Bros Coffee",
+      "brandSlug": "dutch-bros",
+      "type": "Review",
+      "category": "Coffee & Drinks",
+      "excerpt": "Wondering which drink you should order from Dutch Bros extensive menu? We taste tested popular Dutch Bros coffee drinks and ranked them from worst to best.",
+      "image": "https://www.thedailymeal.com/img/gallery/10-popular-dutch-bros-coffee-drinks-ranked-from-worst-to-best/l-intro-1797882728.jpg",
+      "tags": [
+        "Exclusives",
+        "Cafés"
+      ]
+    },
     {
       "id": "foodrepublic-d97ada96dff6",
       "title": "7 Pillsbury Cake Mixes, Ranked Worst To Best",
@@ -3487,7 +3507,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -52682,9 +52702,9 @@
       ]
     },
     {
-      "id": "regional-burger-mexican-wire-c69589e5cfc8",
-      "title": "Del Taco and Marinela® ‘Shake’ Up The Menu With Creamy Gansito® Snack Cake Creation - Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUUx0Q09YSFZndFo1d1RsSmF6QnpKb2NLNEd6bG9vdk16WFI4TzhENWhNT0p0MmtuNWxqNHhHMEVkT0c4LWw2YWo0cm9fMzQtc3NfOFpGTWZLSkJSMUVVc3FJZ0pSLXA1VEFCTFR2Tk5tQjNoNVVwMVFSZk1ocFdiSkJrVk1Lc0hyT0FmTHRrTWpRXzdXMHVrYXdwaVo?oc=5",
+      "id": "regional-burger-mexican-wire-fe08dcb2deb0",
+      "title": "Del Taco and Marinela® ‘Shake’ Up The Menu With Creamy Gansito® Snack Cake Creation - Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdldyN3lpMEFIYjd1RjhEWjg2b3lCVVdUMjE1V3ljeEVqaVF2Vjh5bTlOTFJtMjQ2WVJxeHFZQ2pOQVJQY19TelpEcmFrV182UmpJQk04NEZUUEZwcUd1N2ktYVc5cWl0NnJSNVl6VVcxd19zOUFadVV5OERVYXg3YXBNcXpNdUs0UjV6SjZIZnVRRW9tUDJiOUp2eXhsLV84cHg3M0tiS2ZGRkhkQWIyOWY0SkttZ29w?oc=5",
       "sourceId": "regional-burger-mexican-wire",
       "sourceName": "Sliders, Regional Burgers & Mexican Wire",
       "sourceBadgeColor": "#2563eb",
@@ -52694,7 +52714,7 @@
       "brandSlug": "del-taco",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by Yahoo Finance • Filed under Del Taco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Nasdaq • Filed under Del Taco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -53877,6 +53897,23 @@
       "tags": []
     },
     {
+      "id": "diners-casual-wire-7ee381ca0f48",
+      "title": "First Watch is launching a mobile-exclusive weekday menu - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOXzJFcG53eEdSb2MtT2xHaTVyUnl1R3JCRG1tU2d5dzR0LUVBcFdSU2Zma0Y1dElGZm9zYUhMN3IwVUt2VkRoUEl1V3hRMDEyWHl3WXNwb2h6SDhsVm15U3ZPbzcyUnpjVnNST3NQa0NJWkV1NHRScjZkMGhCSUdxR0NONUh2NHJxQ2tRODNxZ0EzWk5Y?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "publishedFormatted": "Nov 12, 2026",
+      "brand": "First Watch",
+      "brandSlug": "first-watch",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under First Watch (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "candy-chips-grocery-wire-d4ecdab70e4a",
       "title": "The Best Sam’s Club Bakery Items Of 2026 (So Far) - Sporked",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOX0k5Tmp2REZkbW5fNlFEQlRWRVB4enBSVTN3NFZROFp6NWdFNW12cG85dklqRllVYXVkdFFRd1M2RUhSYUpNLW9sMS10WHc4MGF2UDlSeGpSOUZQcF8zN1pZcE9LXzdvUTkwWGo5ZGJkMHE5aDlSR0x2YnNySWFoaA?oc=5",
@@ -53958,23 +53995,6 @@
       "type": "News",
       "category": "Chicken & Wings",
       "excerpt": "Reported by Chick-fil-A • Filed under Chick-fil-A (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "diners-casual-wire-7ee381ca0f48",
-      "title": "First Watch is launching a mobile-exclusive weekday menu - Nation’s Restaurant News",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOXzJFcG53eEdSb2MtT2xHaTVyUnl1R3JCRG1tU2d5dzR0LUVBcFdSU2Zma0Y1dElGZm9zYUhMN3IwVUt2VkRoUEl1V3hRMDEyWHl3WXNwb2h6SDhsVm15U3ZPbzcyUnpjVnNST3NQa0NJWkV1NHRScjZkMGhCSUdxR0NONUh2NHJxQ2tRODNxZ0EzWk5Y?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "publishedFormatted": "Nov 12, 2026",
-      "brand": "First Watch",
-      "brandSlug": "first-watch",
-      "type": "News",
-      "category": "Breakfast & Diners",
-      "excerpt": "Reported by Nation’s Restaurant News • Filed under First Watch (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -55434,6 +55454,23 @@
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-11-02T06:41:57.000Z",
       "publishedFormatted": "Nov 2, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-f20a513158c1",
+      "title": "Russellville, AL - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa0hXcnI3bXkxenhXUU1kdzNNU1hjSDlyTnMyRFF2YWQ5RkZ6U0o1TEdaQzFzMWpSTHJ1X0N1bFdnR2ZxbWIyc1BqalM0U3dLWnVfZ3hReTlRRVp4ckNGSzdzOWlNd1IxSXdIM2lYSGhDdUthMmZvZm9zVnFCSjVQdlRVVGtLLVBaN3Z2OFpwSHptU0QxT1ZtYw?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-01T15:53:29.000Z",
+      "publishedFormatted": "Nov 1, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
       "type": "News",
@@ -58155,9 +58192,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-c2a70edbdfdb",
-      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDZHd0sxd2JobFZRZDRzZTExYjZhckJqaTB3M1IxaG9YU2pXSGR6NERWS0VKdHVrOVdqR0ZFVFI4R0tLcFhFSzV2UzZMektCOVZnOEI1YUVuV3ZGZnFMUjV1R1VQYzBpQ2tjSjEwN2w0aFQ0THpfWkZZOEcwVVRQNFM5Q3JyazFVTW1PQWZlWURoZw?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
+      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -58167,7 +58204,7 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by Yahoo • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by www.foodrepublic.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60904,6 +60941,23 @@
       ]
     },
     {
+      "id": "casual-convenience-coffee-wire-35357c1bc747",
+      "title": "I ordered the same meal from Olive Garden and Carrabba's, and the winner blew me away with its generous portions - Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMjNRRWdSRVV3ZkR2Z1N3cVMwaDQ0SS0tVGdQeXpvTFlWZl9yMFdWVzN2Y0JyOXNGc19UTS1SM3lENlBvUHB5WmNkamltb29DN1lHWTY0Y0lJOUlPU0NpQmhQRXRhY2VRdEVrbVFIMzlod2hFT2lERWM0MUVDWHQ1Rk5Gb1E5RXZ4OHVpaFhlU0xrZnM4U0Eza1l3?oc=5",
+      "sourceId": "casual-convenience-coffee-wire",
+      "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-06-22T07:00:00.000Z",
+      "publishedFormatted": "Jun 22, 2026",
+      "brand": "Olive Garden",
+      "brandSlug": "olive-garden",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Business Insider • Filed under Olive Garden (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-635b57a7fbdc",
       "title": "Coke, Pepsi and Dr Pepper will begin using QR codes for ingredient information - NBC News",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPczRNQ05EMmJpc2NocXUzQmFweXA1X00xQ3BhVDlHMnkxMXI2bGwwU21xeUNtWjVqNnl6T2JhMWtXZzNFMzdyWnZ2RFFsQW90Y1ZMdERpZnNlWVlkNHRIQ01pcy03bUNPSjhtYmJIWkNFSGFmTXRJaXlnR2lZYXM2YkhRUDNBR2NyQXA2WEFR?oc=5",
@@ -60930,23 +60984,6 @@
         "pepsi",
         "dr-pepper"
       ]
-    },
-    {
-      "id": "casual-convenience-coffee-wire-35357c1bc747",
-      "title": "I ordered the same meal from Olive Garden and Carrabba's, and the winner blew me away with its generous portions - Business Insider",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMjNRRWdSRVV3ZkR2Z1N3cVMwaDQ0SS0tVGdQeXpvTFlWZl9yMFdWVzN2Y0JyOXNGc19UTS1SM3lENlBvUHB5WmNkamltb29DN1lHWTY0Y0lJOUlPU0NpQmhQRXRhY2VRdEVrbVFIMzlod2hFT2lERWM0MUVDWHQ1Rk5Gb1E5RXZ4OHVpaFhlU0xrZnM4U0Eza1l3?oc=5",
-      "sourceId": "casual-convenience-coffee-wire",
-      "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-06-22T07:00:00.000Z",
-      "publishedFormatted": "Jun 22, 2026",
-      "brand": "Olive Garden",
-      "brandSlug": "olive-garden",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Business Insider • Filed under Olive Garden (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "first-watch-press-bda13b49ceb7",
@@ -61150,23 +61187,6 @@
       "tags": []
     },
     {
-      "id": "cult-grocery-snacks-wire-79ae3516cecb",
-      "title": "Aldi presents LTO Finds lineup for June 2026 - Snack Food & Wholesale Bakery",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbFJKdnkyY2NSX1RQaG1MVW5PUFlmRVBFUi11SUtGWUV4QlpPQXU4Wkp6eFZXR0RQX1hGLXh6dnNaaEN5WXlkZzF5bWIyQjVwS0hxdTI2YzI5LVFUaFYzdjFObmREQkx3UEs4bVhmTDhxMlBWem1IRjZ1VHhLN3B0dFB0Q3E3czYwS0tpRkh3dVYteDVWSmc?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-06-01T07:00:00.000Z",
-      "publishedFormatted": "Jun 1, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
-      "type": "Limited-Time Offer",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Snack Food & Wholesale Bakery • Filed under Aldi (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "casual-convenience-coffee-wire-d901666bfe5f",
       "title": "I Ordered Same Meal at Texas Roadhouse and Outback: Which Is Better - Business Insider",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeWtia1ZsYnRreDg5RDdaNE9NMTNBc3N6V21WUlQ1anRJQ1YwWGIwQXJpeGl4b2ExaTJZeE5tQ285U003TWQxbUs3VVNZTEVVUXlPTjRmSHNBTTE2cXVBclhxY0R5SkV1NnZBd0hyZXdnTzZwR29pMDRvSVRtS0N2WDV5ZEVpUXplbTcyR3QtVVA5ZTNYX2dodlIwLWlQeFBLWTBFSGR1Q2k?oc=5",
@@ -61180,6 +61200,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Business Insider • Filed under Texas Roadhouse (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-79ae3516cecb",
+      "title": "Aldi presents LTO Finds lineup for June 2026 - Snack Food & Wholesale Bakery",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbFJKdnkyY2NSX1RQaG1MVW5PUFlmRVBFUi11SUtGWUV4QlpPQXU4Wkp6eFZXR0RQX1hGLXh6dnNaaEN5WXlkZzF5bWIyQjVwS0hxdTI2YzI5LVFUaFYzdjFObmREQkx3UEs4bVhmTDhxMlBWem1IRjZ1VHhLN3B0dFB0Q3E3czYwS0tpRkh3dVYteDVWSmc?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-06-01T07:00:00.000Z",
+      "publishedFormatted": "Jun 1, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Snack Food & Wholesale Bakery • Filed under Aldi (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
