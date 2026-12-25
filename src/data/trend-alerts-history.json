@@ -130,6 +130,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-25",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "email-drop_my32h4pd_0fb55f58",
+      "brandSlug": "sheetz",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "the-daily-bite-sheetz-20-off-app-order-ben-jerrys-delivery-sheet-2026-12-25",
+      "imageUrl": "https://image.rewards.sheetz.com/lib/fe3311727364047f761c72/m/1/afa2d954-fdf2-434b-b883-5954f44986e2.png",
+      "label": "Sheetz — Order on the app and score 20% off!",
+      "publishedIds": {
+        "threads": "18131429908926937",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5jcrhjupf23"
+      },
+      "postedAt": "2026-12-25T19:17:32.190Z"
+    },
+    {
+      "date": "2026-12-25",
       "slot": "morning",
       "kind": "item",
       "itemId": "foodrepublic-cb9c1a78d0f9",
@@ -1854,6 +1873,11 @@
       "threads": "17907999354676155",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5iveowrkd2t",
       "postedAt": "2026-12-25T15:17:46.170Z"
+    },
+    "the-daily-bite-sheetz-20-off-app-order-ben-jerrys-delivery-sheet-2026-12-25": {
+      "threads": "18131429908926937",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5jcrhjupf23",
+      "postedAt": "2026-12-25T19:17:32.190Z"
     }
   }
 }
