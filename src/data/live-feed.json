@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-25T21:17:58.176Z",
-  "totalItems": 3239,
+  "lastSyncedAt": "2026-12-26T00:18:00.818Z",
+  "totalItems": 3244,
   "archivedItems": 2,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 3
+      "count": 2
     },
     {
       "id": "nosh",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 2
     },
     {
       "id": "burger-taco-wire",
@@ -346,10 +346,128 @@
       "url": "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 5
+      "count": 4
     }
   ],
   "items": [
+    {
+      "id": "sporked-1da9069ad213",
+      "title": "These Adorable Valentine’s Day Oreos Were Just Spotted On Amazon",
+      "url": "https://sporked.com/article/these-adorable-valentines-day-oreos-were-just-spotted-on-amazon/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-25T22:30:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Oreo",
+      "brandSlug": "oreo",
+      "type": "Review",
+      "category": "Cookies & Sweets",
+      "excerpt": "Oreo has given us one of the greatest gifts imaginable and I don’t think anyone realizes it. Except for me, the world’s self-proclaimed number one Oreo fan. The Oneo fan, if you will. I do have an Oreo tattoo so that’s gotta count for something.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f60f.png",
+      "tags": [
+        "Food",
+        "Sweets",
+        "Cookies"
+      ]
+    },
+    {
+      "id": "sporked-c1622453681d",
+      "title": "We Found The Best Aldi Items For Your NYE Party",
+      "url": "https://sporked.com/article/best-new-years-eve-aldi-finds/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-25T22:30:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Aldi really knows how to help set us up for success while hosting a party. Especially while keeping a budget in mind. It should come as no surprise then that they have some pretty killer items to pick up for any upcoming New Year’s Eve parties you have coming up. If I had to sum up all the items on this list it’d be that they’re deceitfully elegant.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/image.png",
+      "tags": [
+        "Grocery"
+      ]
+    },
+    {
+      "id": "sporked-d3455a4a44e7",
+      "title": "Everything In Our Trader Joe’s Cart This Week",
+      "url": "https://sporked.com/article/everything-in-our-trader-joes-cart-this-week-4/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-25T22:25:09.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Review",
+      "category": "Chips & Crisps",
+      "excerpt": "It’s now Christmas Day, and there are few things that have our attention quite as much as the food we’re enjoying. Truthfully, we’ve been taking food more seriously than ever this entire week, and getting us through these indulgent times has been Trader Joe’s, of course.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/trader-joes-header-blue.jpg",
+      "tags": [
+        "Food",
+        "December Holidays",
+        "Grocery",
+        "Seasonal"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-4b3bf9142c68",
+      "title": "5 Changes Making It Difficult to Eat at Culver’s - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQa3hXbGlxaDdPYTAwVVZEMjRrY2x3bFNtaHlONlgyQVlwM00yY1FJazlfVFUxakNkZWp5Ty02MXNLV0s3Q1kzQ2tKdks5T2tXZTlOY2dDVXJvR1ZGdGt2TG9GdmFlLUtUU2JVMjBmd1RqVkVpN0ZNZWxzcERzWDZfSTNlSmV0MmFuLVJCeVNkbWIyeWRRNTVBbHBJbG1kdTF5SFA5YXVubzloV2hSYUJrV2xfaWFvcGFBZHdmbQ?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-25T22:24:47.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Culver's",
+      "brandSlug": "culvers",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Culver's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "sporked-5dc08fd6d6ec",
+      "title": "This Is Still The Most Popular Soda, According To A New Report",
+      "url": "https://sporked.com/article/this-is-still-the-most-popular-soda-according-to-a-new-report/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-25T22:15:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "I’ve read more about the digestive benefits of soda this year than I ever thought I would. There was a time when the most complicated thing about buying a can of soda was deciding whether I wanted the limited-edition version. Now I can stand in front of a refrigerator full of drinks and contemplate the state of my gut.",
+      "image": "https://sporked.com/wp-content/uploads/2023/01/Explainer_DIET-COKE-VS-COKE-ZERO_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Soda"
+      ]
+    },
+    {
+      "id": "sporked-778123229fba",
+      "title": "6 Items We Won’t Buy From Sam’s Club In 2027",
+      "url": "https://sporked.com/article/6-items-we-wont-buy-from-sams-club-in-2027/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-25T22:00:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Sam’s Club really keeps us on our toes. They’re constantly trying to cut costs to our detriment. Lower costs means lower quality of food so there’s a lot they’ll keep in stock even if they shouldn’t be.",
+      "image": "https://sporked.com/wp-content/uploads/2023/07/EXPLAINER_SAMS-CLUB_HEADER.jpg",
+      "tags": [
+        "Grocery"
+      ]
+    },
     {
       "id": "thetakeout-21a91b8e0d40",
       "title": "Texas Roadhouse Cactus Blossom Vs Outback Steakhouse Bloomin' Onion: Which Appetizer Is Saltier?",
@@ -712,25 +830,6 @@
       ]
     },
     {
-      "id": "tastingtable-e63da5e9ce28",
-      "title": "The Hearty Filet-O-Fish Rival That Beats McDonald's By Miles",
-      "url": "https://www.tastingtable.com/2350601/hearty-filet-o-fish-rival-beats-mcdonalds-captain-ds/",
-      "sourceId": "tastingtable",
-      "sourceName": "Tasting Table",
-      "sourceBadgeColor": "#4f46e5",
-      "publishedAt": "2026-12-25T11:00:00.000Z",
-      "publishedFormatted": "Dec 25, 2026",
-      "brand": "McDonald's",
-      "brandSlug": "mcdonalds",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "According to Tasting Table's reviewer, one hearty fast food fish sandwich outshone the McDonald's Filet-O-Fish in every category - size, texture, and taste.",
-      "image": "https://www.tastingtable.com/img/gallery/the-hearty-filet-o-fish-rival-that-beats-mcdonalds-by-miles/l-intro-1797613035.jpg",
-      "tags": [
-        "Fast Food"
-      ]
-    },
-    {
       "id": "pizza-subs-wire-1e60a7b3b2eb",
       "title": "The Best Sandwich at Firehouse Subs, According to the Brand’s President - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMGM2bFpJaFhYVjBPWU03Y3Q4bGVjc2ZwaFNtOEJTVVg1NjF0Vk1OemtueU0yc2dIbjdXZFNueFcwN0tLQjlVelVSOXJnLUNfYWxBNmdvUGQxRWd0bTg4NDdvZFo5UHJQMDh1b1FnVFdFb3B1aUtOSk1sVGNsNTlFTDhwdlI?oc=5",
@@ -763,6 +862,25 @@
       "excerpt": "Reported by FinanceBuzz • Filed under Chili's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "tastingtable-e63da5e9ce28",
+      "title": "The Hearty Filet-O-Fish Rival That Beats McDonald's By Miles",
+      "url": "https://www.tastingtable.com/2350601/hearty-filet-o-fish-rival-beats-mcdonalds-captain-ds/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-25T11:00:00.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "According to Tasting Table's reviewer, one hearty fast food fish sandwich outshone the McDonald's Filet-O-Fish in every category - size, texture, and taste.",
+      "image": "https://www.tastingtable.com/img/gallery/the-hearty-filet-o-fish-rival-that-beats-mcdonalds-by-miles/l-intro-1797613035.jpg",
+      "tags": [
+        "Fast Food"
+      ]
     },
     {
       "id": "burger-taco-wire-843e3d78467e",
@@ -6054,23 +6172,6 @@
       "category": "Tacos & Burritos",
       "excerpt": "My condolences to the Chicken Flatbread Melt community.",
       "image": "https://hips.hearstapps.com/hmg-prod/images/79400873-dc1f-4a27-85b7-8673c0b9c4e5.jpg",
-      "tags": []
-    },
-    {
-      "id": "burger-taco-wire-d187debe42ea",
-      "title": "Taco Bell Is Updating Its $3 Value Menu—And 3 Items Aren’t Coming Back - Delish",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRzRnclFnc0E1T29jQ29hSXJQS2FmUzZoNFgtRUFMMlZKcWdBNWdLM3ljWldmUTlTLWlHRXB4QWNpQ1NvQjI5RmhaZDJ1UVNyQTNBZ20xZTB4bExEN0Z3TUlvX1R6UDhjQ3JOTi1DLUxfbW9IcEYyanYxSGJSVVl3MXJR?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-21T18:07:00.000Z",
-      "publishedFormatted": "Dec 21, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "Deal",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by Delish • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
       "tags": []
     },
     {
@@ -24977,40 +25078,6 @@
       "tags": []
     },
     {
-      "id": "burger-taco-wire-bdae2e399398",
-      "title": "Taco Bell’s Butter Chicken Chalupa Is the Best New Menu Item in Years - Taste of Home",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWjdwS2I1WHNQODlDaXNtVDJEUEdhWUhoSk5zMkM4dUJ4TEkxUnRvVXBJMXd5QTdxVzdIN1I4cHpVTmJ6UUhDM2xibVVNY1BlVTFFVGdGSFJoSG1DaHZIZUNyNnlQNEw2cEpXeTB2RGdWbUR6SFVQS0xnQ1JUWTBrQU9n?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "publishedFormatted": "Dec 11, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "Limited-Time Offer",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by Taste of Home • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "rotating-bakeries-scoops-wire-71c8ecbcb528",
-      "title": "NYC-based Magnolia Bakery expanding into Connecticut with three locations - New Haven Register",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONFdHSkV0emtaSlkwaFB3NFBLZkQyZ0IxWG90Y3BENHVwQ1A1MHVacHlqSkxRRGRSWWJYSkUzU0RXRG9zaEJFSmUtdnVoOFhuYnFTQ1U0ZlNGZUd5MFVHU0w5RE95LV9sNVJPQmJadVQ2OWxYN3pzbEZlRmdEREZ6dUtkbWdJaUVEYnVaRGpHbDZBeE0?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "publishedFormatted": "Dec 11, 2026",
-      "brand": "Magnolia Bakery",
-      "brandSlug": "magnolia-bakery",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by New Haven Register • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-493a3573a23b",
       "title": "Magnolia Bakery announces 3 new Connecticut locations - WTNH.com",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX09yZnhxcjQwV3RyZERPZ3ZFODlFYjBuOGhfbXR0OVllOExwM1dfd3VSd1Z0Y1daZldDTXl6M3VDUWZKd0VvS3RvYzE5UzFiZkw0WERPN0pqYnIyQk9qa0p3TnI5V3VBLWlhY0EtMVpuYkxhQXhrcXc4SWl0WUpwQWhoaHo1cklmQmF0QXB0NlRTQ1RRTzlv0gGcAUFVX3lxTE9fRVpxc0ZieDVwalBEYWhvUUVGNDY0SWMydDg2UjA1ZUN6dmcxS2tCT0ZlZlpaa2VWUU5NaDE2d3FfdUFOVmNsZWJWWkx3aFYycFNSQWtJVWp0NXIzdlhGNGxjLVpSRGJmeURJQ1VzSldpRVZiNDdIQ1l6aDRHYlA3dTQwYWFWMlA3LUgxQXB4UXA2c3NjSk1EeW9QcA?oc=5",
@@ -25024,6 +25091,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by WTNH.com • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-390438ccee3d",
+      "title": "NYC-based Magnolia Bakery expanding into Connecticut with three locations - CT Insider",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY2FXeURhR2xqSmZkcDNJVThPeUhtYUlDMUhzOS1wSFhGay1mRVVfcWlnRzduZDhRZU11NjBXUWNIWk9ielBndWFFWEQzbWF4cVVXenI5cXRMaTFEX2VzSFlYWDg3MjRBcHlnQXlQWGZrdXB5Tmd2Znl2OWhvSE5ISzJuTnR5dmx4SlQ4dnBUazRWZw?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "publishedFormatted": "Dec 11, 2026",
+      "brand": "Magnolia Bakery",
+      "brandSlug": "magnolia-bakery",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by CT Insider • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -25075,6 +25159,23 @@
       "type": "Deal",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Dunkin • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "burger-taco-wire-bdae2e399398",
+      "title": "Taco Bell’s Butter Chicken Chalupa Is the Best New Menu Item in Years - Taste of Home",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWjdwS2I1WHNQODlDaXNtVDJEUEdhWUhoSk5zMkM4dUJ4TEkxUnRvVXBJMXd5QTdxVzdIN1I4cHpVTmJ6UUhDM2xibVVNY1BlVTFFVGdGSFJoSG1DaHZIZUNyNnlQNEw2cEpXeTB2RGdWbUR6SFVQS0xnQ1JUWTBrQU9n?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "publishedFormatted": "Dec 11, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Limited-Time Offer",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Taste of Home • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -49713,6 +49814,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-7b32836ae50e",
+      "title": "Starbucks launches Snowcap Marshmallow drink collection and Original Bearista Glass Cold Cup - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeFpZMHNHaVFhU2FoV2NLWFIxTmU1QVRnc1pJdGRSTXhyLTV6N0lic1U5eWtQREhoclBpS19NalpPUGNZTjE4VFF2anZMTTlfemE1X2h2NVhacHJRYnVKLS1HSWxMRXF5d2ZjZmQ3c1dvMmxKd2lCQ204UzJyWDdNSVFfY0hzWjdoWU5iUWtuSFlLNVJyZzZtWEkxV3ZuY20wX2pQSl82TWpoR0JDUnhLOUFtcDN0bnJzYVRSS0RuZ01lY0NCZlpORjhneWhvZnc?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-e2f8cfc71303",
       "title": "KFC is adding a 12th spice to its secret recipe for 'Dune: Part Three': Menu items, collectibles, and more - Mashable",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB6RHY2V2VCNkpUS2RWaEFWbUM0TjVKU3pYTXp3Y3hXd0kxelZIZjV6eE0tUWUxMU4wRFh2T3NJX1Q4Wl9taWFGR09Ra1lzWDhDTTFrd2kxbmFnNnRWRktyeWlfLUQ?oc=5",
@@ -49845,23 +49963,6 @@
       "type": "Limited-Time Offer",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Allrecipes • Filed under Sam's Club (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "official-qsr-coffee-press-7b32836ae50e",
-      "title": "Starbucks launches Snowcap Marshmallow drink collection and Original Bearista Glass Cold Cup - Starbucks",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeFpZMHNHaVFhU2FoV2NLWFIxTmU1QVRnc1pJdGRSTXhyLTV6N0lic1U5eWtQREhoclBpS19NalpPUGNZTjE4VFF2anZMTTlfemE1X2h2NVhacHJRYnVKLS1HSWxMRXF5d2ZjZmQ3c1dvMmxKd2lCQ204UzJyWDdNSVFfY0hzWjdoWU5iUWtuSFlLNVJyZzZtWEkxV3ZuY20wX2pQSl82TWpoR0JDUnhLOUFtcDN0bnJzYVRSS0RuZ01lY0NCZlpORjhneWhvZnc?oc=5",
-      "sourceId": "official-qsr-coffee-press",
-      "sourceName": "Official Fast Food & Coffee Newsrooms",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -52825,9 +52926,9 @@
       ]
     },
     {
-      "id": "regional-burger-mexican-wire-c69589e5cfc8",
-      "title": "Del Taco and Marinela® ‘Shake’ Up The Menu With Creamy Gansito® Snack Cake Creation - Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUUx0Q09YSFZndFo1d1RsSmF6QnpKb2NLNEd6bG9vdk16WFI4TzhENWhNT0p0MmtuNWxqNHhHMEVkT0c4LWw2YWo0cm9fMzQtc3NfOFpGTWZLSkJSMUVVc3FJZ0pSLXA1VEFCTFR2Tk5tQjNoNVVwMVFSZk1ocFdiSkJrVk1Lc0hyT0FmTHRrTWpRXzdXMHVrYXdwaVo?oc=5",
+      "id": "regional-burger-mexican-wire-fe08dcb2deb0",
+      "title": "Del Taco and Marinela® ‘Shake’ Up The Menu With Creamy Gansito® Snack Cake Creation - Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdldyN3lpMEFIYjd1RjhEWjg2b3lCVVdUMjE1V3ljeEVqaVF2Vjh5bTlOTFJtMjQ2WVJxeHFZQ2pOQVJQY19TelpEcmFrV182UmpJQk04NEZUUEZwcUd1N2ktYVc5cWl0NnJSNVl6VVcxd19zOUFadVV5OERVYXg3YXBNcXpNdUs0UjV6SjZIZnVRRW9tUDJiOUp2eXhsLV84cHg3M0tiS2ZGRkhkQWIyOWY0SkttZ29w?oc=5",
       "sourceId": "regional-burger-mexican-wire",
       "sourceName": "Sliders, Regional Burgers & Mexican Wire",
       "sourceBadgeColor": "#2563eb",
@@ -52837,7 +52938,7 @@
       "brandSlug": "del-taco",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by Yahoo Finance • Filed under Del Taco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Nasdaq • Filed under Del Taco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -56755,6 +56856,23 @@
       "tags": []
     },
     {
+      "id": "cult-grocery-snacks-wire-5bf37e4ed336",
+      "title": "Costco’s New Viral Food-Court Dessert Tastes Like My All-Time Favorite Apple Pie - The Kitchn",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9iVTBOd0RlT2E0bS1RbEoxSHRpaHlDVHlNT1RNZnlIUERhUm5LT0xnWXM1ek1STjNrZmw3Mzkyc2xZVTJ3ZldIZlQ1WTZBMDN6YlFnenU4d1lKQzd3dDY4NlBKZXF4SzhKSDNOeS1mcWFkVEk?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-10-25T07:00:00.000Z",
+      "publishedFormatted": "Oct 25, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by The Kitchn • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-495590cfe71a",
       "title": "I Compared Prices at Pizza Hut, Domino’s, and Papa Johns—This Chain Had the Cheapest Pizza - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB0YTNZc2ZXMjh3dUo1WmZvWERLVURPNlNXbVN4UkdHT1lCR2dkQkc5b0VLVUFFYTY1ZERZREo5dDVRUHl2WExwejlZUWQ1N0twZkhqNVVNTFhfeVFIeVdLWEN4YV8wVWt4YzFERGxPTnZPdTJsSEE?oc=5",
@@ -56783,23 +56901,6 @@
         "dominos",
         "papa-johns"
       ]
-    },
-    {
-      "id": "cult-grocery-snacks-wire-5bf37e4ed336",
-      "title": "Costco’s New Viral Food-Court Dessert Tastes Like My All-Time Favorite Apple Pie - The Kitchn",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9iVTBOd0RlT2E0bS1RbEoxSHRpaHlDVHlNT1RNZnlIUERhUm5LT0xnWXM1ek1STjNrZmw3Mzkyc2xZVTJ3ZldIZlQ1WTZBMDN6YlFnenU4d1lKQzd3dDY4NlBKZXF4SzhKSDNOeS1mcWFkVEk?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-10-25T07:00:00.000Z",
-      "publishedFormatted": "Oct 25, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by The Kitchn • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "candy-chips-grocery-wire-1f0f4c8900ba",
@@ -58315,9 +58416,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-c2a70edbdfdb",
-      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDZHd0sxd2JobFZRZDRzZTExYjZhckJqaTB3M1IxaG9YU2pXSGR6NERWS0VKdHVrOVdqR0ZFVFI4R0tLcFhFSzV2UzZMektCOVZnOEI1YUVuV3ZGZnFMUjV1R1VQYzBpQ2tjSjEwN2w0aFQ0THpfWkZZOEcwVVRQNFM5Q3JyazFVTW1PQWZlWURoZw?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
+      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -58327,7 +58428,7 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by Yahoo • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by www.foodrepublic.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
