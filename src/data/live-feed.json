@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-26T17:42:34.170Z",
-  "totalItems": 3270,
+  "lastSyncedAt": "2026-12-26T18:17:58.911Z",
+  "totalItems": 3273,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 16
+      "count": 15
     },
     {
       "id": "coffee-sweets-wire",
@@ -114,7 +114,7 @@
       "url": "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 22
+      "count": 21
     },
     {
       "id": "trader-joes-new-drops",
@@ -242,7 +242,7 @@
       "url": "https://www.thetakeout.com/feed/",
       "homepage": "https://www.thetakeout.com",
       "status": "ok",
-      "count": 11
+      "count": 10
     },
     {
       "id": "dailymeal",
@@ -258,7 +258,7 @@
       "url": "https://www.foodrepublic.com/feed/",
       "homepage": "https://www.foodrepublic.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "chowhound",
@@ -350,6 +350,44 @@
     }
   ],
   "items": [
+    {
+      "id": "foodrepublic-6fded7fe2565",
+      "title": "9 Trader Joe's Hot Sauces, Ranked",
+      "url": "https://www.foodrepublic.com/2352138/ranking-trader-joes-hot-sauces/",
+      "sourceId": "foodrepublic",
+      "sourceName": "Food Republic",
+      "sourceBadgeColor": "#b45309",
+      "publishedAt": "2026-12-26T18:02:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Review",
+      "category": "Frozen & Grocery",
+      "excerpt": "We tried a variety of hot sauces from TJ's and ranked them based on factors such as heat level, overall flavor, quality, and mass appeal. This is our favorite.",
+      "image": "https://www.foodrepublic.com/img/gallery/9-trader-joes-hot-sauces-ranked/l-intro-1797579593.jpg",
+      "tags": [
+        "Shopping Tips"
+      ]
+    },
+    {
+      "id": "tastingtable-72281fed7afd",
+      "title": "One Of The Best New Costco Appetizers Of 2026 Combines Sweet And Savory Into A Crunchy Bite",
+      "url": "https://www.tastingtable.com/2356774/best-new-costco-appetizer-2026-beef-and-bacon-jam-mini-rolls/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Sweet-and-savory is a flavor combination that hardly misses, and Costco understood that with one its best frozen appetizers of 2026.",
+      "image": "https://www.tastingtable.com/img/gallery/one-of-the-best-new-costco-appetizers-of-2026-combines-sweet-and-savory-into-a-crunchy-bite/l-intro-1798307278.jpg",
+      "tags": [
+        "Costco"
+      ]
+    },
     {
       "id": "chowhound-ae021c2d97ff",
       "title": "The 5 Culver's Entrees Worth Trying, And 5 To Avoid",
@@ -5936,12 +5974,12 @@
       ]
     },
     {
-      "id": "diners-casual-wire-8026c9c43454",
+      "id": "burger-taco-wire-8026c9c43454",
       "title": "McDonald’s, Wendy’s and Denny’s Face Lawsuits Accusing Restaurant Chains of Fixing Menu Prices - Law Commentary",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaHB2V1hmRUFkeGlrLUFqSmtFRFFRSXhoMmxuakN1bTJjN2xOa2plQ2R2NnVWdXd2X2lLTEpiZW9yNlRfMFp1Z1A0dXQ3VmZLUnliY1JCRE9HUWxjN1k2UU02cGdpNTh4S0Ytc1dPQmVocnlrZF8zZVdNMUN4OGxPRTdmZUlRb0huYnlxb3pRNXRpRzA?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
       "publishedAt": "2026-12-21T23:13:00.000Z",
       "publishedFormatted": "Dec 21, 2026",
       "brand": "McDonald's",
@@ -31107,23 +31145,6 @@
       ]
     },
     {
-      "id": "cult-grocery-snacks-wire-6a5b2c92016c",
-      "title": "19 Best Costco Hidden Gems In 2026 - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9IQjRsTEI0LVdMaFgtaWFJUXpfVG1YaTJLcEdPeU1teER3RER2Y1JjN3ZZRTBDUnFKSzlIaGxEb2lYblJocDJFN0RmY1drWXhrMVZmVWFhU3puWURRWk8wclhid0sxVlJscU1ZZDRHU0FJaGZa?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-12-08T15:13:57.000Z",
-      "publishedFormatted": "Dec 8, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Tasting Table • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "mashed-96bb38b5e65d",
       "title": "5 Ordering Tips To Get The Best Culver's Crispy Chicken Sandwich",
       "url": "https://www.mashed.com/2337095/ordering-tips-best-culvers-crispy-chicken-sandwich/",
@@ -32148,6 +32169,23 @@
       "type": "News",
       "category": "Chips & Crisps",
       "excerpt": "Reported by Parade Magazine • Filed under CAVA (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-6a5b2c92016c",
+      "title": "19 Best Costco Hidden Gems In 2026 - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9IQjRsTEI0LVdMaFgtaWFJUXpfVG1YaTJLcEdPeU1teER3RER2Y1JjN3ZZRTBDUnFKSzlIaGxEb2lYblJocDJFN0RmY1drWXhrMVZmVWFhU3puWURRWk8wclhid0sxVlJscU1ZZDRHU0FJaGZa?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Tasting Table • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -52205,23 +52243,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-2b3a7c0d8102",
-      "title": "Jimmy John’s Christmas Vacation Feast: Full Menu and What’s Included - tandoorikitchen.com.au",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKX1BnQWZlRjZxMVU1MF9fZ0F1TWZPLU83MHlrVFZRQmtRYjY5T290bGJPS2o4RHYzU2ZubVRVcnl0ak9qWDNxZGtmSlE3dzBfWU1sS080RkxlQWNQSHlwb0hDZl9JcE5QMm05NmY1ZEVJSER5MHc?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-24T08:00:00.000Z",
-      "publishedFormatted": "Nov 24, 2026",
-      "brand": "Jimmy John's",
-      "brandSlug": "jimmy-johns",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by tandoorikitchen.com.au • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-fba469c8af5d",
       "title": "I'm a competitive swimmer who follows a high-protein diet. Here are 7 items I always buy at Costco. - Business Insider",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSTVHbUktblZOM0M1RXVKVkZzTXhqaHlyb0twcVcwaDZzS1hzcmpfSTJDV0t6aHlNYVRQUEdHN3MyX0gtMjZBSVp4bVoydkVuRGhYenFhQlFqaTZRRmJIQmRDd1lUQjVmbnU1SGVIUjhRN1VyYWhiRGR4TnVSVzIzaHdydmZEMFdCS0RrdS1qN1g?oc=5",
@@ -52235,6 +52256,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Business Insider • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-2b3a7c0d8102",
+      "title": "Jimmy John’s Christmas Vacation Feast: Full Menu and What’s Included - tandoorikitchen.com.au",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKX1BnQWZlRjZxMVU1MF9fZ0F1TWZPLU83MHlrVFZRQmtRYjY5T290bGJPS2o4RHYzU2ZubVRVcnl0ak9qWDNxZGtmSlE3dzBfWU1sS080RkxlQWNQSHlwb0hDZl9JcE5QMm05NmY1ZEVJSER5MHc?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-24T08:00:00.000Z",
+      "publishedFormatted": "Nov 24, 2026",
+      "brand": "Jimmy John's",
+      "brandSlug": "jimmy-johns",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by tandoorikitchen.com.au • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -55053,34 +55091,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-2d12c166589b",
-      "title": "Burger King Copied Domino's 2009 Comeback Strategy. Then Sales of 1 Menu Item Jumped 35 Percent - Inc.com",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaElidDBIOS1lUG93X3F6YmlMNk1PNzVyc2EwT0JSRTVURERNa2ZMVGZ4MXNIT1NzU09BRW52ZEFqeWJpNFNTZjQ1VUVCMjlUclZCMHNBd05abTlKdVBGQ0ZGMjJnUl9wQ1NTZkpXa2owU2lRMjM0STlOdlhmVHU4dm4ta1N1cnh2OU5Wdm5IWjhQMlVGeEdVQzZ4TGlJZw?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "publishedFormatted": "Nov 9, 2026",
-      "brand": "Burger King",
-      "brandSlug": "burger-king",
-      "type": "News",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Inc.com • Filed under Burger King (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": [
-        "Brand Crossover"
-      ],
-      "isCrossover": true,
-      "crossoverBrands": [
-        "Burger King",
-        "Domino's"
-      ],
-      "crossoverBrandSlugs": [
-        "burger-king",
-        "dominos"
-      ]
-    },
-    {
       "id": "cult-grocery-snacks-wire-2021d3133640",
       "title": "I Stopped Buying This Freezer Find at Trader Joe’s—Costco’s Version Is Better and Cheaper - Simply Recipes",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1EQ0N0VC1BTzhHeXRHSHlxZUNSY3FYek5GcnNadE42bXJLcUdESzFhS3h6cWxIRC00OHZhMmo0Z0tkcG56eHczV0syVThKOHhudmFoZnE5UkZWQkhUR0M0MnJFUFU5RTRpT1lDbWxEWkdnZEtnQ05jdw?oc=5",
@@ -55124,6 +55134,34 @@
       "excerpt": "Reported by QSR Magazine • Filed under Insomnia Cookies (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-2d12c166589b",
+      "title": "Burger King Copied Domino's 2009 Comeback Strategy. Then Sales of 1 Menu Item Jumped 35 Percent - Inc.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaElidDBIOS1lUG93X3F6YmlMNk1PNzVyc2EwT0JSRTVURERNa2ZMVGZ4MXNIT1NzU09BRW52ZEFqeWJpNFNTZjQ1VUVCMjlUclZCMHNBd05abTlKdVBGQ0ZGMjJnUl9wQ1NTZkpXa2owU2lRMjM0STlOdlhmVHU4dm4ta1N1cnh2OU5Wdm5IWjhQMlVGeEdVQzZ4TGlJZw?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-09T08:00:00.000Z",
+      "publishedFormatted": "Nov 9, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Inc.com • Filed under Burger King (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Burger King",
+        "Domino's"
+      ],
+      "crossoverBrandSlugs": [
+        "burger-king",
+        "dominos"
+      ]
     },
     {
       "id": "pizza-subs-wire-6514fd040ced",
@@ -57112,23 +57150,6 @@
       "tags": []
     },
     {
-      "id": "cult-grocery-snacks-wire-2c995a3cb0d1",
-      "title": "Costco Just Dropped a New Bakery Item—and Fans Say ‘Good Luck Not Eating the Whole Pack’ - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeTVMNmRNdl9PRUxsNDhVR3RoR28zOEhKNFBGN2ZYYnlxcXhpWlpUdDhXdE1MOTg1c3pneDI4TUt2NXdFR0lXRkRrUU03OFl0a0xfMlFxZGROUU1paVZpemExcHlhYmVBUzh2eUdXTzZ1UWhKaExwbVhHNjF2UTJ2MUZSc3QwVnM?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-10-28T07:00:00.000Z",
-      "publishedFormatted": "Oct 28, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Allrecipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-40215b7fd490",
       "title": "This Award-Winning Trader Joe’s Cheese Is Finally Back—and It Deserves a Spot on Your Holiday Cheese Board - Real Simple",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcG1NaTg2MTZJWTlsWV9QVVJZTk1QcFE5UmstWFRwQ0V0UDM5UFFaWGJHQ1JRdFMyX2x5dW80Wk5BMmdIQXZKbXdCZk96NjQ1QmRyY2xkdTREU3FjbWJ5RnNIbjhORHlMcnlkZ3pxY1c2SlFPenlJa2Y1bE9HR25qaFd4SkNMWW9DOEJaZHdPbWdSQ0U?oc=5",
@@ -57142,6 +57163,23 @@
       "type": "Limited-Time Offer",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-2c995a3cb0d1",
+      "title": "Costco Just Dropped a New Bakery Item—and Fans Say ‘Good Luck Not Eating the Whole Pack’ - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPeTVMNmRNdl9PRUxsNDhVR3RoR28zOEhKNFBGN2ZYYnlxcXhpWlpUdDhXdE1MOTg1c3pneDI4TUt2NXdFR0lXRkRrUU03OFl0a0xfMlFxZGROUU1paVZpemExcHlhYmVBUzh2eUdXTzZ1UWhKaExwbVhHNjF2UTJ2MUZSc3QwVnM?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-10-28T07:00:00.000Z",
+      "publishedFormatted": "Oct 28, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Allrecipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -58124,23 +58162,6 @@
       ]
     },
     {
-      "id": "official-sitdown-grocery-press-5ba5c3d2afe7",
-      "title": "Red Lobster Brings More Value to the Table this October with $1 Appetizers, NEW Late Night Happy Hour and Kids Eat Free for Halloween - Red Lobster",
-      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNWHAweXlfWndNSFZFdUNNZV9RWlBXblE4LUQ4NVZTbThGZ0FUZmktZFZDRkxuMGpIY1lyekV3a05semw4Qm5KNnlzSU1WUFByc3NTZjZVY3BkRXl3Wm5HNVJ0SHdQT3NINHlKM1R4QXdxZXdPRGVIbzB0MG40a2psVnZEcGFpa1hld3VXYmRmelNyckZxQ210RDBuLUxac2tpV2JPVVF2Y1M0M2RHQ1pxQVJmcEE4NHVJMmp2TGloZnIyN2ZYQWZmaURESmc3X2pIS3BSQjN3S1M1aXZMRTh2NTdlZnI1WHE0UFJrclBRLThrNUYtb0trSHA5cHNTM0I1Y0Vzamh0eEptT3lGQkVYUWtrODRFdw?oc=5",
-      "sourceId": "official-sitdown-grocery-press",
-      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
-      "sourceBadgeColor": "#6d28d9",
-      "publishedAt": "2026-10-08T07:00:00.000Z",
-      "publishedFormatted": "Oct 8, 2026",
-      "brand": "Red Lobster",
-      "brandSlug": "red-lobster",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-800055bc6ec8",
       "title": "The #1 Snack to Buy at Costco to Help You Poop, According to a Dietitian - EatingWell",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9SY19NLThHMW9sX08zLWhyX29rbWdTNWxfSThpd1lVUXRhTTZGXzJFY3haLUpEendONHM4MEg4WnczQ3B0enQtWWFldEs4WHFYcEJ2YjVaQVMtal95VUNGSlIwRVBURm1HRjljcGkzcmJTSDhTaTd3UktR?oc=5",
@@ -58154,6 +58175,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by EatingWell • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-sitdown-grocery-press-5ba5c3d2afe7",
+      "title": "Red Lobster Brings More Value to the Table this October with $1 Appetizers, NEW Late Night Happy Hour and Kids Eat Free for Halloween - Red Lobster",
+      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNWHAweXlfWndNSFZFdUNNZV9RWlBXblE4LUQ4NVZTbThGZ0FUZmktZFZDRkxuMGpIY1lyekV3a05semw4Qm5KNnlzSU1WUFByc3NTZjZVY3BkRXl3Wm5HNVJ0SHdQT3NINHlKM1R4QXdxZXdPRGVIbzB0MG40a2psVnZEcGFpa1hld3VXYmRmelNyckZxQ210RDBuLUxac2tpV2JPVVF2Y1M0M2RHQ1pxQVJmcEE4NHVJMmp2TGloZnIyN2ZYQWZmaURESmc3X2pIS3BSQjN3S1M1aXZMRTh2NTdlZnI1WHE0UFJrclBRLThrNUYtb0trSHA5cHNTM0I1Y0Vzamh0eEptT3lGQkVYUWtrODRFdw?oc=5",
+      "sourceId": "official-sitdown-grocery-press",
+      "sourceName": "Official Sit-Down, Pizza & Grocery Newsrooms",
+      "sourceBadgeColor": "#6d28d9",
+      "publishedAt": "2026-10-08T07:00:00.000Z",
+      "publishedFormatted": "Oct 8, 2026",
+      "brand": "Red Lobster",
+      "brandSlug": "red-lobster",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60801,6 +60839,23 @@
       "tags": []
     },
     {
+      "id": "cult-grocery-snacks-wire-43388ae1fbfc",
+      "title": "The 6 Best High-Fiber Costco Snacks, According to Registered Dietitians - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWWxZMlluTDN5ZTdkckpxT2syVm1pUTVFRWJQdkZIeThfY001QWFFVm1pQk9fcW1MX21FUFdZeUJyNEVlQ0VZWGZSWTZRRHJFYm56STI4V0tCeFEwYS03QndRRUtRU0dXWE4yYlRyTmt1NC10YzQxbS16U2NHMElIT1duQWkyUDZveUJUcTViTjhoQXNucG1IOVdDWlotRTdSc2c?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-07-30T07:00:00.000Z",
+      "publishedFormatted": "Jul 30, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Real Simple • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-d6770febc9f9",
       "title": "Was Florentine friars’ fatigue-fighting elixir a precursor to Coca-Cola? | Italy - The Guardian",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPR0d2LUVhVjUyLTdSYWFqR21mWlpBSy1EVlU4cDljWXZfZ3RBY1phbjhiYjVjQVhWYTZ6cFBncGZqbDh4VjRQVEVTd0Yyc2k3aEZzdDRqNXZ2UzcwTWotSFBHM1BGcjNtMUNOSll2TjZwaVk5MVBOVFRnWUtxLWVPNnJJZTRlc0E?oc=5",
@@ -61381,23 +61436,6 @@
       ]
     },
     {
-      "id": "cult-grocery-snacks-wire-ff9442a7dc7d",
-      "title": "This $3.99 ALDI Freezer Find Is Better Than Trader Joe's Popular Version - Southern Living",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE54Qmc3WVh4ajAyNDJGdS1ENzR1U3RIb1RjWmxXb2JOSVV6Nm9EejVrcEFlX0xVbVVzaFZtSmNrTS1LWnI1RUtTaGNzRk9nVGdEUUtMbnFBUGpLSl9xMk9DYW5WeEQ4UE5fYXJuTEZGOEI5N1E?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-07-03T07:00:00.000Z",
-      "publishedFormatted": "Jul 3, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Southern Living • Filed under Aldi (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-db09ebb33ea2",
       "title": "We Tried The 3 New Summer Jeni’s Ice Cream Flavors - Sporked",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRzMzWmd3N0wzMm9aMkJ0LThXbDRqRG5iZ09IWEo3V0Z0ZTFxY2NOZFFuZUN6WHBpNnlUWkJpOV9QcnJLbmlZX1VFTnlaY3VVbFRtcktKZWhxLWdBWTlNMjFTWnozQ0IwcmE1cF9LX256MkJlbXRXN280RkFRTDNGbVdMZTM?oc=5",
@@ -61411,6 +61449,23 @@
       "type": "Review",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-ff9442a7dc7d",
+      "title": "This $3.99 ALDI Freezer Find Is Better Than Trader Joe's Popular Version - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE54Qmc3WVh4ajAyNDJGdS1ENzR1U3RIb1RjWmxXb2JOSVV6Nm9EejVrcEFlX0xVbVVzaFZtSmNrTS1LWnI1RUtTaGNzRk9nVGdEUUtMbnFBUGpLSl9xMk9DYW5WeEQ4UE5fYXJuTEZGOEI5N1E?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-07-03T07:00:00.000Z",
+      "publishedFormatted": "Jul 3, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Southern Living • Filed under Aldi (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -62423,23 +62478,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-f75891da317a",
-      "title": "Subway's New Value Menu Is Here—and I Ate Everything on It to Find the Best Sandwiches - Good Housekeeping",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQU1FGdnJyaGhxcFlfTFBOSUVhYWVLSEFmUkhtNjJERTVvUVRUM0o5dmZRRUl1SF9OSTNmQlkwdXNvZnh1cU5KNllKYUNPUFhzWXp4LUpsekFwNHBFdDJTWW5wNHI2OEkzZVQzTTBKbjlKczk0OWhvR2JIZFBfU2JRRFRWTEdEV3VpMlU4S1l5UmIxOGEwaXpNbFRTSQ?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-04-29T07:00:00.000Z",
-      "publishedFormatted": "Apr 29, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Good Housekeeping • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-b038012c8f38",
       "title": "13 Costco Desserts Customers Say Are Absolutely Worth Buying - Mashed",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPbGt3VmFGRnhkQnc1V1k3T3dqanpSU2swUmFOM1luZ1gzZWFmRk1fS2ZVUHNnQ0FEZHZwWGg2U3FqbS1kZmNzQ0txTHBlSUtLWkU5bUVhYnFuSFdMS0lWV05wVk44QVNkNldjYkJ1YTlyQ1hIbEJ6YmhWeWplVkpIM0p6ZVA?oc=5",
@@ -62453,6 +62491,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Mashed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-f75891da317a",
+      "title": "Subway's New Value Menu Is Here—and I Ate Everything on It to Find the Best Sandwiches - Good Housekeeping",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQU1FGdnJyaGhxcFlfTFBOSUVhYWVLSEFmUkhtNjJERTVvUVRUM0o5dmZRRUl1SF9OSTNmQlkwdXNvZnh1cU5KNllKYUNPUFhzWXp4LUpsekFwNHBFdDJTWW5wNHI2OEkzZVQzTTBKbjlKczk0OWhvR2JIZFBfU2JRRFRWTEdEV3VpMlU4S1l5UmIxOGEwaXpNbFRTSQ?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-04-29T07:00:00.000Z",
+      "publishedFormatted": "Apr 29, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Good Housekeeping • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -62486,7 +62541,7 @@
     },
     {
       "id": "casual-convenience-coffee-wire-27353d5d7c73",
-      "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - TheStreet",
+      "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - thestreet.com",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWDhQMFBXWmNIYUVrcjZBb2E2OWZxMGdjRGRoYk5XVk5KX2U5UUFRdk5OaUNfNFVld1RJVmc4U1NGUDRDUXYyU01TZWdONGRZYk9oTkxsSDdZYndrd0dYYlVhN1A3VjN1elBhYmpJNUZfZU1ualkxN2JuYTRzWFVoMHQtS3V6ZnhPNUhhNnE3b0xac2F3b25SWmU2Ui1wbVBPUlh1Zw?oc=5",
       "sourceId": "casual-convenience-coffee-wire",
       "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
@@ -62497,7 +62552,7 @@
       "brandSlug": "chipotle",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by TheStreet • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by thestreet.com • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": [
         "Brand Crossover"
@@ -63379,23 +63434,6 @@
       ]
     },
     {
-      "id": "official-qsr-coffee-press-70fcec19b009",
-      "title": "Score a Free Starbucks Coffee on Monday, Feb. 9 - Starbucks",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GWUVBNUJtT1pxWFdza0UteW05WFVuQUdMUFhfS3VKdFB2Q292d25pcS1jTUtsZENKaThvd0VpRjdkY3ZrNUtFLWUwWF9sUDF2aTg3eEpEYw?oc=5",
-      "sourceId": "official-qsr-coffee-press",
-      "sourceName": "Official Fast Food & Coffee Newsrooms",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-02-05T08:00:00.000Z",
-      "publishedFormatted": "Feb 5, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "Deal",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Starbucks • Filed under Starbucks (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-454b115e1fec",
       "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
@@ -63409,6 +63447,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-70fcec19b009",
+      "title": "Score a Free Starbucks Coffee on Monday, Feb. 9 - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GWUVBNUJtT1pxWFdza0UteW05WFVuQUdMUFhfS3VKdFB2Q292d25pcS1jTUtsZENKaThvd0VpRjdkY3ZrNUtFLWUwWF9sUDF2aTg3eEpEYw?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-02-05T08:00:00.000Z",
+      "publishedFormatted": "Feb 5, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
