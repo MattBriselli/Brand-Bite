@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-26T03:18:00.039Z",
+  "lastSyncedAt": "2026-12-26T06:18:01.905Z",
   "totalItems": 3246,
   "archivedItems": 2,
   "liveRunwayDays": 365,
@@ -18,8 +18,7 @@
       "url": "https://www.theimpulsivebuy.com/wordpress/feed/",
       "homepage": "https://www.theimpulsivebuy.com",
       "status": "ok",
-      "error": "This operation was aborted",
-      "count": 83
+      "count": 24
     },
     {
       "id": "sporked",
@@ -59,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 2
+      "count": 1
     },
     {
       "id": "burger-taco-wire",
@@ -107,7 +106,7 @@
       "url": "https://news.google.com/rss/search?q=(%22IHOP%22+OR+%22Chili%27s%22+OR+%22Applebee%27s%22+OR+%22Denny%27s%22+OR+%22Cracker+Barrel%22+OR+%22First+Watch%22+OR+%22Panda+Express%22+OR+%22CAVA%22+OR+%22Smoothie+King%22+OR+%22Einstein+Bros%22)+(menu+OR+launch)+-WatchPro+-Basel+-wristwatch+-EPCOT+-%22La+Cava%22+-stock&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.ihop.com",
       "status": "ok",
-      "count": 18
+      "count": 19
     },
     {
       "id": "cult-grocery-snacks-wire",
@@ -347,7 +346,7 @@
       "url": "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 4
+      "count": 3
     }
   ],
   "items": [
@@ -808,6 +807,23 @@
       "type": "News",
       "category": "Breakfast & Diners",
       "excerpt": "Reported by AOL.com • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-addd6dea20b0",
+      "title": "5 Reasons to Never Eat at Cracker Barrel - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOM1VMZ1dlbk5id3RRYUM2d3pRY0xNQlJ0SUdvS1NpYzhaTXdIYm9fMUJlVVlkQ0d6MUV4R2tXZ3pHc0h1WlU0LTFGOHhUa2ZrSm9IQ01TdXRCbGRfdE12ZEZqZGtjYWpaT2ZuX1ZnTV9RV1VnNWVGZFJqM0liUWhqQ2xCWm15ZnFydW43bE5aMnhBYjJpbUdJSThBMS1Edk52UDVNMEJUWUZpZw?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-25T13:19:08.000Z",
+      "publishedFormatted": "Dec 25, 2026",
+      "brand": "Cracker Barrel",
+      "brandSlug": "cracker-barrel",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -2119,23 +2135,6 @@
         "Coffee",
         "Desserts"
       ]
-    },
-    {
-      "id": "diners-casual-wire-6afaec303dcb",
-      "title": "5 Reasons to Never Eat at Cracker Barrel - NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORk1sXzFBR01WTnR3Wm1DeVNQRjdMVjFzdE5pTkRPOWwyZmdMOTlFVmgtdEowa0tldW40T3g1SjNjYTQ1YWNSNDJGQ1didFd3dVJQTXhoVm9WWWpEVzVoVGlJcE80X0JqaGhXc2c5X0JvWTNaR2FhZFBrV2VaWks5WnVGWnFlanF6ZHpJcFE4TUViaUViUUotbkxHWG1zSWVuaFBjYWF1VHJxc3VDNzRHeDNR?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-12-23T23:10:20.000Z",
-      "publishedFormatted": "Dec 23, 2026",
-      "brand": "Cracker Barrel",
-      "brandSlug": "cracker-barrel",
-      "type": "News",
-      "category": "Chips & Crisps",
-      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "sporked-7af67be85a5f",
@@ -9903,23 +9902,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-c70cfc284d3b",
-      "title": "New 7 Brew in Irondequoit serving limited menu to support Golisano Children’s Hospital - WHEC.com",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQU1V5T0xfMkw5aTJvRXY1YXJaSkJaNE9vTVFjejNscnVFeUtvbW1lQUVRY3FEOXdLSmZxU1VtdUlsMjhjY19tS1FwanpkVVVJY1h0SlgwR2tLUUlyMVFZOW9HZ1ZRaVJtMW1JSlRRdUx1RWdhaTIycUFYNVdTZHl6NzgzaHZUQURHVVNuUnlRTzR1d3UwR1VUNk14Y3ZKeFF2anBIMHNpbXIyOHpWQmIzVjhob0JrdDQ?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-19T09:06:44.000Z",
-      "publishedFormatted": "Dec 19, 2026",
-      "brand": "7 Brew Drive-Thru Coffee",
-      "brandSlug": "7-brew",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by WHEC.com • Filed under 7 Brew Drive-Thru Coffee (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-e8b7ad062c80",
       "title": "Starbucks Winter Menu 2027: The New Drinks Coming January 4 - Digital Boom",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9xYjFEZDk1UkcwT3d6SGVXeGhodlprSUk0dXJlb0JhWFFnYjdhcEVmTVQ3SEQ3SUVmNGRQNUxxY3dhV3lXcFNPY0lNS20wUXp0dEZFMEE0TUVfV3RnNm9KNmUtSk1SZk04?oc=5",
@@ -10437,6 +10419,23 @@
         "Top Feature",
         "NOSH Live"
       ]
+    },
+    {
+      "id": "coffee-sweets-wire-c70cfc284d3b",
+      "title": "New 7 Brew in Irondequoit serving limited menu to support Golisano Children’s Hospital - WHEC.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQU1V5T0xfMkw5aTJvRXY1YXJaSkJaNE9vTVFjejNscnVFeUtvbW1lQUVRY3FEOXdLSmZxU1VtdUlsMjhjY19tS1FwanpkVVVJY1h0SlgwR2tLUUlyMVFZOW9HZ1ZRaVJtMW1JSlRRdUx1RWdhaTIycUFYNVdTZHl6NzgzaHZUQURHVVNuUnlRTzR1d3UwR1VUNk14Y3ZKeFF2anBIMHNpbXIyOHpWQmIzVjhob0JrdDQ?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-18T19:05:39.000Z",
+      "publishedFormatted": "Dec 18, 2026",
+      "brand": "7 Brew Drive-Thru Coffee",
+      "brandSlug": "7-brew",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by WHEC.com • Filed under 7 Brew Drive-Thru Coffee (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "mashed-6d14416c70fe",
@@ -15681,6 +15680,27 @@
       "tags": []
     },
     {
+      "id": "inspire-brands-press-313ad6b3b20e",
+      "title": "Dunkin’® Rings in 2027 with New Banana Milk, Protein Dairy and More Ways to Start the Day",
+      "url": "https://stories.inspirebrands.com/dunkin-new-banana-milk-protein-dairy/?utm_source=rss&utm_medium=rss&utm_campaign=dunkin-new-banana-milk-protein-dairy",
+      "sourceId": "inspire-brands-press",
+      "sourceName": "Inspire Brands Newsroom",
+      "sourceBadgeColor": "#c2410c",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "publishedFormatted": "Dec 16, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Starting Dec. 30, guests can sip, snack and power up with Banana Milk beverages, banana bread-inspired bakery treats, Protein Dairy offerings and new Neapolitan and Strawberry Lychee flavors Dunkin’ Rewards ® members can kick off the new year with exclusive offers, while the popular $6 Meal Deal continues nationwide Dunkin’ is going bananas for the new…",
+      "image": "https://i0.wp.com/stories.inspirebrands.com/wp-content/uploads/2026/12/2026-Inspire-Stories-Header-1750x908-43.png?fit=1750%2C908&ssl=1",
+      "tags": [
+        "Dunkin'",
+        "Food",
+        "trending"
+      ]
+    },
+    {
       "id": "sporked-f730d1b0f77b",
       "title": "A Trader Joe’s Copycat Snack Mix Was Spotted At Costco",
       "url": "https://sporked.com/article/costco-bartons-holiday-mingle-mix/",
@@ -15710,27 +15730,6 @@
       "crossoverBrandSlugs": [
         "costco",
         "trader-joes"
-      ]
-    },
-    {
-      "id": "inspire-brands-press-313ad6b3b20e",
-      "title": "Dunkin’® Rings in 2027 with New Banana Milk, Protein Dairy and More Ways to Start the Day",
-      "url": "https://stories.inspirebrands.com/dunkin-new-banana-milk-protein-dairy/?utm_source=rss&utm_medium=rss&utm_campaign=dunkin-new-banana-milk-protein-dairy",
-      "sourceId": "inspire-brands-press",
-      "sourceName": "Inspire Brands Newsroom",
-      "sourceBadgeColor": "#c2410c",
-      "publishedAt": "2026-12-16T12:00:00.000Z",
-      "publishedFormatted": "Dec 16, 2026",
-      "brand": "Dunkin'",
-      "brandSlug": "dunkin",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Starting Dec. 30, guests can sip, snack and power up with Banana Milk beverages, banana bread-inspired bakery treats, Protein Dairy offerings and new Neapolitan and Strawberry Lychee flavors Dunkin’ Rewards ® members can kick off the new year with exclusive offers, while the popular $6 Meal Deal continues nationwide Dunkin’ is going bananas for the new…",
-      "image": "https://i0.wp.com/stories.inspirebrands.com/wp-content/uploads/2026/12/2026-Inspire-Stories-Header-1750x908-43.png?fit=1750%2C908&ssl=1",
-      "tags": [
-        "Dunkin'",
-        "Food",
-        "trending"
       ]
     },
     {
@@ -31747,23 +31746,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-74e27a0d6da6",
-      "title": "Starbucks Reveals New Winter Menu Featuring Salted Maple and Blueberry Drinks - People.com",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6OFI5N3BRcnB0NnhYUWFPY3FRVVhYTXBMTk5Qa1dTRmJDVG5qMVpRb1I2Vm0zMnNBNnBxSGtNdjJrd3lUd2hZVjh3dml1X05RZk5BRTJkTzlVdDJJWE42OUZZT0ZXdGFNN0wya1I3VTA?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-08T08:00:00.000Z",
-      "publishedFormatted": "Dec 8, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by People.com • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-ec93351a79a6",
       "title": "Starbucks Drops First Look at Its 2027 Winter Menu, and Blueberry Steals the Show - Yahoo",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNalJjNGhHUE56T09EOUFrMHo2Nl9QRzBLNV9tZFRwcG5sbEdtYnBBdXhhdVBSWHlvVkhOR1loS3ZkMk9PYmhQTnFHXzJYMWNJdGtCa1FFOVJ1MmU0TnN2czhySWZWZm5NNlFsREFOZEVNQXNxblFqU1FlVXp2U2tzZHFMcDV0bmpFSW9zcmhJUzJlR3kyQ0QtOHdZZ3J6dk0?oc=5",
@@ -31777,6 +31759,23 @@
       "type": "News",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Yahoo • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-74e27a0d6da6",
+      "title": "Starbucks Reveals New Winter Menu Featuring Salted Maple and Blueberry Drinks - People.com",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6OFI5N3BRcnB0NnhYUWFPY3FRVVhYTXBMTk5Qa1dTRmJDVG5qMVpRb1I2Vm0zMnNBNnBxSGtNdjJrd3lUd2hZVjh3dml1X05RZk5BRTJkTzlVdDJJWE42OUZZT0ZXdGFNN0wya1I3VTA?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by People.com • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -49837,23 +49836,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-2282f3386016",
-      "title": "Subway rolls out its After Dark evening menu to 500 UK restaurants - L’Express Franchise",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OcTZqbFNCT01FY2JKd2lSbXl0WG0zRnVGRVlERy1UQUxMNUpnMFZtLVBObFhHRVhBOUhhYjVmRjM2WU1GYmc3WE1URmIzVXNoSm5RbmhPSWlCSnVqcm43b21nOVZVMDhwUU9BU1ZrSQ?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by L’Express Franchise • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-qsr-coffee-press-7b32836ae50e",
       "title": "Starbucks launches Snowcap Marshmallow drink collection and Original Bearista Glass Cold Cup - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeFpZMHNHaVFhU2FoV2NLWFIxTmU1QVRnc1pJdGRSTXhyLTV6N0lic1U5eWtQREhoclBpS19NalpPUGNZTjE4VFF2anZMTTlfemE1X2h2NVhacHJRYnVKLS1HSWxMRXF5d2ZjZmQ3c1dvMmxKd2lCQ204UzJyWDdNSVFfY0hzWjdoWU5iUWtuSFlLNVJyZzZtWEkxV3ZuY20wX2pQSl82TWpoR0JDUnhLOUFtcDN0bnJzYVRSS0RuZ01lY0NCZlpORjhneWhvZnc?oc=5",
@@ -49867,6 +49849,23 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-2282f3386016",
+      "title": "Subway rolls out its After Dark evening menu to 500 UK restaurants - L’Express Franchise",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OcTZqbFNCT01FY2JKd2lSbXl0WG0zRnVGRVlERy1UQUxMNUpnMFZtLVBObFhHRVhBOUhhYjVmRjM2WU1GYmc3WE1URmIzVXNoSm5RbmhPSWlCSnVqcm43b21nOVZVMDhwUU9BU1ZrSQ?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by L’Express Franchise • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -57299,23 +57298,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-f8df2fc9f6d5",
-      "title": "Applebee’s Is Releasing 2 New Versions of a Fan-Favorite Menu Item—but Only for a Limited Time - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWFBkVG5aajlxNTVLVWpNZVRtUi0tTmdVd0ZQWDNERG1WZ0FVTUNLUGROZ2RzYVA0dzJvQVdvTUlQemxuSGFRNlZCSGpDQ0F4cXJlN1BNdUUtcGhIa1lNR3k1ZDB3X3FtTlNQRnMzY1NhWmdHdndkT1lYb2c3T2Nrazhscw?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-10-14T07:00:00.000Z",
-      "publishedFormatted": "Oct 14, 2026",
-      "brand": "Applebee's",
-      "brandSlug": "applebees",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under Applebee's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-d16c4d6d25ac",
       "title": "I Tried Jeni's New Acorn Ice Cream, And Call Me A Squirrel Because I'm Satisfied - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUDVpN2tkd2dERE51bkRYLXNEVGVyeVdaNzFLNGtMTEpjZlZydTRSQ0pLbVRWcVZWOWxVSTgtOHZGMC1WN012MzlxNkNxZThTVzFURlozT2dQRFVyN1pCVmdwTWNydUVCcnppaERMNEh0WVJfLTRfRy1Ed3VEZ1NVMlBMa3VoRTF2OGc?oc=5",
@@ -57346,6 +57328,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-f8df2fc9f6d5",
+      "title": "Applebee’s Is Releasing 2 New Versions of a Fan-Favorite Menu Item—but Only for a Limited Time - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWFBkVG5aajlxNTVLVWpNZVRtUi0tTmdVd0ZQWDNERG1WZ0FVTUNLUGROZ2RzYVA0dzJvQVdvTUlQemxuSGFRNlZCSGpDQ0F4cXJlN1BNdUUtcGhIa1lNR3k1ZDB3X3FtTlNQRnMzY1NhWmdHdndkT1lYb2c3T2Nrazhscw?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-10-14T07:00:00.000Z",
+      "publishedFormatted": "Oct 14, 2026",
+      "brand": "Applebee's",
+      "brandSlug": "applebees",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under Applebee's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -62013,7 +62012,7 @@
     },
     {
       "id": "casual-convenience-coffee-wire-27353d5d7c73",
-      "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - thestreet.com",
+      "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - TheStreet",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWDhQMFBXWmNIYUVrcjZBb2E2OWZxMGdjRGRoYk5XVk5KX2U5UUFRdk5OaUNfNFVld1RJVmc4U1NGUDRDUXYyU01TZWdONGRZYk9oTkxsSDdZYndrd0dYYlVhN1A3VjN1elBhYmpJNUZfZU1ualkxN2JuYTRzWFVoMHQtS3V6ZnhPNUhhNnE3b0xac2F3b25SWmU2Ui1wbVBPUlh1Zw?oc=5",
       "sourceId": "casual-convenience-coffee-wire",
       "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
@@ -62024,7 +62023,7 @@
       "brandSlug": "chipotle",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by thestreet.com • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by TheStreet • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": [
         "Brand Crossover"
