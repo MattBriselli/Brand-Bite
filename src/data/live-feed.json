@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-26T15:17:56.504Z",
-  "totalItems": 3260,
+  "lastSyncedAt": "2026-12-26T17:42:34.170Z",
+  "totalItems": 3270,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 2
+      "count": 3
     },
     {
       "id": "nosh",
@@ -266,7 +266,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 0
+      "count": 2
     },
     {
       "id": "inspire-brands-press",
@@ -330,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 16
+      "count": 15
     },
     {
       "id": "official-cpg-snacks-press",
@@ -350,6 +350,161 @@
     }
   ],
   "items": [
+    {
+      "id": "chowhound-ae021c2d97ff",
+      "title": "The 5 Culver's Entrees Worth Trying, And 5 To Avoid",
+      "url": "https://www.chowhound.com/2343165/culvers-entrees-worth-trying-avoid/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2026-12-26T17:15:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Culver's",
+      "brandSlug": "culvers",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "You might be familiar with the Butterburgers or Concrete Mixers, but there are some entrees at Culver's you won't want to miss (and some you will).",
+      "image": "https://www.chowhound.com/img/gallery/the-5-culvers-entrees-worth-trying-and-5-to-avoid/l-intro-1796994495.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "chowhound-bd18ff59bd98",
+      "title": "What Mayo Does McDonald's Use In Its McChicken Sandwich?",
+      "url": "https://www.chowhound.com/2352197/what-mayo-mcdonalds-use-in-mcchicken-sandwich/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2026-12-26T17:05:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "If you've ever noticed that the mayonnaise on your McChicken at McDonald's tastes a little different than regular mayonnaise, you aren't alone. Here's why.",
+      "image": "https://www.chowhound.com/img/gallery/what-mayo-does-mcdonalds-use-in-its-mcchicken-sandwich/l-intro-1797861795.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "mashed-e33056d02ca7",
+      "title": "5 Common Complaints Customers Have About Raising Cane's",
+      "url": "https://www.mashed.com/2353023/common-complaints-customers-have-about-raising-canes/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-26T17:03:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Raising Cane's",
+      "brandSlug": "raising-canes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Despite having a relatively small menu, Raising Cane's has left a big impression on fans of fast food chicken. Unfortunately, it's not entirely positive.",
+      "image": "https://www.mashed.com/img/gallery/5-common-complaints-customers-have-about-raising-canes/l-intro-1797856755.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "sporked-89e73d5f086a",
+      "title": "Caraway Quietly Launched a Sleek New Color of Its Iconic Cookware, and It’s On Sale",
+      "url": "https://sporked.com/scooped/caraway-caviar-cookware-launch/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-26T17:02:53.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "The following article contains affiliate links that may generate a small commission to us when you make a purchase through the link. Learn more about how we work with affiliates here. The holiday rush is coming to an end, but now begins the process of figuring out where to store your new gifts and how to spend your Christmas money and gift cards.",
+      "image": "https://sporked.com/wp-content/uploads/2026/12/caraway-cookware-set-caviar.png",
+      "tags": [
+        "Scooped",
+        "caraway",
+        "cookware",
+        "deals"
+      ]
+    },
+    {
+      "id": "delish-12bf4f6fcea1",
+      "title": "Want To Thank Your Favorite Trader Joe’s Employee? Here’s What They’d Actually Appreciate",
+      "url": "https://www.delish.com/food/a74796068/best-way-to-thank-trader-joes-employees/",
+      "sourceId": "delish",
+      "sourceName": "Delish",
+      "sourceBadgeColor": "#d97706",
+      "publishedAt": "2026-12-26T17:00:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "A little kindness could go a long way come review time.",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/b90f603e-140a-4ecc-b76d-bafa8e267cf0.jpeg",
+      "tags": []
+    },
+    {
+      "id": "sporked-74752af62db6",
+      "title": "7-Eleven Has A Ton Of Boozy Deals Just In Time For New Year’s",
+      "url": "https://sporked.com/article/7-eleven-has-a-ton-of-boozy-deals-just-in-time-for-new-years/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-26T16:32:12.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "7-Eleven",
+      "brandSlug": "7-eleven",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "New Year’s Eve is almost here, and 7-Eleven has a few deals that could make stocking up for the celebrations a little cheaper. The convenience store chain is ringing in 2027 with discounts on beer, ready-to-drink cocktails, and sparkling wine.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/NEWS_7-ELEVEN-CHANGES-2026_HEADER.jpg",
+      "tags": [
+        "Grocery",
+        "Beer",
+        "Beverages"
+      ]
+    },
+    {
+      "id": "tastingtable-940c6cb3764f",
+      "title": "The Overlooked Gluten-Free Yellow Cake Mix That's Better Than Duncan Hines And Pillsbury Varieties",
+      "url": "https://www.tastingtable.com/2351599/gluten-free-yellow-cake-mix-miss-jones-vs-duncan-hines-pillsbury/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-26T16:30:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Pillsbury",
+      "brandSlug": "pillsbury",
+      "type": "Deal",
+      "category": "Cookies & Sweets",
+      "excerpt": "Yellow cake is a favorite, so brands like Duncan Hines and Pillsbury offer a gluten-free mix. However, neither of these measured up to this brand.",
+      "image": "https://www.tastingtable.com/img/gallery/the-overlooked-gluten-free-yellow-cake-mix-thats-better-than-duncan-hines-and-pillsbury-varieties/l-intro-1797363800.jpg",
+      "tags": [
+        "Baking Tips"
+      ]
+    },
+    {
+      "id": "tastingtable-62e22070368b",
+      "title": "8 Best Taco Bell Crunchwrap Variations Of All Time",
+      "url": "https://www.tastingtable.com/2352053/best-taco-bell-crunchwrap-variations-ever/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-26T16:20:00.000Z",
+      "publishedFormatted": "Dec 26, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "The Crunchwrap Supreme is among Taco Bell's most iconic menu items. It has had some interesting variations over the years, but these are the best.",
+      "image": "https://www.tastingtable.com/img/gallery/8-best-taco-bell-crunchwrap-variations-of-all-time/l-intro-1797797373.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
     {
       "id": "mashed-624445538c87",
       "title": "Culver's Deluxe Vs Burger King Whopper: Which Burger Has The Better Value?",
@@ -5781,12 +5936,12 @@
       ]
     },
     {
-      "id": "burger-taco-wire-8026c9c43454",
+      "id": "diners-casual-wire-8026c9c43454",
       "title": "McDonald’s, Wendy’s and Denny’s Face Lawsuits Accusing Restaurant Chains of Fixing Menu Prices - Law Commentary",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaHB2V1hmRUFkeGlrLUFqSmtFRFFRSXhoMmxuakN1bTJjN2xOa2plQ2R2NnVWdXd2X2lLTEpiZW9yNlRfMFp1Z1A0dXQ3VmZLUnliY1JCRE9HUWxjN1k2UU02cGdpNTh4S0Ytc1dPQmVocnlrZF8zZVdNMUN4OGxPRTdmZUlRb0huYnlxb3pRNXRpRzA?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
       "publishedAt": "2026-12-21T23:13:00.000Z",
       "publishedFormatted": "Dec 21, 2026",
       "brand": "McDonald's",
@@ -34574,6 +34729,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-923b0e2ce67d",
+      "title": "Popeyes turns viral gravy-dunking hack into official menu offering - Fox News",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQTY0eUoyZlFSMElzMExoM3BUZEdpMXNVVHpia2dCX2Z0N0ZtTzNXUUlJVFVYTzJlTGRkTndjbDZqMUNoZEJRVnRkTnVGa1hNVmlraGhMeDJ6SExBeEMwdW03Si1iWEVadjFqVjFmM2ZlZE1rcndwWmRzTEVLdW9IS0V2cjExbUIxa1dOdUxDSGo4c21xQmJER0l4RDPSAaIBQVVfeXFMTnEyZzQ5UWczOE50WENVWVF3dnlWWW82UDdWNzdWVjNraUc1U1Y3cmxhRFZLM2R0TGs0ZFowV2lKMHhOUEo3SEwyZWVlN3NRaVdEN09xUW4wWEFwaHdOeFg0M25kM29USlpBN01sNFVWNHJpZ0loU2dHWC1PZWFyRC1fOVA5NnpMZlp4UXhtUF9PVk50T1N2Q193RHYxWU1WbC13?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Popeyes",
+      "brandSlug": "popeyes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Fox News • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "coffee-sweets-wire-b946f23e46ea",
       "title": "Starbucks Just Gave Us a Sneak Peek at Its 2027 Winter Menu—and We’re Here for the Blueberry Cold Foam - Taste of Home",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1waEhGX3EzbVJhTG5SbEFSMXVsMTh5NVdidTBpVEcxbmdvZloyVFFzeTc4YVNYbjBRVmFEZGU0cTFrNEFiaHZ4NkVxUGdmZEdIdHNXM3RjRUo0ckhBV1Z0MDFvemtTd1R2dFJSdlkxYk8?oc=5",
@@ -34655,23 +34827,6 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Red Lobster • Filed under Red Lobster (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "chicken-wings-wire-923b0e2ce67d",
-      "title": "Popeyes turns viral gravy-dunking hack into official menu offering - Fox News",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQTY0eUoyZlFSMElzMExoM3BUZEdpMXNVVHpia2dCX2Z0N0ZtTzNXUUlJVFVYTzJlTGRkTndjbDZqMUNoZEJRVnRkTnVGa1hNVmlraGhMeDJ6SExBeEMwdW03Si1iWEVadjFqVjFmM2ZlZE1rcndwWmRzTEVLdW9IS0V2cjExbUIxa1dOdUxDSGo4c21xQmJER0l4RDPSAaIBQVVfeXFMTnEyZzQ5UWczOE50WENVWVF3dnlWWW82UDdWNzdWVjNraUc1U1Y3cmxhRFZLM2R0TGs0ZFowV2lKMHhOUEo3SEwyZWVlN3NRaVdEN09xUW4wWEFwaHdOeFg0M25kM29USlpBN01sNFVWNHJpZ0loU2dHWC1PZWFyRC1fOVA5NnpMZlp4UXhtUF9PVk50T1N2Q193RHYxWU1WbC13?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "Popeyes",
-      "brandSlug": "popeyes",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Fox News • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -47698,6 +47853,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-5087216eec61",
+      "title": "Whoever Controls the Spice Controls KFC's New ‘Dune: Part Three’ 12th Spice Meal - Hypebeast",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPejZxQXg5akwzbjVteHB3LTRKY2otWDFqVDlCeVJ1dkxyT0hvV1ZBMkJHLWNhakZRbkc0a2dxNkxoM3VHcXZDUkJ4YWJFUDNJajBIWlRvT0RyRTFkUXZSZ1p0VTBjbjJrakRPLXd2dnRRT082WGVCVkI4eTVjR1hULQ?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Hypebeast • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "coffee-sweets-wire-e22a34998910",
       "title": "I Tried Starbucks’ Snowcap Marshmallow Holiday Menu & It’s So Nostalgic - Elite Daily",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdmlkNnhXQWx4VzVkRVZCSHNoQnE3V0hXTno3YV9nYS1kWEJMemlNTzdFQndkYVVNWjJhXzZFeVZmTEMxdDVmTDZvZE5peC1adGdsNVE4dHNVa2pqWEVVTU8xNmJ3anplU0xfQU1HS3R0bFNMLTJKNXNpbzg3R3d5UjZ0YTVWV1JmUVE5VUNlZmZvdw?oc=5",
@@ -47762,23 +47934,6 @@
       "type": "Limited-Time Offer",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Allrecipes • Filed under Culver's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "chicken-wings-wire-5087216eec61",
-      "title": "Whoever Controls the Spice Controls KFC's New ‘Dune: Part Three’ 12th Spice Meal - Hypebeast",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPejZxQXg5akwzbjVteHB3LTRKY2otWDFqVDlCeVJ1dkxyT0hvV1ZBMkJHLWNhakZRbkc0a2dxNkxoM3VHcXZDUkJ4YWJFUDNJajBIWlRvT0RyRTFkUXZSZ1p0VTBjbjJrakRPLXd2dnRRT082WGVCVkI4eTVjR1hULQ?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Hypebeast • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -50087,23 +50242,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-f0f41a29b828",
-      "title": "Salt & Straw is dropping 7 new flavors for NYT Cooking's big Cookie Week - OregonLive.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNd3hmLTJCa0tSRVM3N2MyQzhtTngyMUV2OURWTHR5XzNhRU1mdWZBWTdGOTFJc2pqcVVURXZvaWRvd1M1QUlSUl9YMGo0a0xxbWFGV1hUQmRJaVJaWUhnWkZsWjVWLXZlZUpDb3liMHBZeUpFTzRmU29yWVh1dXBCd1kyMjlTMjV0Qi1PRkFyVE5kVnRxQXllSVZqT3hCSWJMNDZFZE1SaF94X21ITXhIdHlhU2dUTGJwZGc?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "publishedFormatted": "Nov 30, 2026",
-      "brand": "Salt & Straw",
-      "brandSlug": "salt-and-straw",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by OregonLive.com • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-qsr-coffee-press-7b32836ae50e",
       "title": "Starbucks launches Snowcap Marshmallow drink collection and Original Bearista Glass Cold Cup - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQeFpZMHNHaVFhU2FoV2NLWFIxTmU1QVRnc1pJdGRSTXhyLTV6N0lic1U5eWtQREhoclBpS19NalpPUGNZTjE4VFF2anZMTTlfemE1X2h2NVhacHJRYnVKLS1HSWxMRXF5d2ZjZmQ3c1dvMmxKd2lCQ204UzJyWDdNSVFfY0hzWjdoWU5iUWtuSFlLNVJyZzZtWEkxV3ZuY20wX2pQSl82TWpoR0JDUnhLOUFtcDN0bnJzYVRSS0RuZ01lY0NCZlpORjhneWhvZnc?oc=5",
@@ -50117,6 +50255,23 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-f0f41a29b828",
+      "title": "Salt & Straw is dropping 7 new flavors for NYT Cooking's big Cookie Week - OregonLive.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNd3hmLTJCa0tSRVM3N2MyQzhtTngyMUV2OURWTHR5XzNhRU1mdWZBWTdGOTFJc2pqcVVURXZvaWRvd1M1QUlSUl9YMGo0a0xxbWFGV1hUQmRJaVJaWUhnWkZsWjVWLXZlZUpDb3liMHBZeUpFTzRmU29yWVh1dXBCd1kyMjlTMjV0Qi1PRkFyVE5kVnRxQXllSVZqT3hCSWJMNDZFZE1SaF94X21ITXhIdHlhU2dUTGJwZGc?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "publishedFormatted": "Nov 30, 2026",
+      "brand": "Salt & Straw",
+      "brandSlug": "salt-and-straw",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by OregonLive.com • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -55539,33 +55694,6 @@
       "tags": []
     },
     {
-      "id": "chicken-wings-wire-39da42de5da9",
-      "title": "KFC Brings the Doom: New Marvel-Inspired Menu Lands Ahead of Marvel Studios’ “Avengers: Doomsday - KFC",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOF9DZDJkS3pxbUJCaHI4eml1QjhFc21iZkVSUklCTURHYUxYeVg1aFVRUWl2b3ZQM25CMk1JZ1hBbGVocXdDVDEyT2xGdzJzbVZRVy01NzJNTm1vVU9mSVN2cGwtS0o1NzZSQTRsbzVBRUI5akRzMXRHNGpBOXBVdENQVlkzMkJfc2ltTktkXzNaRVg0SzF5VDZoTWtsNmtGd0tUSEUtUGZxajdjR2loZUNxRTFiZUh4dWpZVmY5RkN1SC1IZVpZMW93?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-11-04T08:00:00.000Z",
-      "publishedFormatted": "Nov 4, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by KFC • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": [
-        "Brand Crossover"
-      ],
-      "isCrossover": true,
-      "crossoverBrands": [
-        "KFC",
-        "Marvel"
-      ],
-      "crossoverBrandSlugs": [
-        "kfc"
-      ]
-    },
-    {
       "id": "coffee-sweets-wire-ffc5ca58c965",
       "title": "Dunkin’s ‘Fantastic Four’-Themed Latte Is The Best Thing On The ‘Doomsday’ Menu - Elite Daily",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBtLUMzelJmMG9nZHNZT294bjlERHgyOTZ3VGp6RGEwOGtna20xOGJnX05Qcm1kMzBrYlZSUmhNZlYwdkNDeTltTzRTcVZYNGRFTktNYm9IRDF1ZUVXaW9vVWlqVUtyQVhQMjhqN21sZ1Y0UjZnU2I3RWJLTmd2QQ?oc=5",
@@ -55615,6 +55743,33 @@
       "excerpt": "Reported by Business Wire • Filed under Fast-Food & Snack Desk (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-39da42de5da9",
+      "title": "KFC Brings the Doom: New Marvel-Inspired Menu Lands Ahead of Marvel Studios’ “Avengers: Doomsday - KFC",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOOF9DZDJkS3pxbUJCaHI4eml1QjhFc21iZkVSUklCTURHYUxYeVg1aFVRUWl2b3ZQM25CMk1JZ1hBbGVocXdDVDEyT2xGdzJzbVZRVy01NzJNTm1vVU9mSVN2cGwtS0o1NzZSQTRsbzVBRUI5akRzMXRHNGpBOXBVdENQVlkzMkJfc2ltTktkXzNaRVg0SzF5VDZoTWtsNmtGd0tUSEUtUGZxajdjR2loZUNxRTFiZUh4dWpZVmY5RkN1SC1IZVpZMW93?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-04T08:00:00.000Z",
+      "publishedFormatted": "Nov 4, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by KFC • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "KFC",
+        "Marvel"
+      ],
+      "crossoverBrandSlugs": [
+        "kfc"
+      ]
     },
     {
       "id": "coffee-sweets-wire-b0a2c605a1b2",
@@ -56226,6 +56381,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-5e7180f2a07a",
+      "title": "Fried Chicken & Biscuits in Boone, NC | Bojangles 1277 US Hwy 421 S, Boone, NC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORk9meklxRHh1SDZRaE15S3BCNFlUTzNoSUx0QTdjaW1udjZibjAtMjBXOTF4NW5Za1l2Vm44YWZ0ekc4bXpRT25vcHVIWmdUbXV5NGZEWjgyTGtmYVFaMHFhSXNaeWNIMlBiUXVnaWdaMGJhM0RXVmdTcXpvaFhEeFVZdERUYk5UMWEyMzd2NVE?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-31T08:51:40.000Z",
+      "publishedFormatted": "Oct 31, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-8b38b37ee3dc",
       "title": "Chipotle is leaning on new menu items to bring diners back - Yahoo Finance",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaEF5TGx4a3VIVElueVM0NEhfSkxLYzlSbUJZcW5PZ2xOa3FfWjVGVHRxVjZqdmx3dHFqNnhyMWV0QzZjUlB2RzFGMHpZOTVxNloxNmVLblJ3dHdtdnJFSzB4YXR5M2kzZHlTaU5ldDRRdlJncVg3RTdZQ3B0Qk9ZdW0wTTZGczFxZUduVUJrLUpuQ2hkbTcxLUZETFRaa1U?oc=5",
@@ -56760,6 +56932,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-30T00:57:22.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-05d7b5a4fe1d",
+      "title": "Fried Chicken & Biscuits in LaFollette, TN | Bojangles 2134 Jacksboro Pike, LaFollette, TN - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQb3IzOFhwajY3VXNoQzhyNFZlRnNfZGl4MFdSeW9XX0FHa0JwLVF4aDlCMTZiWWJZUWlnXzNfd3p4ZVpidHVrUkxUVm15SkJUNHVjczItaDdldDlNX08wRmVNc0VwYklZUFFiNENneDh6cW14Z1RXY0RyUmQ0eUh3Q3I5aF8xdDNVaWpSOERpdEVieVNnSVJV?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T00:20:33.000Z",
       "publishedFormatted": "Oct 30, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
@@ -62297,7 +62486,7 @@
     },
     {
       "id": "casual-convenience-coffee-wire-27353d5d7c73",
-      "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - thestreet.com",
+      "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - TheStreet",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWDhQMFBXWmNIYUVrcjZBb2E2OWZxMGdjRGRoYk5XVk5KX2U5UUFRdk5OaUNfNFVld1RJVmc4U1NGUDRDUXYyU01TZWdONGRZYk9oTkxsSDdZYndrd0dYYlVhN1A3VjN1elBhYmpJNUZfZU1ualkxN2JuYTRzWFVoMHQtS3V6ZnhPNUhhNnE3b0xac2F3b25SWmU2Ui1wbVBPUlh1Zw?oc=5",
       "sourceId": "casual-convenience-coffee-wire",
       "sourceName": "Sit-Down, Burgers, Convenience & Coffee Wire",
@@ -62308,7 +62497,7 @@
       "brandSlug": "chipotle",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by thestreet.com • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by TheStreet • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": [
         "Brand Crossover"
