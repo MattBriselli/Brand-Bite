@@ -129,6 +129,28 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-26",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "sporked-945ab9b12b77",
+      "brandSlug": "aldi",
+      "crossoverBrandSlugs": [
+        "aldi",
+        "trader-joes"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "aldi-christmas-panettone-2026-flavors-verdict-2026-12-26",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2026/12/aldi-christmas-panettone.jpg",
+      "label": "Aldi — Who Makes A Better Christmas Panettone: Aldi Or Trader Joe’s?",
+      "publishedIds": {
+        "threads": "18097976861207306",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5lftgzf232i"
+      },
+      "postedAt": "2026-12-26T15:17:43.037Z"
+    },
+    {
       "date": "2026-12-25",
       "slot": "evening",
       "kind": "item",
@@ -1906,6 +1928,11 @@
       "threads": "17982817218214123",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5jq6g6gzi2y",
       "postedAt": "2026-12-25T23:17:26.489Z"
+    },
+    "aldi-christmas-panettone-2026-flavors-verdict-2026-12-26": {
+      "threads": "18097976861207306",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5lftgzf232i",
+      "postedAt": "2026-12-26T15:17:43.037Z"
     }
   }
 }
