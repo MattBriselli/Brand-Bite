@@ -130,6 +130,25 @@
   "dailyPosts": [
     {
       "date": "2026-12-26",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "email-drop_my4kwm16_8969a3da",
+      "brandSlug": "sonic",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "sonic-drive-in-sonic-all-american-bacon-toaster-smasher-2026-tex-2026-12-26",
+      "imageUrl": "https://thevault.inspirebrands.com/transform/adaff1cf-d60e-43c2-8f5b-3dfff08b2466/26_SON_3293400_T2_OD_AA-Bacon-Toaster-Sonic-Smasher_SmashHit_MOB_PRI",
+      "label": "Sonic Drive-In — NEW All-American Bacon Toaster SONIC® Smashers 🍔",
+      "publishedIds": {
+        "threads": "17899109064623067",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5lta4vlop26"
+      },
+      "postedAt": "2026-12-26T19:17:14.609Z"
+    },
+    {
+      "date": "2026-12-26",
       "slot": "morning",
       "kind": "item",
       "itemId": "sporked-945ab9b12b77",
@@ -1933,6 +1952,11 @@
       "threads": "18097976861207306",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5lftgzf232i",
       "postedAt": "2026-12-26T15:17:43.037Z"
+    },
+    "sonic-drive-in-sonic-all-american-bacon-toaster-smasher-2026-tex-2026-12-26": {
+      "threads": "17899109064623067",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5lta4vlop26",
+      "postedAt": "2026-12-26T19:17:14.609Z"
     }
   }
 }
