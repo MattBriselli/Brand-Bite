@@ -386,6 +386,36 @@ export const FEED_SOURCES = [
     requireBrandMatch: true,
     isOfficialPress: true,
   },
+  // ── Early-Release Trade & Vetted Test-Market Wires ──
+  {
+    id: "snackandbakery",
+    name: "Snack Food & Wholesale Bakery",
+    kind: "rss",
+    url: "https://www.snackandbakery.com/rss/articles",
+    homepage: "https://www.snackandbakery.com",
+    badgeColor: "#d97706",
+    requireBrandMatch: true,
+    isTradePress: true,
+  },
+  {
+    id: "cpg-trade-early-wire",
+    name: "CPG, Candy & C-Store Trade Wire",
+    kind: "rss",
+    url: "https://news.google.com/rss/search?q=(site:foodbusinessnews.net+OR+site:candyindustry.com+OR+site:snackandbakery.com+OR+site:bakingbusiness.com+OR+site:cspdailynews.com)+(launch+OR+flavor+OR+new+OR+limited+OR+debuts+OR+unveils+OR+introduces)+when:30d&hl=en-US&gl=US&ceid=US:en",
+    homepage: "https://news.google.com",
+    badgeColor: "#0284c7",
+    requireBrandMatch: true,
+    isTradePress: true,
+  },
+  {
+    id: "test-markets-spotted-wire",
+    name: "Test Markets & Early Sightings Wire",
+    kind: "rss",
+    url: "https://news.google.com/rss/search?q=(%22test+market%22+OR+%22testing+new%22+OR+%22spotted+at+Walmart%22+OR+%22spotted+at+Target%22+OR+%22spotted+at+Costco%22+OR+%22NACS+Show%22+OR+%22Sweets+%26+Snacks%22)+(%22McDonald%27s%22+OR+%22Taco+Bell%22+OR+%22Chick-fil-A%22+OR+%22Wendy%27s%22+OR+%22Starbucks%22+OR+%22Dunkin%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Dairy+Queen%22+OR+%22Sonic%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Trader+Joe%27s%22+OR+%22Costco%22)+when:30d&hl=en-US&gl=US&ceid=US:en",
+    homepage: "https://news.google.com",
+    badgeColor: "#7c2d12",
+    requireBrandMatch: true,
+  },
 ];
 
 const BRAND_MATCHERS = [
@@ -787,9 +817,53 @@ const CORPORATE_BUSINESS_PATTERNS = [
   /\b(?:franchisee|franchisees|franchise\s+(?:agreement|deal|development|group|operator|expansion|growth|partner|units?)|appoints?\s+[A-Za-z]+|names?\s+(?:new\s+)?(?:[A-Za-z.'-]+\s+){0,3}(?:ceo|cfo|cmo|coo|cto|president|brand\s+president|chief|vp|director)\b|named\s+(?:[A-Za-z.'&-]+\s+){0,4}(?:ceo|cfo|cmo|coo|cto|president|brand\s+president|chief)\b|senior\s+marketing\s+director|chief\s+(?:executive|financial|marketing|operating|ai)\s+officer|earnings|quarterly\s+(?:results|sales|revenue)|q[1-4]\s+(?:202\d\s+)?(?:earnings|results|sales|revenue)|same-store\s+sales|comp\s+growth|sustain\s+traffic\s+growth|stock\s+(?:price|jumps|falls|drops|surges|slides)|shares\s+(?:jump|fall|drop|surge|slide)|wall\s+street|investor\s+day|sec\s+filing|ipo\b|private\s+equity|outside\s+investment|holding\s+company|senior\s+debt\s+investment|angel\s+round|board\s+of\s+directors|turnaround\s+effort|cpg\s+(?:week|insider|brands)|amuse-bouche|retail\s+media|supply\s+chain|commodity\s+prices?|cocoa\s+volatility|agritalia|private\s+label\s+strategy|m&a\s+table)\b/i,
 ];
 
-export function isNoiseItem(title, summary = "", source = {}) {
+// Hard blocklist of satire, parody, and hoax publishers (checked against both URL and headline publisher suffix)
+const SATIRE_OR_HOAX_SOURCE_RE =
+  /\b(?:the\s+onion|theonion\.com|babylon\s+bee|babylonbee\.com|reductress(?:\.com)?|the\s+hard\s+times|thehardtimes\.net|hard[\s-]drive\.net|clickhole(?:\.com)?|the\s+beaverton|thebeaverton\.com|waterford\s+whispers|newsthump|mouse\s+trap\s+news|mousetrapnews\.com|uncle\s+walt'?s|unclewalts\.com|weekly\s+world\s+news|world\s+news\s+daily\s+report|empire\s+news|daily\s+currant|duffel\s+blog|satirewire)\b/i;
+
+// Hard blocklist of April Fools jokes, pranks, hoaxes, fan-made concepts, and troll leaks
+const HOAX_PRANK_SATIRE_RE =
+  /\b(?:april\s+fools?|april\s+1(?:st)?\s+(?:joke|prank|hoax|gag|stunt)|hoax(?:es)?|satire|satirical|parody|prank(?:ed|s)?|spoof|fake\s+(?:menu|item|product|ad|flyer|leak|flavor|collab|announcement|release|news|photo|post)|debunk(?:ed|s)?|not\s+actually\s+real|is\s+not\s+real|photoshop(?:ped)?|fan[\s-]made|concept\s+(?:art|menu|flavor|packaging)|shitpost|troll(?:ing|ed)?\s+(?:fans|customers|internet))\b/i;
+
+// Extra caution window on March 31 – April 2 for unverified gag/prank stories
+const APRIL_FOOLS_WINDOW_SUSPICIOUS_RE =
+  /\b(?:joke|gag|stunt|is\s+it\s+real|actually\s+real\?|too\s+wild\s+to\s+be\s+real|fake\s+or\s+real|internet\s+is\s+freaking\s+out|unbelievable\s+new)\b/i;
+
+export function isNoiseItem(title, summary = "", source = {}, url = "", publishedDate = null) {
   const normalizedTitle = normalizeQuotes(title);
+  const normalizedSummary = normalizeQuotes(summary);
+  const combinedCheck = `${normalizedTitle} ${normalizedSummary.slice(0, 320)}`;
+
+  // 1. Credibility & Anti-Hoax Shield (satire publishers, April Fools, pranks, fake concepts)
+  if (
+    SATIRE_OR_HOAX_SOURCE_RE.test(normalizedTitle) ||
+    SATIRE_OR_HOAX_SOURCE_RE.test(String(url || "")) ||
+    HOAX_PRANK_SATIRE_RE.test(combinedCheck)
+  ) {
+    return true;
+  }
+
+  // 2. Automatic April Fools calendar shield (Mar 31 – Apr 2) for non-official/non-trade sources
+  if (!source.isOfficialPress && !source.isTradePress && publishedDate instanceof Date && !Number.isNaN(publishedDate.getTime())) {
+    const month = publishedDate.getUTCMonth() + 1; // 1-indexed
+    const day = publishedDate.getUTCDate();
+    const inAprilFoolsWindow = (month === 3 && day === 31) || (month === 4 && day <= 2);
+    if (inAprilFoolsWindow && APRIL_FOOLS_WINDOW_SUSPICIOUS_RE.test(combinedCheck)) {
+      return true;
+    }
+  }
+
   if (NOISE_TITLE_PATTERNS.some((re) => re.test(normalizedTitle))) {
+    return true;
+  }
+
+  // Filter B2B factory/equipment/packaging-machinery noise from trade press feeds
+  if (
+    source.isTradePress &&
+    /\b(?:packaging\s+line|extruder|conveyor|machinery|manufacturing\s+plant|facility\s+expansion|warehouse|food\s+safety\s+audit|ingredient\s+supplier|emulsifier|starch\s+solution|webinar|white\s+paper|podcast\s+episode|trade\s+show\s+booth)\b/i.test(
+      normalizedTitle
+    )
+  ) {
     return true;
   }
 
@@ -838,7 +912,7 @@ export function isNoiseItem(title, summary = "", source = {}) {
   ) {
     return true;
   }
-  if (/^not food\s*:/i.test(normalizeQuotes(summary))) {
+  if (/^not food\s*:/i.test(normalizedSummary)) {
     return true;
   }
   return false;
@@ -1230,7 +1304,7 @@ function parseRssOrAtom(xml, source) {
     ].map((m) => stripHtml(m[1]));
 
     const cleanSummary = stripHtml(descriptionRaw);
-    if (isNoiseItem(title, cleanSummary, source)) continue;
+    if (isNoiseItem(title, cleanSummary, source, link, validDate)) continue;
 
     const combinedText = `${title} ${cleanSummary.slice(0, 360)} ${categoryMatches.join(" ")}`;
     const { brand, brandSlug } = classifyBrand(combinedText);
@@ -1289,7 +1363,7 @@ function parseBloggerJson(data, source) {
     const validDate = publishedRaw ? new Date(publishedRaw) : new Date();
     const rawHtml = entry?.content?.$t || entry?.summary?.$t || "";
     const cleanText = stripHtml(rawHtml);
-    if (isNoiseItem(title, cleanText, source)) continue;
+    if (isNoiseItem(title, cleanText, source, altLink, validDate)) continue;
 
     const categories = (entry?.category || []).map((c) => c.term).filter(Boolean);
 
@@ -1389,7 +1463,9 @@ async function fetchSingleSource(source, previousPayload) {
   }
 
   const fallbackItems = (previousPayload?.items || []).filter(
-    (item) => item.sourceId === source.id && !isNoiseItem(item.title, item.excerpt, source)
+    (item) =>
+      item.sourceId === source.id &&
+      !isNoiseItem(item.title, item.excerpt, source, item.url, new Date(item.publishedAt))
   );
   return {
     items: fallbackItems,
@@ -1450,7 +1526,7 @@ export async function syncAllFeeds({ skipWriteIfUnchanged = false } = {}) {
     for (let prevItem of previousPayload.items) {
       if (!prevItem?.title || !prevItem?.publishedAt) continue;
       const src = sourceById.get(prevItem.sourceId) || {};
-      if (isNoiseItem(prevItem.title, prevItem.excerpt || "", src)) continue;
+      if (isNoiseItem(prevItem.title, prevItem.excerpt || "", src, prevItem.url, new Date(prevItem.publishedAt))) continue;
       const assignedMatcher = matcherBySlug.get(prevItem.brandSlug);
       if (
         assignedMatcher?.exclude &&
