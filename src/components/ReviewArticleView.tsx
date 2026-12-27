@@ -29,7 +29,11 @@ import {
 import { ARTICLES, type Article, type PromoCodeEntry } from "@/data/articles";
 import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { getArticleContentTier } from "@/lib/content-tier";
-import { findArticleLifecycleLinks } from "@/lib/radar-lifecycle";
+import {
+  findArticleLifecycleLinks,
+  pickEarlierCallbackPhrase,
+  pickLaunchUpdatePhrase,
+} from "@/lib/radar-lifecycle";
 import { buildArticleMetaDescription } from "@/lib/seo";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import { trackReviewRead } from "@/lib/analytics";
@@ -1333,72 +1337,77 @@ export function ReviewArticleView({
           )}
 
           {/* Automatic Coming Soon <-> Launched Bidirectional Callback Banner */}
-          {lifecycleLinks.newerLaunch && (
-            <div className="rounded-2xl border border-emerald-600/30 bg-emerald-600/[0.08] px-4 py-3 text-sm text-[var(--text-primary)] flex items-start gap-2.5">
-              <CheckCircle2
-                className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <p className="leading-snug">
-                <strong className="font-extrabold text-emerald-700 dark:text-emerald-300">
-                  Update — Now Available:
-                </strong>{" "}
-                This drop has officially launched! Read our latest coverage from{" "}
-                {lifecycleLinks.newerLaunch.monthLabel}:{" "}
-                {lifecycleLinks.newerLaunch.record.isExternal ? (
-                  <a
-                    href={lifecycleLinks.newerLaunch.record.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
-                  >
-                    {lifecycleLinks.newerLaunch.record.title}
-                    <ExternalLink className="inline-block w-3 h-3 ml-1 -mt-0.5" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link
-                    href={lifecycleLinks.newerLaunch.record.href}
-                    className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
-                  >
-                    {lifecycleLinks.newerLaunch.record.title} →
-                  </Link>
-                )}
-              </p>
-            </div>
-          )}
+          {lifecycleLinks.newerLaunch && (() => {
+            const copy = pickLaunchUpdatePhrase(article.slug, lifecycleLinks.newerLaunch.monthLabel);
+            return (
+              <div className="rounded-2xl border border-emerald-600/30 bg-emerald-600/[0.08] px-4 py-3 text-sm text-[var(--text-primary)] flex items-start gap-2.5">
+                <CheckCircle2
+                  className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <p className="leading-snug">
+                  <strong className="font-extrabold text-emerald-700 dark:text-emerald-300">
+                    {copy.eyebrow}:
+                  </strong>{" "}
+                  {copy.lead}{" "}
+                  {lifecycleLinks.newerLaunch.record.isExternal ? (
+                    <a
+                      href={lifecycleLinks.newerLaunch.record.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
+                    >
+                      {lifecycleLinks.newerLaunch.record.title}
+                      <ExternalLink className="inline-block w-3 h-3 ml-1 -mt-0.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={lifecycleLinks.newerLaunch.record.href}
+                      className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
+                    >
+                      {lifecycleLinks.newerLaunch.record.title} →
+                    </Link>
+                  )}
+                </p>
+              </div>
+            );
+          })()}
 
-          {lifecycleLinks.earlierReport && (
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-3 text-sm text-[var(--text-secondary)] flex items-start gap-2.5">
-              <History
-                className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <p className="leading-snug">
-                <strong className="font-extrabold text-[var(--text-primary)]">
-                  Earlier on BrandBite:
-                </strong>{" "}
-                As we first reported on {lifecycleLinks.earlierReport.monthLabel} —{" "}
-                {lifecycleLinks.earlierReport.record.isExternal ? (
-                  <a
-                    href={lifecycleLinks.earlierReport.record.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
-                  >
-                    {lifecycleLinks.earlierReport.record.title}
-                    <ExternalLink className="inline-block w-3 h-3 ml-1 -mt-0.5" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link
-                    href={lifecycleLinks.earlierReport.record.href}
-                    className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
-                  >
-                    {lifecycleLinks.earlierReport.record.title} →
-                  </Link>
-                )}
-              </p>
-            </div>
-          )}
+          {lifecycleLinks.earlierReport && (() => {
+            const copy = pickEarlierCallbackPhrase(article.slug, lifecycleLinks.earlierReport.monthLabel);
+            return (
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-3 text-sm text-[var(--text-secondary)] flex items-start gap-2.5">
+                <History
+                  className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <p className="leading-snug">
+                  <strong className="font-extrabold text-[var(--text-primary)]">
+                    {copy.eyebrow}:
+                  </strong>{" "}
+                  {copy.lead}{" "}
+                  {lifecycleLinks.earlierReport.record.isExternal ? (
+                    <a
+                      href={lifecycleLinks.earlierReport.record.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
+                    >
+                      {lifecycleLinks.earlierReport.record.title}
+                      <ExternalLink className="inline-block w-3 h-3 ml-1 -mt-0.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={lifecycleLinks.earlierReport.record.href}
+                      className="font-bold text-[var(--accent-brand)] underline underline-offset-4 hover:opacity-80"
+                    >
+                      {lifecycleLinks.earlierReport.record.title} →
+                    </Link>
+                  )}
+                </p>
+              </div>
+            );
+          })()}
 
           {/* Editorial Body (with tasteful mid-article Original callout on longer pieces) */}
           <div className="space-y-5 text-base text-[var(--text-primary)] leading-relaxed">

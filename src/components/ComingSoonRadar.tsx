@@ -24,6 +24,7 @@ import {
   findLaunchedFollowUp,
   formatShortMonthYear,
   liveItemToRadarRecord,
+  pickJustLandedNote,
   type RadarKind,
   type RadarSourceRecord,
 } from "@/lib/radar-lifecycle";
@@ -332,11 +333,11 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
                   )}
                 </div>
 
-                {/* "As we reported on [Date]" callback link */}
+                {/* Varied, modest callback link to the earlier preview */}
                 <div className="pt-2 border-t border-[var(--border-subtle)]/80 text-[11px] text-[var(--text-secondary)] flex items-start gap-1.5">
                   <History className="w-3.5 h-3.5 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
                   <span className="leading-snug">
-                    As we reported on {pair.earlierDatePhrase}:{" "}
+                    {pickJustLandedNote(pair.id, pair.earlierDatePhrase)}{" "}
                     {earlier.isExternal ? (
                       <a
                         href={earlier.href}

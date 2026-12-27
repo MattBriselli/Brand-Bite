@@ -284,6 +284,63 @@ export function formatShortMonthYear(ms: number): string {
   return d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
 }
 
+function stablePhraseIndex(seed: string, length: number): number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h) % length;
+}
+
+/**
+ * Friendly, varied, non-braggy callback lines for launch stories referencing an earlier preview.
+ * Deterministic per article ID so SSR/hydration stays identical while consecutive reads feel fresh.
+ */
+export function pickEarlierCallbackPhrase(seed: string, dateLabel: string): {
+  eyebrow: string;
+  lead: string;
+} {
+  const variants = [
+    { eyebrow: "Backstory", lead: `We first spotted this back on ${dateLabel}:` },
+    { eyebrow: "Catch Up", lead: `Missed the early peek from ${dateLabel}?` },
+    { eyebrow: "From the Radar", lead: `From our ${dateLabel} preview:` },
+    { eyebrow: "Earlier Peek", lead: `We started tracking this one on ${dateLabel}:` },
+    { eyebrow: "Quick Recap", lead: `Here's the original ${dateLabel} scoop:` },
+    { eyebrow: "First Look", lead: `See how it started back on ${dateLabel}:` },
+  ];
+  return variants[stablePhraseIndex(seed, variants.length)];
+}
+
+/**
+ * Fresh, varied "now live" update lines for older preview articles once a product launches.
+ */
+export function pickLaunchUpdatePhrase(seed: string, dateLabel: string): {
+  eyebrow: string;
+  lead: string;
+} {
+  const variants = [
+    { eyebrow: "It's Here", lead: `This drop officially landed (${dateLabel}) — check out the full rundown:` },
+    { eyebrow: "Now Available", lead: `Good news — it's out now! See our ${dateLabel} update:` },
+    { eyebrow: "Update", lead: `This one just hit menus (${dateLabel}):` },
+    { eyebrow: "Just Landed", lead: `It finally arrived! Catch the latest from ${dateLabel}:` },
+  ];
+  return variants[stablePhraseIndex(seed, variants.length)];
+}
+
+/**
+ * Compact varied note for Just Landed cards inside ComingSoonRadar.
+ */
+export function pickJustLandedNote(seed: string, dateLabel: string): string {
+  const variants = [
+    `First spotted ${dateLabel}:`,
+    `From our ${dateLabel} preview:`,
+    `Tracked since ${dateLabel}:`,
+    `Early peek (${dateLabel}):`,
+  ];
+  return variants[stablePhraseIndex(seed, variants.length)];
+}
+
 export function articleToRadarRecord(article: Article): RadarSourceRecord {
   return {
     id: `orig:${article.slug}`,
