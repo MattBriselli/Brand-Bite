@@ -213,15 +213,15 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
     >
       {/* Header + Filter Pills */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-0.5 min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600/12 dark:bg-indigo-400/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-              <Sparkles className="w-3 h-3" aria-hidden="true" />
+        <div className="space-y-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full bg-indigo-600/12 dark:bg-indigo-400/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
               Early Radar
             </span>
             <h2
               id="coming-soon-radar-heading"
-              className="text-base sm:text-lg font-black text-[var(--text-primary)] tracking-tight truncate"
+              className="text-base sm:text-lg font-black text-[var(--text-primary)] tracking-tight leading-snug"
             >
               Coming Soon &amp; Early Sightings
             </h2>
@@ -339,9 +339,11 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
               </div>
 
               <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]/70">
-                <span className="text-[11px] text-[var(--text-secondary)] truncate">
-                  {entry.sourceLabel} · {entry.dateLabel}
-                </span>
+                <div className="flex items-center gap-1 min-w-0 text-[11px] text-[var(--text-secondary)]">
+                  <span className="truncate">{entry.isOriginal ? "Original" : entry.sourceLabel}</span>
+                  <span aria-hidden="true" className="shrink-0">·</span>
+                  <span className="shrink-0 whitespace-nowrap">{entry.dateLabel}</span>
+                </div>
                 <button
                   type="button"
                   onClick={handleToggleWatch}

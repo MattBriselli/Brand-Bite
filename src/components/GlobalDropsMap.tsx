@@ -251,6 +251,7 @@ export function GlobalDropsMap({ liveItems }: GlobalDropsMapProps) {
 
           <button
             type="button"
+            aria-pressed={selectedCountry === "INTL"}
             onClick={() => handleSelectCountry(selectedCountry === "INTL" ? "ALL" : "INTL")}
             className={`inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
               selectedCountry === "INTL"

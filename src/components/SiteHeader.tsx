@@ -139,8 +139,8 @@ export function SiteHeader() {
 
   const navLinkClass = (active: boolean) =>
     active
-      ? "px-2 xl:px-2.5 py-1.5 rounded-lg text-[13px] xl:text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors inline-flex items-center gap-1 xl:gap-1.5 whitespace-nowrap shadow-2xs"
-      : "px-1.5 xl:px-2.5 py-1.5 rounded-lg text-[13px] xl:text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center gap-1 xl:gap-1.5 whitespace-nowrap";
+      ? "px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors inline-flex items-center gap-1 whitespace-nowrap shadow-2xs"
+      : "px-1.5 xl:px-2 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center gap-1 whitespace-nowrap";
 
   const mobileLinkClass = (active: boolean) =>
     active
@@ -288,8 +288,8 @@ export function SiteHeader() {
               aria-current={pathname.startsWith("/map") ? "page" : undefined}
               className={
                 pathname.startsWith("/map")
-                  ? "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1.5 whitespace-nowrap shadow-2xs"
-                  : "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1.5 whitespace-nowrap"
+                  ? "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
+                  : "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
               }
             >
               <Globe
@@ -303,8 +303,8 @@ export function SiteHeader() {
               aria-current={isPollsActive ? "page" : undefined}
               className={
                 isPollsActive
-                  ? "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1.5 whitespace-nowrap shadow-2xs"
-                  : "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1.5 whitespace-nowrap"
+                  ? "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
+                  : "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
               }
             >
               <BarChart3
@@ -318,8 +318,8 @@ export function SiteHeader() {
               aria-current={isNewsletterActive ? "page" : undefined}
               className={
                 isNewsletterActive
-                  ? "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
-                  : "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-sm font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
+                  ? "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
+                  : "hidden xl:inline-flex px-1.5 py-1.5 rounded-lg text-[13px] font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
               }
             >
               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
