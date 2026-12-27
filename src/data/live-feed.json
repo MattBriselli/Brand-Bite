@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-27T19:50:32.839Z",
-  "totalItems": 3370,
+  "lastSyncedAt": "2026-12-27T21:17:59.340Z",
+  "totalItems": 3379,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 2
+      "count": 4
     },
     {
       "id": "burger-taco-wire",
@@ -330,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 11
+      "count": 12
     },
     {
       "id": "official-cpg-snacks-press",
@@ -382,6 +382,163 @@
     }
   ],
   "items": [
+    {
+      "id": "tastingtable-ed4195d47750",
+      "title": "The P.F. Chang's Appetizer That's Absolutely Worth Ordering As Your Main Course",
+      "url": "https://www.tastingtable.com/2352418/pf-changs-appetizer-main-course-lettuce-wraps/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-27T21:00:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "P.F. Chang's",
+      "brandSlug": "pf-changs",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "There's something to be said about ordering an appetizer as your main course, and this P.F. Chang's item is one of your best options.",
+      "image": "https://www.tastingtable.com/img/gallery/the-p-f-changs-appetizer-thats-absolutely-worth-ordering-as-your-main-course/l-intro-1797867546.jpg",
+      "tags": [
+        "Casual Dining"
+      ]
+    },
+    {
+      "id": "sporked-27126d5e3b99",
+      "title": "Only Millennials Will Remember This Creepy McDonald’s Holiday Ad",
+      "url": "https://sporked.com/article/only-millennials-will-remember-this-creepy-mcdonalds-holiday-ad/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-27T20:45:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "If you grew up in the 1990s, Christmas commercials were something else. Fast-food chains came up with all sorts of unusual ideas to get families through their doors, and some of those ads were downright strange. One McDonald’s Christmas commercial, in particular, featured a rather unusual Santa’s helper: a walking, crawling, disembodied hand.",
+      "image": "https://sporked.com/wp-content/uploads/2026/12/NEWS-MCDONALDS-2026_HEADER.jpg",
+      "tags": [
+        "Restaurants",
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "sporked-e00be3177cfd",
+      "title": "6 Aldi Finds We Won’t Touch In 2027",
+      "url": "https://sporked.com/article/6-aldi-finds-we-wont-touch-in-2027/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-27T20:30:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "What I’m gathering from the list ahead is that Aldi really suffers from the option of choice. Aldi’s products are good in their own little bubble but when you start to pit them against either other options they have in store or the original (in the case of a clear dupe product) then the bubble starts to burst. Which is fine.",
+      "image": "https://sporked.com/wp-content/uploads/2026/03/LISTICLE_ALDI-SHOPPING-TIPS-2026_HEADER.jpg",
+      "tags": [
+        "Grocery"
+      ]
+    },
+    {
+      "id": "tastingtable-e6dfbea5652e",
+      "title": "The Discontinued Early Shopping Perk Costco Customers Wish Would Come Back",
+      "url": "https://www.tastingtable.com/2352376/discontinued-early-shopping-perk-costco-customers-wish-come-back/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-27T20:30:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Shopping at Costco can be a hectic experience, so hitting the store early is a beloved perk. But that perk used to offer more than just a head start.",
+      "image": "https://www.tastingtable.com/img/gallery/the-discontinued-early-shopping-perk-costco-customers-wish-would-come-back/l-intro-1797866668.jpg",
+      "tags": [
+        "Costco"
+      ]
+    },
+    {
+      "id": "sporked-341483c0370d",
+      "title": "How To DIY Your Own Baja Blast",
+      "url": "https://sporked.com/article/how-to-diy-your-own-baja-blast/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-27T20:15:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "We all know how good an ice-cold Baja Blast from Taco Bell tastes. That bright blue-green soda has a sweet, tropical lime flavor that goes great with almost any meal. The only problem is that you cannot always drive to a restaurant or find cans of it at your local store.",
+      "image": "https://sporked.com/wp-content/uploads/2023/04/EXPLAINERS_BAJA-BLAST-FLAVOR_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Beverages",
+        "Soda",
+        "Recipes"
+      ]
+    },
+    {
+      "id": "tastingtable-49269643967a",
+      "title": "Whataburger's Pancake Breakfast Gets A Hefty Protein Boost When You Order It This Way",
+      "url": "https://www.tastingtable.com/2347203/whataburger-chicken-pancakes-hack-when-you-order-it/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-27T20:10:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Whataburger",
+      "brandSlug": "whataburger",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Hit up Whataburger's (not quite so) secret menu and order pancakes with this to nail your nutrition macro goals, and make a pancake breakfast even tastier.",
+      "image": "https://www.tastingtable.com/img/gallery/whataburgers-pancake-breakfast-gets-a-hefty-protein-boost-when-you-order-it-this-way/l-intro-1797365742.jpg",
+      "tags": [
+        "Fast Food",
+        "Healthy Eating"
+      ]
+    },
+    {
+      "id": "sporked-1b892ec53a01",
+      "title": "This NYC Restaurant Had The Most Reservation Requests Of 2026",
+      "url": "https://sporked.com/article/this-nyc-restaurant-had-the-most-reservation-requests-of-2026/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-27T20:00:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Getting a table at a popular restaurant can be a real headache, especially in New York City. Some people are happy to wait in line, while others spend their free time refreshing reservation websites and hoping someone cancels. Apparently, plenty of diners have been doing the latter for one particular pizza restaurant.",
+      "image": "https://sporked.com/wp-content/uploads/2026/07/dinner-plate.jpg",
+      "tags": [
+        "Restaurants"
+      ]
+    },
+    {
+      "id": "thetakeout-aa8a9696dfc8",
+      "title": "10 Costco Frozen Treats We Found For Under $15",
+      "url": "https://www.thetakeout.com/2353058/costco-frozen-treats-under-15/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-27T20:00:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Frozen treats don't have to be expensive thanks to Costco's freezer section. These ten treats are plenty delicious and won't break the bank.",
+      "image": "https://www.thetakeout.com/img/gallery/10-costco-frozen-treats-we-found-for-under-15/l-intro-1797620579.jpg",
+      "tags": [
+        "Stores And Chains"
+      ]
+    },
     {
       "id": "burger-taco-wire-759c1dac63f1",
       "title": "McDonald's plans to test extended operating hours and a simplified late-night menu in 2027 - Fox News",
@@ -5319,7 +5476,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -10293,9 +10450,9 @@
       ]
     },
     {
-      "id": "rotating-bakeries-scoops-wire-4eec23d5e3c4",
-      "title": "Jeni’s will Debut New Holiday Flavor - Davidson County Source",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9wYVU2TzdIOHpISGktVGJYa2ZyVkNQdURhUUhLOXdfRVRRWTRpdUQ1bExSSG9TQ0poR09KVy1udThxV3VSakl3NHJDZi1VdmZaZDJrT00tRV9iSmUzbFRmVGlqVVRiZzk2bWhPLS1BY2VSV0ViLUhWYw?oc=5",
+      "id": "rotating-bakeries-scoops-wire-50f31cdac4dc",
+      "title": "Jeni’s will Debut New Holiday Flavor - Williamson Source",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1tMmR0RTJTdUVoZDZxSlF5ZHBCQWlFakk5aTRnRUV0YThIaFAtdWM0NFYtUjJLRzNxNWd2YTBDYWFxN2t5QjZBSXc2NllRMExGWUZ0SDR3X194LVpkM1d1N3lwYlhBdVdUTnVwQWhxaWxJQmc?oc=5",
       "sourceId": "rotating-bakeries-scoops-wire",
       "sourceName": "Weekly Bakeries, Bagels & Scoops",
       "sourceBadgeColor": "#ec4899",
@@ -10305,7 +10462,7 @@
       "brandSlug": "jenis-ice-cream",
       "type": "Limited-Time Offer",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Davidson County Source • Filed under Jeni's Splendid Ice Creams (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Williamson Source • Filed under Jeni's Splendid Ice Creams (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -10404,6 +10561,23 @@
       "tags": [
         "Fast Food"
       ]
+    },
+    {
+      "id": "diners-casual-wire-77e5c0abba49",
+      "title": "I Tried 7 Denny's Classic Slams And Ranked Them Worst To Best - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTnE3ZEpuUE82R1hWbDBUbFVBRW9TTmJTSl9UbXJCYTJISEVkRElnRVhuQzJxTmN2T1lqZllpcVlZcWpoMDNjTUI1UTdoTUI4dUZ5N1dPSGdXWjNIVld1Z3lyalZ6TGxNTVZoZFJYWGtqQXJpNDFNeWVZWFlzOFZiOVRfVUEzLTNiVmQ3aA?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-20T09:55:00.000Z",
+      "publishedFormatted": "Dec 20, 2026",
+      "brand": "Denny's",
+      "brandSlug": "dennys",
+      "type": "Review",
+      "category": "Breakfast & Diners",
+      "excerpt": "Reported by Yahoo • Filed under Denny's (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "official-qsr-coffee-press-16e3b2ac3b82",
@@ -33323,6 +33497,40 @@
       "tags": []
     },
     {
+      "id": "pizza-subs-wire-9d0c76b8c1f6",
+      "title": "Final TBM arrives for Yonge North Subway Extension - Metrolinx",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPODBZOU9jZ1VhRldlUjZHWW40ZXhLajRqSE1pTm91U053blNtVFJobmY1Nm1RZTF0eHh5MHRHTWhUOGk4b3BoOXhIZ21aVjNUcC1FdkJFejFfWnR0dmV2UEpKWGNSWjdBcDhZR0xDZ3dpbVE3VFdsT2FZMGVmc29EU09xdldDOGtxWlN2d1picER4V0piS0pfSlRnZ0JiUG93MUJmRQ?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Metrolinx • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-9cc641567059",
+      "title": "Lee Kwang-soo Leaks New Subway Menu Name - 조선일보",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOXy1OS3NjSWVnSUJybEJkMnlMWmFMY3JYY3F5dmZxUi1QUjg5eUFreVByWTZKX2RzWTJXWWpCdEhVZnZQV010dDFES0Q2OEpmbnlXS2J3TkpLWVlPMk5iX1dVVC1waEIzTWNOc1Fzei1CcFNsTVNZQk9Wa3p4R3VZNm1pa1F1bVRVVG9mR19B?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by 조선일보 • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "coffee-sweets-wire-1b2b75e0fb75",
       "title": "Starbucks 2027 menu: New drink, food and what you can expect - AL.com",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd3ktSll3VTh6TUdUbExaemd6QmZ6SE9GRmVWaWR4MUgwRDNVYmkwWU0xX244WXlwLVR3eTRKMzBXc25hRm5wbVVOeUtCOU5obkFSQTZkaG1FcGtRQ21adHAyUmtoODA1dElabUo0R2dZRDVlT0E5dzI1a0pCVG9yVmI4ZlRKdUo2S0VpSVl1WlVuZzdnLWxaUTV0UVVfUFVpaV80T2hhWFRmTnpLVTI4dVFrQXJuVDTSAcsBQVVfeXFMTzgyUXJYckZDcGUwRXEzUlBUMFM5eFd3Y3lJVGYwQWh5bGFpWWVmTmJkWjdSUXo0VHRuZjVuY1B4cDJrQm1EVHZ6SnhEeWhDN21Sb0RMbGJZZjlHaE1rR2VFRHd2Q2NpS3hPTDNuVktmeUdWaHNQZGMwaUx0ZzA5TzZROVBuNnB6LWtrdm9uRm9LdkxnZktLNUxoTEdOMU0wSF9oMi14NGNDOEd1TklWaV85NXVnUTVuaU1HdmZsNjhYYlBqXzNMenhQZlU?oc=5",
@@ -33391,23 +33599,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-9cc641567059",
-      "title": "Lee Kwang-soo Leaks New Subway Menu Name - 조선일보",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOXy1OS3NjSWVnSUJybEJkMnlMWmFMY3JYY3F5dmZxUi1QUjg5eUFreVByWTZKX2RzWTJXWWpCdEhVZnZQV010dDFES0Q2OEpmbnlXS2J3TkpLWVlPMk5iX1dVVC1waEIzTWNOc1Fzei1CcFNsTVNZQk9Wa3p4R3VZNm1pa1F1bVRVVG9mR19B?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-08T08:00:00.000Z",
-      "publishedFormatted": "Dec 8, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by 조선일보 • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-6a5b2c92016c",
       "title": "19 Best Costco Hidden Gems In 2026 - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9IQjRsTEI0LVdMaFgtaWFJUXpfVG1YaTJLcEdPeU1teER3RER2Y1JjN3ZZRTBDUnFKSzlIaGxEb2lYblJocDJFN0RmY1drWXhrMVZmVWFhU3puWURRWk8wclhid0sxVlJscU1ZZDRHU0FJaGZa?oc=5",
@@ -33455,23 +33646,6 @@
       "type": "News",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Inc.com • Filed under Wendy's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "pizza-subs-wire-9d0c76b8c1f6",
-      "title": "Final TBM arrives for Yonge North Subway Extension - Metrolinx",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPODBZOU9jZ1VhRldlUjZHWW40ZXhLajRqSE1pTm91U053blNtVFJobmY1Nm1RZTF0eHh5MHRHTWhUOGk4b3BoOXhIZ21aVjNUcC1FdkJFejFfWnR0dmV2UEpKWGNSWjdBcDhZR0xDZ3dpbVE3VFdsT2FZMGVmc29EU09xdldDOGtxWlN2d1picER4V0piS0pfSlRnZ0JiUG93MUJmRQ?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-08T08:00:00.000Z",
-      "publishedFormatted": "Dec 8, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Metrolinx • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -40895,23 +41069,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-ea57f0e401bd",
-      "title": "Insomnia Cookies Celebrates National Cookie Day With a New Flavor and It's Only Available for 24 Hours - Parade Magazine",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNHJwN3Z2Y3ZTQ25iWkVfNm9yTlBfNDZWbWpZNXdtazlFRFoxcmprVDNBemx4YmFCckFIUWY0VFh6VlVqQkhZenJSVVVHUlRCUzJQV2N1WGVIckl2cXRtTXk0N0RLb0k4MGc1OXNrb3hSUXlhckMwYjlCVm96blpaMWJUakRVdG1zQzB6VUUyWjZTVkRsck5NX3pXTUFKVENmUVRkVVhxakZHTzJzazY1RG9GejJDRXp0OU5jYXh0UXhHLW8?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-12-04T08:00:00.000Z",
-      "publishedFormatted": "Dec 4, 2026",
-      "brand": "Insomnia Cookies",
-      "brandSlug": "insomnia-cookies",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Parade Magazine • Filed under Insomnia Cookies (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-cad4121f9b72",
       "title": "7 Brew’s Holiday Menu Has A Fruity Twist - Sporked",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBTWHdRMnB5Z2toMy1zalRUd2swSVBJUG9jSzNPY1oyMlVZZmlydTktdTdIZU55YnRIYk0tY0lneTE5dllYUFFsZnJwaFV1RU9XT2hFWXVzczNRUnl6?oc=5",
@@ -40925,6 +41082,23 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Sporked • Filed under 7 Brew Drive-Thru Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-ea57f0e401bd",
+      "title": "Insomnia Cookies Celebrates National Cookie Day With a New Flavor and It's Only Available for 24 Hours - Parade Magazine",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNHJwN3Z2Y3ZTQ25iWkVfNm9yTlBfNDZWbWpZNXdtazlFRFoxcmprVDNBemx4YmFCckFIUWY0VFh6VlVqQkhZenJSVVVHUlRCUzJQV2N1WGVIckl2cXRtTXk0N0RLb0k4MGc1OXNrb3hSUXlhckMwYjlCVm96blpaMWJUakRVdG1zQzB6VUUyWjZTVkRsck5NX3pXTUFKVENmUVRkVVhxakZHTzJzazY1RG9GejJDRXp0OU5jYXh0UXhHLW8?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-12-04T08:00:00.000Z",
+      "publishedFormatted": "Dec 4, 2026",
+      "brand": "Insomnia Cookies",
+      "brandSlug": "insomnia-cookies",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Parade Magazine • Filed under Insomnia Cookies (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -49109,23 +49283,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-e22a34998910",
-      "title": "I Tried Starbucks’ Snowcap Marshmallow Holiday Menu & It’s So Nostalgic - Elite Daily",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdmlkNnhXQWx4VzVkRVZCSHNoQnE3V0hXTno3YV9nYS1kWEJMemlNTzdFQndkYVVNWjJhXzZFeVZmTEMxdDVmTDZvZE5peC1adGdsNVE4dHNVa2pqWEVVTU8xNmJ3anplU0xfQU1HS3R0bFNMLTJKNXNpbzg3R3d5UjZ0YTVWV1JmUVE5VUNlZmZvdw?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Elite Daily • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-1984cd10e6b3",
       "title": "8 Things Cracker Barrel Regulars Order Again And Again - Southern Living",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBvandVeUpTUFNMaGZ1NkRwa2hfS3Y3U0FsMDNSZWp2NmJrYXJMZU1mVHZub0VtVjh0RGRwNjFLSk55ZnpsVmpLSHZwZnpGM3c4N2FNWEdXVXM1MGpfbVFFS3p6TjNIQ0pua3I4M0c1cXE0d3A5UlBnVWd2Ty0?oc=5",
@@ -49156,6 +49313,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by The Portland Tribune • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-e22a34998910",
+      "title": "I Tried Starbucks’ Snowcap Marshmallow Holiday Menu & It’s So Nostalgic - Elite Daily",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdmlkNnhXQWx4VzVkRVZCSHNoQnE3V0hXTno3YV9nYS1kWEJMemlNTzdFQndkYVVNWjJhXzZFeVZmTEMxdDVmTDZvZE5peC1adGdsNVE4dHNVa2pqWEVVTU8xNmJ3anplU0xfQU1HS3R0bFNMLTJKNXNpbzg3R3d5UjZ0YTVWV1JmUVE5VUNlZmZvdw?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Elite Daily • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -59203,23 +59377,6 @@
       "tags": []
     },
     {
-      "id": "diners-casual-wire-f8df2fc9f6d5",
-      "title": "Applebee’s Is Releasing 2 New Versions of a Fan-Favorite Menu Item—but Only for a Limited Time - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWFBkVG5aajlxNTVLVWpNZVRtUi0tTmdVd0ZQWDNERG1WZ0FVTUNLUGROZ2RzYVA0dzJvQVdvTUlQemxuSGFRNlZCSGpDQ0F4cXJlN1BNdUUtcGhIa1lNR3k1ZDB3X3FtTlNQRnMzY1NhWmdHdndkT1lYb2c3T2Nrazhscw?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-10-14T07:00:00.000Z",
-      "publishedFormatted": "Oct 14, 2026",
-      "brand": "Applebee's",
-      "brandSlug": "applebees",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under Applebee's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-d16c4d6d25ac",
       "title": "I Tried Jeni's New Acorn Ice Cream, And Call Me A Squirrel Because I'm Satisfied - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUDVpN2tkd2dERE51bkRYLXNEVGVyeVdaNzFLNGtMTEpjZlZydTRSQ0pLbVRWcVZWOWxVSTgtOHZGMC1WN012MzlxNkNxZThTVzFURlozT2dQRFVyN1pCVmdwTWNydUVCcnppaERMNEh0WVJfLTRfRy1Ed3VEZ1NVMlBMa3VoRTF2OGc?oc=5",
@@ -59250,6 +59407,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-f8df2fc9f6d5",
+      "title": "Applebee’s Is Releasing 2 New Versions of a Fan-Favorite Menu Item—but Only for a Limited Time - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWFBkVG5aajlxNTVLVWpNZVRtUi0tTmdVd0ZQWDNERG1WZ0FVTUNLUGROZ2RzYVA0dzJvQVdvTUlQemxuSGFRNlZCSGpDQ0F4cXJlN1BNdUUtcGhIa1lNR3k1ZDB3X3FtTlNQRnMzY1NhWmdHdndkT1lYb2c3T2Nrazhscw?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-10-14T07:00:00.000Z",
+      "publishedFormatted": "Oct 14, 2026",
+      "brand": "Applebee's",
+      "brandSlug": "applebees",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under Applebee's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
