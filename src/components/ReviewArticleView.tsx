@@ -984,15 +984,14 @@ export function ReviewArticleView({
             )}
           </header>
 
-          {/* 10-Second Takeaway (Front-loaded TL;DR for scannable BrandBite Originals) */}
+          {/* Front-loaded TL;DR for scannable BrandBite Originals */}
           {article.tldr && (
             <section
-              aria-label="10-Second Takeaway"
+              aria-label="TL;DR"
               className="rounded-r-2xl rounded-l-md border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-brand)] bg-amber-500/[0.07] dark:bg-amber-400/[0.08] px-4 sm:px-5 py-3.5 sm:py-4 space-y-1.5"
             >
-              <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>10-Second Takeaway</span>
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+                TL;DR
               </div>
               <p className="text-sm sm:text-[15px] font-medium text-[var(--text-primary)] leading-relaxed">
                 {renderRichParagraph(article.tldr, copiedCode, handleCopyPromo)}
