@@ -13,8 +13,8 @@ import {
   Eye,
   FlaskConical,
   History,
-  Sparkles,
 } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { ARTICLES, type Article } from "@/data/articles";
 import type { LiveFeedItem } from "@/data/live-feed-types";
 import {
@@ -121,6 +121,7 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
   const { watchlist } = useWatchlist();
   const [filter, setFilter] = useState<RadarTab>("all");
   const [expanded, setExpanded] = useState(false);
+  const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
 
   const { entries, justLanded } = useMemo(() => {
     const nowMs = Date.now();
@@ -228,7 +229,7 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full bg-indigo-600/12 dark:bg-indigo-400/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-              <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <CalendarClock className="w-3 h-3 shrink-0" aria-hidden="true" />
               Early Radar
             </span>
             <h2
@@ -291,24 +292,41 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
 
       {/* Just Landed View (paired launch story + "As we reported on [Date]" link) */}
       {filter === "just-landed" ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {justLanded.map((pair) => {
             const launch = pair.launchRecord;
             const earlier = pair.earlierRecord;
             return (
               <article
                 key={pair.id}
-                className="rounded-2xl border border-emerald-600/25 bg-[var(--bg-muted-card)] p-3.5 flex flex-col justify-between gap-2.5 min-w-0 overflow-hidden"
+                className="rounded-2xl border border-emerald-600/25 bg-[var(--bg-muted-card)] p-4 flex flex-col justify-between gap-3 min-w-0 overflow-hidden"
               >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/25 bg-emerald-600/12 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                      <CheckCircle2 className="w-2.5 h-2.5" aria-hidden="true" />
-                      Now Available
-                    </span>
-                    <span className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
-                      {launch.brand}
-                    </span>
+                <div className="space-y-2.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Link
+                      href={`/brands/${launch.brandSlug}`}
+                      aria-label={`${launch.brand} brand page`}
+                      className="shrink-0 group/logo"
+                    >
+                      <BrandLogo
+                        slug={launch.brandSlug}
+                        name={launch.brand}
+                        size="xl"
+                        className="shadow-sm ring-1 ring-black/5 group-hover/logo:scale-105 transition-transform"
+                      />
+                    </Link>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/25 bg-emerald-600/12 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                        <CheckCircle2 className="w-2.5 h-2.5" aria-hidden="true" />
+                        Now Available
+                      </span>
+                      <Link
+                        href={`/brands/${launch.brandSlug}`}
+                        className="block text-xs font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors truncate"
+                      >
+                        {launch.brand}
+                      </Link>
+                    </div>
                   </div>
                   {launch.isExternal ? (
                     <a
@@ -364,11 +382,16 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
       ) : (
         <>
           {/* Active Early-Radar Cards Grid (Zero Already-Launched Products) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {visible.map((entry) => {
               const meta = KIND_META[entry.kind];
               const StatusIcon = meta.Icon;
               const isWatching = Boolean(watchlist[entry.watchKey]);
+              const hasPhoto = Boolean(
+                entry.image &&
+                  !brokenImages.has(entry.id) &&
+                  !/s\.w\.org\/images\/core\/emoji/i.test(entry.image)
+              );
 
               const handleToggleWatch = (e: React.MouseEvent) => {
                 e.preventDefault();
@@ -389,7 +412,7 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
                   href={entry.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug"
+                  className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug block"
                 >
                   {entry.title}
                   <ExternalLink
@@ -400,7 +423,7 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
               ) : (
                 <Link
                   href={entry.href}
-                  className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug"
+                  className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug block"
                 >
                   {entry.title}
                 </Link>
@@ -409,67 +432,109 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
               return (
                 <article
                   key={entry.id}
-                  className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3 flex flex-col justify-between gap-2.5 hover:border-[var(--border-strong)] transition-colors min-w-0 overflow-hidden"
+                  data-radar-card={entry.id}
+                  className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] flex flex-col justify-between hover:border-[var(--accent-brand)]/60 transition-colors min-w-0 overflow-hidden shadow-2xs"
                 >
-                  <div className="flex items-start gap-3 min-w-0">
-                    {entry.image && (
-                      <div className="w-16 h-16 rounded-xl overflow-hidden bg-[var(--bg-subtle)] shrink-0 border border-[var(--border-subtle)]">
-                        <img
-                          src={entry.image}
-                          alt={entry.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${meta.pillClass}`}
-                        >
-                          <StatusIcon className="w-2.5 h-2.5" aria-hidden="true" />
-                          {meta.label}
-                        </span>
-                        <span className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
-                          {entry.brand}
-                        </span>
+                  {hasPhoto && entry.image ? (
+                    <div className="h-32 sm:h-36 w-full overflow-hidden bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] shrink-0">
+                      <img
+                        src={entry.image}
+                        alt={entry.title}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() =>
+                          setBrokenImages((prev) => {
+                            const next = new Set(prev);
+                            next.add(entry.id);
+                            return next;
+                          })
+                        }
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  ) : (
+                    <Link
+                      href={`/brands/${entry.brandSlug}`}
+                      aria-label={`${entry.brand} brand page`}
+                      className="h-32 sm:h-36 w-full overflow-hidden bg-gradient-to-br from-[var(--bg-subtle)] via-[var(--bg-surface)] to-[var(--bg-muted-card)] border-b border-[var(--border-subtle)] flex items-center justify-center p-4 shrink-0 group/banner"
+                    >
+                      <BrandLogo
+                        slug={entry.brandSlug}
+                        name={entry.brand}
+                        size="xl"
+                        className="!w-20 !h-20 sm:!w-24 sm:!h-24 !p-2 shadow-md ring-1 ring-black/8 group-hover/banner:scale-105 transition-transform"
+                      />
+                    </Link>
+                  )}
+
+                  <div className="p-3.5 flex-1 flex flex-col justify-between gap-3 min-w-0">
+                    <div className="space-y-2.5 min-w-0">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {hasPhoto && (
+                          <Link
+                            href={`/brands/${entry.brandSlug}`}
+                            aria-label={`${entry.brand} brand page`}
+                            className="shrink-0 group/logo"
+                          >
+                            <BrandLogo
+                              slug={entry.brandSlug}
+                              name={entry.brand}
+                              size="xl"
+                              className="shadow-sm ring-1 ring-black/5 group-hover/logo:scale-105 transition-transform"
+                            />
+                          </Link>
+                        )}
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${meta.pillClass}`}
+                          >
+                            <StatusIcon className="w-2.5 h-2.5" aria-hidden="true" />
+                            {meta.label}
+                          </span>
+                          <Link
+                            href={`/brands/${entry.brandSlug}`}
+                            className="block text-xs font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors truncate"
+                          >
+                            {entry.brand}
+                          </Link>
+                        </div>
                       </div>
                       {TitleLink}
                     </div>
-                  </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]/70">
-                    <div className="flex items-center gap-1 min-w-0 text-[11px] text-[var(--text-secondary)]">
-                      <span className="truncate">
-                        {entry.isOriginal ? "Original" : entry.sourceLabel}
-                      </span>
-                      <span aria-hidden="true" className="shrink-0">
-                        ·
-                      </span>
-                      <span className="shrink-0 whitespace-nowrap">{entry.dateLabel}</span>
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]/70">
+                      <div className="flex items-center gap-1 min-w-0 text-[11px] text-[var(--text-secondary)]">
+                        <span className="truncate">
+                          {entry.isOriginal ? "Original" : entry.sourceLabel}
+                        </span>
+                        <span aria-hidden="true" className="shrink-0">
+                          ·
+                        </span>
+                        <span className="shrink-0 whitespace-nowrap">{entry.dateLabel}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleToggleWatch}
+                        aria-pressed={isWatching}
+                        className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+                          isWatching
+                            ? "bg-[var(--accent-brand)] text-white"
+                            : "bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-brand)]"
+                        }`}
+                      >
+                        {isWatching ? (
+                          <>
+                            <BellRing className="w-3 h-3" aria-hidden="true" />
+                            Watching
+                          </>
+                        ) : (
+                          <>
+                            <Bell className="w-3 h-3" aria-hidden="true" />
+                            Notify Me
+                          </>
+                        )}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleToggleWatch}
-                      aria-pressed={isWatching}
-                      className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
-                        isWatching
-                          ? "bg-[var(--accent-brand)] text-white"
-                          : "bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-brand)]"
-                      }`}
-                    >
-                      {isWatching ? (
-                        <>
-                          <BellRing className="w-3 h-3" aria-hidden="true" />
-                          Watching
-                        </>
-                      ) : (
-                        <>
-                          <Bell className="w-3 h-3" aria-hidden="true" />
-                          Notify Me
-                        </>
-                      )}
-                    </button>
                   </div>
                 </article>
               );
