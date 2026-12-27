@@ -129,6 +129,25 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-27",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "tastingtable-e32bb1b20d34",
+      "brandSlug": "wendys",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "wendys-chili-vs-culvers-taste-test-results-2026-2026-12-27",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/culvers-vs-wendys-which-has-the-tastier-cup-of-chili/l-intro-1797010245.jpg",
+      "label": "Wendy's — Culver's Vs Wendy's: Which Has The Tastier Cup Of Chili?",
+      "publishedIds": {
+        "threads": "18136111099804646",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5od3n4sa623"
+      },
+      "postedAt": "2026-12-27T19:06:14.823Z"
+    },
+    {
       "date": "2026-12-26",
       "slot": "afternoon",
       "kind": "item",
@@ -1957,6 +1976,11 @@
       "threads": "17899109064623067",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5lta4vlop26",
       "postedAt": "2026-12-26T19:17:14.609Z"
+    },
+    "wendys-chili-vs-culvers-taste-test-results-2026-2026-12-27": {
+      "threads": "18136111099804646",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5od3n4sa623",
+      "postedAt": "2026-12-27T19:06:14.823Z"
     }
   }
 }
