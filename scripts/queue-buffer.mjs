@@ -17,6 +17,7 @@ import {
   publishToInstagramStoryDirect,
   publishToThreadsDirect,
 } from "./direct-social-publishers.mjs";
+import { BRAND_IG_HANDLES as BRAND_SOCIAL_HANDLES } from "./brand-ig-handles.mjs";
 import {
   COMPETITOR_NAMES_REGEX,
   appendSocialUtm,
