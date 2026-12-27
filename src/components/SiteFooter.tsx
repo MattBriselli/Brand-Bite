@@ -11,11 +11,13 @@ import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { trackSocialClick } from "@/lib/analytics";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 import { FeedbackModal } from "@/components/FeedbackModal";
+import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
 
 export function SiteFooter() {
   const pathname = usePathname();
   const isNewsletterPage = pathname === "/newsletter" || pathname === "/newsletter/";
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const seasonalTheme = getActiveSeasonalTheme();
 
   const handleLimitedTimeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -36,10 +38,12 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="mt-auto border-t border-[#1f3d2b] bg-[#132018] text-[#d6cfc7]"
+      className="mt-auto border-t border-[var(--border-footer)] bg-[var(--bg-footer)] text-[#d6cfc7]"
       style={{ overflowAnchor: "none" }}
     >
-      <div className="holiday-ribbon" aria-hidden="true" />
+      {seasonalTheme.showRibbon && (
+        <div className="holiday-ribbon" aria-hidden="true" />
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 space-y-10">
         {/* Compact Footer Newsletter Signup (hidden on /newsletter to avoid duplicate form) */}
         {!isNewsletterPage && <WeeklyBiteSignup placement="footer" compact />}

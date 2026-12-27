@@ -1,15 +1,18 @@
 import React, { useId } from "react";
+import { getActiveSeasonalTheme, type MascotHatStyle } from "@/config/seasonal-theme";
 
 interface BrandBiteMarkProps {
   className?: string;
+  hat?: MascotHatStyle;
 }
 
-// Seasonal Circular Chomp Emblem (Crimson circle + top-right bite + tightened burger & Santa hat)
-export function BrandBiteMark({ className = "w-11 h-11" }: BrandBiteMarkProps) {
+// Seasonal Circular Chomp Emblem (Crimson circle + top-right bite + burger + plug-and-play seasonal hat)
+export function BrandBiteMark({ className = "w-11 h-11", hat }: BrandBiteMarkProps) {
   const uid = useId();
   const gradId = `${uid}-grad`;
   const clipId = `${uid}-clip`;
   const maskId = `${uid}-chomp`;
+  const activeHat = hat ?? getActiveSeasonalTheme().mascotHat;
 
   return (
     <svg
@@ -70,41 +73,106 @@ export function BrandBiteMark({ className = "w-11 h-11" }: BrandBiteMarkProps) {
           <ellipse cx="322" cy="213" rx="13.5" ry="7" transform="rotate(20 322 213)" fill="#fffbeb" />
           <ellipse cx="232" cy="222" rx="13" ry="7" transform="rotate(-12 232 222)" fill="#fffbeb" />
 
-          {/* Festive New Year's Party Hat perched on top-left of bun */}
-          <path
-            d="M126 184 L162 84 L236 164 Z"
-            fill="#1e293b"
-            stroke="#181512"
-            strokeWidth="15"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M144 136 L204 128"
-            stroke="#facc15"
-            strokeWidth="12"
-            strokeLinecap="round"
-          />
-          <circle cx="174" cy="154" r="8" fill="#fde047" />
-          <circle cx="152" cy="164" r="6.5" fill="#fde047" />
-          <rect
-            x="116"
-            y="162"
-            width="132"
-            height="30"
-            rx="15"
-            transform="rotate(-11 182 177)"
-            fill="#facc15"
-            stroke="#181512"
-            strokeWidth="14"
-          />
-          <circle
-            cx="162"
-            cy="78"
-            r="20"
-            fill="#fde047"
-            stroke="#181512"
-            strokeWidth="13"
-          />
+          {activeHat === "party-hat" && (
+            <>
+              <path
+                d="M126 184 L162 84 L236 164 Z"
+                fill="#1e293b"
+                stroke="#181512"
+                strokeWidth="15"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M144 136 L204 128"
+                stroke="#facc15"
+                strokeWidth="12"
+                strokeLinecap="round"
+              />
+              <circle cx="174" cy="154" r="8" fill="#fde047" />
+              <circle cx="152" cy="164" r="6.5" fill="#fde047" />
+              <rect
+                x="116"
+                y="162"
+                width="132"
+                height="30"
+                rx="15"
+                transform="rotate(-11 182 177)"
+                fill="#facc15"
+                stroke="#181512"
+                strokeWidth="14"
+              />
+              <circle
+                cx="162"
+                cy="78"
+                r="20"
+                fill="#fde047"
+                stroke="#181512"
+                strokeWidth="13"
+              />
+            </>
+          )}
+
+          {activeHat === "santa-hat" && (
+            <>
+              <path
+                d="M128 182 C136 112, 206 86, 266 106 C284 112, 294 122, 290 130 C266 128, 244 144, 240 174 Z"
+                fill="#ef4444"
+                stroke="#181512"
+                strokeWidth="15"
+                strokeLinejoin="round"
+              />
+              <rect
+                x="114"
+                y="162"
+                width="136"
+                height="34"
+                rx="17"
+                transform="rotate(-11 182 179)"
+                fill="#ffffff"
+                stroke="#181512"
+                strokeWidth="14"
+              />
+              <circle
+                cx="296"
+                cy="126"
+                r="22"
+                fill="#ffffff"
+                stroke="#181512"
+                strokeWidth="14"
+              />
+            </>
+          )}
+
+          {activeHat === "beanie" && (
+            <>
+              <path
+                d="M124 180 C130 110, 224 98, 244 166 Z"
+                fill="#2563eb"
+                stroke="#181512"
+                strokeWidth="15"
+                strokeLinejoin="round"
+              />
+              <rect
+                x="114"
+                y="160"
+                width="136"
+                height="34"
+                rx="17"
+                transform="rotate(-11 182 177)"
+                fill="#dbeafe"
+                stroke="#181512"
+                strokeWidth="14"
+              />
+              <circle
+                cx="176"
+                cy="102"
+                r="21"
+                fill="#dbeafe"
+                stroke="#181512"
+                strokeWidth="13"
+              />
+            </>
+          )}
 
           {/* Crisp Lettuce Wave */}
           <path

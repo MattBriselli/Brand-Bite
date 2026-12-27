@@ -9,6 +9,7 @@ import { PseudonymAuthModalHost } from "@/components/PseudonymAuthModalHost";
 import { SubmitSightingModal } from "@/components/SubmitSightingModal";
 import { ADSENSE_CLIENT_ID } from "@/data/monetization";
 import { BRANDS } from "@/data/articles";
+import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -69,8 +70,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const seasonalTheme = getActiveSeasonalTheme();
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-season={seasonalTheme.id} suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
         {ADSENSE_CLIENT_ID && (
@@ -165,7 +168,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <div className="snow-backdrop" aria-hidden="true" />
+        {seasonalTheme.showParticles && (
+          <div className="snow-backdrop" aria-hidden="true" />
+        )}
         <AnalyticsProvider />
         <ScrollPositionRestorer />
         <SiteHeader />

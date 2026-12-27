@@ -13,6 +13,7 @@ import {
   ArticleType,
 } from "@/data/articles";
 import { getArticleContentTier } from "@/lib/content-tier";
+import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
 import type {
   LiveFeedItem,
   LiveFeedPayload,
@@ -2437,7 +2438,7 @@ export function HomeFeed({
           >
             <div className="min-w-0">
               <p className="text-sm font-extrabold text-[var(--text-primary)]">
-                🥂 Save yourself 47 tabs of menu news
+                {getActiveSeasonalTheme().bannerEmoji} Save yourself 47 tabs of menu news
               </p>
               <p className="text-xs text-[var(--text-secondary)]">
                 Follow BrandBite for daily drive-thru drops, limited-time menus &amp; fun snack launches.

@@ -23,6 +23,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { MyBrandBiteDrawer } from "@/components/MyBrandBiteDrawer";
 import { ARTICLES } from "@/data/articles";
+import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import {
   AUTH_CHANGED_EVENT,
@@ -169,8 +170,10 @@ export function SiteHeader() {
         ref={headerRef}
         className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-header)] shadow-2xs"
       >
-        {/* Festive New Year's ribbon along the top edge */}
-        <div className="holiday-ribbon" aria-hidden="true" />
+        {/* Plug-and-play seasonal ribbon along the top edge */}
+        {getActiveSeasonalTheme().showRibbon && (
+          <div className="holiday-ribbon" aria-hidden="true" />
+        )}
 
         {/* Single clean masthead bar on both mobile and desktop */}
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
@@ -196,7 +199,7 @@ export function SiteHeader() {
                   : "bg-[#b91c1c] hover:bg-[#991b1b]"
               }`}
             >
-              🥂 Live
+              {getActiveSeasonalTheme().liveEmoji} Live
             </Link>
           </div>
 
