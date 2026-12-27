@@ -129,15 +129,15 @@ export function ErrorFallbackView({ error, reset }: ErrorFallbackViewProps) {
           </div>
 
           {/* Primary & secondary recovery actions */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={handleRefresh}
               disabled={reloading}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-extrabold text-white hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-60"
+              className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-extrabold text-white hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-60"
             >
               <RefreshCw
-                className={`w-4 h-4 ${reloading ? "animate-spin" : ""}`}
+                className={`w-4 h-4 shrink-0 ${reloading ? "animate-spin" : ""}`}
                 aria-hidden="true"
               />
               {reloading ? "Refreshing…" : stale ? "Refresh for Latest" : "Refresh Page"}
@@ -147,7 +147,7 @@ export function ErrorFallbackView({ error, reset }: ErrorFallbackViewProps) {
               <button
                 type="button"
                 onClick={() => reset()}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
               >
                 Try Again
               </button>
@@ -155,9 +155,9 @@ export function ErrorFallbackView({ error, reset }: ErrorFallbackViewProps) {
 
             <a
               href="/"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+              className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
             >
-              <Home className="w-4 h-4" aria-hidden="true" />
+              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
               Live Feed
             </a>
           </div>

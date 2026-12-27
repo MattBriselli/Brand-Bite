@@ -38,26 +38,26 @@ export default function NotFound() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-2.5 pt-1">
             <Link
               href="/"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-extrabold text-white hover:opacity-95 transition-opacity"
+              className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-extrabold text-white hover:opacity-95 transition-opacity"
             >
-              <Home className="w-4 h-4" aria-hidden="true" />
+              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
               Back to Live Feed
             </Link>
             <Link
               href="/brands"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+              className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
             >
-              <Compass className="w-4 h-4" aria-hidden="true" />
+              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
               All Brands
             </Link>
             <Link
               href="/deals"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+              className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
             >
-              <Tag className="w-4 h-4" aria-hidden="true" />
+              <Tag className="w-4 h-4 shrink-0" aria-hidden="true" />
               Deals
             </Link>
           </div>
