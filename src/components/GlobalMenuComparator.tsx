@@ -128,7 +128,9 @@ export function GlobalMenuComparator({
       const next = !open;
       if (next) {
         setTipBrand(activeChain.brandName);
-        setTipCountry(profileB.countryName);
+        const preferredProfile =
+          profileB.countryCode !== "US" ? profileB : profileA;
+        setTipCountry(preferredProfile.countryName);
         setTipSent(false);
         setTipError(null);
       }
@@ -183,7 +185,7 @@ export function GlobalMenuComparator({
     <section
       id="menu-compare"
       aria-labelledby="global-menu-compare-heading"
-      className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden"
+      className="scroll-mt-20 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden"
     >
       {/* Header + Spot a Local Exclusive CTA */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">

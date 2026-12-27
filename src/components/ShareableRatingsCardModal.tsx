@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Download, Share2, Sparkles, X } from "lucide-react";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { recordShareClick } from "@/lib/telemetry";
@@ -523,9 +524,9 @@ export function ShareableRatingsCardModal({
     }
   };
 
-  return (
+  const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 backdrop-blur-xs p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="share-card-modal-title"
@@ -533,9 +534,9 @@ export function ShareableRatingsCardModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden my-auto">
+      <div className="w-full max-w-2xl max-h-[92dvh] flex flex-col rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--border-subtle)]">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-2 min-w-0">
             <Sparkles className="w-4 h-4 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
             <h2
@@ -556,21 +557,21 @@ export function ShareableRatingsCardModal({
         </div>
 
         {/* Body: Controls + Live Preview */}
-        <div className="p-5 grid grid-cols-1 md:grid-cols-[1fr_250px] gap-5 items-start">
+        <div className="overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-[1fr_250px] gap-4 sm:gap-5 items-start">
           {/* Live Card Preview */}
-          <div className="rounded-2xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] p-3 flex items-center justify-center min-h-[280px]">
+          <div className="rounded-2xl bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] p-2.5 sm:p-3 flex items-center justify-center min-h-[200px] sm:min-h-[280px]">
             <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
             {previewUrl && (
               <img
                 src={previewUrl}
                 alt={`${title} shareable ratings card preview`}
-                className="max-h-[420px] w-auto rounded-xl shadow-lg border border-black/10"
+                className="max-h-[250px] sm:max-h-[420px] w-auto rounded-xl shadow-lg border border-black/10"
               />
             )}
           </div>
 
           {/* Right Controls */}
-          <div className="space-y-4">
+          <div className="space-y-3.5 sm:space-y-4">
             <div className="space-y-1.5">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
                 Size / Platform
@@ -644,4 +645,6 @@ export function ShareableRatingsCardModal({
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modalContent, document.body) : null;
 }

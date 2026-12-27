@@ -259,9 +259,22 @@ export function classifyRadarKind(
   return null;
 }
 
-export function isLaunchedAnnouncement(title: string, summary = ""): boolean {
+export function isLaunchedAnnouncement(
+  title: string,
+  summary = "",
+  publishedMs = Date.now(),
+  nowMs = Date.now()
+): boolean {
   const cleanTitle = cleanRadarDisplayTitle(title);
   if (TEST_MARKET_RE.test(cleanTitle)) return false;
+
+  // If the headline/summary names an explicit FUTURE launch date (e.g. "arrive Dec. 30" on Dec. 27),
+  // it has NOT launched yet!
+  const explicitLaunchMs = extractExplicitLaunchDateMs(cleanTitle, summary, publishedMs);
+  if (explicitLaunchMs && nowMs < explicitLaunchMs) {
+    return false;
+  }
+
   if (ALREADY_LAUNCHED_RE.test(cleanTitle)) return true;
   if (
     /\b(?:launches?|debuts?|arrives?|hits?\s+menus?|now\s+serving|rolls?\s+out)\b/i.test(
@@ -396,7 +409,7 @@ export function findLaunchedFollowUp(
     if (other.id === candidate.id) continue;
     if (other.brandSlug !== candidate.brandSlug) continue;
     if (other.publishedMs <= candidate.publishedMs + minGapMs) continue;
-    if (!isLaunchedAnnouncement(other.title, other.summary)) continue;
+    if (!isLaunchedAnnouncement(other.title, other.summary, other.publishedMs)) continue;
 
     const otherTokens = extractProductTokens(other.title, other.brandSlug);
     const shared = countSharedProductTokens(candTokens, otherTokens);
@@ -448,7 +461,7 @@ export function findArticleLifecycleLinks(
   const currentLooksEarly =
     COMING_SOON_RE.test(currentRec.title) || TEST_MARKET_RE.test(currentRec.title);
   const currentLooksLaunched =
-    isLaunchedAnnouncement(currentRec.title, currentRec.summary) ||
+    isLaunchedAnnouncement(currentRec.title, currentRec.summary, currentRec.publishedMs) ||
     article.type === "Review" ||
     !currentLooksEarly;
 
@@ -480,7 +493,7 @@ export function findArticleLifecycleLinks(
     if (
       currentLooksEarly &&
       other.publishedMs > currentRec.publishedMs + minGapMs &&
-      isLaunchedAnnouncement(other.title, other.summary)
+      isLaunchedAnnouncement(other.title, other.summary, other.publishedMs)
     ) {
       if (
         !newerLaunch ||

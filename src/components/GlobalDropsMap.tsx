@@ -146,8 +146,9 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
 
       {/* Interactive World Map Card */}
       <section
+        id="world-map"
         aria-label="Interactive global drops map"
-        className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden"
+        className="scroll-mt-20 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden"
       >
         {/* Timeline Filter Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -368,8 +369,13 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
         drops={allDrops}
         onSelectCountryOnMap={(code) => {
           handleSelectCountry(code);
-          if (typeof window !== "undefined") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+          if (typeof document !== "undefined") {
+            const el = document.getElementById("world-map");
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else if (typeof window !== "undefined") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
           }
         }}
       />

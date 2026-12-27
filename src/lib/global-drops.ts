@@ -143,7 +143,7 @@ export function detectDropTimeline(
   const radarKind = classifyRadarKind(title, excerpt, publishedMs, nowMs);
   if (
     radarKind === "coming-soon" &&
-    !isLaunchedAnnouncement(title, excerpt) &&
+    !isLaunchedAnnouncement(title, excerpt, publishedMs, nowMs) &&
     (!publishedMs || nowMs - publishedMs <= 45 * 24 * 60 * 60 * 1000)
   ) {
     return "upcoming";
