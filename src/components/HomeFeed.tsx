@@ -14,6 +14,7 @@ import {
 } from "@/data/articles";
 import { getArticleContentTier } from "@/lib/content-tier";
 import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
+import { ComingSoonRadar } from "@/components/ComingSoonRadar";
 import type {
   LiveFeedItem,
   LiveFeedPayload,
@@ -2421,6 +2422,9 @@ export function HomeFeed({
               lastSyncedAt={liveFeed.lastSyncedAt}
             />
           )}
+
+          {/* Coming Soon, Test Markets & Shelf-Spotted Early Radar */}
+          <ComingSoonRadar liveItems={liveFeed.items} />
 
           {/* Live Weekly Poll & Matchup Side-by-Side Widgets (unvoted polls prioritized first) */}
           {hubLayout.showPolls && (
