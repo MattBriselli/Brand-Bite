@@ -14,6 +14,7 @@ export interface FrontPageRailItem {
   brand: string;
   brandSlug: string;
   title: string;
+  image?: string | null;
   recencyLabel: string;
   badgeLabel?: string;
   isOriginal: boolean;
@@ -291,14 +292,27 @@ export function HomeLeadSpotlight({
                   key={item.id}
                   type="button"
                   onClick={item.onSelect}
-                  className="group w-full text-left py-3 first:pt-1 last:pb-1 flex items-center gap-3 cursor-pointer"
+                  className="group w-full text-left py-2.5 first:pt-1 last:pb-1 flex items-center gap-3 cursor-pointer"
                 >
-                  <BrandLogo
-                    slug={item.brandSlug}
-                    name={item.brand}
-                    size="md"
-                    className="shrink-0 shadow-2xs group-hover:scale-105 transition-transform"
-                  />
+                  {item.image ? (
+                    <div className="relative w-20 h-16 rounded-xl overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border-subtle)] shrink-0 shadow-2xs">
+                      <img
+                        src={item.image}
+                        alt={`${item.brand} — ${item.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() => onImageBroken(item.id)}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  ) : (
+                    <BrandLogo
+                      slug={item.brandSlug}
+                      name={item.brand}
+                      size="md"
+                      className="shrink-0 shadow-2xs group-hover:scale-105 transition-transform"
+                    />
+                  )}
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center justify-between gap-1.5 text-[10px] font-bold">
                       <span className="text-[var(--accent-brand)] uppercase tracking-wide truncate">

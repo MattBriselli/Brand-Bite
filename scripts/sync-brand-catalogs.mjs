@@ -107,7 +107,7 @@ async function fetchLiveCrumblNames() {
     title: i.rawName.trim(),
     slug: slugify(i.rawName),
     image: i.url,
-    productUrl: "https://crumblcookies.com/",
+    // Do NOT emit bare homepage productUrl ("https://crumblcookies.com/") — individual items need significant links!
   }));
 }
 

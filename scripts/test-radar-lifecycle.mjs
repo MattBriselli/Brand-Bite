@@ -9,6 +9,11 @@ import {
   extractExplicitLaunchDateMs,
   isLaunchedAnnouncement,
 } from "../src/lib/radar-lifecycle.ts";
+import {
+  isBareHomepageUrl,
+  parseWindowEndDateMs,
+  resolveCatalogItemStatus,
+} from "../src/lib/timeliness.ts";
 
 const DEC_27_2026 = Date.UTC(2026, 11, 27, 16, 0, 0);
 const DEC_21_2026 = Date.UTC(2026, 11, 21, 16, 0, 0);
@@ -102,4 +107,41 @@ assert.equal(
   "Already-launched review must not classify as coming-soon"
 );
 
-console.log("✅ Radar lifecycle unit tests passed (7/7 suites).");
+// 8. Catalog timeliness self-destruct timers (e.g. "Drops Dec 7 – Dec 13" viewed on Dec 27)
+assert.equal(
+  resolveCatalogItemStatus(
+    { status: "upcoming", windowLabel: "Drops Dec 7 – Dec 13" },
+    DEC_27_2026
+  ),
+  "archived",
+  "Past 'Drops Dec 7 – Dec 13' upcoming item must self-destruct to archived on Dec 27"
+);
+assert.equal(
+  resolveCatalogItemStatus(
+    { status: "upcoming", launchesAt: "2027-01-12", expiresAt: "2027-01-13" },
+    DEC_27_2026
+  ),
+  "upcoming",
+  "Future Jan 12, 2027 item stays upcoming on Dec 27, 2026"
+);
+assert.equal(
+  resolveCatalogItemStatus(
+    { status: "upcoming", launchesAt: "2027-01-12", expiresAt: "2027-01-13" },
+    Date.UTC(2027, 0, 14, 12, 0, 0)
+  ),
+  "archived",
+  "Jan 12, 2027 item self-destructs to archived once Jan 13 passes"
+);
+assert.equal(
+  parseWindowEndDateMs("Nov 2 – Jan 3", DEC_27_2026),
+  Date.UTC(2027, 0, 3, 23, 59, 59),
+  "Cross-year range 'Nov 2 – Jan 3' resolves to Jan 3, 2027 when viewed in Dec 2026"
+);
+
+// 9. Significant link guard rejects bare root homepages
+assert.equal(isBareHomepageUrl("https://crumblcookies.com/"), true);
+assert.equal(isBareHomepageUrl("https://crumbl.com"), true);
+assert.equal(isBareHomepageUrl("/reviews/girl-scout-cookies-2027-season-sparkables-patch-pals-lineup"), false);
+assert.equal(isBareHomepageUrl("https://sporked.com/article/crumbl-biscoff-skillet-cookie-review/"), false);
+
+console.log("✅ Radar & timeliness lifecycle unit tests passed (9/9 suites).");

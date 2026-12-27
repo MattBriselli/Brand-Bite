@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:17:59.438Z",
+  "updatedAt": "2026-12-27T21:45:10.220Z",
   "siteUrl": "https://eatbrandbite.com",
   "brandCount": 16,
   "totalItems": 216,
@@ -30,10 +30,10 @@
         {
           "slug": "hostess-sno-balls-cookie",
           "name": "Hostess® Sno Balls Cookie",
-          "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "group": "Past Drops Archive",
+          "status": "archived",
           "windowLabel": "Hostess® Collab • Nov 30 – Dec 5",
-          "productUrl": "https://crumblcookies.com/",
+          "archivedAt": "2026-12-27",
           "summary": "Rich chocolate cookie topped with fluffy marshmallow frosting and toasted pink coconut.",
           "dairyFree": false,
           "oatMilk": false
@@ -41,9 +41,10 @@
         {
           "slug": "dubai-style-chocolate-cookie",
           "name": "Dubai-Style Chocolate Cookie",
-          "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "group": "Past Drops Archive",
+          "status": "archived",
           "windowLabel": "Nov 30 – Dec 5",
+          "archivedAt": "2026-12-27",
           "summary": "Chocolate cookie layered with crunchy kataifi pastry, creamy pistachio filling, and milk chocolate.",
           "dairyFree": false,
           "oatMilk": false
@@ -62,9 +63,10 @@
         {
           "slug": "the-cookie-that-stole-christmas",
           "name": "The Cookie That Stole Christmas",
-          "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "group": "Past Drops Archive",
+          "status": "archived",
           "windowLabel": "Nov 30 – Dec 5",
+          "archivedAt": "2026-12-27",
           "summary": "Festive green vanilla sugar cookie finished with sweet frosting and a red candy heart.",
           "dairyFree": false,
           "oatMilk": false
@@ -72,10 +74,10 @@
         {
           "slug": "molten-lava-cookie",
           "name": "Molten Lava Cookie",
-          "group": "This Week's Pink Box",
-          "status": "new-drop",
+          "group": "Past Drops Archive",
+          "status": "archived",
           "windowLabel": "Nov 30 – Dec 5",
-          "productUrl": "https://crumblcookies.com/",
+          "archivedAt": "2026-12-27",
           "summary": "Warm dark chocolate cookie stuffed with gooey hot fudge and dusted with powdered sugar.",
           "dairyFree": false,
           "oatMilk": false
@@ -83,9 +85,10 @@
         {
           "slug": "frosty-cocoa-cake-candy-cane",
           "name": "Frosty Cocoa Cake: Candy Cane",
-          "group": "Next Week's Spoilers",
-          "status": "upcoming",
+          "group": "Past Drops Archive",
+          "status": "archived",
           "windowLabel": "Drops Dec 7 – Dec 13",
+          "archivedAt": "2026-12-27",
           "summary": "Chilled chocolate cake finished with whipped peppermint frosting and crushed candy cane.",
           "dairyFree": false,
           "oatMilk": false
@@ -93,9 +96,10 @@
         {
           "slug": "holiday-red-velvet-sandwich",
           "name": "Holiday Red Velvet Sandwich Cookie",
-          "group": "Next Week's Spoilers",
-          "status": "upcoming",
+          "group": "Past Drops Archive",
+          "status": "archived",
           "windowLabel": "Drops Dec 7 – Dec 13",
+          "archivedAt": "2026-12-27",
           "summary": "Two soft red velvet cookies sandwiched around tangy cream cheese frosting and festive sprinkles.",
           "dairyFree": false,
           "oatMilk": false
@@ -123,7 +127,6 @@
           "name": "Classic Pink Sugar",
           "group": "Signature & Rotating Vault",
           "status": "new-drop",
-          "productUrl": "https://crumblcookies.com/",
           "summary": "Chilled vanilla sugar cookie crowned with sweet almond-scented pink frosting.",
           "dairyFree": false,
           "oatMilk": false
@@ -133,7 +136,6 @@
           "name": "Churro Cookie",
           "group": "Signature & Rotating Vault",
           "status": "new-drop",
-          "productUrl": "https://crumblcookies.com/",
           "summary": "Cinnamon cookie swirled with cinnamon buttercream frosting and dusted in cinnamon sugar.",
           "dairyFree": false,
           "oatMilk": false
@@ -143,7 +145,6 @@
           "name": "Biscoff Lava Cookie",
           "group": "Signature & Rotating Vault",
           "status": "new-drop",
-          "productUrl": "https://crumblcookies.com/",
           "summary": "Spiced cookie filled with warm melted Biscoff cookie butter and topped with cookie crumbles.",
           "dairyFree": false,
           "oatMilk": false
@@ -153,7 +154,6 @@
           "name": "Tres Leches Cake",
           "group": "Signature & Rotating Vault",
           "status": "new-drop",
-          "productUrl": "https://crumblcookies.com/",
           "summary": "Light vanilla cake soaked in classic tres leches sauce with whipped cream and cinnamon.",
           "dairyFree": false,
           "oatMilk": false
@@ -283,8 +283,9 @@
           "slug": "brown-sugar-cinnamon-cream-cheese",
           "name": "Brown Sugar Cinnamon Cream Cheese",
           "group": "Weekly Schmear Drops",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "On Menus Now • Dec 3 Drop",
+          "archivedAt": "2026-12-27",
           "summary": "Whipped cream cheese swirled with cozy brown sugar and warm cinnamon spice.",
           "dairyFree": false,
           "oatMilk": false
@@ -293,8 +294,9 @@
           "slug": "brown-butter-sage-parmesan-butter",
           "name": "Brown Butter Sage Parmesan Butter",
           "group": "Weekly Schmear Drops",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "On Menus Now • Dec 3 Drop",
+          "archivedAt": "2026-12-27",
           "summary": "Savory browned butter whipped with crispy sage notes and nutty aged parmesan.",
           "dairyFree": false,
           "oatMilk": false
@@ -303,8 +305,9 @@
           "slug": "gingersnap-cookie-butter",
           "name": "Gingersnap Cookie Butter",
           "group": "Weekly Schmear Drops",
-          "status": "upcoming",
+          "status": "archived",
           "windowLabel": "Upcoming • Drops Dec 10",
+          "archivedAt": "2026-12-27",
           "summary": "Spiced holiday gingersnap cookie butter designed for ripping and dipping hot bagels.",
           "dairyFree": false,
           "oatMilk": false

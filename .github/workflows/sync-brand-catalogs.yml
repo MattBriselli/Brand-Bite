@@ -1,9 +1,9 @@
-name: Sync Brand Menu Trackers
+name: Daily Timely GC & Brand Menu Sync
 
 on:
   schedule:
-    # Mondays & Thursdays at 14:30 UTC (right after weekly Crumbl & PopUp Bagels drops)
-    - cron: "30 14 * * 1,4"
+    # Daily at 14:30 UTC: site-wide timely garbage collection + official brand menu sync
+    - cron: "30 14 * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,6 +12,8 @@ permissions:
 jobs:
   sync-catalogs:
     runs-on: ubuntu-latest
+    env:
+      CF_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,24 +24,37 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Run site-wide timely garbage collection (self-destruct timers)
+        run: node scripts/garbage-collect-timely.mjs --write
+
       - name: Run non-destructive brand catalog sync & archiver
         run: node scripts/sync-brand-catalogs.mjs --write
 
+      - name: Verify site integrity after GC & sync
+        run: node scripts/verify-site-integrity.mjs
+
       - name: Rebuild agent feeds & catalogs.json if changed
         run: |
-          if ! git diff --quiet src/data/brand-catalogs.ts; then
+          if ! git diff --quiet src/data/brand-catalogs.ts src/data/weekly-specials.ts; then
             node scripts/build-agent-feeds.mjs
           fi
 
-      - name: Commit and push catalog updates
+      - name: Commit and push timely GC & catalog updates
+        id: gc_diff
         run: |
-          if git diff --quiet src/data/brand-catalogs.ts; then
-            echo "No catalog changes detected."
+          if git diff --quiet src/data/brand-catalogs.ts src/data/weekly-specials.ts; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No timely GC or catalog changes detected."
             exit 0
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "BrandBite Bot"
           git config user.email "bot@eatbrandbite.com"
-          git add src/data/brand-catalogs.ts public/catalogs.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/reddit.xml public/live.xml public/polls.json
-          git commit -m "Sync live brand menu trackers & archive expired drops"
+          git add src/data/brand-catalogs.ts src/data/weekly-specials.ts public/catalogs.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/reddit.xml public/live.xml public/polls.json
+          git commit -m "chore: daily timely GC & brand menu tracker sync ($(date -u +'%Y-%m-%d'))"
           git pull --rebase --autostash origin main
           git push origin main
+
+      - name: Trigger Cloudflare Workers Build
+        if: steps.gc_diff.outputs.changed == 'true' && env.CF_HOOK != ''
+        run: curl -fsS -X POST "$CF_HOOK"

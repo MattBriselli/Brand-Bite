@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   Bell,
   Bookmark,
   Check,
@@ -16,10 +18,11 @@ import {
   X,
 } from "lucide-react";
 import {
-  getCatalogItemProductUrl,
+  getCatalogItemLink,
   type BrandCatalog,
   type BrandCatalogItem,
 } from "@/data/brand-catalogs";
+import { resolveCatalogItemStatus } from "@/lib/timeliness";
 import {
   fetchCommunityRatings,
   makeRatingKey,
@@ -116,6 +119,21 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   );
   const [heroBroken, setHeroBroken] = useState(false);
   const [shareCardOpen, setShareCardOpen] = useState(false);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
+
+  // Runtime self-destruct guard: automatically transition expired `upcoming` / dated `new-drop` items to `archived`
+  const resolvedItems = useMemo(
+    () =>
+      catalog.items.map((item) => {
+        const effStatus = resolveCatalogItemStatus(item, nowMs);
+        return effStatus === item.status ? item : { ...item, status: effStatus };
+      }),
+    [catalog.items, nowMs]
+  );
 
   const shareCardData = useMemo(() => {
     const personal: ShareCardRatingItem[] = [];
@@ -271,36 +289,36 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   }, [sortHydrated, hasCustomSort, hasPersonalSignals, sortBy, ratedStats.count]);
 
   const hasNewDrops = useMemo(
-    () => catalog.items.some((i) => i.status === "new-drop" || i.status === "upcoming"),
-    [catalog.items]
+    () => resolvedItems.some((i) => i.status === "new-drop" || i.status === "upcoming"),
+    [resolvedItems]
   );
   const hasDairyFree = useMemo(
-    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("dairy-free")),
-    [catalog.items]
+    () => resolvedItems.some((i) => getCatalogItemDietaryTags(i).includes("dairy-free")),
+    [resolvedItems]
   );
   const hasVegan = useMemo(
-    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("vegan")),
-    [catalog.items]
+    () => resolvedItems.some((i) => getCatalogItemDietaryTags(i).includes("vegan")),
+    [resolvedItems]
   );
   const hasGlutenFree = useMemo(
-    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("gluten-free")),
-    [catalog.items]
+    () => resolvedItems.some((i) => getCatalogItemDietaryTags(i).includes("gluten-free")),
+    [resolvedItems]
   );
   const hasOatMilk = useMemo(
-    () => catalog.items.some((i) => getCatalogItemDietaryTags(i).includes("oat-milk")),
-    [catalog.items]
+    () => resolvedItems.some((i) => getCatalogItemDietaryTags(i).includes("oat-milk")),
+    [resolvedItems]
   );
   const myDietaryMatchCount = useMemo(() => {
     if (!dietaryHydrated || dietaryPrefs.length === 0) return 0;
-    return catalog.items.filter(
+    return resolvedItems.filter(
       (i) =>
         getMatchingUserDietaryPrefs(getCatalogItemDietaryTags(i), dietaryPrefs)
           .length > 0
     ).length;
-  }, [catalog.items, dietaryHydrated, dietaryPrefs]);
+  }, [resolvedItems, dietaryHydrated, dietaryPrefs]);
   const archivedCount = useMemo(
-    () => catalog.items.filter((i) => i.status === "archived").length,
-    [catalog.items]
+    () => resolvedItems.filter((i) => i.status === "archived").length,
+    [resolvedItems]
   );
 
   // Score every item against the reader's flavor-tag affinity + dietary preferences + ratings + community score
@@ -333,7 +351,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
   // Smart "Try Next" pick for anyone with >= 1 rating or browsing signal (never recommends archived drops)
   const nextToTry = useMemo(() => {
     if (!hasPersonalSignals && dietaryPrefs.length === 0) return null;
-    const untried = catalog.items.filter(
+    const untried = resolvedItems.filter(
       (item) =>
         item.status !== "archived" &&
         !ratings[makeRatingKey(catalog.catalogId, item.slug)]
@@ -342,11 +360,11 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     const ranked = [...untried].sort((a, b) => tasteScoreFor(b) - tasteScoreFor(a));
     return ranked[0] || null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasPersonalSignals, catalog.items, catalog.catalogId, ratings, tasteSignals, community, dietaryPrefs]);
+  }, [hasPersonalSignals, resolvedItems, catalog.catalogId, ratings, tasteSignals, community, dietaryPrefs]);
 
   const visibleItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = catalog.items.filter((item) => {
+    const filtered = resolvedItems.filter((item) => {
       const key = makeRatingKey(catalog.catalogId, item.slug);
       const isRated = Boolean(ratings[key]);
       const isWatched = Boolean(watchlist[key]);
@@ -419,7 +437,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
       return 0;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [catalog.items, catalog.catalogId, filter, query, sortBy, ratings, watchlist, tasteSignals, community, onlyMyDietary, dietaryPrefs]);
+  }, [resolvedItems, catalog.catalogId, filter, query, sortBy, ratings, watchlist, tasteSignals, community, onlyMyDietary, dietaryPrefs]);
 
   const handleRate = async (item: BrandCatalogItem, stars: number) => {
     const existing = ratings[makeRatingKey(catalog.catalogId, item.slug)];
@@ -823,6 +841,25 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                 ? hoveredStar.star
                 : saved?.rating || 0;
             const isEditingNote = editingNoteSlug === item.slug;
+            const itemLink = getCatalogItemLink(catalog, item);
+
+            const thumbContent = item.image ? (
+              <img
+                src={item.image}
+                alt={`${catalog.brandName} ${item.name}`}
+                loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const box = e.currentTarget.parentElement;
+                  if (box) box.style.display = "none";
+                }}
+                className={`w-full h-full group-hover/thumb:scale-105 transition-transform duration-200 ${
+                  /\.png(\?|$)/i.test(item.image)
+                    ? "object-contain p-1"
+                    : "object-cover"
+                }`}
+              />
+            ) : null;
 
             return (
               <div
@@ -836,39 +873,40 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                 }`}
               >
                 <div className="flex items-start gap-3">
-                  {item.image && (
-                    <a
-                      href={getCatalogItemProductUrl(catalog, item)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        recordOutboundClick({
-                          surface: "tracker_product",
-                          brandSlug: catalog.brandSlug,
-                          itemSlug: item.slug,
-                          targetUrl: getCatalogItemProductUrl(catalog, item),
-                        })
-                      }
-                      title={`View ${item.name} on ${catalog.brandName}'s website`}
-                      className="group/thumb w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shrink-0 flex items-center justify-center shadow-2xs"
-                    >
-                      <img
-                        src={item.image}
-                        alt={`${catalog.brandName} ${item.name}`}
-                        loading="lazy"
-                        decoding="async"
-                        onError={(e) => {
-                          const anchor = e.currentTarget.parentElement;
-                          if (anchor) anchor.style.display = "none";
-                        }}
-                        className={`w-full h-full group-hover/thumb:scale-105 transition-transform duration-200 ${
-                          /\.png(\?|$)/i.test(item.image)
-                            ? "object-contain p-1"
-                            : "object-cover"
-                        }`}
-                      />
-                    </a>
-                  )}
+                  {thumbContent &&
+                    (itemLink ? (
+                      itemLink.isExternal ? (
+                        <a
+                          href={itemLink.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            recordOutboundClick({
+                              surface: "tracker_product",
+                              brandSlug: catalog.brandSlug,
+                              itemSlug: item.slug,
+                              targetUrl: itemLink.href,
+                            })
+                          }
+                          title={itemLink.label}
+                          className="group/thumb w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shrink-0 flex items-center justify-center shadow-2xs"
+                        >
+                          {thumbContent}
+                        </a>
+                      ) : (
+                        <Link
+                          href={itemLink.href}
+                          title={itemLink.label}
+                          className="group/thumb w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shrink-0 flex items-center justify-center shadow-2xs"
+                        >
+                          {thumbContent}
+                        </Link>
+                      )
+                    ) : (
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-white shrink-0 flex items-center justify-center shadow-2xs">
+                        {thumbContent}
+                      </div>
+                    ))}
 
                   <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -897,34 +935,86 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                     </div>
 
                     <h3 className="text-sm font-black text-[var(--text-primary)] leading-snug">
-                      <a
-                        href={getCatalogItemProductUrl(catalog, item)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() =>
-                          recordOutboundClick({
-                            surface: "tracker_product",
-                            brandSlug: catalog.brandSlug,
-                            itemSlug: item.slug,
-                            targetUrl: getCatalogItemProductUrl(catalog, item),
-                          })
-                        }
-                        title={`View ${item.name} on ${catalog.brandName}'s website`}
-                        className="group/item inline-flex items-baseline gap-1.5 hover:text-[var(--accent-brand)] transition-colors"
-                      >
-                        <span className="group-hover/item:underline underline-offset-2">
-                          {item.name}
-                        </span>
-                        <ExternalLink
-                          className="w-3 h-3 shrink-0 text-[var(--text-secondary)]/70 group-hover/item:text-[var(--accent-brand)] transition-colors translate-y-[1px]"
-                          aria-hidden="true"
-                        />
-                      </a>
+                      {itemLink ? (
+                        itemLink.isExternal ? (
+                          <a
+                            href={itemLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() =>
+                              recordOutboundClick({
+                                surface: "tracker_product",
+                                brandSlug: catalog.brandSlug,
+                                itemSlug: item.slug,
+                                targetUrl: itemLink.href,
+                              })
+                            }
+                            title={itemLink.label}
+                            className="group/item inline-flex items-baseline gap-1.5 hover:text-[var(--accent-brand)] transition-colors"
+                          >
+                            <span className="group-hover/item:underline underline-offset-2">
+                              {item.name}
+                            </span>
+                            <ExternalLink
+                              className="w-3 h-3 shrink-0 text-[var(--text-secondary)]/70 group-hover/item:text-[var(--accent-brand)] transition-colors translate-y-[1px]"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <Link
+                            href={itemLink.href}
+                            title={itemLink.label}
+                            className="group/item inline-flex items-baseline gap-1.5 hover:text-[var(--accent-brand)] transition-colors"
+                          >
+                            <span className="group-hover/item:underline underline-offset-2">
+                              {item.name}
+                            </span>
+                            <ArrowRight
+                              className="w-3 h-3 shrink-0 text-[var(--accent-brand)] transition-transform group-hover/item:translate-x-0.5 translate-y-[1px]"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        )
+                      ) : (
+                        <span>{item.name}</span>
+                      )}
                     </h3>
 
                     <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                       {item.summary}
                     </p>
+
+                    {itemLink?.isSource && (
+                      <div className="pt-0.5">
+                        {itemLink.isExternal ? (
+                          <a
+                            href={itemLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() =>
+                              recordOutboundClick({
+                                surface: "tracker_product",
+                                brandSlug: catalog.brandSlug,
+                                itemSlug: item.slug,
+                                targetUrl: itemLink.href,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-brand)] hover:underline"
+                          >
+                            <span>Source: {itemLink.label}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <Link
+                            href={itemLink.href}
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-brand)] hover:underline"
+                          >
+                            <span>How we know: {itemLink.label}</span>
+                            <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          </Link>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 

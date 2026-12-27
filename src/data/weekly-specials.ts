@@ -44,28 +44,6 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpMR7j4fsC7ESc8FX_8_tpX7PkD_dQc2pxRj_oFtwnlFuh_XFSsDicOngO1ZPEoT4VCYD2wC82NFnqtPFAedq2CAxqMGtXguOgO3O4fZP7Xl-Vud84TprdaX5LB3nzfrIKUN3BweviKYROZPDGX1jP4Y0HEAesohLta76zLpFkOcEwkeIAj1zI_Za0uqU/w800-h500-p-k-no-nu/crumbl-twinkies-cake.jpg",
   },
   {
-    id: "popup-bagels-weekly-schmear",
-    brand: "PopUp Bagels",
-    brandSlug: "popup-bagels",
-    cadence: "Weekly Drop",
-    headline: "Brown Sugar Cinnamon & Brown Butter Sage Parmesan Schmears",
-    flavors: [
-      "Brown Sugar Cinnamon Cream Cheese",
-      "Brown Butter Sage Parmesan Butter",
-    ],
-    summary:
-      "PopUp Bagels' live Weekly Specials schmear lineup — featuring Brown Sugar Cinnamon Cream Cheese and Brown Butter Sage Parmesan Butter alongside Plain, Scallion, and Salted Butter.",
-    windowLabel: "On Menus This Week",
-    goneByLabel: "Weekly Specials rotate every week while local shop stock lasts.",
-    verifiedAt: "Dec 2, 2026",
-    expiresAt: "2026-12-09T05:00:00Z",
-    menuUrl: "https://www.popupbagels.com/menu",
-    linkKind: "menu",
-    accentColor: "#d97706",
-    image:
-      "https://a.storyblok.com/f/285951749213749/1440x500/dd0fcff019/menu-hero.png",
-  },
-  {
     id: "trader-joes-whats-new-nov-2026",
     brand: "Trader Joe's",
     brandSlug: "trader-joes",
@@ -108,25 +86,6 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
     accentColor: "#7c3aed",
     image:
       "https://sporked.com/wp-content/uploads/2026/11/NEWS-INSOMNIA-COOKIES-CINNAMON-TOAST-CRUNCH-2026_HEADER.jpg",
-  },
-  {
-    id: "krispy-kreme-rudolph",
-    brand: "Krispy Kreme",
-    brandSlug: "krispy-kreme",
-    cadence: "Seasonal",
-    headline: "Rudolph the Red-Nosed Reindeer Collection",
-    flavors: ["Rudolph-Decorated & Holiday Sprinkle Doughnuts"],
-    summary:
-      "Festive reindeer-themed glazed and filled doughnuts rolling out nationwide starting Nov 28 while supplies last.",
-    windowLabel: "Starts Nov 28",
-    goneByLabel: "Try it before it's gone — runs through Dec 25.",
-    verifiedAt: "Nov 27, 2026",
-    expiresAt: "2026-12-26T05:00:00Z",
-    menuUrl: "https://www.krispykreme.com/menu/doughnuts",
-    linkKind: "menu",
-    accentColor: "#15803d",
-    image:
-      "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/11/kkrud01.jpeg?resize=600%2C450&ssl=1",
   },
   {
     id: "jenis-holiday-pints",

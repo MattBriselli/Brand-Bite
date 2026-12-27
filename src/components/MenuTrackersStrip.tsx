@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Leaf, ListChecks, Sparkles, Star } from "lucide-react";
 import { BRAND_CATALOGS } from "@/data/brand-catalogs";
+import { resolveCatalogItemStatus } from "@/lib/timeliness";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
@@ -120,9 +121,12 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
               ratedCount += 1;
             }
           }
-          const onNowCount = cat.items.filter((i) => i.status === "new-drop").length;
+          const onNowCount = cat.items.filter(
+            (i) => resolveCatalogItemStatus(i) === "new-drop"
+          ).length;
           const spotlight =
-            cat.items.find((i) => i.status === "new-drop")?.name ||
+            cat.items.find((i) => resolveCatalogItemStatus(i) === "new-drop")?.name ||
+            cat.items.find((i) => resolveCatalogItemStatus(i) !== "archived")?.name ||
             cat.items[0]?.name ||
             "";
           const showPhoto = Boolean(cat.heroImage && !brokenImages[cat.brandSlug]);

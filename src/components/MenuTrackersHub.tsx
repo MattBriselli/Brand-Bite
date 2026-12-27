@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Bell, Leaf, ListChecks, Sparkles, Star } from "lucide-react";
 import { BRAND_CATALOGS, type BrandCatalog } from "@/data/brand-catalogs";
+import { resolveCatalogItemStatus } from "@/lib/timeliness";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
 import { DietaryPreferencesPicker } from "@/components/DietaryFilterBar";
@@ -227,8 +228,12 @@ export function MenuTrackersHub() {
             if (watchlist[k]) watchedCount += 1;
           }
           const pct = Math.round((ratedCount / cat.items.length) * 100);
-          const onNowItems = cat.items.filter((i) => i.status === "new-drop");
-          const upcomingItems = cat.items.filter((i) => i.status === "upcoming");
+          const onNowItems = cat.items.filter(
+            (i) => resolveCatalogItemStatus(i) === "new-drop"
+          );
+          const upcomingItems = cat.items.filter(
+            (i) => resolveCatalogItemStatus(i) === "upcoming"
+          );
           const userDietaryMatches =
             dietaryHydrated && dietaryPrefs.length > 0
               ? cat.items.filter(

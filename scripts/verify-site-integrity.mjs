@@ -84,7 +84,7 @@ for (const m of bfgRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
   checkBrandSlug("src/components/BirthdayFreebiesGuide.tsx", m[1]);
 }
 
-// 3. Check brand-catalogs.ts brandSlugs & local images
+// 3. Check brand-catalogs.ts brandSlugs, local images, self-destruct timers & significant links
 const catalogsRaw = readText("src/data/brand-catalogs.ts");
 for (const m of catalogsRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
   checkBrandSlug("src/data/brand-catalogs.ts", m[1]);
@@ -92,14 +92,79 @@ for (const m of catalogsRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
 for (const m of catalogsRaw.matchAll(/(?:heroImage|image):\s*"(\/images\/[^"]+)"/g)) {
   checkLocalImage("src/data/brand-catalogs.ts", m[1]);
 }
+const isBareHomepage = (u) => {
+  if (!u || typeof u !== "string") return false;
+  const trimmed = u.trim();
+  if (trimmed.startsWith("/")) return trimmed === "/";
+  try {
+    const p = new URL(trimmed);
+    return p.pathname.replace(/\/+$/, "") === "" && !p.search && !p.hash;
+  } catch {
+    return false;
+  }
+};
+const nowIntegrityMs = Date.now();
+const catalogItemRe =
+  /\{\s*\n\s*slug:\s*"([^"]+)",\s*\n\s*name:\s*(?:"([^"]+)"|'([^']+)')[\s\S]*?tags:\s*\[[^\]]*\],?\s*\n\s*\}/g;
+for (const m of catalogsRaw.matchAll(catalogItemRe)) {
+  const block = m[0];
+  const slug = m[1];
+  const status = block.match(/status:\s*"([^"]+)"/)?.[1];
+  const productUrl = block.match(/productUrl:\s*"([^"]+)"/)?.[1];
+  const sourceUrl = block.match(/sourceUrl:\s*"([^"]+)"/)?.[1];
+  const launchesAt = block.match(/launchesAt:\s*"([^"]+)"/)?.[1];
+  const expiresAt = block.match(/expiresAt:\s*"([^"]+)"/)?.[1];
 
-// 4. Check weekly-specials.ts brandSlugs & local images
+  if (productUrl && isBareHomepage(productUrl)) {
+    errors.push(
+      `Bare homepage productUrl on catalog item "${slug}" (${productUrl}) — links must be significant`
+    );
+  }
+  if (sourceUrl && isBareHomepage(sourceUrl)) {
+    errors.push(
+      `Bare homepage sourceUrl on catalog item "${slug}" (${sourceUrl}) — link to the actual announcement/evidence`
+    );
+  }
+  if (status === "upcoming") {
+    if (!launchesAt && !expiresAt) {
+      errors.push(
+        `Upcoming catalog item "${slug}" is missing a self-destruct timer (launchesAt or expiresAt required)`
+      );
+    }
+    const deadlineIso = expiresAt || launchesAt;
+    if (deadlineIso) {
+      const deadlineMs = /^\d{4}-\d{2}-\d{2}$/.test(deadlineIso)
+        ? Date.UTC(...deadlineIso.split("-").map((n, i) => (i === 1 ? Number(n) - 1 : Number(n))), 23, 59, 59)
+        : Date.parse(deadlineIso);
+      if (Number.isFinite(deadlineMs) && nowIntegrityMs > deadlineMs) {
+        errors.push(
+          `Expired upcoming catalog item "${slug}" (deadline ${deadlineIso} is in the past) — run node scripts/garbage-collect-timely.mjs --write`
+        );
+      }
+    }
+    if (!sourceUrl || isBareHomepage(sourceUrl)) {
+      errors.push(
+        `Upcoming catalog item "${slug}" must include a significant sourceUrl explaining how we know it's coming soon`
+      );
+    }
+  }
+}
+
+// 4. Check weekly-specials.ts brandSlugs, local images & expired items
 const specialsRaw = readText("src/data/weekly-specials.ts");
 for (const m of specialsRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
   checkBrandSlug("src/data/weekly-specials.ts", m[1]);
 }
 for (const m of specialsRaw.matchAll(/image:\s*"(\/images\/[^"]+)"/g)) {
   checkLocalImage("src/data/weekly-specials.ts", m[1]);
+}
+for (const m of specialsRaw.matchAll(/id:\s*"([^"]+)"[\s\S]*?expiresAt:\s*"([^"]+)"/g)) {
+  const expMs = Date.parse(m[2]);
+  if (Number.isFinite(expMs) && nowIntegrityMs > expMs) {
+    errors.push(
+      `Expired weekly special "${m[1]}" (${m[2]}) still present in src/data/weekly-specials.ts — run node scripts/garbage-collect-timely.mjs --write`
+    );
+  }
 }
 
 // 5. Check static ARTICLES local images

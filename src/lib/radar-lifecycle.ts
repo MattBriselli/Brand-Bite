@@ -88,6 +88,21 @@ export function extractExplicitLaunchDateMs(
   const pubYear = pubDate.getUTCFullYear();
   const pubMonth = pubDate.getUTCMonth();
 
+  // Pattern 0: date range like "Drops Dec 7 – Dec 13" or "Dec 7-13, 2026" (use END of range)
+  const mRange = text.match(
+    /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})\s*[–—-]\s*(?:(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+)?(\d{1,2})(?:,?\s*(202\d))?\b/i
+  );
+  if (mRange) {
+    const startMonth = MONTHS[mRange[1].toLowerCase()];
+    const endMonth = mRange[3] ? MONTHS[mRange[3].toLowerCase()] : startMonth;
+    const endDay = Number(mRange[4]);
+    if (endMonth !== undefined && endDay >= 1 && endDay <= 31) {
+      let year = mRange[5] ? Number(mRange[5]) : pubYear;
+      if (!mRange[5] && endMonth < pubMonth - 2) year = pubYear + 1;
+      return Date.UTC(year, endMonth, endDay, 23, 59, 59);
+    }
+  }
+
   // Pattern 1: verb + Month Day (optional Year)
   const m1 = text.match(
     /\b(?:starting|launches?|launching|arrives?|arriving|debuts?|debuting|drops?|dropping|begins?|beginning|rolls?\s+out|hits?\s+(?:menus?|stores?|shelves?)|available|on)\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(202\d))?\b/i
@@ -251,6 +266,16 @@ export function classifyRadarKind(
     if (ALREADY_LAUNCHED_RE.test(cleanTitle)) return null;
     const explicitLaunchMs = extractExplicitLaunchDateMs(cleanTitle, summary, publishedMs);
     if (explicitLaunchMs && nowMs > explicitLaunchMs) {
+      return null;
+    }
+    // Self-destruct TTL for undated "coming soon" teasers without a future year/month cue:
+    // retire after 21 days so vague teasers never sit indefinitely
+    if (
+      !explicitLaunchMs &&
+      publishedMs > 0 &&
+      nowMs - publishedMs > 21 * 24 * 60 * 60 * 1000 &&
+      !/\b202[7-9]\b/i.test(cleanTitle)
+    ) {
       return null;
     }
     return "coming-soon";

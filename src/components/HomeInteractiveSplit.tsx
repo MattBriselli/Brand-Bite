@@ -15,22 +15,36 @@ interface FeaturedCode {
   brand: string;
   brandSlug: string;
   headline: string;
+  image?: string | null;
   href: string;
   isExternal: boolean;
 }
 
+export interface GlobalPhotoPreview {
+  id: string;
+  title: string;
+  image: string;
+  countryLabel?: string;
+}
+
 interface HomeInteractiveSplitProps {
   showPolls: boolean;
+  globalPhotos?: GlobalPhotoPreview[];
 }
 
 /**
  * Magazine visual palette cleanser:
  * Breaks up multi-column card grids with a crisp 2-column asymmetric split:
  * Left = 1 live interactive poll (instant 1-tap engagement)
- * Right = 2 focused destination doorways (Verified Promo Codes + Global Drops Map)
+ * Right = 2 photo-backed destination doorways (Verified Promo Codes + Global Drops Map)
  */
-export function HomeInteractiveSplit({ showPolls }: HomeInteractiveSplitProps) {
+export function HomeInteractiveSplit({
+  showPolls,
+  globalPhotos = [],
+}: HomeInteractiveSplitProps) {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [brokenDealImg, setBrokenDealImg] = useState(false);
+  const [brokenGlobalIds, setBrokenGlobalIds] = useState<Set<string>>(() => new Set());
 
   const featuredCode = useMemo<FeaturedCode | null>(() => {
     const nowMs = Date.now();
@@ -42,6 +56,7 @@ export function HomeInteractiveSplit({ showPolls }: HomeInteractiveSplitProps) {
         brand: s.brand,
         brandSlug: s.brandSlug,
         headline: s.headline,
+        image: s.image || null,
         href: "/deals",
         isExternal: false,
       };
@@ -54,12 +69,18 @@ export function HomeInteractiveSplit({ showPolls }: HomeInteractiveSplitProps) {
         brand: art.brand,
         brandSlug: art.brandSlug,
         headline: art.title,
+        image: art.image || null,
         href: `/reviews/${art.slug}`,
         isExternal: false,
       };
     }
     return null;
   }, []);
+
+  const validGlobalPhotos = useMemo(
+    () => globalPhotos.filter((p) => p.image && !brokenGlobalIds.has(p.id)).slice(0, 3),
+    [globalPhotos, brokenGlobalIds]
+  );
 
   const globalChains = useMemo(
     () => GLOBAL_MENU_COMPARISONS.slice(0, 4),
@@ -117,18 +138,34 @@ export function HomeInteractiveSplit({ showPolls }: HomeInteractiveSplitProps) {
 
           {featuredCode ? (
             <div className="flex items-center gap-3.5">
-              <Link
-                href={`/brands/${featuredCode.brandSlug}`}
-                aria-label={`${featuredCode.brand} brand page`}
-                className="shrink-0"
-              >
-                <BrandLogo
-                  slug={featuredCode.brandSlug}
-                  name={featuredCode.brand}
-                  size="lg"
-                  className="shadow-sm"
-                />
-              </Link>
+              {featuredCode.image && !brokenDealImg ? (
+                <Link
+                  href={featuredCode.href}
+                  className="relative w-24 h-20 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0 shadow-xs group/dealimg"
+                >
+                  <img
+                    src={featuredCode.image}
+                    alt={`${featuredCode.brand} — ${featuredCode.headline}`}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setBrokenDealImg(true)}
+                    className="w-full h-full object-cover group-hover/dealimg:scale-105 transition-transform duration-300"
+                  />
+                </Link>
+              ) : (
+                <Link
+                  href={`/brands/${featuredCode.brandSlug}`}
+                  aria-label={`${featuredCode.brand} brand page`}
+                  className="shrink-0"
+                >
+                  <BrandLogo
+                    slug={featuredCode.brandSlug}
+                    name={featuredCode.brand}
+                    size="lg"
+                    className="shadow-sm"
+                  />
+                </Link>
+              )}
               <div className="min-w-0 flex-1 space-y-1">
                 <p className="text-xs font-extrabold text-[var(--text-secondary)] truncate">
                   {featuredCode.brand}
@@ -189,13 +226,46 @@ export function HomeInteractiveSplit({ showPolls }: HomeInteractiveSplitProps) {
             </span>
           </div>
 
-          <div className="space-y-1">
-            <h3 className="text-sm sm:text-base font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug">
-              See What Chains Serve Around the World
-            </h3>
-            <p className="text-xs text-[var(--text-secondary)] leading-snug">
-              Compare international exclusives in Japan, UK, Canada &amp; Australia side by side.
-            </p>
+          <div className="space-y-2.5">
+            <div className="space-y-1">
+              <h3 className="text-sm sm:text-base font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug">
+                See What Chains Serve Around the World
+              </h3>
+              <p className="text-xs text-[var(--text-secondary)] leading-snug">
+                Compare international exclusives in Japan, UK, Canada &amp; Australia side by side.
+              </p>
+            </div>
+
+            {validGlobalPhotos.length > 0 && (
+              <div className="grid grid-cols-3 gap-1.5">
+                {validGlobalPhotos.map((p) => (
+                  <div
+                    key={p.id}
+                    className="relative h-16 sm:h-18 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)]"
+                  >
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setBrokenGlobalIds((prev) => {
+                          const next = new Set(prev);
+                          next.add(p.id);
+                          return next;
+                        })
+                      }
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    {p.countryLabel && (
+                      <span className="absolute bottom-1 left-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-extrabold text-white leading-none backdrop-blur-xs">
+                        {p.countryLabel}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center justify-between gap-2 pt-1">

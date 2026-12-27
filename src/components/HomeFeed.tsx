@@ -19,7 +19,10 @@ import {
   type FrontPageRailItem,
 } from "@/components/HomeLeadSpotlight";
 import { HomeBrandShelf } from "@/components/HomeBrandShelf";
-import { HomeInteractiveSplit } from "@/components/HomeInteractiveSplit";
+import {
+  HomeInteractiveSplit,
+  type GlobalPhotoPreview,
+} from "@/components/HomeInteractiveSplit";
 import { HomeSocialFollowBar } from "@/components/HomeSocialFollowBar";
 import {
   HOME_FILTERS_STORAGE_KEY,
@@ -1896,11 +1899,21 @@ export function HomeFeed({
     filtersHydrated && followedBrands.length > 0 && forYouDisplayItems.length > 0;
 
   const frontPageRailItems: FrontPageRailItem[] = useMemo(() => {
-    const sourcePool = isPersonalizedRail
+    const rawPool = isPersonalizedRail
       ? forYouDisplayItems.map(({ item, sublabel }) => ({ item, badgeLabel: sublabel }))
       : recommendedPicks.length > 0
       ? recommendedPicks.map(({ item, reason }) => ({ item, badgeLabel: reason }))
-      : displayItems.slice(0, 6).map((item) => ({ item, badgeLabel: undefined }));
+      : displayItems.slice(0, 12).map((item) => ({ item, badgeLabel: undefined }));
+
+    // Photo-first ethos: prioritize stories with real article/product photos for the front-page rail
+    const sourcePool = [
+      ...rawPool.filter(
+        (e) => Boolean(e.item?.image) && !brokenImageIds.has(e.item.id)
+      ),
+      ...rawPool.filter(
+        (e) => !e.item?.image || brokenImageIds.has(e.item.id)
+      ),
+    ];
 
     const seen = new Set<string>(heroItemId ? [heroItemId] : []);
     const out: FrontPageRailItem[] = [];
@@ -1912,11 +1925,16 @@ export function HomeFeed({
         nowMs,
         entry.item.publishedFormatted
       );
+      const itemImg =
+        entry.item.image && !brokenImageIds.has(entry.item.id)
+          ? entry.item.image
+          : null;
       out.push({
         id: entry.item.id,
         brand: entry.item.brand,
         brandSlug: entry.item.brandSlug,
         title: entry.item.title,
+        image: itemImg,
         recencyLabel: rec.short,
         badgeLabel: entry.badgeLabel,
         isOriginal: entry.item.kind === "editorial",
@@ -1926,15 +1944,68 @@ export function HomeFeed({
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPersonalizedRail, forYouDisplayItems, recommendedPicks, displayItems, heroItemId, nowMs]);
+  }, [
+    isPersonalizedRail,
+    forYouDisplayItems,
+    recommendedPicks,
+    displayItems,
+    heroItemId,
+    nowMs,
+    brokenImageIds,
+  ]);
 
   const homeDigestItems = useMemo(() => {
     const railIdSet = new Set(frontPageRailItems.map((r) => r.id));
     if (heroItemId) railIdSet.add(heroItemId);
-    return displayItems
-      .filter((item) => item.kind !== "sighting" && !railIdSet.has(item.id))
-      .slice(0, 6);
-  }, [displayItems, frontPageRailItems, heroItemId]);
+    const candidates = displayItems.filter(
+      (item) => item.kind !== "sighting" && !railIdSet.has(item.id)
+    );
+    // Photo-first ethos: surface fresh stories with real food/product photography first
+    const withPhotos = candidates.filter(
+      (item) => Boolean(item.image) && !brokenImageIds.has(item.id)
+    );
+    const withoutPhotos = candidates.filter(
+      (item) => !item.image || brokenImageIds.has(item.id)
+    );
+    return [...withPhotos, ...withoutPhotos].slice(0, 6);
+  }, [displayItems, frontPageRailItems, heroItemId, brokenImageIds]);
+
+  const globalDropPhotos: GlobalPhotoPreview[] = useMemo(() => {
+    const COUNTRY_PATTERNS: Array<{ re: RegExp; label: string }> = [
+      { re: /\bjapan\b/i, label: "🇯🇵 Japan" },
+      { re: /\b(?:south\s+)?korea\b/i, label: "🇰🇷 Korea" },
+      { re: /\baustralia\b/i, label: "🇦🇺 Australia" },
+      { re: /\b(?:uk|united\s+kingdom|britain|london)\b/i, label: "🇬🇧 UK" },
+      { re: /\bcanada\b/i, label: "🇨🇦 Canada" },
+      { re: /\bireland\b/i, label: "🇮🇪 Ireland" },
+      { re: /\bindia\b/i, label: "🇮🇳 India" },
+      { re: /\bthailand\b/i, label: "🇹🇭 Thailand" },
+      { re: /\bchina\b/i, label: "🇨🇳 China" },
+      { re: /\bmexico\b/i, label: "🇲🇽 Mexico" },
+      { re: /\beurope|international|overseas\b/i, label: "🌍 Global" },
+    ];
+    const out: GlobalPhotoPreview[] = [];
+    const seenImgs = new Set<string>();
+    const pool = [
+      ...ARTICLES.map((a) => ({ id: a.id, title: a.title, image: a.image })),
+      ...liveFeed.items.map((i) => ({ id: i.id, title: i.title, image: i.image })),
+    ];
+    for (const item of pool) {
+      if (!item.image || seenImgs.has(item.image) || brokenImageIds.has(item.id)) continue;
+      if (/\b(?:earnings|sell|business|acquisition|stock|ceo)\b/i.test(item.title)) continue;
+      const matched = COUNTRY_PATTERNS.find((c) => c.re.test(item.title));
+      if (!matched) continue;
+      seenImgs.add(item.image);
+      out.push({
+        id: item.id,
+        title: item.title,
+        image: item.image,
+        countryLabel: matched.label,
+      });
+      if (out.length >= 3) break;
+    }
+    return out;
+  }, [liveFeed.items, brokenImageIds]);
 
   return (
     <div
@@ -1982,7 +2053,12 @@ export function HomeFeed({
       )}
 
       {/* ZONE 4 — Visual Palette Cleanser: 1 Live Poll + Verified Deals & Global Map Doorways */}
-      {!liveOnly && <HomeInteractiveSplit showPolls={hubLayout.showPolls} />}
+      {!liveOnly && (
+        <HomeInteractiveSplit
+          showPolls={hubLayout.showPolls}
+          globalPhotos={globalDropPhotos}
+        />
+      )}
 
       {/* ZONE 5 — Sneak Peek Shelf: Coming Soon & Early Sightings (1 crisp row of 3 on homepage) */}
       {!liveOnly && (
@@ -2043,6 +2119,8 @@ export function HomeFeed({
                 nowMs,
                 item.publishedFormatted
               );
+              const digestPhoto =
+                item.image && !brokenImageIds.has(item.id) ? item.image : null;
               return (
                 <button
                   key={item.id}
@@ -2050,12 +2128,25 @@ export function HomeFeed({
                   onClick={() => openArticleModal(item, "feed")}
                   className="group text-left py-3.5 md:py-3 md:border-b md:border-[var(--border-subtle)]/70 flex items-center gap-3.5 cursor-pointer"
                 >
-                  <BrandLogo
-                    slug={item.brandSlug}
-                    name={item.brand}
-                    size="md"
-                    className="shrink-0 shadow-2xs group-hover:scale-105 transition-transform"
-                  />
+                  {digestPhoto ? (
+                    <div className="relative w-20 h-16 rounded-xl overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border-subtle)] shrink-0 shadow-2xs">
+                      <img
+                        src={digestPhoto}
+                        alt={`${item.brand} — ${item.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() => markImageBroken(item.id)}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  ) : (
+                    <BrandLogo
+                      slug={item.brandSlug}
+                      name={item.brand}
+                      size="md"
+                      className="shrink-0 shadow-2xs group-hover:scale-105 transition-transform"
+                    />
+                  )}
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center gap-2 text-[11px] font-bold">
                       <span className="text-[var(--accent-brand)] uppercase tracking-wide truncate">
@@ -2362,14 +2453,29 @@ export function HomeFeed({
                         nowMs,
                         item.publishedFormatted
                       );
+                      const trendImg =
+                        item.image && !brokenImageIds.has(item.id) ? item.image : null;
                       return (
                         <button
                           key={`trend-${item.id}`}
                           type="button"
                           tabIndex={showTrendingStrip ? 0 : -1}
                           onClick={() => openArticleModal(item, "trending-strip")}
-                          className="w-[78vw] max-w-[280px] sm:w-auto sm:max-w-none shrink-0 snap-start group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] p-3 flex flex-col justify-between transition-colors cursor-pointer"
+                          className="w-[78vw] max-w-[280px] sm:w-auto sm:max-w-none shrink-0 snap-start group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] overflow-hidden flex flex-col justify-between transition-colors cursor-pointer"
                         >
+                          {trendImg && (
+                            <div className="h-24 w-full overflow-hidden bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] shrink-0">
+                              <img
+                                src={trendImg}
+                                alt={`${item.brand} — ${item.title}`}
+                                loading="lazy"
+                                decoding="async"
+                                onError={() => markImageBroken(item.id)}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              />
+                            </div>
+                          )}
+                          <div className="p-3 flex flex-col justify-between flex-1 w-full">
                           <div className="space-y-2 w-full">
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2 min-w-0">
@@ -2405,6 +2511,7 @@ export function HomeFeed({
                                 <span className="text-[var(--text-primary)]">{metrics.comments}</span>
                               )}
                             </span>
+                          </div>
                           </div>
                         </button>
                       );

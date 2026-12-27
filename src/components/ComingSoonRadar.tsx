@@ -194,9 +194,14 @@ export function ComingSoonRadar({ liveItems, defaultLimit = 6 }: ComingSoonRadar
       });
     }
 
-    // Originals first, then newest first
+    // Originals first, then photo-backed drops ahead of logo-only stubs, then newest first
+    const hasUsablePhoto = (img: string | null) =>
+      Boolean(img && !/s\.w\.org\/images\/core\/emoji/i.test(img));
     out.sort((a, b) => {
       if (a.isOriginal !== b.isOriginal) return a.isOriginal ? -1 : 1;
+      const aPhoto = hasUsablePhoto(a.image);
+      const bPhoto = hasUsablePhoto(b.image);
+      if (aPhoto !== bPhoto) return aPhoto ? -1 : 1;
       return b.publishedMs - a.publishedMs;
     });
 
@@ -298,11 +303,36 @@ export function ComingSoonRadar({ liveItems, defaultLimit = 6 }: ComingSoonRadar
           {justLanded.map((pair) => {
             const launch = pair.launchRecord;
             const earlier = pair.earlierRecord;
+            const launchPhoto =
+              launch.image &&
+              !brokenImages.has(pair.id) &&
+              !/s\.w\.org\/images\/core\/emoji/i.test(launch.image)
+                ? launch.image
+                : null;
             return (
               <article
                 key={pair.id}
-                className="rounded-2xl border border-emerald-600/25 bg-[var(--bg-muted-card)] p-4 flex flex-col justify-between gap-3 min-w-0 overflow-hidden"
+                className="group rounded-2xl border border-emerald-600/25 bg-[var(--bg-muted-card)] flex flex-col justify-between min-w-0 overflow-hidden"
               >
+                {launchPhoto && (
+                  <div className="h-32 sm:h-36 w-full overflow-hidden bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] shrink-0">
+                    <img
+                      src={launchPhoto}
+                      alt={launch.title}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() =>
+                        setBrokenImages((prev) => {
+                          const next = new Set(prev);
+                          next.add(pair.id);
+                          return next;
+                        })
+                      }
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                )}
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3 min-w-0">
                 <div className="space-y-2.5 min-w-0">
                   <div className="flex items-center gap-3 min-w-0">
                     <Link
@@ -313,7 +343,7 @@ export function ComingSoonRadar({ liveItems, defaultLimit = 6 }: ComingSoonRadar
                       <BrandLogo
                         slug={launch.brandSlug}
                         name={launch.brand}
-                        size="xl"
+                        size={launchPhoto ? "md" : "xl"}
                         className="shadow-sm ring-1 ring-black/5 group-hover/logo:scale-105 transition-transform"
                       />
                     </Link>
@@ -376,6 +406,7 @@ export function ComingSoonRadar({ liveItems, defaultLimit = 6 }: ComingSoonRadar
                       </Link>
                     )}
                   </span>
+                </div>
                 </div>
               </article>
             );

@@ -12,6 +12,10 @@ export interface BrandCatalogItem {
   status: CatalogItemStatus;
   summary: string;
   windowLabel?: string;
+  /** ISO YYYY-MM-DD launch date (required self-destruct timer for `upcoming` items) */
+  launchesAt?: string;
+  /** ISO YYYY-MM-DD expiration date (auto-retires `upcoming` / dated `new-drop` items) */
+  expiresAt?: string;
   archivedAt?: string;
   dairyFree?: boolean;
   oatMilk?: boolean;
@@ -19,7 +23,12 @@ export interface BrandCatalogItem {
   glutenFree?: boolean;
   altMilk?: "oat" | "almond" | "coconut" | "soy";
   image?: string;
+  /** Direct product page URL (never a bare brand homepage) */
   productUrl?: string;
+  /** Significant source/evidence link (required for `upcoming` items — e.g. `/reviews/...` or official announcement) */
+  sourceUrl?: string;
+  /** Short label explaining the source (e.g. "BrandBite 2027 Guide", "Official Press Release") */
+  sourceLabel?: string;
   tags: string[];
 }
 
@@ -66,19 +75,20 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       {
         slug: "hostess-sno-balls-cookie",
         name: "Hostess® Sno Balls Cookie",
-        group: "This Week's Pink Box",
-        status: "new-drop",
+        group: "Past Drops Archive",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "Hostess® Collab • Nov 30 – Dec 5",
         summary: "Rich chocolate cookie topped with fluffy marshmallow frosting and toasted pink coconut.",
         image: "https://crumbl.video/0230a00b-f092-4309-b4b5-4307ee964b4c_SnoballCookie_FlyingAerial_TECH.png",
-        productUrl: "https://crumblcookies.com/",
         tags: ["cookie", "chocolate", "seasonal"],
       },
       {
         slug: "dubai-style-chocolate-cookie",
         name: "Dubai-Style Chocolate Cookie",
-        group: "This Week's Pink Box",
-        status: "new-drop",
+        group: "Past Drops Archive",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Chocolate cookie layered with crunchy kataifi pastry, creamy pistachio filling, and milk chocolate.",
         image: "https://crumbl.video/bb60d010-6c4b-439f-ba73-8efae85676e0_DubaiChocolateCookie_FlyingAerial_TECH.png",
@@ -98,8 +108,9 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       {
         slug: "the-cookie-that-stole-christmas",
         name: "The Cookie That Stole Christmas",
-        group: "This Week's Pink Box",
-        status: "new-drop",
+        group: "Past Drops Archive",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Festive green vanilla sugar cookie finished with sweet frosting and a red candy heart.",
         image: "https://crumbl.video/bb4621e8-ed89-427c-8a56-2b6739ebaeb9_TheCookieThatStoleChristmas_FlyingAerial_TECH.png",
@@ -108,19 +119,20 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       {
         slug: "molten-lava-cookie",
         name: "Molten Lava Cookie",
-        group: "This Week's Pink Box",
-        status: "new-drop",
+        group: "Past Drops Archive",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "Nov 30 – Dec 5",
         summary: "Warm dark chocolate cookie stuffed with gooey hot fudge and dusted with powdered sugar.",
         image: "https://crumbl.video/922c94ea-6947-449e-9815-179d9138b881_MoltenLava_FlyingAerial_TECH.png",
-        productUrl: "https://crumblcookies.com/",
         tags: ["cookie", "chocolate"],
       },
       {
         slug: "frosty-cocoa-cake-candy-cane",
         name: "Frosty Cocoa Cake: Candy Cane",
-        group: "Next Week's Spoilers",
-        status: "upcoming",
+        group: "Past Drops Archive",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "Drops Dec 7 – Dec 13",
         summary: "Chilled chocolate cake finished with whipped peppermint frosting and crushed candy cane.",
         tags: ["cookie", "chocolate", "seasonal"],
@@ -128,8 +140,9 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       {
         slug: "holiday-red-velvet-sandwich",
         name: "Holiday Red Velvet Sandwich Cookie",
-        group: "Next Week's Spoilers",
-        status: "upcoming",
+        group: "Past Drops Archive",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "Drops Dec 7 – Dec 13",
         summary: "Two soft red velvet cookies sandwiched around tangy cream cheese frosting and festive sprinkles.",
         tags: ["cookie", "seasonal"],
@@ -158,7 +171,6 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         summary: "Chilled vanilla sugar cookie crowned with sweet almond-scented pink frosting.",
         image: "https://crumbl.video/0a6630d2-00c4-41c1-be24-a0856786ed56_ClassicPinkSugar_FlyingAerial_TECH.png",
-        productUrl: "https://crumblcookies.com/",
         tags: ["cookie"],
       },
       {
@@ -168,7 +180,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         summary: "Cinnamon cookie swirled with cinnamon buttercream frosting and dusted in cinnamon sugar.",
         image: "https://crumbl.video/189827bc-1150-4740-af0d-6fcb942a311e_HoHoCookie_FlyingAerial_TECH.png",
-        productUrl: "https://crumblcookies.com/",
+        sourceUrl: "https://www.brandeating.com/2026/12/crumbl-bakes-new-ho-hos-cookie-and-more.html",
+        sourceLabel: "BrandEating Coverage",
         tags: ["cookie", "seasonal"],
       },
       {
@@ -178,7 +191,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         summary: "Spiced cookie filled with warm melted Biscoff cookie butter and topped with cookie crumbles.",
         image: "https://crumbl.video/6e6c2c06-699d-4bfe-ac19-375b7d59669b_BiscoffSkilletCookie_FlyingAerial_TECH.png",
-        productUrl: "https://crumblcookies.com/",
+        sourceUrl: "https://sporked.com/article/crumbl-biscoff-skillet-cookie-review/",
+        sourceLabel: "Sporked Review",
         tags: ["cookie", "seasonal"],
       },
       {
@@ -188,7 +202,6 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         summary: "Light vanilla cake soaked in classic tres leches sauce with whipped cream and cinnamon.",
         image: "https://crumbl.video/b0df5354-d0ef-4f5a-9fde-f5d27da9cbaa_CookiesMilkTresLechesCake_FlyingAerial.png",
-        productUrl: "https://crumblcookies.com/",
         tags: ["cookie", "seasonal"],
       },
     ],
@@ -323,7 +336,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "brown-sugar-cinnamon-cream-cheese",
         name: "Brown Sugar Cinnamon Cream Cheese",
         group: "Weekly Schmear Drops",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "On Menus Now • Dec 3 Drop",
         summary: "Whipped cream cheese swirled with cozy brown sugar and warm cinnamon spice.",
         tags: ["breakfast", "seasonal"],
@@ -332,7 +346,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "brown-butter-sage-parmesan-butter",
         name: "Brown Butter Sage Parmesan Butter",
         group: "Weekly Schmear Drops",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "On Menus Now • Dec 3 Drop",
         summary: "Savory browned butter whipped with crispy sage notes and nutty aged parmesan.",
         tags: ["breakfast", "seasonal"],
@@ -341,7 +356,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "gingersnap-cookie-butter",
         name: "Gingersnap Cookie Butter",
         group: "Weekly Schmear Drops",
-        status: "upcoming",
+        status: "archived",
+        archivedAt: "2026-12-27",
         windowLabel: "Upcoming • Drops Dec 10",
         summary: "Spiced holiday gingersnap cookie butter designed for ripping and dipping hot bagels.",
         tags: ["breakfast", "cookie", "seasonal"],
@@ -725,6 +741,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "new-drop",
         dairyFree: true,
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
+        expiresAt: "2027-01-01",
         altMilk: "coconut",
         vegan: true,
         summary: "Coconut cream ice cream packed with vegan sugar cookies, chocolate crinkles, pecan sandies, and a Biscoff cookie butter swirl.",
@@ -738,6 +755,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "December Holiday Series",
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
+        expiresAt: "2027-01-01",
         summary: "Double Fold Vanilla ice cream folded with buttery almond brittle shards and rich salted chocolate ganache.",
         image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/PDP_Macro-Almond.jpg?width=400",
         productUrl: "https://saltandstraw.com/products/almond-brittle-with-salted-ganache",
@@ -749,6 +767,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "December Holiday Series",
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
+        expiresAt: "2027-01-01",
         summary: "Milk chocolate ice cream swirled with peppermint fudge and chocolate-dipped crushed candy canes.",
         image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/Salt-and-Straw_DEC25_CRUSHED.png?width=400",
         productUrl: "https://saltandstraw.com/products/peppermint-cocoa-with-crushed-candy-canes",
@@ -760,6 +779,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "December Holiday Series",
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
+        expiresAt: "2027-01-01",
         summary: "Rum-spiked royal icing ice cream loaded with housemade gingerbread cookies and gooey cookie dough.",
         image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/PDP_Macro-Gingerbread.jpg?width=400",
         productUrl: "https://saltandstraw.com/products/gingerbread-cookie-dough",
@@ -771,6 +791,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "December Holiday Series",
         status: "new-drop",
         windowLabel: "Holiday Series • Nov 27 – Dec 31",
+        expiresAt: "2027-01-01",
         summary: "Spiced apple ice cream with 8-year brandy, Mexican vanilla, cinnamon, and flaky pecan pie pieces.",
         image: "https://cdn.shopify.com/s/files/1/0092/2815/7033/files/SS_DEC26_PDP_PECAN_MACRO_1500x1500_11e94ff6-9147-451c-af76-87782c045f41.jpg?width=400",
         productUrl: "https://saltandstraw.com/products/apple-brandy-pecan-pie",
@@ -2066,6 +2087,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Holiday Cookie Swap Collection",
         status: "new-drop",
         windowLabel: "Holiday Drop • Nov 2 – Jan 3",
+        expiresAt: "2027-01-04",
         summary:
           "HERSHEY'S MINI KISSES, chewy blondie cookie pieces, and peanut butter topping spun into DQ vanilla soft serve.",
         image:
@@ -2078,6 +2100,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Holiday Cookie Swap Collection",
         status: "new-drop",
         windowLabel: "Dec Blizzard of the Month • Through Jan 3",
+        expiresAt: "2027-01-04",
         summary:
           "White and milk chocolatey layers blended with crunchy peppermint candy cane pieces and DQ vanilla soft serve.",
         image:
@@ -2364,11 +2387,15 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "New for 2027 Season",
         status: "upcoming",
         windowLabel: "Online Exclusive • Launches Jan 12, 2027",
+        launchesAt: "2027-01-12",
+        expiresAt: "2027-01-13",
         dairyFree: true,
         vegan: true,
         glutenFree: true,
         image:
           "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/Sparkables%20Sept8-Jan12%20Phone%20500px%20x%20320px.jpg",
+        sourceUrl: "/reviews/girl-scout-cookies-2027-season-sparkables-patch-pals-lineup",
+        sourceLabel: "BrandBite 2027 Guide",
         summary:
           "Girl Scouts' first-ever top-9 allergen-free cookie: crunchy oatmeal chocolate chip cookies dotted with rainbow sprinkles (certified vegan & gluten-free).",
         tags: ["cookie", "vegan", "dairy-free", "gluten-free", "chocolate", "seasonal"],
@@ -2379,6 +2406,11 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "New for 2027 Season",
         status: "upcoming",
         windowLabel: "Online Exclusive • Launches Jan 12, 2027",
+        launchesAt: "2027-01-12",
+        expiresAt: "2027-01-13",
+        image: "/images/reviews/girl-scout-cookies-2027-lineup.jpg",
+        sourceUrl: "/reviews/girl-scout-cookies-2027-season-sparkables-patch-pals-lineup",
+        sourceLabel: "BrandBite 2027 Guide",
         summary:
           "Soft-baked, blueberry muffin-inspired Girl Scout Cookies made specifically for dogs in four cute patch shapes (contains honey; canine treat only).",
         tags: ["cookie", "seasonal", "dog-treat", "collab"],
@@ -2538,11 +2570,61 @@ export function hasBrandCatalog(slug: string): boolean {
   return Boolean(BRAND_CATALOGS[slug.toLowerCase()]);
 }
 
-export function getCatalogItemProductUrl(
+export interface SignificantCatalogLink {
+  href: string;
+  label: string;
+  isExternal: boolean;
+  isSource: boolean;
+}
+
+function isBareRootHomepage(url?: string): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (trimmed.startsWith("/")) return trimmed === "/";
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.pathname.replace(/\/+$/, "") === "" && !parsed.search && !parsed.hash;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Returns a SIGNIFICANT destination link for a catalog item, or null if none exists.
+ * Never bounces an individual item (especially an `upcoming` spoiler!) to a generic bare homepage.
+ */
+export function getCatalogItemLink(
   catalog: BrandCatalog,
   item: BrandCatalogItem
-): string {
-  if (item.productUrl) return item.productUrl;
+): SignificantCatalogLink | null {
+  // 1. Explicit source/evidence link (always preferred for upcoming drops & BrandBite coverage)
+  if (item.sourceUrl && !isBareRootHomepage(item.sourceUrl)) {
+    const isExternal = /^https?:\/\//i.test(item.sourceUrl);
+    return {
+      href: item.sourceUrl,
+      label: item.sourceLabel || (isExternal ? "Source Report" : "BrandBite Coverage"),
+      isExternal,
+      isSource: true,
+    };
+  }
+
+  // Upcoming items MUST NEVER fall back to brand store/search pages where unreleased items don't exist
+  if (item.status === "upcoming") {
+    return null;
+  }
+
+  // 2. Explicit deep product URL (ignore bare root homepages like https://crumblcookies.com/)
+  if (item.productUrl && !isBareRootHomepage(item.productUrl)) {
+    const isExternal = /^https?:\/\//i.test(item.productUrl);
+    return {
+      href: item.productUrl,
+      label: `View on ${catalog.brandName}`,
+      isExternal,
+      isSource: false,
+    };
+  }
+
+  // 3. Brand-specific item-level search URLs where the query actually lands on the item
   const cleanName = item.name
     .replace(/\([^)]*\)/g, "")
     .replace(/[®™"]/g, "")
@@ -2552,24 +2634,24 @@ export function getCatalogItemProductUrl(
 
   switch (catalog.brandSlug) {
     case "levain-bakery":
-      return `https://levainbakery.com/search?q=${q}`;
+      return { href: `https://levainbakery.com/search?q=${q}`, label: "Find on Levain Bakery", isExternal: true, isSource: false };
     case "salt-and-straw":
-      return `https://saltandstraw.com/search?q=${q}`;
+      return { href: `https://saltandstraw.com/search?q=${q}`, label: "Find on Salt & Straw", isExternal: true, isSource: false };
     case "jenis-ice-cream":
-      return `https://jenis.com/search?q=${q}`;
+      return { href: `https://jenis.com/search?q=${q}`, label: "Find on Jeni's", isExternal: true, isSource: false };
     case "trader-joes":
-      return `https://www.traderjoes.com/home/search?q=${q}&section=products`;
+      return { href: `https://www.traderjoes.com/home/search?q=${q}&section=products`, label: "Find on Trader Joe's", isExternal: true, isSource: false };
     case "costco":
-      return `https://www.costco.com/s?keyword=${q}`;
-    case "ben-and-jerrys":
-      return item.dairyFree || item.oatMilk
-        ? "https://www.benjerry.com/flavors/non-dairy"
-        : "https://www.benjerry.com/flavors";
-    case "aldi":
-    case "crumbl":
-    case "insomnia-cookies":
-    case "popup-bagels":
+      return { href: `https://www.costco.com/s?keyword=${q}`, label: "Find on Costco", isExternal: true, isSource: false };
     default:
-      return catalog.officialMenuUrl;
+      // No significant item-level URL exists — do NOT fake a link to a generic homepage!
+      return null;
   }
+}
+
+export function getCatalogItemProductUrl(
+  catalog: BrandCatalog,
+  item: BrandCatalogItem
+): string | null {
+  return getCatalogItemLink(catalog, item)?.href ?? null;
 }
