@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-27T13:27:04.790Z",
-  "totalItems": 3330,
+  "lastSyncedAt": "2026-12-27T15:17:56.114Z",
+  "totalItems": 3355,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -170,7 +170,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish+crackers%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 12
+      "count": 10
     },
     {
       "id": "fastfoodpost",
@@ -250,7 +250,7 @@
       "url": "https://www.thedailymeal.com/feed/",
       "homepage": "https://www.thedailymeal.com",
       "status": "ok",
-      "count": 5
+      "count": 6
     },
     {
       "id": "foodrepublic",
@@ -266,7 +266,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 2
+      "count": 1
     },
     {
       "id": "inspire-brands-press",
@@ -370,10 +370,76 @@
       "url": "https://news.google.com/rss/search?q=(%22test+market%22+OR+%22testing+new%22+OR+%22spotted+at+Walmart%22+OR+%22spotted+at+Target%22+OR+%22spotted+at+Costco%22+OR+%22NACS+Show%22+OR+%22Sweets+%26+Snacks%22)+(%22McDonald%27s%22+OR+%22Taco+Bell%22+OR+%22Chick-fil-A%22+OR+%22Wendy%27s%22+OR+%22Starbucks%22+OR+%22Dunkin%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Dairy+Queen%22+OR+%22Sonic%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Trader+Joe%27s%22+OR+%22Costco%22)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 8
+      "count": 7
+    },
+    {
+      "id": "international-menu-drops-wire",
+      "name": "International Menu Drops Wire",
+      "url": "https://news.google.com/rss/search?q=(%22McDonald%27s+Japan%22+OR+%22Starbucks+Japan%22+OR+%22KFC+Japan%22+OR+%22McDonald%27s+UK%22+OR+%22KFC+UK%22+OR+%22Tim+Hortons+Canada%22+OR+%22McDonald%27s+Canada%22+OR+%22McDonald%27s+Australia%22+OR+%22Starbucks+Korea%22)+(menu+OR+launch+OR+limited+OR+flavor+OR+collab)+when:30d&hl=en-US&gl=US&ceid=US:en",
+      "homepage": "https://news.google.com",
+      "status": "ok",
+      "count": 24
     }
   ],
   "items": [
+    {
+      "id": "thetakeout-b0047f26da09",
+      "title": "Order This At Chick-Fil-A For Even Heartier Mac And Cheese",
+      "url": "https://www.thetakeout.com/2353052/chick-fil-a-mac-cheese-upgrade/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-27T15:00:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Chick-fil-A",
+      "brandSlug": "chick-fil-a",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "The mac and cheese at Chick-fil-A is one of our favorite sides there. But with just a few extra ingredients, you can turn this menu item into a whole new meal.",
+      "image": "https://www.thetakeout.com/img/gallery/order-this-at-chick-fil-a-for-even-heartier-mac-and-cheese/l-intro-1797541425.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "dailymeal-20d71ad38b84",
+      "title": "5 Ordering Tips To Get The Best Culver's Burger",
+      "url": "https://www.thedailymeal.com/2339855/ordering-tips-culvers-burger/",
+      "sourceId": "dailymeal",
+      "sourceName": "The Daily Meal",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-12-27T14:39:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "Culver's",
+      "brandSlug": "culvers",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Culver's is a fast food chain known for its burgers, but there are some creative ordering hacks to make the chain's delicious burgers even better.",
+      "image": "https://www.thedailymeal.com/img/gallery/5-ordering-tips-to-get-the-best-culvers-burger/l-intro-1796757478.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "tastingtable-bd60939449cc",
+      "title": "McDonald's Launched A 'Healthy' Meal Combo In The '80s — With A Side That Disappeared From The Menu",
+      "url": "https://www.tastingtable.com/2351914/mcdonalds-1980s-healthy-meal-combo-light-n-crispy/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-27T13:30:00.000Z",
+      "publishedFormatted": "Dec 27, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "McDonald's catered to health-conscious customers in the '80s with a lighter meal combo that featured a side dish you can no longer order in the U.S.",
+      "image": "https://www.tastingtable.com/img/gallery/mcdonalds-launched-a-healthy-meal-combo-in-the-80s-with-a-side-that-disappeared-from-the-menu/l-intro-1797600354.jpg",
+      "tags": [
+        "Food History",
+        "Fast Food"
+      ]
+    },
     {
       "id": "burger-taco-wire-06a4f3ed4912",
       "title": "The Best Burger King Whopper Isn’t Even on the Menu - Allrecipes",
@@ -565,7 +631,7 @@
     },
     {
       "id": "burger-taco-wire-6d859256f9f8",
-      "title": "Taco Bell Adds 3 Value Items January 7: See All 10 Prices - Digital Boom",
+      "title": "Taco Bell Value Menu 2027: All 10 Items and Prices - Digital Boom",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBaSmFJSUVmTlc5OWRxVllBdUU3WDlITkFVUEFrXzFqejU1VV9fdW83cWpNRi0zRWFoS25leXFrUlJKOF9Jb0JueWtzWk50NFQzVjdyT3ZySllYLVdid0wySGtYV1FlenRaMVBLUkN3?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
@@ -3076,12 +3142,12 @@
       "tags": []
     },
     {
-      "id": "chicken-wings-wire-b3d8b8ceb7be",
+      "id": "international-menu-drops-wire-b3d8b8ceb7be",
       "title": "KFC Japan and Final Fantasy announce 40th anniversary exhibition and menu - Lifestyle Asia Hong Kong",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOX2h6d2tkc2FMQ2I4UTNLR3ZDbkY5MFFWYVBodHpOLUREZTVfdDNoeURfZ0RrR2tDZmh4dG1xSWkxRm4xTDVVdEx0OEdCQlp0VEtLQmFIRC1pWEx3alpnVXZINTRYbUdNTklpazJ3eHBySzY4MVllUC1kYXRPWmF0MEFvTXVuQ19fVG5GSFBOUmVfZFE5RldZUVhKMEEteHhxNnE5UXRUeXhGamw5VTA1RGVoME9EXy1BQXgtNWRJY0N1d9IBxwFBVV95cUxNaU5GZHN0bkpBWU5GaEtmVEFjY01ySnFKeXBJRm9PS1VIdmgzUFRnU3VEa2lsa2dEZkNrSENVS05hUnMweV9pRFlXajN3ZFd4N2FkRkY3SXBlN2VvVGx3ZUo1VUFaQWVBQWIzQndfcHZFRmhuUUZIRU1rUzNuYkxDc0RMZXJCQk1ubDJMOU1QMUlfbGVQQkh1ejRDbmdzMzlLMmp3SThDZEp4eEF3Q21LNlRzVXRiQ29YeTBGS2RiQlBBUnB3U3Jr?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
       "publishedAt": "2026-12-24T06:35:00.000Z",
       "publishedFormatted": "Dec 24, 2026",
       "brand": "KFC",
@@ -26415,23 +26481,6 @@
       "tags": []
     },
     {
-      "id": "burger-taco-wire-bdae2e399398",
-      "title": "Taco Bell’s Butter Chicken Chalupa Is the Best New Menu Item in Years - Taste of Home",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWjdwS2I1WHNQODlDaXNtVDJEUEdhWUhoSk5zMkM4dUJ4TEkxUnRvVXBJMXd5QTdxVzdIN1I4cHpVTmJ6UUhDM2xibVVNY1BlVTFFVGdGSFJoSG1DaHZIZUNyNnlQNEw2cEpXeTB2RGdWbUR6SFVQS0xnQ1JUWTBrQU9n?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "publishedFormatted": "Dec 11, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "Limited-Time Offer",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by Taste of Home • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-493a3573a23b",
       "title": "Magnolia Bakery announces 3 new Connecticut locations - WTNH.com",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX09yZnhxcjQwV3RyZERPZ3ZFODlFYjBuOGhfbXR0OVllOExwM1dfd3VSd1Z0Y1daZldDTXl6M3VDUWZKd0VvS3RvYzE5UzFiZkw0WERPN0pqYnIyQk9qa0p3TnI5V3VBLWlhY0EtMVpuYkxhQXhrcXc4SWl0WUpwQWhoaHo1cklmQmF0QXB0NlRTQ1RRTzlv0gGcAUFVX3lxTE9fRVpxc0ZieDVwalBEYWhvUUVGNDY0SWMydDg2UjA1ZUN6dmcxS2tCT0ZlZlpaa2VWUU5NaDE2d3FfdUFOVmNsZWJWWkx3aFYycFNSQWtJVWp0NXIzdlhGNGxjLVpSRGJmeURJQ1VzSldpRVZiNDdIQ1l6aDRHYlA3dTQwYWFWMlA3LUgxQXB4UXA2c3NjSk1EeW9QcA?oc=5",
@@ -26513,6 +26562,23 @@
       "type": "Deal",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Dunkin • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "burger-taco-wire-bdae2e399398",
+      "title": "Taco Bell’s Butter Chicken Chalupa Is the Best New Menu Item in Years - Taste of Home",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWjdwS2I1WHNQODlDaXNtVDJEUEdhWUhoSk5zMkM4dUJ4TEkxUnRvVXBJMXd5QTdxVzdIN1I4cHpVTmJ6UUhDM2xibVVNY1BlVTFFVGdGSFJoSG1DaHZIZUNyNnlQNEw2cEpXeTB2RGdWbUR6SFVQS0xnQ1JUWTBrQU9n?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "publishedFormatted": "Dec 11, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Limited-Time Offer",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Taste of Home • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -37108,23 +37174,6 @@
       ]
     },
     {
-      "id": "chicken-wings-wire-08440793a936",
-      "title": "KFC Japan starts Christmas early with new “Flying Christmas” menu, but is it a deal worth trying? - SoraNews24",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLTNnLThuc3pteTFpSmZZS0JCbi1Sb3p2Rl95ZktmRTBrN1lTTURXaGEzZWpZQWY3OFkzOE1oLUVoaW9kOUNXRzNNQVdtbjFuOHZTZWZVclI2THNWZ0ZEOF9leEJRZ08tNExBemNVNS1zWXdhc0o2Z0Z5dE0tV3BEdVdvQkZadUU5MnZnb3BJamxtOVdsRk9Nb0RlTmxOYzZoWDJtemIyZVhTWGxFV3lwbWxJRXRqOGZFR1Y4bkRsY1UzZy1hMHpN0gHMAUFVX3lxTFBIWTJISnlxbjRlZUNpdWtseTdva1hPc3lJQV9LU1k1Z3paeDRJVFY5Vm1tS0xRRXdDYktMSGxtaU9IbnFySnNuVTNjQkdrRXZyRzUwVXhCMG5ZZk5YOFRmSEoyc2ZBb0tfZmlrdk1ka3h2TUxkOXhxTWZoNHJ1UTNlYlh1TV9CMW5lVXlDdTJiTWttN1cyQjkxUkxKeXktdFd5TFJmQkJ0ZzRSS1F5a2JlQjlMMmUycWdNWldSM2g1a0lUOG9TRF9ienBPMw?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-06T13:00:14.000Z",
-      "publishedFormatted": "Dec 6, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "Deal",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by SoraNews24 • Filed under KFC (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-bb2ea3c58097",
       "title": "A South Carolina Woman Says Her Applebee’s Spinach Dip Came With Dip on 1 Chip; the TikTok Drew 861,900 Views - NewsBreak: Local News & Alerts",
       "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNbTlkdjFtbWdSR29PZzhFRnZDT01aSDVCU3JkZzV6YkdHNDd4TzhtZS1zTTJTY2tWRGREcVpQQ1ZublRDZHc1clVrMnJ3Nlo1bHE1M3BGM05ScDlNLS1SdW53Wm1GWnhwcEdnWmxTb09MSVhTWFFkeHZpajlhLVdMNXBhUkdkS2FzejJsdmZWREdadWdRS2JZeXBmMWpUcWg3M25UZktnWEhUa1FlRTF6d1U5RlMxalRkSV9JYk1kUURJS0hkOV9VR3QxdWUtbDNyYkR1UjNmMGJkdWdMZ29YTjNLejVYWDNXbVc1aFlXVUJvTTJIeDZVX3c2R1hNSmt4TWxGNg?oc=5",
@@ -37215,6 +37264,23 @@
       "tags": [
         "Casual Dining"
       ]
+    },
+    {
+      "id": "international-menu-drops-wire-08440793a936",
+      "title": "KFC Japan starts Christmas early with new “Flying Christmas” menu, but is it a deal worth trying? - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLTNnLThuc3pteTFpSmZZS0JCbi1Sb3p2Rl95ZktmRTBrN1lTTURXaGEzZWpZQWY3OFkzOE1oLUVoaW9kOUNXRzNNQVdtbjFuOHZTZWZVclI2THNWZ0ZEOF9leEJRZ08tNExBemNVNS1zWXdhc0o2Z0Z5dE0tV3BEdVdvQkZadUU5MnZnb3BJamxtOVdsRk9Nb0RlTmxOYzZoWDJtemIyZVhTWGxFV3lwbWxJRXRqOGZFR1Y4bkRsY1UzZy1hMHpN0gHMAUFVX3lxTFBIWTJISnlxbjRlZUNpdWtseTdva1hPc3lJQV9LU1k1Z3paeDRJVFY5Vm1tS0xRRXdDYktMSGxtaU9IbnFySnNuVTNjQkdrRXZyRzUwVXhCMG5ZZk5YOFRmSEoyc2ZBb0tfZmlrdk1ka3h2TUxkOXhxTWZoNHJ1UTNlYlh1TV9CMW5lVXlDdTJiTWttN1cyQjkxUkxKeXktdFd5TFJmQkJ0ZzRSS1F5a2JlQjlMMmUycWdNWldSM2g1a0lUOG9TRF9ienBPMw?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-12-06T08:00:00.000Z",
+      "publishedFormatted": "Dec 6, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "Deal",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by SoraNews24 • Filed under KFC (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "trader-joes-new-drops-997bc0f034cd",
@@ -53968,6 +54034,23 @@
       ]
     },
     {
+      "id": "international-menu-drops-wire-23e0d677abad",
+      "title": "McDonald’s Australia Transforms Drive Thru Takeaway Bag into Wearable ‘McRib Bib’ — LBB - LBB - Little Black Book",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQb2NZOXdkb1FPb3J3dHdBM3R0T2tNdzdmdVEwRURBaXgzTF8xUHRNLVY4bFJrQTlHTl8xWDJHRGREOE81ajZUckJKb0JOckZmeTBRT3J2NHNOS2dwVXViZjBTWUFaMG5UYmw4UXgyZWNZUEVRSVlldnRhYWdrMFdWblRCR0VhNW9HWGZ0Wlg5V2hkZjNE?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-11-20T08:00:00.000Z",
+      "publishedFormatted": "Nov 20, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Little Black Book • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-6c7a2bfa8388",
       "title": "Prospecting: Domino’s Times New Pizza Launch Ahead Of Thanksgiving. - Insideradio.com",
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNSndXaHFSSDNlckRuR09yYU00UXBzLWFnSTZfQmNOR3VnSjFnNGZUVE1jRDF5Y2JHLVdZckYzblFMSmsyNGpRVWNRQlNQOEd0TWxTb3VoZTVVM1dnNnkwRGZkdUJpdjJ2bkVTTUFYQTBUZHQ3amtIYlQyQlhaaTVjeVhFV0xLS1dkM3ZkczBULThFNDdaU25RSFNYWGNhMTdVVC0yV0NIWlYtRXgwRTFmLW1US0JUa1V2UVNRZGJBU0RtWnZnSzFuNkRWYm10d21yWW1hdDBpcjdiLXBxcTFFYTh3?oc=5",
@@ -54648,6 +54731,23 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-0800dc7fe1b5",
+      "title": "Starbucks Japan adds new Tiramisu Latte to the menu for a limited time - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQY0hGUE9PdUxkMm5iY0tYUGVhbzk2ZXRfZTBqZ1J4X0VNd0NIZk1ORk1jajRIRGVKM2NzUHJLRFlVUG9mWW5TbVFjc3Z5OTlhaGlnV2RSRU9JMzRrNVY2cm1NdE1CQnFFZEpmcUpVcExDdjd6NWZrTG5fUWwwa3ZDWFd1MU9ZbTJYaDJzY1hQVFRBOHFLeVRFdVVYaVlNcTN0ZGRUT0hIY0vSAa4BQVVfeXFMTUk1dWFmTjR1WFV3ZlVWY2QwWERXdFJCQmhMY3VrcnJKNjdlb0RXZ3hRaG1GSWNlN3FVTmM3VWJvMmdZb2dvWHpFc29XN2lLM21pMXRnNW9lMXBNWGZKTDVLY2UtcUg5WDQ1bTVNZF9LR1lFZWExNWZiZU96cHk5ZWNRWl95eWtHbk55cExsbU81SUNnMjBSQV9veUJXOXZhWFpGaGxTd0hRX2d3U2Fn?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-11-18T08:00:00.000Z",
+      "publishedFormatted": "Nov 18, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "official-sitdown-grocery-press-c7dab250dfae",
       "title": "Red Lobster Makes Garlic the Flavor of the Holidays with NEW Garlic Lover’s Lobster, Shrimp & Crab and a Three-Course Celebration Menu Starting at $34.99 - Red Lobster",
       "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxPaXVYTU1KWTBuVm9QaDkxdmVCdEE0Um9HRU1vbTdmeldfbnpHM0dveS1zMEZTejhqZ2EzMjI5cEliOUhKUTZmMUNjQ0toUXJoS0duVkZiLUg5czR0QXRUMWh5QmIydGM0TmxWMXlFU0dycnhaQnVfVl9GeHIxMkJ3eDRHT1RQdkRBLWk1NUxPdDM4cnZvR0NOVDd3aDFmMGJDTWE4Vm1ub3BSU2pmVVVTVkk2b29DV1FxWHZxdUxLbDZlQklVNW1uYzdXZ29KQWRyU1lpOG1YWkZhTGJDeldEa2R6b09fRVo5cG5zQmpEaEVsUHJCSGZWNmloQU1WYXBJajlGODREOWd5Mk5nS0FCZ210Tzg4S1p0cXRocTExQUlnbDI0OTJTVllsWQ?oc=5",
@@ -54678,23 +54778,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Men's Journal • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "coffee-sweets-wire-0800dc7fe1b5",
-      "title": "Starbucks Japan adds new Tiramisu Latte to the menu for a limited time - SoraNews24",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQY0hGUE9PdUxkMm5iY0tYUGVhbzk2ZXRfZTBqZ1J4X0VNd0NIZk1ORk1jajRIRGVKM2NzUHJLRFlVUG9mWW5TbVFjc3Z5OTlhaGlnV2RSRU9JMzRrNVY2cm1NdE1CQnFFZEpmcUpVcExDdjd6NWZrTG5fUWwwa3ZDWFd1MU9ZbTJYaDJzY1hQVFRBOHFLeVRFdVVYaVlNcTN0ZGRUT0hIY0vSAa4BQVVfeXFMTUk1dWFmTjR1WFV3ZlVWY2QwWERXdFJCQmhMY3VrcnJKNjdlb0RXZ3hRaG1GSWNlN3FVTmM3VWJvMmdZb2dvWHpFc29XN2lLM21pMXRnNW9lMXBNWGZKTDVLY2UtcUg5WDQ1bTVNZF9LR1lFZWExNWZiZU96cHk5ZWNRWl95eWtHbk55cExsbU81SUNnMjBSQV9veUJXOXZhWFpGaGxTd0hRX2d3U2Fn?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-11-18T08:00:00.000Z",
-      "publishedFormatted": "Nov 18, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -55356,6 +55439,23 @@
       "tags": []
     },
     {
+      "id": "trader-joes-new-drops-2825b2db68df",
+      "title": "We Tried The Trader Joe’s Tiramisu Ravioli - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5pMUhsMlFjSm93SG14RHIxT2xSWjZoTkx2WVduU2JKUU12WG5LNHlRTVdSd1FPYWdId2tXbzcwRG43Q0g4YzRJV2JmWEZrSHh6UVFweXFUZ3h1ZF81MllRZGRjTzFwNGVzRmNtWUlZem1obFFjMEVCRl93?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-11-13T08:00:00.000Z",
+      "publishedFormatted": "Nov 13, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Review",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Sporked • Filed under Trader Joe's (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-dbe1ba0191f4",
       "title": "The Discontinued Jersey Mike's Sub That Customers Want Back On The Menu - Mashed",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQckhfNWp6dDNUbnhBYUk1RUxGN2RMOEdnS3BpV0pVMVhMczRJZVRFdUU3RWxVaHVvVENuSl8xY2lNYUtabE9PcVVGRUkzUWhGUUNsRmJXNnpOM2xMMXA0Q0M1SU0wanRVT29HRE0xTkk1dHdmVks2WXBtN1dNdE1HYl9nYjZOYVFQSVRuVERlMXVRXy1xQnhSRmln?oc=5",
@@ -55386,23 +55486,6 @@
       "type": "Review",
       "category": "Chips & Crisps",
       "excerpt": "Reported by Chowhound • Filed under Cracker Barrel (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "trader-joes-new-drops-2825b2db68df",
-      "title": "We Tried The Trader Joe’s Tiramisu Ravioli - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5pMUhsMlFjSm93SG14RHIxT2xSWjZoTkx2WVduU2JKUU12WG5LNHlRTVdSd1FPYWdId2tXbzcwRG43Q0g4YzRJV2JmWEZrSHh6UVFweXFUZ3h1ZF81MllRZGRjTzFwNGVzRmNtWUlZem1obFFjMEVCRl93?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-11-13T08:00:00.000Z",
-      "publishedFormatted": "Nov 13, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Review",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Sporked • Filed under Trader Joe's (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -55968,6 +56051,23 @@
       ]
     },
     {
+      "id": "trader-joes-new-drops-403d56d7f32c",
+      "title": "Trader Joe’s New Festive Soda Might Be Its Best Yet - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE42UE1FRmxRWDRUT01NQ3pvQU1JdnExQkgzTUVvTG5aQW55STJTSk41LV85cnRkTUhWamhvWlhfbkhYN2xnN25tZEVBcUxLcUUyMTdoYU5taFY5NGEtRHZqM09XbzJiakF3TDY4Z2VPNjFEdU5CQTJlcVNmam0?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-11-09T08:00:00.000Z",
+      "publishedFormatted": "Nov 9, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-5781bd4d9fd5",
       "title": "Insomnia Cookies Has New Look and Bigger Vision for the Future - QSR Magazine",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZlNYZ3NOTU1DVmJadlFKd2lwdUozaU9SLW5RbnRVUWxCbnJPQTNoeXZwdmZ4ZTY1WjZZeHhJMXlvRjQ2Y3BIMUd1ZjlRLWJjclRRR2tqck1aSFVyd1UzczJ6OEZ6X2NQVV8xZVBTUWFPUVFBeEpObW9FeW04dDBNRTE1X1N0UHNzcHZsM1FNVWRZN3NzdGlobElFc1NoUQ?oc=5",
@@ -56069,23 +56169,6 @@
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "trader-joes-new-drops-403d56d7f32c",
-      "title": "Trader Joe’s New Festive Soda Might Be Its Best Yet - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE42UE1FRmxRWDRUT01NQ3pvQU1JdnExQkgzTUVvTG5aQW55STJTSk41LV85cnRkTUhWamhvWlhfbkhYN2xnN25tZEVBcUxLcUUyMTdoYU5taFY5NGEtRHZqM09XbzJiakF3TDY4Z2VPNjFEdU5CQTJlcVNmam0?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "publishedFormatted": "Nov 9, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -58050,6 +58133,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-789e674c1de8",
+      "title": "Fried Chicken & Biscuits in Wendell, NC | Bojangles 2236 Wendell Falls Pkwy, Wendell, NC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOT2NfOGdBZk5jVEF4M0hFbndFYXVENzNTOGRFM3Z1STRHRWI4UzE0QUJCM0dudzNwZnMxcW5TTF9fLUxnOHVhRTRxUEtIbnRNSHlVbFJEeWR5MTVqUEhLYXp6MWxQckJhN254eFZzTy1CcGc5UFZtd3BKcHdGOUVNcTlIbWJibjA?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-29T18:36:15.000Z",
+      "publishedFormatted": "Oct 29, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-ba919723f7fe",
       "title": "Fried Chicken & Biscuits in La Grange, NC | Bojangles 7858 US-70, La Grange, NC - Bojangles",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObUVGNERfYTdnMEdhWE5wc1dMcmJ4bFhzcGNULXlWRmd1Qnd1Q1RvNFJhUEdBRUJ1VzhGdGNXTndjRDRMcUtxdXN1d0NQY01Pa2Q4ZFdUUm82Y3NlaDdtWFI5SVhPUndqNnRELTNjMUVfRGdZV1JWbHBFdDR4bU5ILVh2YmhqNFNlaWhNQw?oc=5",
@@ -58528,23 +58628,6 @@
       "tags": []
     },
     {
-      "id": "test-markets-spotted-wire-a433ff70b123",
-      "title": "Taco Bell Is Testing New Baja Sauce And Chicken In Just One City - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbVRUaEhEbk0zd2pfMnE3MDM1QjJoci1KaWlRWDBmLXkwQXNmaURTRU9KMF9hM1l4OXdNOWFxWTVFSmxKTUE0ck5IeXR2QlhOLVRzRFRHT3ZsaFItR0xESk5TVlZ1aDd1Wktzbm15QUNKWnFqN2lFbENFbVNrX2VrdElnM0VCSmlHS2tQLUZQSUVheUg5cGdDaQ?oc=5",
-      "sourceId": "test-markets-spotted-wire",
-      "sourceName": "Test Markets & Early Sightings Wire",
-      "sourceBadgeColor": "#7c2d12",
-      "publishedAt": "2026-10-21T07:00:00.000Z",
-      "publishedFormatted": "Oct 21, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "News",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by Sporked • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-90ec5ea7483d",
       "title": "Trader Joe’s New Cheese Could Do With A Bit More Punch - Sporked",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE95MkZWTkQ2V29QY09TRzQ2QjNJSVgzVGNLeVlKZU9CalNmb0J3bmVoSHg1OEtoWkJ3d3VGd3FZLWhqZ1FPNUZPeVozbUxzSUxUNWVNRkg0Z29sVkFpd1NGSzZQMkhONFN3M2FZ?oc=5",
@@ -58558,6 +58641,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "test-markets-spotted-wire-a433ff70b123",
+      "title": "Taco Bell Is Testing New Baja Sauce And Chicken In Just One City - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbVRUaEhEbk0zd2pfMnE3MDM1QjJoci1KaWlRWDBmLXkwQXNmaURTRU9KMF9hM1l4OXdNOWFxWTVFSmxKTUE0ck5IeXR2QlhOLVRzRFRHT3ZsaFItR0xESk5TVlZ1aDd1Wktzbm15QUNKWnFqN2lFbENFbVNrX2VrdElnM0VCSmlHS2tQLUZQSUVheUg5cGdDaQ?oc=5",
+      "sourceId": "test-markets-spotted-wire",
+      "sourceName": "Test Markets & Early Sightings Wire",
+      "sourceBadgeColor": "#7c2d12",
+      "publishedAt": "2026-10-21T07:00:00.000Z",
+      "publishedFormatted": "Oct 21, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Sporked • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -59333,6 +59433,23 @@
       ]
     },
     {
+      "id": "rotating-bakeries-scoops-wire-d081a13abb2e",
+      "title": "We Tried Jeni’s New Acorn Pie Ice Cream - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE53SG5RTGxnS1E2YjJJMFpCV05nSmlacHNRNHNJcEVOZG5WU3lWd2hTWDU2aktMUWl1THdOTEdMSG41N0VRQkhxbkM5RGZCN0tNeC1XVlcxMnY5SGxSbXJJT2FzOWJ6UjlGME1Ha0hLTFpja0kxOEE?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-10-05T07:00:00.000Z",
+      "publishedFormatted": "Oct 5, 2026",
+      "brand": "Jeni's Splendid Ice Creams",
+      "brandSlug": "jenis-ice-cream",
+      "type": "Review",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "trader-joes-new-drops-6f0d5aa78fd0",
       "title": "8 Trader Joe's Cakes, Ranked Worst To Best - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vQ081aFZfSlhHR2l5eG13YWduOG5YbDk0eTMxWE43dUV0cF95cndubG56RTkxQy1jQ3NvT1FnVFdlbWFMVTFWUnhTdU5YLW9iSlB0Y2hWS1JEUDdFTk4zQlBSWUtVS1dwak1MMjc3Yw?oc=5",
@@ -59363,23 +59480,6 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Real Simple • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "rotating-bakeries-scoops-wire-d081a13abb2e",
-      "title": "We Tried Jeni’s New Acorn Pie Ice Cream - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE53SG5RTGxnS1E2YjJJMFpCV05nSmlacHNRNHNJcEVOZG5WU3lWd2hTWDU2aktMUWl1THdOTEdMSG41N0VRQkhxbkM5RGZCN0tNeC1XVlcxMnY5SGxSbXJJT2FzOWJ6UjlGME1Ha0hLTFpja0kxOEE?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-10-05T07:00:00.000Z",
-      "publishedFormatted": "Oct 5, 2026",
-      "brand": "Jeni's Splendid Ice Creams",
-      "brandSlug": "jenis-ice-cream",
-      "type": "Review",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -59492,6 +59592,23 @@
       "type": "Limited-Time Offer",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by NBC 5 Chicago • Filed under Portillo's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-0bd1ac1ceb8a",
+      "title": "We Couldn’t Leave Trader Joe’s Without Trying These 5 Items - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQd2I4eGRQbTcxdlVtZG9VNUdpbDYxcjA0RmdGMEN3UXhYNHJfZ1pHbFAwbzNtVU0zdnpSNUEwLThlb19CMnY0cXEtMHdMRU11bWJQVXppYnBGNHdQcFdkTkdYdE1fLWFSa0lUQVh4ZFE2RFc3MkZ5MEw0S1FWcm1haU44TWZnRGstYU03VDZBcw?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-10-02T07:00:00.000Z",
+      "publishedFormatted": "Oct 2, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -59881,6 +59998,33 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-56653aea9fcc",
+      "title": "Pikachu Latte and Pokémon Tumblers Spark Up Starbucks Japan’s October Menu - DualShockers",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOb0lnVExrdUhFb0RzTjJPdWMzdTJXc21UbmhRRlhDZ0RaZ1FqUkpOcmppb21jYUdCemhnYkF0T2hkZHZmV3hDQmFKNlkwcDQ1clZVTmJKNXN1aFdTLUF1V1o4RnpxQ25xX3kyUTBCdkZodTlXb1BFMmJEUE9CM2dmbWpqUXhDZV9FeS1jSzNKajZ6a1pxOU5MU3NjYlhaWjRDYm5hbA?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-09-24T07:00:00.000Z",
+      "publishedFormatted": "Sep 24, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by DualShockers • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Starbucks",
+        "Pokémon"
+      ],
+      "crossoverBrandSlugs": [
+        "starbucks"
+      ]
+    },
+    {
       "id": "regional-burger-mexican-wire-2531dfc2445d",
       "title": "McDonald’s takes on Starbucks, Chipotle with big new menu debuts - New York Post",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdllCemFPellEYTFxWDFaMG9UMU5LVGNrMjBRcjlkVHBsc0RiMFBrdzYtRmhLNkZXckxQVE4xanN6amNkV1A2dlliRWQySGQ5UnFIRmVxR1FDR3Y0NFNkOWZ1bUR5NjdnNkV5YkFrOG1EeGQxT3ZHTWRsekdhaloyTF9XQVNKOVFmWGFTSmVpckp2cENMY0VuVXhxUzBrYkk?oc=5",
@@ -59979,9 +60123,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
-      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-c2a70edbdfdb",
+      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDZHd0sxd2JobFZRZDRzZTExYjZhckJqaTB3M1IxaG9YU2pXSGR6NERWS0VKdHVrOVdqR0ZFVFI4R0tLcFhFSzV2UzZMektCOVZnOEI1YUVuV3ZGZnFMUjV1R1VQYzBpQ2tjSjEwN2w0aFQ0THpfWkZZOEcwVVRQNFM5Q3JyazFVTW1PQWZlWURoZw?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -59991,7 +60135,24 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by www.foodrepublic.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-8259ace2052b",
+      "title": "McDonald's UK Heists 9 Items as 40 Markets Run Their Own Version - DesignRush",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5KSmxfcWlkOEtBdUN5dXI5S3VjRk5SZFdXSlExQXpNbHdGQ3pOMWQxekEzemc3RXo4eWZHZG1BbnIybnFhYTdOOFU1aDMxekVGQ1VuX01BS3ZkeXNKNnZ3Mk1QOVJicS02WndyWFBsQ1otU2Z6?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-09-22T07:00:00.000Z",
+      "publishedFormatted": "Sep 22, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by DesignRush • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60434,6 +60595,23 @@
       "tags": []
     },
     {
+      "id": "trader-joes-new-drops-963882bf097e",
+      "title": "Trader Joe’s New Torte Might Be Its Classiest Dessert Yet - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8ydzk5U3I5alR0QVdvODFRM1c0aUFvM0dZNlFGY0RMRV81OTU5SmNHc0pmNVB3bzRESHF0WFg1SHlWdnJBbVVOUTAtZGtzZzFiRk84ZEpyZFJ3NVUyR3NONQ?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-09-10T07:00:00.000Z",
+      "publishedFormatted": "Sep 10, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "trader-joes-new-drops-5e7f1ce628e8",
       "title": "This Limited-Time Trader Joe's Cake Is an Absolute Must-Try - Yahoo",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPak1ZUkgybk8zM3h4c0pJWkdWc0o5Q3RYV01wQ1Y5bmwxNnZJaGlnZFViT3g0THd4aHRVR0RHc0kyUUNqMGwwUGFlVy1KWmdNT2pfdVVvQjZNcHV6bDNlWV9lY3hXUTNKT014TENnMGNzcjRPYTRwTnVibjRLczgyNm1ycmFkNlFZY2R0YW1n?oc=5",
@@ -60468,23 +60646,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-963882bf097e",
-      "title": "Trader Joe’s New Torte Might Be Its Classiest Dessert Yet - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8ydzk5U3I5alR0QVdvODFRM1c0aUFvM0dZNlFGY0RMRV81OTU5SmNHc0pmNVB3bzRESHF0WFg1SHlWdnJBbVVOUTAtZGtzZzFiRk84ZEpyZFJ3NVUyR3NONQ?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-09-10T07:00:00.000Z",
-      "publishedFormatted": "Sep 10, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-fdbce35e81a0",
       "title": "Trader Joe’s Rolled Out More Than 100 Fall Items, From Pumpkin Treats to Apple Pie Wine - Food & Wine",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ZdlY0Ry1fbzBoWUgzT09fZGxGMFVpLTlkY3ZDU2gxbmtqMG45ek1VSk9ERzFINDlESEFyaDQ4VDNFY09felFMWTl2WjFFTUhTTU80cU8xNWRHV3pJVHhHVlNPOGpfbGFNcTFPLVkwV1g0QQ?oc=5",
@@ -60515,6 +60676,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Real Simple • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-7b4466a8589c",
+      "title": "McDonald's Canada debuts fall flavour that's a menu first - CANOE",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBnVjVQRXNIdzRSdGVlZU9iZHMtajBGN0V6aUNwV0tMQnZmc3RieXNmTVRtTmZxMHZOOGhLSWlKbEp3ZlZzZmhuLUdlbGZiSkFVTTlmZ05xZ2ZHY0NhOUlOVVpuR1VLc0dsaE5EUW5R?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-09-09T07:00:00.000Z",
+      "publishedFormatted": "Sep 9, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by CANOE • Filed under McDonald's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60617,6 +60795,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Restaurant Business Magazine • Filed under Carl's Jr. (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-fa00f848b7f0",
+      "title": "Starbucks Japan adds new Sweet Potato Frappuccino and Latte to the menu, but do they deliver the taste of autumn? - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQOFZRbjEyWjdFZ2luMGtCSkNETmQ1Q3YwTXNmVmFhTTRzNlJSVzhhakg5MzhPNU5uU0pMR2FBZjVpOE5ZREc2NXlWVDVDTkR4U09qUXlNZVZyZDBlZGFhbEFiakhzOUhaVDE4OGowc0JDXzlXcFpBTGtUQnRYTTNmR1Z0S0EtbDNDZFBENUd1Q2NwSFRMTUxtbXhMNEFveEVfSENRcGpIU180NTlrQjZLYzVrMWdvRG41NldJZlRMMDZBbVJneVZ2akRKWmFpNGJ2WE1hRmxOdEJQY2ZTcEg00gHkAUFVX3lxTE9TZWpLVExXakxMYW1NY0hfRE1ELUN5WmRlbTllaTRkc1RHdmlGNUREa1M5VTFrcmpvV1NacDNDRkI5OHpPc2k1dlo1ZGhXbUFzV042b2FENUxpRTdwZ2dGQjZhbUpqTFN0aHFpbXMzNFluYktNR1RhVEZhMkFaNHhZQnVMODNUM040U25FSjNFQnpiWjNHT3hjekozYTVYRUNTNGJQYzZmWVhxTWNJMlF4c2MxM3RDaTR2aUg0TW1jWlUyUURDUXlOMExUUkVWNkV0bWxmQk9IeVRXNXlfT2FiUkY0cg?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-09-04T07:00:00.000Z",
+      "publishedFormatted": "Sep 4, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60836,6 +61031,23 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-d122098b27b1",
+      "title": "KFC Japan Just Put A Ridiculous Amount Of Eggs On One Sandwich - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbDdfSDRxWThXbzJFbVA1TC14dUItdmFhZFlqTVZHYVlIdW5kby02dzVlOVNyUFFRVzRzYUt6V3h0R1hxV3NheEhLWks2aXBiOVUySndNMVhycU5GZW5ZTU9Kb0NmQm1UZzhuUlVjb0NKeWVlUDF2NzY5X1lYbzN2eGVwOU0xWS10QnhCSHBSY0g3bW14S2c?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-08-30T07:00:00.000Z",
+      "publishedFormatted": "Aug 30, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Sporked • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cult-grocery-snacks-wire-8f59349b0c87",
       "title": "This Beloved ALDI Bakery Item Is Finally Back—and It’s the Perfect Taste of Fall - Yahoo",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdnpIU2FwTUtvUlZlNEpWRUFBYXYyY01JZXo1bVBxMkt4WjFHV3haT2Z1U0xsWjJsZXVtMUpVbk1jcnk3R19TZjRfVTI3NlJnMVBFYkFibWg0Vmg3UmtzQ3BmWmg0TWlIQnJjaC1iNEVtUm1La1pGaWxzdHlJYjRZWmtkY09ka0dXS29oZzNxN21MZw?oc=5",
@@ -60921,6 +61133,40 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-78675ccc579b",
+      "title": "Starbucks Japan adds a gooey sweet potato Frappuccino to its menu this autumn - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZUdncGpmTEV1dXp5RmgzWm05d183ZjNzMkhDQUtvU1RlejV5LW9qalhTZzNRU29PTGs3WHFIa2FsdjZyZ0JtbnV1ajFRZ0xEaU1TZ1JCS1hHSndXNG5aWElRSmtoQmYzNGYwdS1YR3VBX01sOFpXX1hIN3VsdUNyUTc3YTBnWHEzdFpDYVJGUmg3YWJqc25DdnVxM3JtVGk2OElPUjhlLW5HMHpTb3JWcDV30gG3AUFVX3lxTFA4Q3ZXTEM0dFlfaXd4OHZJTGpHbG5GV3l6T2cwWFNEMURzQkk5RFZ1S3gwT1d4UTlqUlBySHZBRmc5TjNhQlFGWkM3ZzFlMkFtb2ZDVkZhWXk3dnowMUtxeVZmd2pNZEZLYVFYV2paMi1WQ1RzRmhGM2QxdFBoNm9Cdlc1TXpQRVd1M3BfbXFKSXZSUjBYVkJzRXF6cGFfcnd3cklCT3hxQmIyak5haW5xMTh1ajFrYw?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-08-27T07:00:00.000Z",
+      "publishedFormatted": "Aug 27, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-40556399204a",
+      "title": "McDonald's Australia Turns to Vintage Diners and Drops Pop Song to Launch Birdie Brekkie Meal — LBB - LBB - Little Black Book",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY0FtUnVUTmZJRU5Uc2VGODBjdUtGeGV6WlZzekItZ3JlRmJub2JsbXBvQ1dKV253NHZjQUV1S1BXczZGRWNQU3MzOVhHeGZsZTdJLTlpSW10dk1hT3lqdDlVWEV1cm5OOFhFbXVwc29tZUJQNS1hZzZ0U21JVmZ3ZWE0NnBjcWpORHVhbG5FWkstdw?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-08-27T07:00:00.000Z",
+      "publishedFormatted": "Aug 27, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Little Black Book • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "regional-burger-mexican-wire-37e9ca46bf73",
       "title": "White Castle Dropped a New Beer Cheese Menu, and I Tried Everything - Taste of Home",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE10VC1IcWotSVZLRm1uNVhobHJXNWx3empoRDRqYUhHajV4ZW1uTHNockFiT3FHUUFRWC1QVGZLb0hfVHlSRXRBc04zYmJZN0lEZnJwdjlsem5kWHp3aFdTRVRXcXlmUVhVZDh1Szl6TVkweG5Z?oc=5",
@@ -60934,6 +61180,23 @@
       "type": "News",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Taste of Home • Filed under White Castle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-24f94b7d5346",
+      "title": "McDonald’s Japan reveals exclusive new Tsukimi moon viewing collection for 2026 - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOX1lYSUlqeVYyU21BOHV1NmpWTEFKc19GeEt3TU9MTHREbEl1amQxWjFIUzZUVm1jdVBQNVRDZVhua2FKV09SYm5CLUZJNUJ4Ty1tbFlRb0dtZ3VGMXktVXVTeXVvcm96UkZHamNybUZpbFBpQ3dkbmkyV1k5STVPVk12LTZaclJTU2l1cUVTRE1GVWJYRUVFeFM1YUdVRUZVUjZzNURJQk9BMjZsLUlTR0FkSdIBuAFBVV95cUxQRTl3X0lmQWN5YWhrVGp0RkRMMlRFYmNPMEJrZkVqazJ1Y3ozaWYwR2JlaFRKTkM2UEVPM09YYmJheHRDZmhsRjRxRS1NaU5ZekZqaHBqQ0VpeTFvVGg4WjY1LTJCbHRHT05MZTFnUDZORVRKTDBvTDVNRkVyb3FTdUNDWlBJaEtucDR3cnN0M2taVTZnSS1mZHk1WkpNQ3pGWC1SMldLUkUtY1dDTmVLQ0ZTa2FvOHBy?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-08-26T07:00:00.000Z",
+      "publishedFormatted": "Aug 26, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by SoraNews24 • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -61238,6 +61501,34 @@
       "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-e0ac4ea573f1",
+      "title": "McDonald’s Canada Sends Grimace Soaring for Red Bull Partnership Launch — LBB - LBB - Little Black Book",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUmVDRDBlTWlyREp1bFp2SWZyd3FjNmUxZm03Mm9LbkkweDB3RVJScjROUnR6UDA2QVVnSzZ6M2xqU1E1SVhVbVVPMkh2R25iRFp0a0t6Z2dEN3FSckFPRkJLR0RsSEFnek81SXcyZkhxc1dmY1BvWHV3UEVqMWczeG5wYzlUT1pCVUtYWHlB?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-08-18T07:00:00.000Z",
+      "publishedFormatted": "Aug 18, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Little Black Book • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "McDonald's",
+        "Red Bull"
+      ],
+      "crossoverBrandSlugs": [
+        "mcdonalds",
+        "red-bull"
+      ]
     },
     {
       "id": "prnewswire-food-drops-2adeea9a2947",
@@ -61681,23 +61972,6 @@
       ]
     },
     {
-      "id": "cult-grocery-snacks-wire-5e814fc9623b",
-      "title": "The 7 Best Aldi Finds in Stores Right Now - EatingWell",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFByX2VCUllZbmpvaVhMU0N3MTY4Z3pZNzlYU3E0VlBSeVJxX2x0WDZCcmhXeXExQ3BVeWJrMlh1YUNQYzF5Umlwb2lfTDRVMVdsMFNXbGMzWXpkcEpidE1VWGVrenYwYUZWelhqV3JPa1Y?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-08-06T07:00:00.000Z",
-      "publishedFormatted": "Aug 6, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by EatingWell • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "trader-joes-new-drops-ee93d43bc780",
       "title": "Trader Joe’s New Frozen Dessert Tastes Like Summer - Sporked",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9XV0RieEFLU25wNC1rTEJFUUVtZlFweHBCZ3Q2MFh5cWxKcm0yR2lEbkRjN3hPaEhubzliOElKdDRGUVdFT2pjY1V3dXBKYlZsaU1yRF9nNmE0cW9JcThqZC03Vkp1dWg2bk8xdFJ3?oc=5",
@@ -61711,6 +61985,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-5e814fc9623b",
+      "title": "The 7 Best Aldi Finds in Stores Right Now - EatingWell",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFByX2VCUllZbmpvaVhMU0N3MTY4Z3pZNzlYU3E0VlBSeVJxX2x0WDZCcmhXeXExQ3BVeWJrMlh1YUNQYzF5Umlwb2lfTDRVMVdsMFNXbGMzWXpkcEpidE1VWGVrenYwYUZWelhqV3JPa1Y?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-08-06T07:00:00.000Z",
+      "publishedFormatted": "Aug 6, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by EatingWell • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -61847,6 +62138,23 @@
       "type": "Deal",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Food & Wine • Filed under Trader Joe's (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-2a519160ae99",
+      "title": "Starbucks Japan releases first-ever gacha capsule toys, featuring iconic menu items as plush coffee charms - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVUExSTR3N0JXOHd4eFNNUTFOTW5RbHNlb3NJdlpkQkllZmJoVzhDeWF6R3FIY0s2ODJmNVA5UHAxRXhiaFhUNS1YNy1iczZSRTFROHVETjNBemJjUUcxMTdDOXJHanVSUXlnMjBPcjFDRGV0RjROR3M5RHNnZk9ERGc3UlllY2tfMzZLcmt5SXgzbjJfS3doaFNmSVZKWnRicHpzMXNNOER0VVJVVmUyM0ZIb3RjM0tmUE84VENjei1fRFNQczZkT3J3Ul9yS19aZ19vXzUyTdIB3AFBVV95cUxPaVcwZllKSHNhdC02dHE1LTFZZlF2TWZ2ZWt6Z0EwMFJBRWhmMlUxME5oUHQ2U2lQWWJsQnZKc3I5bDlqdUc0THo3UzdvOV8wQmRfSVhFenlzVHE3ejFjTU5mQ0R6eW1fb0ZEZmpqWmdHZTU1dXpzMExvdUJIeXl3UmpSYnpOX3JGY0lXcVlFVEYzc3czVmVGT0JKbEJYSUQyYi1vVl9VTjQ1UHJxZjVVREJrVHExR29YeTNLNWtxa21kLVdQV05FUGJ5TTUxRVdoODFMTVBqNURVY0Jm?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-07-31T07:00:00.000Z",
+      "publishedFormatted": "Jul 31, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -62055,6 +62363,23 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-60227d20be1e",
+      "title": "Starbucks Japan adds a new summer Frappuccino to the menu, but is it as refreshing as it looks? - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMkJSblJBMERkSVRmb1RwQjZHaEtxdTl3TEdnRzFjUWg2bGNEbHNLRjJnZFdzVmc4MVRHOHU3NnBEZEx0ZHBpelVydmROdm5TdVNxbnBIbzdKSGswUXA3MW1zc0EtMDJuc21GZjJ1MFctaHQwSVNxV040UklnVDJVZWRsQkVnWWtyOUhpeFlHcW1JVXp0ckhwR0xZYkc0OGNkckVFTmplemxVeEVYMHI1QVFFUWl3amZUU1ZWOEpKVW1MeVVEZkM40gHMAUFVX3lxTE9sZllpekRYQmpHYjBVczhZUTBtc3VSOGFyaGZDRXJXSjhXM2RkUmo4SUxrdktmNjFZVkpFem56V1hNN2swblJVSTJaQVRzckNaS2xoR3RRdGFzcUFLc0hDOGdfS2Q5eUw4THcySkZILXhFNkt1cGdYcmpRZ2V6Yld1ZnNqSkNLSVZiOEdIY0NoRnJTQ3RPdjBkWU5wOHdvMEg3bTZDYVQ3Qi0wZ0psYlVtU1Fxb2h1dllMNUxiU2V4VHVLR2tfODBjUE1LYw?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-07-23T07:00:00.000Z",
+      "publishedFormatted": "Jul 23, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "trader-joes-new-drops-2c4206d8a182",
       "title": "We Ranked Every Trader Joe’s Popsicle (And We Have A New Favorite) - Sporked",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOR3VlRzZEOE02M2lUMTBodzRRYmd0MUIyTS1LY0EtTVNXVTRmWkhZVVU3MW5IOVNMY1BhQng2dkFYakRlUV9jT0tLY3ppTW5XZFM2dmE2SXVfTGlMMjNkNndLNVM0Nkw1VDZzbGRpWnIxSTVnYTB4Nk40dmItMjZIS0lPczZoMERGaS1LNW1YblpoVW5fLXpR?oc=5",
@@ -62151,6 +62476,23 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-b3e6db41ddd4",
+      "title": "Starbucks Japan adds new Frappuccino, Tea, and Chillax Soda to its limited-edition summer menu - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOM3JPZDNDeTcyak9nd2dxYVV0bVJSZEFDOEJPWlJLZ0dKOHNnZHZiNnJIRThnQXRfNmM5UmxQbnNrUGRhTEluSlNQZ3d5b2lnUHMwU0pHTy0xNDFCNmJFd1pLTGVpVnNhQWhEVEZBaDRyZmRQNE43MGE4REMxQUEwelF4b1Bpd213YmpTMUlEb1dTVk9iNUlTa3AxUW1UWUdBWW00Y1FwNGJnVXZsLVNCcVFjcGhLblIwYVlmdHBQbElDRlQwYlHSAcsBQVVfeXFMTnB2QnRKTE9rNWRfRXZ5U0kzOW5FSVd3S21MNkhNX2VMOV9zeS1CQ0sxNTEyb2tGOWlXR190NV9fUjZmOFBLMHJzTE5BU09WM041N0k2SzRVV2RmVGJrcGpFbDYzWGlzVV9pMTJLZnlzSnZGdWt3ZkFzRnF4TVpLbnpTNFNxUnlCN3pGeng4aWVqY19yMHRFQ3BWRml3eG53ZGVWS2UydTBPVU1lR2dYWXBLOHpXdlhJSWhiSEUxZzNGYXRpLVRWQ3dvdlU?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-07-16T07:00:00.000Z",
+      "publishedFormatted": "Jul 16, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-006862386a1c",
       "title": "Jeni’s Splendid Ice Creams brings back ‘Ted Lasso’ flavor and teases National Ice Cream Day freebie - Westside Today",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdk5GTHNKY2hvbUlKTVFJUGFZRVd2ZXkzbGpWTEJHUTQ5V1hkTGJFZVdYRy0wR3dTQWZxazNQd0hVVVRLdVNWTFFEbWMwYmxRS1VjRnV0MkhXdXJoUGpFVEZWSXlTelhLYUpGYXJyVHRQS21QSl8wSXVPQXpXdDZpdVE2VWpNM0szZ3dwT3JMSHFhczRpS3F2OXlZb0xhOGZHY3EtX3NIRk1mZ2hTd3FvV1pwYWJ3MFFsY3ZZYkttckp0RDZqRmNwLW4xMTBzaEk?oc=5",
@@ -62217,6 +62559,40 @@
       "type": "News",
       "category": "Tacos & Burritos",
       "excerpt": "Reported by The Hill • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-c9883feb5f80",
+      "title": "KFC Japan may cut menu as logistics outage disrupts deliveries - The Japan Times",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNREYxVnVGdWNkU2tLQS1IVm9VV0tCeVZCMi14TXd5Q1c0b0t4LU9pSzc3TnJFRTc5THFJMVZpN0V2RE10ZjJ5NzliV3hJdjRQbGlGaVZjaHlZSWFhUFdnQmJsdXZnM1RXYndpV3AyTXlNdE5MVEQxbFlHbkFVZTd4V3lB?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-07-15T07:00:00.000Z",
+      "publishedFormatted": "Jul 15, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by The Japan Times • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-bb0dbbbea2af",
+      "title": "Starbucks Japan adds shaved ice desserts to the menu at select locations - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQajdzTnJ4ZUJaUmlSaXZiWUUzc2wxZVJBSXZVVTF5Q1VOMnVNZklGZWVhZ0s1V2dSNUoybVdsR0NlTlNsX0NxQ2FTTWY3ampZOFBiVmJWZ0xJek1kR0lhUFdOWC1fcHpxSGZhSlFVTjlndGNQcWZPTjhWUHlmTjlzaUtKaDJXNGpXYU9YSVhZQnVqLXJpWDNpNjhWcHdNbzB6YWNJMnhaaEZJVDTSAbABQVVfeXFMUEJGQmgydmJrYk04YVI4c0VtLV9nS1NTQVo3bmdLVXlUelR2M0FDay1YYTRHU2RYcVNXay13aDg2blh3dUxUVklrSU1Fam1qVWtBcHJOV0lhX0xJTGgzdjFvdURKcDFQU0xDaVVjcThEQlozY1dNUExZZUQwNXRoWTQ1TmtKWjF4NWpFQ0V2WEh5aG5fbUUySVZNcmVzRHZsenlrYmRxV0NSVjJZMW9UekM?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-07-14T07:00:00.000Z",
+      "publishedFormatted": "Jul 14, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -62887,6 +63263,23 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-cb714c15a219",
+      "title": "Starbucks Korea to close stores early after Tank Day controversy, launch companywide training - Korea JoongAng Daily",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPa2dOTTM2bF9VbXltRjgxdzFYRGR5R25CWFhYVzc2UlUwN0RuVkF2RWhRdk41clVnd29pYmZ0S0FHLXNaeU42ZnVUT183OS1zcXRMRml3LVFqSENEaG5QVEpxVVA2VElack4zXzkwZVRaTzdkdkh5ZldybTRxN0pwTWJNN3NtUnN3WkdaZWR0V0F2TEJsMklBbmhaOV9QVUl6SzF5dHVvXzljdDktZk14dGdIcklMWG5OQ0w3T3lfbHRhbndvcDJrSEQ2TXU0eTdBbExKR2h0VDZjUWJIdWQxNGN1MVdqRGpaN3lKLXIyT1hYaWpBU18wNHU0cUdIaG5iQ2ZN?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-06-15T07:00:00.000Z",
+      "publishedFormatted": "Jun 15, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Korea JoongAng Daily • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-7c8cb609015f",
       "title": "The Best-Selling Boxed Brownie Mix At Walmart Isn't Pillsbury Or Betty Crocker - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcnlTNl9aal9CMmF3NHRkem9ySDA2QVQtVXRNUzZjR0huY1JpVnAwVllYRlZwU3F3akV6bEh0eWUxeWk4NkMyNDZobXV3RUxhS2M1S1NQTlZXWGdSUGxoT2piaEZXS19LcEtCZ2d1TzNmbnZLSjdBeGFnMXUyMksySXBCT3g2d2xRdVF2Q0xpcWZYYnk0dFZFNWVzbEhpX0gzQjdVNWNGR1JMbXNET2c?oc=5",
@@ -63189,6 +63582,23 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-7f2022025b58",
+      "title": "McDonald’s Japan adds curry French fry flavor, regional-taste burgers to its menu with Gotochi Mac - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNYzdPTmdCWklvN25nY3pwN3VpaEFWQ2ZUa1FGSHdLX1IySG15WjVtcXRzMmRIRVhLLUhpSlRjRk9XRmhUWnRJdC1IMDlrY0pDdTNrRklGaDR0RDJSajZ0V1ZVcjhiLVRUR0lUNG8zQk1ZZXQwYzhJRExfQXhzU1RLdFlwSDB6Ny1rSkw0TmhjTjV2VHJrOTBuenB4SWdJeXdaS1pKeDV0Uks2a1hoM1EzRHk1SEhwV0owTjNRSlhmVXBtdF9PTFNSTkdfb9IB0AFBVV95cUxQRm1YMlR3MTE0VlUtTUdUVlpXRkRLYmw4SWxrcGZuVF8ycndzeHd3ZGxNcGhTQjBUWFhGdUtqRllXTnZZTElKNk00UC1aenJpOHdxMG81OHVQdFdnRGg0a21sMVFtTkZ5MElLWW1HdDNjY0puOGJLUlg2SmxKanZlcUJWTjdiMUJkamxVWk9GeXJIRGw5LW54cE90R0UxaDc3SXZjVC0tYWloazc0akpicXdVSFoxRU56Tm5aYm9na1pDY3FkY2JTSkhZUi1uWC13?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-05-21T07:00:00.000Z",
+      "publishedFormatted": "May 21, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by SoraNews24 • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "taco-johns-press-349ddc7c6a9b",
       "title": "Taco John’s Serves Up Summer with Refreshing New Beverages and Zesty Taco Salads",
       "url": "https://tacojohns.com/taco-johns-serves-up-summer-with-refreshing-new-beverages-and-zesty-taco-salads/",
@@ -63334,6 +63744,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Tasting Table • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-918dc6f5e320",
+      "title": "Starbucks Japan adds a new Frappuccino and Milk to the menu, but are they worth the calories? - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTWgxVU1tTmpZblc3UTY2aWFfcDhqOG14NUQzQ2ZCZUtEdm5GYXZWX04tdFVEbU1xR3BtOVRQNUZUQm93LVNSSG5QMXFhS0lENllHQXFFZG4zZW85VEdtQ2dLQUdQX0FrLUxuUnpZU2pSLUlUeE02SkMyNXFrVTZCczEwQlFMLU5rV1RqcTU3Wks0RERKTDFWVGs0enQzcDVSNGFzV1RtNEZsb3NRUFZCNF9iQ0paMHJQOFhLNHJQZXA5dDdM0gHKAUFVX3lxTFBoUk10TGpnLW1XRHUxU0JISUZlbmhIaC0wUjZmZWZpNm56UkJaSkxUWDNVTDREcGt3TmE5OUdFdVFrQy1KbGZob09ZNGxIYkJIOHNxakM2RUhPZUgyMW44RTRaNDY1aW0wdEZxeDUtWUlES2pobEJBTHh4UEUzbjNmZ3NRcTQ1a2ZoaXFNRjRzWHVkUjYtc0ZJelJRODVCRVdmM29nelpsUENUSFhINy01QUE2a29yLUl1c2V1QlM4VHhoU3djRmtJQUE?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-05-12T07:00:00.000Z",
+      "publishedFormatted": "May 12, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -64009,6 +64436,23 @@
       "tags": []
     },
     {
+      "id": "international-menu-drops-wire-bcaa4a078066",
+      "title": "Starbucks Japan adds new Sencha Matcha Tea Frappuccino to its menu, but only at 28 locations - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPX1JDVFFzbEVsd21VaFFLVlUtSXdvVDFEQnlWbFJNN19WU2VoeldJbnVkel9ZanJ5NnVKb18ybDRwdzVFRUFVSC01R1NiYmhiSmpVbGRQdW42ckJTVGJ6eVBIQmpMNjBfckgtblZhRUg1dWpieFN5c1c2MnBMM0U0ZnUzMHR2R1NlM3RhTjdBX2JsSEF4U3AtejB3Tk82LU83N0w5SW56amQ5UlQxaW1zOHJWT3ZDVGxJcHNDbDJVR3ZXcE1v0gHKAUFVX3lxTE9WQzRzRDJVVWxZMlpnSE5LWWZlbFJmMzJQOTU2UUR1NXExZGRRMm1yV0RQd01YRjNWamFhM1c5cUJDMW12ZFZmeWwzdUlENS1OSHBBNXA4RWw0M2dQMkNuZGxyQzBKbS1DcS1jUEJVNFVjUExaNW9QVGs2Z2lLSTl6YUxqOFR4R2VYSVhjLXhid2VrM2N6NUl5RFNRYk1oMl8xWkgyUzkzQWpzLUpJTGhMc3NKMWxERGV1WXFZUUhTVW1CSjRKWjBxVWc?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-03-28T07:00:00.000Z",
+      "publishedFormatted": "Mar 28, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-7e1e827b9ba5",
       "title": "Van Leeuwen Is Rolling Out Frozen Yogurt, and Here Are My Honest Thoughts - Food Network",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVjlIcHlPakxBdzgxa2hQaHZ5NTJhQzh4UlhYNFJmQUpqZGNkYmRqU1RHZUFGQlo0RGZFSGlLN2ZKbGw1aUxkQm5kQlduUVNielpQVjhpYUlKTjdJVkdJVWxqalFpYzhsZXUwT2NiQXhwV0lDT1BxeHktSWtGTVRLdXpFckt2UQ?oc=5",
@@ -64022,6 +64466,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Food Network • Filed under Van Leeuwen (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-5f66f12fbae3",
+      "title": "Starbucks Japan has a new Frappuccino on the menu, but does it really taste like a cream puff? - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOdVc2NlllZWVUaFZVbEN6NEpCem9vaEhyeG0xczZwQ2VxdFlsck5MUGFfQ2VOcTQ4N3hQSHVGX19DNjBVY3EzTnVVTEQ4R0JQeTlzdy1kQVZuWEU4RHZnWnhielRRWVVaTTR3OWhVSjIwQWdMQXZaaTZLRl9lTWJmZ3l0VzVGN0pwYU9uaVBhNWNVUDBYa2VMdU8ta1pSN3I0el92TExOLVlneFpXN3MtM3d1cW8wRXd0WnNJVFp2NmVJdUFmU3fSAcsBQVVfeXFMUGdRVDlUX0lkZUswd1RCWkJJSmZ0RzFISVNrMHkzSDNMNXdEX0FpelJsS0JZS2RJM1lSek02S01QRVpHNDJYdElBdXlnT0Z2c1ltZlQ2dEE0WE9YWFlvY1NpN2F5V250ZVNBbFpEUm9pdDZ3TU5kc0tmRGhPVkh2aG9HYkpOck9pbXM4Zm94Ml95NVZ4dkpFcTE5TWZTS1VSVXlTbjNRWWViMW9YQkpFRkswQ0dLaW9sb29YWEs4NVhZOExHNWRVYzRrTFk?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-03-26T07:00:00.000Z",
+      "publishedFormatted": "Mar 26, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
