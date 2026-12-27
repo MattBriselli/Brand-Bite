@@ -17,6 +17,7 @@ import {
   ListChecks,
   Star,
   User,
+  Globe,
 } from "lucide-react";
 import { BrandBiteMark } from "@/components/BrandBiteMark";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -283,6 +284,21 @@ export function SiteHeader() {
               Brands
             </Link>
             <Link
+              href="/map"
+              aria-current={pathname.startsWith("/map") ? "page" : undefined}
+              className={
+                pathname.startsWith("/map")
+                  ? "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1.5 whitespace-nowrap shadow-2xs"
+                  : "hidden xl:inline-flex px-2.5 py-1.5 rounded-lg text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1.5 whitespace-nowrap"
+              }
+            >
+              <Globe
+                className={`w-3.5 h-3.5 shrink-0 ${pathname.startsWith("/map") ? "text-white" : "text-indigo-500"}`}
+                aria-hidden="true"
+              />
+              Map
+            </Link>
+            <Link
               href="/polls"
               aria-current={isPollsActive ? "page" : undefined}
               className={
@@ -486,6 +502,15 @@ export function SiteHeader() {
               >
                 <BookOpen className={`w-4 h-4 ${isBrandsActive ? "text-white" : "text-[var(--text-secondary)]"}`} aria-hidden="true" />
                 Brands A–Z
+              </Link>
+              <Link
+                href="/map"
+                aria-current={pathname.startsWith("/map") ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(pathname.startsWith("/map"))}
+              >
+                <Globe className={`w-4 h-4 ${pathname.startsWith("/map") ? "text-white" : "text-indigo-500"}`} aria-hidden="true" />
+                Global Map
               </Link>
               <Link
                 href="/polls"

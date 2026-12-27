@@ -129,6 +129,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/map" className="hover:text-white transition-colors">
+                  Global Drops Map
+                </Link>
+              </li>
+              <li>
                 <Link href="/reviews" className="hover:text-white transition-colors">
                   Original Reviews &amp; Rubric
                 </Link>

@@ -14,8 +14,10 @@ import {
   pickThreadsTopicTag,
   publishToBlueskyDirect,
   publishToInstagramDirect,
+  publishToInstagramStoryDirect,
   publishToThreadsDirect,
 } from "./direct-social-publishers.mjs";
+import { ensureInstagramBrandTags } from "./brand-ig-handles.mjs";
 import {
   buildExtractiveFallbackBody,
   fetchFullArticleText,
@@ -1007,7 +1009,14 @@ function formatTextForChannel(text, service) {
 function getChannelText(postPayload, service) {
   if (service === "instagram") {
     const raw = postPayload.instagramText || postPayload.text || "";
-    return formatTextForChannel(raw, "instagram");
+    const formatted = formatTextForChannel(raw, "instagram");
+    const slugs = [
+      postPayload.brandSlug,
+      ...(Array.isArray(postPayload.crossoverBrandSlugs)
+        ? postPayload.crossoverBrandSlugs
+        : []),
+    ].filter(Boolean);
+    return ensureInstagramBrandTags(formatted, slugs);
   }
   if (service === "threads") {
     return tagBrandBiteUrlsInText(
@@ -3042,6 +3051,24 @@ async function main() {
             : [],
           userTags: verifiedUserTags,
         });
+        const wantStory =
+          process.argv.includes("--ig-story") ||
+          process.env.IG_ALSO_POST_STORY === "true";
+        if (result.ok && wantStory && imageAttempts.length > 0) {
+          const storyRes = await publishToInstagramStoryDirect({
+            userId: creds.instagram.userId,
+            accessToken: creds.instagram.accessToken,
+            mediaUrl: imageAttempts[0],
+            mediaType: "IMAGE",
+          });
+          if (storyRes?.ok) {
+            console.log(`📖 Cross-posted to Instagram Story (id=${storyRes.id})`);
+          } else {
+            console.log(
+              `⚠️  Instagram Story cross-post skipped/failed: ${storyRes?.error || "unknown"}`
+            );
+          }
+        }
       } else if (ch.service === "threads") {
         result = await publishToThreadsDirect({
           userId: creds.threads.userId,

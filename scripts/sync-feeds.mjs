@@ -416,6 +416,15 @@ export const FEED_SOURCES = [
     badgeColor: "#7c2d12",
     requireBrandMatch: true,
   },
+  {
+    id: "international-menu-drops-wire",
+    name: "International Menu Drops Wire",
+    kind: "rss",
+    url: "https://news.google.com/rss/search?q=(%22McDonald%27s+Japan%22+OR+%22Starbucks+Japan%22+OR+%22KFC+Japan%22+OR+%22McDonald%27s+UK%22+OR+%22KFC+UK%22+OR+%22Tim+Hortons+Canada%22+OR+%22McDonald%27s+Canada%22+OR+%22McDonald%27s+Australia%22+OR+%22Starbucks+Korea%22)+(menu+OR+launch+OR+limited+OR+flavor+OR+collab)+when:30d&hl=en-US&gl=US&ceid=US:en",
+    homepage: "https://news.google.com",
+    badgeColor: "#4338ca",
+    requireBrandMatch: true,
+  },
 ];
 
 const BRAND_MATCHERS = [
