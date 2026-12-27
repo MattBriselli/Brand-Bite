@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Leaf,
   Search,
+  Share2,
   Sparkles,
   Star,
   Trash2,
@@ -37,6 +38,10 @@ import {
 } from "@/components/DietaryFilterBar";
 import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import { showCopyToast } from "@/components/CopyToastHost";
+import {
+  ShareableRatingsCardModal,
+  type ShareCardRatingItem,
+} from "@/components/ShareableRatingsCardModal";
 import { recordOutboundClick } from "@/lib/telemetry";
 import {
   getCatalogItemDietaryTags,
@@ -110,6 +115,59 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     null
   );
   const [heroBroken, setHeroBroken] = useState(false);
+  const [shareCardOpen, setShareCardOpen] = useState(false);
+
+  const shareCardData = useMemo(() => {
+    const personal: ShareCardRatingItem[] = [];
+    for (const item of catalog.items) {
+      const r = ratings[makeRatingKey(catalog.catalogId, item.slug)];
+      if (r && r.rating > 0) {
+        personal.push({
+          name: item.name,
+          rating: r.rating,
+          note: r.note || undefined,
+        });
+      }
+    }
+    if (personal.length > 0) {
+      return {
+        isPersonal: true,
+        items: personal,
+        eyebrow: "MY RATINGS",
+        title: `My ${catalog.brandName} Rankings`,
+        subtitle: `${personal.length} of ${catalog.items.length} menu items rated`,
+      };
+    }
+
+    const comm: ShareCardRatingItem[] = [];
+    for (const item of catalog.items) {
+      const agg = community[makeRatingKey(catalog.catalogId, item.slug)];
+      if (agg && agg.count > 0) {
+        comm.push({
+          name: item.name,
+          rating: agg.avg,
+          brand: `${agg.count} rating${agg.count === 1 ? "" : "s"}`,
+        });
+      }
+    }
+    if (comm.length > 0) {
+      return {
+        isPersonal: false,
+        items: comm,
+        eyebrow: "COMMUNITY TOP PICKS",
+        title: `${catalog.brandName} Fan Rankings`,
+        subtitle: "Rate items on BrandBite to make your own card",
+      };
+    }
+
+    return {
+      isPersonal: false,
+      items: [],
+      eyebrow: "MENU TRACKER",
+      title: `My ${catalog.brandName} Rankings`,
+      subtitle: "Tap stars on BrandBite to build your custom share card",
+    };
+  }, [catalog.brandName, catalog.catalogId, catalog.items, community, ratings]);
 
   const brandWatchedItems = useMemo(
     () => watchlistList.filter((w) => w.catalogId === catalog.catalogId),
@@ -503,23 +561,33 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
             </div>
           </div>
 
-          <a
-            href={catalog.officialMenuUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              recordOutboundClick({
-                surface: "tracker_menu",
-                brandSlug: catalog.brandSlug,
-                itemSlug: "official-menu",
-                targetUrl: catalog.officialMenuUrl,
-              })
-            }
-            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent-brand)] hover:underline"
-          >
-            Official {catalog.brandName} Menu
-            <ExternalLink className="w-3 h-3" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShareCardOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:opacity-95 px-3 py-1.5 text-xs font-extrabold text-white transition-opacity cursor-pointer shadow-2xs"
+            >
+              <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+              Share Card
+            </button>
+            <a
+              href={catalog.officialMenuUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                recordOutboundClick({
+                  surface: "tracker_menu",
+                  brandSlug: catalog.brandSlug,
+                  itemSlug: "official-menu",
+                  targetUrl: catalog.officialMenuUrl,
+                })
+              }
+              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent-brand)] hover:underline"
+            >
+              Official {catalog.brandName} Menu
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1017,6 +1085,18 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
         />
       )}
       </div>
+      <ShareableRatingsCardModal
+        open={shareCardOpen}
+        onClose={() => setShareCardOpen(false)}
+        eyebrow={shareCardData.eyebrow}
+        title={shareCardData.title}
+        subtitle={shareCardData.subtitle}
+        items={shareCardData.items}
+        averageScore={shareCardData.isPersonal ? ratedStats.avg : undefined}
+        totalRatedCount={shareCardData.isPersonal ? ratedStats.count : shareCardData.items.length}
+        footerUrl={`https://eatbrandbite.com/brands/${catalog.brandSlug}`}
+        fileSlug={catalog.brandSlug}
+      />
     </section>
   );
 }

@@ -21,6 +21,10 @@ import { FlavorDropAlertInline } from "@/components/FlavorDropAlertInline";
 import { PseudonymAvatar } from "@/components/PseudonymAvatar";
 import { SearchParamsSync } from "@/components/SearchParamsSync";
 import { showCopyToast } from "@/components/CopyToastHost";
+import {
+  ShareableRatingsCardModal,
+  type ShareCardRatingItem,
+} from "@/components/ShareableRatingsCardModal";
 import { recordShareClick } from "@/lib/telemetry";
 import {
   AUTH_CHANGED_EVENT,
@@ -230,25 +234,24 @@ export function TasteProfilePageClient() {
     }
   };
 
-  const handleShareCard = async () => {
-    try {
-      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-        await navigator.share({
-          title: `${profileSummary.archetype.emoji} ${activeHandle} — BrandBite Taste Profile`,
-          text: profileSummary.shareText,
-          url: shareUrl,
-        });
-        recordShareClick({ path: "/taste", channel: "taste_web_share" });
-        return;
-      }
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        await navigator.clipboard.writeText(profileSummary.shareText);
-        recordShareClick({ path: "/taste", channel: "taste_copy_card" });
-        showCopyToast("Copied Taste Profile card!");
-      }
-    } catch {
-      // User cancelled share sheet
-    }
+  const [shareCardModalOpen, setShareCardModalOpen] = useState(false);
+
+  const shareCardItems = useMemo<ShareCardRatingItem[]>(
+    () =>
+      activeRatings
+        .filter((r) => r.rating > 0)
+        .sort((a, b) => b.rating - a.rating)
+        .map((r) => ({
+          name: r.label,
+          brand: r.brand || undefined,
+          rating: r.rating,
+          note: r.note || undefined,
+        })),
+    [activeRatings]
+  );
+
+  const handleShareCard = () => {
+    setShareCardModalOpen(true);
   };
 
   const renderBrandName = (slug: string) =>
@@ -724,6 +727,18 @@ export function TasteProfilePageClient() {
           </div>
         </>
       )}
+      <ShareableRatingsCardModal
+        open={shareCardModalOpen}
+        onClose={() => setShareCardModalOpen(false)}
+        eyebrow={profileSummary.archetype.title}
+        title={`${activeHandle}'s Top Ratings`}
+        subtitle={profileSummary.archetype.tagline}
+        handle={activeHandle}
+        items={shareCardItems}
+        totalRatedCount={shareCardItems.length}
+        footerUrl={shareUrl}
+        fileSlug="taste-profile"
+      />
     </div>
   );
 }
