@@ -6,22 +6,34 @@ import {
   Bell,
   BellRing,
   CalendarClock,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   Eye,
   FlaskConical,
+  History,
   Sparkles,
 } from "lucide-react";
 import { ARTICLES, type Article } from "@/data/articles";
 import type { LiveFeedItem } from "@/data/live-feed-types";
+import {
+  articleToRadarRecord,
+  classifyRadarKind,
+  cleanRadarDisplayTitle,
+  findLaunchedFollowUp,
+  formatShortMonthYear,
+  liveItemToRadarRecord,
+  type RadarKind,
+  type RadarSourceRecord,
+} from "@/lib/radar-lifecycle";
 import {
   makeRatingKey,
   toggleWatchFlavor,
   useWatchlist,
 } from "@/lib/taste-profile";
 
-type RadarKind = "coming-soon" | "spotted" | "test-market";
+type RadarTab = "all" | RadarKind | "just-landed";
 
 interface RadarEntry {
   id: string;
@@ -41,41 +53,36 @@ interface RadarEntry {
   isOriginal: boolean;
 }
 
-const EXCLUDE_NON_DROP_RE =
-  /\b(?:won['’]?t\s+buy|discontinu|closing|closed|worst|recall|lawsuit|boycott|biggest\s+changes|things\s+to\s+know|ranked|best\s+items\s+to\s+buy|history\s+of|why\s+we)\b/i;
-
-const TEST_MARKET_RE =
-  /\b(?:test\s+market|testing\s+new|testing\s+[a-z0-9'’\-\s]{2,28}\s+at\b|select\s+(?:test\s+)?locations|regional\s+test|pilot\s+menu)\b/i;
-
-const SPOTTED_RE =
-  /\b(?:spotted\s+(?:at|in|on)\b|^spotted\s*:|just\s+spotted|found\s+at\s+(?:walmart|target|costco|kroger|aldi|trader\s+joe|7-eleven|publix|meijer|amazon))\b/i;
-
-const COMING_SOON_RE =
-  /\b(?:2027\b|coming\s+soon|heading\s+to\s+stores|arriving\s+(?:in\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|winter|soon|early)|launching\s+(?:in\s+)?(?:january|february|2027)|set\s+to\s+(?:debut|launch|arrive|drop)|preview|early\s+2027|january\s+2027|january\s+finds|kicks\s+off\s+2027|new\s+year\s+menu)\b/i;
-
-function classifyRadarKind(title: string, summary = ""): RadarKind | null {
-  const cleanTitle = title.replace(/\s+-\s+[^-]+$/, "").trim();
-  if (EXCLUDE_NON_DROP_RE.test(cleanTitle)) return null;
-  const combined = `${cleanTitle} ${summary.slice(0, 220)}`;
-  if (TEST_MARKET_RE.test(combined)) return "test-market";
-  if (SPOTTED_RE.test(cleanTitle)) return "spotted";
-  if (COMING_SOON_RE.test(cleanTitle)) return "coming-soon";
-  return null;
-}
-
-function cleanDisplayTitle(title: string): string {
-  return title
-    .replace(/^SPOTTED:\s*/i, "")
-    .replace(/\s+-\s+[^-]+$/, "")
-    .trim();
+interface JustLandedEntry {
+  id: string;
+  launchRecord: RadarSourceRecord;
+  earlierRecord: RadarSourceRecord;
+  earlierDatePhrase: string;
 }
 
 function normalizeDedupKey(brandSlug: string, title: string): string {
-  const words = cleanDisplayTitle(title)
+  const words = cleanRadarDisplayTitle(title)
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((w) => w.length > 3 && !["2026", "2027", "new", "with", "from", "just", "spotted", "review", "details", "flavor", "release", "info"].includes(w))
+    .filter(
+      (w) =>
+        w.length > 3 &&
+        ![
+          "2026",
+          "2027",
+          "new",
+          "with",
+          "from",
+          "just",
+          "spotted",
+          "review",
+          "details",
+          "flavor",
+          "release",
+          "info",
+        ].includes(w)
+    )
     .slice(0, 3)
     .join("-");
   return `${brandSlug}:${words}`;
@@ -111,74 +118,75 @@ interface ComingSoonRadarProps {
 
 export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
   const { watchlist } = useWatchlist();
-  const [filter, setFilter] = useState<"all" | RadarKind>("all");
+  const [filter, setFilter] = useState<RadarTab>("all");
   const [expanded, setExpanded] = useState(false);
 
-  const entries = useMemo<RadarEntry[]>(() => {
+  const { entries, justLanded } = useMemo(() => {
+    const nowMs = Date.now();
+    const cutoffMs = nowMs - 35 * 24 * 60 * 60 * 1000;
+    const landedWindowMs = nowMs - 21 * 24 * 60 * 60 * 1000;
+
+    const allRecords: RadarSourceRecord[] = [
+      ...(ARTICLES as Article[]).map(articleToRadarRecord),
+      ...liveItems
+        .filter((i) => Boolean(i?.title && i?.brandSlug && i.brandSlug !== "industry-wire"))
+        .map(liveItemToRadarRecord),
+    ];
+
     const out: RadarEntry[] = [];
+    const landed: JustLandedEntry[] = [];
     const seenKeys = new Set<string>();
-    const cutoffMs = Date.now() - 35 * 24 * 60 * 60 * 1000;
+    const seenLandedKeys = new Set<string>();
 
-    // 1. Prioritize BrandBite Originals first
-    for (const article of ARTICLES as Article[]) {
-      const kind = classifyRadarKind(article.title, article.excerpt);
+    for (const rec of allRecords) {
+      if (!rec.brandSlug || rec.brandSlug === "industry-wire") continue;
+      if (rec.publishedMs && rec.publishedMs < cutoffMs) continue;
+
+      const kind = classifyRadarKind(rec.title, rec.summary, rec.publishedMs, nowMs);
       if (!kind) continue;
-      const publishedMs = Date.parse(article.publishedTimestamp || article.publishedAt) || 0;
-      if (publishedMs && publishedMs < cutoffMs) continue;
-      const dedup = normalizeDedupKey(article.brandSlug, article.title);
+
+      // Auto-retire Coming Soon items the moment a newer launched story exists for the same drop!
+      if (kind === "coming-soon") {
+        const launchFollowUp = findLaunchedFollowUp(rec, allRecords);
+        if (launchFollowUp) {
+          if (launchFollowUp.publishedMs >= landedWindowMs) {
+            const landedKey = normalizeDedupKey(rec.brandSlug, launchFollowUp.title);
+            if (!seenLandedKeys.has(landedKey)) {
+              seenLandedKeys.add(landedKey);
+              landed.push({
+                id: `landed:${launchFollowUp.id}`,
+                launchRecord: launchFollowUp,
+                earlierRecord: rec,
+                earlierDatePhrase: formatShortMonthYear(rec.publishedMs),
+              });
+            }
+          }
+          // Strictly pull down from Coming Soon — zero launched products allowed!
+          continue;
+        }
+      }
+
+      const dedup = normalizeDedupKey(rec.brandSlug, rec.title);
       if (seenKeys.has(dedup)) continue;
       seenKeys.add(dedup);
 
-      const catalogId = `radar-${article.brandSlug}`;
-      const watchSlug = article.slug.toLowerCase();
+      const catalogId = `radar-${rec.brandSlug}`;
       out.push({
-        id: `orig:${article.slug}`,
-        watchKey: makeRatingKey(catalogId, watchSlug),
-        watchSlug,
+        id: rec.id,
+        watchKey: makeRatingKey(catalogId, rec.watchSlug),
+        watchSlug: rec.watchSlug,
         catalogId,
         kind,
-        title: cleanDisplayTitle(article.title),
-        brand: article.brand,
-        brandSlug: article.brandSlug,
-        dateLabel: article.publishedDateFormatted || article.publishedAt,
-        publishedMs,
-        image: article.image || null,
-        href: `/reviews/${article.slug}`,
-        isExternal: false,
-        sourceLabel: "BrandBite Original",
-        isOriginal: true,
-      });
-    }
-
-    // 2. Pull vetted Live Wire early sightings, test markets & upcoming drops
-    for (const item of liveItems) {
-      if (!item?.title || !item?.brandSlug || item.brandSlug === "industry-wire") continue;
-      const publishedMs = Date.parse(item.publishedAt) || 0;
-      if (publishedMs && publishedMs < cutoffMs) continue;
-      const kind = classifyRadarKind(item.title, item.excerpt || "");
-      if (!kind) continue;
-      const dedup = normalizeDedupKey(item.brandSlug, item.title);
-      if (seenKeys.has(dedup)) continue;
-      seenKeys.add(dedup);
-
-      const catalogId = `radar-${item.brandSlug}`;
-      const watchSlug = item.id.toLowerCase();
-      out.push({
-        id: `live:${item.id}`,
-        watchKey: makeRatingKey(catalogId, watchSlug),
-        watchSlug,
-        catalogId,
-        kind,
-        title: cleanDisplayTitle(item.title),
-        brand: item.brand,
-        brandSlug: item.brandSlug,
-        dateLabel: item.publishedFormatted,
-        publishedMs,
-        image: item.image || null,
-        href: item.url,
-        isExternal: true,
-        sourceLabel: item.sourceName,
-        isOriginal: false,
+        title: rec.title,
+        brand: rec.brand,
+        brandSlug: rec.brandSlug,
+        dateLabel: rec.dateLabel,
+        publishedMs: rec.publishedMs,
+        image: rec.image,
+        href: rec.href,
+        isExternal: rec.isExternal,
+        sourceLabel: rec.sourceLabel,
+        isOriginal: rec.isOriginal,
       });
     }
 
@@ -188,7 +196,9 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
       return b.publishedMs - a.publishedMs;
     });
 
-    return out.slice(0, 18);
+    landed.sort((a, b) => b.launchRecord.publishedMs - a.launchRecord.publishedMs);
+
+    return { entries: out.slice(0, 18), justLanded: landed.slice(0, 6) };
   }, [liveItems]);
 
   const counts = useMemo(() => {
@@ -199,10 +209,11 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
 
   const filtered = useMemo(() => {
     if (filter === "all") return entries;
+    if (filter === "just-landed") return [];
     return entries.filter((e) => e.kind === filter);
   }, [entries, filter]);
 
-  if (entries.length === 0) return null;
+  if (entries.length === 0 && justLanded.length === 0) return null;
 
   const visible = expanded ? filtered : filtered.slice(0, 6);
 
@@ -227,7 +238,7 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
             </h2>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
-            Upcoming drops, shelf sightings &amp; test-market menus — tap Notify Me to save any release to your watchlist.
+            Unlaunched drops auto-retire the moment they hit stores — tap Notify Me to save any release to your watchlist.
           </p>
         </div>
 
@@ -260,138 +271,232 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
               </button>
             );
           })}
+          {justLanded.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setFilter("just-landed")}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                filter === "just-landed"
+                  ? "bg-emerald-700 text-white"
+                  : "bg-emerald-600/12 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20"
+              }`}
+            >
+              <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
+              Just Landed ({justLanded.length})
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {visible.map((entry) => {
-          const meta = KIND_META[entry.kind];
-          const StatusIcon = meta.Icon;
-          const isWatching = Boolean(watchlist[entry.watchKey]);
-
-          const handleToggleWatch = (e: React.MouseEvent) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleWatchFlavor({
-              catalogId: entry.catalogId,
-              flavorSlug: entry.watchSlug,
-              name: entry.title,
-              brand: entry.brand,
-              brandSlug: entry.brandSlug,
-              status: "upcoming",
-              windowLabel: meta.label,
-            });
-          };
-
-          const TitleLink = entry.isExternal ? (
-            <a
-              href={entry.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug"
-            >
-              {entry.title}
-              <ExternalLink
-                className="inline-block w-3 h-3 ml-1 -mt-0.5 text-[var(--text-secondary)]"
-                aria-hidden="true"
-              />
-            </a>
-          ) : (
-            <Link
-              href={entry.href}
-              className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug"
-            >
-              {entry.title}
-            </Link>
-          );
-
-          return (
-            <article
-              key={entry.id}
-              className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3 flex flex-col justify-between gap-2.5 hover:border-[var(--border-strong)] transition-colors min-w-0 overflow-hidden"
-            >
-              <div className="flex items-start gap-3 min-w-0">
-                {entry.image && (
-                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-[var(--bg-subtle)] shrink-0 border border-[var(--border-subtle)]">
-                    <img
-                      src={entry.image}
-                      alt={entry.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                )}
-                <div className="min-w-0 flex-1 space-y-1">
+      {/* Just Landed View (paired launch story + "As we reported on [Date]" link) */}
+      {filter === "just-landed" ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {justLanded.map((pair) => {
+            const launch = pair.launchRecord;
+            const earlier = pair.earlierRecord;
+            return (
+              <article
+                key={pair.id}
+                className="rounded-2xl border border-emerald-600/25 bg-[var(--bg-muted-card)] p-3.5 flex flex-col justify-between gap-2.5 min-w-0 overflow-hidden"
+              >
+                <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${meta.pillClass}`}
-                    >
-                      <StatusIcon className="w-2.5 h-2.5" aria-hidden="true" />
-                      {meta.label}
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/25 bg-emerald-600/12 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                      <CheckCircle2 className="w-2.5 h-2.5" aria-hidden="true" />
+                      Now Available
                     </span>
                     <span className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
-                      {entry.brand}
+                      {launch.brand}
                     </span>
                   </div>
-                  {TitleLink}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]/70">
-                <div className="flex items-center gap-1 min-w-0 text-[11px] text-[var(--text-secondary)]">
-                  <span className="truncate">{entry.isOriginal ? "Original" : entry.sourceLabel}</span>
-                  <span aria-hidden="true" className="shrink-0">·</span>
-                  <span className="shrink-0 whitespace-nowrap">{entry.dateLabel}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleToggleWatch}
-                  aria-pressed={isWatching}
-                  className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
-                    isWatching
-                      ? "bg-[var(--accent-brand)] text-white"
-                      : "bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-brand)]"
-                  }`}
-                >
-                  {isWatching ? (
-                    <>
-                      <BellRing className="w-3 h-3" aria-hidden="true" />
-                      Watching
-                    </>
+                  {launch.isExternal ? (
+                    <a
+                      href={launch.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug block"
+                    >
+                      {launch.title}
+                      <ExternalLink
+                        className="inline-block w-3 h-3 ml-1 -mt-0.5 text-[var(--text-secondary)]"
+                        aria-hidden="true"
+                      />
+                    </a>
                   ) : (
-                    <>
-                      <Bell className="w-3 h-3" aria-hidden="true" />
-                      Notify Me
-                    </>
+                    <Link
+                      href={launch.href}
+                      className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug block"
+                    >
+                      {launch.title}
+                    </Link>
                   )}
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                </div>
 
-      {filtered.length > 6 && (
-        <div className="flex justify-center pt-0.5">
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--border-strong)] px-4 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            {expanded ? (
-              <>
-                Show fewer
-                <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-              </>
-            ) : (
-              <>
-                Show all {filtered.length} upcoming &amp; spotted drops
-                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-              </>
-            )}
-          </button>
+                {/* "As we reported on [Date]" callback link */}
+                <div className="pt-2 border-t border-[var(--border-subtle)]/80 text-[11px] text-[var(--text-secondary)] flex items-start gap-1.5">
+                  <History className="w-3.5 h-3.5 text-[var(--accent-brand)] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="leading-snug">
+                    As we reported on {pair.earlierDatePhrase}:{" "}
+                    {earlier.isExternal ? (
+                      <a
+                        href={earlier.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-[var(--accent-brand)] hover:underline"
+                      >
+                        {earlier.title}
+                      </a>
+                    ) : (
+                      <Link
+                        href={earlier.href}
+                        className="font-bold text-[var(--accent-brand)] hover:underline"
+                      >
+                        {earlier.title}
+                      </Link>
+                    )}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
         </div>
+      ) : (
+        <>
+          {/* Active Early-Radar Cards Grid (Zero Already-Launched Products) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {visible.map((entry) => {
+              const meta = KIND_META[entry.kind];
+              const StatusIcon = meta.Icon;
+              const isWatching = Boolean(watchlist[entry.watchKey]);
+
+              const handleToggleWatch = (e: React.MouseEvent) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleWatchFlavor({
+                  catalogId: entry.catalogId,
+                  flavorSlug: entry.watchSlug,
+                  name: entry.title,
+                  brand: entry.brand,
+                  brandSlug: entry.brandSlug,
+                  status: "upcoming",
+                  windowLabel: meta.label,
+                });
+              };
+
+              const TitleLink = entry.isExternal ? (
+                <a
+                  href={entry.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug"
+                >
+                  {entry.title}
+                  <ExternalLink
+                    className="inline-block w-3 h-3 ml-1 -mt-0.5 text-[var(--text-secondary)]"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : (
+                <Link
+                  href={entry.href}
+                  className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug"
+                >
+                  {entry.title}
+                </Link>
+              );
+
+              return (
+                <article
+                  key={entry.id}
+                  className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3 flex flex-col justify-between gap-2.5 hover:border-[var(--border-strong)] transition-colors min-w-0 overflow-hidden"
+                >
+                  <div className="flex items-start gap-3 min-w-0">
+                    {entry.image && (
+                      <div className="w-16 h-16 rounded-xl overflow-hidden bg-[var(--bg-subtle)] shrink-0 border border-[var(--border-subtle)]">
+                        <img
+                          src={entry.image}
+                          alt={entry.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${meta.pillClass}`}
+                        >
+                          <StatusIcon className="w-2.5 h-2.5" aria-hidden="true" />
+                          {meta.label}
+                        </span>
+                        <span className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
+                          {entry.brand}
+                        </span>
+                      </div>
+                      {TitleLink}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]/70">
+                    <div className="flex items-center gap-1 min-w-0 text-[11px] text-[var(--text-secondary)]">
+                      <span className="truncate">
+                        {entry.isOriginal ? "Original" : entry.sourceLabel}
+                      </span>
+                      <span aria-hidden="true" className="shrink-0">
+                        ·
+                      </span>
+                      <span className="shrink-0 whitespace-nowrap">{entry.dateLabel}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleToggleWatch}
+                      aria-pressed={isWatching}
+                      className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+                        isWatching
+                          ? "bg-[var(--accent-brand)] text-white"
+                          : "bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-brand)]"
+                      }`}
+                    >
+                      {isWatching ? (
+                        <>
+                          <BellRing className="w-3 h-3" aria-hidden="true" />
+                          Watching
+                        </>
+                      ) : (
+                        <>
+                          <Bell className="w-3 h-3" aria-hidden="true" />
+                          Notify Me
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {filtered.length > 6 && (
+            <div className="flex justify-center pt-0.5">
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--border-strong)] px-4 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {expanded ? (
+                  <>
+                    Show fewer
+                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    Show all {filtered.length} upcoming &amp; spotted drops
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+        </>
       )}
     </section>
   );
