@@ -20,6 +20,7 @@ import {
   type MapDropEntry,
 } from "@/lib/global-drops";
 import { GlobalMenuComparator } from "@/components/GlobalMenuComparator";
+import { CopyableTitle } from "@/components/CopyableTitle";
 
 const TIMELINE_META: Record<
   DropTimeline,
@@ -126,9 +127,13 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
             <Globe className="w-3.5 h-3.5" aria-hidden="true" />
             Global Drop Atlas
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight">
+          <CopyableTitle
+            as="h1"
+            href="/map"
+            className="text-3xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight"
+          >
             Fast Food &amp; Snack Drops Around the World
-          </h1>
+          </CopyableTitle>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
             Tap any country on the map to explore current launches, upcoming releases, and past archive drops across{" "}
             <strong className="text-[var(--text-primary)]">{activeCountries.length} countries</strong> — or compare regional menus side-by-side.
@@ -381,9 +386,13 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
       />
 
       {/* Search + Results Grid */}
-      <section className="space-y-4">
+      <section id="worldwide-drops" className="scroll-mt-24 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)]">
+          <CopyableTitle
+            as="h2"
+            anchor="worldwide-drops"
+            className="text-lg sm:text-xl font-black text-[var(--text-primary)]"
+          >
             {selectedCountry === "ALL"
               ? "Worldwide Drops"
               : selectedCountry === "INTL"
@@ -392,7 +401,7 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
             <span className="text-sm font-bold text-[var(--text-secondary)]">
               ({filteredDrops.length})
             </span>
-          </h2>
+          </CopyableTitle>
 
           <div className="relative w-full sm:w-72">
             <Search

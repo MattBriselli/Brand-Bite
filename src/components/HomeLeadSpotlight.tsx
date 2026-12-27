@@ -7,6 +7,7 @@ import { ArrowRight, ExternalLink, Flame, Radio, Star } from "lucide-react";
 import { ARTICLES, type Article } from "@/data/articles";
 import type { LiveFeedItem } from "@/data/live-feed-types";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { getArticleContentTier } from "@/lib/content-tier";
 
 export interface FrontPageRailItem {
@@ -257,8 +258,9 @@ export function HomeLeadSpotlight({
       {/* Right 4 cols: Scannable Broadsheet Rail ("Today's Top Bites") */}
       {hasRail && (
         <aside
+          id="top-bites"
           aria-labelledby="front-page-rail-heading"
-          className="lg:col-span-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3"
+          className="scroll-mt-24 lg:col-span-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
@@ -271,12 +273,14 @@ export function HomeLeadSpotlight({
                   )}
                   {railEyebrow}
                 </p>
-                <h2
+                <CopyableTitle
+                  as="h2"
                   id="front-page-rail-heading"
+                  anchor="top-bites"
                   className="text-base font-black text-[var(--text-primary)] tracking-tight"
                 >
                   {railHeading}
-                </h2>
+                </CopyableTitle>
               </div>
               <Link
                 href="/live"

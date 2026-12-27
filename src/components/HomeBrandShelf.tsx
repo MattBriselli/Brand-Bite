@@ -4,6 +4,7 @@ import React, { useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { BRANDS } from "@/data/articles";
 
 const DEFAULT_FEATURED_BRAND_SLUGS = [
@@ -60,22 +61,25 @@ export function HomeBrandShelf({ followedBrands }: HomeBrandShelfProps) {
 
   return (
     <section
+      id="brands-aisle"
       aria-labelledby="home-brand-shelf-heading"
-      className="space-y-3"
+      className="scroll-mt-24 space-y-3"
     >
       <div className="flex items-end justify-between gap-3">
         <div>
           <p className="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent-brand)]">
             {followedSet.size > 0 ? "Your Brand Aisle" : "Jump Straight to a Brand"}
           </p>
-          <h2
+          <CopyableTitle
+            as="h2"
             id="home-brand-shelf-heading"
+            anchor="brands-aisle"
             className="text-base sm:text-lg font-black text-[var(--text-primary)] tracking-tight mt-0.5"
           >
             {followedSet.size > 0
               ? "Quick-Shop Your Favorites & Trending Chains"
               : "Tap Any Logo for Live Drops, Menus & Codes"}
-          </h2>
+          </CopyableTitle>
         </div>
 
         <Link

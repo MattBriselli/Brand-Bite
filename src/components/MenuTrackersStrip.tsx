@@ -7,6 +7,7 @@ import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { resolveCatalogItemStatus } from "@/lib/timeliness";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
 import {
   DIETARY_OPTION_MAP,
@@ -87,8 +88,9 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
 
   return (
     <section
+      id="menu-trackers"
       aria-labelledby="home-menu-trackers-heading"
-      className="space-y-3"
+      className="scroll-mt-24 space-y-3"
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -96,12 +98,14 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
             <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
             Interactive Menu Trackers
           </p>
-          <h2
+          <CopyableTitle
+            as="h2"
             id="home-menu-trackers-heading"
+            anchor="menu-trackers"
             className="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight leading-snug mt-0.5"
           >
             Rate What You&apos;ve Tried &amp; Watch Upcoming Drops
-          </h2>
+          </CopyableTitle>
         </div>
 
         <Link

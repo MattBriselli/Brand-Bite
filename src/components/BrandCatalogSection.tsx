@@ -40,6 +40,7 @@ import {
   DietaryPreferencesPicker,
 } from "@/components/DietaryFilterBar";
 import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { showCopyToast } from "@/components/CopyToastHost";
 import {
   ShareableRatingsCardModal,
@@ -501,7 +502,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
     <section
       id="menu-tracker"
       aria-labelledby="brand-catalog-heading"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs"
+      className="scroll-mt-24 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs"
     >
       {showHeroBanner && (
         <div className="relative h-32 sm:h-40 w-full overflow-hidden bg-[var(--bg-muted-card)] border-b border-[var(--border-subtle)]">
@@ -544,12 +545,14 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
               </span>
             </div>
           )}
-          <h2
+          <CopyableTitle
+            as="h2"
             id="brand-catalog-heading"
+            anchor="menu-tracker"
             className="text-xl sm:text-2xl font-black text-[var(--text-primary)] tracking-tight leading-snug"
           >
             {catalog.title}
-          </h2>
+          </CopyableTitle>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
             {catalog.subtitle}
           </p>

@@ -2085,12 +2085,14 @@ export function HomeFeed({
                 <Radio className="w-3.5 h-3.5" aria-hidden="true" />
                 Live Wire Digest
               </p>
-              <h2
+              <CopyableTitle
+                as="h2"
                 id="home-wire-digest-heading"
+                anchor="feed"
                 className="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight mt-0.5"
               >
                 Fresh From the Wire
-              </h2>
+              </CopyableTitle>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">

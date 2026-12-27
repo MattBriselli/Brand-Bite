@@ -573,7 +573,7 @@ export function SpecialsOnNow({
     <section
       id="specials-on-now"
       aria-labelledby="specials-on-now-heading"
-      className="space-y-4"
+      className="scroll-mt-24 space-y-4"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -584,7 +584,8 @@ export function SpecialsOnNow({
           <CopyableTitle
             as={compact ? "h2" : "h1"}
             id="specials-on-now-heading"
-            href="/specials"
+            anchor={compact ? "specials-on-now" : undefined}
+            href={compact ? undefined : "/specials"}
             className={
               compact
                 ? "text-xl sm:text-2xl font-black text-[var(--text-primary)] mt-0.5"

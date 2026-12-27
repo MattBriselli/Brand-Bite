@@ -7,6 +7,7 @@ import { BRAND_CATALOGS, type BrandCatalog } from "@/data/brand-catalogs";
 import { resolveCatalogItemStatus } from "@/lib/timeliness";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { DietaryPreferencesPicker } from "@/components/DietaryFilterBar";
 import { FilteredEndPrompt } from "@/components/FilteredEndPrompt";
 import { makeRatingKey, useRatings, useWatchlist } from "@/lib/taste-profile";
@@ -130,9 +131,13 @@ export function MenuTrackersHub() {
               <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
               Interactive Menu Trackers
             </p>
-            <h1 className="hero-headline font-black text-[var(--text-primary)] tracking-tight">
+            <CopyableTitle
+              as="h1"
+              href="/trackers"
+              className="hero-headline font-black text-[var(--text-primary)] tracking-tight"
+            >
               Track, Rate &amp; Watch Your Favorite Menus
-            </h1>
+            </CopyableTitle>
             <p className="text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
               Pick a brand to rate what you&apos;ve tried 1–5★, filter by your dietary &amp; alt-milk preferences, and tap{" "}
               <strong className="text-[var(--text-primary)]">Notify Me</strong> on upcoming or vault flavors so you never miss a drop.

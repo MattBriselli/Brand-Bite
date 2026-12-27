@@ -12,6 +12,7 @@ import {
   Tag,
 } from "lucide-react";
 import { OutboundLink } from "@/components/OutboundLink";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { recordPromoCodeCopy } from "@/lib/telemetry";
 import { getDealUrgency } from "@/lib/deal-expiration";
@@ -144,17 +145,20 @@ export function DealsPromoStrip({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-3">
       {endingSoonDeals.length > 0 && (
         <section
+          id="ending-soon"
           aria-labelledby="ending-soon-deals-heading"
-          className="rounded-2xl border border-rose-500/35 bg-gradient-to-r from-rose-500/[0.07] via-[var(--bg-surface)] to-amber-500/[0.06] p-4 sm:p-5 shadow-xs space-y-3"
+          className="scroll-mt-24 rounded-2xl border border-rose-500/35 bg-gradient-to-r from-rose-500/[0.07] via-[var(--bg-surface)] to-amber-500/[0.06] p-4 sm:p-5 shadow-xs space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2
+            <CopyableTitle
+              as="h2"
               id="ending-soon-deals-heading"
+              anchor="ending-soon"
               className="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 inline-flex items-center gap-1.5"
             >
-              <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+              <Flame className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" aria-hidden="true" />
               Ending Soon · Next 48 Hours ({endingSoonDeals.length})
-            </h2>
+            </CopyableTitle>
             <span className="text-[11px] font-semibold text-[var(--text-secondary)] inline-flex items-center gap-1">
               <Clock className="w-3 h-3 text-rose-500" aria-hidden="true" />
               Live countdown — grab before they vanish
@@ -271,18 +275,21 @@ export function DealsPromoStrip({
 
       {activeCodes.length > 0 && (
         <section
+          id="verified-codes"
           aria-labelledby="verified-codes-heading"
-          className="rounded-2xl border border-amber-500/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3"
+          className="scroll-mt-24 rounded-2xl border border-amber-500/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <h2
+              <CopyableTitle
+                as="h2"
                 id="verified-codes-heading"
+                anchor="verified-codes"
                 className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)] inline-flex items-center gap-1.5"
               >
-                <Tag className="w-3.5 h-3.5" aria-hidden="true" />
+                <Tag className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" aria-hidden="true" />
                 Verified Promo Codes ({activeCodes.length})
-              </h2>
+              </CopyableTitle>
 
               {endingSoonCodesCount > 0 && (
                 <button

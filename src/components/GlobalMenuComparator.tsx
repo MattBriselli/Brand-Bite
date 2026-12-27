@@ -19,6 +19,7 @@ import {
   type CountryMenuItem,
 } from "@/data/global-menu-comparisons";
 import type { MapDropEntry } from "@/lib/global-drops";
+import { CopyableTitle } from "@/components/CopyableTitle";
 
 const FEEDBACK_ENDPOINT = "https://api.eatbrandbite.com/feedback";
 
@@ -185,7 +186,7 @@ export function GlobalMenuComparator({
     <section
       id="menu-compare"
       aria-labelledby="global-menu-compare-heading"
-      className="scroll-mt-20 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden"
+      className="scroll-mt-24 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden"
     >
       {/* Header + Spot a Local Exclusive CTA */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -195,12 +196,14 @@ export function GlobalMenuComparator({
               <UtensilsCrossed className="w-3 h-3 shrink-0" aria-hidden="true" />
               Side-by-Side
             </span>
-            <h2
+            <CopyableTitle
+              as="h2"
               id="global-menu-compare-heading"
+              anchor="menu-compare"
               className="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight"
             >
               Compare Menus Around the World
-            </h2>
+            </CopyableTitle>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
             {activeChain.tagline}

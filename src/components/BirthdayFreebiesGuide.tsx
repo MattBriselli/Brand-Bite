@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Cake, ChevronDown, ChevronUp, ExternalLink, Leaf } from "lucide-react";
+import { Cake, Check, ChevronDown, ChevronUp, ExternalLink, Leaf, Link2 } from "lucide-react";
+import { showCopyToast } from "@/components/CopyToastHost";
+import { recordShareClick } from "@/lib/telemetry";
 
 interface BirthdayFreebie {
   brand: string;
@@ -143,7 +145,37 @@ const CATEGORY_TABS = [
 
 export function BirthdayFreebiesGuide() {
   const [expanded, setExpanded] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [tab, setTab] = useState<(typeof CATEGORY_TABS)[number]["id"]>("all");
+
+  // Auto-expand when a visitor lands directly via /deals#birthday-freebies
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#birthday-freebies") {
+      setExpanded(true);
+    }
+  }, []);
+
+  const handleCopySectionLink = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const url =
+      typeof window !== "undefined"
+        ? `${window.location.origin}${window.location.pathname}#birthday-freebies`
+        : "https://eatbrandbite.com/deals#birthday-freebies";
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // Ignore clipboard errors
+    }
+    try {
+      window.history.replaceState(null, "", `${window.location.pathname}#birthday-freebies`);
+    } catch {
+      // Ignore history errors
+    }
+    setCopiedLink(true);
+    window.setTimeout(() => setCopiedLink(false), 1800);
+    recordShareClick({ path: url, channel: "copy_title_link" });
+    showCopyToast("Section link copied!");
+  };
 
   const visible = useMemo(
     () =>
@@ -157,13 +189,20 @@ export function BirthdayFreebiesGuide() {
     <section
       id="birthday-freebies"
       aria-labelledby="birthday-freebies-heading"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12"
+      className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12"
     >
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
-        <button
-          type="button"
+        <div
           onClick={() => setExpanded((prev) => !prev)}
+          role="button"
+          tabIndex={0}
           aria-expanded={expanded}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setExpanded((prev) => !prev);
+            }
+          }}
           className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[var(--bg-muted-card)]/60 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -178,6 +217,19 @@ export function BirthdayFreebiesGuide() {
                 >
                   Evergreen Birthday Freebies Directory
                 </h2>
+                <button
+                  type="button"
+                  onClick={handleCopySectionLink}
+                  aria-label="Copy link to Evergreen Birthday Freebies Directory"
+                  title="Copy link to this section"
+                  className="inline-flex items-center justify-center p-1 rounded-md text-[var(--text-secondary)] opacity-45 hover:opacity-100 hover:text-[var(--accent-brand)] transition-opacity cursor-pointer"
+                >
+                  {copiedLink ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  ) : (
+                    <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                </button>
                 <span className="inline-flex items-center rounded-full bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-secondary)]">
                   {BIRTHDAY_FREEBIES.length} chains
                 </span>
@@ -195,7 +247,7 @@ export function BirthdayFreebiesGuide() {
               <ChevronDown className="w-4 h-4" aria-hidden="true" />
             )}
           </span>
-        </button>
+        </div>
 
         {expanded && (
           <div className="border-t border-[var(--border-subtle)] px-5 py-4 space-y-4">

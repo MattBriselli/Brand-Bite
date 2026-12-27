@@ -8,7 +8,7 @@ BrandBite sits at the intersection of **fast-food journalism** and **everyday gr
 
 ---
 
-## The 8 Core Rules
+## The 9 Core Rules
 
 ### 1. One Undisputed Centerpiece (Newspaper CVI + Eye-Level Buy-Level)
 - Every top-level page gets **one clear Center of Visual Impact (CVI)** above the fold — never three competing banners of equal weight.
@@ -53,6 +53,10 @@ BrandBite sits at the intersection of **fast-food journalism** and **everyday gr
 - **Stale dates destroy reader trust instantly.** Showing `"Drops Dec 7 – Dec 13"` as `"Coming Soon"` in late December is a critical defect.
 - **Mandatory Self-Destruct Timers:** Every `upcoming` item, dated `new-drop`, rotating special, or poll MUST carry an explicit machine-readable expiration/launch date (`launchesAt` / `expiresAt`). Runtime UI auto-retires expired items immediately on the client even before the next deploy.
 - **Automated Site-Wide Garbage Collection:** `scripts/garbage-collect-timely.mjs` runs daily on GitHub Actions (and `scripts/verify-site-integrity.mjs` gates every build) to automatically archive expired upcoming/dated drops (preserving slugs and reader ratings), prune expired specials, and block builds if any past-date `upcoming` item or missing self-destruct timer sneaks in.
+
+### 9. Effortless Deep-Linking (Copy Any Section Without Visual Clutter)
+- **Every major section on BrandBite should be 1 tap away from sharing** — homepage zones, menu trackers, verified promo codes, global menu comparisons, polls, and articles.
+- **Zero visual burden:** Never slap noisy floating share bars onto every module. Instead, pair clean `#section-anchor` IDs (`scroll-mt-24`) with click-to-copy `CopyableTitle` headings featuring a whisper-quiet inline link icon (`opacity-25` at rest, crisp accent on hover/focus, instant checkmark + toast on click) so sharing any exact slice of the site feels effortless and native.
 
 ---
 

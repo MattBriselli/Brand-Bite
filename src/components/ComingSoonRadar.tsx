@@ -15,6 +15,7 @@ import {
   History,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { ARTICLES, type Article } from "@/data/articles";
 import type { LiveFeedItem } from "@/data/live-feed-types";
 import {
@@ -228,8 +229,9 @@ export function ComingSoonRadar({ liveItems, defaultLimit = 6 }: ComingSoonRadar
 
   return (
     <section
+      id="coming-soon"
       aria-labelledby="coming-soon-radar-heading"
-      className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-4 overflow-hidden"
+      className="scroll-mt-24 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-4 overflow-hidden"
     >
       {/* Header + Filter Pills */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -239,12 +241,14 @@ export function ComingSoonRadar({ liveItems, defaultLimit = 6 }: ComingSoonRadar
               <CalendarClock className="w-3 h-3 shrink-0" aria-hidden="true" />
               Early Radar
             </span>
-            <h2
+            <CopyableTitle
+              as="h2"
               id="coming-soon-radar-heading"
+              anchor="coming-soon"
               className="text-base sm:text-lg font-black text-[var(--text-primary)] tracking-tight leading-snug"
             >
               Coming Soon &amp; Early Sightings
-            </h2>
+            </CopyableTitle>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
             Unlaunched drops auto-retire the moment they hit stores — tap Notify Me to save any release to your watchlist.
