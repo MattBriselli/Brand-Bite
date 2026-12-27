@@ -169,7 +169,7 @@ export function SiteHeader() {
         ref={headerRef}
         className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-header)] shadow-2xs"
       >
-        {/* Festive Christmas ribbon along the top edge */}
+        {/* Festive New Year's ribbon along the top edge */}
         <div className="holiday-ribbon" aria-hidden="true" />
 
         {/* Single clean masthead bar on both mobile and desktop */}
@@ -196,7 +196,7 @@ export function SiteHeader() {
                   : "bg-[#b91c1c] hover:bg-[#991b1b]"
               }`}
             >
-              🎄 Live
+              🥂 Live
             </Link>
           </div>
 

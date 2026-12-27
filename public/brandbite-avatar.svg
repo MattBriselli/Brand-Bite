@@ -57,30 +57,38 @@
       <ellipse cx="322" cy="213" rx="13.5" ry="7" transform="rotate(20 322 213)" fill="#fffbeb" />
       <ellipse cx="232" cy="222" rx="13" ry="7" transform="rotate(-12 232 222)" fill="#fffbeb" />
 
-      <!-- Smooth, plush Santa Hat perched on top-left of bun -->
+      <!-- Festive New Year's Party Hat perched on top-left of bun -->
       <path
-        d="M128 182 C136 112, 206 86, 266 106 C284 112, 294 122, 290 130 C266 128, 244 144, 240 174 Z"
-        fill="#ef4444"
+        d="M126 184 L162 84 L236 164 Z"
+        fill="#1e293b"
         stroke="#181512"
         stroke-width="14"
         stroke-linejoin="round"
       />
+      <path
+        d="M144 136 L204 128"
+        stroke="#facc15"
+        stroke-width="12"
+        stroke-linecap="round"
+      />
+      <circle cx="174" cy="154" r="8" fill="#fde047" />
+      <circle cx="152" cy="164" r="6.5" fill="#fde047" />
       <rect
-        x="114"
+        x="116"
         y="162"
-        width="136"
-        height="34"
-        rx="17"
-        transform="rotate(-11 182 179)"
-        fill="#ffffff"
+        width="132"
+        height="30"
+        rx="15"
+        transform="rotate(-11 182 177)"
+        fill="#facc15"
         stroke="#181512"
         stroke-width="13"
       />
       <circle
-        cx="296"
-        cy="126"
-        r="22"
-        fill="#ffffff"
+        cx="162"
+        cy="78"
+        r="20"
+        fill="#fde047"
         stroke="#181512"
         stroke-width="13"
       />

@@ -12,39 +12,39 @@
 }
 
 :root {
-  /* Light palette raw tokens (Holiday Edition: warm snow-cream + crimson + pine green) */
-  --bg-page-light: #faf7f2;
-  --bg-header-light: #f0e8dc;
+  /* Light palette raw tokens (New Year's Edition: warm champagne-ivory + brand crimson + midnight navy) */
+  --bg-page-light: #faf8f3;
+  --bg-header-light: #f2ede2;
   --bg-surface-light: #ffffff;
-  --bg-subtle-light: #f2ebe1;
-  --bg-muted-card-light: #f8f3ec;
-  --text-primary-light: #181512;
-  --text-secondary-light: #575049;
-  --border-subtle-light: #e5dcd0;
-  --border-strong-light: #d2c5b5;
+  --bg-subtle-light: #f4efe4;
+  --bg-muted-card-light: #faf6ed;
+  --text-primary-light: #171923;
+  --text-secondary-light: #525866;
+  --border-subtle-light: #e7e1d3;
+  --border-strong-light: #d5ccb8;
   --accent-brand-light: #b91c1c;
   --accent-brand-hover-light: #991b1b;
-  --pill-active-bg-light: #166534;
+  --pill-active-bg-light: #1e293b;
   --pill-active-text-light: #ffffff;
-  --scrollbar-track-light: #f3efe9;
+  --scrollbar-track-light: #f4efe4;
   --scrollbar-thumb-light: #78716c;
 
-  /* Dark palette raw tokens (Cozy evergreen-charcoal + warm holiday crimson meeting WCAG 4.5:1) */
-  --bg-page-dark: #101411;
-  --bg-header-dark: #0a0d0b;
-  --bg-surface-dark: #181e1a;
-  --bg-subtle-dark: #222b25;
-  --bg-muted-card-dark: #141916;
-  --text-primary-dark: #f5f2ed;
-  --text-secondary-dark: #b8c2ba;
-  --border-subtle-dark: #2a362e;
-  --border-strong-dark: #3d4d42;
+  /* Dark palette raw tokens (New Year's Midnight Navy + champagne gold & warm crimson meeting WCAG 4.5:1) */
+  --bg-page-dark: #0c1018;
+  --bg-header-dark: #070a10;
+  --bg-surface-dark: #141b27;
+  --bg-subtle-dark: #1d2636;
+  --bg-muted-card-dark: #101621;
+  --text-primary-dark: #f8fafc;
+  --text-secondary-dark: #b6c0d0;
+  --border-subtle-dark: #243044;
+  --border-strong-dark: #364663;
   --accent-brand-dark: #f87171;
   --accent-brand-hover-dark: #fca5a5;
-  --pill-active-bg-dark: #dc2626;
+  --pill-active-bg-dark: #b45309;
   --pill-active-text-dark: #ffffff;
-  --scrollbar-track-dark: #181e1a;
-  --scrollbar-thumb-dark: #7d8f82;
+  --scrollbar-track-dark: #141b27;
+  --scrollbar-thumb-dark: #64748b;
 
   /* Pre-light-dark() fallback defaults */
   --bg-page: var(--bg-page-light);
@@ -182,7 +182,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Smooth GPU-composited falling winter snow (two parallax layers, zero main-thread repaints) */
+/* Smooth GPU-composited New Year's champagne gold & silver confetti/sparkles (two parallax layers) */
 .snow-backdrop {
   position: fixed;
   inset: 0;
@@ -190,7 +190,7 @@ html {
   pointer-events: none;
   overflow: hidden;
   contain: strict;
-  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2382a0c3' fill-opacity='0.36'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.78'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23d97706' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='2'/%3E%3Crect x='170' y='42' width='5' height='2.4' rx='1' transform='rotate(28 172 44)'/%3E%3Ccircle cx='248' cy='112' r='1.7'/%3E%3Crect x='52' y='166' width='4.5' height='2.2' rx='1' transform='rotate(-22 54 168)'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Crect x='292' y='212' width='5' height='2.2' rx='1' transform='rotate(38 294 214)'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%2364748b' fill-opacity='0.32'%3E%3Ccircle cx='96' cy='88' r='1.7'/%3E%3Crect x='300' y='24' width='4.5' height='2' rx='1' transform='rotate(-34 302 26)'/%3E%3Ccircle cx='218' cy='176' r='1.8'/%3E%3Crect x='90' y='276' width='4.5' height='2' rx='1' transform='rotate(20 92 278)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .snow-backdrop::before,
@@ -247,28 +247,28 @@ html {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .snow-backdrop {
-    --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.26'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.42'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+    --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23facc15' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Crect x='170' y='42' width='5' height='2.2' rx='1' transform='rotate(28 172 44)'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Crect x='52' y='166' width='4.5' height='2' rx='1' transform='rotate(-22 54 168)'/%3E%3Ccircle cx='142' cy='196' r='2'/%3E%3Crect x='292' y='212' width='5' height='2' rx='1' transform='rotate(38 294 214)'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2e8f0' fill-opacity='0.38'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Crect x='300' y='24' width='4.5' height='2' rx='1' transform='rotate(-34 302 26)'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Crect x='90' y='276' width='4.5' height='2' rx='1' transform='rotate(20 92 278)'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 
 :root[data-theme="dark"] .snow-backdrop {
-  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff' fill-opacity='0.26'%3E%3Ccircle cx='28' cy='34' r='1.6'/%3E%3Ccircle cx='172' cy='44' r='1.8'/%3E%3Ccircle cx='248' cy='112' r='1.4'/%3E%3Ccircle cx='54' cy='168' r='1.5'/%3E%3Ccircle cx='142' cy='196' r='1.9'/%3E%3Ccircle cx='294' cy='214' r='1.6'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2f0ff' fill-opacity='0.42'%3E%3Ccircle cx='96' cy='88' r='1.5'/%3E%3Ccircle cx='302' cy='26' r='1.8'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Ccircle cx='92' cy='278' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23facc15' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Crect x='170' y='42' width='5' height='2.2' rx='1' transform='rotate(28 172 44)'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Crect x='52' y='166' width='4.5' height='2' rx='1' transform='rotate(-22 54 168)'/%3E%3Ccircle cx='142' cy='196' r='2'/%3E%3Crect x='292' y='212' width='5' height='2' rx='1' transform='rotate(38 294 214)'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2e8f0' fill-opacity='0.38'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Crect x='300' y='24' width='4.5' height='2' rx='1' transform='rotate(-34 302 26)'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Crect x='90' y='276' width='4.5' height='2' rx='1' transform='rotate(20 92 278)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Festive Christmas ribbon stripe (crimson, pine green, snow cream) */
+/* Festive New Year's ribbon stripe (midnight navy, champagne gold, sparkling ivory) */
 .holiday-ribbon {
   height: 4px;
   width: 100%;
   background: repeating-linear-gradient(
     135deg,
-    #b91c1c 0px,
-    #b91c1c 12px,
-    #faf8f5 12px,
-    #faf8f5 18px,
-    #166534 18px,
-    #166534 30px,
-    #faf8f5 30px,
-    #faf8f5 36px
+    #0f172a 0px,
+    #0f172a 14px,
+    #fefce8 14px,
+    #fefce8 19px,
+    #eab308 19px,
+    #eab308 31px,
+    #fefce8 31px,
+    #fefce8 36px
   );
 }
 
