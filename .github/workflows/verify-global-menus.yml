@@ -1,0 +1,43 @@
+name: Audit Global Menu Freshness
+
+on:
+  schedule:
+    # 1st of every month at 15:00 UTC
+    - cron: "0 15 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit-global-menus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Global Menu freshness & official link audit
+        id: audit
+        run: |
+          set +e
+          node scripts/verify-global-menus.mjs --max-age-days=90 --strict --report-markdown=/tmp/global-menu-report.md
+          STATUS=$?
+          echo "needs_refresh=$([ $STATUS -ne 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          cat /tmp/global-menu-report.md
+
+      - name: Open or update refresh issue if stale or broken
+        if: steps.audit.outputs.needs_refresh == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Global Menu Comparisons — Refresh Needed"
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --repo "${{ github.repository }}" --body-file /tmp/global-menu-report.md
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$TITLE" --body-file /tmp/global-menu-report.md
+          fi

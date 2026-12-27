@@ -4,10 +4,14 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeftRight,
+  CheckCircle2,
   ExternalLink,
   Leaf,
+  MapPinPlus,
+  Send,
   Sparkles,
   UtensilsCrossed,
+  X,
 } from "lucide-react";
 import {
   GLOBAL_MENU_COMPARISONS,
@@ -15,6 +19,8 @@ import {
   type CountryMenuItem,
 } from "@/data/global-menu-comparisons";
 import type { MapDropEntry } from "@/lib/global-drops";
+
+const FEEDBACK_ENDPOINT = "https://api.eatbrandbite.com/feedback";
 
 const CATEGORY_PILL: Record<CountryMenuItem["category"], string> = {
   Signature:
@@ -29,6 +35,19 @@ const CATEGORY_PILL: Record<CountryMenuItem["category"], string> = {
     "bg-emerald-600/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300 border-emerald-600/20",
 };
 
+function formatVerifiedDate(isoDate: string): string {
+  const parts = isoDate.split("-");
+  if (parts.length !== 3) return isoDate;
+  const year = Number(parts[0]);
+  const monthIdx = Number(parts[1]) - 1;
+  const months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ];
+  if (!Number.isFinite(year) || monthIdx < 0 || monthIdx > 11) return isoDate;
+  return `${months[monthIdx]} ${year}`;
+}
+
 interface GlobalMenuComparatorProps {
   drops: MapDropEntry[];
   onSelectCountryOnMap?: (countryCode: string) => void;
@@ -41,6 +60,17 @@ export function GlobalMenuComparator({
   const [brandSlug, setBrandSlug] = useState<string>("mcdonalds");
   const [countryA, setCountryA] = useState<string>("US");
   const [countryB, setCountryB] = useState<string>("IE");
+
+  // Community tip form state ("Spot a Local Exclusive?")
+  const [tipOpen, setTipOpen] = useState(false);
+  const [tipBrand, setTipBrand] = useState("");
+  const [tipCountry, setTipCountry] = useState("");
+  const [tipItem, setTipItem] = useState("");
+  const [tipNote, setTipNote] = useState("");
+  const [tipWebsite, setTipWebsite] = useState("");
+  const [tipSubmitting, setTipSubmitting] = useState(false);
+  const [tipSent, setTipSent] = useState(false);
+  const [tipError, setTipError] = useState<string | null>(null);
 
   const activeChain = useMemo(
     () =>
@@ -70,7 +100,10 @@ export function GlobalMenuComparator({
     if (!nextChain) return;
     const codes = nextChain.countries.map((c) => c.countryCode);
     const nextA = codes.includes(countryA) ? countryA : codes[0];
-    let nextB = codes.includes(countryB) && countryB !== nextA ? countryB : codes[1] || codes[0];
+    let nextB =
+      codes.includes(countryB) && countryB !== nextA
+        ? countryB
+        : codes[1] || codes[0];
     if (nextB === nextA && codes.length > 1) {
       nextB = codes.find((c) => c !== nextA) || codes[0];
     }
@@ -90,14 +123,70 @@ export function GlobalMenuComparator({
       .filter((d) => d.brandSlug === activeChain.brandSlug && d.countryCode === code)
       .slice(0, 2);
 
+  const handleOpenTip = () => {
+    setTipOpen((open) => {
+      const next = !open;
+      if (next) {
+        setTipBrand(activeChain.brandName);
+        setTipCountry(profileB.countryName);
+        setTipSent(false);
+        setTipError(null);
+      }
+      return next;
+    });
+  };
+
+  const handleSubmitTip = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const b = tipBrand.trim();
+    const c = tipCountry.trim();
+    const item = tipItem.trim();
+    const note = tipNote.trim();
+    if (!b || !c || item.length < 2) {
+      setTipError("Please enter a brand, country, and the menu item you spotted.");
+      return;
+    }
+
+    setTipSubmitting(true);
+    setTipError(null);
+    try {
+      const composed = `[Global Menu Tip] ${b} (${c}) — ${item}${note ? ` | Note: ${note}` : ""}`;
+      const res = await fetch(FEEDBACK_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: "brand-request",
+          message: composed,
+          pagePath: "/map#menu-compare",
+          website: tipWebsite.trim() || undefined,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+      if (!res.ok || !data?.ok) {
+        setTipError(data?.error || "Couldn't submit right now — please try again.");
+        return;
+      }
+      setTipSent(true);
+      setTipItem("");
+      setTipNote("");
+    } catch {
+      setTipError("Network hiccup — please try again in a moment.");
+    } finally {
+      setTipSubmitting(false);
+    }
+  };
+
   return (
     <section
       id="menu-compare"
       aria-labelledby="global-menu-compare-heading"
       className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-sm space-y-4 overflow-hidden"
     >
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Header + Spot a Local Exclusive CTA */}
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[var(--accent-brand)]/12 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
@@ -116,24 +205,126 @@ export function GlobalMenuComparator({
           </p>
         </div>
 
-        {/* Chain Selector Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-          {GLOBAL_MENU_COMPARISONS.map((chain) => (
+        <button
+          type="button"
+          onClick={handleOpenTip}
+          aria-expanded={tipOpen}
+          className="inline-flex items-center gap-1.5 self-start shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-3.5 py-1.5 text-xs font-extrabold text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <MapPinPlus className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+          Spot a Local Exclusive?
+        </button>
+      </div>
+
+      {/* Expandable Community Tip Form */}
+      {tipOpen && (
+        <div className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-muted-card)] p-4 space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-sm font-black text-[var(--text-primary)]">
+                Submit a Regional Exclusive or Menu Update
+              </p>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Traveling or spotted a wild local item (or something that got discontinued)? Send it to the BrandBite desk!
+              </p>
+            </div>
             <button
-              key={chain.brandSlug}
               type="button"
-              aria-pressed={activeChain.brandSlug === chain.brandSlug}
-              onClick={() => handleSelectChain(chain.brandSlug)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
-                activeChain.brandSlug === chain.brandSlug
-                  ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
-                  : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
+              onClick={() => setTipOpen(false)}
+              aria-label="Close local exclusive tip form"
+              className="p-1 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
             >
-              {chain.brandName}
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
-          ))}
+          </div>
+
+          {tipSent ? (
+            <div className="rounded-xl border border-emerald-600/30 bg-emerald-600/10 px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              Thanks! Sent straight to the BrandBite desk — we verify official local menus and add top picks here.
+            </div>
+          ) : (
+            <form onSubmit={handleSubmitTip} className="space-y-2.5">
+              {/* Honeypot */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={tipWebsite}
+                onChange={(e) => setTipWebsite(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input
+                  type="text"
+                  value={tipBrand}
+                  onChange={(e) => setTipBrand(e.target.value)}
+                  placeholder="Brand (e.g. McDonald's, Jollibee)"
+                  required
+                  className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand)]"
+                />
+                <input
+                  type="text"
+                  value={tipCountry}
+                  onChange={(e) => setTipCountry(e.target.value)}
+                  placeholder="Country (e.g. Ireland, Brazil)"
+                  required
+                  className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand)]"
+                />
+                <input
+                  type="text"
+                  value={tipItem}
+                  onChange={(e) => setTipItem(e.target.value)}
+                  placeholder="Item spotted (e.g. McPuff, Corn Pie)"
+                  required
+                  className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand)]"
+                />
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={tipNote}
+                  onChange={(e) => setTipNote(e.target.value)}
+                  placeholder="Optional: quick taste note, dairy-free/oat-milk info, or official link"
+                  className="flex-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand)]"
+                />
+                <button
+                  type="submit"
+                  disabled={tipSubmitting}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:opacity-90 disabled:opacity-60 px-4 py-2 text-xs font-extrabold text-white transition-opacity cursor-pointer whitespace-nowrap"
+                >
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                  {tipSubmitting ? "Sending…" : "Send Tip"}
+                </button>
+              </div>
+              {tipError && (
+                <p className="text-xs font-bold text-red-600 dark:text-red-400">
+                  {tipError}
+                </p>
+              )}
+            </form>
+          )}
         </div>
+      )}
+
+      {/* Chain Selector Tabs (Top 8 Global Chains) */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {GLOBAL_MENU_COMPARISONS.map((chain) => (
+          <button
+            key={chain.brandSlug}
+            type="button"
+            aria-pressed={activeChain.brandSlug === chain.brandSlug}
+            onClick={() => handleSelectChain(chain.brandSlug)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+              activeChain.brandSlug === chain.brandSlug
+                ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {chain.brandName}
+          </button>
+        ))}
       </div>
 
       {/* Quick Compare Presets */}
@@ -233,15 +424,20 @@ export function GlobalMenuComparator({
                       {profile.vibe}
                     </p>
                   </div>
-                  <a
-                    href={profile.officialMenuUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors whitespace-nowrap"
-                  >
-                    Official Menu
-                    <ExternalLink className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
-                  </a>
+                  <div className="flex flex-col items-end gap-1 shrink-0">
+                    <a
+                      href={profile.officialMenuUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors whitespace-nowrap"
+                    >
+                      Official Menu
+                      <ExternalLink className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
+                    </a>
+                    <span className="text-[10px] font-semibold text-[var(--text-secondary)]">
+                      Verified {formatVerifiedDate(profile.lastVerified)}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Regional Exclusives List */}
