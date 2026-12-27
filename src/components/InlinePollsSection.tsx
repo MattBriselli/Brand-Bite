@@ -217,7 +217,7 @@ export function InlinePollsSection({
       id={sectionId}
       aria-labelledby={hideHeader ? undefined : `${sectionId}-heading`}
       aria-label={hideHeader ? "Weekly Polls and Community Matchups" : undefined}
-      className={hideHeader ? "space-y-3" : "space-y-4 pt-2"}
+      className={hideHeader ? "h-full flex flex-col gap-3" : "space-y-4 pt-2"}
     >
       {!hideHeader && (
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
@@ -264,7 +264,7 @@ export function InlinePollsSection({
         className={
           polls.length >= 2
             ? "grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"
-            : ""
+            : "flex-1 flex flex-col"
         }
       >
         {polls.map((poll, idx) => (
@@ -273,7 +273,7 @@ export function InlinePollsSection({
             className={
               hideSecondaryOnMobile && idx > 0
                 ? "hidden lg:flex lg:flex-col"
-                : "flex flex-col"
+                : "flex-1 flex flex-col"
             }
           >
             <PollCard

@@ -14,9 +14,13 @@ import {
 } from "@/data/articles";
 import { getArticleContentTier } from "@/lib/content-tier";
 import { ComingSoonRadar } from "@/components/ComingSoonRadar";
-import { HomeLeadSpotlight } from "@/components/HomeLeadSpotlight";
+import {
+  HomeLeadSpotlight,
+  type FrontPageRailItem,
+} from "@/components/HomeLeadSpotlight";
+import { HomeBrandShelf } from "@/components/HomeBrandShelf";
+import { HomeInteractiveSplit } from "@/components/HomeInteractiveSplit";
 import { HomeSocialFollowBar } from "@/components/HomeSocialFollowBar";
-import { HomeDirectoryPreview } from "@/components/HomeDirectoryPreview";
 import {
   HOME_FILTERS_STORAGE_KEY,
   HOME_FOLLOW_STARTERS,
@@ -228,6 +232,7 @@ export function HomeFeed({
   const followedSet = useMemo(() => new Set(followedBrands), [followedBrands]);
   const [onlyFollowing, setOnlyFollowing] = useState<boolean>(false);
   const [onlyMyDietary, setOnlyMyDietary] = useState<boolean>(false);
+  const [expandInlineWire, setExpandInlineWire] = useState<boolean>(false);
   const [communitySightings, setCommunitySightings] = useState<CommunitySighting[]>([]);
   const [feedMode, setFeedMode] = useState<FeedMode>("unified");
   const [selectedSourceId, setSelectedSourceId] = useState<string>("all");
@@ -1874,354 +1879,207 @@ export function HomeFeed({
     </div>
   ) : null;
 
+  const hasActiveHomeFilter =
+    Boolean(searchQuery.trim()) ||
+    selectedBrandSlug !== "all" ||
+    selectedCategory !== "All Categories" ||
+    selectedSourceId !== "all" ||
+    onlyFollowing ||
+    onlyCrossovers ||
+    onlyMyDietary ||
+    timeRange !== "all" ||
+    selectedType !== (initialType || "All");
+
+  const showFullWireSection = liveOnly || expandInlineWire || hasActiveHomeFilter;
+
+  const isPersonalizedRail =
+    filtersHydrated && followedBrands.length > 0 && forYouDisplayItems.length > 0;
+
+  const frontPageRailItems: FrontPageRailItem[] = useMemo(() => {
+    const sourcePool = isPersonalizedRail
+      ? forYouDisplayItems.map(({ item, sublabel }) => ({ item, badgeLabel: sublabel }))
+      : recommendedPicks.length > 0
+      ? recommendedPicks.map(({ item, reason }) => ({ item, badgeLabel: reason }))
+      : displayItems.slice(0, 6).map((item) => ({ item, badgeLabel: undefined }));
+
+    const seen = new Set<string>(heroItemId ? [heroItemId] : []);
+    const out: FrontPageRailItem[] = [];
+    for (const entry of sourcePool) {
+      if (!entry.item || seen.has(entry.item.id)) continue;
+      seen.add(entry.item.id);
+      const rec = formatRelativeRecency(
+        entry.item.publishedAt,
+        nowMs,
+        entry.item.publishedFormatted
+      );
+      out.push({
+        id: entry.item.id,
+        brand: entry.item.brand,
+        brandSlug: entry.item.brandSlug,
+        title: entry.item.title,
+        recencyLabel: rec.short,
+        badgeLabel: entry.badgeLabel,
+        isOriginal: entry.item.kind === "editorial",
+        onSelect: () => openArticleModal(entry.item, "for-you-strip"),
+      });
+      if (out.length >= 4) break;
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPersonalizedRail, forYouDisplayItems, recommendedPicks, displayItems, heroItemId, nowMs]);
+
+  const homeDigestItems = useMemo(() => {
+    const railIdSet = new Set(frontPageRailItems.map((r) => r.id));
+    if (heroItemId) railIdSet.add(heroItemId);
+    return displayItems
+      .filter((item) => item.kind !== "sighting" && !railIdSet.has(item.id))
+      .slice(0, 6);
+  }, [displayItems, frontPageRailItems, heroItemId]);
+
   return (
     <div
       className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${
         liveOnly
           ? "py-3.5 sm:py-6 space-y-4 sm:space-y-6"
-          : "py-6 sm:py-8 space-y-6 sm:space-y-8"
+          : "py-6 sm:py-9 space-y-10 sm:space-y-14"
       }`}
     >
       <SearchParamsSync onChange={setUrlSearch} />
-      {/* Compact Latest Original / Lead Dispatch Spotlight (homepage only) */}
+
+      {/* ZONE 1 — Above the Fold: Broadsheet Front Page (Centerpiece + 4 Top Bites Rail) */}
       {!liveOnly && (
-        <HomeLeadSpotlight
-          leadEditorial={leadEditorial}
-          leadWireDispatch={leadWireDispatch}
-          leadHasImage={leadHasImage}
-          onImageBroken={markImageBroken}
+        <div className="space-y-3">
+          <HomeLeadSpotlight
+            leadEditorial={leadEditorial}
+            leadWireDispatch={leadWireDispatch}
+            leadHasImage={leadHasImage}
+            onImageBroken={markImageBroken}
+            railItems={frontPageRailItems}
+            railEyebrow={isPersonalizedRail ? "For You" : "Front Page Wire"}
+            railHeading={
+              isPersonalizedRail
+                ? `Latest From Your ${followedBrands.length} ${
+                    followedBrands.length === 1 ? "Brand" : "Brands"
+                  }`
+                : "Today's Top Bites"
+            }
+            isPersonalizedRail={isPersonalizedRail}
+          />
+          {hubPulseBar && <div className="pt-0.5">{hubPulseBar}</div>}
+        </div>
+      )}
+
+      {/* ZONE 2 — Brand Blocking Aisle: Pure Visual Logo Shelf (homepage only) */}
+      {!liveOnly && <HomeBrandShelf followedBrands={followedBrands} />}
+
+      {/* ZONE 3 — Front-of-Store Endcap: Specials On Now (homepage only) */}
+      {!liveOnly && hubLayout.showSpecials && (
+        <SpecialsOnNow
+          compact
+          latestByBrand={specialsLatestByBrand}
+          lastSyncedAt={liveFeed.lastSyncedAt}
         />
       )}
 
-      {/* 2-Tier Personal Brand Hub Strip: Power-User "For You" OR Casual-Visitor "Picked For You" */}
-      {!liveOnly && hubLayout.showRecommended && (
-        filtersHydrated && followedBrands.length > 0 ? (
-          <section
-            aria-labelledby="home-for-you-heading"
-            className="rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3.5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shrink-0">
-                  <Star className="w-3 h-3 fill-current" aria-hidden="true" />
-                  For You
-                </span>
-                <h2
-                  id="home-for-you-heading"
-                  className="text-sm sm:text-base font-black text-[var(--text-primary)] truncate"
-                >
-                  Latest From Your {followedBrands.length}{" "}
-                  {followedBrands.length === 1 ? "Followed Brand" : "Followed Brands"}
-                </h2>
-              </div>
+      {/* ZONE 4 — Visual Palette Cleanser: 1 Live Poll + Verified Deals & Global Map Doorways */}
+      {!liveOnly && <HomeInteractiveSplit showPolls={hubLayout.showPolls} />}
 
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => {
-                    clearFilterQueryParams();
-                    setOnlyFollowing(true);
-                    setSelectedBrandSlug("all");
-                    window.requestAnimationFrame(() => {
-                      document
-                        .getElementById("feed")
-                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-                    });
-                  }}
-                  className="text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  Following Feed
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-                {savedLogCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => openAccountDrawer("ratings")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                  >
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                    My Tastes ({savedLogCount})
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => openAccountDrawer("brands")}
-                  className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  Brands
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openAccountDrawer("hub")}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
-                  Customize
-                </button>
-              </div>
-            </div>
-
-            {hubPulseBar}
-
-            {forYouDisplayItems.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {forYouDisplayItems.map(({ item, sublabel }) => {
-                  const hasImg = Boolean(item.image && !brokenImageIds.has(item.id));
-                  const rec = formatRelativeRecency(
-                    item.publishedAt,
-                    nowMs,
-                    item.publishedFormatted
-                  );
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => openArticleModal(item, "for-you-strip")}
-                      className="group text-left rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-muted-card)] overflow-hidden transition-colors flex flex-row sm:flex-col cursor-pointer"
-                    >
-                      {hasImg && item.image ? (
-                        <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden bg-[var(--bg-subtle)] border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)]">
-                          <img
-                            src={item.image}
-                            alt={item.imageAlt}
-                            width={320}
-                            height={200}
-                            loading="lazy"
-                            decoding="async"
-                            onError={() => markImageBroken(item.id)}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                          />
-                        </div>
-                      ) : (
-                        <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-center p-2">
-                          <BrandLogo slug={item.brandSlug} name={item.brand} size="md" />
-                        </div>
-                      )}
-                      <div className="p-2.5 sm:p-3 flex-1 min-w-0 flex flex-col justify-between gap-1.5">
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between gap-1.5 text-[10px] font-bold">
-                            <span className="text-[var(--accent-brand)] uppercase tracking-wide truncate">
-                              {item.brand}
-                            </span>
-                            <span className="text-[var(--text-secondary)] shrink-0">
-                              {rec.short}
-                            </span>
-                          </div>
-                          <p className="text-xs font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-2">
-                            {item.title}
-                          </p>
-                        </div>
-                        <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate">
-                          {sublabel}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="text-xs text-[var(--text-secondary)]">
-                Quiet week so far for your followed brands — we&apos;ll spotlight new drops here the moment they land.
-              </p>
-            )}
-
-            {suggestedBrands.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border-subtle)] text-[11px]">
-                <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
-                  Suggested for you:
-                </span>
-                {suggestedBrands.map((b) => (
-                  <button
-                    key={b.slug}
-                    type="button"
-                    onClick={async () => {
-                      const res = await toggleFollowBrand(b.slug);
-                      if (res.following) {
-                        showCopyToast(
-                          `Following ${b.name}! Your feed & drop alerts now prioritize ${b.name}.`
-                        );
-                      }
-                    }}
-                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                  >
-                    <span>+ {b.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </section>
-        ) : recommendedPicks.length > 0 ? (
-          <section
-            aria-labelledby="home-picked-for-you-heading"
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3.5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent-brand)]/12 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)] shrink-0">
-                  <Sparkles className="w-3 h-3" aria-hidden="true" />
-                  Picked For You
-                </span>
-                <h2
-                  id="home-picked-for-you-heading"
-                  className="text-sm sm:text-base font-black text-[var(--text-primary)] truncate"
-                >
-                  {tasteSignals.totalInteractions > 0 || savedLogCount > 0
-                    ? "Tailored to Your Recent Tastes"
-                    : "Fresh Picks to Get You Started"}
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                {savedLogCount > 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => openAccountDrawer("ratings")}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                  >
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" aria-hidden="true" />
-                    My Tastes ({savedLogCount})
-                  </button>
-                ) : (
-                  <Link
-                    href="/specials"
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent-brand)] hover:underline"
-                  >
-                    <Star className="w-3 h-3" aria-hidden="true" />
-                    Rate Specials
-                  </Link>
-                )}
-                <button
-                  type="button"
-                  onClick={() => openAccountDrawer("hub")}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  <SlidersHorizontal className="w-3 h-3" aria-hidden="true" />
-                  Customize
-                </button>
-              </div>
-            </div>
-
-            {hubPulseBar}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {recommendedPicks.map(({ item, reason }) => {
-                const hasImg = Boolean(item.image && !brokenImageIds.has(item.id));
-                const rec = formatRelativeRecency(
-                  item.publishedAt,
-                  nowMs,
-                  item.publishedFormatted
-                );
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => openArticleModal(item, "for-you-strip")}
-                    className="group text-left rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-muted-card)] overflow-hidden transition-colors flex flex-row sm:flex-col cursor-pointer"
-                  >
-                    {hasImg && item.image ? (
-                      <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden bg-[var(--bg-subtle)] border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)]">
-                        <img
-                          src={item.image}
-                          alt={item.imageAlt}
-                          width={320}
-                          height={200}
-                          loading="lazy"
-                          decoding="async"
-                          onError={() => markImageBroken(item.id)}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                        />
-                      </div>
-                    ) : (
-                      <div className="w-24 sm:w-full h-24 sm:h-28 shrink-0 overflow-hidden border-r sm:border-r-0 sm:border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-center p-2">
-                        <BrandLogo slug={item.brandSlug} name={item.brand} size="md" />
-                      </div>
-                    )}
-                    <div className="p-2.5 sm:p-3 flex-1 min-w-0 flex flex-col justify-between gap-1.5">
-                      <div className="space-y-1">
-                        <div className="flex items-center justify-between gap-1.5 text-[10px] font-bold">
-                          <span className="text-[var(--accent-brand)] uppercase tracking-wide truncate">
-                            {item.brand}
-                          </span>
-                          <span className="text-[var(--text-secondary)] shrink-0">
-                            {rec.short}
-                          </span>
-                        </div>
-                        <p className="text-xs font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug line-clamp-2">
-                          {item.title}
-                        </p>
-                      </div>
-                      <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate">
-                        {reason}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--border-subtle)] text-[11px]">
-              <span className="font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
-                Follow brands to shape your feed:
-              </span>
-              {HOME_FOLLOW_STARTERS.slice(0, 6).map((b) => (
-                <button
-                  key={b.slug}
-                  type="button"
-                  onClick={async () => {
-                    const res = await toggleFollowBrand(b.slug);
-                    if (res.following) {
-                      showCopyToast(
-                        `Following ${b.name}! Your feed & drop alerts now prioritize ${b.name}.`
-                      );
-                    }
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] hover:text-[var(--accent-brand)] px-2.5 py-0.5 font-bold text-[var(--text-primary)] transition-colors cursor-pointer"
-                >
-                  <span>+ {b.name}</span>
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : null
+      {/* ZONE 5 — Sneak Peek Shelf: Coming Soon & Early Sightings (1 crisp row of 3 on homepage) */}
+      {!liveOnly && (
+        <ComingSoonRadar liveItems={liveFeed.items} defaultLimit={3} />
       )}
 
-      {/* Calm, Scannable Menu Trackers Strip — Cards on /, Ultra-Compact Explore Bar on /live */}
+      {/* ZONE 6 — Interactive Menu Trackers (clean 4-card single row on /, compact bar on /live) */}
       {!liveOnly ? (
         <MenuTrackersStrip variant="cards" />
       ) : !initialType ? (
         <MenuTrackersStrip variant="bar" />
       ) : null}
 
-      {/* Specials On Now, Live Weekly Poll & Social Follow CTA Strip (homepage only) */}
-      {!liveOnly && (
-        <>
-          {/* Glanceable Weekly & Monthly Rotating Specials Strip */}
-          {hubLayout.showSpecials && (
-            <SpecialsOnNow
-              compact
-              latestByBrand={specialsLatestByBrand}
-              lastSyncedAt={liveFeed.lastSyncedAt}
-            />
-          )}
+      {/* ZONE 7 — Fresh From the Wire Digest on clean / OR Full Filterable Wire on /live & filtered URLs */}
+      {!showFullWireSection ? (
+        <section
+          id="feed"
+          aria-labelledby="home-wire-digest-heading"
+          className="scroll-mt-20 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs space-y-5"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
+            <div>
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-600 inline-flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5" aria-hidden="true" />
+                Live Wire Digest
+              </p>
+              <h2
+                id="home-wire-digest-heading"
+                className="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight mt-0.5"
+              >
+                Fresh From the Wire
+              </h2>
+            </div>
 
-          {/* Coming Soon, Test Markets & Shelf-Spotted Early Radar */}
-          <ComingSoonRadar liveItems={liveFeed.items} />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setExpandInlineWire(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                Filter Here
+              </button>
+              <Link
+                href="/live"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-3.5 py-1.5 text-xs font-extrabold text-white hover:opacity-90 transition-opacity shadow-xs"
+              >
+                Explore Full Live Wire
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
 
-          {/* Live Weekly Poll & Matchup Side-by-Side Widgets (unvoted polls prioritized first) */}
-          {hubLayout.showPolls && (
-            <InlinePollsSection
-              sectionId="home-polls"
-              limit={2}
-              hideHeader
-              hideSecondaryOnMobile
-            />
-          )}
-
-          <HomeSocialFollowBar />
-        </>
-      )}
-
-      {/* Semantic <search> and Filtering Controls */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 divide-y divide-[var(--border-subtle)]/70 md:divide-y-0">
+            {homeDigestItems.map((item) => {
+              const rec = formatRelativeRecency(
+                item.publishedAt,
+                nowMs,
+                item.publishedFormatted
+              );
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => openArticleModal(item, "feed")}
+                  className="group text-left py-3.5 md:py-3 md:border-b md:border-[var(--border-subtle)]/70 flex items-center gap-3.5 cursor-pointer"
+                >
+                  <BrandLogo
+                    slug={item.brandSlug}
+                    name={item.brand}
+                    size="md"
+                    className="shrink-0 shadow-2xs group-hover:scale-105 transition-transform"
+                  />
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex items-center gap-2 text-[11px] font-bold">
+                      <span className="text-[var(--accent-brand)] uppercase tracking-wide truncate">
+                        {item.brand}
+                      </span>
+                      <span className="text-[var(--text-secondary)] shrink-0">·</span>
+                      <span className="text-[var(--text-secondary)] shrink-0">
+                        {rec.short}
+                      </span>
+                      <span className="hidden sm:inline text-[var(--text-secondary)] truncate">
+                        · {item.sourceName}
+                      </span>
+                    </div>
+                    <p className="text-sm font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug">
+                      {item.title}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+      /* Semantic <search> and Filtering Controls */
       <section
         id="feed"
         aria-labelledby="feed-heading"
@@ -3727,22 +3585,10 @@ export function HomeFeed({
             />
           )}
       </section>
-
-      {/* A–Z Brand Directory Preview (homepage only) */}
-      {!liveOnly && (
-        <HomeDirectoryPreview
-          availableLetters={availableLetters}
-          selectedLetter={selectedLetter}
-          onSelectLetter={setSelectedLetter}
-          visibleBrands={visibleBrands}
-          brandCountsMap={brandCountsMap}
-          selectedBrandSlug={selectedBrandSlug}
-          onFilterBrand={(slug) => {
-            setFeedMode("unified");
-            setSelectedBrandSlug(slug);
-          }}
-        />
       )}
+
+      {/* ZONE 8 — Checkout Lane: Compact Social & Weekly Bite Newsletter Bar (homepage only) */}
+      {!liveOnly && <HomeSocialFollowBar />}
 
       {(() => {
         const baseNavList =

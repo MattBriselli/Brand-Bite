@@ -1,0 +1,221 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Check, Copy, Globe2, Tag } from "lucide-react";
+import { InlinePollsSection } from "@/components/InlinePollsSection";
+import { BrandLogo } from "@/components/BrandLogo";
+import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
+import { ARTICLES } from "@/data/articles";
+import { GLOBAL_MENU_COMPARISONS } from "@/data/global-menu-comparisons";
+import { showCopyToast } from "@/components/CopyToastHost";
+
+interface FeaturedCode {
+  code: string;
+  brand: string;
+  brandSlug: string;
+  headline: string;
+  href: string;
+  isExternal: boolean;
+}
+
+interface HomeInteractiveSplitProps {
+  showPolls: boolean;
+}
+
+/**
+ * Magazine visual palette cleanser:
+ * Breaks up multi-column card grids with a crisp 2-column asymmetric split:
+ * Left = 1 live interactive poll (instant 1-tap engagement)
+ * Right = 2 focused destination doorways (Verified Promo Codes + Global Drops Map)
+ */
+export function HomeInteractiveSplit({ showPolls }: HomeInteractiveSplitProps) {
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+
+  const featuredCode = useMemo<FeaturedCode | null>(() => {
+    const nowMs = Date.now();
+    for (const s of WEEKLY_SPECIALS) {
+      if (!s.promoCode) continue;
+      if (s.expiresAt && Date.parse(s.expiresAt) < nowMs) continue;
+      return {
+        code: s.promoCode,
+        brand: s.brand,
+        brandSlug: s.brandSlug,
+        headline: s.headline,
+        href: "/deals",
+        isExternal: false,
+      };
+    }
+    for (const art of ARTICLES.slice(0, 20)) {
+      const code = art.quickFacts?.promoCodes?.[0]?.code || art.dealCode;
+      if (!code || /[,;|·]/.test(code)) continue;
+      return {
+        code: code.trim(),
+        brand: art.brand,
+        brandSlug: art.brandSlug,
+        headline: art.title,
+        href: `/reviews/${art.slug}`,
+        isExternal: false,
+      };
+    }
+    return null;
+  }, []);
+
+  const globalChains = useMemo(
+    () => GLOBAL_MENU_COMPARISONS.slice(0, 4),
+    []
+  );
+
+  const handleCopy = (code: string) => {
+    try {
+      navigator.clipboard?.writeText(code);
+    } catch {
+      // Ignore clipboard failures
+    }
+    setCopiedCode(code);
+    showCopyToast(`Copied code ${code}!`);
+    window.setTimeout(() => setCopiedCode(null), 2000);
+  };
+
+  return (
+    <section
+      aria-label="Community poll, active promo codes, and global drops"
+      className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch"
+    >
+      {/* Left 7 cols: Single Focused Poll (zero competing poll walls) */}
+      {showPolls && (
+        <div className="lg:col-span-7 flex flex-col">
+          <InlinePollsSection
+            sectionId="home-polls"
+            limit={1}
+            hideHeader
+          />
+        </div>
+      )}
+
+      {/* Right 5 cols: Two High-Contrast Destination Doorways */}
+      <div
+        className={`${
+          showPolls ? "lg:col-span-5" : "lg:col-span-12"
+        } flex flex-col gap-4 justify-between`}
+      >
+        {/* Doorway 1: Verified Promo Code / Deals Endcap */}
+        <div className="rounded-2xl border border-emerald-600/30 bg-gradient-to-br from-emerald-500/[0.07] via-[var(--bg-surface)] to-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <Tag className="w-3.5 h-3.5" aria-hidden="true" />
+              Verified Deal &amp; Promo Code
+            </span>
+            <Link
+              href="/deals"
+              className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--accent-brand)] hover:underline whitespace-nowrap"
+            >
+              All Deals
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {featuredCode ? (
+            <div className="flex items-center gap-3.5">
+              <Link
+                href={`/brands/${featuredCode.brandSlug}`}
+                aria-label={`${featuredCode.brand} brand page`}
+                className="shrink-0"
+              >
+                <BrandLogo
+                  slug={featuredCode.brandSlug}
+                  name={featuredCode.brand}
+                  size="lg"
+                  className="shadow-sm"
+                />
+              </Link>
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="text-xs font-extrabold text-[var(--text-secondary)] truncate">
+                  {featuredCode.brand}
+                </p>
+                <Link
+                  href={featuredCode.href}
+                  className="text-sm font-black text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors line-clamp-2 leading-snug block"
+                >
+                  {featuredCode.headline}
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm font-bold text-[var(--text-primary)]">
+              Fresh fast-food value menus, BOGO offers &amp; verified promo codes updated live.
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            {featuredCode ? (
+              <button
+                type="button"
+                onClick={() => handleCopy(featuredCode.code)}
+                className="inline-flex items-center gap-2 rounded-xl border border-dashed border-emerald-600/60 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-xs font-black tracking-wider text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer"
+              >
+                <span>{featuredCode.code}</span>
+                {copiedCode === featuredCode.code ? (
+                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
+            ) : null}
+
+            <Link
+              href="/deals"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-muted-card)] border border-[var(--border-strong)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors"
+            >
+              Browse All Deals &amp; Codes
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Doorway 2: Global Drops Map Teaser */}
+        <Link
+          href="/map"
+          className="group rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3 transition-all flex-1"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
+              Global Menu Map
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform">
+              Explore Map
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+          </div>
+
+          <div className="space-y-1">
+            <h3 className="text-sm sm:text-base font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug">
+              See What Chains Serve Around the World
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)] leading-snug">
+              Compare international exclusives in Japan, UK, Canada &amp; Australia side by side.
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <div className="flex items-center -space-x-1.5">
+              {globalChains.map((chain) => (
+                <BrandLogo
+                  key={chain.brandSlug}
+                  slug={chain.brandSlug}
+                  name={chain.brandName}
+                  size="sm"
+                  className="ring-2 ring-[var(--bg-surface)]"
+                />
+              ))}
+            </div>
+            <span className="text-[11px] font-bold text-[var(--text-secondary)]">
+              🇯🇵 🇬🇧 🇨🇦 🇦🇺 +{GLOBAL_MENU_COMPARISONS.length} chains
+            </span>
+          </div>
+        </Link>
+      </div>
+    </section>
+  );
+}

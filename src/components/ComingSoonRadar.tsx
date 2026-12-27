@@ -115,9 +115,11 @@ const KIND_META: Record<
 
 interface ComingSoonRadarProps {
   liveItems: LiveFeedItem[];
+  /** Number of cards shown before expanding (defaults to 6; pass 3 for a clean 1-row homepage shelf) */
+  defaultLimit?: number;
 }
 
-export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
+export function ComingSoonRadar({ liveItems, defaultLimit = 6 }: ComingSoonRadarProps) {
   const { watchlist } = useWatchlist();
   const [filter, setFilter] = useState<RadarTab>("all");
   const [expanded, setExpanded] = useState(false);
@@ -217,7 +219,7 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
 
   if (entries.length === 0 && justLanded.length === 0) return null;
 
-  const visible = expanded ? filtered : filtered.slice(0, 6);
+  const visible = expanded ? filtered : filtered.slice(0, defaultLimit);
 
   return (
     <section
@@ -541,7 +543,7 @@ export function ComingSoonRadar({ liveItems }: ComingSoonRadarProps) {
             })}
           </div>
 
-          {filtered.length > 6 && (
+          {filtered.length > defaultLimit && (
             <div className="flex justify-center pt-0.5">
               <button
                 type="button"

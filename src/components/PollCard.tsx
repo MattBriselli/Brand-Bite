@@ -294,7 +294,7 @@ export function PollCard({
                       <BrandLogo
                         slug={opt.brandSlug}
                         name={opt.label}
-                        size="sm"
+                        size="md"
                       />
                     ) : opt.emoji ? (
                       <span className="text-base leading-none shrink-0" aria-hidden="true">

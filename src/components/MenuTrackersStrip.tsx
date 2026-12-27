@@ -18,8 +18,6 @@ const FEATURED_TRACKER_SLUGS = [
   "crumbl",
   "starbucks",
   "ben-and-jerrys",
-  "aldi",
-  "costco",
   "trader-joes",
 ] as const;
 
@@ -114,7 +112,7 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
         </Link>
       </div>
 
-      <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-5 gap-3 pb-1 sm:pb-0">
+      <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 pb-1 sm:pb-0">
         {featured.map((cat) => {
           let ratedCount = 0;
           for (const item of cat.items) {
@@ -166,8 +164,8 @@ export function MenuTrackersStrip({ variant = "cards" }: MenuTrackersStripProps)
                 )}
 
                 {/* Floating Top-Left BrandLogo Pill */}
-                <div className="absolute top-2 left-2 rounded-full bg-white/95 dark:bg-zinc-900/95 p-0.5 shadow-sm ring-1 ring-black/10">
-                  <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="sm" />
+                <div className="absolute top-2.5 left-2.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 p-0.5 shadow-md ring-1 ring-black/10">
+                  <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="md" />
                 </div>
 
                 {/* Floating Top-Right Status / Rating Badge */}
