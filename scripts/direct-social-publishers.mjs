@@ -229,6 +229,81 @@ function isMetaRateLimitError(data) {
   );
 }
 
+function formatMetaError(data, status = 500) {
+  const err = data?.error;
+  if (!err) return `HTTP ${status}`;
+  const parts = [err.message || `HTTP ${status}`];
+  if (err.code != null) parts.push(`code=${err.code}`);
+  if (err.error_subcode != null) parts.push(`subcode=${err.error_subcode}`);
+  if (err.error_user_msg) parts.push(`(${err.error_user_msg})`);
+  return parts.join(" ");
+}
+
+function normalizeCaptionMatchKey(text = "") {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "")
+    .slice(0, 40);
+}
+
+/**
+ * Meta Graph API frequently returns Code 4 ("Application request limit reached")
+ * or a transient 5xx on `media_publish` even though the post ACTUALLY published
+ * ("ghost success"). Reconcile against the user's recent feed before retrying so
+ * we record the real ID, avoid duplicate posts, and still trigger Story cross-posts.
+ */
+async function reconcileRecentInstagramPost({ userId, accessToken, caption, sinceMs }) {
+  try {
+    await sleep(6000);
+    const res = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(
+        userId
+      )}/media?fields=id,caption,timestamp&limit=5&access_token=${encodeURIComponent(accessToken)}`
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !Array.isArray(data?.data)) return null;
+    const expectedKey = normalizeCaptionMatchKey(caption);
+    for (const item of data.data) {
+      const ts = Date.parse(item?.timestamp || "");
+      if (!Number.isFinite(ts) || ts < sinceMs - 30_000) continue;
+      const itemKey = normalizeCaptionMatchKey(item?.caption || "");
+      if (
+        expectedKey.length >= 12 &&
+        itemKey &&
+        (itemKey.startsWith(expectedKey.slice(0, 24)) ||
+          expectedKey.startsWith(itemKey.slice(0, 24)))
+      ) {
+        return item.id;
+      }
+    }
+  } catch {
+    // Non-fatal reconciliation error
+  }
+  return null;
+}
+
+async function reconcileRecentInstagramStory({ userId, accessToken, sinceMs }) {
+  try {
+    await sleep(6000);
+    const res = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(
+        userId
+      )}/stories?fields=id,timestamp&limit=5&access_token=${encodeURIComponent(accessToken)}`
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !Array.isArray(data?.data)) return null;
+    for (const item of data.data) {
+      const ts = Date.parse(item?.timestamp || "");
+      if (Number.isFinite(ts) && ts >= sinceMs - 30_000 && item?.id) {
+        return item.id;
+      }
+    }
+  } catch {
+    // Non-fatal reconciliation error
+  }
+  return null;
+}
+
 function buildWsrvNormalizedUrl(rawUrl, { w = 1080, h = 1080, fit = "cover", cbg = "" } = {}) {
   if (!rawUrl || typeof rawUrl !== "string") return null;
   if (/^https?:\/\/(?:wsrv\.nl|images\.weserv\.nl)\//i.test(rawUrl)) return null;
@@ -382,32 +457,49 @@ export async function publishToInstagramDirect({
         return { ok: false, error: lastError };
       }
 
-      // 3. Publish container (with transient rate-limit backoff so valid containers aren't discarded)
+      // 3. Publish container (reconcile ghost-success Code 4 before ever retrying)
       const pubBody = new URLSearchParams({
         creation_id: createData.id,
         access_token: accessToken,
       });
+      const publishStartedMs = Date.now();
       let pubRes = null;
       let pubData = {};
-      for (let pubAttempt = 0; pubAttempt < 3; pubAttempt++) {
+      for (let pubAttempt = 0; pubAttempt < 2; pubAttempt++) {
         pubRes = await fetch(
           `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
           { method: "POST", body: pubBody }
         );
         pubData = await pubRes.json().catch(() => ({}));
         if (pubRes.ok && pubData.id) break;
-        if (isMetaRateLimitError(pubData) && pubAttempt < 2) {
-          const waitSec = (pubAttempt + 1) * 15;
+
+        // Meta often publishes the post anyway when returning Code 4 / 5xx ("ghost success")
+        if (isMetaRateLimitError(pubData) || pubRes.status >= 500) {
           console.warn(
-            `⚠️  Instagram media_publish hit transient rate limit; waiting ${waitSec}s and retrying same container...`
+            `⚠️  Instagram media_publish returned ${formatMetaError(pubData, pubRes.status)}; checking if post already went live...`
           );
-          await sleep(waitSec * 1000);
-          continue;
+          const ghostId = await reconcileRecentInstagramPost({
+            userId,
+            accessToken,
+            caption: safeCaption,
+            sinceMs: publishStartedMs,
+          });
+          if (ghostId) {
+            console.log(`✅ Reconciled Instagram ghost-success post -> id=${ghostId}`);
+            return { ok: true, id: ghostId, imageUrl, reconciled: true };
+          }
+          if (pubAttempt === 0) {
+            console.warn(
+              "⚠️  Post not live yet; waiting 12s and retrying same container once..."
+            );
+            await sleep(12000);
+            continue;
+          }
         }
         break;
       }
       if (!pubRes?.ok || !pubData.id) {
-        lastError = pubData.error?.message || `HTTP ${pubRes?.status || 500}`;
+        lastError = formatMetaError(pubData, pubRes?.status || 500);
         if (i + 1 < attemptQueue.length) {
           console.warn(`⚠️  Instagram publish failed (${lastError}); retrying next image...`);
           continue;
@@ -531,11 +623,12 @@ export async function publishToInstagramStoryDirect({
         return { ok: false, error: lastError };
       }
 
-      // 3. Publish Story container (with transient rate-limit retry)
+      // 3. Publish Story container (reconcile ghost-success Code 4 before ever retrying)
       const pubBody = new URLSearchParams({
         creation_id: createData.id,
         access_token: accessToken,
       });
+      const storyPublishStartedMs = Date.now();
       let pubRes = null;
       let pubData = {};
       for (let pubAttempt = 0; pubAttempt < 2; pubAttempt++) {
@@ -545,15 +638,34 @@ export async function publishToInstagramStoryDirect({
         );
         pubData = await pubRes.json().catch(() => ({}));
         if (pubRes.ok && pubData.id) break;
-        if (isMetaRateLimitError(pubData) && pubAttempt === 0) {
-          console.warn("⚠️  Instagram Story publish hit rate limit; waiting 15s and retrying...");
-          await sleep(15000);
-          continue;
+        if (isMetaRateLimitError(pubData) || pubRes.status >= 500) {
+          console.warn(
+            `⚠️  Instagram Story publish returned ${formatMetaError(pubData, pubRes.status)}; checking if Story went live...`
+          );
+          const ghostStoryId = await reconcileRecentInstagramStory({
+            userId,
+            accessToken,
+            sinceMs: storyPublishStartedMs,
+          });
+          if (ghostStoryId) {
+            console.log(`✅ Reconciled Instagram Story ghost-success -> id=${ghostStoryId}`);
+            return {
+              ok: true,
+              id: ghostStoryId,
+              mediaType: media.kind,
+              mediaUrl: media.url,
+              reconciled: true,
+            };
+          }
+          if (pubAttempt === 0) {
+            await sleep(12000);
+            continue;
+          }
         }
         break;
       }
       if (!pubRes?.ok || !pubData.id) {
-        lastError = pubData.error?.message || `HTTP ${pubRes?.status || 500}`;
+        lastError = formatMetaError(pubData, pubRes?.status || 500);
         if (i + 1 < candidates.length) {
           console.warn(`⚠️  Instagram Story publish failed (${lastError}); retrying next...`);
           continue;
