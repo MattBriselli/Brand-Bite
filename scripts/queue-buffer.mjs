@@ -1195,8 +1195,8 @@ async function validateSocialImageUrl(url, usedImageUrls = new Set(), itemContex
     if (dims) {
       if (dims.width < 320 || dims.height < 320) return null;
       const ratio = dims.width / dims.height;
-      // Instagram requires aspect ratio between 4:5 (0.80) and 1.91:1 (1.91)
-      if (ratio < 0.78 || ratio > 1.92) return null;
+      // Instagram strictly requires aspect ratio between 4:5 (0.80) and 1.91:1 (1.91)
+      if (ratio < 0.805 || ratio > 1.905) return null;
     }
     return trimmed;
   } catch {
@@ -1976,9 +1976,9 @@ async function main() {
         `📬 Loaded ${dropEmailItems.length} actionable brand-direct email drop(s) with verified images into candidate pool.`
       );
     }
-    const recentPublishedTopics = await loadRecentPublishedTopics({ now });
+    const recentPublishedTopics = await loadRecentPublishedTopics({ now, windowDays: 21 });
     console.log(
-      `🛡️  Loaded ${recentPublishedTopics.length} published topic record(s) from the last 7 days for same-week deduplication.`
+      `🛡️  Loaded ${recentPublishedTopics.length} published topic record(s) from the last 21 days for topic deduplication.`
     );
 
     // Check for an eligible special day / food holiday / heavy deal wave / category blitz
@@ -2329,11 +2329,14 @@ async function main() {
           process.argv.includes("--ig-story") ||
           process.env.IG_ALSO_POST_STORY === "true";
         if (result.ok && wantStory && imageAttempts.length > 0) {
+          const primaryStoryImg = result.imageUrl || imageAttempts[0];
+          const storyAttempts = Array.from(
+            new Set([primaryStoryImg, ...imageAttempts].filter(Boolean))
+          );
           const storyRes = await publishToInstagramStoryDirect({
             userId: creds.instagram.userId,
             accessToken: creds.instagram.accessToken,
-            mediaUrl: imageAttempts[0],
-            mediaType: "IMAGE",
+            imageAttempts: storyAttempts,
           });
           if (storyRes?.ok) {
             console.log(`📖 Cross-posted to Instagram Story (id=${storyRes.id})`);

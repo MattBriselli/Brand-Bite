@@ -3702,9 +3702,9 @@ async function handleSynthesizeArticleRequest(request, env) {
     "RULES:",
     "1. HEADLINE (`title`): Write a specific, high-intent, click-worthy headline (45 to 85 chars) that matches what real food fans search for: lead with Brand + Specific Menu Item/Offer + Key Hook/Year (e.g., 'Krispy Kreme Rudolph Doughnuts (2026): Flavors, Dates & Where to Find'). For multi-brand daily roundups (`mode: 'roundup'`), ALWAYS frame it as our recurring series starting with 'The Daily Bite: ' followed by the 2 to 3 sharpest drops/deals joined cleanly with '&' (e.g., 'The Daily Bite: Burger King Peanuts Menu, Arby’s BOGO & Shake Shack Free Shack') — NEVER output a raw comma-separated list with a parenthetical date like '(Dec 5, 2026)'. NEVER write vague generic titles or copy first-person 'I Tried...' headlines.",
     "2. SEO TITLE (`seoTitle`): Provide a crisp 48 to 58 character Google Search title that front-loads the exact Brand + Item + Intent + Month/Year. No '| BrandBite' suffix.",
-    "3. META SUBTITLE (`subtitle`): Write a concrete, scannable 135 to 155 character summary packed with verified specifics — exact item/flavor names, prices, launch/end dates, and any verified promo code. NEVER write vague fluff or publisher boilerplate.",
-    "4. 10-SECOND TAKEAWAY (`tldr`): Write 1 to 2 ultra-punchy sentences (max 280 chars) that give a skimmer the entire story immediately: exact item/drop, price, dates, verified promo code (in backticks like `CODE`), and standout pick. ZERO filler intros like 'The holiday season is upon us'.",
-    "5. QUICK FACTS (`quickFacts`): Extract ONLY explicitly verified facts from the source text into {\"launchDate\":null,\"endDate\":null,\"price\":null,\"promoCode\":null,\"whereToGet\":null,\"dietaryNote\":null}. Use null for anything not stated in the source — never guess. Put dairy-free / oat-milk / plant-based / gluten-free notes into `dietaryNote` when relevant.",
+    "3. META SUBTITLE (`subtitle`): Write a concrete, scannable 135 to 155 character summary packed with verified specifics — exact item/flavor names, prices, launch/end dates, and any verified promo code. NEVER write vague fluff, publisher boilerplate, or mention missing info (never say 'no promo code available' or 'prices not specified' — simply omit fields that aren't in the source).",
+    "4. 10-SECOND TAKEAWAY (`tldr`): Write 1 to 2 ultra-punchy sentences (max 280 chars) that give a skimmer the entire story immediately: exact item/drop, standout flavors, and any stated price, dates, or verified promo code (in backticks like `CODE`). If price or promo code isn't stated, omit it completely — NEVER write 'no promo code available' or 'prices not specified'. ZERO filler intros like 'The holiday season is upon us'.",
+    "5. QUICK FACTS (`quickFacts`): Extract ONLY explicitly verified facts from the source text into {\"launchDate\":null,\"endDate\":null,\"price\":null,\"promoCode\":null,\"whereToGet\":null,\"dietaryNote\":null}. Use null for anything not stated in the source — never guess. `whereToGet` MUST be a short human-readable place (e.g., 'Participating Burger King locations & the BK app'), NEVER a raw URL like 'https://bk.com'. Put dairy-free / oat-milk / plant-based / gluten-free notes into `dietaryNote` when relevant.",
     "6. SCANNABLE SECTIONS (`sections`): Instead of a wall of prose paragraphs, organize the article into 2 to 3 crisp, skimmable sections! Each section is either:",
     "   - A bulleted breakdown: {\"heading\":\"Full Flavor Lineup\",\"style\":\"list\",\"items\":[\"**Item Name:** Concrete details, price, flavor notes...\", ...]} (2 to 5 tight bullets, each starting with a **Bold Label:**).",
     "   - OR, when the source ranks/compares hits vs. misses or try vs. skip: {\"heading\":\"Quick Verdict: Worth Buying vs. Skip\",\"style\":\"try-skip\",\"tryItems\":[\"**Item:** Why it hits...\"],\"skipItems\":[\"**Item:** Why to skip...\"]}.",
@@ -3721,7 +3721,7 @@ async function handleSynthesizeArticleRequest(request, env) {
           `Write a rich BrandBite roundup article covering: ${sourceTitle}`,
           `Important: Name the top 2–3 real brands and their biggest specific deals/drops right in 'title', 'seoTitle', and 'subtitle' (skip any non-food filler).`,
           `Category/Type: ${articleType}`,
-          `Verified promo codes found: ${promoCodes.length ? promoCodes.join(", ") : "none"}`,
+          ...(promoCodes.length ? [`Verified promo codes found: ${promoCodes.join(", ")}`] : []),
           `Source articles read (summarize the REAL details of each, not just the headlines):`,
           ...roundupSources.map(
             (s, i) =>
@@ -3734,7 +3734,7 @@ async function handleSynthesizeArticleRequest(request, env) {
           `Article Type: ${articleType}`,
           `Original Source: ${sourceName || "Source"}${sourceUrl ? ` (${sourceUrl})` : ""}`,
           `Original Headline: ${sourceTitle}`,
-          `Verified promo codes found: ${promoCodes.length ? promoCodes.join(", ") : "none"}`,
+          ...(promoCodes.length ? [`Verified promo codes found: ${promoCodes.join(", ")}`] : []),
           `Extracted full source article text:\n${extractedText}`,
         ].join("\n\n");
 
@@ -3822,7 +3822,12 @@ async function handleSynthesizeArticleRequest(request, env) {
           ? Object.fromEntries(
               ["launchDate", "endDate", "price", "promoCode", "whereToGet", "dietaryNote"]
                 .map((k) => [k, cleanText(rawFacts[k] || "", k === "dietaryNote" ? 130 : 90)])
-                .filter(([, v]) => Boolean(v) && !/^(null|none|n\/a|unknown|tbd)$/i.test(v))
+                .filter(
+                  ([k, v]) =>
+                    Boolean(v) &&
+                    !/^(null|none|n\/a|unknown|tbd|not specified|not announced)$/i.test(v) &&
+                    !(k === "whereToGet" && /^https?:\/\/\S+$/i.test(v))
+                )
             )
           : null;
         return jsonResponse(

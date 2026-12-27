@@ -222,6 +222,28 @@ function sanitizeInstagramCaption(raw = "") {
     .trim();
 }
 
+function isMetaRateLimitError(data) {
+  return (
+    data?.error?.code === 4 ||
+    /request limit reached|too many calls/i.test(data?.error?.message || "")
+  );
+}
+
+function buildWsrvNormalizedUrl(rawUrl, { w = 1080, h = 1080, fit = "cover", cbg = "" } = {}) {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  if (/^https?:\/\/(?:wsrv\.nl|images\.weserv\.nl)\//i.test(rawUrl)) return null;
+  const params = new URLSearchParams({
+    url: rawUrl,
+    w: String(w),
+    h: String(h),
+    fit,
+    output: "jpg",
+    q: "88",
+  });
+  if (cbg) params.set("cbg", cbg);
+  return `https://wsrv.nl/?${params.toString()}`;
+}
+
 export async function publishToInstagramDirect({
   userId,
   accessToken,
@@ -260,8 +282,15 @@ export async function publishToInstagramDirect({
   const userTagsJson = buildInstagramUserTagsParam(userTags);
   let lastError = "No image URL provided";
 
-  for (let i = 0; i < productImageAttempts.length; i++) {
-    const imageUrl = productImageAttempts[i];
+  // Build attempt queue dynamically so an aspect-ratio / format rejection can
+  // immediately retry the same real product photo normalized to 1080x1080 JPEG.
+  const attemptQueue = productImageAttempts.map((url) => ({
+    url,
+    normalizedFallback: false,
+  }));
+
+  for (let i = 0; i < attemptQueue.length; i++) {
+    const { url: imageUrl, normalizedFallback } = attemptQueue[i];
     try {
       // 1. Create media container (with optional verified photo user_tags + safe fallback)
       const createContainer = async (withTags) => {
@@ -277,9 +306,7 @@ export async function publishToInstagramDirect({
             { method: "POST", body: createBody }
           );
           const createData = await createRes.json().catch(() => ({}));
-          const isRateLimit =
-            createData.error?.code === 4 ||
-            /request limit reached|too many calls/i.test(createData.error?.message || "");
+          const isRateLimit = isMetaRateLimitError(createData);
           if (isRateLimit && attempt === 0) {
             console.warn("⚠️  Meta Graph API transient rate limit; waiting 15s and retrying once...");
             await sleep(15000);
@@ -296,9 +323,19 @@ export async function publishToInstagramDirect({
       };
 
       let createAttempt = await createContainer(Boolean(userTagsJson));
-      if (!createAttempt.ok && userTagsJson && !createAttempt.isRateLimit) {
+      const initialErrMsg = createAttempt.data?.error?.message || "";
+      const isAspectOrMediaErr =
+        /aspect ratio is not supported|only photo or video|image format|could not be fetched|media download/i.test(
+          initialErrMsg
+        );
+      if (
+        !createAttempt.ok &&
+        userTagsJson &&
+        !createAttempt.isRateLimit &&
+        !isAspectOrMediaErr
+      ) {
         console.warn(
-          `⚠️  Instagram rejected user_tags (${createAttempt.data.error?.message || `HTTP ${createAttempt.status}`}); retrying without photo tags...`
+          `⚠️  Instagram rejected user_tags (${initialErrMsg || `HTTP ${createAttempt.status}`}); retrying without photo tags...`
         );
         createAttempt = await createContainer(false);
       }
@@ -306,7 +343,21 @@ export async function publishToInstagramDirect({
       const createData = createAttempt.data;
       if (!createAttempt.ok) {
         lastError = createData.error?.message || `HTTP ${createAttempt.status}`;
-        if (i + 1 < productImageAttempts.length) {
+        if (!normalizedFallback && /aspect ratio is not supported|image format|only photo|could not be fetched/i.test(lastError)) {
+          const normalized = buildWsrvNormalizedUrl(imageUrl, {
+            w: 1080,
+            h: 1080,
+            fit: "cover",
+          });
+          if (normalized && !attemptQueue.some((a) => a.url === normalized)) {
+            console.warn(
+              `⚠️  Instagram rejected image (${lastError}); retrying with 1:1 normalized JPEG...`
+            );
+            attemptQueue.splice(i + 1, 0, { url: normalized, normalizedFallback: true });
+            continue;
+          }
+        }
+        if (i + 1 < attemptQueue.length) {
           console.warn(`⚠️  Instagram rejected image (${lastError}); retrying next image...`);
           continue;
         }
@@ -324,26 +375,40 @@ export async function publishToInstagramDirect({
       );
       if (!poll.ok) {
         lastError = poll.error;
-        if (i + 1 < productImageAttempts.length) {
+        if (i + 1 < attemptQueue.length) {
           console.warn(`⚠️  Instagram container failed (${lastError}); retrying next image...`);
           continue;
         }
         return { ok: false, error: lastError };
       }
 
-      // 3. Publish container
+      // 3. Publish container (with transient rate-limit backoff so valid containers aren't discarded)
       const pubBody = new URLSearchParams({
         creation_id: createData.id,
         access_token: accessToken,
       });
-      const pubRes = await fetch(
-        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
-        { method: "POST", body: pubBody }
-      );
-      const pubData = await pubRes.json().catch(() => ({}));
-      if (!pubRes.ok || !pubData.id) {
-        lastError = pubData.error?.message || `HTTP ${pubRes.status}`;
-        if (i + 1 < productImageAttempts.length) {
+      let pubRes = null;
+      let pubData = {};
+      for (let pubAttempt = 0; pubAttempt < 3; pubAttempt++) {
+        pubRes = await fetch(
+          `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
+          { method: "POST", body: pubBody }
+        );
+        pubData = await pubRes.json().catch(() => ({}));
+        if (pubRes.ok && pubData.id) break;
+        if (isMetaRateLimitError(pubData) && pubAttempt < 2) {
+          const waitSec = (pubAttempt + 1) * 15;
+          console.warn(
+            `⚠️  Instagram media_publish hit transient rate limit; waiting ${waitSec}s and retrying same container...`
+          );
+          await sleep(waitSec * 1000);
+          continue;
+        }
+        break;
+      }
+      if (!pubRes?.ok || !pubData.id) {
+        lastError = pubData.error?.message || `HTTP ${pubRes?.status || 500}`;
+        if (i + 1 < attemptQueue.length) {
           console.warn(`⚠️  Instagram publish failed (${lastError}); retrying next image...`);
           continue;
         }
@@ -353,7 +418,7 @@ export async function publishToInstagramDirect({
       return { ok: true, id: pubData.id, imageUrl };
     } catch (err) {
       lastError = err.message;
-      if (i + 1 < productImageAttempts.length) {
+      if (i + 1 < attemptQueue.length) {
         console.warn(`⚠️  Instagram attempt error (${lastError}); retrying next image...`);
       }
     }
@@ -363,7 +428,6 @@ export async function publishToInstagramDirect({
 }
 
 /**
- * EXPERIMENTAL (UNTESTED & UNPOLISHED — NOT WIRED INTO AUTOMATED WORKFLOWS):
  * Publish a 9:16 photo or video directly to Instagram Stories via Meta Graph API
  * (`media_type=STORIES`).
  *
@@ -376,11 +440,31 @@ export async function publishToInstagramStoryDirect({
   userId,
   accessToken,
   imageAttempts = [],
+  mediaUrl = null,
   videoUrl = null,
 }) {
+  const rawImages = [
+    ...(Array.isArray(imageAttempts) ? imageAttempts : []),
+    ...(mediaUrl ? [mediaUrl] : []),
+  ].filter((u) => typeof u === "string" && u.trim() && !/brandbite-avatar\.png/i.test(u));
+
+  // Frame photos into clean 9:16 (1080x1920) dark-espresso Story JPEGs first,
+  // with the raw source image kept right behind as a fallback.
+  const expandedImageUrls = [];
+  for (const raw of rawImages) {
+    const framed = buildWsrvNormalizedUrl(raw, {
+      w: 1080,
+      h: 1920,
+      fit: "contain",
+      cbg: "1C1410",
+    });
+    if (framed && !expandedImageUrls.includes(framed)) expandedImageUrls.push(framed);
+    if (!expandedImageUrls.includes(raw)) expandedImageUrls.push(raw);
+  }
+
   const candidates = videoUrl
     ? [{ kind: "video", url: videoUrl }]
-    : imageAttempts.map((url) => ({ kind: "image", url }));
+    : expandedImageUrls.map((url) => ({ kind: "image", url }));
 
   if (candidates.length === 0) {
     return { ok: false, error: "No Story image or video URL provided" };
@@ -391,7 +475,7 @@ export async function publishToInstagramStoryDirect({
   for (let i = 0; i < candidates.length; i++) {
     const media = candidates[i];
     try {
-      // 1. Create STORIES media container
+      // 1. Create STORIES media container (with rate-limit retry)
       const createBody = new URLSearchParams({
         media_type: "STORIES",
         access_token: accessToken,
@@ -402,13 +486,24 @@ export async function publishToInstagramStoryDirect({
         createBody.set("image_url", media.url);
       }
 
-      const createRes = await fetch(
-        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
-        { method: "POST", body: createBody }
-      );
-      const createData = await createRes.json().catch(() => ({}));
-      if (!createRes.ok || !createData.id) {
-        lastError = createData.error?.message || `HTTP ${createRes.status}`;
+      let createRes = null;
+      let createData = {};
+      for (let attempt = 0; attempt < 2; attempt++) {
+        createRes = await fetch(
+          `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media`,
+          { method: "POST", body: createBody }
+        );
+        createData = await createRes.json().catch(() => ({}));
+        if (createRes.ok && createData.id) break;
+        if (isMetaRateLimitError(createData) && attempt === 0) {
+          console.warn("⚠️  Instagram Story create hit rate limit; waiting 15s and retrying...");
+          await sleep(15000);
+          continue;
+        }
+        break;
+      }
+      if (!createRes?.ok || !createData.id) {
+        lastError = createData.error?.message || `HTTP ${createRes?.status || 500}`;
         if (i + 1 < candidates.length) {
           console.warn(`⚠️  Instagram Story rejected media (${lastError}); retrying next...`);
           continue;
@@ -436,18 +531,29 @@ export async function publishToInstagramStoryDirect({
         return { ok: false, error: lastError };
       }
 
-      // 3. Publish Story container
+      // 3. Publish Story container (with transient rate-limit retry)
       const pubBody = new URLSearchParams({
         creation_id: createData.id,
         access_token: accessToken,
       });
-      const pubRes = await fetch(
-        `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
-        { method: "POST", body: pubBody }
-      );
-      const pubData = await pubRes.json().catch(() => ({}));
-      if (!pubRes.ok || !pubData.id) {
-        lastError = pubData.error?.message || `HTTP ${pubRes.status}`;
+      let pubRes = null;
+      let pubData = {};
+      for (let pubAttempt = 0; pubAttempt < 2; pubAttempt++) {
+        pubRes = await fetch(
+          `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(userId)}/media_publish`,
+          { method: "POST", body: pubBody }
+        );
+        pubData = await pubRes.json().catch(() => ({}));
+        if (pubRes.ok && pubData.id) break;
+        if (isMetaRateLimitError(pubData) && pubAttempt === 0) {
+          console.warn("⚠️  Instagram Story publish hit rate limit; waiting 15s and retrying...");
+          await sleep(15000);
+          continue;
+        }
+        break;
+      }
+      if (!pubRes?.ok || !pubData.id) {
+        lastError = pubData.error?.message || `HTTP ${pubRes?.status || 500}`;
         if (i + 1 < candidates.length) {
           console.warn(`⚠️  Instagram Story publish failed (${lastError}); retrying next...`);
           continue;

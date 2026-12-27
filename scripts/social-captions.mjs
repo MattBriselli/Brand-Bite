@@ -106,13 +106,27 @@ function clampAtSentence(text = "", maxChars = 340) {
 }
 
 const VAGUE_FILLER_SENTENCE_RE =
-  /(?:have not been announced|has not been announced|not yet been announced|details are not available|pricing (?:and availability )?(?:details )?(?:are|is) not available|visit [^.]* for more information|for more information[^.]*visit|check out the details on\b|according to recent reports|stay tuned for more details|spotted this at your local)/i;
+  /(?:have not been announced|has not been announced|not yet been announced|details are not available|pricing (?:and availability )?(?:details )?(?:are|is) not available|visit [^.]* for more information|for more information[^.]*visit|check (?:out )?the (?:official [^.]* website|details on\b)|according to recent reports|stay tuned for more details|spotted this at your local)/i;
+
+const NEGATIVE_MISSING_INFO_CLAUSE_RE =
+  /(?:,\s*)?(?:\b(?:with|and|but)\s+)?(?:no (?:verified )?promo codes?(?:\s+(?:is|are))?\s*(?:available|needed|required|found)?|pric(?:es?|ing)\s+(?:are|is)?\s*(?:not\s+(?:specified|announced|disclosed|available)|varies?(?:\s+by\s+location)?))(?=[,.;!?]|\s|$)/gi;
 
 function stripVagueFillerSentences(text = "") {
   const clean = String(text || "").replace(/\s+/g, " ").trim();
   if (!clean) return "";
   const sentences = clean.split(/(?<=[.!?])\s+/);
-  const kept = sentences.filter((s) => s.trim() && !VAGUE_FILLER_SENTENCE_RE.test(s));
+  const kept = sentences
+    .filter((s) => s.trim() && !VAGUE_FILLER_SENTENCE_RE.test(s))
+    .map((s) =>
+      s
+        .replace(NEGATIVE_MISSING_INFO_CLAUSE_RE, "")
+        .replace(/,\s*(?=[.!?])/g, "")
+        .replace(/,\s*,+/g, ",")
+        .replace(/\s+([.,;!?])/g, "$1")
+        .replace(/\s{2,}/g, " ")
+        .trim()
+    )
+    .filter((s) => s.length >= 12);
   return kept.join(" ").trim();
 }
 
@@ -177,6 +191,8 @@ function formatTextForChannel(text, service) {
     .replace(/https?:\/\/\S+/gi, "")
     // Clean dangling colon or dash right before where the URL used to be
     .replace(/[:–—-]\s*$/gm, "")
+    // Drop any quick-fact lines whose value became empty after stripping a raw URL (e.g. "📍 Where")
+    .replace(/^[ \t]*(?:📍|💵|🗓️|🏷️)\s*(?:Where|Price|When|Promo code)\s*$/gim, "")
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -476,7 +492,13 @@ function buildRichPlatformCaptions({
       .join(" • ");
     if (windowText) factBullets.push(`🗓️ When: ${windowText}`);
   }
-  if (qf.whereToGet) factBullets.push(`📍 Where: ${qf.whereToGet}`);
+  const cleanWhere = qf.whereToGet
+    ? String(qf.whereToGet)
+        .replace(/https?:\/\/\S+/gi, "")
+        .replace(/\s+/g, " ")
+        .trim()
+    : "";
+  if (cleanWhere.length >= 3) factBullets.push(`📍 Where: ${cleanWhere}`);
   if (primaryCode) {
     factBullets.push(
       `🏷️ Promo code: ${primaryCode}${
