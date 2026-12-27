@@ -12,31 +12,12 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { ARTICLES, type Article } from "@/data/articles";
-import type { LiveFeedItem } from "@/data/live-feed-types";
 import {
   COUNTRY_BY_CODE,
   TRACKED_COUNTRIES,
-  detectDropCountry,
-  detectDropTimeline,
   type DropTimeline,
+  type MapDropEntry,
 } from "@/lib/global-drops";
-
-interface MapDropEntry {
-  id: string;
-  countryCode: string;
-  timeline: DropTimeline;
-  title: string;
-  brand: string;
-  brandSlug: string;
-  dateLabel: string;
-  publishedMs: number;
-  image: string | null;
-  href: string;
-  isExternal: boolean;
-  sourceLabel: string;
-  isOriginal: boolean;
-}
 
 const TIMELINE_META: Record<
   DropTimeline,
@@ -63,76 +44,14 @@ const TIMELINE_META: Record<
 };
 
 interface GlobalDropsMapProps {
-  liveItems: LiveFeedItem[];
+  drops: MapDropEntry[];
 }
 
-export function GlobalDropsMap({ liveItems }: GlobalDropsMapProps) {
+export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
   const [selectedCountry, setSelectedCountry] = useState<string>("ALL");
   const [timelineFilter, setTimelineFilter] = useState<"all" | DropTimeline>("all");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(24);
-
-  const allDrops = useMemo<MapDropEntry[]>(() => {
-    const out: MapDropEntry[] = [];
-    const seen = new Set<string>();
-    const nowMs = Date.now();
-
-    for (const article of ARTICLES as Article[]) {
-      const publishedMs = Date.parse(article.publishedTimestamp || article.publishedAt) || 0;
-      const countryCode = detectDropCountry(article.title, article.excerpt);
-      const timeline = detectDropTimeline(article.title, article.excerpt, publishedMs, nowMs);
-      const key = `orig:${article.slug}`;
-      seen.add(key);
-      out.push({
-        id: key,
-        countryCode,
-        timeline,
-        title: article.title,
-        brand: article.brand,
-        brandSlug: article.brandSlug,
-        dateLabel: article.publishedDateFormatted || article.publishedAt,
-        publishedMs,
-        image: article.image || null,
-        href: `/reviews/${article.slug}`,
-        isExternal: false,
-        sourceLabel: "BrandBite Original",
-        isOriginal: true,
-      });
-    }
-
-    for (const item of liveItems) {
-      if (!item?.title) continue;
-      const publishedMs = Date.parse(item.publishedAt) || 0;
-      const countryCode = detectDropCountry(item.title, item.excerpt || "");
-      const timeline = detectDropTimeline(item.title, item.excerpt || "", publishedMs, nowMs);
-      const cleanTitle = item.title.replace(/\s+-\s+[^-]+$/, "").trim();
-      const key = `${countryCode}:${cleanTitle.toLowerCase().slice(0, 48)}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({
-        id: `live:${item.id}`,
-        countryCode,
-        timeline,
-        title: cleanTitle,
-        brand: item.brand,
-        brandSlug: item.brandSlug,
-        dateLabel: item.publishedFormatted,
-        publishedMs,
-        image: item.image || null,
-        href: item.url,
-        isExternal: true,
-        sourceLabel: item.sourceName,
-        isOriginal: false,
-      });
-    }
-
-    out.sort((a, b) => {
-      if (a.isOriginal !== b.isOriginal) return a.isOriginal ? -1 : 1;
-      return b.publishedMs - a.publishedMs;
-    });
-
-    return out;
-  }, [liveItems]);
 
   const timelineScopedDrops = useMemo(() => {
     if (timelineFilter === "all") return allDrops;

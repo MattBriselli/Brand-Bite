@@ -302,4 +302,6 @@ export const BRAND_DOMAINS: Record<string, string> = {
   "longhorn-steakhouse": "longhornsteakhouse.com",
   "pf-changs": "pfchangs.com",
   "tgi-fridays": "tgifridays.com",
+  "tiffs-treats": "cookiedelivery.com",
+  "sour-patch-kids": "sourpatchkids.com",
 };

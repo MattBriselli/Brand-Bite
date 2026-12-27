@@ -179,6 +179,26 @@ for (const pollFile of ["src/data/generated-polls.json", "src/data/evergreen-pol
 // 8. Check live-feed.json parses cleanly
 readJson("src/data/live-feed.json");
 
+// 9. Check brand-domains.ts and scripts/brand-ig-handles.mjs stay synced with canonical BRANDS
+const domainsRaw = readText("src/data/brand-domains.ts");
+const domainSlugs = new Set([...domainsRaw.matchAll(/"([a-z0-9-]+)"\s*:/g)].map((m) => m[1]));
+const missingDomains = [...canonicalBrandSlugs].filter((s) => !domainSlugs.has(s));
+if (missingDomains.length > 0) {
+  errors.push(
+    `BRANDS missing from src/data/brand-domains.ts (${missingDomains.length}): ${missingDomains.slice(0, 10).join(", ")}`
+  );
+}
+
+const handlesModule = await import(path.join(ROOT, "scripts/brand-ig-handles.mjs"));
+const igHandles = handlesModule.BRAND_IG_HANDLES || {};
+const bskyHandles = handlesModule.BLUESKY_VERIFIED_BRAND_HANDLES || {};
+for (const slug of Object.keys(igHandles)) {
+  checkBrandSlug("scripts/brand-ig-handles.mjs (BRAND_IG_HANDLES)", slug);
+}
+for (const slug of Object.keys(bskyHandles)) {
+  checkBrandSlug("scripts/brand-ig-handles.mjs (BLUESKY_VERIFIED_BRAND_HANDLES)", slug);
+}
+
 if (errors.length > 0) {
   console.error(`❌ Site integrity check failed (${errors.length} issue${errors.length === 1 ? "" : "s"}):`);
   for (const e of errors) console.error(`   - ${e}`);
@@ -188,5 +208,7 @@ if (errors.length > 0) {
 console.log(
   `✅ Site integrity verified (${canonicalBrandSlugs.size} brands, ${
     Array.isArray(autoOriginals) ? autoOriginals.length : 0
-  } auto-originals, 0 broken slugs/images/multi-codes).`
+  } auto-originals, ${Object.keys(igHandles).length} IG/Threads + ${
+    Object.keys(bskyHandles).length
+  } Bluesky handles, 0 broken slugs/images/multi-codes).`
 );

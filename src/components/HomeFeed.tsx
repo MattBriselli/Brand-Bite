@@ -13,8 +13,19 @@ import {
   ArticleType,
 } from "@/data/articles";
 import { getArticleContentTier } from "@/lib/content-tier";
-import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
 import { ComingSoonRadar } from "@/components/ComingSoonRadar";
+import { HomeLeadSpotlight } from "@/components/HomeLeadSpotlight";
+import { HomeSocialFollowBar } from "@/components/HomeSocialFollowBar";
+import { HomeDirectoryPreview } from "@/components/HomeDirectoryPreview";
+import {
+  HOME_FILTERS_STORAGE_KEY,
+  HOME_FOLLOW_STARTERS,
+  formatRelativeRecency,
+  type FeedMode,
+  type FeedSortMode,
+  type TimeRange,
+  type UnifiedCardItem,
+} from "@/lib/home-feed-utils";
 import type {
   LiveFeedItem,
   LiveFeedPayload,
@@ -119,85 +130,6 @@ import {
   useWatchlist,
   type CollaborativeRec,
 } from "@/lib/taste-profile";
-
-const HOME_FOLLOW_STARTERS = [
-  { slug: "ben-and-jerrys", name: "Ben & Jerry's" },
-  { slug: "mcdonalds", name: "McDonald's" },
-  { slug: "taco-bell", name: "Taco Bell" },
-  { slug: "trader-joes", name: "Trader Joe's" },
-  { slug: "starbucks", name: "Starbucks" },
-  { slug: "crumbl", name: "Crumbl" },
-  { slug: "dunkin", name: "Dunkin'" },
-  { slug: "chick-fil-a", name: "Chick-fil-A" },
-];
-
-type FeedMode = "unified" | "wire" | "editorial";
-type TimeRange = "all" | "week" | "day";
-type FeedSortMode = "for-you" | "latest" | "trending" | "brand-asc";
-
-interface UnifiedCardItem {
-  kind: "editorial" | "wire" | "sighting";
-  id: string;
-  title: string;
-  href: string;
-  isExternal: boolean;
-  type: ArticleType;
-  brand: string;
-  brandSlug: string;
-  category: Article["category"];
-  publishedAt: string;
-  publishedFormatted: string;
-  image: string | null;
-  imageAlt: string;
-  excerpt: string;
-  sourceId: string;
-  sourceName: string;
-  sourceBadgeColor: string;
-  isCrossover?: boolean;
-  crossoverBrands?: string[];
-  crossoverBrandSlugs?: string[];
-  editorialArticle?: Article;
-  wireItem?: LiveFeedItem;
-  sightingItem?: CommunitySighting;
-}
-
-const HOME_FILTERS_STORAGE_KEY = "brandbite:home-filters";
-
-function formatRelativeRecency(
-  publishedAt: string,
-  referenceNowMs: number,
-  fallback: string
-): { short: string; full: string; isRecent: boolean } {
-  const ts = Date.parse(publishedAt);
-  if (!Number.isFinite(ts) || !referenceNowMs) {
-    return { short: fallback, full: fallback, isRecent: false };
-  }
-  const diffMs = Math.max(0, referenceNowMs - ts);
-  const diffMins = Math.floor(diffMs / (1000 * 60));
-  if (diffMins < 60) {
-    if (diffMins <= 1) {
-      return { short: "Just now", full: "Just now", isRecent: true };
-    }
-    return { short: `${diffMins}m ago`, full: `${diffMins} min ago`, isRecent: true };
-  }
-  const diffHours = Math.floor(diffMins / 60);
-  if (diffHours < 24) {
-    return {
-      short: `${diffHours}h ago`,
-      full: `${diffHours} ${diffHours === 1 ? "hour" : "hours"} ago`,
-      isRecent: true,
-    };
-  }
-  const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 30) {
-    return {
-      short: `${diffDays}d ago`,
-      full: `${diffDays} ${diffDays === 1 ? "day" : "days"} ago`,
-      isRecent: false,
-    };
-  }
-  return { short: fallback, full: fallback, isRecent: false };
-}
 
 interface HomeFeedProps {
   liveOnly?: boolean;
@@ -1952,164 +1884,13 @@ export function HomeFeed({
     >
       <SearchParamsSync onChange={setUrlSearch} />
       {/* Compact Latest Original / Lead Dispatch Spotlight (homepage only) */}
-      {!liveOnly && (leadEditorial || leadWireDispatch) && (
-        <section aria-labelledby="hero-section-label">
-          {leadEditorial ? (
-            <article
-              onClick={(e) => {
-                const target = e.target as HTMLElement | null;
-                if (target?.closest("a, button")) return;
-                if (typeof window !== "undefined" && window.getSelection()?.toString()) return;
-                router.push(`/reviews/${leadEditorial.slug}`);
-              }}
-              className="group rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] overflow-hidden shadow-xs flex flex-col sm:flex-row items-stretch cursor-pointer transition-colors"
-            >
-              {leadHasImage && leadEditorial.image && (
-                <Link
-                  href={`/reviews/${leadEditorial.slug}`}
-                  className="sm:w-44 md:w-52 h-36 sm:h-auto shrink-0 overflow-hidden bg-[var(--bg-subtle)] block"
-                >
-                  <img
-                    src={leadEditorial.image}
-                    alt={leadEditorial.imageAlt}
-                    width={480}
-                    height={320}
-                    decoding="async"
-                    fetchPriority="high"
-                    onError={() => markImageBroken(leadEditorial.id)}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </Link>
-              )}
-              <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col justify-between gap-2.5">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                    {(() => {
-                      const heroTier = getArticleContentTier(leadEditorial);
-                      return (
-                        <span
-                          id="hero-section-label"
-                          className={`rounded-md px-2.5 py-0.5 uppercase tracking-wider font-extrabold ${heroTier.pillClasses}`}
-                        >
-                          {heroTier.shortLabel}
-                        </span>
-                      );
-                    })()}
-                    {leadEditorial.review && (
-                      <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-primary)] font-extrabold tabular-nums">
-                        {leadEditorial.review.rating.toFixed(1)}/10 • {leadEditorial.review.verdict}
-                      </span>
-                    )}
-                    <span className="text-[var(--text-secondary)] font-medium">
-                      {leadEditorial.publishedDateFormatted}
-                    </span>
-                  </div>
-
-                  <h1 className="text-lg sm:text-xl font-black text-[var(--text-primary)] leading-snug">
-                    <Link
-                      href={`/reviews/${leadEditorial.slug}`}
-                      className="hover:text-[var(--accent-brand)] transition-colors"
-                    >
-                      {leadEditorial.title}
-                    </Link>
-                  </h1>
-
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
-                    {leadEditorial.excerpt}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <Link
-                    href={`/reviews/${leadEditorial.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-brand)] px-3.5 py-1.5 text-xs font-bold text-white hover:opacity-90 transition-opacity"
-                  >
-                    Read Guide
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-
-                  <Link
-                    href="/reviews"
-                    className="text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--accent-brand)] transition-colors"
-                  >
-                    All Originals ({ARTICLES.length}) →
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ) : leadWireDispatch ? (
-            <article className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden shadow-xs flex flex-col sm:flex-row items-stretch">
-              {leadHasImage && leadWireDispatch.image && (
-                <a
-                  href={leadWireDispatch.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sm:w-44 md:w-52 h-36 sm:h-auto shrink-0 overflow-hidden bg-[var(--bg-subtle)] block"
-                >
-                  <img
-                    src={leadWireDispatch.image}
-                    alt={`${leadWireDispatch.brand} — ${leadWireDispatch.title}`}
-                    width={480}
-                    height={320}
-                    decoding="async"
-                    fetchPriority="high"
-                    onError={() => markImageBroken(leadWireDispatch.id)}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </a>
-              )}
-              <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col justify-between gap-2.5">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                    <span
-                      id="hero-section-label"
-                      className="inline-flex items-center gap-1 text-emerald-600 uppercase tracking-wider font-extrabold"
-                    >
-                      <Radio className="w-3.5 h-3.5" aria-hidden="true" />
-                      Latest on the Wire
-                    </span>
-                    <span
-                      className="rounded px-2 py-0.5 text-white"
-                      style={{ backgroundColor: leadWireDispatch.sourceBadgeColor }}
-                    >
-                      {leadWireDispatch.sourceName}
-                    </span>
-                    <span className="text-[var(--text-secondary)] font-medium">
-                      {leadWireDispatch.publishedFormatted}
-                    </span>
-                  </div>
-
-                  <h1 className="text-lg sm:text-xl font-black text-[var(--text-primary)] leading-snug">
-                    <a
-                      href={leadWireDispatch.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-[var(--accent-brand)] transition-colors"
-                    >
-                      {leadWireDispatch.title}
-                    </a>
-                  </h1>
-
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
-                    {leadWireDispatch.excerpt}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <a
-                    href={leadWireDispatch.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-brand)] px-3.5 py-1.5 text-xs font-bold text-white hover:opacity-90 transition-opacity"
-                  >
-                    Read at {leadWireDispatch.sourceName}
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ) : null}
-        </section>
+      {!liveOnly && (
+        <HomeLeadSpotlight
+          leadEditorial={leadEditorial}
+          leadWireDispatch={leadWireDispatch}
+          leadHasImage={leadHasImage}
+          onImageBroken={markImageBroken}
+        />
       )}
 
       {/* 2-Tier Personal Brand Hub Strip: Power-User "For You" OR Casual-Visitor "Picked For You" */}
@@ -2436,44 +2217,7 @@ export function HomeFeed({
             />
           )}
 
-          <section
-            aria-label="Follow BrandBite on social media"
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs"
-          >
-            <div className="min-w-0">
-              <p className="text-sm font-extrabold text-[var(--text-primary)]">
-                {getActiveSeasonalTheme().bannerEmoji} Save yourself 47 tabs of menu news
-              </p>
-              <p className="text-xs text-[var(--text-secondary)]">
-                Follow BrandBite for daily drive-thru drops, limited-time menus &amp; fun snack launches.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {SOCIAL_PROFILES.filter((p) => Boolean(p.url)).map((profile) => (
-                <a
-                  key={profile.id}
-                  href={profile.url!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSocialClick(profile.id)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors"
-                >
-                  <span>{profile.label}</span>
-                  <span className="hidden sm:inline text-[var(--text-secondary)] font-medium">
-                    {profile.handle}
-                  </span>
-                  <ExternalLink className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
-                </a>
-              ))}
-              <Link
-                href="/newsletter"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:opacity-90 px-3 py-1.5 text-xs font-bold text-white transition-opacity"
-              >
-                Weekly Newsletter
-              </Link>
-            </div>
-          </section>
+          <HomeSocialFollowBar />
         </>
       )}
 
@@ -3984,118 +3728,20 @@ export function HomeFeed({
           )}
       </section>
 
-      {/* A–Z Brand Directory Preview & FAQ (homepage only) */}
+      {/* A–Z Brand Directory Preview (homepage only) */}
       {!liveOnly && (
-        <>
-          <section
-            id="brands-directory"
-        aria-labelledby="brands-directory-heading"
-        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-6"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-          <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[var(--accent-brand)] flex items-center gap-1.5">
-              <Building2 className="w-4 h-4" aria-hidden="true" />
-              Index of Chains &amp; Snack Makers
-            </span>
-            <h2
-              id="brands-directory-heading"
-              className="section-headline font-black text-[var(--text-primary)] mt-1"
-            >
-              A–Z Brand &amp; Chain Directory
-            </h2>
-          </div>
-          <Link
-            href="/brands"
-            className="text-sm font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
-          >
-            Open Full Directory Page
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* Alphabet Filter Strip */}
-        <div className="tag-list" role="group" aria-label="Filter brands by first letter">
-          {availableLetters.map((letter) => {
-            const active = selectedLetter === letter;
-            return (
-              <button
-                key={letter}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedLetter(letter)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
-                  active
-                    ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
-                    : "bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:opacity-85"
-                }`}
-              >
-                {letter === "ACTIVE"
-                  ? "Most Active (20)"
-                  : letter === "ALL"
-                  ? "All Brands"
-                  : letter}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {visibleBrands.map((brand) => {
-            const count = brandCountsMap.get(brand.slug) || 0;
-            const isSelected = selectedBrandSlug === brand.slug;
-            return (
-              <div
-                key={brand.slug}
-                className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
-                  isSelected
-                    ? "border-[var(--accent-brand)] bg-[var(--bg-subtle)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--border-strong)]"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                      {brand.segment}
-                    </span>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
-                      {count} live {count === 1 ? "post" : "posts"}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-black text-[var(--text-primary)] mt-1">
-                    {brand.name}
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)] mt-1 line-clamp-2">
-                    {brand.signatureItem}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      trackBrandFilter(brand.slug);
-                      setFeedMode("unified");
-                      setSelectedBrandSlug(brand.slug);
-                      document.getElementById("feed")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="text-xs font-bold text-[var(--accent-brand)] hover:underline cursor-pointer"
-                  >
-                    {count > 0 ? `Filter ${brand.name} (${count})` : `Check ${brand.name}`}
-                  </button>
-                  <Link
-                    href={`/brands/${brand.slug}`}
-                    className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  >
-                    Brand Page →
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-        </>
+        <HomeDirectoryPreview
+          availableLetters={availableLetters}
+          selectedLetter={selectedLetter}
+          onSelectLetter={setSelectedLetter}
+          visibleBrands={visibleBrands}
+          brandCountsMap={brandCountsMap}
+          selectedBrandSlug={selectedBrandSlug}
+          onFilterBrand={(slug) => {
+            setFeedMode("unified");
+            setSelectedBrandSlug(slug);
+          }}
+        />
       )}
 
       {(() => {

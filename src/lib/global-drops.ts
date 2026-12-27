@@ -1,4 +1,25 @@
+import {
+  classifyRadarKind,
+  isLaunchedAnnouncement,
+} from "./radar-lifecycle";
+
 export type DropTimeline = "current" | "upcoming" | "past";
+
+export interface MapDropEntry {
+  id: string;
+  countryCode: string;
+  timeline: DropTimeline;
+  title: string;
+  brand: string;
+  brandSlug: string;
+  dateLabel: string;
+  publishedMs: number;
+  image: string | null;
+  href: string;
+  isExternal: boolean;
+  sourceLabel: string;
+  isOriginal: boolean;
+}
 
 export interface CountryMeta {
   code: string;
@@ -99,9 +120,6 @@ export function detectDropCountry(title: string, excerpt = ""): string {
   return "US";
 }
 
-const UPCOMING_RE =
-  /\b(?:2027\b|coming\s+soon|heading\s+to\s+stores|arriving\s+(?:in\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|winter|soon|early)|launching\s+(?:in\s+)?(?:january|february|2027)|set\s+to\s+(?:debut|launch|arrive|drop)|preview|early\s+2027|january\s+2027|january\s+finds|kicks\s+off\s+2027|on\s+january\s+\d+)\b/i;
-
 const CURRENT_WINDOW_MS = 21 * 24 * 60 * 60 * 1000;
 
 export function detectDropTimeline(
@@ -110,12 +128,120 @@ export function detectDropTimeline(
   publishedMs = 0,
   nowMs = Date.now()
 ): DropTimeline {
-  const clean = `${title} ${excerpt.slice(0, 160)}`;
-  if (UPCOMING_RE.test(clean) && (!publishedMs || nowMs - publishedMs <= 45 * 24 * 60 * 60 * 1000)) {
+  const radarKind = classifyRadarKind(title, excerpt, publishedMs, nowMs);
+  if (
+    radarKind === "coming-soon" &&
+    !isLaunchedAnnouncement(title, excerpt) &&
+    (!publishedMs || nowMs - publishedMs <= 45 * 24 * 60 * 60 * 1000)
+  ) {
     return "upcoming";
   }
   if (publishedMs && nowMs - publishedMs <= CURRENT_WINDOW_MS) {
     return "current";
   }
   return "past";
+}
+
+export function buildSlimMapDrops(
+  articles: Array<{
+    slug: string;
+    title: string;
+    excerpt?: string;
+    brand: string;
+    brandSlug: string;
+    publishedAt: string;
+    publishedTimestamp?: string;
+    publishedDateFormatted?: string;
+    image?: string | null;
+  }>,
+  liveItems: Array<{
+    id: string;
+    title: string;
+    excerpt?: string;
+    brand: string;
+    brandSlug: string;
+    publishedAt: string;
+    publishedFormatted: string;
+    image?: string | null;
+    url: string;
+    sourceName: string;
+  }>,
+  nowMs = Date.now()
+): MapDropEntry[] {
+  const out: MapDropEntry[] = [];
+  const seen = new Set<string>();
+
+  for (const article of articles) {
+    const publishedMs = Date.parse(article.publishedTimestamp || article.publishedAt) || 0;
+    const countryCode = detectDropCountry(article.title, article.excerpt || "");
+    const timeline = detectDropTimeline(article.title, article.excerpt || "", publishedMs, nowMs);
+    const key = `orig:${article.slug}`;
+    seen.add(key);
+    out.push({
+      id: key,
+      countryCode,
+      timeline,
+      title: article.title,
+      brand: article.brand,
+      brandSlug: article.brandSlug,
+      dateLabel: article.publishedDateFormatted || article.publishedAt,
+      publishedMs,
+      image: article.image || null,
+      href: `/reviews/${article.slug}`,
+      isExternal: false,
+      sourceLabel: "BrandBite Original",
+      isOriginal: true,
+    });
+  }
+
+  // Keep 100% of international drops & upcoming drops; cap US live-wire archive items
+  // to keep the /map HTML payload slim (~120 KB instead of ~2.4 MB).
+  let usCurrentCount = 0;
+  let usPastCount = 0;
+  const MAX_US_CURRENT = 260;
+  const MAX_US_PAST = 180;
+
+  for (const item of liveItems) {
+    if (!item?.title) continue;
+    const publishedMs = Date.parse(item.publishedAt) || 0;
+    const countryCode = detectDropCountry(item.title, item.excerpt || "");
+    const timeline = detectDropTimeline(item.title, item.excerpt || "", publishedMs, nowMs);
+    const cleanTitle = item.title.replace(/\s+-\s+[^-]+$/, "").trim();
+    const key = `${countryCode}:${cleanTitle.toLowerCase().slice(0, 48)}`;
+    if (seen.has(key)) continue;
+
+    if (countryCode === "US") {
+      if (timeline === "current") {
+        if (usCurrentCount >= MAX_US_CURRENT) continue;
+        usCurrentCount++;
+      } else if (timeline === "past") {
+        if (usPastCount >= MAX_US_PAST) continue;
+        usPastCount++;
+      }
+    }
+
+    seen.add(key);
+    out.push({
+      id: `live:${item.id}`,
+      countryCode,
+      timeline,
+      title: cleanTitle,
+      brand: item.brand,
+      brandSlug: item.brandSlug,
+      dateLabel: item.publishedFormatted,
+      publishedMs,
+      image: item.image || null,
+      href: item.url,
+      isExternal: true,
+      sourceLabel: item.sourceName,
+      isOriginal: false,
+    });
+  }
+
+  out.sort((a, b) => {
+    if (a.isOriginal !== b.isOriginal) return a.isOriginal ? -1 : 1;
+    return b.publishedMs - a.publishedMs;
+  });
+
+  return out;
 }
