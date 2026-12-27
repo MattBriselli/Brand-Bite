@@ -151,20 +151,20 @@ export function DealsPromoStrip({
         <section
           id="ending-soon"
           aria-labelledby="ending-soon-deals-heading"
-          className="scroll-mt-24 rounded-2xl border border-rose-500/35 bg-gradient-to-r from-rose-500/[0.07] via-[var(--bg-surface)] to-amber-500/[0.06] p-4 sm:p-5 shadow-xs space-y-3"
+          className="scroll-mt-24 rounded-3xl border theme-band p-4 sm:p-5 shadow-xs space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <CopyableTitle
               as="h2"
               id="ending-soon-deals-heading"
               anchor="ending-soon"
-              className="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 inline-flex items-center gap-1.5"
+              className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)] inline-flex items-center gap-1.5"
             >
               <Flame className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" aria-hidden="true" />
               Ending Soon · Next 48 Hours ({endingSoonDeals.length})
             </CopyableTitle>
             <span className="text-[11px] font-semibold text-[var(--text-secondary)] inline-flex items-center gap-1">
-              <Clock className="w-3 h-3 text-rose-500" aria-hidden="true" />
+              <Clock className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
               Live countdown — grab before they vanish
             </span>
           </div>
@@ -179,10 +179,10 @@ export function DealsPromoStrip({
               return (
                 <div
                   key={deal.id}
-                  className="rounded-xl border border-rose-500/25 hover:border-rose-500/60 bg-[var(--bg-surface)] px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors"
+                  className="rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors shadow-2xs"
                 >
                   {deal.image && !brokenImages.has(deal.id) ? (
-                    <div className="w-12 h-11 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0">
+                    <div className="w-14 h-12 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0">
                       <img
                         src={deal.image}
                         alt={`${deal.brand} — ${deal.headline}`}
@@ -301,7 +301,7 @@ export function DealsPromoStrip({
         <section
           id="verified-codes"
           aria-labelledby="verified-codes-heading"
-          className="scroll-mt-24 rounded-2xl border border-amber-500/35 bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs space-y-3"
+          className="scroll-mt-24 rounded-3xl border theme-band p-4 sm:p-5 shadow-xs space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -350,14 +350,14 @@ export function DealsPromoStrip({
               return (
                 <div
                   key={item.code}
-                  className={`h-full rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 overflow-hidden transition-colors ${
+                  className={`h-full rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 overflow-hidden transition-colors shadow-2xs ${
                     item.urgency.isEndingSoon
-                      ? "border-rose-500/40 bg-rose-500/[0.04] hover:border-rose-500"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)]"
+                      ? "border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] hover:border-[var(--accent-brand)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)]"
                   }`}
                 >
                   {item.image && !brokenImages.has(`code-${item.code}`) ? (
-                    <div className="w-12 h-11 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0">
+                    <div className="w-14 h-12 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0">
                       <img
                         src={item.image}
                         alt={`${item.brand} — ${item.label}`}

@@ -11,7 +11,7 @@ export function HomeSocialFollowBar() {
   return (
     <section
       aria-label="Follow BrandBite on social media"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs"
+      className="rounded-2xl border theme-band px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-xs"
     >
       <div className="min-w-0">
         <p className="text-sm font-extrabold text-[var(--text-primary)]">
@@ -30,7 +30,7 @@ export function HomeSocialFollowBar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackSocialClick(profile.id)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] transition-colors"
           >
             <span>{profile.label}</span>
             <span className="hidden sm:inline text-[var(--text-secondary)] font-medium">
@@ -41,7 +41,7 @@ export function HomeSocialFollowBar() {
         ))}
         <Link
           href="/newsletter"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:opacity-90 px-3 py-1.5 text-xs font-bold text-white transition-opacity"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] hover:bg-[var(--accent-brand-hover)] px-3 py-1.5 text-xs font-extrabold text-[var(--pill-active-text)] transition-colors shadow-2xs"
         >
           Weekly Newsletter
         </Link>

@@ -1,8 +1,10 @@
 /**
- * Single source of truth for BrandBite's seasonal site themes.
+ * Single source of truth for BrandBite's seasonal additive flair.
  *
- * To switch the entire site (palette, ribbon, ambient backdrop, mascot hat,
- * and header/hero emojis), change ACTIVE_SEASONAL_THEME below and deploy.
+ * House uniforms (Coral & Ink home, Cobalt & Butter alternate in brand-uniform.ts)
+ * ALWAYS own colors, mastheads, buttons, and section bands. Seasonal themes only
+ * layer non-clashing additive flair: mascot hat (color-checked against both coral
+ * and cobalt emblems), live/banner emoji, and uniform-neutral ambient particles.
  */
 
 export type SeasonalThemeId =
@@ -24,16 +26,16 @@ export interface SeasonalThemeConfig {
   liveEmoji: string;
   /** Shown in the home social follow bar. */
   bannerEmoji: string;
-  /** Accessory worn by the BrandBite burger mascot. */
+  /** Uniform-safe accessory worn by the BrandBite burger mascot. */
   mascotHat: MascotHatStyle;
-  /** Show the 4px seasonal ribbon along SiteHeader and SiteFooter. */
+  /** Reserved for optional uniform-aware accent ribbon (off by default so .uniform-top-bar stays clean). */
   showRibbon: boolean;
-  /** Show subtle GPU-composited ambient backdrop particles (confetti, snow, etc.). */
+  /** Show subtle GPU-composited uniform-neutral ambient backdrop particles (sparkles/snow). */
   showParticles: boolean;
 }
 
 /**
- * 👉 SWAP THIS ONE LINE TO CHANGE THE SITE THEME:
+ * 👉 SWAP THIS ONE LINE TO CHANGE THE SEASONAL FLAIR:
  */
 export const ACTIVE_SEASONAL_THEME: SeasonalThemeId = "new-years";
 
@@ -53,7 +55,7 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     liveEmoji: "🥂",
     bannerEmoji: "🥂",
     mascotHat: "party-hat",
-    showRibbon: true,
+    showRibbon: false,
     showParticles: true,
   },
   winter: {
@@ -62,7 +64,7 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     liveEmoji: "❄️",
     bannerEmoji: "❄️",
     mascotHat: "beanie",
-    showRibbon: true,
+    showRibbon: false,
     showParticles: true,
   },
   valentines: {
@@ -71,7 +73,7 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     liveEmoji: "💘",
     bannerEmoji: "💘",
     mascotHat: "none",
-    showRibbon: true,
+    showRibbon: false,
     showParticles: false,
   },
   spring: {
@@ -80,7 +82,7 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     liveEmoji: "🌸",
     bannerEmoji: "🌸",
     mascotHat: "none",
-    showRibbon: true,
+    showRibbon: false,
     showParticles: false,
   },
   summer: {
@@ -89,7 +91,7 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     liveEmoji: "☀️",
     bannerEmoji: "☀️",
     mascotHat: "none",
-    showRibbon: true,
+    showRibbon: false,
     showParticles: false,
   },
   halloween: {
@@ -98,7 +100,7 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     liveEmoji: "🎃",
     bannerEmoji: "🎃",
     mascotHat: "none",
-    showRibbon: true,
+    showRibbon: false,
     showParticles: false,
   },
   christmas: {
@@ -107,7 +109,7 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     liveEmoji: "🎄",
     bannerEmoji: "🎄",
     mascotHat: "santa-hat",
-    showRibbon: true,
+    showRibbon: false,
     showParticles: true,
   },
 };

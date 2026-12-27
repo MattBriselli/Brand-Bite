@@ -20,6 +20,7 @@ import {
   type MapDropEntry,
 } from "@/lib/global-drops";
 import { GlobalMenuComparator } from "@/components/GlobalMenuComparator";
+import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 
 const TIMELINE_META: Record<
@@ -55,6 +56,7 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
   const [timelineFilter, setTimelineFilter] = useState<"all" | DropTimeline>("all");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(24);
+  const [brokenDropImgs, setBrokenDropImgs] = useState<Set<string>>(() => new Set());
 
   const timelineScopedDrops = useMemo(() => {
     if (timelineFilter === "all") return allDrops;
@@ -123,7 +125,7 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
       {/* Page Hero */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600/12 dark:bg-indigo-400/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+          <div className="inline-flex items-center gap-1.5 rounded-full border theme-band px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
             <Globe className="w-3.5 h-3.5" aria-hidden="true" />
             Global Drop Atlas
           </div>
@@ -288,8 +290,8 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
                   {count > 0 && !isDimmed && (
                     <circle
                       r={radius + 4}
-                      fill={country.code === "US" ? "#ef4444" : "#facc15"}
-                      opacity="0.22"
+                      fill={country.code === "US" ? "var(--accent-brand-bright, #ff385c)" : "#facc15"}
+                      opacity="0.24"
                     />
                   )}
                   <circle
@@ -300,7 +302,7 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
                         : count === 0
                           ? "#475569"
                           : country.code === "US"
-                            ? "#dc2626"
+                            ? "var(--accent-brand-bright, #ff385c)"
                             : "#f59e0b"
                     }
                     stroke="#0c1424"
@@ -444,15 +446,30 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
                     className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 flex flex-col justify-between gap-2.5 hover:border-[var(--border-strong)] transition-colors min-w-0 overflow-hidden"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      {drop.image && (
+                      {drop.image && !brokenDropImgs.has(drop.id) ? (
                         <div className="w-16 h-16 rounded-xl overflow-hidden bg-[var(--bg-subtle)] shrink-0 border border-[var(--border-subtle)]">
                           <img
                             src={drop.image}
                             alt={drop.title}
                             loading="lazy"
+                            decoding="async"
+                            onError={() =>
+                              setBrokenDropImgs((prev) => {
+                                const next = new Set(prev);
+                                next.add(drop.id);
+                                return next;
+                              })
+                            }
                             className="w-full h-full object-cover"
                           />
                         </div>
+                      ) : (
+                        <BrandLogo
+                          slug={drop.brandSlug}
+                          name={drop.brand}
+                          size="md"
+                          className="shrink-0"
+                        />
                       )}
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">

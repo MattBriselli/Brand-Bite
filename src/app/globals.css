@@ -388,7 +388,7 @@ html {
   scroll-margin-top: 5.5rem;
 }
 
-/* Smooth GPU-composited New Year's champagne gold & silver confetti/sparkles (two parallax layers) */
+/* Smooth GPU-composited seasonal ambient particles (harmonized for Coral & Ink + Cobalt & Butter in Light & Dark) */
 .snow-backdrop {
   position: fixed;
   inset: 0;
@@ -396,7 +396,8 @@ html {
   pointer-events: none;
   overflow: hidden;
   contain: strict;
-  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23d97706' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='2'/%3E%3Crect x='170' y='42' width='5' height='2.4' rx='1' transform='rotate(28 172 44)'/%3E%3Ccircle cx='248' cy='112' r='1.7'/%3E%3Crect x='52' y='166' width='4.5' height='2.2' rx='1' transform='rotate(-22 54 168)'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Crect x='292' y='212' width='5' height='2.2' rx='1' transform='rotate(38 294 214)'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%2364748b' fill-opacity='0.32'%3E%3Ccircle cx='96' cy='88' r='1.7'/%3E%3Crect x='300' y='24' width='4.5' height='2' rx='1' transform='rotate(-34 302 26)'/%3E%3Ccircle cx='218' cy='176' r='1.8'/%3E%3Crect x='90' y='276' width='4.5' height='2' rx='1' transform='rotate(20 92 278)'/%3E%3C/g%3E%3C/svg%3E");
+  /* Default (new-years light): champagne gold & cool slate sparkles — neutral on both snow #f7f8fa and cream #faf8f1 */
+  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23d97706' fill-opacity='0.30'%3E%3Ccircle cx='28' cy='34' r='2'/%3E%3Crect x='170' y='42' width='5' height='2.4' rx='1' transform='rotate(28 172 44)'/%3E%3Ccircle cx='248' cy='112' r='1.7'/%3E%3Crect x='52' y='166' width='4.5' height='2.2' rx='1' transform='rotate(-22 54 168)'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Crect x='292' y='212' width='5' height='2.2' rx='1' transform='rotate(38 294 214)'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%2364748b' fill-opacity='0.28'%3E%3Ccircle cx='96' cy='88' r='1.7'/%3E%3Crect x='300' y='24' width='4.5' height='2' rx='1' transform='rotate(-34 302 26)'/%3E%3Ccircle cx='218' cy='176' r='1.8'/%3E%3Crect x='90' y='276' width='4.5' height='2' rx='1' transform='rotate(20 92 278)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .snow-backdrop::before,
@@ -451,9 +452,20 @@ html {
   }
 }
 
+/* Winter & Christmas light-mode frost flakes (subtle slate + ice blue visible on both snow & cream) */
+:root[data-season="winter"] .snow-backdrop,
+:root[data-season="christmas"] .snow-backdrop {
+  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2364748b' fill-opacity='0.26'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%2338bdf8' fill-opacity='0.32'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Dark-mode particle tiles (placed after light-mode season rules so dark mode always wins cleanly) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .snow-backdrop {
     --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23facc15' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Crect x='170' y='42' width='5' height='2.2' rx='1' transform='rotate(28 172 44)'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Crect x='52' y='166' width='4.5' height='2' rx='1' transform='rotate(-22 54 168)'/%3E%3Ccircle cx='142' cy='196' r='2'/%3E%3Crect x='292' y='212' width='5' height='2' rx='1' transform='rotate(38 294 214)'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2e8f0' fill-opacity='0.38'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Crect x='300' y='24' width='4.5' height='2' rx='1' transform='rotate(-34 302 26)'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Crect x='90' y='276' width='4.5' height='2' rx='1' transform='rotate(20 92 278)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  :root:not([data-theme="light"])[data-season="winter"] .snow-backdrop,
+  :root:not([data-theme="light"])[data-season="christmas"] .snow-backdrop {
+    --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23f8fafc' fill-opacity='0.42'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%237dd3fc' fill-opacity='0.36'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 
@@ -461,122 +473,33 @@ html {
   --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23facc15' fill-opacity='0.34'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Crect x='170' y='42' width='5' height='2.2' rx='1' transform='rotate(28 172 44)'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Crect x='52' y='166' width='4.5' height='2' rx='1' transform='rotate(-22 54 168)'/%3E%3Ccircle cx='142' cy='196' r='2'/%3E%3Crect x='292' y='212' width='5' height='2' rx='1' transform='rotate(38 294 214)'/%3E%3Ccircle cx='186' cy='296' r='1.8'/%3E%3Ccircle cx='42' cy='268' r='2'/%3E%3C/g%3E%3Cg fill='%23e2e8f0' fill-opacity='0.38'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Crect x='300' y='24' width='4.5' height='2' rx='1' transform='rotate(-34 302 26)'/%3E%3Ccircle cx='218' cy='176' r='1.6'/%3E%3Crect x='90' y='276' width='4.5' height='2' rx='1' transform='rotate(20 92 278)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Festive seasonal ribbon stripe (default: New Year's midnight navy, champagne gold, ivory) */
-.holiday-ribbon {
-  height: 4px;
-  width: 100%;
-  background: var(
-    --seasonal-ribbon,
-    repeating-linear-gradient(
-      135deg,
-      #0f172a 0px,
-      #0f172a 14px,
-      #fefce8 14px,
-      #fefce8 19px,
-      #eab308 19px,
-      #eab308 31px,
-      #fefce8 31px,
-      #fefce8 36px
-    )
-  );
+:root[data-theme="dark"][data-season="winter"] .snow-backdrop,
+:root[data-theme="dark"][data-season="christmas"] .snow-backdrop {
+  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23f8fafc' fill-opacity='0.42'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%237dd3fc' fill-opacity='0.36'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Signature uniform top accent bar */
+/* Signature uniform top accent bar (owns header & footer edges cleanly across all seasons) */
 .uniform-top-bar {
   height: 3px;
   width: 100%;
   background: var(--uniform-top-bar);
 }
 
-/* Additive seasonal flair only — house uniform colors ALWAYS stay in charge */
-:root[data-season="winter"] {
-  --seasonal-ribbon: repeating-linear-gradient(
+/* Uniform-safe optional seasonal ribbon (inherits active house uniform + neutral gold/ivory accents; never clashes) */
+.holiday-ribbon {
+  height: 3px;
+  width: 100%;
+  background: repeating-linear-gradient(
     135deg,
-    #1d4ed8 0px,
-    #1d4ed8 14px,
-    #f8fafc 14px,
-    #f8fafc 19px,
-    #38bdf8 19px,
-    #38bdf8 31px,
-    #f8fafc 31px,
-    #f8fafc 36px
+    var(--uniform-top-bar) 0px,
+    var(--uniform-top-bar) 16px,
+    #f8fafc 16px,
+    #f8fafc 20px,
+    #facc15 20px,
+    #facc15 28px,
+    #f8fafc 28px,
+    #f8fafc 32px
   );
-}
-:root[data-season="winter"] .snow-backdrop {
-  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2382a0c3' fill-opacity='0.36'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.78'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-:root[data-season="valentines"] {
-  --seasonal-ribbon: repeating-linear-gradient(
-    135deg,
-    #be123c 0px,
-    #be123c 14px,
-    #fff1f2 14px,
-    #fff1f2 19px,
-    #f43f5e 19px,
-    #f43f5e 31px,
-    #fff1f2 31px,
-    #fff1f2 36px
-  );
-}
-
-:root[data-season="spring"] {
-  --seasonal-ribbon: repeating-linear-gradient(
-    135deg,
-    #16a34a 0px,
-    #16a34a 14px,
-    #fdf2f8 14px,
-    #fdf2f8 19px,
-    #f472b6 19px,
-    #f472b6 31px,
-    #fdf2f8 31px,
-    #fdf2f8 36px
-  );
-}
-
-:root[data-season="summer"] {
-  --seasonal-ribbon: repeating-linear-gradient(
-    135deg,
-    #f97316 0px,
-    #f97316 14px,
-    #fefce8 14px,
-    #fefce8 19px,
-    #eab308 19px,
-    #eab308 31px,
-    #fefce8 31px,
-    #fefce8 36px
-  );
-}
-
-:root[data-season="halloween"] {
-  --seasonal-ribbon: repeating-linear-gradient(
-    135deg,
-    #ea580c 0px,
-    #ea580c 14px,
-    #181512 14px,
-    #181512 22px,
-    #7e22ce 22px,
-    #7e22ce 34px,
-    #181512 34px,
-    #181512 42px
-  );
-}
-
-:root[data-season="christmas"] {
-  --seasonal-ribbon: repeating-linear-gradient(
-    135deg,
-    #b91c1c 0px,
-    #b91c1c 12px,
-    #faf8f5 12px,
-    #faf8f5 18px,
-    #166534 18px,
-    #166534 30px,
-    #faf8f5 30px,
-    #faf8f5 36px
-  );
-}
-:root[data-season="christmas"] .snow-backdrop {
-  --snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2382a0c3' fill-opacity='0.36'%3E%3Ccircle cx='28' cy='34' r='1.8'/%3E%3Ccircle cx='172' cy='44' r='2'/%3E%3Ccircle cx='248' cy='112' r='1.5'/%3E%3Ccircle cx='54' cy='168' r='1.6'/%3E%3Ccircle cx='142' cy='196' r='2.1'/%3E%3Ccircle cx='294' cy='214' r='1.8'/%3E%3Ccircle cx='186' cy='296' r='1.9'/%3E%3Ccircle cx='42' cy='268' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.78'%3E%3Ccircle cx='96' cy='88' r='1.6'/%3E%3Ccircle cx='302' cy='26' r='1.9'/%3E%3Ccircle cx='218' cy='176' r='1.7'/%3E%3Ccircle cx='92' cy='278' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body {

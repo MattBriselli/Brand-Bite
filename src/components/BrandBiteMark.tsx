@@ -114,9 +114,10 @@ export function BrandBiteMark({ className = "w-11 h-11", hat }: BrandBiteMarkPro
 
           {activeHat === "santa-hat" && (
             <>
+              {/* Deep velvet cranberry separates cleanly from both Electric Coral (#ff385c) and Cobalt (#2563eb) */}
               <path
                 d="M128 182 C136 112, 206 86, 266 106 C284 112, 294 122, 290 130 C266 128, 244 144, 240 174 Z"
-                fill="#ef4444"
+                fill="#881337"
                 stroke="#181512"
                 strokeWidth="15"
                 strokeLinejoin="round"
@@ -145,12 +146,20 @@ export function BrandBiteMark({ className = "w-11 h-11", hat }: BrandBiteMarkPro
 
           {activeHat === "beanie" && (
             <>
+              {/* Midnight slate & snow-frost knit pops crisply on both Coral & Ink and Cobalt & Butter */}
               <path
                 d="M124 180 C130 110, 224 98, 244 166 Z"
-                fill="#2563eb"
+                fill="#1e293b"
                 stroke="#181512"
                 strokeWidth="15"
                 strokeLinejoin="round"
+              />
+              <path
+                d="M138 148 Q184 134 228 146"
+                fill="none"
+                stroke="#7dd3fc"
+                strokeWidth="12"
+                strokeLinecap="round"
               />
               <rect
                 x="114"
@@ -159,7 +168,7 @@ export function BrandBiteMark({ className = "w-11 h-11", hat }: BrandBiteMarkPro
                 height="34"
                 rx="17"
                 transform="rotate(-11 182 177)"
-                fill="#dbeafe"
+                fill="#f8fafc"
                 stroke="#181512"
                 strokeWidth="14"
               />
@@ -167,7 +176,7 @@ export function BrandBiteMark({ className = "w-11 h-11", hat }: BrandBiteMarkPro
                 cx="176"
                 cy="102"
                 r="21"
-                fill="#dbeafe"
+                fill="#f8fafc"
                 stroke="#181512"
                 strokeWidth="13"
               />

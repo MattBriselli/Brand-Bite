@@ -19,6 +19,7 @@ import {
   type CountryMenuItem,
 } from "@/data/global-menu-comparisons";
 import type { MapDropEntry } from "@/lib/global-drops";
+import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
 
 const FEEDBACK_ENDPOINT = "https://api.eatbrandbite.com/feedback";
@@ -321,13 +322,19 @@ export function GlobalMenuComparator({
             type="button"
             aria-pressed={activeChain.brandSlug === chain.brandSlug}
             onClick={() => handleSelectChain(chain.brandSlug)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 rounded-full pl-1.5 pr-3 py-1 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
               activeChain.brandSlug === chain.brandSlug
-                ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
-                : "bg-[var(--bg-muted-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] shadow-2xs"
+                : "bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-brand)]"
             }`}
           >
-            {chain.brandName}
+            <BrandLogo
+              slug={chain.brandSlug}
+              name={chain.brandName}
+              size="xs"
+              className="shrink-0"
+            />
+            <span>{chain.brandName}</span>
           </button>
         ))}
       </div>
@@ -361,7 +368,7 @@ export function GlobalMenuComparator({
       </div>
 
       {/* Country A vs Country B Controls */}
-      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-3">
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5 rounded-2xl border theme-band p-3">
         <label className="flex flex-col gap-1 min-w-0">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
             Country 1
@@ -370,7 +377,7 @@ export function GlobalMenuComparator({
             aria-label="First country to compare"
             value={profileA.countryCode}
             onChange={(e) => setCountryA(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm font-extrabold text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-brand)]"
+            className="theme-input w-full rounded-xl border px-3 py-2 text-sm font-extrabold focus:outline-none cursor-pointer"
           >
             {activeChain.countries.map((c) => (
               <option key={c.countryCode} value={c.countryCode}>
@@ -398,7 +405,7 @@ export function GlobalMenuComparator({
             aria-label="Second country to compare"
             value={profileB.countryCode}
             onChange={(e) => setCountryB(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm font-extrabold text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-brand)]"
+            className="theme-input w-full rounded-xl border px-3 py-2 text-sm font-extrabold focus:outline-none cursor-pointer"
           >
             {activeChain.countries.map((c) => (
               <option key={c.countryCode} value={c.countryCode}>

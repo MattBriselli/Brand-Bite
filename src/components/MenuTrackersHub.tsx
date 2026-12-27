@@ -146,7 +146,7 @@ export function MenuTrackersHub() {
 
           <Link
             href="/taste"
-            className="inline-flex items-center gap-2 rounded-2xl border border-[var(--accent-brand)]/35 bg-[var(--accent-brand)]/8 hover:bg-[var(--accent-brand)]/14 px-4 py-2.5 text-xs font-extrabold text-[var(--text-primary)] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 rounded-2xl border theme-band hover:border-[var(--accent-brand)] px-4 py-2.5 text-xs font-extrabold text-[var(--text-primary)] transition-colors shrink-0 shadow-2xs"
           >
             <Sparkles className="w-4 h-4 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
             <span>
@@ -298,11 +298,11 @@ export function MenuTrackersHub() {
                   {cat.items.length} items
                 </span>
 
-                {/* Bottom-left brand overlay on photo */}
+                {/* Bottom-left brand overlay on photo (prominent 56px logo) */}
                 {showPhoto && (
                   <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3 min-w-0">
                     <div className="rounded-xl bg-white/95 dark:bg-zinc-900/95 p-0.5 shadow-md ring-1 ring-black/10 shrink-0">
-                      <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="md" />
+                      <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="lg" />
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-lg sm:text-xl font-black text-white drop-shadow-xs truncate">
@@ -320,7 +320,7 @@ export function MenuTrackersHub() {
                 <div className="space-y-3">
                   {!showPhoto && (
                     <div className="flex items-center gap-3 min-w-0">
-                      <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="md" />
+                      <BrandLogo slug={cat.brandSlug} name={cat.brandName} size="lg" />
                       <div className="min-w-0">
                         <h2 className="text-lg font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
                           {cat.brandName}

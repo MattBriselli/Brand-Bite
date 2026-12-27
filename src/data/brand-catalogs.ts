@@ -179,7 +179,6 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         group: "Signature & Rotating Vault",
         status: "new-drop",
         summary: "Cinnamon cookie swirled with cinnamon buttercream frosting and dusted in cinnamon sugar.",
-        image: "https://crumbl.video/189827bc-1150-4740-af0d-6fcb942a311e_HoHoCookie_FlyingAerial_TECH.png",
         sourceUrl: "https://www.brandeating.com/2026/12/crumbl-bakes-new-ho-hos-cookie-and-more.html",
         sourceLabel: "BrandEating Coverage",
         tags: ["cookie", "seasonal"],

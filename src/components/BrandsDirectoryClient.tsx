@@ -543,12 +543,12 @@ export function BrandsDirectoryClient({
             className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] px-3.5 py-3 flex flex-col justify-between gap-1.5 opacity-80 hover:opacity-100 hover:border-[var(--border-strong)] transition-all cursor-pointer text-left"
           >
             <div className="flex items-center justify-between gap-2 min-w-0">
-              <div className="flex items-center gap-2 min-w-0">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <BrandLogo
                   slug={brand.slug}
                   name={brand.name}
                   accentColor={brand.accentColor}
-                  size="sm"
+                  size="md"
                 />
                 <h3
                   id={`brand-heading-${brand.slug}`}
@@ -592,14 +592,14 @@ export function BrandsDirectoryClient({
           className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-3 hover:border-[var(--accent-brand)] hover:shadow-md transition-all cursor-pointer text-left"
         >
           <div className="space-y-3">
-            {/* Row 1: Full-width Brand Identity — never crushed by badges */}
+            {/* Row 1: Full-width Brand Identity — prominent 56px logo leads over nested thumbnails */}
             <div className="flex items-start justify-between gap-2.5">
-              <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
                 <BrandLogo
                   slug={brand.slug}
                   name={brand.name}
                   accentColor={brand.accentColor}
-                  size="md"
+                  size="lg"
                 />
                 <div className="min-w-0">
                   <h3
@@ -635,7 +635,7 @@ export function BrandsDirectoryClient({
                 />
               )}
               {totalUpdates > 0 && (
-                <span className="font-extrabold px-2 py-0.5 rounded-md bg-[#c2410c]/12 text-[var(--accent-brand)] leading-tight">
+                <span className="font-extrabold px-2 py-0.5 rounded-md bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] leading-tight">
                   {totalUpdates} {totalUpdates === 1 ? "update" : "updates"}
                 </span>
               )}
@@ -732,7 +732,7 @@ export function BrandsDirectoryClient({
                 className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
                   isQuiet
                     ? "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
-                    : "bg-[#c2410c]/12 text-[var(--accent-brand)]"
+                    : "bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]"
                 }`}
               >
                 {totalUpdates} {totalUpdates === 1 ? "Live Update" : "Live Updates"}
@@ -750,12 +750,12 @@ export function BrandsDirectoryClient({
             </div>
           </div>
 
-          <div className="flex items-start gap-3">
+          <div className="flex items-start gap-3.5">
             <BrandLogo
               slug={brand.slug}
               name={brand.name}
               accentColor={brand.accentColor}
-              size="md"
+              size="lg"
             />
             <div className="space-y-1 min-w-0">
               <CopyableTitle
@@ -944,7 +944,7 @@ export function BrandsDirectoryClient({
           <span className="px-2 py-0.5 rounded-md bg-[var(--bg-subtle)] text-[var(--text-primary)]">
             {BRANDS.length} Brands
           </span>
-          <span className="px-2 py-0.5 rounded-md bg-[#c2410c]/12 text-[var(--accent-brand)]">
+          <span className="px-2 py-0.5 rounded-md border theme-band text-[var(--accent-brand)]">
             {activeEntries.length} Active
           </span>
           <span className="px-2 py-0.5 rounded-md bg-[var(--bg-muted-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
@@ -1226,15 +1226,17 @@ export function BrandsDirectoryClient({
         <div className="space-y-7">
           {/* TOP HALF: Brands with live updates */}
           {activeEntries.length > 0 && (
-            <section aria-labelledby="active-brands-heading" className="space-y-2.5">
+            <section id="active-brands" aria-labelledby="active-brands-heading" className="scroll-mt-24 space-y-2.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
-                <h2
+                <CopyableTitle
+                  as="h2"
                   id="active-brands-heading"
+                  anchor="active-brands"
                   className="text-base sm:text-lg font-black text-[var(--text-primary)] inline-flex items-center gap-1.5"
                 >
-                  <Flame className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
+                  <Flame className="w-4 h-4 text-[var(--accent-brand)] inline-block mr-1 -mt-0.5" aria-hidden="true" />
                   Active on the Wire ({activeEntries.length})
-                </h2>
+                </CopyableTitle>
                 <span className="text-[11px] text-[var(--text-secondary)]">
                   {isSearchMode
                     ? "Showing expanded cards with article photos"
@@ -1256,14 +1258,16 @@ export function BrandsDirectoryClient({
 
           {/* BOTTOM HALF: Grayed-out brands with 0 current updates */}
           {quietEntries.length > 0 && (
-            <section aria-labelledby="quiet-brands-heading" className="space-y-3">
+            <section id="quiet-brands" aria-labelledby="quiet-brands-heading" className="scroll-mt-24 space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
-                <h2
+                <CopyableTitle
+                  as="h2"
                   id="quiet-brands-heading"
+                  anchor="quiet-brands"
                   className="text-sm sm:text-base font-extrabold text-[var(--text-secondary)]"
                 >
                   Quiet on the Wire Right Now ({quietEntries.length})
-                </h2>
+                </CopyableTitle>
                 <span className="text-[11px] text-[var(--text-secondary)]">
                   Watched live — automatically move up top the moment news breaks
                 </span>

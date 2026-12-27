@@ -66,10 +66,10 @@ BrandBite sits at the intersection of **fast-food journalism** and **everyday gr
 
 ---
 
-## Next-Phase Rollout Across Aisles
-Apply the same ethos sequentially after the main page:
-1. **`/deals`:** Add crisp `BrandLogo` badges to Verified Promo Codes and deal cards; surface top code as a clear hero endcap.
-2. **`/brands`:** Anchor directory cards around larger `56–64px` brand logos so brand identity outweighs nested thumbnails.
-3. **`/trackers`:** Scale tracker hero logos to `48–56px` and keep card density crisp.
-4. **`/map`:** Add brand logos to Worldwide Drops and chain comparison tabs.
-5. **`/polls`:** Keep `40px` brand logos on matchup options with generous breathing room between active vs. archived polls.
+## Rollout Across Aisles (Shipped)
+All major aisles follow the 10-rule ethos and adapt automatically to both house uniforms (`Coral & Ink` + `Cobalt & Butter`):
+1. **`/deals`:** Photo-first deal & code cards inside `.theme-band` hero endcaps (`#ending-soon`, `#verified-codes`) + deep-linkable `#birthday-freebies`.
+2. **`/brands`:** Prominent `56px` (`lg`) directory logos anchoring active/expanded brand cards, house-token badges, and `#active-brands` / `#quiet-brands` deep-links.
+3. **`/trackers`:** Prominent `56px` (`lg`) brand logos layered on real food photography, `.theme-band` Taste Profile doorway, and verified product photos.
+4. **`/map`:** Brand logos inside Global Menu Comparator chain tabs, `.theme-band` country compare bar, uniform-colored US map pin, and photo/logo-backed Worldwide Drops cards.
+5. **`/polls`:** Full product photography across active poll options (BrandLogo fallback only).
