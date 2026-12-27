@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-27T06:17:58.226Z",
-  "totalItems": 3307,
+  "lastSyncedAt": "2026-12-27T09:17:59.738Z",
+  "totalItems": 3309,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -106,7 +106,7 @@
       "url": "https://news.google.com/rss/search?q=(%22IHOP%22+OR+%22Chili%27s%22+OR+%22Applebee%27s%22+OR+%22Denny%27s%22+OR+%22Cracker+Barrel%22+OR+%22First+Watch%22+OR+%22Panda+Express%22+OR+%22CAVA%22+OR+%22Smoothie+King%22+OR+%22Einstein+Bros%22)+(menu+OR+launch)+-WatchPro+-Basel+-wristwatch+-EPCOT+-%22La+Cava%22+-stock&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.ihop.com",
       "status": "ok",
-      "count": 19
+      "count": 18
     },
     {
       "id": "cult-grocery-snacks-wire",
@@ -4823,7 +4823,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -6566,12 +6566,12 @@
       ]
     },
     {
-      "id": "diners-casual-wire-8026c9c43454",
+      "id": "burger-taco-wire-8026c9c43454",
       "title": "McDonald’s, Wendy’s and Denny’s Face Lawsuits Accusing Restaurant Chains of Fixing Menu Prices - Law Commentary",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaHB2V1hmRUFkeGlrLUFqSmtFRFFRSXhoMmxuakN1bTJjN2xOa2plQ2R2NnVWdXd2X2lLTEpiZW9yNlRfMFp1Z1A0dXQ3VmZLUnliY1JCRE9HUWxjN1k2UU02cGdpNTh4S0Ytc1dPQmVocnlrZF8zZVdNMUN4OGxPRTdmZUlRb0huYnlxb3pRNXRpRzA?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
       "publishedAt": "2026-12-21T23:13:00.000Z",
       "publishedFormatted": "Dec 21, 2026",
       "brand": "McDonald's",
@@ -48483,23 +48483,6 @@
       "tags": []
     },
     {
-      "id": "chicken-wings-wire-5087216eec61",
-      "title": "Whoever Controls the Spice Controls KFC's New ‘Dune: Part Three’ 12th Spice Meal - Hypebeast",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPejZxQXg5akwzbjVteHB3LTRKY2otWDFqVDlCeVJ1dkxyT0hvV1ZBMkJHLWNhakZRbkc0a2dxNkxoM3VHcXZDUkJ4YWJFUDNJajBIWlRvT0RyRTFkUXZSZ1p0VTBjbjJrakRPLXd2dnRRT082WGVCVkI4eTVjR1hULQ?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "publishedFormatted": "Dec 1, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Hypebeast • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-e22a34998910",
       "title": "I Tried Starbucks’ Snowcap Marshmallow Holiday Menu & It’s So Nostalgic - Elite Daily",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdmlkNnhXQWx4VzVkRVZCSHNoQnE3V0hXTno3YV9nYS1kWEJMemlNTzdFQndkYVVNWjJhXzZFeVZmTEMxdDVmTDZvZE5peC1adGdsNVE4dHNVa2pqWEVVTU8xNmJ3anplU0xfQU1HS3R0bFNMLTJKNXNpbzg3R3d5UjZ0YTVWV1JmUVE5VUNlZmZvdw?oc=5",
@@ -48547,6 +48530,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by The Portland Tribune • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-5087216eec61",
+      "title": "Whoever Controls the Spice Controls KFC's New ‘Dune: Part Three’ 12th Spice Meal - Hypebeast",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPejZxQXg5akwzbjVteHB3LTRKY2otWDFqVDlCeVJ1dkxyT0hvV1ZBMkJHLWNhakZRbkc0a2dxNkxoM3VHcXZDUkJ4YWJFUDNJajBIWlRvT0RyRTFkUXZSZ1p0VTBjbjJrakRPLXd2dnRRT082WGVCVkI4eTVjR1hULQ?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "publishedFormatted": "Dec 1, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Hypebeast • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -57810,6 +57810,33 @@
       "tags": []
     },
     {
+      "id": "prnewswire-food-drops-3ab546168f74",
+      "title": "Freddy's partners with The Hershey Company for new limited-time offers and brings back French Onion Steakburger - PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQMUpVdlRBSTBUOGRzQ0JpYUN2MVJkUm5EajdOb2plblJxRDlOVXVTTFJBX0h1SENCcUJ4dm5oVjBlZDFQR3RTRTh0SUQ5MTRvSllMQUZGN2ZYRExmb2lUaUM3UnljSzY2VnliYmhwM21XVWlsbUJWN1hsYWlOQ0tWdXJ6Vzg0N0o5eW9ONWJqT1NnWTNBZTJqOWkxRzNtSlpoSDd2Ym1udXBJNEsyczlyejJNekZFd0lZbHMtTmdyR09xQjBLSVJqR2V6RHZTdDJWcTlvTnMtblV2aDFoYjhtRUY5QjBCTlh4MldLSzh4TGFrU3NxOG1jQVV3?oc=5",
+      "sourceId": "prnewswire-food-drops",
+      "sourceName": "PR Newswire Food & Beverage",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-10-28T07:00:00.000Z",
+      "publishedFormatted": "Oct 28, 2026",
+      "brand": "Freddy's",
+      "brandSlug": "freddys",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by PR Newswire • Filed under Freddy's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Freddy's",
+        "The Hershey Company"
+      ],
+      "crossoverBrandSlugs": [
+        "freddys"
+      ]
+    },
+    {
       "id": "trader-joes-new-drops-40215b7fd490",
       "title": "This Award-Winning Trader Joe’s Cheese Is Finally Back—and It Deserves a Spot on Your Holiday Cheese Board - Real Simple",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcG1NaTg2MTZJWTlsWV9QVVJZTk1QcFE5UmstWFRwQ0V0UDM5UFFaWGJHQ1JRdFMyX2x5dW80Wk5BMmdIQXZKbXdCZk96NjQ1QmRyY2xkdTREU3FjbWJ5RnNIbjhORHlMcnlkZ3pxY1c2SlFPenlJa2Y1bE9HR25qaFd4SkNMWW9DOEJaZHdPbWdSQ0U?oc=5",
@@ -59610,9 +59637,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-c2a70edbdfdb",
-      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDZHd0sxd2JobFZRZDRzZTExYjZhckJqaTB3M1IxaG9YU2pXSGR6NERWS0VKdHVrOVdqR0ZFVFI4R0tLcFhFSzV2UzZMektCOVZnOEI1YUVuV3ZGZnFMUjV1R1VQYzBpQ2tjSjEwN2w0aFQ0THpfWkZZOEcwVVRQNFM5Q3JyazFVTW1PQWZlWURoZw?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
+      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -59622,7 +59649,7 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by Yahoo • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by www.foodrepublic.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60061,6 +60088,23 @@
       "type": "Limited-Time Offer",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Sporked • Filed under Checkers & Rally's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "trader-joes-new-drops-5e7f1ce628e8",
+      "title": "This Limited-Time Trader Joe's Cake Is an Absolute Must-Try - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPak1ZUkgybk8zM3h4c0pJWkdWc0o5Q3RYV01wQ1Y5bmwxNnZJaGlnZFViT3g0THd4aHRVR0RHc0kyUUNqMGwwUGFlVy1KWmdNT2pfdVVvQjZNcHV6bDNlWV9lY3hXUTNKT014TENnMGNzcjRPYTRwTnVibjRLczgyNm1ycmFkNlFZY2R0YW1n?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-09-10T07:00:00.000Z",
+      "publishedFormatted": "Sep 10, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Yahoo • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60854,6 +60898,23 @@
       "tags": []
     },
     {
+      "id": "prnewswire-food-drops-2adeea9a2947",
+      "title": "Caribou Coffee® invites guests to fall for their favorites with the unveiling of its limited-time seasonal menu - PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPQXc0dEx3YjY5aTNDY1lhTnZJemw2bmJlSXNkUklxdV9WZkhrYlBEXzlyTERJS0V1c3YwWTJfc1FQbTRaS0c0eHVJX2ZlbllMbmJaNktpbTAtQndOTEpXc1JUb3pkYnRBU0kxdUVLcVdkVC1qckcyUm9kakhlaGxaQmJnWkNDN090emlFTncxTUVZZ0liX0wzbDQtTGJSaEFHeDJ4MFZwUy1wX01zbUp0d1R5bk4yZ0NaalBQV1FEblRGMzhkS1J5MjRQWUFHd1BxY1FCWUNDYU5OVWU5Vkt2dG9OVmRLbXVic3VSNXAyZGViS0tpREdNR3Nn?oc=5",
+      "sourceId": "prnewswire-food-drops",
+      "sourceName": "PR Newswire Food & Beverage",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-08-18T07:00:00.000Z",
+      "publishedFormatted": "Aug 18, 2026",
+      "brand": "Caribou Coffee",
+      "brandSlug": "caribou-coffee",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by PR Newswire • Filed under Caribou Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-0c843241ffe5",
       "title": "Subway® Turns Up the Heat with New Doritos® Hot Honey Nachos - Subway Newsroom",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLUtkcm1CQTBSenpEeFpybjF0cWNYQncwelhVZU5oZ2Jac0pQSXVZaUhFSTBLOFdtSTE1Y2xPaVRrOW1wejZ4V3VTNUJDajBIVVpLbjNEQWYzU3hzbzIzNXBsRjRPd24xNWdZcXFYRkw1NVh1T0F4SnQ2OWgtbEJ2YTZuVU5mYWJtTVFhQXdwaFNBTDF4dVZXMzJHLVdRUzRWbE9r?oc=5",
@@ -60910,23 +60971,6 @@
         "dennys",
         "cracker-barrel"
       ]
-    },
-    {
-      "id": "prnewswire-food-drops-2adeea9a2947",
-      "title": "Caribou Coffee® invites guests to fall for their favorites with the unveiling of its limited-time seasonal menu - PR Newswire",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPQXc0dEx3YjY5aTNDY1lhTnZJemw2bmJlSXNkUklxdV9WZkhrYlBEXzlyTERJS0V1c3YwWTJfc1FQbTRaS0c0eHVJX2ZlbllMbmJaNktpbTAtQndOTEpXc1JUb3pkYnRBU0kxdUVLcVdkVC1qckcyUm9kakhlaGxaQmJnWkNDN090emlFTncxTUVZZ0liX0wzbDQtTGJSaEFHeDJ4MFZwUy1wX01zbUp0d1R5bk4yZ0NaalBQV1FEblRGMzhkS1J5MjRQWUFHd1BxY1FCWUNDYU5OVWU5Vkt2dG9OVmRLbXVic3VSNXAyZGViS0tpREdNR3Nn?oc=5",
-      "sourceId": "prnewswire-food-drops",
-      "sourceName": "PR Newswire Food & Beverage",
-      "sourceBadgeColor": "#0284c7",
-      "publishedAt": "2026-08-18T07:00:00.000Z",
-      "publishedFormatted": "Aug 18, 2026",
-      "brand": "Caribou Coffee",
-      "brandSlug": "caribou-coffee",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by PR Newswire • Filed under Caribou Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "cpg-breakfast-snacks-bevs-wire-4df6fcedd296",
