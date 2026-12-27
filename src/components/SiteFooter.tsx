@@ -11,13 +11,11 @@ import { BRAND_CATALOGS } from "@/data/brand-catalogs";
 import { trackSocialClick } from "@/lib/analytics";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 import { FeedbackModal } from "@/components/FeedbackModal";
-import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
 
 export function SiteFooter() {
   const pathname = usePathname();
   const isNewsletterPage = pathname === "/newsletter" || pathname === "/newsletter/";
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  const seasonalTheme = getActiveSeasonalTheme();
 
   const handleLimitedTimeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -38,12 +36,10 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="mt-auto border-t border-[var(--border-footer)] bg-[var(--bg-footer)] text-[#d6cfc7]"
+      className="mt-auto border-t border-[var(--border-footer)] bg-[var(--bg-footer)] text-slate-300"
       style={{ overflowAnchor: "none" }}
     >
-      {seasonalTheme.showRibbon && (
-        <div className="holiday-ribbon" aria-hidden="true" />
-      )}
+      <div className="uniform-top-bar" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 space-y-10">
         {/* Compact Footer Newsletter Signup (hidden on /newsletter to avoid duplicate form) */}
         {!isNewsletterPage && <WeeklyBiteSignup placement="footer" compact />}
@@ -53,18 +49,18 @@ export function SiteFooter() {
             <div className="flex items-center gap-3">
               <BrandBiteMark className="w-10 h-10 shrink-0" />
               <span className="text-xl font-black tracking-tight text-white">
-                BRAND<span className="text-[#f97316]">BITE</span>
+                BRAND<span className="text-[var(--footer-accent)]">BITE</span>
               </span>
             </div>
-            <p className="text-sm text-[#a8a096] leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed">
               Live fast-food menu news, weekly rotating specials, brand crossovers, weekly polls, verified promo codes, and full-context BrandBite Originals across {BRANDS.length} chains &amp; snack brands.
             </p>
             <button
               type="button"
               onClick={() => setFeedbackOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#2f523d] bg-[#1b2f23] hover:border-[#f97316] hover:text-white px-3.5 py-2 text-xs font-extrabold text-[#f3ece4] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-footer)] bg-[var(--footer-surface)] hover:border-[var(--footer-accent)] hover:text-white px-3.5 py-2 text-xs font-extrabold text-slate-100 transition-colors cursor-pointer"
             >
-              <MessageSquarePlus className="w-3.5 h-3.5 text-[#f97316]" aria-hidden="true" />
+              <MessageSquarePlus className="w-3.5 h-3.5 text-[var(--footer-accent)]" aria-hidden="true" />
               Send Feedback
             </button>
           </div>
@@ -207,16 +203,16 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackSocialClick(profile.id)}
-                      className="inline-flex items-center gap-1.5 text-white hover:text-[#f97316] font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 text-white hover:text-[var(--footer-accent)] font-semibold transition-colors"
                     >
                       <span>{profile.label}</span>
-                      <span className="text-xs text-[#a8a096]">({profile.handle})</span>
+                      <span className="text-xs text-slate-400">({profile.handle})</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   ) : (
                     <span className="block">
                       <strong className="text-white">{profile.label}:</strong>{" "}
-                      <span className="text-xs text-[#a8a096]">{profile.handle}</span>
+                      <span className="text-xs text-slate-400">{profile.handle}</span>
                     </span>
                   )}
                 </li>
@@ -226,7 +222,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[#2c2621] py-5 px-4 text-center text-xs text-[#a8a096] space-y-1.5">
+      <div className="border-t border-[var(--border-footer)] py-5 px-4 text-center text-xs text-slate-400 space-y-1.5">
         <p>
           &copy; {new Date().getFullYear()} BrandBite. Syndicated headlines and thumbnails belong to their respective publishers and restaurant chains.
         </p>

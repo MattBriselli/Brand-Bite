@@ -2106,7 +2106,7 @@ export function HomeFeed({
               </button>
               <Link
                 href="/live"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-3.5 py-1.5 text-xs font-extrabold text-white hover:opacity-90 transition-opacity shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] px-3.5 py-1.5 text-xs font-extrabold text-[var(--pill-active-text)] hover:bg-[var(--accent-brand-hover)] transition-colors shadow-xs"
               >
                 Explore Full Live Wire
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

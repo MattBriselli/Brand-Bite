@@ -95,12 +95,12 @@ export function ThemeToggle({ variant = "icon", className = "" }: ThemeTogglePro
     <button
       type="button"
       onClick={handleToggle}
-      className={`items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-primary)] transition-colors cursor-pointer ${
+      className={`items-center justify-center rounded-xl border border-[var(--header-control-border)] bg-[var(--header-control-bg)] hover:bg-[var(--header-hover)] p-2 text-[var(--header-text)] transition-colors cursor-pointer ${
         className || "inline-flex"
       }`}
     >
       <span className="theme-show-when-light inline-flex items-center gap-1.5">
-        <Moon className="w-4 h-4 text-[var(--accent-brand)]" aria-hidden="true" />
+        <Moon className="w-4 h-4 text-[var(--header-accent)]" aria-hidden="true" />
         <span className="visually-hidden">Switch to dark theme</span>
       </span>
       <span className="theme-show-when-dark items-center gap-1.5">

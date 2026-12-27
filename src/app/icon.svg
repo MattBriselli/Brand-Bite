@@ -7,9 +7,9 @@
   </style>
   <defs>
     <radialGradient id="badge" cx="38%" cy="30%" r="72%">
-      <stop offset="0%" stop-color="#ef4444" />
-      <stop offset="55%" stop-color="#dc2626" />
-      <stop offset="100%" stop-color="#991b1b" />
+      <stop offset="0%" stop-color="#ff5a79" />
+      <stop offset="55%" stop-color="#ff385c" />
+      <stop offset="100%" stop-color="#be123c" />
     </radialGradient>
     <clipPath id="badgeCircle">
       <circle cx="256" cy="256" r="244" />

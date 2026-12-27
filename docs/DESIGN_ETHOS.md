@@ -58,6 +58,12 @@ BrandBite sits at the intersection of **fast-food journalism** and **everyday gr
 - **Every major section on BrandBite should be 1 tap away from sharing** — homepage zones, menu trackers, verified promo codes, global menu comparisons, polls, and articles.
 - **Zero visual burden:** Never slap noisy floating share bars onto every module. Instead, pair clean `#section-anchor` IDs (`scroll-mt-24`) with click-to-copy `CopyableTitle` headings featuring a whisper-quiet inline link icon (`opacity-25` at rest, crisp accent on hover/focus, instant checkmark + toast on click) so sharing any exact slice of the site feels effortless and native.
 
+### 10. Committed House Uniform System (Home + Alternate Jersey)
+- **Never drift into generic black & white.** BrandBite commits to two cohesive, unmistakable house uniforms controlled in `src/config/brand-uniform.ts` (`ACTIVE_BRAND_UNIFORM`) — modeled after baseball uniforms, almost never mixed (at most once per year):
+  - **Home Uniform — `Coral & Ink` (default):** Midnight Ink masthead & footer (`#111827` / `#0F172A`), crisp snow canvas (`#F7F8FA`, dark `#0B1120`), Electric Coral CTAs, active pills & chomp emblem (`#FF385C` / `#E11D48`), and soft rose-ice tinted endcap bands (`#FFF0F3`, dark `#221626`).
+  - **Alternate Uniform — `Cobalt & Butter` (rare switch-up):** Crisp white masthead (`#FFFFFF`) with bold Cobalt wordmark & 3px top bar, editorial cream paper (`#FAF8F1`, dark `#0D1220`), Electric Cobalt CTAs & chomp emblem (`#2563EB` / `#1D4ED8`), and warm butter-yellow endcap bands & highlight pops (`#FEF3C7` / `#FDE047`). Preview live anytime via `?uniform=alt`.
+- **Seasonal flair stays purely additive** (mascot hat, emoji, optional particles) and never hijacks house uniform surfaces or active pill colors.
+
 ---
 
 ## Next-Phase Rollout Across Aisles

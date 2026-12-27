@@ -121,9 +121,9 @@ export function HomeInteractiveSplit({
         } flex flex-col gap-4 justify-between`}
       >
         {/* Doorway 1: Verified Promo Code / Deals Endcap */}
-        <div className="rounded-2xl border border-emerald-600/30 bg-gradient-to-br from-emerald-500/[0.07] via-[var(--bg-surface)] to-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 flex-1">
+        <div className="rounded-2xl border theme-band p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
               <Tag className="w-3.5 h-3.5" aria-hidden="true" />
               Verified Deal &amp; Promo Code
             </span>
@@ -189,7 +189,7 @@ export function HomeInteractiveSplit({
               <button
                 type="button"
                 onClick={() => handleCopy(featuredCode.code)}
-                className="inline-flex items-center gap-2 rounded-xl border border-dashed border-emerald-600/60 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 text-xs font-black tracking-wider text-emerald-800 dark:text-emerald-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--accent-brand)]/60 bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-black tracking-wider text-[var(--accent-brand)] transition-colors cursor-pointer"
               >
                 <span>{featuredCode.code}</span>
                 {copiedCode === featuredCode.code ? (

@@ -23,9 +23,9 @@ export function BrandBiteMark({ className = "w-11 h-11", hat }: BrandBiteMarkPro
     >
       <defs>
         <radialGradient id={gradId} cx="38%" cy="30%" r="72%">
-          <stop offset="0%" stopColor="#ef4444" />
-          <stop offset="55%" stopColor="#dc2626" />
-          <stop offset="100%" stopColor="#991b1b" />
+          <stop offset="0%" style={{ stopColor: "var(--logo-bg-1, #ff5a79)" }} />
+          <stop offset="55%" style={{ stopColor: "var(--logo-bg-2, #ff385c)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--logo-bg-3, #be123c)" }} />
         </radialGradient>
         <clipPath id={clipId}>
           <circle cx="256" cy="256" r="244" />

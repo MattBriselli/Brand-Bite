@@ -573,7 +573,11 @@ export function SpecialsOnNow({
     <section
       id="specials-on-now"
       aria-labelledby="specials-on-now-heading"
-      className="scroll-mt-24 space-y-4"
+      className={
+        compact
+          ? "scroll-mt-24 rounded-3xl border theme-band p-4 sm:p-6 shadow-xs space-y-4"
+          : "scroll-mt-24 space-y-4"
+      }
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>

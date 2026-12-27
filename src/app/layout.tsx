@@ -10,6 +10,7 @@ import { SubmitSightingModal } from "@/components/SubmitSightingModal";
 import { ADSENSE_CLIENT_ID } from "@/data/monetization";
 import { BRANDS } from "@/data/articles";
 import { getActiveSeasonalTheme } from "@/config/seasonal-theme";
+import { getActiveBrandUniform } from "@/config/brand-uniform";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -71,9 +72,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const seasonalTheme = getActiveSeasonalTheme();
+  const brandUniform = getActiveBrandUniform();
 
   return (
-    <html lang="en" data-season={seasonalTheme.id} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-uniform={brandUniform.id}
+      data-season={seasonalTheme.id}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="color-scheme" content="light dark" />
         {ADSENSE_CLIENT_ID && (
@@ -163,7 +170,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if("scrollRestoration"in history){history.scrollRestoration="manual";}var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);document.documentElement.dataset.theme=s;}var a=localStorage.getItem("brandbite:pseudo-auth-v4");if(a){var p=JSON.parse(a);if(p&&p.idToken&&p.pseudoId&&p.handle&&p.exp*1000>Date.now()+60000){document.documentElement.dataset.auth="in";}}if(!document.documentElement.dataset.auth){var f=localStorage.getItem("brandbite:followed-brands-v1");var r=localStorage.getItem("brandbite:item-ratings-v1");var w=localStorage.getItem("brandbite:flavor-watchlist-v1");if((f&&f.length>2&&f!=="[]")||(r&&r.length>2&&r!=="{}")||(w&&w.length>2&&w!=="{}")){document.documentElement.dataset.auth="saved";}}}catch(e){}(function(){var K="brandbite:stale-reload-ts";function reloadOnce(){try{var last=Number(sessionStorage.getItem(K)||"0");if(Date.now()-last<15000)return;sessionStorage.setItem(K,String(Date.now()));}catch(e){return;}window.location.reload();}function isStaleMsg(m){m=String(m||"").toLowerCase();return m.indexOf("chunkloaderror")>-1||m.indexOf("loading chunk")>-1||m.indexOf("loading css chunk")>-1||m.indexOf("dynamically imported module")>-1||m.indexOf("importing a module script failed")>-1;}window.addEventListener("error",function(ev){var t=ev&&ev.target;if(t&&(t.tagName==="SCRIPT"||t.tagName==="LINK")){var src=t.src||t.href||"";if(src.indexOf("/_next/static/")>-1){reloadOnce();return;}}if(ev&&isStaleMsg(ev.message||(ev.error&&ev.error.message))){reloadOnce();}},true);window.addEventListener("unhandledrejection",function(ev){var r=ev&&ev.reason;if(isStaleMsg((r&&r.name)+" "+(r&&r.message||r))){reloadOnce();}});})();`,
+            __html: `try{if("scrollRestoration"in history){history.scrollRestoration="manual";}var u=new URLSearchParams(location.search).get("uniform");if(u==="alt"||u==="cobalt"||u==="cobalt-butter"){document.documentElement.dataset.uniform="cobalt-butter";}else if(u==="home"||u==="coral"||u==="coral-ink"){document.documentElement.dataset.uniform="coral-ink";}var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",s);document.documentElement.dataset.theme=s;}var a=localStorage.getItem("brandbite:pseudo-auth-v4");if(a){var p=JSON.parse(a);if(p&&p.idToken&&p.pseudoId&&p.handle&&p.exp*1000>Date.now()+60000){document.documentElement.dataset.auth="in";}}if(!document.documentElement.dataset.auth){var f=localStorage.getItem("brandbite:followed-brands-v1");var r=localStorage.getItem("brandbite:item-ratings-v1");var w=localStorage.getItem("brandbite:flavor-watchlist-v1");if((f&&f.length>2&&f!=="[]")||(r&&r.length>2&&r!=="{}")||(w&&w.length>2&&w!=="{}")){document.documentElement.dataset.auth="saved";}}}catch(e){}(function(){var K="brandbite:stale-reload-ts";function reloadOnce(){try{var last=Number(sessionStorage.getItem(K)||"0");if(Date.now()-last<15000)return;sessionStorage.setItem(K,String(Date.now()));}catch(e){return;}window.location.reload();}function isStaleMsg(m){m=String(m||"").toLowerCase();return m.indexOf("chunkloaderror")>-1||m.indexOf("loading chunk")>-1||m.indexOf("loading css chunk")>-1||m.indexOf("dynamically imported module")>-1||m.indexOf("importing a module script failed")>-1;}window.addEventListener("error",function(ev){var t=ev&&ev.target;if(t&&(t.tagName==="SCRIPT"||t.tagName==="LINK")){var src=t.src||t.href||"";if(src.indexOf("/_next/static/")>-1){reloadOnce();return;}}if(ev&&isStaleMsg(ev.message||(ev.error&&ev.error.message))){reloadOnce();}},true);window.addEventListener("unhandledrejection",function(ev){var r=ev&&ev.reason;if(isStaleMsg((r&&r.name)+" "+(r&&r.message||r))){reloadOnce();}});})();`,
           }}
         />
       </head>

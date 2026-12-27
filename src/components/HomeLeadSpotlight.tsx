@@ -162,7 +162,7 @@ export function HomeLeadSpotlight({
                 <div className="flex items-center gap-3">
                   <Link
                     href={`/reviews/${leadEditorial.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-xs sm:text-sm font-extrabold text-white hover:opacity-90 transition-opacity shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] px-4 py-2 text-xs sm:text-sm font-extrabold text-[var(--pill-active-text)] hover:bg-[var(--accent-brand-hover)] transition-colors shadow-xs"
                   >
                     Read Full Guide
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -244,7 +244,7 @@ export function HomeLeadSpotlight({
                   href={leadWireDispatch.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] px-4 py-2 text-xs sm:text-sm font-extrabold text-white hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] px-4 py-2 text-xs sm:text-sm font-extrabold text-[var(--pill-active-text)] hover:bg-[var(--accent-brand-hover)] transition-colors"
                 >
                   Read at {leadWireDispatch.sourceName}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

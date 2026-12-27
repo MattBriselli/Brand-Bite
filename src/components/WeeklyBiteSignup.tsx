@@ -155,7 +155,7 @@ export function WeeklyBiteSignup({
       aria-labelledby={headingId}
       className={
         isDarkCompact
-          ? "rounded-2xl border border-[#2c2621] bg-[#211d19] p-5 space-y-3"
+          ? "rounded-2xl border border-[var(--border-footer)] bg-[var(--footer-surface)] p-5 space-y-3"
           : compact
           ? "rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs space-y-3.5"
           : "rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 shadow-xs space-y-5"
@@ -168,7 +168,7 @@ export function WeeklyBiteSignup({
       <div className="space-y-1.5">
         <span
           className={`inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest ${
-            isDarkCompact ? "text-[#f97316]" : "text-[var(--accent-brand)]"
+            isDarkCompact ? "text-[var(--footer-accent)]" : "text-[var(--accent-brand)]"
           }`}
         >
           <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -187,14 +187,14 @@ export function WeeklyBiteSignup({
           {brandName ? (
             <>
               Get {brandName} &amp; Weekly Drops in{" "}
-              <span className={isDarkCompact ? "text-[#f97316]" : "text-[var(--accent-brand)]"}>
+              <span className={isDarkCompact ? "text-[var(--footer-accent)]" : "text-[var(--accent-brand)]"}>
                 The Weekly Bite
               </span>
             </>
           ) : (
             <>
               Get{" "}
-              <span className={isDarkCompact ? "text-[#f97316]" : "text-[var(--accent-brand)]"}>
+              <span className={isDarkCompact ? "text-[var(--footer-accent)]" : "text-[var(--accent-brand)]"}>
                 The Weekly Bite
               </span>{" "}
               Every Friday
@@ -204,7 +204,7 @@ export function WeeklyBiteSignup({
         <p
           className={
             isDarkCompact
-              ? "text-xs text-[#d6cfc7] leading-relaxed"
+              ? "text-xs text-slate-300 leading-relaxed"
               : compact
               ? "text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed"
               : "text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed"

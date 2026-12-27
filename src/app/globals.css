@@ -12,52 +12,112 @@
 }
 
 :root {
-  /* BrandBite House Light Palette (constant year-round; seasonal themes layer additive flair only) */
-  --bg-page-light: #faf7f2;
-  --bg-header-light: #f0e8dc;
-  --bg-surface-light: #ffffff;
-  --bg-subtle-light: #f2ebe1;
-  --bg-muted-card-light: #f8f3ec;
-  --text-primary-light: #181512;
-  --text-secondary-light: #575049;
-  --border-subtle-light: #e5dcd0;
-  --border-strong-light: #d2c5b5;
-  --accent-brand-light: #b91c1c;
-  --accent-brand-hover-light: #991b1b;
-  --pill-active-bg-light: #181512;
-  --pill-active-text-light: #ffffff;
-  --scrollbar-track-light: #f3efe9;
-  --scrollbar-thumb-light: #78716c;
+  /* =========================================================================
+     BrandBite HOME UNIFORM: Coral & Ink
+     Midnight Ink masthead + Crisp Snow canvas + Electric Coral CTAs & badges
+     ========================================================================= */
+  --bg-page-light: #f7f8fa;
+  --bg-header-light: #111827;
+  --header-text-light: #ffffff;
+  --header-text-muted-light: #cbd5e1;
+  --header-hover-light: rgba(255, 255, 255, 0.11);
+  --header-border-light: #1e293b;
+  --header-control-bg-light: rgba(255, 255, 255, 0.08);
+  --header-control-border-light: rgba(255, 255, 255, 0.22);
+  --header-accent-light: #ff385c;
+  --header-cta-bg-light: #ff385c;
+  --header-cta-hover-light: #e11d48;
+  --header-cta-text-light: #ffffff;
 
-  /* BrandBite House Dark Palette (constant year-round cozy charcoal + warm crimson WCAG 4.5:1) */
-  --bg-page-dark: #11100f;
-  --bg-header-dark: #0b0a09;
-  --bg-surface-dark: #1a1816;
-  --bg-subtle-dark: #25221f;
-  --bg-muted-card-dark: #151412;
-  --text-primary-dark: #f5f2ed;
-  --text-secondary-dark: #bcb6ae;
-  --border-subtle-dark: #2d2926;
-  --border-strong-dark: #403a35;
-  --accent-brand-dark: #f87171;
-  --accent-brand-hover-dark: #fca5a5;
-  --pill-active-bg-dark: #dc2626;
+  --bg-surface-light: #ffffff;
+  --bg-subtle-light: #eef2f6;
+  --bg-muted-card-light: #f1f5f9;
+  --bg-band-light: #fff0f3;
+  --border-band-light: #fecdd3;
+  --text-primary-light: #0f172a;
+  --text-secondary-light: #475569;
+  --border-subtle-light: #e2e8f0;
+  --border-strong-light: #cbd5e1;
+  --accent-brand-light: #e11d48;
+  --accent-brand-hover-light: #be123c;
+  --accent-brand-bright-light: #ff385c;
+  --accent-pop-bg-light: #111827;
+  --accent-pop-text-light: #ffffff;
+  --pill-active-bg-light: #e11d48;
+  --pill-active-text-light: #ffffff;
+  --scrollbar-track-light: #f1f5f9;
+  --scrollbar-thumb-light: #64748b;
+
+  /* Coral & Ink — Dark Mode (Deep Midnight Navy + Luminous Electric Coral) */
+  --bg-page-dark: #0b1120;
+  --bg-header-dark: #0f172a;
+  --header-text-dark: #f8fafc;
+  --header-text-muted-dark: #94a3b8;
+  --header-hover-dark: rgba(255, 255, 255, 0.08);
+  --header-border-dark: #1e293b;
+  --header-control-bg-dark: #151f33;
+  --header-control-border-dark: #2b3a57;
+  --header-accent-dark: #ff385c;
+  --header-cta-bg-dark: #ff385c;
+  --header-cta-hover-dark: #e11d48;
+  --header-cta-text-dark: #ffffff;
+
+  --bg-surface-dark: #151f33;
+  --bg-subtle-dark: #1e293b;
+  --bg-muted-card-dark: #111827;
+  --bg-band-dark: #221626;
+  --border-band-dark: #4c1d35;
+  --text-primary-dark: #f8fafc;
+  --text-secondary-dark: #94a3b8;
+  --border-subtle-dark: #26334d;
+  --border-strong-dark: #334155;
+  --accent-brand-dark: #f43f5e;
+  --accent-brand-hover-dark: #fb7185;
+  --accent-brand-bright-dark: #ff385c;
+  --accent-pop-bg-dark: #f8fafc;
+  --accent-pop-text-dark: #0b1120;
+  --pill-active-bg-dark: #e11d48;
   --pill-active-text-dark: #ffffff;
-  --scrollbar-track-dark: #1a1816;
-  --scrollbar-thumb-dark: #78716c;
+  --scrollbar-track-dark: #0f172a;
+  --scrollbar-thumb-dark: #475569;
+
+  /* Home Uniform Emblem & Footer */
+  --logo-bg-1: #ff5a79;
+  --logo-bg-2: #ff385c;
+  --logo-bg-3: #be123c;
+  --uniform-top-bar: #ff385c;
+  --bg-footer: #0f172a;
+  --border-footer: #1e293b;
+  --footer-surface: #151f33;
+  --footer-accent: #ff385c;
 
   /* Pre-light-dark() fallback defaults */
   --bg-page: var(--bg-page-light);
   --bg-header: var(--bg-header-light);
+  --header-text: var(--header-text-light);
+  --header-text-muted: var(--header-text-muted-light);
+  --header-hover: var(--header-hover-light);
+  --header-border: var(--header-border-light);
+  --header-control-bg: var(--header-control-bg-light);
+  --header-control-border: var(--header-control-border-light);
+  --header-accent: var(--header-accent-light);
+  --header-cta-bg: var(--header-cta-bg-light);
+  --header-cta-hover: var(--header-cta-hover-light);
+  --header-cta-text: var(--header-cta-text-light);
   --bg-surface: var(--bg-surface-light);
   --bg-subtle: var(--bg-subtle-light);
   --bg-muted-card: var(--bg-muted-card-light);
+  --bg-band: var(--bg-band-light);
+  --border-band: var(--border-band-light);
   --text-primary: var(--text-primary-light);
   --text-secondary: var(--text-secondary-light);
   --border-subtle: var(--border-subtle-light);
   --border-strong: var(--border-strong-light);
   --accent-brand: var(--accent-brand-light);
   --accent-brand-hover: var(--accent-brand-hover-light);
+  --accent-brand-bright: var(--accent-brand-bright-light);
+  --accent-pop-bg: var(--accent-pop-bg-light);
+  --accent-pop-text: var(--accent-pop-text-light);
   --pill-active-bg: var(--pill-active-bg-light);
   --pill-active-text: var(--pill-active-text-light);
   --scrollbar-track: var(--scrollbar-track-light);
@@ -71,19 +131,114 @@
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
+/* =========================================================================
+   BrandBite ALTERNATE UNIFORM: Cobalt & Butter
+   Baseball alternate jersey — Editorial cream paper + Electric Cobalt + Butter
+   ========================================================================= */
+:root[data-uniform="cobalt-butter"] {
+  --bg-page-light: #faf8f1;
+  --bg-header-light: #ffffff;
+  --header-text-light: #1e3a8a;
+  --header-text-muted-light: #475569;
+  --header-hover-light: #eff6ff;
+  --header-border-light: #e5dfc8;
+  --header-control-bg-light: #faf8f1;
+  --header-control-border-light: #d6ceb2;
+  --header-accent-light: #2563eb;
+  --header-cta-bg-light: #2563eb;
+  --header-cta-hover-light: #1d4ed8;
+  --header-cta-text-light: #ffffff;
+
+  --bg-surface-light: #ffffff;
+  --bg-subtle-light: #f3efe2;
+  --bg-muted-card-light: #f8f4e7;
+  --bg-band-light: #fef3c7;
+  --border-band-light: #f5d86e;
+  --text-primary-light: #0f172a;
+  --text-secondary-light: #475569;
+  --border-subtle-light: #e5dfc8;
+  --border-strong-light: #d1c7a7;
+  --accent-brand-light: #1d4ed8;
+  --accent-brand-hover-light: #1e40af;
+  --accent-brand-bright-light: #2563eb;
+  --accent-pop-bg-light: #fde047;
+  --accent-pop-text-light: #0f172a;
+  --pill-active-bg-light: #2563eb;
+  --pill-active-text-light: #ffffff;
+  --scrollbar-track-light: #f3efe2;
+  --scrollbar-thumb-light: #64748b;
+
+  /* Cobalt & Butter — Dark Mode */
+  --bg-page-dark: #0d1220;
+  --bg-header-dark: #121a2e;
+  --header-text-dark: #f8fafc;
+  --header-text-muted-dark: #94a3b8;
+  --header-hover-dark: rgba(96, 165, 250, 0.14);
+  --header-border-dark: #273552;
+  --header-control-bg-dark: #151f36;
+  --header-control-border-dark: #2e3e61;
+  --header-accent-dark: #60a5fa;
+  --header-cta-bg-dark: #2563eb;
+  --header-cta-hover-dark: #3b82f6;
+  --header-cta-text-dark: #ffffff;
+
+  --bg-surface-dark: #151f36;
+  --bg-subtle-dark: #1e2b47;
+  --bg-muted-card-dark: #11192b;
+  --bg-band-dark: #1e293b;
+  --border-band-dark: #3b4d70;
+  --text-primary-dark: #f8fafc;
+  --text-secondary-dark: #94a3b8;
+  --border-subtle-dark: #273552;
+  --border-strong-dark: #3b4d70;
+  --accent-brand-dark: #3b82f6;
+  --accent-brand-hover-dark: #60a5fa;
+  --accent-brand-bright-dark: #3b82f6;
+  --accent-pop-bg-dark: #fde047;
+  --accent-pop-text-dark: #0f172a;
+  --pill-active-bg-dark: #2563eb;
+  --pill-active-text-dark: #ffffff;
+  --scrollbar-track-dark: #121a2e;
+  --scrollbar-thumb-dark: #475569;
+
+  --logo-bg-1: #60a5fa;
+  --logo-bg-2: #2563eb;
+  --logo-bg-3: #1e40af;
+  --uniform-top-bar: #2563eb;
+  --bg-footer: #0f1d40;
+  --border-footer: #1e3a8a;
+  --footer-surface: #162a59;
+  --footer-accent: #fde047;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg-page: var(--bg-page-dark);
     --bg-header: var(--bg-header-dark);
+    --header-text: var(--header-text-dark);
+    --header-text-muted: var(--header-text-muted-dark);
+    --header-hover: var(--header-hover-dark);
+    --header-border: var(--header-border-dark);
+    --header-control-bg: var(--header-control-bg-dark);
+    --header-control-border: var(--header-control-border-dark);
+    --header-accent: var(--header-accent-dark);
+    --header-cta-bg: var(--header-cta-bg-dark);
+    --header-cta-hover: var(--header-cta-hover-dark);
+    --header-cta-text: var(--header-cta-text-dark);
     --bg-surface: var(--bg-surface-dark);
     --bg-subtle: var(--bg-subtle-dark);
     --bg-muted-card: var(--bg-muted-card-dark);
+    --bg-band: var(--bg-band-dark);
+    --border-band: var(--border-band-dark);
     --text-primary: var(--text-primary-dark);
     --text-secondary: var(--text-secondary-dark);
     --border-subtle: var(--border-subtle-dark);
     --border-strong: var(--border-strong-dark);
     --accent-brand: var(--accent-brand-dark);
     --accent-brand-hover: var(--accent-brand-hover-dark);
+    --accent-brand-bright: var(--accent-brand-bright-dark);
+    --accent-pop-bg: var(--accent-pop-bg-dark);
+    --accent-pop-text: var(--accent-pop-text-dark);
     --pill-active-bg: var(--pill-active-bg-dark);
     --pill-active-text: var(--pill-active-text-dark);
     --scrollbar-track: var(--scrollbar-track-dark);
@@ -97,15 +252,30 @@
   color-scheme: dark;
   --bg-page: var(--bg-page-dark);
   --bg-header: var(--bg-header-dark);
+  --header-text: var(--header-text-dark);
+  --header-text-muted: var(--header-text-muted-dark);
+  --header-hover: var(--header-hover-dark);
+  --header-border: var(--header-border-dark);
+  --header-control-bg: var(--header-control-bg-dark);
+  --header-control-border: var(--header-control-border-dark);
+  --header-accent: var(--header-accent-dark);
+  --header-cta-bg: var(--header-cta-bg-dark);
+  --header-cta-hover: var(--header-cta-hover-dark);
+  --header-cta-text: var(--header-cta-text-dark);
   --bg-surface: var(--bg-surface-dark);
   --bg-subtle: var(--bg-subtle-dark);
   --bg-muted-card: var(--bg-muted-card-dark);
+  --bg-band: var(--bg-band-dark);
+  --border-band: var(--border-band-dark);
   --text-primary: var(--text-primary-dark);
   --text-secondary: var(--text-secondary-dark);
   --border-subtle: var(--border-subtle-dark);
   --border-strong: var(--border-strong-dark);
   --accent-brand: var(--accent-brand-dark);
   --accent-brand-hover: var(--accent-brand-hover-dark);
+  --accent-brand-bright: var(--accent-brand-bright-dark);
+  --accent-pop-bg: var(--accent-pop-bg-dark);
+  --accent-pop-text: var(--accent-pop-text-dark);
   --pill-active-bg: var(--pill-active-bg-dark);
   --pill-active-text: var(--pill-active-text-dark);
   --scrollbar-track: var(--scrollbar-track-dark);
@@ -117,15 +287,30 @@
   color-scheme: light;
   --bg-page: var(--bg-page-light);
   --bg-header: var(--bg-header-light);
+  --header-text: var(--header-text-light);
+  --header-text-muted: var(--header-text-muted-light);
+  --header-hover: var(--header-hover-light);
+  --header-border: var(--header-border-light);
+  --header-control-bg: var(--header-control-bg-light);
+  --header-control-border: var(--header-control-border-light);
+  --header-accent: var(--header-accent-light);
+  --header-cta-bg: var(--header-cta-bg-light);
+  --header-cta-hover: var(--header-cta-hover-light);
+  --header-cta-text: var(--header-cta-text-light);
   --bg-surface: var(--bg-surface-light);
   --bg-subtle: var(--bg-subtle-light);
   --bg-muted-card: var(--bg-muted-card-light);
+  --bg-band: var(--bg-band-light);
+  --border-band: var(--border-band-light);
   --text-primary: var(--text-primary-light);
   --text-secondary: var(--text-secondary-light);
   --border-subtle: var(--border-subtle-light);
   --border-strong: var(--border-strong-light);
   --accent-brand: var(--accent-brand-light);
   --accent-brand-hover: var(--accent-brand-hover-light);
+  --accent-brand-bright: var(--accent-brand-bright-light);
+  --accent-pop-bg: var(--accent-pop-bg-light);
+  --accent-pop-text: var(--accent-pop-text-light);
   --pill-active-bg: var(--pill-active-bg-light);
   --pill-active-text: var(--pill-active-text-light);
   --scrollbar-track: var(--scrollbar-track-light);
@@ -136,15 +321,31 @@
 @supports (color: light-dark(white, black)) {
   :root {
     --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+    --header-text: light-dark(var(--header-text-light), var(--header-text-dark));
+    --header-text-muted: light-dark(var(--header-text-muted-light), var(--header-text-muted-dark));
+    --header-hover: light-dark(var(--header-hover-light), var(--header-hover-dark));
+    --header-border: light-dark(var(--header-border-light), var(--header-border-dark));
+    --header-control-bg: light-dark(var(--header-control-bg-light), var(--header-control-bg-dark));
+    --header-control-border: light-dark(var(--header-control-border-light), var(--header-control-border-dark));
+    --header-accent: light-dark(var(--header-accent-light), var(--header-accent-dark));
+    --header-cta-bg: light-dark(var(--header-cta-bg-light), var(--header-cta-bg-dark));
+    --header-cta-hover: light-dark(var(--header-cta-hover-light), var(--header-cta-hover-dark));
+    --header-cta-text: light-dark(var(--header-cta-text-light), var(--header-cta-text-dark));
     --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
     --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
     --bg-muted-card: light-dark(var(--bg-muted-card-light), var(--bg-muted-card-dark));
+    --bg-band: light-dark(var(--bg-band-light), var(--bg-band-dark));
+    --border-band: light-dark(var(--border-band-light), var(--border-band-dark));
     --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
     --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
     --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
     --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
     --accent-brand: light-dark(var(--accent-brand-light), var(--accent-brand-dark));
     --accent-brand-hover: light-dark(var(--accent-brand-hover-light), var(--accent-brand-hover-dark));
+    --accent-brand-bright: light-dark(var(--accent-brand-bright-light), var(--accent-brand-bright-dark));
+    --accent-pop-bg: light-dark(var(--accent-pop-bg-light), var(--accent-pop-bg-dark));
+    --accent-pop-text: light-dark(var(--accent-pop-text-light), var(--accent-pop-text-dark));
     --pill-active-bg: light-dark(var(--pill-active-bg-light), var(--pill-active-bg-dark));
     --pill-active-text: light-dark(var(--pill-active-text-light), var(--pill-active-text-dark));
     --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
@@ -280,20 +481,15 @@ html {
   );
 }
 
-:root {
-  --bg-footer: #181512;
-  --border-footer: #292524;
+/* Signature uniform top accent bar */
+.uniform-top-bar {
+  height: 3px;
+  width: 100%;
+  background: var(--uniform-top-bar);
 }
 
-/* Additive seasonal flair only — BrandBite house surfaces & typography stay consistent year-round */
-:root[data-season="new-years"] {
-  --pill-active-bg-light: #1e293b;
-  --pill-active-bg-dark: #b45309;
-}
-
+/* Additive seasonal flair only — house uniform colors ALWAYS stay in charge */
 :root[data-season="winter"] {
-  --pill-active-bg-light: #1d4ed8;
-  --pill-active-bg-dark: #2563eb;
   --seasonal-ribbon: repeating-linear-gradient(
     135deg,
     #1d4ed8 0px,
@@ -311,8 +507,6 @@ html {
 }
 
 :root[data-season="valentines"] {
-  --pill-active-bg-light: #be123c;
-  --pill-active-bg-dark: #e11d48;
   --seasonal-ribbon: repeating-linear-gradient(
     135deg,
     #be123c 0px,
@@ -327,8 +521,6 @@ html {
 }
 
 :root[data-season="spring"] {
-  --pill-active-bg-light: #15803d;
-  --pill-active-bg-dark: #16a34a;
   --seasonal-ribbon: repeating-linear-gradient(
     135deg,
     #16a34a 0px,
@@ -343,8 +535,6 @@ html {
 }
 
 :root[data-season="summer"] {
-  --pill-active-bg-light: #c2410c;
-  --pill-active-bg-dark: #ea580c;
   --seasonal-ribbon: repeating-linear-gradient(
     135deg,
     #f97316 0px,
@@ -359,8 +549,6 @@ html {
 }
 
 :root[data-season="halloween"] {
-  --pill-active-bg-light: #c2410c;
-  --pill-active-bg-dark: #ea580c;
   --seasonal-ribbon: repeating-linear-gradient(
     135deg,
     #ea580c 0px,
@@ -375,8 +563,6 @@ html {
 }
 
 :root[data-season="christmas"] {
-  --pill-active-bg-light: #166534;
-  --pill-active-bg-dark: #dc2626;
   --seasonal-ribbon: repeating-linear-gradient(
     135deg,
     #b91c1c 0px,
@@ -416,6 +602,11 @@ body {
 
 .theme-subtle {
   background-color: var(--bg-subtle);
+}
+
+.theme-band {
+  background-color: var(--bg-band);
+  border-color: var(--border-band);
 }
 
 .theme-input {
@@ -752,9 +943,9 @@ details.faq-item::details-content {
 }
 
 :root[data-auth="in"] .bb-auth-btn-pending {
-  border-color: var(--border-strong);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
+  border-color: var(--header-control-border);
+  background-color: var(--header-control-bg);
+  color: var(--header-text);
   box-shadow: none;
 }
 
@@ -767,9 +958,9 @@ details.faq-item::details-content {
 }
 
 :root[data-auth="saved"] .bb-auth-btn-pending {
-  border-color: color-mix(in srgb, var(--accent-brand) 50%, transparent);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--header-accent) 60%, transparent);
+  background-color: var(--header-control-bg);
+  color: var(--header-text);
   box-shadow: none;
 }
 

@@ -42,7 +42,7 @@ export function getArticleContentTier(
       rank: 3,
       label: "Matty B Original",
       shortLabel: "✦ Matty B Original",
-      badgeHex: "#b91c1c",
+      badgeHex: "#e11d48",
       pillClasses:
         "bg-[var(--accent-brand)] text-white shadow-2xs",
     };
@@ -53,8 +53,8 @@ export function getArticleContentTier(
     rank: 2,
     label: "BrandBite Original",
     shortLabel: "BrandBite Original",
-    badgeHex: "#14532d",
+    badgeHex: "#111827",
     pillClasses:
-      "bg-emerald-900 text-white dark:bg-emerald-700",
+      "bg-[var(--accent-pop-bg)] text-[var(--accent-pop-text)] shadow-2xs",
   };
 }

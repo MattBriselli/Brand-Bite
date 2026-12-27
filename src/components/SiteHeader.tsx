@@ -140,7 +140,7 @@ export function SiteHeader() {
   const navLinkClass = (active: boolean) =>
     active
       ? "px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors inline-flex items-center gap-1 whitespace-nowrap shadow-2xs"
-      : "px-1.5 xl:px-2 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors inline-flex items-center gap-1 whitespace-nowrap";
+      : "px-1.5 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--header-text-muted)] hover:text-[var(--header-text)] hover:bg-[var(--header-hover)] transition-colors inline-flex items-center gap-1 whitespace-nowrap";
 
   const mobileLinkClass = (active: boolean) =>
     active
@@ -169,15 +169,13 @@ export function SiteHeader() {
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-[var(--border-strong)] bg-[var(--bg-header)] shadow-2xs"
+        className="sticky top-0 z-30 border-b border-[var(--header-border)] bg-[var(--bg-header)] shadow-sm"
       >
-        {/* Plug-and-play seasonal ribbon along the top edge */}
-        {getActiveSeasonalTheme().showRibbon && (
-          <div className="holiday-ribbon" aria-hidden="true" />
-        )}
+        {/* Signature house uniform top accent bar */}
+        <div className="uniform-top-bar" aria-hidden="true" />
 
         {/* Single clean masthead bar on both mobile and desktop */}
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-1.5 sm:gap-2">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
             <Link
               href="/"
@@ -185,8 +183,8 @@ export function SiteHeader() {
               className="group flex items-center gap-1.5 sm:gap-2 focus:outline-none"
             >
               <BrandBiteMark className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 drop-shadow-xs group-hover:scale-105 transition-transform" />
-              <span className="text-lg sm:text-2xl font-black tracking-tight leading-none text-[var(--text-primary)] whitespace-nowrap">
-                BRAND<span className="text-[var(--accent-brand)]">BITE</span>
+              <span className="text-lg sm:text-[22px] font-black tracking-tight leading-none text-[var(--header-text)] whitespace-nowrap">
+                BRAND<span className="text-[var(--header-accent)]">BITE</span>
               </span>
             </Link>
             <Link
@@ -194,10 +192,10 @@ export function SiteHeader() {
               aria-current={isLiveActive ? "page" : undefined}
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Go to Live Feed"
-              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white whitespace-nowrap transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--header-cta-text)] whitespace-nowrap transition-colors ${
                 isLiveActive
-                  ? "bg-[#991b1b] ring-2 ring-[#b91c1c]/35 ring-offset-1 ring-offset-[var(--bg-header)]"
-                  : "bg-[#b91c1c] hover:bg-[#991b1b]"
+                  ? "bg-[var(--header-cta-hover)] ring-2 ring-[var(--header-accent)]/45 ring-offset-1 ring-offset-[var(--bg-header)]"
+                  : "bg-[var(--header-cta-bg)] hover:bg-[var(--header-cta-hover)]"
               }`}
             >
               {getActiveSeasonalTheme().liveEmoji} Live
@@ -212,7 +210,7 @@ export function SiteHeader() {
               className={navLinkClass(isLiveActive)}
             >
               <Radio
-                className={`w-3.5 h-3.5 shrink-0 ${isLiveActive ? "text-white" : "text-emerald-600"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isLiveActive ? "text-white" : "text-emerald-400"}`}
                 aria-hidden="true"
               />
               Live Feed
@@ -223,7 +221,7 @@ export function SiteHeader() {
               className={navLinkClass(isTrackersActive)}
             >
               <ListChecks
-                className={`w-3.5 h-3.5 shrink-0 ${isTrackersActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isTrackersActive ? "text-white" : "text-[var(--header-accent)]"}`}
                 aria-hidden="true"
               />
               Trackers
@@ -234,7 +232,7 @@ export function SiteHeader() {
               className={navLinkClass(isSpecialsActive)}
             >
               <Flame
-                className={`w-3.5 h-3.5 shrink-0 ${isSpecialsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isSpecialsActive ? "text-white" : "text-[var(--header-accent)]"}`}
                 aria-hidden="true"
               />
               Specials
@@ -245,7 +243,7 @@ export function SiteHeader() {
               className={navLinkClass(isDealsActive)}
             >
               <Tag
-                className={`w-3.5 h-3.5 shrink-0 ${isDealsActive ? "text-white" : "text-[#f59e0b]"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isDealsActive ? "text-white" : "text-amber-400"}`}
                 aria-hidden="true"
               />
               Deals
@@ -256,7 +254,7 @@ export function SiteHeader() {
               className={navLinkClass(isOriginalsActive)}
             >
               <Sparkles
-                className={`w-3.5 h-3.5 shrink-0 ${isOriginalsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isOriginalsActive ? "text-white" : "text-[var(--header-accent)]"}`}
                 aria-hidden="true"
               />
               Originals
@@ -265,7 +263,7 @@ export function SiteHeader() {
                   className={`hidden xl:inline-flex rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
                     isOriginalsActive
                       ? "bg-white/25 text-white"
-                      : "bg-[var(--accent-brand)] text-white"
+                      : "bg-[var(--header-cta-bg)] text-[var(--header-cta-text)]"
                   }`}
                 >
                   {ARTICLES.length}
@@ -278,7 +276,7 @@ export function SiteHeader() {
               className={navLinkClass(isBrandsActive)}
             >
               <BookOpen
-                className={`w-3.5 h-3.5 shrink-0 ${isBrandsActive ? "text-white" : "text-[var(--text-secondary)]"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isBrandsActive ? "text-white" : "text-[var(--header-text-muted)]"}`}
                 aria-hidden="true"
               />
               Brands
@@ -289,11 +287,11 @@ export function SiteHeader() {
               className={
                 pathname.startsWith("/map")
                   ? "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
-                  : "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
+                  : "hidden xl:inline-flex px-1.5 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--header-text-muted)] hover:text-[var(--header-text)] hover:bg-[var(--header-hover)] transition-colors items-center gap-1 whitespace-nowrap"
               }
             >
               <Globe
-                className={`w-3.5 h-3.5 shrink-0 ${pathname.startsWith("/map") ? "text-white" : "text-indigo-500"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${pathname.startsWith("/map") ? "text-white" : "text-sky-400"}`}
                 aria-hidden="true"
               />
               Map
@@ -304,11 +302,11 @@ export function SiteHeader() {
               className={
                 isPollsActive
                   ? "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
-                  : "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
+                  : "hidden xl:inline-flex px-1.5 py-1.5 rounded-lg text-[13px] font-semibold text-[var(--header-text-muted)] hover:text-[var(--header-text)] hover:bg-[var(--header-hover)] transition-colors items-center gap-1 whitespace-nowrap"
               }
             >
               <BarChart3
-                className={`w-3.5 h-3.5 shrink-0 ${isPollsActive ? "text-white" : "text-[var(--accent-brand)]"}`}
+                className={`w-3.5 h-3.5 shrink-0 ${isPollsActive ? "text-white" : "text-[var(--header-accent)]"}`}
                 aria-hidden="true"
               />
               Polls
@@ -319,7 +317,7 @@ export function SiteHeader() {
               className={
                 isNewsletterActive
                   ? "hidden xl:inline-flex px-2 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] transition-colors items-center gap-1 whitespace-nowrap shadow-2xs"
-                  : "hidden xl:inline-flex px-1.5 py-1.5 rounded-lg text-[13px] font-bold text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors items-center gap-1 whitespace-nowrap"
+                  : "hidden xl:inline-flex px-1.5 py-1.5 rounded-lg text-[13px] font-bold text-[var(--header-accent)] hover:bg-[var(--header-hover)] transition-colors items-center gap-1 whitespace-nowrap"
               }
             >
               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -341,12 +339,12 @@ export function SiteHeader() {
               }
               className={`relative inline-flex items-center justify-center gap-1.5 h-9 rounded-xl border px-2.5 text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap ${
                 !authHydrated
-                  ? "bb-auth-btn-pending border-[var(--accent-brand)] bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] text-white shadow-2xs"
+                  ? "bb-auth-btn-pending border-[var(--header-cta-bg)] bg-[var(--header-cta-bg)] hover:bg-[var(--header-cta-hover)] text-[var(--header-cta-text)] shadow-2xs"
                   : user
-                  ? "border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
+                  ? "border-[var(--header-control-border)] bg-[var(--header-control-bg)] hover:border-[var(--header-accent)] text-[var(--header-text)]"
                   : hasGuestSaved
-                  ? "border-[var(--accent-brand)]/50 bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] text-[var(--text-primary)]"
-                  : "border-[var(--accent-brand)] bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] text-white shadow-2xs"
+                  ? "border-[var(--header-accent)]/60 bg-[var(--header-control-bg)] hover:border-[var(--header-accent)] text-[var(--header-text)]"
+                  : "border-[var(--header-cta-bg)] bg-[var(--header-cta-bg)] hover:bg-[var(--header-cta-hover)] text-[var(--header-cta-text)] shadow-2xs"
               }`}
             >
               {!authHydrated ? (
@@ -359,14 +357,14 @@ export function SiteHeader() {
                     className="bb-auth-pre-in items-center gap-1.5"
                     aria-hidden="true"
                   >
-                    <span className="w-[22px] h-[22px] rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] shrink-0" />
-                    <Bell className="w-3.5 h-3.5 shrink-0 text-[var(--text-secondary)]" />
+                    <span className="w-[22px] h-[22px] rounded-full bg-[var(--header-hover)] border border-[var(--header-control-border)] shrink-0" />
+                    <Bell className="w-3.5 h-3.5 shrink-0 text-[var(--header-text-muted)]" />
                   </span>
                   <span
                     className="bb-auth-pre-saved items-center gap-1.5"
                     aria-hidden="true"
                   >
-                    <Star className="w-3.5 h-3.5 text-[var(--accent-brand)] fill-current shrink-0" />
+                    <Star className="w-3.5 h-3.5 text-[var(--header-accent)] fill-current shrink-0" />
                     <span className="hidden sm:inline">Saved</span>
                   </span>
                 </>
@@ -380,13 +378,13 @@ export function SiteHeader() {
                   <Bell
                     className={`w-3.5 h-3.5 shrink-0 ${
                       unreadAlertsCount > 0
-                        ? "text-[var(--accent-brand)]"
-                        : "text-[var(--text-secondary)]"
+                        ? "text-[var(--header-accent)]"
+                        : "text-[var(--header-text-muted)]"
                     }`}
                     aria-hidden="true"
                   />
                   {unreadAlertsCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[16px] h-4 rounded-full bg-[var(--accent-brand)] px-1 text-[10px] font-black leading-none text-white">
+                    <span className="inline-flex items-center justify-center min-w-[16px] h-4 rounded-full bg-[var(--header-cta-bg)] px-1 text-[10px] font-black leading-none text-[var(--header-cta-text)]">
                       {unreadAlertsCount > 9 ? "9+" : unreadAlertsCount}
                     </span>
                   )}
@@ -394,16 +392,16 @@ export function SiteHeader() {
               ) : hasGuestSaved ? (
                 <>
                   <Star
-                    className="w-3.5 h-3.5 text-[var(--accent-brand)] fill-current shrink-0"
+                    className="w-3.5 h-3.5 text-[var(--header-accent)] fill-current shrink-0"
                     aria-hidden="true"
                   />
                   <span className="hidden sm:inline">Saved</span>
                   {unreadAlertsCount > 0 ? (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--accent-brand)] px-1 text-[10px] font-black leading-none text-white">
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--header-cta-bg)] px-1 text-[10px] font-black leading-none text-[var(--header-cta-text)]">
                       {unreadAlertsCount > 9 ? "9+" : unreadAlertsCount}
                     </span>
                   ) : guestSavedTastesCount > 0 && followedBrands.length === 0 ? (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--accent-brand)]/15 px-1 text-[10px] font-black leading-none text-[var(--accent-brand)]">
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-[var(--header-accent)]/20 px-1 text-[10px] font-black leading-none text-[var(--header-accent)]">
                       {guestSavedTastesCount > 9 ? "9+" : guestSavedTastesCount}
                     </span>
                   ) : null}
@@ -424,7 +422,7 @@ export function SiteHeader() {
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] p-2 text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center rounded-xl border border-[var(--header-control-border)] bg-[var(--header-control-bg)] hover:bg-[var(--header-hover)] p-2 text-[var(--header-text)] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
