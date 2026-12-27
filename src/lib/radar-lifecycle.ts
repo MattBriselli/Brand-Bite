@@ -25,7 +25,7 @@ export interface LinkedLaunchMatch {
 }
 
 const EXCLUDE_NON_DROP_RE =
-  /\b(?:won['’]?t\s+buy|discontinu|closing|closed|worst|recall|lawsuit|boycott|biggest\s+changes|big\s+changes|changes\s+coming\s+to|changes\s+you['’]?ll\s+see|things\s+to\s+know|ranked|best\s+items\s+to\s+buy|history\s+of|why\s+we|trends?\s+for\s+202\d|what\s+to\s+watch\s+in\s+202\d|recap\s+of\s+202\d|price\s+cuts|cutting\s+prices|dropped\s+discounts|concert\s+tickets)\b/i;
+  /\b(?:won['’]?t\s+(?:buy|catch\s+us\s+buying)|discontinu|closing|closed|worst|recall|lawsuit|boycott|biggest\s+changes|big\s+changes|changes\s+coming\s+to|changes\s+you['’]?ll\s+see|things\s+to\s+know|ranked|best\s+items\s+to\s+buy|history\s+of|why\s+we|trends?\s+for\s+202\d|what\s+to\s+watch\s+in\s+202\d|recap\s+of\s+202\d|price\s+cuts|cutting\s+prices|dropped\s+discounts|concert\s+tickets|how\s+to\s+order|we\s+want\s+to\s+see|upside\s+to\s+chase|hot\s+takes|restaurant\s+operations|restaurant\s+tech|belong\s+at\s+your|you\s+won['’]?t\s+catch|products?\s+to\s+skip|buying\s+these)\b/i;
 
 // Signals that an item has ALREADY launched / is out now / has been reviewed
 const ALREADY_LAUNCHED_RE =
@@ -38,7 +38,7 @@ const SPOTTED_RE =
   /\b(?:spotted\s+(?:at|in|on)\b|^spotted\s*:|just\s+spotted|found\s+at\s+(?:walmart|target|costco|kroger|aldi|trader\s+joe|7-eleven|publix|meijer|amazon))\b/i;
 
 const COMING_SOON_RE =
-  /\b(?:coming\s+soon|heading\s+to\s+stores|coming\s+to\s+(?:stores|menus|shelves)|arriving\s+(?:in\s+|on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|winter|soon|early)|launching\s+(?:in\s+|on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|202\d)|set\s+to\s+(?:debut|launch|arrive|drop)|will\s+(?:launch|debut|arrive|hit|drop|say)|preview\b|early\s+2027|january\s+2027|january\s+finds|kicks\s+off\s+2027|2027\s+(?:season|lineup|value\s+menu|menu|finds)|for\s+2027\b|in\s+2027\b|flavor\s*&\s*release\s+info)\b/i;
+  /\b(?:coming\s+soon|heading\s+to\s+stores|coming\s+to\s+(?:stores|menus|shelves)|arriving\s+(?:in\s+|on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|winter|soon|early)|launching\s+(?:in\s+|on\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|202\d)|set\s+to\s+(?:debut|launch|arrive|drop)|will\s+(?:launch|debut|arrive|hit|drop|say)|preview\b|early\s+2027|january\s+2027|january\s+finds|kicks\s+off\s+2027|2027\s+(?:season|lineup|value\s+menu|menu|finds)|revamping\s+.*2027|major\s+change\s+to\s+its\s+value\s+menu\s+in\s+2027|flavor\s*&\s*release\s+info)\b/i;
 
 const MONTHS: Record<string, number> = {
   jan: 0,
