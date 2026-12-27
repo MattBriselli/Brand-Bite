@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowDownRight,
   CalendarClock,
   Clock,
   ExternalLink,
@@ -18,6 +19,7 @@ import {
   type DropTimeline,
   type MapDropEntry,
 } from "@/lib/global-drops";
+import { GlobalMenuComparator } from "@/components/GlobalMenuComparator";
 
 const TIMELINE_META: Record<
   DropTimeline,
@@ -118,18 +120,28 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
       {/* Page Hero */}
-      <header className="space-y-2.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600/12 dark:bg-indigo-400/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-          <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-          Global Drop Atlas
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600/12 dark:bg-indigo-400/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+            <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+            Global Drop Atlas
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight">
+            Fast Food &amp; Snack Drops Around the World
+          </h1>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
+            Tap any country on the map to explore current launches, upcoming releases, and past archive drops across{" "}
+            <strong className="text-[var(--text-primary)]">{activeCountries.length} countries</strong> — or compare regional menus side-by-side.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-[var(--text-primary)] tracking-tight">
-          Fast Food &amp; Snack Drops Around the World
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
-          Tap any country on the map to explore current launches, upcoming releases, and past archive drops across{" "}
-          <strong className="text-[var(--text-primary)]">{activeCountries.length} countries</strong>.
-        </p>
+
+        <a
+          href="#menu-compare"
+          className="inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-brand)] px-4 py-2 text-xs font-extrabold text-[var(--text-primary)] transition-colors whitespace-nowrap"
+        >
+          Compare Menus
+          <ArrowDownRight className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+        </a>
       </header>
 
       {/* Interactive World Map Card */}
@@ -350,6 +362,17 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
           ))}
         </div>
       </section>
+
+      {/* Side-by-Side Global Menu Comparisons */}
+      <GlobalMenuComparator
+        drops={allDrops}
+        onSelectCountryOnMap={(code) => {
+          handleSelectCountry(code);
+          if (typeof window !== "undefined") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }}
+      />
 
       {/* Search + Results Grid */}
       <section className="space-y-4">

@@ -37,10 +37,12 @@ export const TRACKED_COUNTRIES: CountryMeta[] = [
   { code: "CA", name: "Canada", flag: "🇨🇦", x: 212, y: 112, region: "Americas" },
   { code: "MX", name: "Mexico", flag: "🇲🇽", x: 205, y: 230, region: "Americas" },
   { code: "BR", name: "Brazil", flag: "🇧🇷", x: 332, y: 325, region: "Americas" },
+  { code: "IE", name: "Ireland", flag: "🇮🇪", x: 454, y: 132, region: "Europe" },
   { code: "UK", name: "United Kingdom", flag: "🇬🇧", x: 472, y: 132, region: "Europe" },
   { code: "FR", name: "France", flag: "🇫🇷", x: 486, y: 158, region: "Europe" },
   { code: "DE", name: "Germany", flag: "🇩🇪", x: 512, y: 140, region: "Europe" },
   { code: "IN", name: "India", flag: "🇮🇳", x: 706, y: 228, region: "Asia-Pacific" },
+  { code: "TH", name: "Thailand", flag: "🇹🇭", x: 762, y: 256, region: "Asia-Pacific" },
   { code: "CN", name: "China", flag: "🇨🇳", x: 766, y: 186, region: "Asia-Pacific" },
   { code: "KR", name: "South Korea", flag: "🇰🇷", x: 822, y: 176, region: "Asia-Pacific" },
   { code: "JP", name: "Japan", flag: "🇯🇵", x: 856, y: 178, region: "Asia-Pacific" },
@@ -63,8 +65,18 @@ const COUNTRY_MATCHERS: Array<{ code: string; include: RegExp; exclude?: RegExp 
     exclude: /\bcanada\s+dry\b/i,
   },
   {
+    code: "IE",
+    include: /\b(?:ireland|dublin|irish\s+(?:mcdonald|starbucks|kfc|burger\s+king|menu|exclusive))\b/i,
+    exclude: /\birish\s+(?:cream|coffee|whiskey)\b/i,
+  },
+  {
     code: "UK",
     include: /\b(?:united\s+kingdom|\bu\.?k\.?\b|britain|british|london|greggs|cadbury\s+uk|england|scotland)\b/i,
+  },
+  {
+    code: "TH",
+    include: /\b(?:thailand|bangkok|thai\s+(?:mcdonald|starbucks|kfc|burger\s+king|menu|exclusive))\b/i,
+    exclude: /\bthai\s+(?:tea|chili|basil|peanut|curry)\b/i,
   },
   {
     code: "AU",
