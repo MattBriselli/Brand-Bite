@@ -58,6 +58,7 @@ export function PollCard({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.parse(poll.publishedAt) || 0);
   const [isSignedIn, setIsSignedIn] = useState(false);
+  const [brokenOptImgs, setBrokenOptImgs] = useState<Set<string>>(() => new Set());
 
   // Sync real clock, auth status, and local cached vote after mount
   useEffect(() => {
@@ -289,8 +290,30 @@ export function PollCard({
                     compact ? "px-3 py-2" : "px-3.5 py-2.5"
                   }`}
                 >
-                  <span className="flex items-center gap-2 min-w-0">
-                    {opt.brandSlug ? (
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    {opt.image && !brokenOptImgs.has(opt.id) ? (
+                      <span className="w-14 h-11 sm:w-16 sm:h-12 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-white dark:bg-zinc-900 shrink-0 shadow-2xs flex items-center justify-center">
+                        <img
+                          src={opt.image}
+                          alt={opt.label}
+                          loading="lazy"
+                          decoding="async"
+                          onError={() =>
+                            setBrokenOptImgs((prev) => {
+                              const next = new Set(prev);
+                              next.add(opt.id);
+                              return next;
+                            })
+                          }
+                          className={`w-full h-full ${
+                            /\.png(\?|$)/i.test(opt.image) &&
+                            /(?:girlscouts|benjerry|chick-fil-a|dairyqueen|haagen)/i.test(opt.image)
+                              ? "object-contain p-0.5"
+                              : "object-cover"
+                          }`}
+                        />
+                      </span>
+                    ) : opt.brandSlug ? (
                       <BrandLogo
                         slug={opt.brandSlug}
                         name={opt.label}

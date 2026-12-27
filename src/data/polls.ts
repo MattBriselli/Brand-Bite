@@ -7,6 +7,8 @@ export interface PollOption {
   label: string;
   emoji?: string;
   brandSlug?: string;
+  /** Real product or article photo URL (takes visual priority over BrandLogo) */
+  image?: string;
 }
 
 export interface BrandPoll {
@@ -78,30 +80,40 @@ export const MANUAL_POLLS: BrandPoll[] = [
         label: "McDonald’s World Famous Fries",
         emoji: "🍟",
         brandSlug: "mcdonalds",
+        image:
+          "https://www.thetakeout.com/img/gallery/for-mcdonalds-home-alone-pizza-fries-at-home-try-this-seasoning-dupe/l-intro-1797970213.jpg",
       },
       {
         id: "popeyes",
         label: "Popeyes Cajun Fries",
         emoji: "🌶️",
         brandSlug: "popeyes",
+        image:
+          "https://www.eatthis.com/wp-content/uploads/sites/4/2026/12/Popeyes-20-Family-Style-MEal.png?strip=all&w=640",
       },
       {
         id: "chick-fil-a",
         label: "Chick-fil-A Waffle Potato Fries",
         emoji: "🧇",
         brandSlug: "chick-fil-a",
+        image:
+          "https://www.chick-fil-a.com/wp-content/uploads/sites/2/2025/06/Medium_Lowered_1217shoot_800x800.png",
       },
       {
         id: "wendys",
         label: "Wendy’s Hot & Crispy Fries",
         emoji: "🧂",
         brandSlug: "wendys",
+        image:
+          "https://www.tastingtable.com/img/gallery/give-wendys-fries-10x-the-flavor-with-this-liquid-seasoning-packet/l-intro-1797945490.jpg",
       },
       {
         id: "culvers",
         label: "Culver’s Crinkle Cut Fries",
         emoji: "✨",
         brandSlug: "culvers",
+        image:
+          "https://www.chowhound.com/img/gallery/get-crispier-culvers-fries-with-one-simple-request/l-intro-1797515157.jpg",
       },
     ],
     publishedAt: "2026-12-02T18:00:00Z",

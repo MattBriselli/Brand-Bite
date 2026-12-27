@@ -56,7 +56,7 @@ const GENERIC_BRAND_SLUGS = new Set([
 ]);
 
 const EXCLUDE_TITLE_RE =
-  /\b(earnings|revenue|quarter|q[1-4]\b|ceo|cfo|executive|lawsuit|sued|settlement|recall|recalled|listeria|salmonella|bankrupt|bankruptcy|chapter 11|closing|shuttering|closures|layoffs|franchisee|stock|shares|investor|ipo|acquisition|acquired|merger|store count|sec filing|union|strike|boycott|health inspection|rat|roach|mold)\b/i;
+  /\b(earnings|revenue|quarter|q[1-4]\b|ceo|cfo|executive|lawsuit|sued|settlement|recall|recalled|listeria|salmonella|bankrupt|bankruptcy|chapter 11|closing|shuttering|closures|layoffs|franchisee|stock|shares|investor|ipo|acquisition|acquired|merger|store count|sec filing|union|strike|boycott|health inspection|rat|roach|mold|discontinu\w*|sold\s+out|wish\s+was\s+on|creepy)\b/i;
 
 const LISTICLE_RE =
   /^(\d+\s+\S+|every\s+.+\s+ranked|we tried\s+(every|all)|all\s+the\s+new|ranked:|ranking\s+|the\s+\d+\s+(best|worst))/i;
@@ -377,7 +377,7 @@ function pickTopDrops(items, trendingMap, nowMs, recentBrandSlugs) {
             ? 6
             : 4;
         const launchBonus = LAUNCH_SIGNAL_RE.test(item.title || "") ? 15 : 0;
-        const imageBonus = item.image ? 4 : 0;
+        const imageBonus = item.image ? 24 : 0;
         const itemScore = eng * 2 + recencyBonus + typeBonus + launchBonus + imageBonus;
 
         if (itemScore > bestItemScore) {
@@ -477,6 +477,7 @@ async function main() {
       label: cleanOptionLabel(item),
       emoji: pickEmoji(item),
       brandSlug: slug,
+      ...(item.image ? { image: item.image } : {}),
     }));
 
     newWeeklyPoll = {

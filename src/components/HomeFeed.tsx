@@ -3194,13 +3194,26 @@ export function HomeFeed({
                   }`}
                 >
                   <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
-                    <div className="pt-0.5 shrink-0">
-                      <BrandLogo
-                        slug={item.brandSlug}
-                        name={item.brand}
-                        size="md"
-                      />
-                    </div>
+                    {item.image && !brokenImageIds.has(item.id) ? (
+                      <div className="w-16 h-12 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0 mt-0.5 shadow-2xs">
+                        <img
+                          src={item.image}
+                          alt={`${item.brand} — ${item.title}`}
+                          loading="lazy"
+                          decoding="async"
+                          onError={() => markImageBroken(item.id)}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="pt-0.5 shrink-0">
+                        <BrandLogo
+                          slug={item.brandSlug}
+                          name={item.brand}
+                          size="md"
+                        />
+                      </div>
+                    )}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] mb-1">
                         <span className="px-1.5 py-0.5 rounded font-bold uppercase tracking-wider text-[10px] bg-[var(--bg-subtle)] text-[var(--accent-brand)]">

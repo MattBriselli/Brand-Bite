@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { OutboundLink } from "@/components/OutboundLink";
 import { CopyableTitle } from "@/components/CopyableTitle";
+import { BrandLogo } from "@/components/BrandLogo";
 import { showCopyToast } from "@/components/CopyToastHost";
 import { recordPromoCodeCopy } from "@/lib/telemetry";
 import { getDealUrgency } from "@/lib/deal-expiration";
@@ -23,6 +24,7 @@ export interface DealPromoCodeItem {
   brandSlug?: string;
   articleSlug?: string;
   label: string;
+  image?: string;
   href: string;
   isExternal: boolean;
   expiresAtMs?: number | null;
@@ -35,6 +37,7 @@ export interface EndingSoonDealItem {
   articleSlug?: string;
   headline: string;
   promoCode?: string;
+  image?: string;
   href: string;
   isExternal: boolean;
   expiresAtMs: number;
@@ -55,6 +58,7 @@ export function DealsPromoStrip({
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [onlyEndingSoonCodes, setOnlyEndingSoonCodes] = useState<boolean>(false);
   const [showAllCodes, setShowAllCodes] = useState<boolean>(false);
+  const [brokenImages, setBrokenImages] = useState<Set<string>>(() => new Set());
 
   // Sync with live browser clock on mount and every minute so countdowns stay accurate
   useEffect(() => {
@@ -175,8 +179,28 @@ export function DealsPromoStrip({
               return (
                 <div
                   key={deal.id}
-                  className="rounded-xl border border-rose-500/25 hover:border-rose-500/60 bg-[var(--bg-surface)] px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors"
+                  className="rounded-xl border border-rose-500/25 hover:border-rose-500/60 bg-[var(--bg-surface)] px-3 py-2.5 flex items-center justify-between gap-2.5 transition-colors"
                 >
+                  {deal.image && !brokenImages.has(deal.id) ? (
+                    <div className="w-12 h-11 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0">
+                      <img
+                        src={deal.image}
+                        alt={`${deal.brand} — ${deal.headline}`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() =>
+                          setBrokenImages((prev) => {
+                            const next = new Set(prev);
+                            next.add(deal.id);
+                            return next;
+                          })
+                        }
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <BrandLogo slug={slug} name={deal.brand} size="sm" className="shrink-0" />
+                  )}
                   {deal.isExternal ? (
                     <OutboundLink
                       href={deal.href}
@@ -332,6 +356,26 @@ export function DealsPromoStrip({
                       : "border-[var(--border-subtle)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)]"
                   }`}
                 >
+                  {item.image && !brokenImages.has(`code-${item.code}`) ? (
+                    <div className="w-12 h-11 rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shrink-0">
+                      <img
+                        src={item.image}
+                        alt={`${item.brand} — ${item.label}`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() =>
+                          setBrokenImages((prev) => {
+                            const next = new Set(prev);
+                            next.add(`code-${item.code}`);
+                            return next;
+                          })
+                        }
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <BrandLogo slug={slug} name={item.brand} size="sm" className="shrink-0" />
+                  )}
                   {item.isExternal ? (
                     <OutboundLink
                       href={item.href}

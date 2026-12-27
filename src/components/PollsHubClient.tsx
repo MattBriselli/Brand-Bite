@@ -112,7 +112,15 @@ function PastPollTrophyCard({
               <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
                 <Trophy className="w-4 h-4" aria-hidden="true" />
               </span>
-              {winner.brandSlug ? (
+              {winner.image ? (
+                <img
+                  src={winner.image}
+                  alt={winner.label}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-10 h-10 rounded-lg object-cover border border-[var(--border-subtle)] bg-white shrink-0 shadow-2xs"
+                />
+              ) : winner.brandSlug ? (
                 <BrandLogo slug={winner.brandSlug} name={winner.label} size="sm" />
               ) : winner.emoji ? (
                 <span className="text-base leading-none shrink-0" aria-hidden="true">
@@ -189,7 +197,15 @@ function PastPollTrophyCard({
                       <span className="text-[10px] font-extrabold text-[var(--text-secondary)] w-4 shrink-0 tabular-nums">
                         #{idx + 1}
                       </span>
-                      {opt.brandSlug ? (
+                      {opt.image ? (
+                        <img
+                          src={opt.image}
+                          alt={opt.label}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-8 h-8 rounded-md object-cover border border-[var(--border-subtle)] bg-white shrink-0"
+                        />
+                      ) : opt.brandSlug ? (
                         <BrandLogo slug={opt.brandSlug} name={opt.label} size="sm" />
                       ) : opt.emoji ? (
                         <span className="shrink-0" aria-hidden="true">

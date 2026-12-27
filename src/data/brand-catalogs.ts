@@ -2422,6 +2422,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         vegan: true,
+        image:
+          "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/MeetTheCookies_Graphics_HybridThinmints_255x255.png",
         summary:
           "Crisp chocolate wafers dipped in a cool natural peppermint chocolaty coating — 100% vegan at both Little Brownie Bakers and ABC Bakers.",
         tags: ["cookie", "chocolate", "mint", "vegan", "dairy-free", "classic"],
@@ -2431,6 +2433,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Samoas® / Caramel deLites®",
         group: "2027 Core Lineup",
         status: "permanent",
+        image:
+          "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/MeetTheCookies_Graphics_HybridSamoasCaramelDeLites_255x255.png",
         summary:
           "Crisp cookie rings layered with chewy caramel, toasted coconut, and dark chocolaty stripes.",
         tags: ["cookie", "caramel", "coconut", "chocolate", "classic"],
@@ -2442,6 +2446,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         status: "permanent",
         dairyFree: true,
         vegan: true,
+        image:
+          "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/MeetTheCookies_Graphics_HybridPeanutButterPattiesTagalongs_255x255.png",
         summary:
           "Crispy cookies layered with creamy peanut butter and drenched in a chocolaty coating (ABC Bakers Peanut Butter Patties are vegan; Little Brownie Tagalongs contain dairy).",
         tags: ["cookie", "peanut-butter", "chocolate", "vegan", "dairy-free", "classic"],
@@ -2460,6 +2466,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Adventurefuls®",
         group: "2027 Core Lineup",
         status: "permanent",
+        image:
+          "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/MeetTheCookies_Graphics_HybridAdventurefuls_255x255.png",
         summary:
           "Indulgent brownie-inspired cookies topped with caramel-flavored crème and a hint of sea salt (vegan at ABC Bakers councils).",
         tags: ["cookie", "chocolate", "brownie", "caramel"],
