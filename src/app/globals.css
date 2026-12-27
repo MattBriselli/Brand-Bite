@@ -182,6 +182,11 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Prevent sticky header from occluding any #anchor jump target site-wide */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 /* Smooth GPU-composited New Year's champagne gold & silver confetti/sparkles (two parallax layers) */
 .snow-backdrop {
   position: fixed;

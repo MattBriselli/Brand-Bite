@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { CheckCircle2, MessageSquarePlus, Send, X } from "lucide-react";
 
 const FEEDBACK_ENDPOINT = "https://api.eatbrandbite.com/feedback";
@@ -99,7 +100,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
     }
   };
 
-  return (
+  const modalContent = (
     <div
       className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       role="dialog"
@@ -273,4 +274,6 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modalContent, document.body) : null;
 }

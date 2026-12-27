@@ -199,6 +199,50 @@ for (const slug of Object.keys(bskyHandles)) {
   checkBrandSlug("scripts/brand-ig-handles.mjs (BLUESKY_VERIFIED_BRAND_HANDLES)", slug);
 }
 
+// 10. Check global-menu-comparisons.ts brandSlugs, lastVerified dates & presets
+const globalMenusRaw = readText("src/data/global-menu-comparisons.ts");
+const menusBody = globalMenusRaw.slice(0, globalMenusRaw.indexOf("export const QUICK_COMPARE_PRESETS"));
+const menuChainSlugs = new Set([...menusBody.matchAll(/brandSlug:\s*"([^"]+)"/g)].map((m) => m[1]));
+for (const slug of menuChainSlugs) {
+  checkBrandSlug("src/data/global-menu-comparisons.ts", slug);
+}
+for (const m of menusBody.matchAll(/lastVerified:\s*"([^"]+)"/g)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) {
+    errors.push(`Invalid lastVerified date "${m[1]}" in src/data/global-menu-comparisons.ts`);
+  }
+}
+const presetsBlock = globalMenusRaw.slice(globalMenusRaw.indexOf("export const QUICK_COMPARE_PRESETS"));
+for (const m of presetsBlock.matchAll(/brandSlug:\s*"([^"]+)",\s*countryA:\s*"([^"]+)",\s*countryB:\s*"([^"]+)"/g)) {
+  const [, bs, ca, cb] = m;
+  if (!menuChainSlugs.has(bs)) errors.push(`QUICK_COMPARE_PRESETS references unknown chain "${bs}"`);
+  if (ca === cb) errors.push(`QUICK_COMPARE_PRESETS compares identical country "${ca}" for "${bs}"`);
+}
+
+// 11. Guard against low-z-index dialogs losing to sticky SiteHeader
+const componentsDir = path.join(ROOT, "src/components");
+for (const fname of fs.readdirSync(componentsDir)) {
+  if (!fname.endsWith(".tsx")) continue;
+  const content = fs.readFileSync(path.join(componentsDir, fname), "utf8");
+  if (!content.includes('role="dialog"')) continue;
+  if (/fixed\s+inset-0\s+z-(?:10|20|30|40|50)\b/.test(content)) {
+    errors.push(
+      `Dialog in src/components/${fname} uses z-50 or lower (must be z-[60]+ and/or portaled above sticky header)`
+    );
+  }
+}
+
+// 12. Run radar-lifecycle unit regression tests
+const { execFileSync } = await import("node:child_process");
+try {
+  execFileSync(process.execPath, [path.join(ROOT, "scripts/test-radar-lifecycle.mjs")], {
+    stdio: "pipe",
+  });
+} catch (err) {
+  errors.push(
+    `Radar lifecycle unit tests failed: ${err?.stderr?.toString()?.trim() || err?.message || err}`
+  );
+}
+
 if (errors.length > 0) {
   console.error(`❌ Site integrity check failed (${errors.length} issue${errors.length === 1 ? "" : "s"}):`);
   for (const e of errors) console.error(`   - ${e}`);
@@ -208,7 +252,7 @@ if (errors.length > 0) {
 console.log(
   `✅ Site integrity verified (${canonicalBrandSlugs.size} brands, ${
     Array.isArray(autoOriginals) ? autoOriginals.length : 0
-  } auto-originals, ${Object.keys(igHandles).length} IG/Threads + ${
+  } auto-originals, ${menuChainSlugs.size} global menu chains, ${Object.keys(igHandles).length} IG/Threads + ${
     Object.keys(bskyHandles).length
-  } Bluesky handles, 0 broken slugs/images/multi-codes).`
+  } Bluesky handles, radar tests + modal z-index guards passed).`
 );
