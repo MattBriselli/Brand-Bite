@@ -190,6 +190,8 @@ jobs:
           fi
 
       - name: Stage 3 — Publish social posts linking back to the live Original
+        env:
+          IG_ALSO_POST_STORY: "true"
         run: |
           if [ ! -f /tmp/brandbite-prepared.json ]; then
             echo "No prepared post to publish."
