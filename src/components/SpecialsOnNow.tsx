@@ -803,38 +803,47 @@ export function SpecialsOnNow({
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-[11px] font-bold">
+                <div className="flex items-center gap-3 text-[11px] font-bold">
                   <Link
                     href={`/brands/${special.brandSlug}`}
-                    className="inline-flex items-center gap-2 min-w-0 group shrink-0"
+                    aria-label={`${special.brand} brand page`}
+                    className="shrink-0 group"
                   >
                     <BrandLogo
                       slug={special.brandSlug}
                       name={special.brand}
                       accentColor={special.accentColor}
-                      size="sm"
+                      size="xl"
+                      className="shadow-sm ring-1 ring-black/5 group-hover:scale-105 transition-transform"
                     />
-                    <span
-                      className="rounded-md px-2 py-0.5 text-white group-hover:opacity-90 transition-opacity whitespace-nowrap"
-                      style={{ backgroundColor: special.accentColor }}
-                    >
-                      {special.brand}
-                    </span>
-                    {followedSet.has(special.brandSlug.toLowerCase()) && (
-                      <span className="rounded-md bg-[var(--accent-brand)]/12 px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--accent-brand)] whitespace-nowrap">
-                        ★ Following
-                      </span>
-                    )}
-                    {dietaryHydrated && dietaryPrefs.length > 0 && (
-                      <DietaryMatchBadges
-                        tags={getSpecialDietaryTags(special)}
-                        userPrefs={dietaryPrefs}
-                        onlyWhenUserMatches
-                        maxBadges={2}
-                      />
-                    )}
                   </Link>
-                  <span className="text-[var(--text-secondary)] leading-tight">{special.windowLabel}</span>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Link
+                        href={`/brands/${special.brandSlug}`}
+                        className="inline-block max-w-full truncate rounded-md px-2 py-0.5 text-white hover:opacity-90 transition-opacity"
+                        style={{ backgroundColor: special.accentColor }}
+                      >
+                        {special.brand}
+                      </Link>
+                      {followedSet.has(special.brandSlug.toLowerCase()) && (
+                        <span className="rounded-md bg-[var(--accent-brand)]/12 px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--accent-brand)] whitespace-nowrap">
+                          ★ Following
+                        </span>
+                      )}
+                      {dietaryHydrated && dietaryPrefs.length > 0 && (
+                        <DietaryMatchBadges
+                          tags={getSpecialDietaryTags(special)}
+                          userPrefs={dietaryPrefs}
+                          onlyWhenUserMatches
+                          maxBadges={2}
+                        />
+                      )}
+                    </div>
+                    <p className="text-[var(--text-secondary)] leading-tight">
+                      {special.windowLabel}
+                    </p>
+                  </div>
                 </div>
 
                 <CopyableTitle
@@ -1124,12 +1133,13 @@ export function SpecialsOnNow({
                   <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
                 </div>
                 <div className="flex items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-6 pt-2 pb-3 sm:py-3.5">
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex items-center gap-3 min-w-0">
                   <BrandLogo
                     slug={special.brandSlug}
                     name={special.brand}
                     accentColor={special.accentColor}
-                    size="sm"
+                    size="lg"
+                    className="shadow-sm"
                   />
                   <div className="min-w-0">
                     <span

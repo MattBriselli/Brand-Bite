@@ -11,15 +11,16 @@ interface BrandLogoProps {
   slug: string;
   name: string;
   accentColor?: string;
-  size?: "xs" | "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
   className?: string;
 }
 
-const SIZE_CLASSES: Record<"xs" | "sm" | "md" | "lg", string> = {
+const SIZE_CLASSES: Record<"xs" | "sm" | "md" | "lg" | "xl", string> = {
   xs: "w-6 h-6 rounded-md p-0.5 text-[10px]",
   sm: "w-8 h-8 rounded-lg p-1 text-[11px]",
   md: "w-10 h-10 rounded-xl p-1.5 text-xs",
   lg: "w-13 h-13 sm:w-14 sm:h-14 rounded-2xl p-1.5 text-sm",
+  xl: "w-15 h-15 sm:w-16 sm:h-16 rounded-2xl p-1 text-base",
 };
 
 function getInitials(name: string): string {
@@ -45,7 +46,7 @@ export function BrandLogo({
   const imgSrc =
     localSrc ||
     (domain
-      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`
+      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=256`
       : null);
 
   const [failed, setFailed] = useState(!imgSrc);
@@ -76,8 +77,8 @@ export function BrandLogo({
       <img
         src={imgSrc}
         alt={`${name} logo`}
-        width={64}
-        height={64}
+        width={96}
+        height={96}
         loading="lazy"
         decoding="async"
         onError={() => setFailed(true)}

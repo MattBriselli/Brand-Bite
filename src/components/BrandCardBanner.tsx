@@ -42,7 +42,7 @@ export function BrandCardBanner({
         slug={brandSlug}
         name={brandName}
         accentColor={accent}
-        size={compact ? "md" : "lg"}
+        size={compact ? "lg" : "xl"}
         className="shadow-sm"
       />
       <div className="text-center space-y-0.5 max-w-full">
