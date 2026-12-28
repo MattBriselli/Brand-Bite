@@ -29,7 +29,7 @@ const VALID_CATEGORIES = new Set([
   "Chips & Crisps",
   "Frozen & Grocery",
 ]);
-const FORBIDDEN_COPY_RE = /Matt Briselli|Snack Wire|\bAI-powered\b|\bAI-free\b|\bnot AI\b/i;
+const FORBIDDEN_COPY_RE = /Matt Briselli|Matty B|Snack Wire|\bAI-powered\b|\bAI-free\b|\bnot AI\b/i;
 const GENERIC_IMAGE_RE =
   /(?:^|[/_-])(?:explainers?|what-you-cant|brandbite-avatar|brand-logo|storefront|exterior|signage|default-share|placeholder|favicon|generic-header)(?:[/_.-]|$)/i;
 

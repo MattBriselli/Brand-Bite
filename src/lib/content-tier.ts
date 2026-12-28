@@ -1,14 +1,14 @@
 import type { Article } from "@/data/articles";
 
 export type ContentTierId =
-  | "matty-review"
-  | "matty-original"
+  | "eatbrandbite-review"
+  | "eatbrandbite-original"
   | "brandbite-original"
   | "wire";
 
 export interface ContentTierMeta {
   id: ContentTierId;
-  /** Numeric priority: 4 (highest) = Matty B Review, 3 = Matty B Original, 2 = BrandBite Original, 1 = Aggregated Wire */
+  /** Numeric priority: 4 (highest) = EatBrandBite Review, 3 = EatBrandBite Original, 2 = BrandBite Original, 1 = Aggregated Wire */
   rank: number;
   label: string;
   shortLabel: string;
@@ -16,9 +16,9 @@ export interface ContentTierMeta {
   pillClasses: string;
 }
 
-export function isMattyBAuthor(author?: string | null): boolean {
+export function isEatBrandBiteAuthor(author?: string | null): boolean {
   const norm = (author || "").trim().toLowerCase();
-  return norm === "matty b" || norm === "matt briselli" || norm === "matt";
+  return norm === "eatbrandbite" || norm === "eat brandbite";
 }
 
 export function getArticleContentTier(
@@ -26,22 +26,22 @@ export function getArticleContentTier(
 ): ContentTierMeta {
   if (article.type === "Review" || Boolean(article.review)) {
     return {
-      id: "matty-review",
+      id: "eatbrandbite-review",
       rank: 4,
-      label: "Matty B Review",
-      shortLabel: "★ Matty B Review",
+      label: "EatBrandBite Review",
+      shortLabel: "★ EatBrandBite Review",
       badgeHex: "#b45309",
       pillClasses:
         "bg-amber-500 text-zinc-950 ring-1 ring-amber-600/30 shadow-2xs",
     };
   }
 
-  if (isMattyBAuthor(article.author)) {
+  if (isEatBrandBiteAuthor(article.author)) {
     return {
-      id: "matty-original",
+      id: "eatbrandbite-original",
       rank: 3,
-      label: "Matty B Original",
-      shortLabel: "✦ Matty B Original",
+      label: "EatBrandBite Original",
+      shortLabel: "✦ EatBrandBite Original",
       badgeHex: "#e11d48",
       pillClasses:
         "bg-[var(--accent-brand)] text-white shadow-2xs",

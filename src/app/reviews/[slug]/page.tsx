@@ -85,7 +85,7 @@ export default async function ReviewDetailPage({ params }: ReviewDetailPageProps
               First Original BrandBite Reviews Are Coming Soon
             </h1>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-              Every review is tasted and photographed first-hand by Matty B. Check out our scoring rubric or browse 160+ live fast-food &amp; snack dispatches.
+              Every review is tasted and photographed first-hand by EatBrandBite. Check out our scoring rubric or browse 160+ live fast-food &amp; snack dispatches.
             </p>
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link

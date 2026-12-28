@@ -1438,7 +1438,7 @@ export function HomeFeed({
           });
 
     // Bias Originals to the top in strict editorial hierarchy:
-    // Matty B Review > Matty B Original > BrandBite Original > Aggregated Wire
+    // EatBrandBite Review > EatBrandBite Original > BrandBite Original > Aggregated Wire
     if (isSearchOrFiltered) {
       const originals = sorted
         .filter((item) => item.kind === "editorial")

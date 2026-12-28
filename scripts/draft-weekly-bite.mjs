@@ -40,7 +40,7 @@ async function generateWeeklyBiteDraft() {
 
 ---
 
-## 🍔 Matt's Bite of the Week
+## 🍔 EatBrandBite's Bite of the Week
 > *[Write 2–3 quick sentences here on something good you ate, spotted, or want to try this weekend!]*
 
 ---

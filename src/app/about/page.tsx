@@ -42,7 +42,7 @@ export default function AboutPage() {
           Your Personal Hub for Fast-Food Drops, Grocery Finds &amp; Flavor Ratings
         </h1>
         <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-          BrandBite is an independent food-discovery site built by Matty B for people who genuinely love spotting new drive-thru releases, limited-time grocery snacks, rotating bakery menus, and deals worth claiming — without wading through pop-up clutter or rage-bait.
+          EatBrandBite is an independent food-discovery publication built for people who genuinely love spotting new drive-thru releases, limited-time grocery snacks, rotating bakery menus, and deals worth claiming — without wading through pop-up clutter or rage-bait.
         </p>
       </header>
 
@@ -88,7 +88,7 @@ export default function AboutPage() {
           </p>
           <p>
             <strong className="text-[var(--text-primary)]">Real Photography &amp; Honest Reviews:</strong>{" "}
-            Every review is tasted and photographed directly by Matty B with honest scores and zero calorie counting. Original posts from Matty B and the BrandBite Desk are clearly labeled alongside our live news wire.
+            Every review is tasted and photographed directly by EatBrandBite with honest scores and zero calorie counting. Original posts from EatBrandBite and the BrandBite Desk are clearly labeled alongside our live news wire.
           </p>
           <p>
             <strong className="text-[var(--text-primary)]">Dairy-Free &amp; Oat-Milk Watch:</strong>{" "}

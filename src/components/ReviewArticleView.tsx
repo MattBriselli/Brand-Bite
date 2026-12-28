@@ -590,8 +590,9 @@ export function ReviewArticleView({
               url: articleImageUrl,
             },
             author: {
-              "@type": "Person",
-              name: article.author || "Matty B",
+              "@type": "Organization",
+              name: article.author || "EatBrandBite",
+              url: "https://eatbrandbite.com/about",
             },
             publisher: {
               "@type": "Organization",
@@ -684,10 +685,10 @@ export function ReviewArticleView({
                 }
               : {}),
             author:
-              article.author === "Matty B"
+              article.author === "EatBrandBite"
                 ? {
-                    "@type": "Person",
-                    name: "Matty B",
+                    "@type": "Organization",
+                    name: "EatBrandBite",
                     url: "https://eatbrandbite.com/about",
                   }
                 : {

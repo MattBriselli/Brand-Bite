@@ -189,9 +189,9 @@ function parseArticles(src) {
       : null;
     const tier =
       type === "Review" || review
-        ? "Matty B Review"
-        : author === "Matty B"
-        ? "Matty B Original"
+        ? "EatBrandBite Review"
+        : author === "EatBrandBite"
+        ? "EatBrandBite Original"
         : "BrandBite Original";
 
     // Extract structured quickFacts.promoCodes entries
@@ -552,14 +552,14 @@ async function main() {
           "",
         ]
       : []),
-    ...(articles.some((a) => a.tier === "Matty B Review")
+    ...(articles.some((a) => a.tier === "EatBrandBite Review")
       ? [
-          "## ★ First-Hand Reviews by Matty B",
+          "## ★ First-Hand Reviews by EatBrandBite",
           ...articles
-            .filter((a) => a.tier === "Matty B Review")
+            .filter((a) => a.tier === "EatBrandBite Review")
             .map(
               (a) =>
-                `- **${a.title}** (${a.publishedAt} • By Matty B${
+                `- **${a.title}** (${a.publishedAt} • By EatBrandBite${
                   a.review ? ` • ${a.review.rating.toFixed(1)}/10 ${a.review.verdict}` : ""
                 }): ${a.excerpt} — ${a.url}`
             ),
@@ -568,7 +568,7 @@ async function main() {
       : []),
     "## BrandBite Originals (Full-Context Guides & The Daily Bite)",
     ...articles
-      .filter((a) => a.tier !== "Matty B Review")
+      .filter((a) => a.tier !== "EatBrandBite Review")
       .map(
         (a) =>
           `- **${a.title}** (${a.publishedAt} • ${a.tier || "BrandBite Original"} • ${a.type}): ${a.excerpt} — ${a.url}`
@@ -598,7 +598,7 @@ async function main() {
   const llmsFullLines = [
     "# BrandBite (eatbrandbite.com) — Full-Text Editorial & Live Data Corpus",
     "",
-    `> Updated ${updatedDateIso} (Live). Authoritative full-text reference for Matty B First-Hand Reviews, BrandBite Originals, ${brandCatalogs.length} Interactive Brand Menu Trackers (${totalCatalogItems} verified items with dairy-free & oat-milk notes), Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
+    `> Updated ${updatedDateIso} (Live). Authoritative full-text reference for EatBrandBite First-Hand Reviews, BrandBite Originals, ${brandCatalogs.length} Interactive Brand Menu Trackers (${totalCatalogItems} verified items with dairy-free & oat-milk notes), Specials On Now, active Weekly Polls, verified promo codes, and latest Brand Crossovers across ${brands.length} tracked U.S. fast-food chains, bakeries, grocers, and snack makers.`,
     "",
     ...(brandCatalogs.length > 0
       ? [
@@ -690,9 +690,9 @@ async function main() {
     home_page_url: SITE_URL,
     feed_url: `${SITE_URL}/feed.json`,
     description:
-      "First-hand taste-test reviews by Matty B, full-context fast-food roundups, verified promo codes, weekly specials, brand crossovers, and live menu drops across hundreds of chains and snack makers.",
+      "First-hand taste-test reviews by EatBrandBite, full-context fast-food roundups, verified promo codes, weekly specials, brand crossovers, and live menu drops across hundreds of chains and snack makers.",
     icon: `${SITE_URL}/brandbite-avatar.png`,
-    authors: [{ name: "Matty B", url: `${SITE_URL}/about` }, { name: "BrandBite Desk", url: `${SITE_URL}/press` }],
+    authors: [{ name: "EatBrandBite", url: `${SITE_URL}/about` }, { name: "BrandBite Desk", url: `${SITE_URL}/press` }],
     items: [
       ...articles.map((a) => ({
         id: a.url,
@@ -702,7 +702,7 @@ async function main() {
         authors: [
           {
             name: a.author || "BrandBite Desk",
-            url: a.author === "Matty B" ? `${SITE_URL}/about` : `${SITE_URL}/press`,
+            url: a.author === "EatBrandBite" ? `${SITE_URL}/about` : `${SITE_URL}/press`,
           },
         ],
         ...(a.body && a.body.length > 0 ? { content_text: a.body.join("\n\n") } : {}),
@@ -764,8 +764,8 @@ ${rssItemsXml}
 
   // 3b. Build public/reddit.xml — A-grade-only RSS feed for r/BrandBite (IFTTT / Zapier / Reddit readers)
   const isAGradeForReddit = (a) => {
-    // Always include Matty B's first-hand reviews & originals (Supermarket Roundups, etc.)
-    if (a.tier === "Matty B Review" || a.tier === "Matty B Original") {
+    // Always include EatBrandBite's first-hand reviews & originals (Supermarket Roundups, etc.)
+    if (a.tier === "EatBrandBite Review" || a.tier === "EatBrandBite Original") {
       return true;
     }
     // Require a real product photo and substantial body
@@ -804,7 +804,7 @@ ${rssItemsXml}
     .map((a) => {
       const pubDate = new Date(`${a.publishedAt}T12:00:00Z`).toUTCString();
       const redditTitle =
-        a.tier === "Matty B Review" && a.review?.rating
+        a.tier === "EatBrandBite Review" && a.review?.rating
           ? `[Review ${a.review.rating.toFixed(1)}/10] ${a.title}`
           : a.title;
       const codeNote =
@@ -829,7 +829,7 @@ ${rssItemsXml}
     <title>BrandBite A-Grade Picks (r/BrandBite)</title>
     <link>${SITE_URL}</link>
     <atom:link href="${SITE_URL}/reddit.xml" rel="self" type="application/rss+xml" />
-    <description>A-grade Matty B reviews, Supermarket Roundups, major menu drops, and verified public promo codes from BrandBite.</description>
+    <description>A-grade EatBrandBite reviews, Supermarket Roundups, major menu drops, and verified public promo codes from EatBrandBite.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${redditItemsXml}

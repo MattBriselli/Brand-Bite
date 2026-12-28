@@ -225,7 +225,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
   }, [articles, followedSet]);
 
   const tierCounts = useMemo(() => {
-    const counts = { "matty-review": 0, "matty-original": 0, "brandbite-original": 0 };
+    const counts = { "eatbrandbite-review": 0, "eatbrandbite-original": 0, "brandbite-original": 0 };
     for (const a of articles) {
       const id = getArticleContentTier(a).id;
       if (id !== "wire") counts[id] += 1;
@@ -290,7 +290,7 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
 
   return (
     <div className="space-y-6">
-      {/* Editorial Tier Filter Bar: Matty B Reviews > Matty B Originals > BrandBite Desk */}
+      {/* Editorial Tier Filter Bar: EatBrandBite Reviews > EatBrandBite Originals > BrandBite Desk */}
       <div
         className="flex flex-wrap items-center gap-1.5"
         role="group"
@@ -300,14 +300,14 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
           [
             { id: "all", label: `All Originals & Reviews (${articles.length})`, show: true },
             {
-              id: "matty-review",
-              label: `★ Matty B Reviews (${tierCounts["matty-review"]})`,
-              show: tierCounts["matty-review"] > 0,
+              id: "eatbrandbite-review",
+              label: `★ EatBrandBite Reviews (${tierCounts["eatbrandbite-review"]})`,
+              show: tierCounts["eatbrandbite-review"] > 0,
             },
             {
-              id: "matty-original",
-              label: `✦ Matty B Originals (${tierCounts["matty-original"]})`,
-              show: tierCounts["matty-original"] > 0,
+              id: "eatbrandbite-original",
+              label: `✦ EatBrandBite Originals (${tierCounts["eatbrandbite-original"]})`,
+              show: tierCounts["eatbrandbite-original"] > 0,
             },
             {
               id: "brandbite-original",

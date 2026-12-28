@@ -150,7 +150,7 @@ async function runWizard() {
       publishedAt: isoDate,
       publishedTimestamp: new Date().toISOString(),
       publishedDateFormatted: formattedDate,
-      author: "Matt",
+      author: "EatBrandBite",
       image: imagePublicPath,
       imageAlt: `${brandName} — ${title}`,
       excerpt: body[0].slice(0, 240),

@@ -121,11 +121,11 @@ export function InlineArticleEngagement({ article }: InlineArticleEngagementProp
     });
   };
 
-  const mattyBScore = article.review?.rating;
-  const isMattyBReview =
+  const reviewScore = article.review?.rating;
+  const isFirstHandReview =
     article.type === "Review" &&
-    article.author === "Matty B" &&
-    typeof mattyBScore === "number";
+    article.author === "EatBrandBite" &&
+    typeof reviewScore === "number";
 
   return (
     <aside
@@ -136,8 +136,8 @@ export function InlineArticleEngagement({ article }: InlineArticleEngagementProp
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm sm:text-base font-black text-[var(--text-primary)] leading-snug">
-              {isMattyBReview
-                ? `Matty B gave it ${mattyBScore}/10 — what's your score?`
+              {isFirstHandReview
+                ? `EatBrandBite gave it ${reviewScore}/10 — what's your score?`
                 : "Tried this drop? Tap to rate it:"}
             </p>
           </div>
