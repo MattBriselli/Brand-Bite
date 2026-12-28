@@ -63,7 +63,6 @@ export const MANUAL_POLLS: BrandPoll[] = [
     publishedAt: "2026-12-02T18:00:00Z",
     publishedFormatted: "Dec 2, 2026",
     closesAt: "2026-12-09T23:59:59Z",
-    featured: true,
     relatedHref: "/specials",
     relatedLabel: "See Specials On Now",
   },

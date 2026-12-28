@@ -143,6 +143,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "New Year's Eve Pink Sugar Cookie",
         group: "This Week's Pink Box",
         status: "new-drop",
+        expiresAt: "2027-01-04",
         windowLabel: "Classic • Dec 28 – Jan 2",
         summary: "A classic almond sugar cookie topped with a silky pink swoop of real almond frosting and a sprinkle of gold dust.",
         image: "https://crumbl.video/518262c7-f512-4d92-b62e-e63db9cf32a3_NYESugarCookie_FlyingAerial_TECH.png",
@@ -316,6 +317,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Dark Chocolate Peppermint",
         group: "Seasonal Drop",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Holiday 2026 Limited",
         summary: "Deep dark chocolate dough packed with semisweet chocolate chips and cool peppermint chips.",
         image: "https://cdn.shopify.com/s/files/1/0100/4575/1377/files/PDP-Gallery-Cookies_DCP_1_e006ee21-a761-46d6-b181-4259c8979f8e.png?width=400",
@@ -427,6 +429,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Chocolate Chip Cannoli Cream Cheese",
         group: "Weekly Schmear Drops",
         status: "new-drop",
+        expiresAt: "2027-01-05",
         windowLabel: "Limited Weekly Drop",
         summary: "Chocolate Chip Cannoli Cream Cheese — limited weekly schmear/butter drop at PopUp Bagels.",
         productUrl: "https://www.popupbagels.com/menu",
@@ -437,6 +440,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Roasted Garlic + Herb Butter",
         group: "Weekly Schmear Drops",
         status: "new-drop",
+        expiresAt: "2027-01-05",
         windowLabel: "Limited Weekly Drop",
         summary: "Roasted Garlic + Herb Butter — limited weekly schmear/butter drop at PopUp Bagels.",
         productUrl: "https://www.popupbagels.com/menu",
@@ -562,7 +566,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.benjerry.com/flavors",
     dairyFreeNote:
       "Oat-Milk Watch: Ben & Jerry's upgraded its Non-Dairy pint lineup to a super-creamy oat milk base — tap 'Oat Milk' below to filter all dairy-free pints.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage: "/images/posts/ben-and-jerrys-razz-up-2026.jpg",
     heroImageAlt: "Ben & Jerry's Razz Up Limited Batch pint and flavor tracker",
     items: [
@@ -570,7 +574,8 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         slug: "razz-up-limited-batch",
         name: "Razz Up! (Limited Batch)",
         group: "Limited Batch Drops",
-        status: "new-drop",
+        status: "archived",
+        archivedAt: "2026-12-28",
         windowLabel: "Limited Batch • On Shelves Now",
         summary: "Black raspberry ice cream packed with jammy raspberry swirls and popping crackling fudge chunks.",
         image: "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Product%20Assets/US/razz_up_ice_cream/45283_US_IC_RazzUp.png",
@@ -1100,6 +1105,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Buttercream Sugar Cookie Ice Cream Sandwich",
         group: "2026 Holiday Novelties",
         status: "new-drop",
+        expiresAt: "2027-03-01",
         windowLabel: "New 2026 Grocery Novelty",
         summary: "Buttercream frosting ice cream pressed between soft vanilla sugar cookies with rainbow sprinkles.",
         tags: ["ice-cream", "cookie", "seasonal", "grocery"],
@@ -1109,6 +1115,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Mexican Hot Chocolate Brownie J-Bar",
         group: "2026 Holiday Novelties",
         status: "new-drop",
+        expiresAt: "2027-03-01",
         windowLabel: "New 2026 Grocery Novelty",
         summary: "Dark chocolate-cayenne and Mexican vanilla-cinnamon ice creams swirled with chewy brownie pieces.",
         tags: ["ice-cream", "chocolate", "spicy", "seasonal", "grocery"],
@@ -1238,7 +1245,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://insomniacookies.com/menu",
     dairyFreeNote:
       "Dairy-Free Watch: Insomnia Cookies bakes dedicated Vegan Chocolate Chunk, Vegan Double Chocolate Chunk, and Vegan Gluten-Free Chocolate Chip cookies (shared bakery equipment).",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage: "https://sporked.com/wp-content/uploads/2026/11/NEWS-INSOMNIA-COOKIES-CINNAMON-TOAST-CRUNCH-2026_HEADER.jpg",
     heroImageAlt: "Insomnia Cookies Cinnamon Toast Crunch collab warm cookies",
     items: [
@@ -1247,6 +1254,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Cinnamon Toast Crunch Classic Cookie",
         group: "Limited Menu Collab",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Limited Time • On Menus Now",
         summary: "Warm cinnamon-sugar cookie loaded with Cinnadust spice and crunchy Cinnamon Toast Crunch pieces.",
         tags: ["cookie", "seasonal"],
@@ -1256,6 +1264,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Cinnamon Toast Crunch Deluxe Treat",
         group: "Limited Menu Collab",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Limited Time • On Menus Now",
         summary: "Oversized thick-baked Cinnamon Toast Crunch bakery treat with sweet cereal-milk icing notes.",
         tags: ["cookie", "seasonal"],
@@ -1377,7 +1386,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
       "https://www.traderjoes.com/home/products/category/products-2?filters=%7B%22areNewProducts%22%3Atrue%7D",
     dairyFreeNote:
       "Oat-Milk Watch: Trader Joe's Non-Dairy Gingerbread Oat Creamer ($1.99) is back for December alongside their year-round Brown Sugar Oat Creamer — tap 'Oat Milk' below!",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage: "https://www.tastingtable.com/img/gallery/14-trader-joes-2026-winter-holiday-items-ranked/l-intro-1796078756.jpg",
     heroImageAlt: "Trader Joe's 2026 winter holiday snack and grocery lineup",
     items: [
@@ -1386,6 +1395,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Non-Dairy Gingerbread Oat Creamer",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         dairyFree: true,
         oatMilk: true,
         windowLabel: "Holiday 2026 • $1.99",
@@ -1399,6 +1409,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Chocolate Peppermint Cold Foam Creamer",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Holiday 2026 • Limited",
         summary: "Pressurized spray-can cocoa and cool peppermint cold foam for iced lattes at home.",
         tags: ["coffee", "chocolate", "grocery", "seasonal"],
@@ -1408,6 +1419,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Dark Chocolate Bark with Candied Pecans & Puffed Brown Rice",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "New for Dec 2026 • $5.49",
         summary: "Rich dark chocolate bark loaded with crisp puffed brown rice and sugary candied pecans.",
         tags: ["chocolate", "grocery", "seasonal"],
@@ -1417,6 +1429,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Peppermint Bark (2026 Upgraded Recipe)",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Holiday 2026 • $12.99 Tin",
         summary: "Upgraded 2026 dark-and-white chocolate peppermint bark packed in a red-and-white striped gift tin.",
         tags: ["chocolate", "grocery", "seasonal"],
@@ -1426,6 +1439,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Candy Cane Joe-Joe's",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Holiday 2026 • Limited",
         summary: "Crisp chocolate wafer cookies sandwiched around peppermint-flecked vanilla creme.",
         tags: ["cookie", "chocolate", "grocery", "seasonal"],
@@ -1435,6 +1449,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Gingerbread Mini Sheet Cake",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Holiday 2026 • Bakery",
         summary: "Spiced molasses gingerbread cake finished with thick, tangy cream cheese frosting.",
         tags: ["cookie", "grocery", "seasonal"],
@@ -1444,6 +1459,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Belgian Chocolate Caramel Assortment",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "New for Dec 2026 • $6.99",
         summary: "Gold-bar box of dark, milk, and white Belgian chocolates filled with salted and French butter caramels.",
         tags: ["chocolate", "grocery", "seasonal"],
@@ -1453,6 +1469,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Peppermint Pretzel Slims",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Holiday 2026 • Limited",
         summary: "Crunchy flat pretzels dipped in creamy white coating and crushed peppermint candy.",
         tags: ["grocery", "seasonal"],
@@ -1462,6 +1479,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Homestyle Hazelnut Cherry Dark Chocolate Granola",
         group: "December Holiday Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         dairyFree: true,
         windowLabel: "Holiday 2026 • $5.49",
         summary: "Gluten-free oat clusters baked with maple syrup, olive oil, tart cherries, hazelnuts, and dark chocolate.",
@@ -1525,7 +1543,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.aldi.us/products/aldi-finds/",
     dairyFreeNote:
       "Dairy-Free & Oat Milk Watch: Aldi stocks Friendly Farms Original & Extra Creamy Oatmilk year-round alongside dairy-free Earth Grown non-dairy desserts and snacks.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage: "https://www.tastingtable.com/img/gallery/aldis-best-winter-holiday-item-of-2026-is-found-in-the-freezer-aisle/l-intro-1796423618.jpg",
     heroImageAlt: "Aldi Finds 2026 winter holiday freezer and aisle favorites",
     items: [
@@ -1534,6 +1552,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Breakfast Best Cinnamon French Toast Sticks",
         group: "Freezer Drops",
         status: "new-drop",
+        expiresAt: "2027-02-01",
         windowLabel: "Winter 2026 Freezer Find",
         summary: "Thick-cut crispy French toast sticks coated in warm cinnamon sugar — air-fryer ready in minutes.",
         tags: ["breakfast", "seasonal", "grocery"],
@@ -1543,6 +1562,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Winternacht Peppermint Bark",
         group: "Holiday Aldi Finds",
         status: "new-drop",
+        expiresAt: "2027-01-05",
         windowLabel: "December Holiday Aisle",
         summary: "Layered dark and white chocolate topped with crushed peppermint candy pieces.",
         tags: ["chocolate", "seasonal", "grocery"],
@@ -1621,6 +1641,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Barissimo Holiday Coffee Creamers",
         group: "Holiday Aldi Finds",
         status: "new-drop",
+        expiresAt: "2027-02-01",
         windowLabel: "Winter 2026 Limited Find",
         summary: "Seasonal peppermint mocha and gingerbread coffee creamers stocked for December mornings.",
         tags: ["coffee", "seasonal", "grocery"],
@@ -1647,7 +1668,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.costco.com/",
     dairyFreeNote:
       "Dairy-Free & Oat Milk Watch: Costco carries Kirkland Signature Organic Non-Dairy Oat Beverage (6-pack) year-round plus rotating plant-based freezer finds; Food Court soft serve and bakery cookies contain dairy.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage: "https://www.tastingtable.com/img/gallery/11-costco-bakery-treats-thatll-make-your-coffee-break-feel-like-a-cafe-visit/l-intro-1795816219.jpg",
     heroImageAlt: "Costco bakery treats, Food Court icons, and Kirkland finds",
     items: [
@@ -1708,6 +1729,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Kirkland Signature Peppermint Bark",
         group: "Seasonal Bakery Drops",
         status: "new-drop",
+        expiresAt: "2027-01-05",
         windowLabel: "Holiday 2026 Bakery Table",
         summary: "Thick slabs of dark and white Belgian chocolate showered in crunchy peppermint candy.",
         tags: ["chocolate", "seasonal", "grocery"],
@@ -1767,7 +1789,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.starbucks.com/menu",
     dairyFreeNote:
       "Dairy-Free & Alt-Milk Watch: Starbucks offers oatmilk, almondmilk, soymilk, and coconutmilk at no extra upcharge in US stores, plus non-dairy cold foam. Ask for no whipped cream or dairy cold foam on holiday espresso drinks.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage:
       "https://www.thetakeout.com/img/gallery/review-starbucks-snowcap-marshmallow-drinks/l-intro-1796200269.jpg",
     heroImageAlt: "Starbucks 2026 holiday seasonal drinks lineup",
@@ -1777,6 +1799,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Tiramisu Velvet Latte",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-06",
         windowLabel: "Holiday 2026",
         summary:
           "Espresso paired with mascarpone-inspired tiramisu flavor and cocoa dusting. Swap to oatmilk or almondmilk without dairy foam for a lighter cup.",
@@ -1787,6 +1810,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Tiramisu Velvet Cold Brew",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-06",
         windowLabel: "Holiday 2026",
         summary:
           "Smooth Starbucks Cold Brew topped with tiramisu-inspired velvet cold foam and cocoa powder.",
@@ -1797,6 +1821,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Iced Snowcapped Marshmallow Matcha",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-06",
         windowLabel: "Holiday 2026",
         summary:
           "Sweetened matcha layered over milk and topped with toasted marshmallow cold foam. Easily customized with oatmilk.",
@@ -1807,6 +1832,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Apple Pomegranate Refresher",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-06",
         windowLabel: "Holiday 2026",
         dairyFree: true,
         vegan: true,
@@ -1820,6 +1846,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Snowy Apple Refresher",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-06",
         windowLabel: "Holiday 2026",
         dairyFree: true,
         vegan: true,
@@ -1929,7 +1956,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.dunkindonuts.com/en/menu",
     dairyFreeNote:
       "Dairy-Free & Alt-Milk Watch: Dunkin' stocks Planet Oat oatmilk and almondmilk nationwide. Note that Dunkin's Sugar Cookie Milk, Dunkalatte coffee milk, and Sweet Cold Foam contain dairy — swap to oatmilk or almondmilk with flavor shots for dairy-free orders.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage:
       "https://www.thetakeout.com/img/gallery/embargo-122-5am-et-dunkin-cookie-milk-drinks-review-temp-hed/l-intro-1796280714.jpg",
     heroImageAlt: "Dunkin' 2026 Sugar Cookie Milk holiday drinks",
@@ -1939,6 +1966,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Sugar Cookie Cloud Latte",
         group: "December 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Launched Dec 2, 2026",
         summary:
           "Espresso paired with Dunkin's new real-cookie-infused Sugar Cookie Milk and topped with Sweet Cold Foam.",
@@ -1949,6 +1977,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Raspberry Sugar Cookie Cloud Latte",
         group: "December 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Launched Dec 2, 2026",
         summary:
           "Espresso, raspberry flavor, and Sugar Cookie Milk finished with Sweet Cold Foam and cinnamon sugar.",
@@ -1959,6 +1988,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Sugar Cookie Matcha",
         group: "December 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Launched Dec 2, 2026",
         summary:
           "Sweetened matcha green tea blended into creamy Sugar Cookie Milk for a dessert-style holiday cup.",
@@ -1969,6 +1999,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Sugar Cookie Milk Latte",
         group: "December 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-10",
         windowLabel: "Launched Dec 2, 2026",
         summary:
           "Classic espresso combined with Dunkin's creamy Sugar Cookie Milk without cold foam.",
@@ -2059,7 +2090,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.dutchbros.com/menu/seasonal-drinks/",
     dairyFreeNote:
       "Dairy-Free & Alt-Milk Watch: Dutch Bros stocks oat milk, almond milk, and coconut milk at every stand. Ask for no Soft Top® and swap chocolate milk for alt milk + dark chocolate sauce to keep holiday drinks dairy-free.",
-    lastVerifiedAt: "Dec 5, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage:
       "https://images.ctfassets.net/tesk7a84db2g/4pmSt7SizSSs0jhcarhg40/41b6654f0dab848a67e5e16687941477/Holiday_Trio_0.jpg",
     heroImageAlt: "Dutch Bros festive holiday drink lineup",
@@ -2069,6 +2100,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Merry Magic Rebel",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-05",
         windowLabel: "Holiday 2026",
         dairyFree: true,
         vegan: true,
@@ -2082,6 +2114,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Sprinkle Cookie Latte / Freeze",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-05",
         windowLabel: "Holiday 2026",
         summary:
           "Sweet sugar cookie espresso (or chai) finished with Soft Top® and holly sprinkles — order with oat or almond milk and no Soft Top for dairy-free.",
@@ -2092,6 +2125,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Holiday Sugar Cookie Cake Pop",
         group: "Holiday 2026 New Drops",
         status: "new-drop",
+        expiresAt: "2027-01-05",
         windowLabel: "Holiday 2026",
         summary:
           "Tree-shaped sugar cookie cake pop dipped in white chocolate coating with festive drizzle and sprinkles.",
@@ -2186,7 +2220,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.dairyqueen.com/en-us/menu/treats/blizzard-treats/",
     dairyFreeNote:
       "Dairy-Free Watch: DQ Blizzards are spun with dairy vanilla soft serve — for a plant-based DQ treat, look for the coconut-based Non-Dairy Dilly Bar or Misty Slush at participating locations.",
-    lastVerifiedAt: "Dec 6, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage:
       "https://dairyqueen-prod.dotcdn.io/dA/4efe2adbe8/fileAsset/PeanutButterBlossomBlizzard.png/3840w/70q",
     heroImageAlt: "Dairy Queen Peanut Butter Blossom Holiday Cookie Swap Blizzard",
@@ -2335,7 +2369,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://order.baskinrobbins.com/menu/flavors",
     dairyFreeNote:
       "Dairy-Free Watch: Baskin-Robbins keeps 2 permanent plant-based scoops on the board — Non-Dairy Cookies 'n Crème and Non-Dairy Jamoca® Chip — plus dairy-free Daiquiri Ice and fruit sherbets.",
-    lastVerifiedAt: "Dec 6, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage: "https://www.baskinrobbins.com/content/dam/br/img/w42025_release/w4_rewards_header.jpg",
     heroImageAlt: "Baskin-Robbins colorful ice cream scoops and waffle cones",
     items: [
@@ -2344,6 +2378,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Triple Treat Feast",
         group: "Holiday Dessert Table Collection",
         status: "new-drop",
+        expiresAt: "2027-01-02",
         windowLabel: "Holiday Featured Scoop • Limited Time",
         summary:
           "Spice cake and pumpkin pie ice creams loaded with pecan pralines, pumpkin spice cake pieces, and brown sugar swirls.",
@@ -2354,6 +2389,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
         name: "Frosted Sugar Cookie",
         group: "Holiday Dessert Table Collection",
         status: "new-drop",
+        expiresAt: "2027-01-02",
         windowLabel: "Holiday Featured Scoop • Limited Time",
         summary:
           "Sweet sugar cookie ice cream packed with sugar cookie dough pieces and pink confetti icing swirls.",
@@ -2486,7 +2522,7 @@ export const BRAND_CATALOGS: Record<string, BrandCatalog> = {
     officialMenuUrl: "https://www.girlscouts.org/en/cookies/cookie-flavors.html",
     dairyFreeNote:
       "Dairy-Free & Vegan Watch: Thin Mints® (both bakers) and new 2027 Sparkables™ (Partake® collab, also gluten-free & top-9 allergen-free) are 100% vegan nationwide. ABC Bakers councils also offer vegan Lemonades®, Peanut Butter Patties®, Adventurefuls®, and gluten-free Caramel Chocolate Chip.",
-    lastVerifiedAt: "Dec 15, 2026",
+    lastVerifiedAt: "Dec 28, 2026",
     heroImage:
       "https://www.girlscouts.org/content/dam/gsusa/images/cookie/flavors/ParentPage%20Sept8-Jan12%20Phone%20500px%20x%20320px.jpg",
     heroImageAlt: "2027 Girl Scout Cookies lineup featuring new Sparkables and Patch Pals",

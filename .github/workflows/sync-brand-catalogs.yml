@@ -37,14 +37,14 @@ jobs:
 
       - name: Rebuild agent feeds & catalogs.json if changed
         run: |
-          if ! git diff --quiet src/data/brand-catalogs.ts src/data/weekly-specials.ts; then
+          if ! git diff --quiet src/data/brand-catalogs.ts src/data/weekly-specials.ts src/config/seasonal-theme.ts; then
             node scripts/build-agent-feeds.mjs
           fi
 
       - name: Commit and push timely GC & catalog updates
         id: gc_diff
         run: |
-          if git diff --quiet src/data/brand-catalogs.ts src/data/weekly-specials.ts; then
+          if git diff --quiet src/data/brand-catalogs.ts src/data/weekly-specials.ts src/config/seasonal-theme.ts; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No timely GC or catalog changes detected."
             exit 0
@@ -52,7 +52,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "BrandBite Bot"
           git config user.email "bot@eatbrandbite.com"
-          git add src/data/brand-catalogs.ts src/data/weekly-specials.ts public/catalogs.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/reddit.xml public/live.xml public/polls.json
+          git add src/data/brand-catalogs.ts src/data/weekly-specials.ts src/config/seasonal-theme.ts public/catalogs.json public/llms.txt public/llms-full.txt public/feed.json public/rss.xml public/reddit.xml public/live.xml public/polls.json
           git commit -m "chore: daily timely GC & brand menu tracker sync ($(date -u +'%Y-%m-%d'))"
           git pull --rebase --autostash origin main
           git push origin main

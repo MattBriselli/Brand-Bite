@@ -186,12 +186,19 @@ export function SpecialsOnNow({
     return Number.isFinite(parsed) ? parsed : 0;
   });
 
-  // Auto-hide expired dated specials so stale items never hurt reader trust
+  // Auto-hide expired dated specials AND unverified Weekly Drops (>14 days stale) so nothing stale ever shows
   const activeSpecials = useMemo(() => {
+    const WEEKLY_RENDER_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
     return WEEKLY_SPECIALS.filter((s) => {
-      if (!s.expiresAt) return true;
-      const exp = Date.parse(s.expiresAt);
-      return !Number.isFinite(exp) || exp >= nowMs;
+      if (s.expiresAt) {
+        const exp = Date.parse(s.expiresAt);
+        if (Number.isFinite(exp) && nowMs > 0 && exp < nowMs) return false;
+      }
+      if (s.cadence === "Weekly Drop" && s.verifiedAt && nowMs > 0) {
+        const ver = Date.parse(s.verifiedAt);
+        if (Number.isFinite(ver) && nowMs - ver > WEEKLY_RENDER_MAX_AGE_MS) return false;
+      }
+      return true;
     });
   }, [nowMs]);
 

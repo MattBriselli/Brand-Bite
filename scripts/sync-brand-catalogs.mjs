@@ -247,10 +247,12 @@ async function fetchLiveCrumblMenu() {
 
   const rotating = rotatingRaw.map((x) => toEntry(x, true)).filter(Boolean);
   const classics = classicRaw.map((x) => toEntry(x, false)).filter(Boolean);
-  // Keep special seasonal variants inside classicMenu (e.g. "New Year's Eve Pink Sugar Cookie") as rotating highlights too
-  const specialClassics = classics.filter(
-    (c) => !/^(milk\s+)?chocolate\s+chip\s+cookie(\s+thin)?$/i.test(c.title) && !/^semi-sweet/i.test(c.title)
-  );
+  // Keep special seasonal variants inside classicMenu (e.g. "New Year's Eve Pink Sugar Cookie") as rotating highlights with week expiry
+  const specialClassics = classics
+    .filter(
+      (c) => !/^(milk\s+)?chocolate\s+chip\s+cookie(\s+thin)?$/i.test(c.title) && !/^semi-sweet/i.test(c.title)
+    )
+    .map((c) => ({ ...c, expiresAt: expiresIsoDate }));
 
   return {
     startIso,
@@ -259,8 +261,16 @@ async function fetchLiveCrumblMenu() {
     expiresIsoDate,
     rotating,
     specialClassics,
-    allLive: [...rotating, ...classics],
+    allLive: [...rotating, ...specialClassics, ...classics.filter((c) => !specialClassics.some((s) => s.slug === c.slug))],
   };
+}
+
+function rollingIsoDate(daysFromNow) {
+  return new Date(Date.now() + daysFromNow * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function rollingIsoTimestamp(daysFromNow) {
+  return `${rollingIsoDate(daysFromNow)}T05:00:00Z`;
 }
 
 async function fetchLivePopUpBagels() {
@@ -290,6 +300,57 @@ async function fetchLivePopUpBagels() {
   return items;
 }
 
+async function fetchLiveMagnoliaBakery() {
+  const data = await fetchJson("https://www.magnoliabakery.com/products.json?limit=250");
+  const products = data.products || [];
+  // Find featured non-classic Banana Pudding Cup (Flavor of the Month) + seasonal cupcakes
+  const fotm = products.find(
+    (p) =>
+      /banana pudding cup/i.test(p.title || "") &&
+      !/classic|local|combo|party|diy|cookie|pack/i.test(p.title || "")
+  );
+  const seasonal = products
+    .filter(
+      (p) =>
+        !/local|combo|pack|bar|bowl|gift|card|book|merch|tin/i.test(p.title || "") &&
+        /(red velvet|holiday|christmas|peppermint|gingerbread|pumpkin|s'mores|strawberry|chocolate|banana pudding cup)/i.test(
+          p.title || ""
+        )
+    )
+    .slice(0, 4);
+  const flavors = [];
+  if (fotm?.title) flavors.push(fotm.title.trim());
+  for (const p of seasonal) {
+    const t = p.title.trim();
+    if (!flavors.some((f) => norm(f) === norm(t))) flavors.push(t);
+  }
+  return {
+    fotmTitle: fotm?.title?.trim() || null,
+    flavors: flavors.slice(0, 4),
+    image: fotm?.images?.[0]?.src || seasonal[0]?.images?.[0]?.src || null,
+  };
+}
+
+async function fetchLiveDirtyDough() {
+  const html = await fetchText("https://www.dirtydoughcookies.com/menu/");
+  const decodeHtml = (s) =>
+    s
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"')
+      .trim();
+  const headings = [...html.matchAll(/<h[23][^>]*>([^<]{3,48})<\/h[23]>/gi)]
+    .map((m) => decodeHtml(m[1]))
+    .filter(
+      (t) =>
+        !/^(dirty four|half dozen|super dozen|dirty dozen|menu|order|catering|locations|drinks|bites|rolls|mix & match)/i.test(
+          t
+        ) && !/mix & match/i.test(t)
+    );
+  const unique = [...new Set(headings)];
+  return unique.slice(0, 8);
+}
+
 function formatCatalogItemBlock(item, brandSlug, groupName) {
   const tags = inferTags(item.title, item.summary || "", brandSlug, Boolean(item.dairyFree));
   const lines = [
@@ -302,9 +363,8 @@ function formatCatalogItemBlock(item, brandSlug, groupName) {
   if (item.windowLabel) {
     lines.push(`        windowLabel: ${JSON.stringify(item.windowLabel)},`);
   }
-  if (item.expiresAt) {
-    lines.push(`        expiresAt: ${JSON.stringify(item.expiresAt)},`);
-  }
+  const effectiveExpiry = item.expiresAt || rollingIsoDate(14);
+  lines.push(`        expiresAt: ${JSON.stringify(effectiveExpiry)},`);
   lines.push(
     `        summary: ${JSON.stringify((item.summary || item.title).slice(0, 220))},`
   );
@@ -328,10 +388,16 @@ function updateSpecialCardField(cardBlock, field, formattedValue) {
   if (re.test(cardBlock)) {
     return cardBlock.replace(re, `$1${formattedValue}$2`);
   }
+  if (field === "expiresAt" || field === "flavors") {
+    return cardBlock.replace(/(verifiedAt:\s*"[^"]*",)/, `$1\n    ${field}: ${formattedValue},`);
+  }
   return cardBlock;
 }
 
-function updateWeeklySpecialsFile(specialsSrc, { crumblData, saltAndStrawMonthly, popupBagels, jenisLive }) {
+function updateWeeklySpecialsFile(
+  specialsSrc,
+  { crumblData, saltAndStrawMonthly, popupBagels, jenisLive, magnoliaData, dirtyDoughFlavors }
+) {
   let out = specialsSrc;
   let updatedSpecials = 0;
 
@@ -405,12 +471,9 @@ function updateWeeklySpecialsFile(specialsSrc, { crumblData, saltAndStrawMonthly
         .map((f) => `      ${JSON.stringify(f)},`)
         .join("\n")}\n    ]`;
 
-      if (/flavors:\s*\[/.test(card)) {
-        card = updateSpecialCardField(card, "flavors", flavorsFormatted);
-      } else {
-        card = card.replace(/(headline:\s*"[^"]+",)/, `$1\n    flavors: ${flavorsFormatted},`);
-      }
+      card = updateSpecialCardField(card, "flavors", flavorsFormatted);
       card = updateSpecialCardField(card, "verifiedAt", JSON.stringify(TODAY_LABEL));
+      card = updateSpecialCardField(card, "expiresAt", JSON.stringify(rollingIsoTimestamp(30)));
       if (hasVegan) {
         const veganName = saltAndStrawMonthly.flavors.find((f) => f.dairyFree)?.title;
         card = updateSpecialCardField(
@@ -443,6 +506,7 @@ function updateWeeklySpecialsFile(specialsSrc, { crumblData, saltAndStrawMonthly
       const flavorsFormatted = `[\n${names.map((f) => `      ${JSON.stringify(f)},`).join("\n")}\n    ]`;
       card = updateSpecialCardField(card, "flavors", flavorsFormatted);
       card = updateSpecialCardField(card, "verifiedAt", JSON.stringify(TODAY_LABEL));
+      card = updateSpecialCardField(card, "expiresAt", JSON.stringify(rollingIsoTimestamp(8)));
       if (card !== m[0]) {
         out = out.replace(m[0], card);
         updatedSpecials++;
@@ -451,7 +515,54 @@ function updateWeeklySpecialsFile(specialsSrc, { crumblData, saltAndStrawMonthly
     }
   }
 
-  // 4. Refresh Jeni's verifiedAt if Shopify live fetch succeeded
+  // 4. Update Magnolia Bakery monthly card from live Shopify catalog
+  if (magnoliaData && magnoliaData.flavors.length > 0) {
+    const mbRe = /\{\s*\n\s*id:\s*"magnolia-bakery-monthly"[\s\S]*?\n\s*\},/;
+    const m = out.match(mbRe);
+    if (m) {
+      let card = m[0];
+      const flavorsFormatted = `[\n${magnoliaData.flavors.map((f) => `      ${JSON.stringify(f)},`).join("\n")}\n    ]`;
+      if (magnoliaData.fotmTitle) {
+        card = updateSpecialCardField(
+          card,
+          "headline",
+          JSON.stringify(`Banana Pudding of the Month: ${magnoliaData.fotmTitle}`)
+        );
+      }
+      card = updateSpecialCardField(card, "flavors", flavorsFormatted);
+      card = updateSpecialCardField(card, "verifiedAt", JSON.stringify(TODAY_LABEL));
+      card = updateSpecialCardField(card, "expiresAt", JSON.stringify(rollingIsoTimestamp(30)));
+      if (magnoliaData.image) {
+        card = updateSpecialCardField(card, "image", JSON.stringify(magnoliaData.image));
+      }
+      if (card !== m[0]) {
+        out = out.replace(m[0], card);
+        updatedSpecials++;
+        console.log(`  🧁 Synced weekly-specials.ts Magnolia Bakery card (${magnoliaData.flavors[0]})`);
+      }
+    }
+  }
+
+  // 5. Update Dirty Dough menu card from live /menu/ HTML
+  if (dirtyDoughFlavors && dirtyDoughFlavors.length >= 4) {
+    const ddRe = /\{\s*\n\s*id:\s*"dirty-dough-menu"[\s\S]*?\n\s*\},/;
+    const m = out.match(ddRe);
+    if (m) {
+      let card = m[0];
+      const pick = dirtyDoughFlavors.slice(0, 6);
+      const flavorsFormatted = `[\n${pick.map((f) => `      ${JSON.stringify(f)},`).join("\n")}\n    ]`;
+      card = updateSpecialCardField(card, "flavors", flavorsFormatted);
+      card = updateSpecialCardField(card, "verifiedAt", JSON.stringify(TODAY_LABEL));
+      card = updateSpecialCardField(card, "expiresAt", JSON.stringify(rollingIsoTimestamp(30)));
+      if (card !== m[0]) {
+        out = out.replace(m[0], card);
+        updatedSpecials++;
+        console.log(`  🍪 Synced weekly-specials.ts Dirty Dough card (${pick.length} cookies)`);
+      }
+    }
+  }
+
+  // 6. Refresh Jeni's verifiedAt if Shopify live fetch succeeded
   if (jenisLive && jenisLive.length >= 4) {
     const jRe = /\{\s*\n\s*id:\s*"jenis-holiday-pints"[\s\S]*?\n\s*\},/;
     const m = out.match(jRe);
@@ -541,6 +652,7 @@ async function main() {
         slug: slugify(p.title),
         summary: `${p.title} — limited weekly schmear/butter drop at PopUp Bagels.`,
         windowLabel: "Limited Weekly Drop",
+        expiresAt: rollingIsoDate(8),
         productUrl: "https://www.popupbagels.com/menu",
         dairyFree: false,
       }));
@@ -548,6 +660,26 @@ async function main() {
     }
   } catch (err) {
     console.warn(`⚠ Failed fetching popup-bagels: ${err.message}`);
+  }
+
+  let magnoliaData = null;
+  try {
+    magnoliaData = await fetchLiveMagnoliaBakery();
+    if (magnoliaData.flavors.length > 0) {
+      console.log(`✓ Fetched Magnolia Bakery live menu (${magnoliaData.flavors.join(", ")})`);
+    }
+  } catch (err) {
+    console.warn(`⚠ Failed fetching magnolia-bakery: ${err.message}`);
+  }
+
+  let dirtyDoughFlavors = [];
+  try {
+    dirtyDoughFlavors = await fetchLiveDirtyDough();
+    if (dirtyDoughFlavors.length > 0) {
+      console.log(`✓ Fetched ${dirtyDoughFlavors.length} live Dirty Dough cookie flavors`);
+    }
+  } catch (err) {
+    console.warn(`⚠ Failed fetching dirty-dough: ${err.message}`);
   }
 
   let archivedCount = 0;
@@ -672,8 +804,8 @@ async function main() {
         return updated;
       }
 
-      // Refresh windowLabel & expiresAt on already-active Crumbl new-drop items
-      if (status === "new-drop" && matchedLive && brandSlug === "crumbl") {
+      // Refresh windowLabel & expiresAt on already-active Crumbl & PopUp Bagels new-drop items
+      if (status === "new-drop" && matchedLive && (brandSlug === "crumbl" || brandSlug === "popup-bagels")) {
         let updated = itemText;
         if (matchedLive.windowLabel && /windowLabel:/.test(updated)) {
           updated = updated.replace(
@@ -681,11 +813,18 @@ async function main() {
             `windowLabel: ${JSON.stringify(matchedLive.windowLabel)}`
           );
         }
-        if (matchedLive.expiresAt && /expiresAt:/.test(updated)) {
-          updated = updated.replace(
-            /expiresAt:\s*"[^"]*"/,
-            `expiresAt: ${JSON.stringify(matchedLive.expiresAt)}`
-          );
+        if (matchedLive.expiresAt) {
+          if (/expiresAt:/.test(updated)) {
+            updated = updated.replace(
+              /expiresAt:\s*"[^"]*"/,
+              `expiresAt: ${JSON.stringify(matchedLive.expiresAt)}`
+            );
+          } else {
+            updated = updated.replace(
+              /status:\s*"new-drop",/,
+              `status: "new-drop",\n        expiresAt: ${JSON.stringify(matchedLive.expiresAt)},`
+            );
+          }
         }
         return updated;
       }
@@ -693,7 +832,7 @@ async function main() {
       return itemText;
     });
 
-    // 2. INSERT net-new live rotating drops for Crumbl & Salt & Straw Monthly Series!
+    // 2. INSERT net-new live rotating drops for Crumbl, Salt & Straw & PopUp Bagels!
     const toInsert = [];
     if (brandSlug === "crumbl" && crumblData) {
       const weeklyCandidates = [...crumblData.rotating, ...crumblData.specialClassics];
@@ -711,7 +850,10 @@ async function main() {
           existingSlugs.has(liveItem.slug) ||
           existingNames.some((n) => tokenOverlap(n, liveItem.title) >= 0.72);
         if (!alreadyExists) {
-          toInsert.push({ item: liveItem, group: "Monthly Limited Series" });
+          toInsert.push({
+            item: { ...liveItem, expiresAt: rollingIsoDate(30) },
+            group: "Monthly Limited Series",
+          });
         }
       }
     } else if (brandSlug === "popup-bagels" && popupBagels.length > 0) {
@@ -754,6 +896,8 @@ async function main() {
     saltAndStrawMonthly,
     popupBagels,
     jenisLive: liveByBrand["jenis-ice-cream"],
+    magnoliaData,
+    dirtyDoughFlavors,
   });
 
   console.log(

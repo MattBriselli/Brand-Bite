@@ -16,6 +16,8 @@ interface BirthdayFreebie {
   dairyFreeNote?: string;
 }
 
+export const BIRTHDAY_FREEBIES_LAST_VERIFIED = "2026-12-28";
+
 const BIRTHDAY_FREEBIES: BirthdayFreebie[] = [
   {
     brand: "Starbucks",

@@ -313,9 +313,13 @@ for (const fname of fs.readdirSync(componentsDir)) {
   }
 }
 
-// 12. Run radar-lifecycle & Freshness Is King unit regression tests
+// 12. Run radar-lifecycle, Freshness Is King unit tests & site-wide zero-orphan freshness audit
 const { execFileSync } = await import("node:child_process");
-for (const testScript of ["scripts/test-radar-lifecycle.mjs", "scripts/test-freshness.mjs"]) {
+for (const testScript of [
+  "scripts/test-radar-lifecycle.mjs",
+  "scripts/test-freshness.mjs",
+  "scripts/audit-site-freshness.mjs",
+]) {
   try {
     execFileSync(process.execPath, [path.join(ROOT, testScript)], {
       stdio: "pipe",

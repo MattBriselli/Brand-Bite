@@ -244,15 +244,47 @@ function auditPolls() {
   return { open, closed };
 }
 
+// 4. Auto-transition expired seasonal holiday flair in src/config/seasonal-theme.ts
+function gcSeasonalTheme() {
+  const filePath = path.join(ROOT, "src/config/seasonal-theme.ts");
+  if (!fs.existsSync(filePath)) return { transitioned: false, changed: false };
+  const original = fs.readFileSync(filePath, "utf8");
+  const active = original.match(/export const ACTIVE_SEASONAL_THEME[^=]*=\s*"([^"]+)"/)?.[1];
+  const exp = original.match(/export const SEASONAL_THEME_EXPIRES_AT[^=]*=\s*"([^"]+)"/)?.[1];
+  const fallback = original.match(/export const SEASONAL_THEME_FALLBACK[^=]*=\s*"([^"]+)"/)?.[1] || "classic";
+  if (!exp) return { transitioned: false, changed: false };
+  const expMs = parseIsoEndOfDayMs(exp);
+  if (expMs !== null && NOW_MS > expMs && active && active !== fallback) {
+    let updated = original.replace(
+      /(export const ACTIVE_SEASONAL_THEME[^=]*=\s*)"[^"]+"/,
+      `$1"${fallback}"`
+    );
+    updated = updated.replace(
+      /(export const SEASONAL_THEME_EXPIRES_AT[^=]*=\s*)"[^"]+"/,
+      `$1null`
+    );
+    console.log(
+      `  🗓️  Auto-transitioned expired seasonal theme "${active}" (ended ${exp}) -> "${fallback}"`
+    );
+    if (WRITE && updated !== original) {
+      fs.writeFileSync(filePath, updated);
+      console.log(`✅ Updated ${filePath}`);
+    }
+    return { transitioned: true, changed: updated !== original };
+  }
+  return { transitioned: false, changed: false };
+}
+
 console.log(`🗑️  Running BrandBite site-wide timely garbage collection (${TODAY_ISO})...`);
 const catRes = gcBrandCatalogs();
 const specRes = gcWeeklySpecials();
+const themeRes = gcSeasonalTheme();
 const pollRes = auditPolls();
 
 console.log(
-  `\nSummary: ${catRes.archivedUpcoming} expired upcoming archived, ${catRes.archivedDrops} expired drops archived, ${catRes.strippedGenericUrls} bare-homepage URLs stripped, ${specRes.removed} expired specials pruned, polls (${pollRes.open} open / ${pollRes.closed} closed).`
+  `\nSummary: ${catRes.archivedUpcoming} expired upcoming archived, ${catRes.archivedDrops} expired drops archived, ${catRes.strippedGenericUrls} bare-homepage URLs stripped, ${specRes.removed} expired specials pruned, theme transitioned: ${themeRes.transitioned ? "yes" : "no"}, polls (${pollRes.open} open / ${pollRes.closed} closed).`
 );
 
-if (!WRITE && (catRes.changed || specRes.changed)) {
+if (!WRITE && (catRes.changed || specRes.changed || themeRes.changed)) {
   console.log("Dry-run complete (pass --write to apply cleanups).");
 }

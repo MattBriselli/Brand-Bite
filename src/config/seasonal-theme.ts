@@ -39,6 +39,14 @@ export interface SeasonalThemeConfig {
  */
 export const ACTIVE_SEASONAL_THEME: SeasonalThemeId = "new-years";
 
+/**
+ * Self-destruct date (YYYY-MM-DD) for timed holiday flair (new-years, christmas, halloween, valentines).
+ * Once passed, getActiveSeasonalTheme() automatically falls back to SEASONAL_THEME_FALLBACK,
+ * and garbage-collect-timely.mjs + audit-site-freshness.mjs enforce the transition.
+ */
+export const SEASONAL_THEME_EXPIRES_AT: string | null = "2027-01-05";
+export const SEASONAL_THEME_FALLBACK: SeasonalThemeId = "winter";
+
 export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
   classic: {
     id: "classic",
@@ -114,6 +122,13 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
   },
 };
 
-export function getActiveSeasonalTheme(): SeasonalThemeConfig {
+export function getActiveSeasonalTheme(nowMs: number = Date.now()): SeasonalThemeConfig {
+  if (SEASONAL_THEME_EXPIRES_AT) {
+    const [y, m, d] = SEASONAL_THEME_EXPIRES_AT.split("-").map(Number);
+    const expMs = Date.UTC(y, (m || 1) - 1, d || 1, 23, 59, 59);
+    if (Number.isFinite(expMs) && nowMs > expMs) {
+      return SEASONAL_THEMES[SEASONAL_THEME_FALLBACK];
+    }
+  }
   return SEASONAL_THEMES[ACTIVE_SEASONAL_THEME];
 }
