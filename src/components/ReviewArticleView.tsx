@@ -989,7 +989,7 @@ export function ReviewArticleView({
           {article.tldr && (
             <section
               aria-label="TL;DR"
-              className="rounded-r-2xl rounded-l-md border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-brand)] bg-amber-500/[0.07] dark:bg-amber-400/[0.08] px-4 sm:px-5 py-3.5 sm:py-4 space-y-1.5"
+              className="rounded-r-2xl rounded-l-md border theme-band border-l-4 border-l-[var(--accent-brand)] px-4 sm:px-5 py-3.5 sm:py-4 space-y-1.5"
             >
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
                 TL;DR

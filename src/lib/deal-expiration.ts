@@ -97,6 +97,20 @@ export function parseDealExpirationMs(
     }
   }
 
+  // US numeric slash dates: "12/20/26", "12/31/2026", "1/5/27"
+  const slashPattern = /\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/g;
+  let slashMatch: RegExpExecArray | null;
+  while ((slashMatch = slashPattern.exec(trimmed)) !== null) {
+    const monthIndex = Number(slashMatch[1]) - 1;
+    const day = Number(slashMatch[2]);
+    const rawYear = Number(slashMatch[3]);
+    const year = rawYear < 100 ? 2000 + rawYear : rawYear;
+    const candidate = endOfUsDayUtcMs(year, monthIndex, day);
+    if (candidate !== null && (latestMs === null || candidate > latestMs)) {
+      latestMs = candidate;
+    }
+  }
+
   return latestMs;
 }
 

@@ -207,8 +207,8 @@ export const WEEKLY_SPECIALS: WeeklySpecial[] = [
       "Red Velvet Whiteout Cupcakes",
       "Red Velvet Whiteout Cake",
     ],
-    menuUrl: "https://www.magnoliabakery.com/",
-    linkKind: "site",
+    menuUrl: "https://www.magnoliabakery.com/collections/banana-pudding",
+    linkKind: "menu",
     accentColor: "#be185d",
     image:
       "https://cdn.shopify.com/s/files/1/0565/9757/7916/files/Pudding_Red_Velvet_Group_3_Count.jpg?v=1761156450",

@@ -11,6 +11,7 @@ import { ARTICLES, BRANDS } from "@/data/articles";
 import { INITIAL_LIVE_FEED } from "@/data/live-feed-types";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
 import { parseDealExpirationMs } from "@/lib/deal-expiration";
+import { isStaleForPromotion } from "@/lib/timeliness";
 
 export const metadata: Metadata = {
   title: "Fast-Food Deals, Freebies & Verified Promo Codes | BrandBite",
@@ -37,14 +38,16 @@ export const metadata: Metadata = {
 };
 
 export default function DealsPage() {
+  const nowMs = Date.now();
   const allItems = INITIAL_LIVE_FEED.items || [];
-  const dealItems = allItems.filter((item) => item.type === "Deal").slice(0, 48);
+  const dealItems = allItems
+    .filter((item) => item.type === "Deal" && !isStaleForPromotion(item, nowMs))
+    .slice(0, 48);
   const initialFeed = {
     ...INITIAL_LIVE_FEED,
     items: dealItems.length > 0 ? dealItems : allItems.slice(0, 48),
   };
 
-  const nowMs = Date.now();
   const seenCodes = new Set<string>();
   const seenDealIds = new Set<string>();
   const activeCodes: DealPromoCodeItem[] = [];

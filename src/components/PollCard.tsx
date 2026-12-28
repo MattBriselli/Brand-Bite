@@ -177,7 +177,7 @@ export function PollCard({
         {/* Top meta row */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#c2410c]/12 text-[var(--accent-brand)] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-brand)]/12 text-[var(--accent-brand)] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider">
               <BarChart3 className="w-3 h-3 shrink-0" aria-hidden="true" />
               {poll.badge}
             </span>
@@ -277,7 +277,7 @@ export function PollCard({
                     style={{ width: `${pct}%` }}
                     className={`absolute inset-y-0 left-0 transition-all duration-500 ease-out ${
                       isPicked
-                        ? "bg-[#c2410c]/18"
+                        ? "bg-[var(--accent-brand)]/18"
                         : isLeader
                         ? "bg-[var(--accent-brand)]/10"
                         : "bg-[var(--bg-subtle)]"

@@ -170,7 +170,6 @@ export function MenuTrackersHub() {
               { id: "bakery", label: "Cookies & Bagels" },
               { id: "ice-cream", label: "Ice Cream" },
               { id: "grocery", label: "Grocery & Warehouse" },
-              { id: "dairy-free", label: "Dietary-Friendly" },
             ] as const
           ).map((pill) => {
             const active = category === pill.id;

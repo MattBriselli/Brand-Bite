@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Copy, Globe2, Tag } from "lucide-react";
 import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CopyableTitle } from "@/components/CopyableTitle";
 import { WEEKLY_SPECIALS } from "@/data/weekly-specials";
 import { ARTICLES } from "@/data/articles";
 import { GLOBAL_MENU_COMPARISONS } from "@/data/global-menu-comparisons";
@@ -121,12 +122,19 @@ export function HomeInteractiveSplit({
         } flex flex-col gap-4 justify-between`}
       >
         {/* Doorway 1: Verified Promo Code / Deals Endcap */}
-        <div className="rounded-2xl border theme-band p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 flex-1">
+        <div
+          id="verified-deal"
+          className="scroll-mt-24 rounded-2xl border theme-band p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 flex-1"
+        >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
-              <Tag className="w-3.5 h-3.5" aria-hidden="true" />
+            <CopyableTitle
+              as="h2"
+              anchor="verified-deal"
+              className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]"
+            >
+              <Tag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Verified Deal &amp; Promo Code
-            </span>
+            </CopyableTitle>
             <Link
               href="/deals"
               className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--accent-brand)] hover:underline whitespace-nowrap"
@@ -211,22 +219,29 @@ export function HomeInteractiveSplit({
         </div>
 
         {/* Doorway 2: Global Drops Map Teaser */}
-        <Link
-          href="/map"
-          className="group rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3 transition-all flex-1"
+        <div
+          id="global-map"
+          className="scroll-mt-24 group rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3 transition-all flex-1"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400">
-              <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <CopyableTitle
+              as="h2"
+              anchor="global-map"
+              className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent-brand)]"
+            >
+              <Globe2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Global Menu Map
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--accent-brand)] group-hover:translate-x-0.5 transition-transform">
+            </CopyableTitle>
+            <Link
+              href="/map"
+              className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--accent-brand)] hover:underline whitespace-nowrap"
+            >
               Explore Map
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </span>
+            </Link>
           </div>
 
-          <div className="space-y-2.5">
+          <Link href="/map" className="space-y-2.5 block">
             <div className="space-y-1">
               <h3 className="text-sm sm:text-base font-black text-[var(--text-primary)] group-hover:text-[var(--accent-brand)] transition-colors leading-snug">
                 See What Chains Serve Around the World
@@ -266,9 +281,9 @@ export function HomeInteractiveSplit({
                 ))}
               </div>
             )}
-          </div>
+          </Link>
 
-          <div className="flex items-center justify-between gap-2 pt-1">
+          <Link href="/map" className="flex items-center justify-between gap-2 pt-1">
             <div className="flex items-center -space-x-1.5">
               {globalChains.map((chain) => (
                 <BrandLogo
@@ -283,8 +298,8 @@ export function HomeInteractiveSplit({
             <span className="text-[11px] font-bold text-[var(--text-secondary)]">
               🇯🇵 🇬🇧 🇨🇦 🇦🇺 +{GLOBAL_MENU_COMPARISONS.length} chains
             </span>
-          </div>
-        </Link>
+          </Link>
+        </div>
       </div>
     </section>
   );

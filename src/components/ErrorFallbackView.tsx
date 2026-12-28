@@ -97,7 +97,7 @@ export function ErrorFallbackView({ error, reset }: ErrorFallbackViewProps) {
         {/* Body */}
         <div className="px-6 pb-7 pt-4 sm:px-8 sm:pb-8 text-center space-y-5">
           <div className="space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c2410c]/12 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-brand)]/12 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
               {stale ? (
                 <>
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />

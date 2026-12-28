@@ -303,6 +303,18 @@ function parseLatestEndDateMs(raw: string, fallbackYear: number, refMonth: numbe
       latest = candidate;
     }
   }
+  const slashRe = /\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/g;
+  let slashMatch: RegExpExecArray | null;
+  while ((slashMatch = slashRe.exec(trimmed)) !== null) {
+    const monthIdx = Number(slashMatch[1]) - 1;
+    const day = Number(slashMatch[2]);
+    const rawYear = Number(slashMatch[3]);
+    const year = rawYear < 100 ? 2000 + rawYear : rawYear;
+    const candidate = endOfUsCalendarDayMs(year, monthIdx, day);
+    if (candidate !== null && (latest === null || candidate > latest)) {
+      latest = candidate;
+    }
+  }
   return latest;
 }
 
@@ -369,6 +381,23 @@ export function getPromotionFreshness(
     const explicitEndMs = parseLatestEndDateMs(endDateRaw, pubYear, pubMonth);
     if (explicitEndMs !== null && nowMs > explicitEndMs) {
       return { stale: true, reason: "deal-expired", expiredAtMs: explicitEndMs };
+    }
+  }
+
+  // 3. Explicit expiration date stated directly in the headline (e.g. "Through Dec 11", "Ends Dec 9", "for Dec. 4")
+  if (title) {
+    const titleEndRe =
+      /\b(?:through|thru|until|ends?|ending|valid\s+through|runs?\s+through|available\s+through)\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?\b/i;
+    const tm = title.match(titleEndRe);
+    if (tm) {
+      const monthIdx = MONTHS[tm[1].toLowerCase().replace(/\.$/, "")];
+      const day = Number(tm[2]);
+      let year = tm[3] ? Number(tm[3]) : pubYear;
+      if (!tm[3] && pubMonth >= 10 && monthIdx <= 1) year = pubYear + 1;
+      const titleEndMs = endOfUsCalendarDayMs(year, monthIdx, day);
+      if (titleEndMs !== null && nowMs > titleEndMs) {
+        return { stale: true, reason: "deal-expired", expiredAtMs: titleEndMs };
+      }
     }
   }
 

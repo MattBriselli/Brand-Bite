@@ -741,7 +741,7 @@ export function SpecialsOnNow({
       <div
         className={
           compact
-            ? "flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 pb-1 sm:pb-0"
+            ? "flex items-start sm:items-stretch sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 pb-1 sm:pb-0"
             : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         }
       >

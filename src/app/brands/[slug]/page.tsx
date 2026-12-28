@@ -20,6 +20,7 @@ import { InlinePollsSection } from "@/components/InlinePollsSection";
 import { WeeklyBiteSignup } from "@/components/WeeklyBiteSignup";
 import { FollowBrandButton } from "@/components/FollowBrandButton";
 import { getArticleContentTier } from "@/lib/content-tier";
+import { isStaleForPromotion } from "@/lib/timeliness";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import {
   ArrowLeft,
@@ -49,17 +50,31 @@ export async function generateMetadata({
     return { title: "Brand Not Found | BrandBite" };
   }
 
-  const wireItems = (INITIAL_LIVE_FEED.items || []).filter(
-    (item) =>
-      item.brandSlug === brand.slug ||
-      (item.crossoverBrandSlugs?.includes(brand.slug) ?? false)
-  );
+  const wireItems = (INITIAL_LIVE_FEED.items || [])
+    .filter(
+      (item) =>
+        item.brandSlug === brand.slug ||
+        (item.crossoverBrandSlugs?.includes(brand.slug) ?? false)
+    )
+    .sort((a, b) => {
+      const aPrimary = a.brandSlug === brand.slug ? 1 : 0;
+      const bPrimary = b.brandSlug === brand.slug ? 1 : 0;
+      if (aPrimary !== bPrimary) return bPrimary - aPrimary;
+      return b.publishedAt.localeCompare(a.publishedAt);
+    });
   const brandReviews = ARTICLES.filter(
     (art) =>
       art.brandSlug === brand.slug ||
       art.tags.includes(brand.slug) ||
       (art.crossoverBrandSlugs?.includes(brand.slug) ?? false)
-  );
+  ).sort((a, b) => {
+    const aPrimary = a.brandSlug === brand.slug ? 1 : 0;
+    const bPrimary = b.brandSlug === brand.slug ? 1 : 0;
+    if (aPrimary !== bPrimary) return bPrimary - aPrimary;
+    return (b.publishedTimestamp || b.publishedAt).localeCompare(
+      a.publishedTimestamp || a.publishedAt
+    );
+  });
   const nowMs = Date.now();
   const activeSpecial = WEEKLY_SPECIALS.find((s) => {
     if (s.brandSlug !== brand.slug) return false;
@@ -134,17 +149,31 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
     notFound();
   }
 
-  const wireItems = (INITIAL_LIVE_FEED.items || []).filter(
-    (item) =>
-      item.brandSlug === brand.slug ||
-      (item.crossoverBrandSlugs?.includes(brand.slug) ?? false)
-  );
+  const wireItems = (INITIAL_LIVE_FEED.items || [])
+    .filter(
+      (item) =>
+        item.brandSlug === brand.slug ||
+        (item.crossoverBrandSlugs?.includes(brand.slug) ?? false)
+    )
+    .sort((a, b) => {
+      const aPrimary = a.brandSlug === brand.slug ? 1 : 0;
+      const bPrimary = b.brandSlug === brand.slug ? 1 : 0;
+      if (aPrimary !== bPrimary) return bPrimary - aPrimary;
+      return b.publishedAt.localeCompare(a.publishedAt);
+    });
   const brandReviews = ARTICLES.filter(
     (art) =>
       art.brandSlug === brand.slug ||
       art.tags.includes(brand.slug) ||
       (art.crossoverBrandSlugs?.includes(brand.slug) ?? false)
-  );
+  ).sort((a, b) => {
+    const aPrimary = a.brandSlug === brand.slug ? 1 : 0;
+    const bPrimary = b.brandSlug === brand.slug ? 1 : 0;
+    if (aPrimary !== bPrimary) return bPrimary - aPrimary;
+    return (b.publishedTimestamp || b.publishedAt).localeCompare(
+      a.publishedTimestamp || a.publishedAt
+    );
+  });
 
   const nowMs = Date.now();
   const activeSpecial = WEEKLY_SPECIALS.find((s) => {
@@ -172,6 +201,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
   }
 
   for (const art of ARTICLES) {
+    if (isStaleForPromotion(art, nowMs)) continue;
     const structured = art.quickFacts?.promoCodes || [];
     for (const entry of structured) {
       const labelLower = (entry.label || "").toLowerCase();
@@ -376,7 +406,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
               size="md"
             />
             <Link
-              href={`/?brand=${brand.slug}#feed`}
+              href={`/live?brand=${brand.slug}`}
               rel="nofollow"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] px-4 py-2 text-xs font-bold text-[var(--pill-active-text)] hover:opacity-90 transition-opacity"
             >
@@ -400,14 +430,16 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
 
       {/* Original BrandBite Coverage elevated above Wire Dispatches when available */}
       {brandReviews.length > 0 && (
-        <section aria-labelledby="brand-reviews-heading" className="space-y-5">
+        <section id="brand-originals" aria-labelledby="brand-reviews-heading" className="scroll-mt-24 space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-            <h2
+            <CopyableTitle
+              as="h2"
               id="brand-reviews-heading"
+              anchor="brand-originals"
               className="section-headline font-black text-[var(--text-primary)]"
             >
               BrandBite Original {brand.name} Stories ({brandReviews.length})
-            </h2>
+            </CopyableTitle>
             <Link
               href="/reviews"
               className="text-xs font-bold text-[var(--accent-brand)] hover:underline"

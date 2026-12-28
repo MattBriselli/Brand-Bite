@@ -5,7 +5,7 @@ export function verdictBadgeClasses(verdict: ReviewSpec["verdict"]): string {
     case "Must Buy":
       return "bg-emerald-600 text-white";
     case "Worth Trying":
-      return "bg-[#c2410c] text-white";
+      return "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]";
     case "Solid Pick":
       return "bg-sky-600 text-white";
     case "Mixed Bag":

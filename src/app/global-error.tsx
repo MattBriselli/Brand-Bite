@@ -39,23 +39,23 @@ export default function GlobalError({
         </title>
         <style>{`
           :root {
-            --bb-bg: #faf7f2;
+            --bb-bg: #f7f8fa;
             --bb-card: #ffffff;
-            --bb-muted: #f5efe6;
-            --bb-border: #e7dfd3;
-            --bb-text: #1c1917;
-            --bb-sub: #57534e;
-            --bb-accent: #c2410c;
+            --bb-muted: #f1f5f9;
+            --bb-border: #e2e8f0;
+            --bb-text: #0f172a;
+            --bb-sub: #475569;
+            --bb-accent: #e11d48;
           }
           @media (prefers-color-scheme: dark) {
             :root {
-              --bb-bg: #12100e;
-              --bb-card: #1c1917;
-              --bb-muted: #292524;
-              --bb-border: #332e2a;
-              --bb-text: #faf7f2;
-              --bb-sub: #a8a29e;
-              --bb-accent: #ea580c;
+              --bb-bg: #0b1120;
+              --bb-card: #151f33;
+              --bb-muted: #1e293b;
+              --bb-border: #2c3a52;
+              --bb-text: #f8fafc;
+              --bb-sub: #94a3b8;
+              --bb-accent: #ff385c;
             }
           }
           * { box-sizing: border-box; }

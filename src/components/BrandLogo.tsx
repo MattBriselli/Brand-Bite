@@ -36,7 +36,7 @@ function getInitials(name: string): string {
 export function BrandLogo({
   slug,
   name,
-  accentColor = "#c2410c",
+  accentColor = "var(--pill-active-bg)",
   size = "md",
   className = "",
 }: BrandLogoProps) {

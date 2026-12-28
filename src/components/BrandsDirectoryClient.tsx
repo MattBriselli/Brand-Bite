@@ -516,11 +516,21 @@ export function BrandsDirectoryClient({
   const renderBrandCard = (entry: BrandEntry, isQuiet: boolean) => {
     const { brand, wireItems, originals, totalUpdates } = entry;
     const isExpanded = isSearchMode || expandedSlugs.has(brand.slug);
-    const previewHeadline = wireItems[0]?.title || originals[0]?.title || null;
+    const primaryOriginalWithPhoto = originals.find(
+      (o) => o.brandSlug === brand.slug && Boolean(o.image)
+    );
+    const primaryWireWithPhoto = wireItems.find((w) => Boolean(w.image));
+    const catalogHero = getBrandCatalog(brand.slug)?.heroImage || null;
+    const previewHeadline =
+      wireItems[0]?.title ||
+      originals.find((o) => o.brandSlug === brand.slug)?.title ||
+      originals[0]?.title ||
+      null;
     const previewImage =
-      originals.find((o) => Boolean(o.image))?.image ||
-      getBrandCatalog(brand.slug)?.heroImage ||
-      wireItems.find((w) => Boolean(w.image))?.image ||
+      (wireItems[0]?.image ? wireItems[0].image : null) ||
+      primaryOriginalWithPhoto?.image ||
+      catalogHero ||
+      primaryWireWithPhoto?.image ||
       null;
 
     if (!isExpanded) {
@@ -907,7 +917,7 @@ export function BrandsDirectoryClient({
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
-            href={`/?brand=${brand.slug}#feed`}
+            href={`/live?brand=${brand.slug}`}
             rel="nofollow"
             className="text-xs font-bold text-[var(--accent-brand)] hover:underline inline-flex items-center gap-1"
           >
@@ -983,35 +993,8 @@ export function BrandsDirectoryClient({
             )}
           </div>
 
-          <button
-            type="button"
-            aria-expanded={mobileFiltersOpen}
-            onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] shrink-0 cursor-pointer"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
-            Filters
-            {(selectedSegment !== "All" ||
-              selectedLetter !== "ALL" ||
-              recencyFilter !== "off" ||
-              onlyFollowing ||
-              onlyWithCatalog ||
-              onlyMyDietary) && (
-              <span className="rounded-full bg-[var(--accent-brand)] text-white px-1.5 py-0.5 text-[10px] leading-none">
-                {[
-                  selectedSegment !== "All",
-                  selectedLetter !== "ALL",
-                  recencyFilter !== "off",
-                  onlyFollowing,
-                  onlyWithCatalog,
-                  onlyMyDietary,
-                ].filter(Boolean).length}
-              </span>
-            )}
-          </button>
-
           <div
-            className={`${mobileFiltersOpen ? "flex" : "hidden"} md:flex flex-wrap items-center gap-1.5 w-full md:w-auto`}
+            className="hidden md:flex flex-wrap items-center gap-1.5"
             role="group"
             aria-label="Filter by industry segment"
           >
@@ -1037,12 +1020,73 @@ export function BrandsDirectoryClient({
               );
             })}
           </div>
+
+          <button
+            type="button"
+            aria-expanded={mobileFiltersOpen}
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-muted-card)] hover:border-[var(--accent-brand)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] shrink-0 cursor-pointer transition-colors"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-brand)]" aria-hidden="true" />
+            <span className="md:hidden">Filters</span>
+            <span className="hidden md:inline">A–Z &amp; Filters</span>
+            {(selectedLetter !== "ALL" ||
+              recencyFilter !== "off" ||
+              onlyFollowing ||
+              onlyWithCatalog ||
+              onlyMyDietary ||
+              selectedSegment !== "All") && (
+              <span className="rounded-full bg-[var(--pill-active-bg)] text-[var(--pill-active-text)] px-1.5 py-0.5 text-[10px] leading-none">
+                {[
+                  selectedLetter !== "ALL",
+                  recencyFilter !== "off",
+                  onlyFollowing,
+                  onlyWithCatalog,
+                  onlyMyDietary,
+                ].filter(Boolean).length || (selectedSegment !== "All" ? 1 : 0)}
+              </span>
+            )}
+          </button>
+
+          {mobileFiltersOpen && (
+            <div
+              className="flex md:hidden flex-wrap items-center gap-1.5 w-full"
+              role="group"
+              aria-label="Filter by industry segment"
+            >
+              {SEGMENTS.map((seg) => {
+                const active = selectedSegment === seg;
+                return (
+                  <button
+                    key={seg}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setSelectedSegment(seg);
+                      trackFeedFilterSelect({ filterKind: "segment", filterValue: seg });
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"
+                        : "bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:opacity-85"
+                    }`}
+                  >
+                    {seg}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </form>
 
+        {(mobileFiltersOpen ||
+          selectedLetter !== "ALL" ||
+          recencyFilter !== "off" ||
+          onlyFollowing ||
+          onlyWithCatalog ||
+          onlyMyDietary) && (
         <div
-          className={`${
-            mobileFiltersOpen ? "flex" : "hidden"
-          } md:flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]`}
+          className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]"
         >
           <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter by starting letter">
             {letters.map((letter) => {
@@ -1197,6 +1241,7 @@ export function BrandsDirectoryClient({
             </span>
           </button>
         </div>
+        )}
       </search>
 
       {filteredEntries.length === 0 ? (

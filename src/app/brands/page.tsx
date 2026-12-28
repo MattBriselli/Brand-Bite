@@ -39,13 +39,28 @@ export const metadata: Metadata = {
 export default function BrandsPage() {
   // Precompute slim per-brand wire summaries on the server so the 941 KB live-feed.json
   // is never bundled into the /brands client JS chunk.
+  // Primary brand dispatches are prioritized ahead of crossover/secondary mentions so
+  // brand cards never borrow another brand's product photo.
   const wireByBrand: Record<string, BrandWireSummary> = {};
+  const crossoverBackfillByBrand: Record<string, BrandWireSummary["topWireItems"]> = {};
   for (const item of INITIAL_LIVE_FEED.items || []) {
     const slugs = new Set<string>([
       item.brandSlug,
       ...(item.crossoverBrandSlugs || []),
     ]);
     const ts = Date.parse(item.publishedAt);
+    const slim = {
+      id: item.id,
+      title: item.title,
+      excerpt: item.excerpt ? item.excerpt.slice(0, 140) : "",
+      url: item.url,
+      publishedAt: item.publishedAt,
+      publishedFormatted: item.publishedFormatted,
+      category: item.category,
+      image: item.image,
+      sourceName: item.sourceName,
+      sourceBadgeColor: item.sourceBadgeColor,
+    };
     for (const slug of slugs) {
       if (!slug) continue;
       let summary = wireByBrand[slug];
@@ -57,20 +72,24 @@ export default function BrandsPage() {
       if (Number.isFinite(ts) && (summary.latestWireTs === null || ts > summary.latestWireTs)) {
         summary.latestWireTs = ts;
       }
-      if (summary.topWireItems.length < 6) {
-        summary.topWireItems.push({
-          id: item.id,
-          title: item.title,
-          excerpt: item.excerpt ? item.excerpt.slice(0, 140) : "",
-          url: item.url,
-          publishedAt: item.publishedAt,
-          publishedFormatted: item.publishedFormatted,
-          category: item.category,
-          image: item.image,
-          sourceName: item.sourceName,
-          sourceBadgeColor: item.sourceBadgeColor,
-        });
+      if (slug === item.brandSlug) {
+        if (summary.topWireItems.length < 6) {
+          summary.topWireItems.push(slim);
+        }
+      } else {
+        if (!crossoverBackfillByBrand[slug]) crossoverBackfillByBrand[slug] = [];
+        if (crossoverBackfillByBrand[slug].length < 6) {
+          crossoverBackfillByBrand[slug].push(slim);
+        }
       }
+    }
+  }
+  for (const [slug, extras] of Object.entries(crossoverBackfillByBrand)) {
+    const summary = wireByBrand[slug];
+    if (!summary) continue;
+    for (const extra of extras) {
+      if (summary.topWireItems.length >= 6) break;
+      summary.topWireItems.push(extra);
     }
   }
 

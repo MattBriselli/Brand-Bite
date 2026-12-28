@@ -313,6 +313,32 @@ for (const fname of fs.readdirSync(componentsDir)) {
   }
 }
 
+// 11b. Guard against Design Ethos regressions: stale homepage filter links (/?brand=, /?type=) & legacy orange hex colors
+const scanDirs = ["src/app", "src/components", "src/lib"];
+const legacyHexRe = /#(?:c2410c|ea580c|f97316)\b/i;
+const staleHomeFilterRe = /href\s*=\s*(?:\{`|")\/\?(?:brand|type)=/;
+function walkTsxFiles(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkTsxFiles(full));
+    else if (/\.(?:ts|tsx)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+for (const relDir of scanDirs) {
+  for (const absFile of walkTsxFiles(path.join(ROOT, relDir))) {
+    const rel = path.relative(ROOT, absFile);
+    const content = fs.readFileSync(absFile, "utf8");
+    if (staleHomeFilterRe.test(content)) {
+      errors.push(`Stale homepage filter link (/?brand= or /?type=) in ${rel} — link to /live?... instead.`);
+    }
+    if (rel !== "src/components/PseudonymAvatar.tsx" && legacyHexRe.test(content)) {
+      errors.push(`Legacy hardcoded orange hex in ${rel} — use house uniform CSS variables (--accent-brand / --pill-active-bg).`);
+    }
+  }
+}
+
 // 12. Run radar-lifecycle, Freshness Is King unit tests & site-wide zero-orphan freshness audit
 const { execFileSync } = await import("node:child_process");
 for (const testScript of [

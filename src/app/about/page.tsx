@@ -12,6 +12,7 @@ import {
   Heart,
 } from "lucide-react";
 import { BRANDS } from "@/data/articles";
+import { CopyableTitle } from "@/components/CopyableTitle";
 
 export const metadata: Metadata = {
   title: "About BrandBite — Fast-Food & Snack Drops, Taste Ratings & Editorial Standards",
@@ -38,19 +39,76 @@ export default function AboutPage() {
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
           About BrandBite
         </span>
-        <h1 className="hero-headline font-black text-[var(--text-primary)]">
+        <CopyableTitle
+          as="h1"
+          href="/about"
+          className="hero-headline font-black text-[var(--text-primary)]"
+        >
           Your Personal Hub for Fast-Food Drops, Grocery Finds &amp; Flavor Ratings
-        </h1>
+        </CopyableTitle>
         <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
           EatBrandBite is an independent food-discovery publication built for people who genuinely love spotting new drive-thru releases, limited-time grocery snacks, rotating bakery menus, and deals worth claiming — without wading through pop-up clutter or rage-bait.
         </p>
+
+        {/* Real first-hand BrandBite photography strip (Rule 4: Photos First) */}
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2">
+          <Link
+            href="/reviews/ben-and-jerrys-razz-up-limited-batch-review-2026"
+            className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-2xs"
+          >
+            <img
+              src="/images/posts/ben-and-jerrys-razz-up-2026.jpg"
+              alt="Ben & Jerry's Razz Up Limited Batch pint taste test"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-2.5 py-2 text-[11px] font-extrabold text-white truncate">
+              First-Hand Taste Tests
+            </span>
+          </Link>
+          <Link
+            href="/reviews/entenmanns-hot-cocoa-marshmallow-donuts-review-2026"
+            className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-2xs"
+          >
+            <img
+              src="/images/posts/entenmanns-hot-cocoa-marshmallow-donuts-review-2026.jpg"
+              alt="Entenmann's Hot Cocoa & Marshmallow Donuts photographed on the table"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-2.5 py-2 text-[11px] font-extrabold text-white truncate">
+              Real Table Photos
+            </span>
+          </Link>
+          <Link
+            href="/reviews/christmas-2026-grocery-snack-roundup"
+            className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-2xs"
+          >
+            <img
+              src="/images/posts/christmas-2026-roundup.jpg"
+              alt="Seasonal grocery aisle snack finds rounded up on BrandBite"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-2.5 py-2 text-[11px] font-extrabold text-white truncate">
+              Grocery Aisle Finds
+            </span>
+          </Link>
+        </div>
       </header>
 
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-4">
-        <h2 className="text-xl font-black text-[var(--text-primary)] inline-flex items-center gap-2">
+      <section id="what-you-can-do" className="scroll-mt-24 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-4">
+        <CopyableTitle
+          as="h2"
+          anchor="what-you-can-do"
+          className="text-xl font-black text-[var(--text-primary)] inline-flex items-center gap-2"
+        >
           <Flame className="w-5 h-5 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
           What You Can Do on BrandBite
-        </h2>
+        </CopyableTitle>
         <ul className="space-y-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
           <li className="flex items-start gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" aria-hidden="true" />
@@ -76,11 +134,15 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-4">
-        <h2 className="text-xl font-black text-[var(--text-primary)] inline-flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+      <section id="editorial-standards" className="scroll-mt-24 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-4">
+        <CopyableTitle
+          as="h2"
+          anchor="editorial-standards"
+          className="text-xl font-black text-[var(--text-primary)] inline-flex items-center gap-2"
+        >
+          <ShieldCheck className="w-5 h-5 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
           Our Editorial &amp; Quality Standards
-        </h2>
+        </CopyableTitle>
         <div className="space-y-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
           <p>
             <strong className="text-[var(--text-primary)]">Verified Details, Zero Clickbait:</strong>{" "}
@@ -101,11 +163,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted-card)] p-6 sm:p-8 space-y-4">
-        <h2 className="text-lg font-black text-[var(--text-primary)] inline-flex items-center gap-2">
+      <section id="get-in-touch" className="scroll-mt-24 rounded-2xl border theme-band p-6 sm:p-8 space-y-4">
+        <CopyableTitle
+          as="h2"
+          anchor="get-in-touch"
+          className="text-lg font-black text-[var(--text-primary)] inline-flex items-center gap-2"
+        >
           <Mail className="w-4 h-4 text-[var(--accent-brand)] shrink-0" aria-hidden="true" />
           Get in Touch
-        </h2>
+        </CopyableTitle>
         <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
           Spotted a new snack in the grocery aisle, have a menu correction, or want to send an official press release? Reach our editorial desk anytime at{" "}
           <a
@@ -128,7 +194,7 @@ export default function AboutPage() {
         <div className="flex flex-wrap gap-2.5 pt-2">
           <Link
             href="/specials"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-brand)] hover:bg-[var(--accent-brand-hover)] px-4 py-2 text-xs font-extrabold text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--pill-active-bg)] hover:bg-[var(--accent-brand-hover)] px-4 py-2 text-xs font-extrabold text-[var(--pill-active-text)] transition-colors"
           >
             Rate Weekly Specials
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

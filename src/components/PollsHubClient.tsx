@@ -365,7 +365,7 @@ export function PollsHubClient() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 shrink-0 text-xs font-bold">
-          <span className="px-2.5 py-1 rounded-lg bg-[#c2410c]/12 text-[var(--accent-brand)]">
+          <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-brand)]/12 text-[var(--accent-brand)]">
             {activePolls.length} Open {activePolls.length === 1 ? "Poll" : "Polls"}
           </span>
           {totalVotesCast > 0 && (

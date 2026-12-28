@@ -26,7 +26,7 @@ export default function NotFound() {
 
         <div className="px-6 pb-7 pt-4 sm:px-8 sm:pb-8 text-center space-y-5">
           <div className="space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c2410c]/12 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-brand)]/12 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-brand)]">
               <Flame className="w-3.5 h-3.5" aria-hidden="true" />
               404 · Off the Menu
             </span>
@@ -41,7 +41,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-2.5 pt-1">
             <Link
               href="/"
-              className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-extrabold text-white hover:opacity-95 transition-opacity"
+              className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--pill-active-bg)] px-5 py-2.5 text-sm font-extrabold text-[var(--pill-active-text)] hover:opacity-95 transition-opacity"
             >
               <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
               Back to Live Feed

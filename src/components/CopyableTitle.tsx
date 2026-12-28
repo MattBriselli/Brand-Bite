@@ -83,6 +83,48 @@ export function CopyableTitle({
     showCopyToast(hashTarget ? "Section link copied!" : "Link copied!");
   };
 
+  const iconEl = copied ? (
+    <Check
+      className="inline-block w-[0.75em] h-[0.75em] ml-1.5 align-middle text-emerald-600 dark:text-emerald-400 transition-transform scale-105 shrink-0"
+      aria-hidden="true"
+    />
+  ) : (
+    <Link2
+      className="inline-block w-[0.72em] h-[0.72em] ml-1.5 align-middle opacity-35 sm:opacity-25 group-hover/copy:opacity-95 group-focus-visible/copy:opacity-95 transition-opacity text-[var(--text-secondary)] group-hover/copy:text-[var(--accent-brand)] shrink-0"
+      aria-hidden="true"
+    />
+  );
+
+  // Bind the icon atomically to the final word so it never orphans onto a line by itself
+  const renderWithBoundIcon = (nodes: React.ReactNode): React.ReactNode => {
+    const arr = React.Children.toArray(nodes);
+    const lastIdx = arr.length - 1;
+    if (lastIdx >= 0 && typeof arr[lastIdx] === "string") {
+      const str = arr[lastIdx] as string;
+      const trimmedEnd = str.trimEnd();
+      const match = trimmedEnd.match(/^(.*?)(\S+)$/s);
+      if (match) {
+        const [, prefix, lastWord] = match;
+        return (
+          <>
+            {arr.slice(0, lastIdx)}
+            {prefix}
+            <span className="whitespace-nowrap">
+              {lastWord}
+              {iconEl}
+            </span>
+          </>
+        );
+      }
+    }
+    return (
+      <>
+        {nodes}
+        <span className="whitespace-nowrap">{iconEl}</span>
+      </>
+    );
+  };
+
   return (
     <Tag
       id={id}
@@ -98,18 +140,7 @@ export function CopyableTitle({
       }}
       className={`group/copy cursor-pointer hover:text-[var(--accent-brand)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]/40 focus-visible:rounded-md ${className}`}
     >
-      <span>{children}</span>
-      {copied ? (
-        <Check
-          className="inline-block w-[0.75em] h-[0.75em] ml-1.5 align-middle text-emerald-600 dark:text-emerald-400 transition-transform scale-105"
-          aria-hidden="true"
-        />
-      ) : (
-        <Link2
-          className="inline-block w-[0.72em] h-[0.72em] ml-1.5 align-middle opacity-35 sm:opacity-25 group-hover/copy:opacity-95 group-focus-visible/copy:opacity-95 transition-opacity text-[var(--text-secondary)] group-hover/copy:text-[var(--accent-brand)]"
-          aria-hidden="true"
-        />
-      )}
+      {renderWithBoundIcon(children)}
     </Tag>
   );
 }

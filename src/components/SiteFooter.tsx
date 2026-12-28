@@ -20,8 +20,7 @@ export function SiteFooter() {
   const handleLimitedTimeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (
       typeof window !== "undefined" &&
-      (window.location.pathname === "/" ||
-        window.location.pathname === "/live" ||
+      (window.location.pathname === "/live" ||
         window.location.pathname === "/live/")
     ) {
       e.preventDefault();
@@ -36,7 +35,7 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="mt-auto border-t border-[var(--border-footer)] bg-[var(--bg-footer)] text-slate-300"
+      className="relative z-[1] mt-auto border-t border-[var(--border-footer)] bg-[var(--bg-footer)] text-slate-300"
       style={{ overflowAnchor: "none" }}
     >
       <div className="uniform-top-bar" aria-hidden="true" />
@@ -87,7 +86,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/?type=Limited-Time+Offer#feed"
+                  href="/live?type=Limited-Time+Offer"
                   onClick={handleLimitedTimeClick}
                   className="hover:text-white transition-colors"
                 >

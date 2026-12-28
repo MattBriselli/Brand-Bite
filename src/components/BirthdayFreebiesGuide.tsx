@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Cake, Check, ChevronDown, ChevronUp, ExternalLink, Leaf, Link2 } from "lucide-react";
 import { showCopyToast } from "@/components/CopyToastHost";
+import { BrandLogo } from "@/components/BrandLogo";
 import { recordShareClick } from "@/lib/telemetry";
 
 interface BirthdayFreebie {
@@ -284,9 +285,10 @@ export function BirthdayFreebiesGuide() {
                     <div className="flex items-center justify-between gap-2">
                       <Link
                         href={`/brands/${item.brandSlug}`}
-                        className="text-sm font-black text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors"
+                        className="inline-flex items-center gap-2 text-sm font-black text-[var(--text-primary)] hover:text-[var(--accent-brand)] transition-colors min-w-0"
                       >
-                        {item.brand}
+                        <BrandLogo slug={item.brandSlug} name={item.brand} size="xs" />
+                        <span className="truncate">{item.brand}</span>
                       </Link>
                       <a
                         href={item.signupUrl}
