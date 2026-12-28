@@ -27,6 +27,17 @@ export default {
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
+
+    // Gracefully redirect aged-out daily trend roundups (e.g. /reviews/sales-wave-YYYY-MM-DD)
+    // to /reviews instead of dead-ending on a 404, while live roundups still return 200 above.
+    if (
+      assetResponse.status === 404 &&
+      /^\/reviews\/(?:sales-wave|category-blitz-[a-z0-9-]+)-\d{4}-\d{2}-\d{2}$/.test(normalizedPath)
+    ) {
+      const fallbackUrl = new URL("/reviews", url.origin);
+      return Response.redirect(fallbackUrl.toString(), 302);
+    }
+
     const headers = new Headers(assetResponse.headers);
 
     // Baseline security headers for all responses
@@ -38,8 +49,10 @@ export default {
       headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     }
 
-    // Smart edge caching: immutable static chunks (200 only!) vs fresh machine-readable feeds
-    if (url.pathname.startsWith("/_next/static/")) {
+    // Never edge-cache 4xx/5xx errors so newly published articles and redirect fixes take effect immediately
+    if (assetResponse.status >= 400) {
+      headers.set("Cache-Control", "no-store");
+    } else if (url.pathname.startsWith("/_next/static/")) {
       if (assetResponse.status === 200) {
         headers.set("Cache-Control", "public, max-age=31536000, immutable");
       } else {

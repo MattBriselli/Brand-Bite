@@ -284,8 +284,15 @@ for (const m of syncFeedsRaw.matchAll(/\bslug:\s*"([a-z0-9-]+)"/g)) {
   if (m[1] !== "industry-wire") checkBrandSlug("scripts/sync-feeds.mjs", m[1]);
 }
 const pressRooms = readJson("scripts/brand-press-rooms.json");
-for (const feed of pressRooms?.feeds || []) {
-  if (feed.slug) checkBrandSlug("scripts/brand-press-rooms.json", feed.slug);
+const pressRoomEntries = [
+  ...(Array.isArray(pressRooms?.pressRooms) ? pressRooms.pressRooms : []),
+  ...(Array.isArray(pressRooms?.feeds) ? pressRooms.feeds : []),
+];
+if (pressRoomEntries.length === 0) {
+  errors.push("Failed to parse pressRooms entries from scripts/brand-press-rooms.json");
+}
+for (const entry of pressRoomEntries) {
+  if (entry?.slug) checkBrandSlug("scripts/brand-press-rooms.json", entry.slug);
 }
 
 // 9. Check brand-domains.ts and scripts/brand-ig-handles.mjs stay synced with canonical BRANDS
