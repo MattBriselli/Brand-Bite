@@ -130,6 +130,26 @@
   "dailyPosts": [
     {
       "date": "2026-12-28",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "tastingtable-50368f8feb6a",
+      "brandSlug": "chipotle",
+      "crossoverBrandSlugs": [],
+      "category": "Tacos & Burritos",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "chipotle-free-rice-beans-hack-2026-get-more-filling-2026-12-28",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/2-ways-to-get-a-more-filling-chipotle-bowl-for-0/l-intro-1797879176.jpg",
+      "label": "Chipotle — 2 Ways To Get A More Filling Chipotle Bowl For $0",
+      "publishedIds": {
+        "instagram": "17920355583581395",
+        "threads": "17910787683353804",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5qu65lhwe2a"
+      },
+      "postedAt": "2026-12-28T19:17:22.840Z"
+    },
+    {
+      "date": "2026-12-28",
       "slot": "morning",
       "kind": "item",
       "itemId": "thetakeout-ecfbe8ae731f",
@@ -2007,6 +2027,12 @@
       "threads": "17894130291479173",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5qgr24jdk2i",
       "postedAt": "2026-12-28T15:17:27.076Z"
+    },
+    "chipotle-free-rice-beans-hack-2026-get-more-filling-2026-12-28": {
+      "instagram": "17920355583581395",
+      "threads": "17910787683353804",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5qu65lhwe2a",
+      "postedAt": "2026-12-28T19:17:22.840Z"
     }
   }
 }
