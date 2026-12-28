@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-28",
+      "trendKey": "sales-wave",
+      "label": "Heavy Fast-Food Deal Wave (5 chains)",
+      "firedAt": "2026-12-28T23:15:58.292Z"
+    },
+    {
       "date": "2026-12-22",
       "trendKey": "category-blitz-burgers-sandwiches",
       "label": "Burgers & Sandwiches Blitz (3 brands)",
@@ -128,6 +134,32 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-28",
+      "slot": "evening",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "starbucks",
+        "taco-bell",
+        "chipotle",
+        "sams-club",
+        "long-john-silvers"
+      ],
+      "category": "Frozen & Grocery",
+      "type": "Trend",
+      "trendKey": "sales-wave",
+      "originalSlug": "sales-wave-2026-12-28",
+      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/86b4ceec-b146-4999-b525-15aea8720e01.jpeg",
+      "label": "Special Day / Trend — Heavy Fast-Food Deal Wave (5 chains)",
+      "publishedIds": {
+        "instagram": "18227689501356029",
+        "threads": "18127033133589144",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5rbitfzcw2y"
+      },
+      "postedAt": "2026-12-28T23:15:58.292Z"
+    },
     {
       "date": "2026-12-28",
       "slot": "afternoon",
@@ -2033,6 +2065,12 @@
       "threads": "17910787683353804",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5qu65lhwe2a",
       "postedAt": "2026-12-28T19:17:22.840Z"
+    },
+    "sales-wave-2026-12-28": {
+      "instagram": "18227689501356029",
+      "threads": "18127033133589144",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5rbitfzcw2y",
+      "postedAt": "2026-12-28T23:15:58.292Z"
     }
   }
 }
