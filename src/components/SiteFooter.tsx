@@ -35,6 +35,7 @@ export function SiteFooter() {
 
   return (
     <footer
+      data-track-section="footer"
       className="relative z-[1] mt-auto border-t border-[var(--border-footer)] bg-[var(--bg-footer)] text-slate-300"
       style={{ overflowAnchor: "none" }}
     >

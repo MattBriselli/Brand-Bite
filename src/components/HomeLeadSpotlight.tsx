@@ -259,6 +259,7 @@ export function HomeLeadSpotlight({
       {hasRail && (
         <aside
           id="top-bites"
+          data-track-section="top_bites_rail"
           aria-labelledby="front-page-rail-heading"
           className="scroll-mt-24 lg:col-span-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3"
         >

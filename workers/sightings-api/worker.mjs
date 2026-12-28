@@ -4448,6 +4448,196 @@ async function handleOutboundClickTelemetryRequest(request, env) {
   }
 }
 
+const VALID_UI_CLICK_TYPES = new Set([
+  "nav",
+  "link",
+  "outbound",
+  "button",
+  "tab",
+  "card",
+  "brand_logo",
+  "cta",
+  "copy",
+  "other",
+]);
+
+function normalizeTelemetryPath(rawValue, maxLen = 100) {
+  let s = typeof rawValue === "string" ? rawValue.trim() : "";
+  if (!s) return "/";
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      const parsed = new URL(s);
+      s = parsed.pathname || "/";
+    } catch {
+      return "/";
+    }
+  }
+  const clean = s.split("?")[0].split("#")[0].replace(/\.html$/i, "").trim() || "/";
+  const prefixed = clean.startsWith("/") ? clean : `/${clean}`;
+  return prefixed.replace(/[^a-zA-Z0-9/._-]/g, "").slice(0, maxLen) || "/";
+}
+
+function normalizeTargetPath(rawValue) {
+  const s = typeof rawValue === "string" ? rawValue.trim() : "";
+  if (!s) return "";
+  if (s.startsWith("ext:")) {
+    const host = s
+      .slice(4)
+      .toLowerCase()
+      .replace(/^www\./, "")
+      .replace(/[^a-z0-9.-]/g, "")
+      .slice(0, 96);
+    return host ? `ext:${host}` : "";
+  }
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      const parsed = new URL(s);
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      if (host === "eatbrandbite.com") {
+        return normalizeTelemetryPath(parsed.pathname, 100);
+      }
+      return `ext:${host.slice(0, 96)}`;
+    } catch {
+      return "";
+    }
+  }
+  if (s.startsWith("#")) {
+    const anchor = s.slice(1).replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 64);
+    return anchor ? `#${anchor}` : "";
+  }
+  return normalizeTelemetryPath(s, 100);
+}
+
+async function handleUiClickTelemetryRequest(request, env) {
+  const parsed = await parseTelemetryPost(request, 768, env, { dropOwner: true });
+  if (parsed.response) return parsed.response;
+  const raw = parsed.raw;
+
+  const pagePath = normalizeTelemetryPath(raw?.pagePath || "/", 100);
+  if (pagePath === "/drops-inbox" || pagePath.startsWith("/drops-inbox/")) {
+    return jsonResponse(request, { ok: true, ignored: true }, 202, {
+      "Cache-Control": "no-store",
+    });
+  }
+
+  const section =
+    cleanText(raw?.section || "page", 48)
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, "_")
+      .replace(/_+/g, "_")
+      .replace(/^_|_$/g, "") || "page";
+
+  const rawType = cleanText(raw?.elementType || "other", 24)
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, "");
+  const elementType = VALID_UI_CLICK_TYPES.has(rawType) ? rawType : "other";
+
+  const rawLabel = cleanText(raw?.label || "", 64)
+    .replace(/\s+/g, " ")
+    .trim();
+  // Never store anything resembling an email address
+  const label = !rawLabel || rawLabel.includes("@") ? "(unlabeled)" : rawLabel;
+  const targetPath = normalizeTargetPath(raw?.targetPath || "");
+
+  try {
+    const dayBucket = new Date().toISOString().slice(0, 10);
+    await env.DB.prepare(
+      `INSERT INTO ui_clicks_daily (day_bucket, page_path, section, element_type, label, target_path, clicks)
+       VALUES (?, ?, ?, ?, ?, ?, 1)
+       ON CONFLICT(day_bucket, page_path, section, element_type, label, target_path) DO UPDATE SET
+         clicks = ui_clicks_daily.clicks + 1`
+    )
+      .bind(dayBucket, pagePath, section, elementType, label, targetPath)
+      .run();
+
+    return jsonResponse(request, { ok: true }, 202, { "Cache-Control": "no-store" });
+  } catch (err) {
+    console.error(
+      JSON.stringify({ message: "telemetry_ui_click_failed", error: String(err) })
+    );
+    return jsonResponse(request, { ok: false }, 202, { "Cache-Control": "no-store" });
+  }
+}
+
+async function handleAdminClickStatsRequest(request, env, url) {
+  if (request.method !== "GET") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const expectedGh = (env.GH_WORKFLOW_TOKEN || "").trim();
+  const expectedDrop = (env.DROP_EMAILS_API_TOKEN || "").trim();
+  const authHeader = (request.headers.get("Authorization") || "")
+    .replace(/^Bearer\s+/i, "")
+    .trim();
+  const adminHeader = (request.headers.get("X-Admin-Token") || "").trim();
+  const provided = authHeader || adminHeader;
+
+  const valid =
+    Boolean(provided) &&
+    ((expectedGh && provided === expectedGh) ||
+      (expectedDrop && provided === expectedDrop));
+  if (!valid) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
+  }
+
+  const daysRaw = Number.parseInt(url.searchParams.get("days") || "7", 10);
+  const days = Number.isFinite(daysRaw) ? Math.min(Math.max(daysRaw, 1), 90) : 7;
+  const cutoffDay = new Date(Date.now() - (days - 1) * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+
+  try {
+    const [totalsRes, bySectionRes, topElementsRes, byPageRes] = await Promise.all([
+      env.DB.prepare(
+        `SELECT COALESCE(SUM(clicks), 0) AS total_clicks, COUNT(*) AS unique_targets
+         FROM ui_clicks_daily WHERE day_bucket >= ?`
+      )
+        .bind(cutoffDay)
+        .first(),
+      env.DB.prepare(
+        `SELECT section, SUM(clicks) AS clicks
+         FROM ui_clicks_daily WHERE day_bucket >= ?
+         GROUP BY section ORDER BY clicks DESC LIMIT 20`
+      )
+        .bind(cutoffDay)
+        .all(),
+      env.DB.prepare(
+        `SELECT page_path, section, element_type, label, target_path, SUM(clicks) AS clicks
+         FROM ui_clicks_daily WHERE day_bucket >= ?
+         GROUP BY page_path, section, element_type, label, target_path
+         ORDER BY clicks DESC LIMIT 30`
+      )
+        .bind(cutoffDay)
+        .all(),
+      env.DB.prepare(
+        `SELECT page_path, SUM(clicks) AS clicks
+         FROM ui_clicks_daily WHERE day_bucket >= ?
+         GROUP BY page_path ORDER BY clicks DESC LIMIT 15`
+      )
+        .bind(cutoffDay)
+        .all(),
+    ]);
+
+    return jsonResponse(
+      request,
+      {
+        ok: true,
+        days,
+        since: cutoffDay,
+        totalClicks: Number(totalsRes?.total_clicks || 0),
+        uniqueTargets: Number(totalsRes?.unique_targets || 0),
+        bySection: bySectionRes?.results || [],
+        byPage: byPageRes?.results || [],
+        topElements: topElementsRes?.results || [],
+      },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  } catch (err) {
+    console.error(JSON.stringify({ message: "admin_click_stats_failed", error: String(err) }));
+    return jsonResponse(request, { ok: false, error: "Query failed" }, 500);
+  }
+}
+
 let cachedPollsManifest = null;
 let cachedPollsFetchedAt = 0;
 const POLLS_MANIFEST_TTL_MS = 60 * 1000;
@@ -4855,6 +5045,10 @@ export default {
       return handleDailyDigestRequest(request, env, url);
     }
 
+    if (url.pathname === "/admin/click-stats") {
+      return handleAdminClickStatsRequest(request, env, url);
+    }
+
     if (url.pathname === "/profiles") {
       return handleProfilesRequest(request, env, url);
     }
@@ -4889,6 +5083,10 @@ export default {
 
     if (url.pathname === "/telemetry/outbound-click") {
       return handleOutboundClickTelemetryRequest(request, env);
+    }
+
+    if (url.pathname === "/telemetry/ui-click") {
+      return handleUiClickTelemetryRequest(request, env);
     }
 
     if (url.pathname === "/article-preview") {
@@ -5212,6 +5410,12 @@ export default {
         const pruneCutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
         await env.DB.prepare(`DELETE FROM card_clicks WHERE created_at < ?`)
           .bind(pruneCutoff)
+          .run();
+        const uiPruneDay = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000)
+          .toISOString()
+          .slice(0, 10);
+        await env.DB.prepare(`DELETE FROM ui_clicks_daily WHERE day_bucket < ?`)
+          .bind(uiPruneDay)
           .run();
       } catch {
         // Non-fatal

@@ -297,6 +297,24 @@ CREATE TABLE IF NOT EXISTS outbound_clicks_daily (
 CREATE INDEX IF NOT EXISTS idx_outbound_clicks_daily_day
   ON outbound_clicks_daily (day_bucket DESC);
 
+-- Site-Wide Daily-Aggregated UI Click Telemetry (Nav, Shelves, Cards, CTAs — Zero PII)
+CREATE TABLE IF NOT EXISTS ui_clicks_daily (
+  day_bucket TEXT NOT NULL,
+  page_path TEXT NOT NULL,
+  section TEXT NOT NULL,
+  element_type TEXT NOT NULL,
+  label TEXT NOT NULL,
+  target_path TEXT NOT NULL DEFAULT '',
+  clicks INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (day_bucket, page_path, section, element_type, label, target_path)
+);
+
+CREATE INDEX IF NOT EXISTS idx_ui_clicks_daily_day
+  ON ui_clicks_daily (day_bucket DESC);
+
+CREATE INDEX IF NOT EXISTS idx_ui_clicks_daily_section
+  ON ui_clicks_daily (section, day_bucket DESC);
+
 -- Cloudflare D1 Schema for 1-5 Star Flavor / Drop Ratings (Collaborative Filtering, Zero PII)
 CREATE TABLE IF NOT EXISTS item_ratings (
   item_id TEXT NOT NULL,

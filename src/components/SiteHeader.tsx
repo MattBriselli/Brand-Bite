@@ -223,7 +223,7 @@ export function SiteHeader() {
 
         {/* Clean editorial masthead bar on both mobile and desktop */}
         <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-3">
-          <div className="flex items-center min-w-0 shrink-0">
+          <div data-track-section="header_brand" className="flex items-center min-w-0 shrink-0">
             <Link
               href="/"
               onClick={() => {
@@ -242,6 +242,7 @@ export function SiteHeader() {
           {/* Desktop inline nav — 5 core typographic links + More dropdown */}
           <nav
             aria-label="Primary navigation"
+            data-track-section="header_nav"
             className="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0"
           >
             <Link
@@ -310,6 +311,7 @@ export function SiteHeader() {
                   id="desktop-more-menu"
                   role="menu"
                   aria-label="More sections"
+                  data-track-section="header_more"
                   className="absolute right-0 mt-2 w-56 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5 shadow-xl z-40"
                 >
                   <Link
@@ -413,7 +415,7 @@ export function SiteHeader() {
           </nav>
 
           {/* Right utility controls: Compact Account / Alerts pill + Desktop ThemeToggle + Mobile menu */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div data-track-section="header_controls" className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={handleAccountClick}
@@ -525,6 +527,7 @@ export function SiteHeader() {
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile navigation"
+            data-track-section="mobile_nav"
             className="lg:hidden absolute inset-x-0 top-full border-t border-b border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 space-y-2.5 shadow-lg"
           >
             <div className="grid grid-cols-2 gap-1.5 text-sm font-semibold">

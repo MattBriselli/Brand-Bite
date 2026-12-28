@@ -2109,7 +2109,7 @@ export function HomeFeed({
 
       {/* ZONE 1 — Above the Fold: Broadsheet Front Page (Centerpiece + 4 Top Bites Rail) */}
       {!liveOnly && (
-        <div className="space-y-3">
+        <div data-track-section="hero_lead" className="space-y-3">
           <HomeLeadSpotlight
             leadEditorial={leadEditorial}
             leadWireDispatch={leadWireDispatch}
@@ -2131,41 +2131,56 @@ export function HomeFeed({
       )}
 
       {/* ZONE 2 — Brand Blocking Aisle: Pure Visual Logo Shelf (homepage only) */}
-      {!liveOnly && <HomeBrandShelf followedBrands={followedBrands} />}
+      {!liveOnly && (
+        <div data-track-section="brand_shelf">
+          <HomeBrandShelf followedBrands={followedBrands} />
+        </div>
+      )}
 
       {/* ZONE 3 — Front-of-Store Endcap: Specials On Now (homepage only) */}
       {!liveOnly && hubLayout.showSpecials && (
-        <SpecialsOnNow
-          compact
-          latestByBrand={specialsLatestByBrand}
-          lastSyncedAt={liveFeed.lastSyncedAt}
-        />
+        <div data-track-section="specials_shelf">
+          <SpecialsOnNow
+            compact
+            latestByBrand={specialsLatestByBrand}
+            lastSyncedAt={liveFeed.lastSyncedAt}
+          />
+        </div>
       )}
 
       {/* ZONE 4 — Visual Palette Cleanser: 1 Live Poll + Verified Deals & Global Map Doorways */}
       {!liveOnly && (
-        <HomeInteractiveSplit
-          showPolls={hubLayout.showPolls}
-          globalPhotos={globalDropPhotos}
-        />
+        <div data-track-section="interactive_split">
+          <HomeInteractiveSplit
+            showPolls={hubLayout.showPolls}
+            globalPhotos={globalDropPhotos}
+          />
+        </div>
       )}
 
       {/* ZONE 5 — Sneak Peek Shelf: Coming Soon & Early Sightings (1 crisp row of 3 on homepage) */}
       {!liveOnly && (
-        <ComingSoonRadar liveItems={liveFeed.items} defaultLimit={3} />
+        <div data-track-section="coming_soon">
+          <ComingSoonRadar liveItems={liveFeed.items} defaultLimit={3} />
+        </div>
       )}
 
       {/* ZONE 6 — Interactive Menu Trackers (clean 4-card single row on /, compact bar on /live) */}
       {!liveOnly ? (
-        <MenuTrackersStrip variant="cards" />
+        <div data-track-section="menu_trackers">
+          <MenuTrackersStrip variant="cards" />
+        </div>
       ) : !initialType ? (
-        <MenuTrackersStrip variant="bar" />
+        <div data-track-section="menu_trackers">
+          <MenuTrackersStrip variant="bar" />
+        </div>
       ) : null}
 
       {/* ZONE 7 — Fresh From the Wire Digest on clean / OR Full Filterable Wire on /live & filtered URLs */}
       {!showFullWireSection ? (
         <section
           id="feed"
+          data-track-section="wire_digest"
           aria-labelledby="home-wire-digest-heading"
           className="scroll-mt-20 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs space-y-5"
         >

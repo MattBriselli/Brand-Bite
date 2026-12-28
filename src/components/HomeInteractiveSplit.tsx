@@ -106,7 +106,7 @@ export function HomeInteractiveSplit({
     >
       {/* Left 7 cols: Single Focused Poll (zero competing poll walls) */}
       {showPolls && (
-        <div className="lg:col-span-7 flex flex-col">
+        <div data-track-section="poll_shelf" className="lg:col-span-7 flex flex-col">
           <InlinePollsSection
             sectionId="home-polls"
             limit={1}
@@ -124,6 +124,7 @@ export function HomeInteractiveSplit({
         {/* Doorway 1: Verified Promo Code / Deals Endcap */}
         <div
           id="verified-deal"
+          data-track-section="verified_deal_shelf"
           className="scroll-mt-24 rounded-2xl border theme-band p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 flex-1"
         >
           <div className="flex items-center justify-between gap-2">
@@ -221,6 +222,7 @@ export function HomeInteractiveSplit({
         {/* Doorway 2: Global Drops Map Teaser */}
         <div
           id="global-map"
+          data-track-section="global_map_shelf"
           className="scroll-mt-24 group rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3 transition-all flex-1"
         >
           <div className="flex items-center justify-between gap-2">
