@@ -137,7 +137,7 @@ import {
   useWatchlist,
   type CollaborativeRec,
 } from "@/lib/taste-profile";
-import { isStaleForPromotion } from "@/lib/timeliness";
+import { getEndingSoonInfo, isStaleForPromotion } from "@/lib/timeliness";
 
 interface HomeFeedProps {
   liveOnly?: boolean;
@@ -1403,20 +1403,45 @@ export function HomeFeed({
       const hasPhoto = Boolean(item.image) && !brokenImageIds.has(item.id);
       const photoBoost = hasPhoto ? 240 : 0;
       const trendingBoost = Math.min(40, (trendingMetricsMap.get(item.id)?.score ?? 0) * 2);
-      const freshnessBoost = Math.max(0, 120 - ageHours * 0.7);
+      const freshnessBoost = 140 * Math.pow(0.5, ageHours / 48);
+      const endingSoonBoost =
+        !stale && getEndingSoonInfo(item, nowMs).isEndingSoon ? 90 : 0;
       const originalBoost = item.kind === "editorial" ? 45 : 0;
       const stalePenalty = stale ? -1500 : 0;
 
       if (followed) {
         // Fresh photo-backed drops from followed brands bubble right to the top
         const tier = ageHours <= 72 ? 1200 : ageHours <= 24 * 14 ? 750 : 250;
-        return tier + photoBoost + freshnessBoost + originalBoost + trendingBoost + stalePenalty;
+        return (
+          tier +
+          photoBoost +
+          freshnessBoost +
+          endingSoonBoost +
+          originalBoost +
+          trendingBoost +
+          stalePenalty
+        );
       }
       if (sameSegment && ageHours <= 96) {
         // Peer brands in the reader's favorite segments surface just underneath
-        return 140 + photoBoost + freshnessBoost + originalBoost + trendingBoost + stalePenalty;
+        return (
+          140 +
+          photoBoost +
+          freshnessBoost +
+          endingSoonBoost +
+          originalBoost +
+          trendingBoost +
+          stalePenalty
+        );
       }
-      return photoBoost + freshnessBoost + originalBoost + trendingBoost + stalePenalty;
+      return (
+        photoBoost +
+        freshnessBoost +
+        endingSoonBoost +
+        originalBoost +
+        trendingBoost +
+        stalePenalty
+      );
     };
 
     const sorted =
@@ -1478,12 +1503,15 @@ export function HomeFeed({
     brokenImageIds,
   ]);
 
-  // Top 4 diverse recent drops/Originals from the reader's followed brands for the Homepage "For You" strip
-  // Strongly prioritize fresh items with real cover photos — never spotlight expired/stale events
+  // Top 4 diverse recent unread drops/Originals from the reader's followed brands for the Homepage "For You" strip
+  // Strongly prioritize fresh unread items with real cover photos — never spotlight expired/stale events
   const forYouSpotlightItems = useMemo(() => {
     if (followedSet.size === 0) return [];
     const hasPhoto = (item: UnifiedCardItem) =>
       Boolean(item.image) && !brokenImageIds.has(item.id);
+    const viewedSet = new Set(
+      tasteSignals.recentViewedIds.slice(0, 30).map((id) => id.toLowerCase())
+    );
     const matches = allUnifiedItems
       .filter(
         (item) =>
@@ -1502,34 +1530,51 @@ export function HomeFeed({
         const bOrig = b.kind === "editorial" ? 1 : 0;
         const aTs = Date.parse(a.publishedAt) || 0;
         const bTs = Date.parse(b.publishedAt) || 0;
-        // Prefer recent Originals (within 7d) + freshest wire drops
-        const aScore = aTs + (aOrig && nowMs - aTs < 7 * 86400_000 ? 12 * 3600_000 : 0);
-        const bScore = bTs + (bOrig && nowMs - bTs < 7 * 86400_000 ? 12 * 3600_000 : 0);
+        const aSoon = getEndingSoonInfo(a, nowMs).isEndingSoon ? 18 * 3600_000 : 0;
+        const bSoon = getEndingSoonInfo(b, nowMs).isEndingSoon ? 18 * 3600_000 : 0;
+        // Prefer recent Originals (within 7d), ending-soon deals (<48h) + freshest wire drops
+        const aScore = aTs + aSoon + (aOrig && nowMs - aTs < 7 * 86400_000 ? 12 * 3600_000 : 0);
+        const bScore = bTs + bSoon + (bOrig && nowMs - bTs < 7 * 86400_000 ? 12 * 3600_000 : 0);
         return bScore - aScore;
       });
-    const photoMatches = matches.filter(hasPhoto);
-    const noPhotoMatches = matches.filter((item) => !hasPhoto(item));
 
-    // Pass 1: pick up to 4 photo-backed items with brand variety (max 2 per brand when variety exists)
-    // Pass 2: relax per-brand cap on photo-backed items before falling back to logo-only stubs
+    const isUnread = (item: UnifiedCardItem) => !viewedSet.has(item.id.toLowerCase());
+    const unreadPhoto = matches.filter((item) => isUnread(item) && hasPhoto(item));
+    const unreadNoPhoto = matches.filter((item) => isUnread(item) && !hasPhoto(item));
+    const seenPhoto = matches.filter((item) => !isUnread(item) && hasPhoto(item));
+    const seenNoPhoto = matches.filter((item) => !isUnread(item) && !hasPhoto(item));
+
+    // Pass 1: unread photo-backed cards with strict diversity (max 1/brand, max 2/category)
+    // Pass 2+: relax diversity & seen status gracefully only if fewer than 4 unread items exist
     const picked: UnifiedCardItem[] = [];
     const perBrand = new Map<string, number>();
-    const addFromPool = (pool: UnifiedCardItem[], enforceBrandCap: boolean) => {
+    const perCategory = new Map<string, number>();
+    const addFromPool = (
+      pool: UnifiedCardItem[],
+      brandCap: number,
+      categoryCap: number
+    ) => {
       for (const item of pool) {
         if (picked.length >= 4) break;
         if (picked.includes(item)) continue;
-        const count = perBrand.get(item.brandSlug) || 0;
-        if (enforceBrandCap && count >= 2 && pool.length > 4) continue;
+        const bCount = perBrand.get(item.brandSlug) || 0;
+        if (brandCap > 0 && bCount >= brandCap) continue;
+        const catKey = (item.category || "").toLowerCase();
+        const cCount = catKey ? perCategory.get(catKey) || 0 : 0;
+        if (categoryCap > 0 && catKey && cCount >= categoryCap) continue;
         picked.push(item);
-        perBrand.set(item.brandSlug, count + 1);
+        perBrand.set(item.brandSlug, bCount + 1);
+        if (catKey) perCategory.set(catKey, cCount + 1);
       }
     };
-    addFromPool(photoMatches, true);
-    if (picked.length < 4) addFromPool(photoMatches, false);
-    if (picked.length < 4) addFromPool(noPhotoMatches, true);
-    if (picked.length < 4) addFromPool(noPhotoMatches, false);
+    addFromPool(unreadPhoto, 1, 2);
+    if (picked.length < 4) addFromPool(unreadPhoto, 2, 0);
+    if (picked.length < 4) addFromPool(unreadNoPhoto, 1, 2);
+    if (picked.length < 4) addFromPool(seenPhoto, 1, 2);
+    if (picked.length < 4) addFromPool(seenPhoto, 2, 0);
+    if (picked.length < 4) addFromPool(seenNoPhoto, 0, 0);
     return picked;
-  }, [allUnifiedItems, followedSet, nowMs, brokenImageIds]);
+  }, [allUnifiedItems, followedSet, nowMs, brokenImageIds, tasteSignals.recentViewedIds]);
 
   const recommendedPicks = useMemo(
     () =>
@@ -1539,6 +1584,7 @@ export function HomeFeed({
         ratings: userRatings,
         followedSlugs: followedSet,
         collaborativeRecs,
+        dietaryPrefs: dietaryHydrated ? dietaryPrefs : [],
         brokenImageIds,
         nowMs,
         limit: 4,
@@ -1549,6 +1595,8 @@ export function HomeFeed({
       userRatings,
       followedSet,
       collaborativeRecs,
+      dietaryHydrated,
+      dietaryPrefs,
       brokenImageIds,
       nowMs,
     ]

@@ -5,6 +5,7 @@
  */
 import assert from "node:assert/strict";
 import {
+  getEndingSoonInfo,
   getPromotionFreshness,
   isStaleForPromotion,
 } from "../src/lib/timeliness.ts";
@@ -112,4 +113,20 @@ assert.equal(
   "Evergreen product review without expiration should remain fresh"
 );
 
-console.log("✅ Freshness Is King unit tests passed (6/6 suites).");
+// 7. Ending-Soon (<48h) urgency boost: active deal ending tomorrow vs next week vs expired
+const endingTomorrowDeal = {
+  title: "Chipotle BOGO Entree Week",
+  publishedAt: "2026-12-24",
+  quickFacts: { endDate: "Dec 29, 2026" },
+};
+const soonInfo = getEndingSoonInfo(endingTomorrowDeal, Date.UTC(2026, 11, 28, 12, 0, 0));
+assert.equal(soonInfo.isEndingSoon, true, "Deal ending Dec 29 should trigger ending-soon boost on Dec 28");
+assert.equal(soonInfo.label, "Ends tomorrow");
+
+const notSoonDeal = getEndingSoonInfo(activeWinterDrop, Date.UTC(2026, 11, 28, 12, 0, 0));
+assert.equal(notSoonDeal.isEndingSoon, false, "Deal ending Jan 5 should not trigger 48h ending-soon on Dec 28");
+
+const alreadyEndedDeal = getEndingSoonInfo(expiredDeal, Date.UTC(2026, 11, 20, 12, 0, 0));
+assert.equal(alreadyEndedDeal.isEndingSoon, false, "Expired deal must never trigger ending-soon boost");
+
+console.log("✅ Freshness Is King & Ending-Soon unit tests passed (7/7 suites).");

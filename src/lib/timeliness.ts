@@ -381,3 +381,57 @@ export function isStaleForPromotion(
 ): boolean {
   return getPromotionFreshness(item, nowMs).stale;
 }
+
+export interface EndingSoonInfo {
+  isEndingSoon: boolean;
+  hoursLeft: number | null;
+  label: string | null;
+}
+
+/**
+ * Returns urgency metadata when an active (non-expired) deal or LTO ends within 48 hours,
+ * allowing recommendation & For You surfaces to elevate time-sensitive offers right before they expire.
+ */
+export function getEndingSoonInfo(
+  item: PromotableItemLike,
+  nowMs = Date.now()
+): EndingSoonInfo {
+  const ed = item.editorialArticle;
+  const endDateRaw =
+    item.quickFacts?.endDate ||
+    ed?.quickFacts?.endDate ||
+    item.ltoEndDate ||
+    ed?.ltoEndDate ||
+    "";
+  if (!endDateRaw) {
+    return { isEndingSoon: false, hoursLeft: null, label: null };
+  }
+  const publishedRaw =
+    item.publishedTimestamp ||
+    ed?.publishedTimestamp ||
+    item.publishedAt ||
+    ed?.publishedAt ||
+    "";
+  const pubMs = Date.parse(publishedRaw);
+  const pubDate = Number.isFinite(pubMs) ? new Date(pubMs) : new Date(nowMs);
+  const endMs = parseLatestEndDateMs(
+    endDateRaw,
+    pubDate.getUTCFullYear(),
+    pubDate.getUTCMonth()
+  );
+  if (endMs === null) {
+    return { isEndingSoon: false, hoursLeft: null, label: null };
+  }
+  const diffMs = endMs - nowMs;
+  if (diffMs <= 0 || diffMs > 48 * 60 * 60 * 1000) {
+    return { isEndingSoon: false, hoursLeft: null, label: null };
+  }
+  const hoursLeft = Math.ceil(diffMs / (60 * 60 * 1000));
+  const label =
+    hoursLeft <= 1
+      ? "Ends in <1h"
+      : hoursLeft < 24
+      ? `Ends in ${hoursLeft}h`
+      : "Ends tomorrow";
+  return { isEndingSoon: true, hoursLeft, label };
+}

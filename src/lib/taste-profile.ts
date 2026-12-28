@@ -8,9 +8,16 @@ import {
   type GoogleUserSession,
 } from "@/lib/google-auth";
 import {
+  getEndingSoonInfo,
   isStaleForPromotion,
   type PromotableItemLike,
 } from "@/lib/timeliness";
+import {
+  detectDietaryHeadsUp,
+  getMatchingUserDietaryPrefs,
+  getTextDietaryTags,
+  type DietaryFilterId,
+} from "@/lib/dietary-preferences";
 
 const API_BASE = "https://api.eatbrandbite.com";
 const RATINGS_STORAGE_KEY = "brandbite:item-ratings-v1";
@@ -558,6 +565,7 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
   ratings: Record<string, UserFlavorRating>;
   followedSlugs: Set<string>;
   collaborativeRecs?: CollaborativeRec[];
+  dietaryPrefs?: DietaryFilterId[];
   brokenImageIds?: Set<string>;
   nowMs?: number;
   limit?: number;
@@ -568,6 +576,7 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
     ratings,
     followedSlugs,
     collaborativeRecs = [],
+    dietaryPrefs = [],
     brokenImageIds,
     nowMs = Date.now(),
     limit = 4,
@@ -585,7 +594,7 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
     }
   }
 
-  const viewedSet = new Set(signals.recentViewedIds.slice(0, 12));
+  const viewedSet = new Set(signals.recentViewedIds.slice(0, 30));
   const ratedItemIds = new Set(Object.values(ratings).map((r) => r.itemId));
 
   // Derive top positive flavor tags and liked brands from ratings + viewing signals
@@ -595,7 +604,7 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
     .slice(0, 6)
     .map(([k]) => k);
 
-  const scored: { item: T; score: number; reason: string }[] = [];
+  const scored: { item: T; score: number; reason: string; alreadySeen: boolean }[] = [];
 
   for (const item of items) {
     if (item.kind === "sighting") continue;
@@ -606,6 +615,7 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
     const slug = (item.brandSlug || "").toLowerCase();
     const cat = (item.category || "").toLowerCase();
     const hasPhoto = Boolean(item.image) && !(brokenImageIds && brokenImageIds.has(item.id));
+    const alreadySeen = viewedSet.has(idLower) || ratedItemIds.has(idLower);
 
     const ts = Date.parse(item.publishedAt);
     const ageHours = Number.isFinite(ts)
@@ -653,7 +663,8 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
     }
 
     // 5. Flavor-tag similarity
-    const itemTags = extractFlavorTags(`${item.title} ${item.excerpt || ""}`);
+    const itemText = `${item.title} ${item.subtitle || ""} ${item.excerpt || ""}`;
+    const itemTags = extractFlavorTags(itemText);
     let tagMatchPoints = 0;
     let bestTag = "";
     for (const tag of itemTags) {
@@ -686,22 +697,38 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
       reason = `Because you browse ${niceTag}`;
     }
 
-    // 6. Freshness-first, Original & Cover Photo quality weighting (prefer brand-new unread items!)
+    // 6. Dietary preference awareness (works locally for logged-out & signed-in readers)
+    if (dietaryPrefs.length > 0) {
+      const dietTags = getTextDietaryTags(itemText);
+      const matchedDiet = getMatchingUserDietaryPrefs(dietTags, dietaryPrefs);
+      if (matchedDiet.length > 0) {
+        score += 28;
+        if (reason === "Popular right now") {
+          reason = "Matches your dietary picks";
+        }
+      } else if (detectDietaryHeadsUp(itemText, dietaryPrefs)) {
+        score -= 45;
+      }
+    }
+
+    // 7. Smooth 48h half-life freshness decay + Ending-Soon (<48h) urgency boost
     if (item.kind === "editorial") score += 26;
     if (hasPhoto) score += 22;
     if (item.isCrossover) score += 10;
     if (item.type === "Deal") score += 8;
-    if (ageHours <= 24) score += 24;
-    else if (ageHours <= 72) score += 14;
-    else if (ageHours > 168) score -= 12;
 
-    // Demote cards already opened or rated so recommendations feel fresh
-    if (viewedSet.has(idLower) || ratedItemIds.has(idLower)) {
-      score -= 38;
+    score += 32 * Math.pow(0.5, ageHours / 48);
+
+    const endingSoon = getEndingSoonInfo(item, nowMs);
+    if (endingSoon.isEndingSoon) {
+      score += 18;
+      if (reason === "Popular right now" && endingSoon.label) {
+        reason = endingSoon.label;
+      }
     }
 
     if (score > 10) {
-      scored.push({ item, score, reason });
+      scored.push({ item, score, reason, alreadySeen });
     }
   }
 
@@ -710,25 +737,49 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
     return b.item.publishedAt.localeCompare(a.item.publishedAt);
   });
 
-  // Ensure brand diversity and photo-first polish
+  // Hard-suppress already-opened/rated cards in primary passes + enforce brand (max 1) & category (max 2) diversity
   const picked: { item: T; reason: string; score: number }[] = [];
+  const pickedIds = new Set<string>();
   const seenBrands = new Set<string>();
-  const photoPool = scored.filter(
-    (s) => Boolean(s.item.image) && !(brokenImageIds && brokenImageIds.has(s.item.id))
-  );
-  const fallbackPool = scored.filter(
-    (s) => !(Boolean(s.item.image) && !(brokenImageIds && brokenImageIds.has(s.item.id)))
-  );
+  const categoryCounts = new Map<string, number>();
 
-  for (const pool of [photoPool, fallbackPool]) {
+  const hasValidPhoto = (entry: (typeof scored)[number]) =>
+    Boolean(entry.item.image) && !(brokenImageIds && brokenImageIds.has(entry.item.id));
+
+  const unreadPhoto = scored.filter((s) => !s.alreadySeen && hasValidPhoto(s));
+  const unreadFallback = scored.filter((s) => !s.alreadySeen && !hasValidPhoto(s));
+  const seenPhoto = scored.filter((s) => s.alreadySeen && hasValidPhoto(s));
+  const seenFallback = scored.filter((s) => s.alreadySeen && !hasValidPhoto(s));
+
+  const fillFrom = (
+    pool: typeof scored,
+    enforceCategoryCap: boolean
+  ) => {
     for (const entry of pool) {
       if (picked.length >= limit) break;
+      if (pickedIds.has(entry.item.id)) continue;
       const slug = entry.item.brandSlug;
       if (slug && slug !== "industry-wire" && seenBrands.has(slug)) continue;
+      const catKey = (entry.item.category || "").toLowerCase();
+      if (enforceCategoryCap && catKey && (categoryCounts.get(catKey) || 0) >= 2) {
+        continue;
+      }
+      pickedIds.add(entry.item.id);
       if (slug) seenBrands.add(slug);
-      picked.push(entry);
+      if (catKey) categoryCounts.set(catKey, (categoryCounts.get(catKey) || 0) + 1);
+      picked.push({ item: entry.item, reason: entry.reason, score: entry.score });
     }
-  }
+  };
+
+  // Pass 1: Unread photo-backed cards with strict brand (1) + category (2) diversity
+  fillFrom(unreadPhoto, true);
+  // Pass 2: Relax category cap on unread photo-backed cards before using logo-only or seen cards
+  if (picked.length < limit) fillFrom(unreadPhoto, false);
+  if (picked.length < limit) fillFrom(unreadFallback, true);
+  if (picked.length < limit) fillFrom(unreadFallback, false);
+  // Final safety fallback only if fewer than `limit` unread items exist
+  if (picked.length < limit) fillFrom(seenPhoto, false);
+  if (picked.length < limit) fillFrom(seenFallback, false);
 
   return picked;
 }
