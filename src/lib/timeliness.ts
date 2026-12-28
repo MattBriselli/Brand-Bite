@@ -464,3 +464,73 @@ export function getEndingSoonInfo(
       : "Ends tomorrow";
   return { isEndingSoon: true, hoursLeft, label };
 }
+
+const SHORT_MONTH_NAMES = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/**
+ * Format a verified/updated date string (ISO "2026-12-28" or human "Dec 28, 2026")
+ * into punchy, human-friendly freshness copy:
+ *   - Same day       -> "Updated Today"
+ *   - 1 day ago      -> "Updated Yesterday"
+ *   - 2–6 days ago   -> "Updated Xd ago"
+ *   - 7+ days ago    -> "Updated Dec 28" (or "Updated Dec 28, 2026" across year boundary)
+ */
+export function formatUpdatedFreshnessLabel(
+  rawDate?: string | null,
+  nowMs = Date.now()
+): string {
+  if (!rawDate || typeof rawDate !== "string") return "Updated Live";
+  const trimmed = rawDate.trim();
+  if (!trimmed) return "Updated Live";
+
+  const now = new Date(nowMs);
+  const nowYear = now.getUTCFullYear();
+  const nowDayUtc = Date.UTC(nowYear, now.getUTCMonth(), now.getUTCDate());
+
+  let year: number | null = null;
+  let monthIdx: number | null = null;
+  let day: number | null = null;
+
+  const iso = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) {
+    year = Number(iso[1]);
+    monthIdx = Number(iso[2]) - 1;
+    day = Number(iso[3]);
+  } else {
+    const human = trimmed.match(
+      /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?\b/i
+    );
+    if (human) {
+      monthIdx = MONTHS[human[1].toLowerCase().replace(/\.$/, "")] ?? null;
+      day = Number(human[2]);
+      year = human[3] ? Number(human[3]) : nowYear;
+    }
+  }
+
+  if (
+    year === null ||
+    monthIdx === null ||
+    day === null ||
+    monthIdx < 0 ||
+    monthIdx > 11 ||
+    day < 1 ||
+    day > 31
+  ) {
+    return `Updated ${trimmed}`;
+  }
+
+  const targetDayUtc = Date.UTC(year, monthIdx, day);
+  const diffDays = Math.round((nowDayUtc - targetDayUtc) / (24 * 60 * 60 * 1000));
+
+  if (diffDays <= 0) return "Updated Today";
+  if (diffDays === 1) return "Updated Yesterday";
+  if (diffDays <= 6) return `Updated ${diffDays}d ago`;
+
+  const monthLabel = SHORT_MONTH_NAMES[monthIdx];
+  return year === nowYear
+    ? `Updated ${monthLabel} ${day}`
+    : `Updated ${monthLabel} ${day}, ${year}`;
+}

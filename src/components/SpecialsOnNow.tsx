@@ -19,6 +19,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { WEEKLY_SPECIALS, type RotationCadence, type WeeklySpecial } from "@/data/weekly-specials";
+import { formatUpdatedFreshnessLabel } from "@/lib/timeliness";
 import { ArticleComments } from "@/components/ArticleComments";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BrandCardBanner } from "@/components/BrandCardBanner";
@@ -913,7 +914,7 @@ export function SpecialsOnNow({
                 )}
 
                 <p className="text-[10px] font-semibold text-[var(--text-secondary)]">
-                  Verified {special.verifiedAt}
+                  {formatUpdatedFreshnessLabel(special.verifiedAt, nowMs || Date.now())}
                 </p>
               </div>
 

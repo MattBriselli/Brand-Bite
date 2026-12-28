@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeftRight,
@@ -21,6 +21,7 @@ import {
 import type { MapDropEntry } from "@/lib/global-drops";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
+import { formatUpdatedFreshnessLabel } from "@/lib/timeliness";
 
 const FEEDBACK_ENDPOINT = "https://api.eatbrandbite.com/feedback";
 
@@ -37,19 +38,6 @@ const CATEGORY_PILL: Record<CountryMenuItem["category"], string> = {
     "bg-emerald-600/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300 border-emerald-600/20",
 };
 
-function formatVerifiedDate(isoDate: string): string {
-  const parts = isoDate.split("-");
-  if (parts.length !== 3) return isoDate;
-  const year = Number(parts[0]);
-  const monthIdx = Number(parts[1]) - 1;
-  const months = [
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-  ];
-  if (!Number.isFinite(year) || monthIdx < 0 || monthIdx > 11) return isoDate;
-  return `${months[monthIdx]} ${year}`;
-}
-
 interface GlobalMenuComparatorProps {
   drops: MapDropEntry[];
   onSelectCountryOnMap?: (countryCode: string) => void;
@@ -59,6 +47,10 @@ export function GlobalMenuComparator({
   drops,
   onSelectCountryOnMap,
 }: GlobalMenuComparatorProps) {
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
   const [brandSlug, setBrandSlug] = useState<string>("mcdonalds");
   const [countryA, setCountryA] = useState<string>("US");
   const [countryB, setCountryB] = useState<string>("IE");
@@ -447,7 +439,7 @@ export function GlobalMenuComparator({
                       <ExternalLink className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
                     </a>
                     <span className="text-[10px] font-semibold text-[var(--text-secondary)]">
-                      Verified {formatVerifiedDate(profile.lastVerified)}
+                      {formatUpdatedFreshnessLabel(profile.lastVerified, nowMs)}
                     </span>
                   </div>
                 </div>
