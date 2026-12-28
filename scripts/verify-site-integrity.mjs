@@ -258,8 +258,35 @@ for (const pollFile of ["src/data/generated-polls.json", "src/data/evergreen-pol
   }
 }
 
-// 8. Check live-feed.json parses cleanly
-readJson("src/data/live-feed.json");
+// 8. Check live-feed.json, sync-feeds.mjs & brand-press-rooms.json use only canonical brand slugs
+const liveFeed = readJson("src/data/live-feed.json");
+if (liveFeed && Array.isArray(liveFeed.items)) {
+  const seenBadFeedSlugs = new Set();
+  for (const item of liveFeed.items) {
+    if (item.brandSlug && item.brandSlug !== "industry-wire" && !canonicalBrandSlugs.has(item.brandSlug)) {
+      if (!seenBadFeedSlugs.has(item.brandSlug)) {
+        seenBadFeedSlugs.add(item.brandSlug);
+        errors.push(`Non-canonical brandSlug "${item.brandSlug}" in src/data/live-feed.json (would 404 at /brands/${item.brandSlug})`);
+      }
+    }
+    for (const cs of item.crossoverBrandSlugs || []) {
+      if (cs && cs !== "industry-wire" && !canonicalBrandSlugs.has(cs)) {
+        if (!seenBadFeedSlugs.has(cs)) {
+          seenBadFeedSlugs.add(cs);
+          errors.push(`Non-canonical crossoverBrandSlugs entry "${cs}" in src/data/live-feed.json (would 404 at /brands/${cs})`);
+        }
+      }
+    }
+  }
+}
+const syncFeedsRaw = readText("scripts/sync-feeds.mjs");
+for (const m of syncFeedsRaw.matchAll(/\bslug:\s*"([a-z0-9-]+)"/g)) {
+  if (m[1] !== "industry-wire") checkBrandSlug("scripts/sync-feeds.mjs", m[1]);
+}
+const pressRooms = readJson("scripts/brand-press-rooms.json");
+for (const feed of pressRooms?.feeds || []) {
+  if (feed.slug) checkBrandSlug("scripts/brand-press-rooms.json", feed.slug);
+}
 
 // 9. Check brand-domains.ts and scripts/brand-ig-handles.mjs stay synced with canonical BRANDS
 const domainsRaw = readText("src/data/brand-domains.ts");
