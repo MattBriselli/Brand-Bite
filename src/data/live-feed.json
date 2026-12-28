@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-28T21:18:10.169Z",
-  "totalItems": 3472,
+  "lastSyncedAt": "2026-12-28T22:33:31.935Z",
+  "totalItems": 3479,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 8
+      "count": 7
     },
     {
       "id": "nosh",
@@ -202,7 +202,7 @@
       "url": "https://www.delish.com/rss/all.xml/",
       "homepage": "https://www.delish.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "id": "foodbeast",
@@ -330,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 13
+      "count": 14
     },
     {
       "id": "official-cpg-snacks-press",
@@ -346,7 +346,7 @@
       "url": "https://news.google.com/rss/search?q=(site:redlobster.com/news-press+OR+site:corporate.target.com/press+OR+site:corporate.aldi.us+OR+site:news.timhortons.ca+OR+site:investors.krispykreme.com+OR+site:ir.dominos.com+OR+site:investor.shakeshack.com+OR+site:news.ihop.com+OR+site:ir.crackerbarrel.com)+(menu+OR+flavor+OR+new+OR+holiday+OR+limited+OR+deal+OR+food+OR+launch)+when:45d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 5
+      "count": 4
     },
     {
       "id": "snackandbakery",
@@ -382,6 +382,116 @@
     }
   ],
   "items": [
+    {
+      "id": "sporked-34b6ea8dfb3d",
+      "title": "6 Trader Joe’s Frozen Appetizers To Bring To NYE",
+      "url": "https://sporked.com/article/trader-joes-frozen-appetizers-new-years-eve/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-28T22:30:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "This is where Trader Joe’s truly shines. Their parking lots and tiny little grocery stores may be an absolute nightmare this time of the year but they can get away with it because we need their frozen appetizers, immediately! Especially if you have a New Year’s Eve party that you’re headed to.",
+      "image": "https://sporked.com/wp-content/uploads/2026/05/NEWS_TRADER-JOES-SUMMER-PRODUCTS-RUMOR-2026_HEADER.jpg",
+      "tags": [
+        "Grocery",
+        "December Holidays"
+      ]
+    },
+    {
+      "id": "sporked-bc5a934aaa41",
+      "title": "Fans Begged: Chobani Is Finally Releasing Unsweetened Creamers",
+      "url": "https://sporked.com/article/chobani-unsweetened-coffee-creamers/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-28T22:15:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Chobani",
+      "brandSlug": "chobani",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "I have a sweet tooth but even I have to admit, coffee creamers are getting a little too crazy these days. I’m just waking up in the morning. I’m already getting my energy for the next few hours from the coffee itself. I don’t need a sugar rush to follow it up.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/chobani-creamer-header-.jpg",
+      "tags": [
+        "Drink",
+        "Dairy",
+        "Coffee"
+      ]
+    },
+    {
+      "id": "sporked-8737714b8f0c",
+      "title": "Dunkin’ Refreshers Are Coming To The Energy Drink Aisle",
+      "url": "https://sporked.com/article/dunkin-refreshers-are-coming-to-the-energy-drink-aisle/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-28T22:00:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Dunkin’ fans might soon have another reason to visit the energy drink aisle! The brand is reportedly bringing its popular Refreshers to grocery store shelves in ready-to-drink cans, so there’s no need to visit a Dunkin’ location to get one.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/LISTICLE_DUNKIN-SUMMER-MENU-2026_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Beverages",
+        "Coffee"
+      ]
+    },
+    {
+      "id": "tastingtable-06730c99be27",
+      "title": "Culver's Vs Five Guys: Which Chain Has A Better Burger?",
+      "url": "https://www.tastingtable.com/2354365/culvers-vs-five-guys-better-burger-chain/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-28T21:30:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Culver's",
+      "brandSlug": "culvers",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Culver's and Five Guys both serve a great burger, but the crispy, delicious edges on my favorite add just enough extra texture to put it over the top.",
+      "image": "https://www.tastingtable.com/img/gallery/culvers-vs-five-guys-which-chain-has-a-better-burger/l-intro-1797964066.jpg",
+      "tags": [
+        "Fast Food",
+        "Opinion"
+      ]
+    },
+    {
+      "id": "delish-e528eb79f7e8",
+      "title": "Costco Is Selling Its Own Version Of Starbucks’ Viral Bearista Cup—And You Get 2 For $13",
+      "url": "https://www.delish.com/food-news/a74805417/costco-starbucks-bearista-cup-dupe-bear-tumblers/",
+      "sourceId": "delish",
+      "sourceName": "Delish",
+      "sourceBadgeColor": "#d97706",
+      "publishedAt": "2026-12-28T21:19:08.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "Dare I say, this version might be even cuter.",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/86b4ceec-b146-4999-b525-15aea8720e01.jpeg",
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Starbucks",
+        "Costco"
+      ],
+      "crossoverBrandSlugs": [
+        "starbucks",
+        "costco"
+      ]
+    },
     {
       "id": "mashed-f76256624ffa",
       "title": "Give Your Five Guys Burger A Spicy Boost With This Grilled Topping",
@@ -421,6 +531,23 @@
       ]
     },
     {
+      "id": "burger-taco-wire-df256eb08eb0",
+      "title": "Taco Bell fans divided as chain adds 3 value menu items under $3, drops 3 staples - Fox News",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbTFpdU82TnNPQ3k3S0J2WGh0ek9aTXJBaExfb2JwU3lPblZGWmRhRXNtZi1LMEpPWHhNUUJvQmRtSThNN0JVVjc4LWN1MS1YMFpBa29DT2NZNGNrMS1WdmJvWTV1QTlqODgxd0dSZTNGVzJYUzZhOWNMWjZNbW5XOVk5MTgxMnU4ZXBwT2FOcDJvUWpPYWQ1ODQ5Z25BZlcwTjRXenQ3R3Izcm5teElicNIBtgFBVV95cUxQaEhjaXdNNzdNUlJfOVFBODlTVDA4cTh0b1EzZ3NoaXFGb3B2cGVXYllSZDMwU3huRmI5anZ0YXdqbHJvSy1vOE1HM3hrS0FPVGtOY3d1OVBidGpzVkJRZG55QzZhcy0yRVlKT2JvLTFRa0d3QnZWNkNpRkZVSmF0Y3R4MDNMTjJkTkNSNzVpLVRGb0pxczRSQ2VvMWpubklNS01TdXdELV80MnA4aGZhSHJNNDd2QQ?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-28T20:45:23.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Deal",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Fox News • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "tastingtable-0b914ebc78ec",
       "title": "11 Sam's Club Side Dishes Under $10 Worth A Spot In Your Cart",
       "url": "https://www.tastingtable.com/2353859/sams-club-side-dishes-under-10-dollars-worth-buy/",
@@ -441,9 +568,9 @@
       ]
     },
     {
-      "id": "burger-taco-wire-7a3666aa4331",
-      "title": "Taco Bell adds 3 new affordable menu items, slashes 3 fan favorites - Fox News",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1NczJkRjZXNTI0SVJNM2NlUHczbjQyWW1LWUVLem9mbUZwWlFBWmJQLVZ5Ri04Z0RkbFJyTHhuNWNuaTFRckxwalc1dnFfRUVQTWRIYWFR?oc=5",
+      "id": "burger-taco-wire-8b5d7729309a",
+      "title": "Taco Bell adds 3 new affordable menu items, slashes 3 fan favorites - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQcmJfdk9rNXc5a2tFTi1mSHJNeENfSF9KeGtDSFdlbW4wLUFRT2tZbnpPWk5BWWZyM3NLZE9FaC1EaG9leVBfNHBSS2gzYUJqd1lDRVlUODk3SzI4d3NBbFFka1VwNTlCZWhGdnR3MHZ5NHlfVnlwaks5V2FZcFRTTVZ3?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -453,7 +580,7 @@
       "brandSlug": "taco-bell",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by Fox News • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -1611,6 +1738,25 @@
       ]
     },
     {
+      "id": "thetakeout-ecfbe8ae731f",
+      "title": "Why Your Aldi Doesn't Carry All The Cool New Items You See Online (You're Not Imagining It)",
+      "url": "https://www.thetakeout.com/2354107/why-aldi-items-vary-by-location/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "New Aldi Finds go viral online constantly, but you might not always see them at your local store. Here's why Aldi's offerings vary from store to store.",
+      "image": "https://www.thetakeout.com/img/gallery/why-your-aldi-doesnt-carry-all-the-cool-new-items-you-see-online-youre-not-imagining-it/l-intro-1797890218.jpg",
+      "tags": [
+        "Stores And Chains"
+      ]
+    },
+    {
       "id": "sporked-15cd9d21f0e8",
       "title": "Häagen-Dazs’ New Flavors Are Getting A Mixed Response",
       "url": "https://sporked.com/article/haagen-dazs-new-flavors/",
@@ -1652,25 +1798,6 @@
         "Seasonal",
         "Snacks",
         "Valentine's Day"
-      ]
-    },
-    {
-      "id": "thetakeout-ecfbe8ae731f",
-      "title": "Why Your Aldi Doesn't Carry All The Cool New Items You See Online (You're Not Imagining It)",
-      "url": "https://www.thetakeout.com/2354107/why-aldi-items-vary-by-location/",
-      "sourceId": "thetakeout",
-      "sourceName": "The Takeout",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-28T12:00:00.000Z",
-      "publishedFormatted": "Dec 28, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "New Aldi Finds go viral online constantly, but you might not always see them at your local store. Here's why Aldi's offerings vary from store to store.",
-      "image": "https://www.thetakeout.com/img/gallery/why-your-aldi-doesnt-carry-all-the-cool-new-items-you-see-online-youre-not-imagining-it/l-intro-1797890218.jpg",
-      "tags": [
-        "Stores And Chains"
       ]
     },
     {
@@ -7230,7 +7357,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -55767,6 +55894,23 @@
       "tags": []
     },
     {
+      "id": "official-qsr-coffee-press-6c13b27831ee",
+      "title": "Limited-edition Starbucks and FriendsWithYou merch collection celebrates joy and friendship - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN1NtWVJrTk1lR2E2bG1uMk5oSERZVDR5Xzg2bXE0dFJVVU5JeW9yd1BBMGhtWHppbkZvMkNYdTZ6U1ZjNjl1LWdyYllEenV5NldnLVlQeTdxeXBrRElfMGNqNEFSX0hycURkcWtoYlotS0E5YlVZZGU1d1o0cXVtdDNlNHVVRVF3NGJ3Zlh0cmlPMmRFTEhFZXlUSTJTTWh0aWk1SVNUMlcxMXQ3NWlBbXhfRUczYXNxaWFrVFpvaHZubGlWUGM5QnlOWEp0UQ?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "publishedFormatted": "Nov 23, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "diners-casual-wire-c83a0d93a6bb",
       "title": "IHOP to Launch First-Ever Collectible Holiday Mug on November 30 - Yahoo",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVDhlNjVmcXpsZEdyNlRUaWtZNGdaX1hsaGRhc3IxUW1pQXZtM19UZ3lJV0txU1FmOHZPSEIzWmRhQzUycW1fRGNHWDhJMUdxRWoweTNITEN6SGQ3NWtrQUZjdjdDbjA4ajE4NG1xc01CX2tWeFpPdGtjWVVJVEVIcjAyUkZqWTkxSnlvdHM3S1FfZjhHempYUEZ2YkU?oc=5",
@@ -55831,23 +55975,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Sporked • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "official-qsr-coffee-press-6c13b27831ee",
-      "title": "Limited-edition Starbucks and FriendsWithYou merch collection celebrates joy and friendship - Starbucks",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN1NtWVJrTk1lR2E2bG1uMk5oSERZVDR5Xzg2bXE0dFJVVU5JeW9yd1BBMGhtWHppbkZvMkNYdTZ6U1ZjNjl1LWdyYllEenV5NldnLVlQeTdxeXBrRElfMGNqNEFSX0hycURkcWtoYlotS0E5YlVZZGU1d1o0cXVtdDNlNHVVRVF3NGJ3Zlh0cmlPMmRFTEhFZXlUSTJTTWh0aWk1SVNUMlcxMXQ3NWlBbXhfRUczYXNxaWFrVFpvaHZubGlWUGM5QnlOWEp0UQ?oc=5",
-      "sourceId": "official-qsr-coffee-press",
-      "sourceName": "Official Fast Food & Coffee Newsrooms",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-11-23T08:00:00.000Z",
-      "publishedFormatted": "Nov 23, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Starbucks • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60255,6 +60382,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-7d744253329f",
+      "title": "Fried Chicken & Biscuits in Landrum, SC | Bojangles 1792 SC-14, Landrum, SC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOcWFmX0tjcGY5Q3ZvNWdYeGNEd2xpbzZ3c1h1OUZZQVFCTnpNMGtjd283MmZIdjltMWhUaG1wNHY4cWFsbmVJQ2NtUldVay1jeU1zWUhJQjlqMnFfQTRPR0c0TE1aMktFSHEyb3JmdndyUkJ3Q1Rqc2FLZ25SM01HR09TTTFCdw?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T00:33:22.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-150ff8d4644e",
       "title": "Fried Chicken & Biscuits in Little River, SC | Bojangles 91 State Hwy 57 N, Little River, SC - Bojangles",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZHRBVkdkWDNVMEh6bWc3b1dNU3pUSWoxNDQ5cFMtV0dmUFliWWtVWHdNMENzM2pHUmpZYnhRZDUySVJYbkxUSDRiRDV2UW1BMXYtM1ZiVllCblA2RWh0THlnZC1CZ0V4MlRGMkVaUXFlUHBPQy1ZWGk0Y3lyZ0ZCQ2lNcE10MTRUcU9MUU5tRXdaQXVhRUxuOF96bXBBcFoyM0E?oc=5",
@@ -62415,9 +62559,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-c2a70edbdfdb",
-      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDZHd0sxd2JobFZRZDRzZTExYjZhckJqaTB3M1IxaG9YU2pXSGR6NERWS0VKdHVrOVdqR0ZFVFI4R0tLcFhFSzV2UzZMektCOVZnOEI1YUVuV3ZGZnFMUjV1R1VQYzBpQ2tjSjEwN2w0aFQ0THpfWkZZOEcwVVRQNFM5Q3JyazFVTW1PQWZlWURoZw?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
+      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -62427,7 +62571,7 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by Yahoo • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by www.foodrepublic.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
