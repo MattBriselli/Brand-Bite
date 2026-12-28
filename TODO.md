@@ -1,9 +1,9 @@
 # BrandBite TODO & Ideas Backlog
 
 ## Next Up
-- **Shareable Ratings Social Cards**: Make `/taste` and brand Menu Tracker ratings shareable on social media with an aesthetic, properly sized card (4:5 IG/FB feed & 9:16 Story) so readers can export and share their flavor verdicts.
+- **Brand PR Outreach & Press List (15 Target Brands)**: Pitch EatBrandBite directly to PR/comms teams at Oreo (Mondelēz), Ben & Jerry's, Jeni's, Salt & Straw, Van Leeuwen, Spindrift, PopUp Bagels, Insomnia Cookies, Crumbl, Trader Joe's, Levain Bakery, Shake Shack, Dunkin', Starbucks, and Chipotle — collect verified press-room/PR contacts, build a clean media-kit/about hook, and stage ready-to-send Gmail drafts (goal: early product info + brand press-list mailers & samples).
 - **Supermarket Roundup**: Stage & publish EatBrandBite's next Aisle Hunt / Supermarket Roundup.
-- **Reddit Integration**: Use EatBrandBite's Reddit account/community (e.g., cross-posting EatBrandBite Reviews, Supermarket Roundups, Daily Bites, or community polls).
+- **Reddit Integration**: Launch/grow EatBrandBite's Reddit presence (`r/EatBrandBite` + cross-posting EatBrandBite Reviews, Supermarket Roundups, Daily Bites, and polls).
 
 ## Squirrel Away (Future Fun Projects)
 - **Evergreen Rankings Hub (`/rankings`)**: Scannable "Best Of" rankings combining EatBrandBite verdicts + community 1–5★ tracker ratings (e.g., *Best Holiday Coffees*, *Best Oat-Milk Pints*).
@@ -12,6 +12,3 @@
   - *Zoom-In Ice Cream Brand Guesser*: Show only a tiny cropped macro patch of a pint/scoop/Blizzard and challenge players to identify the brand & flavor!
   - *Match the Product to the Brand* (including iconic/throwback drops like the KFC Double Down, Taco Bell Volcano Menu, McRib, etc.).
   - Additional quick daily food-trivia & menu-guessing mini-games.
-- **Global Spotlight + Interactive Brand Map (`/global` or `/map`)**:
-  - Global food-drop spotlight series (international fast-food & snack releases).
-  - Interactive map showing all BrandBite articles rendered as clickable brand pins by region/country/HQ.

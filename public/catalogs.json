@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T06:18:00.714Z",
+  "updatedAt": "2026-12-28T09:12:32.369Z",
   "siteUrl": "https://eatbrandbite.com",
   "brandCount": 16,
-  "totalItems": 216,
+  "totalItems": 226,
   "catalogs": [
     {
       "brandSlug": "crumbl",
@@ -13,9 +13,89 @@
       "subtitle": "Track every cookie and dessert in this week's rotating lineup alongside Crumbl's permanent classics and fan-favorite vault drops.",
       "officialMenuUrl": "https://crumblcookies.com/",
       "dairyFreeNote": "Dairy-Free Watch: Crumbl's current cookies and cakes are baked with dairy butter and cream — no dedicated dairy-free cookie line is on the menu yet.",
-      "lastVerifiedAt": "Dec 24, 2026",
-      "itemCount": 14,
+      "lastVerifiedAt": "Dec 28, 2026",
+      "itemCount": 22,
       "items": [
+        {
+          "slug": "strawberry-tres-leches-cake",
+          "name": "Strawberry Tres Leches Cake",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "This Week • Dec 28 – Jan 2",
+          "summary": "A light, fluffy strawberry cake soaked in a classic tres leches sauce, topped with house-made strawberry jam, whipped cream, and sprinkled with a layer of dehydrated strawberry dust.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "white-drop-cookie-ft-hersheys-cookies-n-creme",
+          "name": "White Drop Cookie ft. HERSHEY’S Cookies ‘n’ Creme",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "This Week • Dec 28 – Jan 2",
+          "summary": "A scrumptious cookie mixed with cookies & cream chunks, topped with a mix of melty HERSHEY’S Cookies ‘n’ Creme and white drop pieces, and garnished with a HERSHEY’S Cookies ‘n’ Creme candy bar piece.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "snickerdoodle-skillet-cookie",
+          "name": "Snickerdoodle Skillet Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "This Week • Dec 28 – Jan 2",
+          "summary": "A vanilla cookie rolled in cinnamon sugar, topped with cinnamon mousse, a drizzle of melted white drops, and a crunch of cinnamon streusel.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "cookie-dough-cookie",
+          "name": "Cookie Dough Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "This Week • Dec 28 – Jan 2",
+          "summary": "A brown sugar cookie topped with creamy cookie dough buttercream and finished with chunks of cookie dough.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "pink-velvet-cake-cookie",
+          "name": "Pink Velvet Cake Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "This Week • Dec 28 – Jan 2",
+          "summary": "A velvety cake batter cookie topped with smooth vanilla cream cheese frosting and a delicate sprinkle of pink velvet cookie crumbs.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "galaxy-brownie-cookie",
+          "name": "Galaxy Brownie Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "This Week • Dec 28 – Jan 2",
+          "summary": "A brownie cookie smothered in a warm fudge glaze and sprinkled with rainbow candy bits.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "frosty-cocoa-cake-caramel-toffee",
+          "name": "Frosty Cocoa Cake: Caramel Toffee",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "This Week • Dec 28 – Jan 2",
+          "summary": "Layers of cocoa mousse, vanilla marshmallow mousse, crunchy toffee pieces, smooth caramel, and caramel cake all topped with extra toffee pieces and a gooey toasted marshmallow.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "new-years-eve-pink-sugar-cookie",
+          "name": "New Year's Eve Pink Sugar Cookie",
+          "group": "This Week's Pink Box",
+          "status": "new-drop",
+          "windowLabel": "Classic • Dec 28 – Jan 2",
+          "summary": "A classic almond sugar cookie topped with a silky pink swoop of real almond frosting and a sprinkle of gold dust.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
         {
           "slug": "twinkies-cake",
           "name": "Twinkies® Cake",
@@ -126,7 +206,8 @@
           "slug": "classic-pink-sugar",
           "name": "Classic Pink Sugar",
           "group": "Signature & Rotating Vault",
-          "status": "new-drop",
+          "status": "archived",
+          "archivedAt": "2026-12-28",
           "summary": "Chilled vanilla sugar cookie crowned with sweet almond-scented pink frosting.",
           "dairyFree": false,
           "oatMilk": false
@@ -135,7 +216,8 @@
           "slug": "churro-cookie",
           "name": "Churro Cookie",
           "group": "Signature & Rotating Vault",
-          "status": "new-drop",
+          "status": "archived",
+          "archivedAt": "2026-12-28",
           "summary": "Cinnamon cookie swirled with cinnamon buttercream frosting and dusted in cinnamon sugar.",
           "dairyFree": false,
           "oatMilk": false
@@ -144,7 +226,8 @@
           "slug": "biscoff-lava-cookie",
           "name": "Biscoff Lava Cookie",
           "group": "Signature & Rotating Vault",
-          "status": "new-drop",
+          "status": "archived",
+          "archivedAt": "2026-12-28",
           "summary": "Spiced cookie filled with warm melted Biscoff cookie butter and topped with cookie crumbles.",
           "dairyFree": false,
           "oatMilk": false
@@ -153,7 +236,8 @@
           "slug": "tres-leches-cake",
           "name": "Tres Leches Cake",
           "group": "Signature & Rotating Vault",
-          "status": "new-drop",
+          "status": "archived",
+          "archivedAt": "2026-12-28",
           "summary": "Light vanilla cake soaked in classic tres leches sauce with whipped cream and cinnamon.",
           "dairyFree": false,
           "oatMilk": false
@@ -169,7 +253,7 @@
       "subtitle": "Every signature Levain Bakery cookie plus holiday drops — crisp on the outside, molten in the middle, and ready to rate.",
       "officialMenuUrl": "https://levainbakery.com/collections/our-cookies",
       "dairyFreeNote": "Dairy-Free Watch: Levain bakes a dedicated Vegan & Gluten-Free Chocolate Chip Walnut cookie made with creamy cashew butter (shared bakery equipment).",
-      "lastVerifiedAt": "Dec 24, 2026",
+      "lastVerifiedAt": "Dec 28, 2026",
       "itemCount": 9,
       "items": [
         {
@@ -276,9 +360,31 @@
       "subtitle": "Track PopUp Bagels' hot rip-and-dip bagel lineup, always-on classic schmears, and rotating weekly limited schmear drops.",
       "officialMenuUrl": "https://www.popupbagels.com/menu",
       "dairyFreeNote": "Dairy-Free Watch: PopUp Bagels' five core bagels are dairy-free by default; schmears and butters are dairy-based (check local shops for seasonal plant-based drops).",
-      "lastVerifiedAt": "Dec 5, 2026",
-      "itemCount": 12,
+      "lastVerifiedAt": "Dec 28, 2026",
+      "itemCount": 14,
       "items": [
+        {
+          "slug": "chocolate-chip-cannoli-cream-cheese",
+          "name": "Chocolate Chip Cannoli Cream Cheese",
+          "group": "Weekly Schmear Drops",
+          "status": "new-drop",
+          "windowLabel": "Limited Weekly Drop",
+          "productUrl": "https://www.popupbagels.com/menu",
+          "summary": "Chocolate Chip Cannoli Cream Cheese — limited weekly schmear/butter drop at PopUp Bagels.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
+        {
+          "slug": "roasted-garlic-herb-butter",
+          "name": "Roasted Garlic + Herb Butter",
+          "group": "Weekly Schmear Drops",
+          "status": "new-drop",
+          "windowLabel": "Limited Weekly Drop",
+          "productUrl": "https://www.popupbagels.com/menu",
+          "summary": "Roasted Garlic + Herb Butter — limited weekly schmear/butter drop at PopUp Bagels.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
         {
           "slug": "brown-sugar-cinnamon-cream-cheese",
           "name": "Brown Sugar Cinnamon Cream Cheese",
@@ -662,7 +768,7 @@
       "subtitle": "Track Salt & Straw's 5-flavor December Holiday Series, NYT Cooking Cookie Week collabs, signature scoop-shop classics, and plant-based pints.",
       "officialMenuUrl": "https://saltandstraw.com/collections/all-flavors",
       "dairyFreeNote": "Dairy-Free Watch: Roughly one-fifth of Salt & Straw's menu is vegan year-round — including 'The Great Cookie Swap (v)' for December plus coconut-cream classics.",
-      "lastVerifiedAt": "Dec 24, 2026",
+      "lastVerifiedAt": "Dec 28, 2026",
       "itemCount": 14,
       "items": [
         {
@@ -831,7 +937,7 @@
       "subtitle": "Rate Jeni's 2026 Splendid Holiday Collection (including their first-ever holiday ice cream sandwich & J-Bar), signature pints, and dairy-free favorites.",
       "officialMenuUrl": "https://jenis.com/pages/all-flavors",
       "dairyFreeNote": "Dairy-Free Watch: Jeni's stocks 8 dedicated Dairy-Free pints & sorbets (coconut-cream based) — tap 'Dairy-Free' below to browse and rate them.",
-      "lastVerifiedAt": "Dec 24, 2026",
+      "lastVerifiedAt": "Dec 28, 2026",
       "itemCount": 18,
       "items": [
         {

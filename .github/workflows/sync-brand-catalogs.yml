@@ -2,7 +2,9 @@ name: Daily Timely GC & Brand Menu Sync
 
 on:
   schedule:
-    # Daily at 14:30 UTC: site-wide timely garbage collection + official brand menu sync
+    # Monday 06:30 UTC: immediately capture Crumbl's fresh weekly pink-box menu flip
+    - cron: "30 6 * * 1"
+    # Daily at 14:30 UTC: site-wide timely garbage collection + official brand menu & specials sync
     - cron: "30 14 * * *"
   workflow_dispatch:
 

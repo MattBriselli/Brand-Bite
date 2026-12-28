@@ -150,7 +150,7 @@ for (const m of catalogsRaw.matchAll(catalogItemRe)) {
   }
 }
 
-// 4. Check weekly-specials.ts brandSlugs, local images & expired items
+// 4. Check weekly-specials.ts brandSlugs, local images, expired items & Weekly Drop freshness SLA
 const specialsRaw = readText("src/data/weekly-specials.ts");
 for (const m of specialsRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
   checkBrandSlug("src/data/weekly-specials.ts", m[1]);
@@ -158,12 +158,29 @@ for (const m of specialsRaw.matchAll(/brandSlug:\s*"([^"]+)"/g)) {
 for (const m of specialsRaw.matchAll(/image:\s*"(\/images\/[^"]+)"/g)) {
   checkLocalImage("src/data/weekly-specials.ts", m[1]);
 }
-for (const m of specialsRaw.matchAll(/id:\s*"([^"]+)"[\s\S]*?expiresAt:\s*"([^"]+)"/g)) {
-  const expMs = Date.parse(m[2]);
-  if (Number.isFinite(expMs) && nowIntegrityMs > expMs) {
-    errors.push(
-      `Expired weekly special "${m[1]}" (${m[2]}) still present in src/data/weekly-specials.ts — run node scripts/garbage-collect-timely.mjs --write`
-    );
+const specialCardRe = /\{\s*\n\s*id:\s*"([^"]+)"[\s\S]*?\n\s*\},/g;
+const WEEKLY_DROP_MAX_AGE_MS = 10 * 24 * 60 * 60 * 1000;
+for (const m of specialsRaw.matchAll(specialCardRe)) {
+  const card = m[0];
+  const id = m[1];
+  const exp = card.match(/expiresAt:\s*"([^"]+)"/)?.[1];
+  if (exp) {
+    const expMs = Date.parse(exp);
+    if (Number.isFinite(expMs) && nowIntegrityMs > expMs) {
+      errors.push(
+        `Expired weekly special "${id}" (${exp}) still present in src/data/weekly-specials.ts — run node scripts/garbage-collect-timely.mjs --write`
+      );
+    }
+  }
+  const cadence = card.match(/cadence:\s*"([^"]+)"/)?.[1];
+  const verifiedAt = card.match(/verifiedAt:\s*"([^"]+)"/)?.[1];
+  if (cadence === "Weekly Drop" && verifiedAt) {
+    const verMs = Date.parse(verifiedAt);
+    if (Number.isFinite(verMs) && nowIntegrityMs - verMs > WEEKLY_DROP_MAX_AGE_MS) {
+      errors.push(
+        `Stale Weekly Drop "${id}" in src/data/weekly-specials.ts (verifiedAt: "${verifiedAt}" is >10 days old) — run node scripts/sync-brand-catalogs.mjs --write`
+      );
+    }
   }
 }
 
