@@ -347,10 +347,19 @@ for (const fname of fs.readdirSync(componentsDir)) {
   }
 }
 
-// 11b. Guard against Design Ethos regressions: stale homepage filter links (/?brand=, /?type=) & legacy orange hex colors
+// 11b. Guard against Design Ethos regressions & broken hardcoded internal /reviews/ or /brands/ links
 const scanDirs = ["src/app", "src/components", "src/lib"];
 const legacyHexRe = /#(?:c2410c|ea580c|f97316)\b/i;
 const staleHomeFilterRe = /href\s*=\s*(?:\{`|")\/\?(?:brand|type)=/;
+const articlesSectionStart = articlesRaw.indexOf("export const ARTICLES");
+const articlesSection = articlesSectionStart >= 0 ? articlesRaw.slice(articlesSectionStart) : articlesRaw;
+const canonicalArticleSlugs = new Set([
+  ...[...articlesSection.matchAll(/\bslug:\s*"([^"]+)"/g)].map((m) => m[1]),
+  ...(Array.isArray(autoOriginals) ? autoOriginals.map((o) => o?.slug).filter(Boolean) : []),
+]);
+if (canonicalArticleSlugs.size < 10) {
+  errors.push(`Failed to parse canonical ARTICLES slugs from src/data/articles.ts (found ${canonicalArticleSlugs.size})`);
+}
 function walkTsxFiles(dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -369,6 +378,14 @@ for (const relDir of scanDirs) {
     }
     if (rel !== "src/components/PseudonymAvatar.tsx" && legacyHexRe.test(content)) {
       errors.push(`Legacy hardcoded orange hex in ${rel} — use house uniform CSS variables (--accent-brand / --pill-active-bg).`);
+    }
+    for (const m of content.matchAll(/href="\/(reviews|brands)\/([a-z0-9-]+)(?:[#?][^"]*)?"/g)) {
+      const [, kind, slug] = m;
+      if (kind === "reviews" && !canonicalArticleSlugs.has(slug)) {
+        errors.push(`Broken hardcoded review link "/reviews/${slug}" in ${rel}`);
+      } else if (kind === "brands" && !canonicalBrandSlugs.has(slug)) {
+        errors.push(`Broken hardcoded brand link "/brands/${slug}" in ${rel}`);
+      }
     }
   }
 }

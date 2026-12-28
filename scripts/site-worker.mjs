@@ -25,6 +25,14 @@ export default {
       url.pathname = "/reviews/sales-wave-2026-12-18";
       return Response.redirect(url.toString(), 301);
     }
+    if (normalizedPath === "/reviews/christmas-2026-grocery-snack-roundup") {
+      url.pathname = "/reviews/2026-holiday-fast-food-and-snack-drops";
+      return Response.redirect(url.toString(), 301);
+    }
+    if (normalizedPath === "/reviews/ben-and-jerrys-razz-up-limited-batch-review-2026") {
+      url.pathname = "/reviews/ben-and-jerrys-razz-up-crackling-fudge-ice-cream-2026";
+      return Response.redirect(url.toString(), 301);
+    }
 
     const assetResponse = await env.ASSETS.fetch(request);
 

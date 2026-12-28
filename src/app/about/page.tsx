@@ -53,7 +53,7 @@ export default function AboutPage() {
         {/* Real first-hand BrandBite photography strip (Rule 4: Photos First) */}
         <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2">
           <Link
-            href="/reviews/ben-and-jerrys-razz-up-limited-batch-review-2026"
+            href="/reviews/ben-and-jerrys-razz-up-crackling-fudge-ice-cream-2026"
             className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-2xs"
           >
             <img
@@ -83,7 +83,7 @@ export default function AboutPage() {
             </span>
           </Link>
           <Link
-            href="/reviews/christmas-2026-grocery-snack-roundup"
+            href="/reviews/2026-holiday-fast-food-and-snack-drops"
             className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-2xs"
           >
             <img
