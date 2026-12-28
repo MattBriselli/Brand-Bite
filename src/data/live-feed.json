@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-28T03:17:59.997Z",
-  "totalItems": 3398,
+  "lastSyncedAt": "2026-12-28T06:18:00.600Z",
+  "totalItems": 3399,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "id": "nosh",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 16
+      "count": 17
     },
     {
       "id": "coffee-sweets-wire",
@@ -242,7 +242,7 @@
       "url": "https://www.thetakeout.com/feed/",
       "homepage": "https://www.thetakeout.com",
       "status": "ok",
-      "count": 10
+      "count": 9
     },
     {
       "id": "dailymeal",
@@ -382,6 +382,25 @@
     }
   ],
   "items": [
+    {
+      "id": "mashed-969e1ca4004a",
+      "title": "The 'Chicken Sandwich War' That Kickstarted Popeyes' Downfall",
+      "url": "https://www.mashed.com/2353098/chicken-sandwich-war-kickstarted-downfall-of-popeyes/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-28T04:03:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Popeyes",
+      "brandSlug": "popeyes",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Back in 2019, what seems a simpler time, the chicken sandwich at Popeyes dropped to much fanfare. What happened after that isn't exactly surprising.",
+      "image": "https://www.mashed.com/img/gallery/the-chicken-sandwich-war-that-kickstarted-popeyes-downfall/l-intro-1797881467.jpg",
+      "tags": [
+        "Popeyes"
+      ]
+    },
     {
       "id": "tastingtable-7db529f5e17e",
       "title": "11 Things McDonald's Did 10x Better In The '80s",
@@ -59506,23 +59525,6 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-be6ba9d86f7b",
-      "title": "Don't Always Reach For Betty Crocker Or Pillsbury: The Best Gluten-Free Brownies Are From This Overlooked Boxed Mix - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQc2NHLWFERnJuV1BZNUZGSmNoOXg1TzVpa25JSzVCaFJrNEo3S19tUG84c1paT2VuQnNnSnJKcnBRNnlhNmliZW1uNUlZekNQbnZCaXlRZnVaaFNjc2dJODNlVllGamlnbDNGUm5la3podWdBdU92VlNEMFJXMFhFbnpfZEprdHpyWGIzVXVadWJ0bndOc1QxcDVsOA?oc=5",
-      "sourceId": "cpg-breakfast-snacks-bevs-wire",
-      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-10-20T07:00:00.000Z",
-      "publishedFormatted": "Oct 20, 2026",
-      "brand": "Pillsbury",
-      "brandSlug": "pillsbury",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "diners-casual-wire-89523d00b0f9",
       "title": "Cracker Barrel announces country fried turkey sandwich and more for holiday menu lineup - Nation’s Restaurant News",
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZVVoeEpoOTdTaEg1V2ZzY1FYSXNaVmtzWjZvaFp1cWd0U0lpSm9uUWctNk9MVDdBNnJvMExKYWFCT3k5QllacTRaQzBvOEhJcXFYSkhiVjUzQnBHWGVwSkJjQzhnZm8zeG5la3E5VW5sZmp5MVF4Ymh2bWZ4VU0xczJONTZmMTVjaDdrd0ZnS1U1ZjJnNVB4bGRQTUtwalNlTnFMTkFJTnlxdXVCZ0wwN1ZjWFpuNGJEZjhEOW9R?oc=5",
@@ -59536,6 +59538,23 @@
       "type": "Limited-Time Offer",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Nation’s Restaurant News • Filed under Cracker Barrel (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cpg-breakfast-snacks-bevs-wire-be6ba9d86f7b",
+      "title": "Don't Always Reach For Betty Crocker Or Pillsbury: The Best Gluten-Free Brownies Are From This Overlooked Boxed Mix - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQc2NHLWFERnJuV1BZNUZGSmNoOXg1TzVpa25JSzVCaFJrNEo3S19tUG84c1paT2VuQnNnSnJKcnBRNnlhNmliZW1uNUlZekNQbnZCaXlRZnVaaFNjc2dJODNlVllGamlnbDNGUm5la3podWdBdU92VlNEMFJXMFhFbnpfZEprdHpyWGIzVXVadWJ0bndOc1QxcDVsOA?oc=5",
+      "sourceId": "cpg-breakfast-snacks-bevs-wire",
+      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-10-20T07:00:00.000Z",
+      "publishedFormatted": "Oct 20, 2026",
+      "brand": "Pillsbury",
+      "brandSlug": "pillsbury",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -60933,6 +60952,23 @@
       "tags": []
     },
     {
+      "id": "cult-grocery-snacks-wire-96fbc815d2bf",
+      "title": "These 33 Fall Items Just Hit Costco Shelves, And You'll Want To Grab Them All - BuzzFeed",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LckJFblJja1k0dmFWNXVYRmhwdVAxNzRCWk4zblpSdU5oSlJtaHhFQVBhTXBoMk5QRTltVlhBbUN1ZVVHeFlkT3hha2kxa0dMU1VmRTBCekVsU0Jyc2hucEdvazU0TFBNdnY3dGxBUQ?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-09-22T07:00:00.000Z",
+      "publishedFormatted": "Sep 22, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by BuzzFeed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
       "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
@@ -60963,23 +60999,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by DesignRush • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "cult-grocery-snacks-wire-96fbc815d2bf",
-      "title": "These 33 Fall Items Just Hit Costco Shelves, And You'll Want To Grab Them All - BuzzFeed",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LckJFblJja1k0dmFWNXVYRmhwdVAxNzRCWk4zblpSdU5oSlJtaHhFQVBhTXBoMk5QRTltVlhBbUN1ZVVHeFlkT3hha2kxa0dMU1VmRTBCekVsU0Jyc2hucEdvazU0TFBNdnY3dGxBUQ?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-09-22T07:00:00.000Z",
-      "publishedFormatted": "Sep 22, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by BuzzFeed • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -61943,23 +61962,6 @@
       "tags": []
     },
     {
-      "id": "international-menu-drops-wire-78675ccc579b",
-      "title": "Starbucks Japan adds a gooey sweet potato Frappuccino to its menu this autumn - SoraNews24",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZUdncGpmTEV1dXp5RmgzWm05d183ZjNzMkhDQUtvU1RlejV5LW9qalhTZzNRU29PTGs3WHFIa2FsdjZyZ0JtbnV1ajFRZ0xEaU1TZ1JCS1hHSndXNG5aWElRSmtoQmYzNGYwdS1YR3VBX01sOFpXX1hIN3VsdUNyUTc3YTBnWHEzdFpDYVJGUmg3YWJqc25DdnVxM3JtVGk2OElPUjhlLW5HMHpTb3JWcDV30gG3AUFVX3lxTFA4Q3ZXTEM0dFlfaXd4OHZJTGpHbG5GV3l6T2cwWFNEMURzQkk5RFZ1S3gwT1d4UTlqUlBySHZBRmc5TjNhQlFGWkM3ZzFlMkFtb2ZDVkZhWXk3dnowMUtxeVZmd2pNZEZLYVFYV2paMi1WQ1RzRmhGM2QxdFBoNm9Cdlc1TXpQRVd1M3BfbXFKSXZSUjBYVkJzRXF6cGFfcnd3cklCT3hxQmIyak5haW5xMTh1ajFrYw?oc=5",
-      "sourceId": "international-menu-drops-wire",
-      "sourceName": "International Menu Drops Wire",
-      "sourceBadgeColor": "#4338ca",
-      "publishedAt": "2026-08-27T07:00:00.000Z",
-      "publishedFormatted": "Aug 27, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "international-menu-drops-wire-40556399204a",
       "title": "McDonald's Australia Turns to Vintage Diners and Drops Pop Song to Launch Birdie Brekkie Meal — LBB - LBB - Little Black Book",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY0FtUnVUTmZJRU5Uc2VGODBjdUtGeGV6WlZzekItZ3JlRmJub2JsbXBvQ1dKV253NHZjQUV1S1BXczZGRWNQU3MzOVhHeGZsZTdJLTlpSW10dk1hT3lqdDlVWEV1cm5OOFhFbXVwc29tZUJQNS1hZzZ0U21JVmZ3ZWE0NnBjcWpORHVhbG5FWkstdw?oc=5",
@@ -61973,6 +61975,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Little Black Book • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-78675ccc579b",
+      "title": "Starbucks Japan adds a gooey sweet potato Frappuccino to its menu this autumn - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZUdncGpmTEV1dXp5RmgzWm05d183ZjNzMkhDQUtvU1RlejV5LW9qalhTZzNRU29PTGs3WHFIa2FsdjZyZ0JtbnV1ajFRZ0xEaU1TZ1JCS1hHSndXNG5aWElRSmtoQmYzNGYwdS1YR3VBX01sOFpXX1hIN3VsdUNyUTc3YTBnWHEzdFpDYVJGUmg3YWJqc25DdnVxM3JtVGk2OElPUjhlLW5HMHpTb3JWcDV30gG3AUFVX3lxTFA4Q3ZXTEM0dFlfaXd4OHZJTGpHbG5GV3l6T2cwWFNEMURzQkk5RFZ1S3gwT1d4UTlqUlBySHZBRmc5TjNhQlFGWkM3ZzFlMkFtb2ZDVkZhWXk3dnowMUtxeVZmd2pNZEZLYVFYV2paMi1WQ1RzRmhGM2QxdFBoNm9Cdlc1TXpQRVd1M3BfbXFKSXZSUjBYVkJzRXF6cGFfcnd3cklCT3hxQmIyak5haW5xMTh1ajFrYw?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-08-27T07:00:00.000Z",
+      "publishedFormatted": "Aug 27, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -65785,23 +65804,6 @@
       ]
     },
     {
-      "id": "cult-grocery-snacks-wire-454b115e1fec",
-      "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-02-05T08:00:00.000Z",
-      "publishedFormatted": "Feb 5, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "official-qsr-coffee-press-70fcec19b009",
       "title": "Score a Free Starbucks Coffee on Monday, Feb. 9 - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GWUVBNUJtT1pxWFdza0UteW05WFVuQUdMUFhfS3VKdFB2Q292d25pcS1jTUtsZENKaThvd0VpRjdkY3ZrNUtFLWUwWF9sUDF2aTg3eEpEYw?oc=5",
@@ -65815,6 +65817,23 @@
       "type": "Deal",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Starbucks • Filed under Starbucks (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-454b115e1fec",
+      "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-02-05T08:00:00.000Z",
+      "publishedFormatted": "Feb 5, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
