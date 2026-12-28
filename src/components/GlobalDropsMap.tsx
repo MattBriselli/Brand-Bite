@@ -19,9 +19,25 @@ import {
   type DropTimeline,
   type MapDropEntry,
 } from "@/lib/global-drops";
+import {
+  WORLD_MAP_COUNTRIES,
+  WORLD_MAP_GRATICULE_D,
+} from "@/data/world-map-paths";
 import { GlobalMenuComparator } from "@/components/GlobalMenuComparator";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CopyableTitle } from "@/components/CopyableTitle";
+
+type MapRegionZoom = "world" | "americas" | "europe" | "asia-pacific";
+
+const REGION_VIEWBOX: Record<
+  MapRegionZoom,
+  { label: string; viewBox: string; pinScale: number }
+> = {
+  world: { label: "🌍 World", viewBox: "0 0 1000 480", pinScale: 1 },
+  americas: { label: "🌎 Americas", viewBox: "75 35 375 385", pinScale: 0.72 },
+  europe: { label: "🌍 Europe", viewBox: "420 50 220 140", pinScale: 0.42 },
+  "asia-pacific": { label: "🌏 Asia-Pacific", viewBox: "620 90 345 320", pinScale: 0.72 },
+};
 
 const TIMELINE_META: Record<
   DropTimeline,
@@ -42,7 +58,7 @@ const TIMELINE_META: Record<
   past: {
     label: "Past Archive",
     pillClass:
-      "bg-stone-500/12 text-stone-700 dark:bg-stone-400/15 dark:text-stone-300 border-stone-500/20",
+      "bg-stone-500/12 text-stone-700 dark:text-stone-400/15 dark:text-stone-300 border-stone-500/20",
     Icon: Clock,
   },
 };
@@ -53,6 +69,11 @@ interface GlobalDropsMapProps {
 
 export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
   const [selectedCountry, setSelectedCountry] = useState<string>("ALL");
+  const [hoveredCountry, setHoveredCountry] = useState<{
+    name: string;
+    code?: string;
+  } | null>(null);
+  const [regionZoom, setRegionZoom] = useState<MapRegionZoom>("world");
   const [timelineFilter, setTimelineFilter] = useState<"all" | DropTimeline>("all");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(24);
@@ -120,6 +141,8 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
     setVisibleCount(24);
   };
 
+  const activeRegion = REGION_VIEWBOX[regionZoom];
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
       {/* Page Hero */}
@@ -137,7 +160,7 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
             Fast Food &amp; Snack Drops Around the World
           </CopyableTitle>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
-            Tap any country on the map to explore current launches, upcoming releases, and past archive drops across{" "}
+            Click any highlighted country or pin to explore current launches, upcoming releases, and past archive drops across{" "}
             <strong className="text-[var(--text-primary)]">{activeCountries.length} countries</strong> — or compare regional menus side-by-side.
           </p>
         </div>
@@ -203,70 +226,158 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
           </button>
         </div>
 
-        {/* Stylized Interactive World Map SVG */}
-        <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[#0c1424] overflow-hidden">
+        {/* Natural Earth 110m Interactive Vector World Map */}
+        <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[#0b1526] overflow-hidden">
+          {/* Region Zoom Bar + Hover HUD */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#09111f] border-b border-slate-800/90">
+            <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Zoom map region">
+              {(Object.keys(REGION_VIEWBOX) as MapRegionZoom[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={regionZoom === key}
+                  onClick={() => setRegionZoom(key)}
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    regionZoom === key
+                      ? "bg-amber-400 text-slate-950"
+                      : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white"
+                  }`}
+                >
+                  {REGION_VIEWBOX[key].label}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-[11px] font-semibold text-slate-300 min-h-[16px]">
+              {hoveredCountry ? (
+                hoveredCountry.code ? (
+                  <span className="text-amber-300">
+                    {COUNTRY_BY_CODE[hoveredCountry.code]?.flag}{" "}
+                    {COUNTRY_BY_CODE[hoveredCountry.code]?.name} —{" "}
+                    {countsByCountry[hoveredCountry.code] || 0} tracked drop
+                    {(countsByCountry[hoveredCountry.code] || 0) === 1 ? "" : "s"} (click to filter)
+                  </span>
+                ) : (
+                  <span className="text-slate-400">{hoveredCountry.name}</span>
+                )
+              ) : (
+                <span className="text-slate-400">
+                  Hover or tap any highlighted country · Natural Earth cartography
+                </span>
+              )}
+            </div>
+          </div>
+
           <svg
-            viewBox="0 0 1000 480"
-            className="w-full h-auto block select-none"
+            viewBox={activeRegion.viewBox}
+            className="w-full aspect-[1000/480] block select-none"
             role="img"
-            aria-label="World map showing fast food and snack drops by country"
+            aria-label="Interactive Natural Earth world map showing fast food and snack drops by country"
+            onMouseLeave={() => setHoveredCountry(null)}
           >
             <defs>
-              <radialGradient id="bb-map-ocean" cx="50%" cy="45%" r="70%">
-                <stop offset="0%" stopColor="#16233b" />
-                <stop offset="100%" stopColor="#0a101d" />
+              <radialGradient id="bb-map-ocean" cx="50%" cy="45%" r="72%">
+                <stop offset="0%" stopColor="#14243e" />
+                <stop offset="100%" stopColor="#08101e" />
               </radialGradient>
             </defs>
-            <rect width="1000" height="480" fill="url(#bb-map-ocean)" />
+            <rect x="0" y="0" width="1000" height="480" fill="url(#bb-map-ocean)" />
 
-            {/* Subtle latitude/longitude grid */}
-            <g stroke="#22324d" strokeWidth="0.7" opacity="0.55">
-              <line x1="0" y1="120" x2="1000" y2="120" />
-              <line x1="0" y1="240" x2="1000" y2="240" />
-              <line x1="0" y1="360" x2="1000" y2="360" />
-              <line x1="250" y1="0" x2="250" y2="480" />
-              <line x1="500" y1="0" x2="500" y2="480" />
-              <line x1="750" y1="0" x2="750" y2="480" />
+            {/* Curved Natural Earth 30° latitude/longitude graticule */}
+            <path
+              d={WORLD_MAP_GRATICULE_D}
+              fill="none"
+              stroke="#243857"
+              strokeWidth={0.55 * activeRegion.pinScale}
+              opacity="0.55"
+            />
+
+            {/* Real Natural Earth 110m Country Polygons & National Borders */}
+            <g strokeLinejoin="round" strokeLinecap="round">
+              {WORLD_MAP_COUNTRIES.map((geo) => {
+                const code = geo.code;
+                const count = code ? countsByCountry[code] || 0 : 0;
+                const isTracked = Boolean(code);
+                const isSelected = Boolean(code && selectedCountry === code);
+                const isIntlSelected = Boolean(
+                  selectedCountry === "INTL" && code && code !== "US" && count > 0
+                );
+                const isHovered = hoveredCountry?.name === geo.name;
+
+                let fill = "#1b2b44";
+                let stroke = "#0d1729";
+                if (isSelected) {
+                  fill = "#eab308";
+                  stroke = "#fef08a";
+                } else if (isIntlSelected) {
+                  fill = "#d97706";
+                  stroke = "#fde68a";
+                } else if (isTracked && count > 0) {
+                  fill =
+                    code === "US"
+                      ? isHovered
+                        ? "#e11d48"
+                        : "#9f1239"
+                      : isHovered
+                        ? "#f59e0b"
+                        : "#2a4670";
+                  stroke = isHovered ? "#fbbf24" : "#4b6fa3";
+                } else if (isHovered) {
+                  fill = "#263b5c";
+                  stroke = "#476693";
+                }
+
+                return (
+                  <path
+                    key={geo.id}
+                    d={geo.d}
+                    fill={fill}
+                    stroke={stroke}
+                    strokeWidth={(isSelected || isHovered ? 1.15 : 0.65) * activeRegion.pinScale}
+                    className={
+                      isTracked
+                        ? "cursor-pointer transition-colors duration-150"
+                        : "transition-colors duration-150"
+                    }
+                    onMouseEnter={() => setHoveredCountry({ name: geo.name, code })}
+                    onClick={
+                      code
+                        ? () => handleSelectCountry(isSelected ? "ALL" : code)
+                        : undefined
+                    }
+                  >
+                    <title>
+                      {code
+                        ? `${COUNTRY_BY_CODE[code]?.name || geo.name}: ${count} drops`
+                        : geo.name}
+                    </title>
+                  </path>
+                );
+              })}
             </g>
 
-            {/* Clean stylized continent silhouettes */}
-            <g fill="#1e2f4b" stroke="#31496e" strokeWidth="1.2" strokeLinejoin="round">
-              {/* North America */}
-              <path d="M72,96 L152,66 L262,68 L314,98 L302,138 L272,158 L266,188 L234,218 L216,248 L194,252 L176,222 L152,196 L132,162 L92,138 Z" />
-              {/* Greenland */}
-              <path d="M332,42 L396,38 L412,72 L374,98 L342,84 Z" />
-              {/* South America */}
-              <path d="M248,266 L296,262 L352,292 L374,332 L346,388 L312,434 L288,430 L274,368 L252,318 Z" />
-              {/* Europe */}
-              <path d="M452,148 L466,118 L496,92 L548,88 L586,104 L574,148 L536,168 L494,174 L462,172 Z" />
-              {/* Africa */}
-              <path d="M462,194 L536,192 L584,224 L604,268 L576,348 L536,396 L502,382 L486,318 L448,256 Z" />
-              {/* Asia */}
-              <path d="M582,102 L688,78 L818,86 L892,118 L866,162 L836,204 L792,238 L742,248 L708,266 L678,236 L632,214 L584,182 Z" />
-              {/* Japan & Philippines */}
-              <path d="M846,154 L868,164 L860,196 L842,188 Z" />
-              <path d="M808,238 L826,244 L824,268 L806,262 Z" />
-              {/* Australia */}
-              <path d="M786,328 L862,316 L902,348 L892,398 L836,408 L788,382 Z" />
-            </g>
-
-            {/* Interactive Country Pins */}
+            {/* Interactive Country Drop Pins */}
             {TRACKED_COUNTRIES.map((country) => {
               const count = countsByCountry[country.code] || 0;
               const isSelected = selectedCountry === country.code;
+              const isHovered = hoveredCountry?.code === country.code;
               const isDimmed =
                 (selectedCountry !== "ALL" &&
                   selectedCountry !== "INTL" &&
                   !isSelected) ||
                 (selectedCountry === "INTL" && country.code === "US") ||
                 count === 0;
-              const radius = count >= 100 ? 15 : count >= 15 ? 12 : count > 0 ? 10 : 6;
+              const baseRadius = count >= 100 ? 13.5 : count >= 15 ? 11 : count > 0 ? 9 : 5.5;
+              const radius = baseRadius * activeRegion.pinScale;
 
               return (
                 <g
                   key={country.code}
                   transform={`translate(${country.x}, ${country.y})`}
                   onClick={() => handleSelectCountry(isSelected ? "ALL" : country.code)}
+                  onMouseEnter={() =>
+                    setHoveredCountry({ name: country.name, code: country.code })
+                  }
                   className="cursor-pointer"
                   role="button"
                   tabIndex={0}
@@ -278,20 +389,20 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
                     }
                   }}
                 >
-                  {isSelected && (
+                  {(isSelected || isHovered) && (
                     <circle
-                      r={radius + 9}
+                      r={radius + 6 * activeRegion.pinScale}
                       fill="none"
                       stroke="#facc15"
-                      strokeWidth="2.5"
-                      opacity="0.9"
+                      strokeWidth={2 * activeRegion.pinScale}
+                      opacity="0.95"
                     />
                   )}
                   {count > 0 && !isDimmed && (
                     <circle
-                      r={radius + 4}
+                      r={radius + 3.5 * activeRegion.pinScale}
                       fill={country.code === "US" ? "var(--accent-brand-bright, #ff385c)" : "#facc15"}
-                      opacity="0.24"
+                      opacity="0.28"
                     />
                   )}
                   <circle
@@ -305,19 +416,33 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
                             ? "var(--accent-brand-bright, #ff385c)"
                             : "#f59e0b"
                     }
-                    stroke="#0c1424"
-                    strokeWidth="2"
+                    stroke="#08101e"
+                    strokeWidth={1.6 * activeRegion.pinScale}
                     opacity={isDimmed ? 0.35 : 1}
                   />
                   {count > 0 && (
                     <text
-                      y="3.5"
+                      y={3 * activeRegion.pinScale}
                       textAnchor="middle"
-                      fontSize={count >= 100 ? "8.5" : "9.5"}
+                      fontSize={(count >= 100 ? 7.8 : 8.8) * activeRegion.pinScale}
                       fontWeight="800"
                       fill={isSelected ? "#0f172a" : "#ffffff"}
                     >
                       {count >= 1000 ? `${(count / 1000).toFixed(1)}k` : count}
+                    </text>
+                  )}
+                  {(regionZoom !== "world" || isSelected || isHovered) && count > 0 && (
+                    <text
+                      y={radius + 9.5 * activeRegion.pinScale}
+                      textAnchor="middle"
+                      fontSize={7.8 * activeRegion.pinScale}
+                      fontWeight="800"
+                      fill="#f8fafc"
+                      stroke="#08101e"
+                      strokeWidth={2.4 * activeRegion.pinScale}
+                      paintOrder="stroke"
+                    >
+                      {country.code}
                     </text>
                   )}
                 </g>
@@ -335,7 +460,9 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
                   ? "Showing all international exclusives (outside US)"
                   : `Filtered to ${COUNTRY_BY_CODE[selectedCountry]?.flag} ${COUNTRY_BY_CODE[selectedCountry]?.name}`}
             </span>
-            <span className="text-slate-400">Tap any pin or country chip below to filter</span>
+            <span className="text-slate-400">
+              Click any country shape, pin, or region zoom button
+            </span>
           </div>
         </div>
 

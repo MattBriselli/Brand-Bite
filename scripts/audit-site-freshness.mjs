@@ -51,6 +51,7 @@ export const DATA_SURFACE_MANIFEST = {
   "src/data/socials.ts": "static-config (official EatBrandBite social URLs)",
   "src/data/trend-alerts-history.json": "system-state (social-queue.yml)",
   "src/data/weekly-specials.ts": "live-synced + universal cadence & expiresAt SLA (sync-brand-catalogs.yml)",
+  "src/data/world-map-paths.ts": "static-cartography (Natural Earth 110m geoNaturalEarth1 vector geometry)",
   // src/config/
   "src/config/brand-uniform.ts": "house-uniform-config (Coral & Ink / Cobalt & Butter)",
   "src/config/seasonal-theme.ts": "self-destructing-holiday-flair (garbage-collect-timely.mjs + runtime fallback)",

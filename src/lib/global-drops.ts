@@ -33,21 +33,21 @@ export interface CountryMeta {
 }
 
 export const TRACKED_COUNTRIES: CountryMeta[] = [
-  { code: "US", name: "United States", flag: "🇺🇸", x: 218, y: 174, region: "Americas" },
-  { code: "CA", name: "Canada", flag: "🇨🇦", x: 212, y: 112, region: "Americas" },
-  { code: "MX", name: "Mexico", flag: "🇲🇽", x: 205, y: 230, region: "Americas" },
-  { code: "BR", name: "Brazil", flag: "🇧🇷", x: 332, y: 325, region: "Americas" },
-  { code: "IE", name: "Ireland", flag: "🇮🇪", x: 454, y: 132, region: "Europe" },
-  { code: "UK", name: "United Kingdom", flag: "🇬🇧", x: 472, y: 132, region: "Europe" },
-  { code: "FR", name: "France", flag: "🇫🇷", x: 486, y: 158, region: "Europe" },
-  { code: "DE", name: "Germany", flag: "🇩🇪", x: 512, y: 140, region: "Europe" },
-  { code: "IN", name: "India", flag: "🇮🇳", x: 706, y: 228, region: "Asia-Pacific" },
-  { code: "TH", name: "Thailand", flag: "🇹🇭", x: 762, y: 256, region: "Asia-Pacific" },
-  { code: "CN", name: "China", flag: "🇨🇳", x: 766, y: 186, region: "Asia-Pacific" },
-  { code: "KR", name: "South Korea", flag: "🇰🇷", x: 822, y: 176, region: "Asia-Pacific" },
-  { code: "JP", name: "Japan", flag: "🇯🇵", x: 856, y: 178, region: "Asia-Pacific" },
-  { code: "PH", name: "Philippines", flag: "🇵🇭", x: 816, y: 254, region: "Asia-Pacific" },
-  { code: "AU", name: "Australia", flag: "🇦🇺", x: 846, y: 364, region: "Asia-Pacific" },
+  { code: "US", name: "United States", flag: "🇺🇸", x: 251.5, y: 150.2, region: "Americas" },
+  { code: "CA", name: "Canada", flag: "🇨🇦", x: 261.2, y: 98.8, region: "Americas" },
+  { code: "MX", name: "Mexico", flag: "🇲🇽", x: 227.2, y: 201.7, region: "Americas" },
+  { code: "BR", name: "Brazil", flag: "🇧🇷", x: 359.5, y: 321.4, region: "Americas" },
+  { code: "IE", name: "Ireland", flag: "🇮🇪", x: 480.8, y: 108.1, region: "Europe" },
+  { code: "UK", name: "United Kingdom", flag: "🇬🇧", x: 495.8, y: 106.3, region: "Europe" },
+  { code: "FR", name: "France", flag: "🇫🇷", x: 505.4, y: 128.9, region: "Europe" },
+  { code: "DE", name: "Germany", flag: "🇩🇪", x: 524.7, y: 114.7, region: "Europe" },
+  { code: "IN", name: "India", flag: "🇮🇳", x: 711.0, y: 208.4, region: "Asia-Pacific" },
+  { code: "TH", name: "Thailand", flag: "🇹🇭", x: 773.1, y: 228.4, region: "Asia-Pacific" },
+  { code: "CN", name: "China", flag: "🇨🇳", x: 767.2, y: 162.9, region: "Asia-Pacific" },
+  { code: "KR", name: "South Korea", flag: "🇰🇷", x: 827.0, y: 161.0, region: "Asia-Pacific" },
+  { code: "JP", name: "Japan", flag: "🇯🇵", x: 854.1, y: 161.6, region: "Asia-Pacific" },
+  { code: "PH", name: "Philippines", flag: "🇵🇭", x: 830.9, y: 236.0, region: "Asia-Pacific" },
+  { code: "AU", name: "Australia", flag: "🇦🇺", x: 856.6, y: 356.3, region: "Asia-Pacific" },
 ];
 
 export const COUNTRY_BY_CODE: Record<string, CountryMeta> = Object.fromEntries(
