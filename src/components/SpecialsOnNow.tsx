@@ -187,6 +187,10 @@ export function SpecialsOnNow({
     return Number.isFinite(parsed) ? parsed : 0;
   });
 
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
+
   // Auto-hide expired dated specials AND unverified Weekly Drops (>14 days stale) so nothing stale ever shows
   const activeSpecials = useMemo(() => {
     const WEEKLY_RENDER_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
@@ -914,7 +918,7 @@ export function SpecialsOnNow({
                 )}
 
                 <p className="text-[10px] font-semibold text-[var(--text-secondary)]">
-                  {formatUpdatedFreshnessLabel(special.verifiedAt, nowMs || Date.now())}
+                  {formatUpdatedFreshnessLabel(special.verifiedAt, nowMs || Date.now(), lastSyncedAt)}
                 </p>
               </div>
 

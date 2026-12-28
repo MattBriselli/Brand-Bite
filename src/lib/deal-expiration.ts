@@ -150,10 +150,8 @@ export function getDealUrgency(
   let label: string;
   if (hoursLeft <= 1) {
     label = "Ends in <1h";
-  } else if (hoursLeft < 24) {
-    label = `Ends in ${hoursLeft}h`;
   } else if (hoursLeft <= 48) {
-    label = "Ends tomorrow";
+    label = `Ends in ${hoursLeft}h`;
   } else {
     const daysLeft = Math.ceil(diffMs / (24 * 60 * 60 * 1000));
     if (daysLeft <= 7) {

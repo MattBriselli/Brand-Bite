@@ -19,5 +19,5 @@ export default function GlobalMapPage() {
   // Precompute slim country/timeline records on the server so the 2.4 MB live-feed.json
   // is never serialized into the client bundle.
   const drops = buildSlimMapDrops(ARTICLES, payload.items || []);
-  return <GlobalDropsMap drops={drops} />;
+  return <GlobalDropsMap drops={drops} lastSyncedAt={payload.lastSyncedAt} />;
 }

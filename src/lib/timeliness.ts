@@ -459,9 +459,7 @@ export function getEndingSoonInfo(
   const label =
     hoursLeft <= 1
       ? "Ends in <1h"
-      : hoursLeft < 24
-      ? `Ends in ${hoursLeft}h`
-      : "Ends tomorrow";
+      : `Ends in ${hoursLeft}h`;
   return { isEndingSoon: true, hoursLeft, label };
 }
 
@@ -471,20 +469,51 @@ const SHORT_MONTH_NAMES = [
 ];
 
 /**
- * Format a verified/updated date string (ISO "2026-12-28" or human "Dec 28, 2026")
- * into punchy, human-friendly freshness copy:
- *   - Same day       -> "Updated Today"
- *   - 1 day ago      -> "Updated Yesterday"
- *   - 2–6 days ago   -> "Updated Xd ago"
- *   - 7+ days ago    -> "Updated Dec 28" (or "Updated Dec 28, 2026" across year boundary)
+ * Format a verified/updated date string (ISO "2026-12-28T09:18:00Z", "2026-12-28",
+ * or human "Dec 28, 2026") into punchy, hour-first freshness copy:
+ *   - Exact timestamp < 60m         -> "Updated just now" / "Updated 42m ago"
+ *   - Exact timestamp 1h–47h        -> "Updated Xh ago" (hours beat days!)
+ *   - Exact timestamp 2–6 days      -> "Updated Xd ago"
+ *   - Date-only matching sync day   -> uses syncTimestamp for exact "Updated Xh ago"
+ *   - Date-only same day (no sync)  -> "Updated Today"
+ *   - 7+ days ago                   -> "Updated Dec 28"
  */
 export function formatUpdatedFreshnessLabel(
   rawDate?: string | null,
-  nowMs = Date.now()
+  nowMs = Date.now(),
+  syncTimestamp?: string | null
 ): string {
   if (!rawDate || typeof rawDate !== "string") return "Updated Live";
   const trimmed = rawDate.trim();
   if (!trimmed) return "Updated Live";
+
+  const formatFromExactMs = (exactMs: number): string => {
+    const diffMs = Math.max(0, nowMs - exactMs);
+    const diffMins = Math.floor(diffMs / (60 * 1000));
+    if (diffMins < 60) {
+      return diffMins <= 1 ? "Updated just now" : `Updated ${diffMins}m ago`;
+    }
+    const diffHours = Math.floor(diffMins / 60);
+    if (diffHours < 48) {
+      return `Updated ${diffHours}h ago`;
+    }
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffDays <= 6) {
+      return `Updated ${diffDays}d ago`;
+    }
+    const d = new Date(exactMs);
+    const nowYear = new Date(nowMs).getUTCFullYear();
+    const monthLabel = SHORT_MONTH_NAMES[d.getUTCMonth()];
+    return d.getUTCFullYear() === nowYear
+      ? `Updated ${monthLabel} ${d.getUTCDate()}`
+      : `Updated ${monthLabel} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  };
+
+  // 1. Exact ISO timestamp with time component
+  if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) {
+    const exactMs = Date.parse(trimmed);
+    if (Number.isFinite(exactMs)) return formatFromExactMs(exactMs);
+  }
 
   const now = new Date(nowMs);
   const nowYear = now.getUTCFullYear();
@@ -523,6 +552,20 @@ export function formatUpdatedFreshnessLabel(
   }
 
   const targetDayUtc = Date.UTC(year, monthIdx, day);
+
+  // 2. If date-only string matches the exact calendar day of our live sync timestamp,
+  //    elevate to live hour-level freshness ("Updated 3h ago" instead of "Updated Today").
+  if (syncTimestamp) {
+    const syncMs = Date.parse(syncTimestamp);
+    if (Number.isFinite(syncMs)) {
+      const sd = new Date(syncMs);
+      const syncDayUtc = Date.UTC(sd.getUTCFullYear(), sd.getUTCMonth(), sd.getUTCDate());
+      if (syncDayUtc === targetDayUtc && nowMs >= syncMs) {
+        return formatFromExactMs(syncMs);
+      }
+    }
+  }
+
   const diffDays = Math.round((nowDayUtc - targetDayUtc) / (24 * 60 * 60 * 1000));
 
   if (diffDays <= 0) return "Updated Today";

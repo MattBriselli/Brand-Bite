@@ -115,10 +115,10 @@ function formatRecencyLabel(
     };
   }
   const diffHours = Math.floor(diffMins / 60);
-  if (diffHours < 24) {
+  if (diffHours < 48) {
     return {
       text: `Updated ${diffHours}h ago`,
-      isToday: true,
+      isToday: diffHours < 24,
     };
   }
   const diffDays = Math.floor(diffHours / 24);

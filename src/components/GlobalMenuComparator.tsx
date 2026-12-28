@@ -40,11 +40,13 @@ const CATEGORY_PILL: Record<CountryMenuItem["category"], string> = {
 
 interface GlobalMenuComparatorProps {
   drops: MapDropEntry[];
+  lastSyncedAt?: string;
   onSelectCountryOnMap?: (countryCode: string) => void;
 }
 
 export function GlobalMenuComparator({
   drops,
+  lastSyncedAt,
   onSelectCountryOnMap,
 }: GlobalMenuComparatorProps) {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
@@ -439,7 +441,7 @@ export function GlobalMenuComparator({
                       <ExternalLink className="w-3 h-3 text-[var(--accent-brand)]" aria-hidden="true" />
                     </a>
                     <span className="text-[10px] font-semibold text-[var(--text-secondary)]">
-                      {formatUpdatedFreshnessLabel(profile.lastVerified, nowMs)}
+                      {formatUpdatedFreshnessLabel(profile.lastVerified, nowMs, lastSyncedAt)}
                     </span>
                   </div>
                 </div>

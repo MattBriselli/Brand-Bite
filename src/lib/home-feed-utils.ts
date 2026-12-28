@@ -63,11 +63,11 @@ export function formatRelativeRecency(
     return { short: `${diffMins}m ago`, full: `${diffMins} min ago`, isRecent: true };
   }
   const diffHours = Math.floor(diffMins / 60);
-  if (diffHours < 24) {
+  if (diffHours < 48) {
     return {
       short: `${diffHours}h ago`,
       full: `${diffHours} ${diffHours === 1 ? "hour" : "hours"} ago`,
-      isRecent: true,
+      isRecent: diffHours < 24,
     };
   }
   const diffDays = Math.floor(diffHours / 24);

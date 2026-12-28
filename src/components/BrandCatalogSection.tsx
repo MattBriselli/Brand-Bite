@@ -73,6 +73,7 @@ type CatalogSort = "for-you" | "trending" | "my-top";
 
 interface BrandCatalogSectionProps {
   catalog: BrandCatalog;
+  lastSyncedAt?: string;
 }
 
 function statusPill(item: BrandCatalogItem): { label: string; className: string } | null {
@@ -104,7 +105,7 @@ function statusPill(item: BrandCatalogItem): { label: string; className: string 
   return null;
 }
 
-export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
+export function BrandCatalogSection({ catalog, lastSyncedAt }: BrandCatalogSectionProps) {
   const { ratings, ratingsList } = useRatings();
   const { signals: tasteSignals } = useTasteSignals();
   const { watchlist, watchlistList } = useWatchlist();
@@ -524,7 +525,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
           <div className="absolute bottom-3 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-xs px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-              Interactive Menu Tracker • {formatUpdatedFreshnessLabel(catalog.lastVerifiedAt, nowMs)}
+              Interactive Menu Tracker • {formatUpdatedFreshnessLabel(catalog.lastVerifiedAt, nowMs, lastSyncedAt)}
             </span>
             <span className="rounded-full bg-[var(--accent-brand)] px-2.5 py-0.5 text-[11px] font-extrabold text-white tabular-nums shadow-xs">
               {catalog.items.length} items tracked
@@ -544,7 +545,7 @@ export function BrandCatalogSection({ catalog }: BrandCatalogSectionProps) {
                 Interactive Menu Tracker
               </span>
               <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
-                • {formatUpdatedFreshnessLabel(catalog.lastVerifiedAt, nowMs)}
+                • {formatUpdatedFreshnessLabel(catalog.lastVerifiedAt, nowMs, lastSyncedAt)}
               </span>
             </div>
           )}

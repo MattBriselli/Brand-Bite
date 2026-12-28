@@ -426,7 +426,12 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
       />
 
       {/* Interactive Ratable Product & Ongoing Drop Catalog (when configured for this brand) */}
-      {brandCatalog && <BrandCatalogSection catalog={brandCatalog} />}
+      {brandCatalog && (
+        <BrandCatalogSection
+          catalog={brandCatalog}
+          lastSyncedAt={INITIAL_LIVE_FEED.lastSyncedAt}
+        />
+      )}
 
       {/* Original BrandBite Coverage elevated above Wire Dispatches when available */}
       {brandReviews.length > 0 && (

@@ -65,9 +65,10 @@ const TIMELINE_META: Record<
 
 interface GlobalDropsMapProps {
   drops: MapDropEntry[];
+  lastSyncedAt?: string;
 }
 
-export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
+export function GlobalDropsMap({ drops: allDrops, lastSyncedAt }: GlobalDropsMapProps) {
   const [selectedCountry, setSelectedCountry] = useState<string>("ALL");
   const [hoveredCountry, setHoveredCountry] = useState<{
     name: string;
@@ -501,6 +502,7 @@ export function GlobalDropsMap({ drops: allDrops }: GlobalDropsMapProps) {
       {/* Side-by-Side Global Menu Comparisons */}
       <GlobalMenuComparator
         drops={allDrops}
+        lastSyncedAt={lastSyncedAt}
         onSelectCountryOnMap={(code) => {
           handleSelectCountry(code);
           if (typeof document !== "undefined") {

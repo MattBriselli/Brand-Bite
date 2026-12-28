@@ -5,6 +5,7 @@
  */
 import assert from "node:assert/strict";
 import {
+  formatUpdatedFreshnessLabel,
   getEndingSoonInfo,
   getPromotionFreshness,
   isStaleForPromotion,
@@ -121,7 +122,7 @@ const endingTomorrowDeal = {
 };
 const soonInfo = getEndingSoonInfo(endingTomorrowDeal, Date.UTC(2026, 11, 28, 12, 0, 0));
 assert.equal(soonInfo.isEndingSoon, true, "Deal ending Dec 29 should trigger ending-soon boost on Dec 28");
-assert.equal(soonInfo.label, "Ends tomorrow");
+assert.equal(soonInfo.label, "Ends in 41h");
 
 const notSoonDeal = getEndingSoonInfo(activeWinterDrop, Date.UTC(2026, 11, 28, 12, 0, 0));
 assert.equal(notSoonDeal.isEndingSoon, false, "Deal ending Jan 5 should not trigger 48h ending-soon on Dec 28");
@@ -129,4 +130,18 @@ assert.equal(notSoonDeal.isEndingSoon, false, "Deal ending Jan 5 should not trig
 const alreadyEndedDeal = getEndingSoonInfo(expiredDeal, Date.UTC(2026, 11, 20, 12, 0, 0));
 assert.equal(alreadyEndedDeal.isEndingSoon, false, "Expired deal must never trigger ending-soon boost");
 
-console.log("✅ Freshness Is King & Ending-Soon unit tests passed (7/7 suites).");
+// 8. Hour-first freshness labels (<48h always show hours over days)
+assert.equal(
+  formatUpdatedFreshnessLabel("Dec 28, 2026", Date.UTC(2026, 11, 28, 12, 0, 0), "2026-12-28T09:18:00Z"),
+  "Updated 2h ago"
+);
+assert.equal(
+  formatUpdatedFreshnessLabel("2026-12-27T06:00:00Z", Date.UTC(2026, 11, 28, 12, 0, 0)),
+  "Updated 30h ago"
+);
+assert.equal(
+  formatUpdatedFreshnessLabel("Dec 28, 2026", Date.UTC(2026, 11, 28, 12, 0, 0)),
+  "Updated Today"
+);
+
+console.log("✅ Freshness Is King, Ending-Soon & Hour-First unit tests passed (8/8 suites).");
