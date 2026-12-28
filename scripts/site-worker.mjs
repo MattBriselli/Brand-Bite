@@ -12,6 +12,13 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Redirect legacy / alias brand slugs to canonical brand pages
+    const normalizedPath = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+    if (normalizedPath === "/brands/churchs-texas-chicken") {
+      url.pathname = "/brands/churchs-chicken";
+      return Response.redirect(url.toString(), 301);
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
     const headers = new Headers(assetResponse.headers);
 
