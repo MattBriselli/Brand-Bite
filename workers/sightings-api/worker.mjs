@@ -6071,6 +6071,8 @@ async function buildDailyDigestReport(env) {
     searchRows,
     feedbackRows,
     dropEmailRows,
+    uiClicksTotalRows,
+    uiClicksSectionRows,
   ] = await Promise.all([
     safeQuery(
       `SELECT COALESCE(SUM(views), 0) AS views, COALESCE(SUM(visits), 0) AS visits
@@ -6121,6 +6123,16 @@ async function buildDailyDigestReport(env) {
        ORDER BY received_at DESC LIMIT 8`,
       [h24Iso]
     ),
+    safeQuery(
+      `SELECT COALESCE(SUM(clicks), 0) AS cnt FROM ui_clicks_daily WHERE day_bucket IN (?, ?)`,
+      [yesterdayStr, todayStr]
+    ),
+    safeQuery(
+      `SELECT section, SUM(clicks) AS cnt
+       FROM ui_clicks_daily WHERE day_bucket IN (?, ?)
+       GROUP BY section ORDER BY cnt DESC LIMIT 3`,
+      [yesterdayStr, todayStr]
+    ),
   ]);
 
   const pvNow = pvNowRows[0] || { views: 0, visits: 0 };
@@ -6129,6 +6141,11 @@ async function buildDailyDigestReport(env) {
   const outboundClicks = Number(outboundRows[0]?.cnt || 0);
   const promoCopies = Number(promoRows[0]?.cnt || 0);
   const newsletterSignups = Number(newsletterRows[0]?.cnt || 0);
+  const uiClicks = Number(uiClicksTotalRows[0]?.cnt || 0);
+  const topClickSections = uiClicksSectionRows.map((r) => ({
+    section: String(r.section || "page"),
+    clicks: Number(r.cnt || 0),
+  }));
 
   // Fetch GitHub Actions workflow runs (last 24h) + trend-alerts-history.json
   let ghRunsTotal = 0;
@@ -6210,6 +6227,8 @@ async function buildDailyDigestReport(env) {
     outboundClicks,
     promoCopies,
     newsletterSignups,
+    uiClicks,
+    topClickSections: topClickSections.map((s) => `${s.section} (${s.clicks})`),
     topPaths: topPathsRows.map((r) => `${r.path} (${r.views})`),
     searches: searchRows.map((r) => `${r.query_norm} (${r.cnt})`),
     ghRunsTotal,
@@ -6333,8 +6352,13 @@ async function buildDailyDigestReport(env) {
   const topArticle = topPathsRows.find((r) => r.path && r.path !== "/" && r.path !== "/live") || topPathsRows[0] || null;
   const topPageResolved = topArticle ? await resolvePageTitle(topArticle.path) : null;
 
-  const actionsTotal = cardClicks + outboundClicks + promoCopies + newsletterSignups;
+  const actionsTotal = cardClicks + outboundClicks + promoCopies + newsletterSignups + uiClicks;
+  const topSectionSummary =
+    topClickSections.length > 0
+      ? ` (top: ${topClickSections.map((s) => `${s.section.replace(/_/g, " ")} ${s.clicks}`).join(", ")})`
+      : "";
   const engagementParts = [
+    uiClicks ? `${uiClicks} UI clicks${topSectionSummary}` : null,
     outboundClicks ? `${outboundClicks} outbound` : null,
     cardClicks ? `${cardClicks} card clicks` : null,
     promoCopies ? `${promoCopies} promo copies` : null,
