@@ -190,3 +190,194 @@ export function resolveCatalogItemStatus(
 
   return item.status;
 }
+
+/**
+ * Freshness Is King — Editorial Promotion Guard:
+ * Single-day events (National Food Days, Black Friday, Christmas Day, 24h stunts, etc.)
+ * must NEVER be featured, recommended, or promoted more than 24 hours after the day ends.
+ * Explicitly expired deals/LTOs also drop out of all promotional/recommended surfaces
+ * (while remaining findable in archives and search).
+ */
+export const SINGLE_DAY_EVENT_GRACE_MS = 24 * 60 * 60 * 1000;
+
+export interface PromotableItemLike {
+  title?: string | null;
+  subtitle?: string | null;
+  excerpt?: string | null;
+  publishedAt?: string | null;
+  publishedTimestamp?: string | null;
+  ltoEndDate?: string | null;
+  quickFacts?: {
+    launchDate?: string | null;
+    endDate?: string | null;
+  } | null;
+  editorialArticle?: {
+    title?: string | null;
+    subtitle?: string | null;
+    excerpt?: string | null;
+    publishedAt?: string | null;
+    publishedTimestamp?: string | null;
+    ltoEndDate?: string | null;
+    quickFacts?: {
+      launchDate?: string | null;
+      endDate?: string | null;
+    } | null;
+  } | null;
+  tags?: string[] | null;
+}
+
+export interface PromotionFreshnessResult {
+  stale: boolean;
+  reason: "single-day-passed" | "deal-expired" | null;
+  expiredAtMs: number | null;
+}
+
+const SINGLE_DAY_EVENT_RE =
+  /\b(?:national\s+[a-z0-9'’&\-\s]{2,32}\s+day|black\s+friday|cyber\s+monday|super\s+bowl\s+sunday|free\s+cone\s+day|free\s+slurpee\s+day|7-eleven\s+day|pi\s+day|valentine['’]?s\s+day|galentine['’]?s\s+day|st\.?\s+patrick['’]?s\s+day|april\s+fools['’]?\s+day|tax\s+day|cinco\s+de\s+mayo|mother['’]?s\s+day|father['’]?s\s+day|memorial\s+day|fourth\s+of\s+july|4th\s+of\s+july|independence\s+day|labor\s+day|halloween|thanksgiving\s+day|christmas\s+eve|christmas\s+day|new\s+year['’]?s\s+eve|new\s+year['’]?s\s+day|leap\s+day|one[\s-]day[\s-]only|24[\s-]hours?\s+only|for\s+24\s+hours|today\s+only)\b/i;
+
+const FIXED_SINGLE_DAY_HOLIDAYS: Array<{ re: RegExp; month: number; day: number }> = [
+  { re: /\bnew\s+year['’]?s\s+day\b/i, month: 0, day: 1 },
+  { re: /\bvalentine['’]?s\s+day\b/i, month: 1, day: 14 },
+  { re: /\bgalentine['’]?s\s+day\b/i, month: 1, day: 13 },
+  { re: /\bpi\s+day\b/i, month: 2, day: 14 },
+  { re: /\bst\.?\s+patrick['’]?s\s+day\b/i, month: 2, day: 17 },
+  { re: /\bapril\s+fools['’]?\s+day\b/i, month: 3, day: 1 },
+  { re: /\btax\s+day\b/i, month: 3, day: 15 },
+  { re: /\bcinco\s+de\s+mayo\b/i, month: 4, day: 5 },
+  { re: /\b(?:fourth|4th)\s+of\s+july\b|\bindependence\s+day\b/i, month: 6, day: 4 },
+  { re: /\bfree\s+slurpee\s+day\b|\b7-eleven\s+day\b/i, month: 6, day: 11 },
+  { re: /\bnational\s+coffee\s+day\b/i, month: 8, day: 29 },
+  { re: /\bnational\s+taco\s+day\b/i, month: 9, day: 4 },
+  { re: /\bhalloween\b/i, month: 9, day: 31 },
+  { re: /\bnational\s+cookie\s+day\b/i, month: 11, day: 4 },
+  { re: /\bchristmas\s+eve\b/i, month: 11, day: 24 },
+  { re: /\bchristmas\s+day\b/i, month: 11, day: 25 },
+  { re: /\bnew\s+year['’]?s\s+eve\b/i, month: 11, day: 31 },
+];
+
+function endOfUsCalendarDayMs(year: number, monthIdx: number, day: number): number | null {
+  if (day < 1 || day > 31 || monthIdx < 0 || monthIdx > 11) return null;
+  const ms = Date.UTC(year, monthIdx, day + 1, 4, 59, 59);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function parseFirstCalendarDateMs(raw: string, fallbackYear: number, refMonth: number): number | null {
+  const iso = raw.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+  if (iso) {
+    return endOfUsCalendarDayMs(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+  }
+  const m = raw.match(
+    /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?\b/i
+  );
+  if (!m) return null;
+  const monthIdx = MONTHS[m[1].toLowerCase().replace(/\.$/, "")];
+  const day = Number(m[2]);
+  if (monthIdx === undefined || day < 1 || day > 31) return null;
+  let year = m[3] ? Number(m[3]) : fallbackYear;
+  if (!m[3] && refMonth >= 10 && monthIdx <= 1) year = fallbackYear + 1;
+  return endOfUsCalendarDayMs(year, monthIdx, day);
+}
+
+function parseLatestEndDateMs(raw: string, fallbackYear: number, refMonth: number): number | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) {
+    const parsed = Date.parse(trimmed);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  const isoOnly = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoOnly) {
+    return endOfUsCalendarDayMs(Number(isoOnly[1]), Number(isoOnly[2]) - 1, Number(isoOnly[3]));
+  }
+  const re =
+    /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s*[-–—]\s*(\d{1,2})(?:st|nd|rd|th)?)?(?:,?\s*(\d{4}))?\b/gi;
+  let latest: number | null = null;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(trimmed)) !== null) {
+    const monthIdx = MONTHS[match[1].toLowerCase().replace(/\.$/, "")];
+    const endDay = Number(match[3] || match[2]);
+    let year = match[4] ? Number(match[4]) : fallbackYear;
+    if (!match[4] && refMonth >= 10 && monthIdx <= 1) year = fallbackYear + 1;
+    const candidate = endOfUsCalendarDayMs(year, monthIdx, endDay);
+    if (candidate !== null && (latest === null || candidate > latest)) {
+      latest = candidate;
+    }
+  }
+  return latest;
+}
+
+export function getPromotionFreshness(
+  item: PromotableItemLike,
+  nowMs = Date.now()
+): PromotionFreshnessResult {
+  const ed = item.editorialArticle;
+  const title = (item.title || ed?.title || "").trim();
+  const subtitle = (item.subtitle || ed?.subtitle || "").trim();
+  const publishedRaw =
+    item.publishedTimestamp ||
+    ed?.publishedTimestamp ||
+    item.publishedAt ||
+    ed?.publishedAt ||
+    "";
+  const pubMs = Date.parse(publishedRaw);
+  const pubDate = Number.isFinite(pubMs) ? new Date(pubMs) : new Date(nowMs);
+  const pubYear = pubDate.getUTCFullYear();
+  const pubMonth = pubDate.getUTCMonth();
+
+  const launchDate = item.quickFacts?.launchDate || ed?.quickFacts?.launchDate || "";
+  const endDateRaw =
+    item.quickFacts?.endDate ||
+    ed?.quickFacts?.endDate ||
+    item.ltoEndDate ||
+    ed?.ltoEndDate ||
+    "";
+
+  // 1. Single-day events & food holidays: drop from ALL promotional/recommended slots >24h after the day ends
+  const eventSurfaceText = `${title} ${subtitle}`;
+  if (SINGLE_DAY_EVENT_RE.test(eventSurfaceText)) {
+    let eventEndMs =
+      parseFirstCalendarDateMs(title, pubYear, pubMonth) ??
+      (launchDate ? parseFirstCalendarDateMs(launchDate, pubYear, pubMonth) : null);
+
+    if (eventEndMs === null) {
+      for (const h of FIXED_SINGLE_DAY_HOLIDAYS) {
+        if (h.re.test(eventSurfaceText)) {
+          let year = pubYear;
+          if (pubMonth >= 10 && h.month <= 1) year = pubYear + 1;
+          else if (pubMonth <= 1 && h.month >= 10) year = pubYear - 1;
+          eventEndMs = endOfUsCalendarDayMs(year, h.month, h.day);
+          break;
+        }
+      }
+    }
+
+    if (eventEndMs === null && Number.isFinite(pubMs)) {
+      eventEndMs = endOfUsCalendarDayMs(
+        pubDate.getUTCFullYear(),
+        pubDate.getUTCMonth(),
+        pubDate.getUTCDate()
+      );
+    }
+
+    if (eventEndMs !== null && nowMs > eventEndMs + SINGLE_DAY_EVENT_GRACE_MS) {
+      return { stale: true, reason: "single-day-passed", expiredAtMs: eventEndMs };
+    }
+  }
+
+  // 2. Explicitly expired deals / LTOs (past stated endDate / ltoEndDate)
+  if (endDateRaw) {
+    const explicitEndMs = parseLatestEndDateMs(endDateRaw, pubYear, pubMonth);
+    if (explicitEndMs !== null && nowMs > explicitEndMs) {
+      return { stale: true, reason: "deal-expired", expiredAtMs: explicitEndMs };
+    }
+  }
+
+  return { stale: false, reason: null, expiredAtMs: null };
+}
+
+export function isStaleForPromotion(
+  item: PromotableItemLike,
+  nowMs = Date.now()
+): boolean {
+  return getPromotionFreshness(item, nowMs).stale;
+}

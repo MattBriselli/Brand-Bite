@@ -137,6 +137,7 @@ import {
   useWatchlist,
   type CollaborativeRec,
 } from "@/lib/taste-profile";
+import { isStaleForPromotion } from "@/lib/timeliness";
 
 interface HomeFeedProps {
   liveOnly?: boolean;
@@ -1395,6 +1396,7 @@ export function HomeFeed({
       const ageHours = Number.isFinite(ts)
         ? Math.max(0, (nowMs - ts) / (60 * 60 * 1000))
         : 24 * 30;
+      const stale = isStaleForPromotion(item, nowMs);
       const followed = isFollowedCard(item);
       const seg = brandSegmentBySlug.get(item.brandSlug.toLowerCase());
       const sameSegment = Boolean(seg && followedSegments.has(seg));
@@ -1403,17 +1405,18 @@ export function HomeFeed({
       const trendingBoost = Math.min(40, (trendingMetricsMap.get(item.id)?.score ?? 0) * 2);
       const freshnessBoost = Math.max(0, 120 - ageHours * 0.7);
       const originalBoost = item.kind === "editorial" ? 45 : 0;
+      const stalePenalty = stale ? -1500 : 0;
 
       if (followed) {
         // Fresh photo-backed drops from followed brands bubble right to the top
         const tier = ageHours <= 72 ? 1200 : ageHours <= 24 * 14 ? 750 : 250;
-        return tier + photoBoost + freshnessBoost + originalBoost + trendingBoost;
+        return tier + photoBoost + freshnessBoost + originalBoost + trendingBoost + stalePenalty;
       }
       if (sameSegment && ageHours <= 96) {
         // Peer brands in the reader's favorite segments surface just underneath
-        return 140 + photoBoost + freshnessBoost + originalBoost + trendingBoost;
+        return 140 + photoBoost + freshnessBoost + originalBoost + trendingBoost + stalePenalty;
       }
-      return photoBoost + freshnessBoost + originalBoost + trendingBoost;
+      return photoBoost + freshnessBoost + originalBoost + trendingBoost + stalePenalty;
     };
 
     const sorted =
@@ -1476,21 +1479,23 @@ export function HomeFeed({
   ]);
 
   // Top 4 diverse recent drops/Originals from the reader's followed brands for the Homepage "For You" strip
-  // Strongly prioritize items with real cover photos so the strip always looks rich and editorial
+  // Strongly prioritize fresh items with real cover photos — never spotlight expired/stale events
   const forYouSpotlightItems = useMemo(() => {
     if (followedSet.size === 0) return [];
     const hasPhoto = (item: UnifiedCardItem) =>
       Boolean(item.image) && !brokenImageIds.has(item.id);
     const matches = allUnifiedItems
-      .filter((item) =>
-        matchesFollowedBrand(
-          {
-            brandSlug: item.brandSlug,
-            crossoverBrandSlugs: item.crossoverBrandSlugs,
-            tags: item.editorialArticle?.tags || item.wireItem?.tags,
-          },
-          followedSet
-        )
+      .filter(
+        (item) =>
+          !isStaleForPromotion(item, nowMs) &&
+          matchesFollowedBrand(
+            {
+              brandSlug: item.brandSlug,
+              crossoverBrandSlugs: item.crossoverBrandSlugs,
+              tags: item.editorialArticle?.tags || item.wireItem?.tags,
+            },
+            followedSet
+          )
       )
       .sort((a, b) => {
         const aOrig = a.kind === "editorial" ? 1 : 0;
@@ -1742,7 +1747,11 @@ export function HomeFeed({
     (feedMode === "editorial" || selectedSourceId === "brandbite-editorial") &&
     ARTICLES.length === 0;
 
-  const leadEditorial = ARTICLES.find((a) => Boolean(a.image)) || ARTICLES[0] || null;
+  const leadEditorial =
+    ARTICLES.find((a) => Boolean(a.image) && !isStaleForPromotion(a, nowMs)) ||
+    ARTICLES.find((a) => Boolean(a.image)) ||
+    ARTICLES[0] ||
+    null;
   const heroItemId = leadEditorial?.id || leadWireDispatch?.id || null;
 
   const isDefaultUnfilteredFeed =
@@ -1899,11 +1908,13 @@ export function HomeFeed({
     filtersHydrated && followedBrands.length > 0 && forYouDisplayItems.length > 0;
 
   const frontPageRailItems: FrontPageRailItem[] = useMemo(() => {
-    const rawPool = isPersonalizedRail
-      ? forYouDisplayItems.map(({ item, sublabel }) => ({ item, badgeLabel: sublabel }))
-      : recommendedPicks.length > 0
-      ? recommendedPicks.map(({ item, reason }) => ({ item, badgeLabel: reason }))
-      : displayItems.slice(0, 12).map((item) => ({ item, badgeLabel: undefined }));
+    const rawPool = (
+      isPersonalizedRail
+        ? forYouDisplayItems.map(({ item, sublabel }) => ({ item, badgeLabel: sublabel }))
+        : recommendedPicks.length > 0
+        ? recommendedPicks.map(({ item, reason }) => ({ item, badgeLabel: reason }))
+        : displayItems.slice(0, 16).map((item) => ({ item, badgeLabel: undefined }))
+    ).filter((e) => Boolean(e.item) && !isStaleForPromotion(e.item, nowMs));
 
     // Photo-first ethos: prioritize stories with real article/product photos for the front-page rail
     const sourcePool = [
@@ -1958,7 +1969,10 @@ export function HomeFeed({
     const railIdSet = new Set(frontPageRailItems.map((r) => r.id));
     if (heroItemId) railIdSet.add(heroItemId);
     const candidates = displayItems.filter(
-      (item) => item.kind !== "sighting" && !railIdSet.has(item.id)
+      (item) =>
+        item.kind !== "sighting" &&
+        !railIdSet.has(item.id) &&
+        !isStaleForPromotion(item, nowMs)
     );
     // Photo-first ethos: surface fresh stories with real food/product photography first
     const withPhotos = candidates.filter(

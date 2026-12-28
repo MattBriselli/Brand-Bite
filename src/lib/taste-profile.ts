@@ -7,6 +7,10 @@ import {
   readGoogleSession,
   type GoogleUserSession,
 } from "@/lib/google-auth";
+import {
+  isStaleForPromotion,
+  type PromotableItemLike,
+} from "@/lib/timeliness";
 
 const API_BASE = "https://api.eatbrandbite.com";
 const RATINGS_STORAGE_KEY = "brandbite:item-ratings-v1";
@@ -535,13 +539,18 @@ export interface RecommendableItem {
   excerpt?: string;
   isCrossover?: boolean;
   crossoverBrandSlugs?: string[];
+  subtitle?: string | null;
+  ltoEndDate?: string | null;
+  quickFacts?: PromotableItemLike["quickFacts"];
+  editorialArticle?: PromotableItemLike["editorialArticle"];
 }
 
 /**
- * Hybrid recommendation engine:
+ * Hybrid recommendation engine (Freshness Is King):
  * - Works on Visit #1 for casual visitors via anonymous viewing habits + flavor-tag similarity
  * - Incorporates the reader's 1–5 star ratings + followed brands
  * - Seamlessly blends D1 collaborative similarity boosts when community ratings exist
+ * - Strictly excludes expired deals and passed single-day events (>24h past event day)
  */
 export function pickRecommendedItems<T extends RecommendableItem>(params: {
   items: T[];
@@ -590,6 +599,9 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
 
   for (const item of items) {
     if (item.kind === "sighting") continue;
+    // Freshness Is King: never recommend expired deals or passed single-day events (>24h past)
+    if (isStaleForPromotion(item, nowMs)) continue;
+
     const idLower = item.id.toLowerCase();
     const slug = (item.brandSlug || "").toLowerCase();
     const cat = (item.category || "").toLowerCase();
@@ -674,13 +686,14 @@ export function pickRecommendedItems<T extends RecommendableItem>(params: {
       reason = `Because you browse ${niceTag}`;
     }
 
-    // 6. Freshness, Original & Cover Photo quality weighting (prefer unread items!)
+    // 6. Freshness-first, Original & Cover Photo quality weighting (prefer brand-new unread items!)
     if (item.kind === "editorial") score += 26;
     if (hasPhoto) score += 22;
     if (item.isCrossover) score += 10;
     if (item.type === "Deal") score += 8;
-    if (ageHours <= 24) score += 14;
-    else if (ageHours <= 72) score += 8;
+    if (ageHours <= 24) score += 24;
+    else if (ageHours <= 72) score += 14;
+    else if (ageHours > 168) score -= 12;
 
     // Demote cards already opened or rated so recommendations feel fresh
     if (viewedSet.has(idLower) || ratedItemIds.has(idLower)) {

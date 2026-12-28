@@ -296,16 +296,18 @@ for (const fname of fs.readdirSync(componentsDir)) {
   }
 }
 
-// 12. Run radar-lifecycle unit regression tests
+// 12. Run radar-lifecycle & Freshness Is King unit regression tests
 const { execFileSync } = await import("node:child_process");
-try {
-  execFileSync(process.execPath, [path.join(ROOT, "scripts/test-radar-lifecycle.mjs")], {
-    stdio: "pipe",
-  });
-} catch (err) {
-  errors.push(
-    `Radar lifecycle unit tests failed: ${err?.stderr?.toString()?.trim() || err?.message || err}`
-  );
+for (const testScript of ["scripts/test-radar-lifecycle.mjs", "scripts/test-freshness.mjs"]) {
+  try {
+    execFileSync(process.execPath, [path.join(ROOT, testScript)], {
+      stdio: "pipe",
+    });
+  } catch (err) {
+    errors.push(
+      `${testScript} failed: ${err?.stderr?.toString()?.trim() || err?.message || err}`
+    );
+  }
 }
 
 if (errors.length > 0) {

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { getArticleContentTier, type ContentTierId } from "@/lib/content-tier";
+import { isStaleForPromotion } from "@/lib/timeliness";
 import { verdictBadgeClasses } from "@/lib/verdict";
 import {
   AUTH_CHANGED_EVENT,
@@ -255,8 +256,15 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
       getArticleContentTier(b).rank - getArticleContentTier(a).rank;
 
     if (sortBy === "latest") return [...base].sort(byDateDesc);
+    const byFreshnessFirst = (a: Article, b: Article) => {
+      const aStale = isStaleForPromotion(a) ? 1 : 0;
+      const bStale = isStaleForPromotion(b) ? 1 : 0;
+      return aStale - bStale;
+    };
     if (sortBy === "for-you" && followedSet.size > 0) {
       return [...base].sort((a, b) => {
+        const freshDiff = byFreshnessFirst(a, b);
+        if (freshDiff !== 0) return freshDiff;
         const aFol = matchesFollowedBrand(a, followedSet) ? 1 : 0;
         const bFol = matchesFollowedBrand(b, followedSet) ? 1 : 0;
         if (bFol !== aFol) return bFol - aFol;
@@ -270,6 +278,8 @@ export function ReviewsIndexClient({ articles }: ReviewsIndexClientProps) {
       });
     }
     return [...base].sort((a, b) => {
+      const freshDiff = byFreshnessFirst(a, b);
+      if (freshDiff !== 0) return freshDiff;
       const tierDiff = byTierDesc(a, b);
       if (tierDiff !== 0) return tierDiff;
       const countDiff =

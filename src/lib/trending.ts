@@ -6,6 +6,10 @@ import {
   isNonProductionHost,
   isOwnerAnalyticsSession,
 } from "@/lib/telemetry";
+import {
+  isStaleForPromotion,
+  type PromotableItemLike,
+} from "@/lib/timeliness";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_SIGHTINGS_API_URL || "https://api.eatbrandbite.com/sightings"
@@ -179,7 +183,7 @@ export async function fetchTrendingClicks(
   return clicks;
 }
 
-export interface TrendingCandidate {
+export interface TrendingCandidate extends PromotableItemLike {
   id: string;
   title?: string;
   brandSlug: string;
@@ -188,7 +192,7 @@ export interface TrendingCandidate {
   type: string;
   kind: "editorial" | "wire" | "sighting";
   image?: string | null;
-  editorialArticle?: { slug: string };
+  editorialArticle?: PromotableItemLike["editorialArticle"] & { slug: string };
 }
 
 export interface TrendingMetrics {
@@ -198,6 +202,7 @@ export interface TrendingMetrics {
   comments: number;
   distinctSources48h: number;
   reasonLabel: string;
+  isStale?: boolean;
 }
 
 function toSlugKey(item: TrendingCandidate): string {
@@ -290,6 +295,9 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
         item.title || ""
       );
     const qualityGuardPoints = isAmbulanceChasing ? -32 : 0;
+    // Freshness Is King: never promote expired deals or passed single-day events (>24h past)
+    const stale = isStaleForPromotion(item, now);
+    const freshnessGuardPoints = stale ? -120 : 0;
 
     const score =
       buzzPoints +
@@ -299,10 +307,13 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
       recencyPoints +
       typePoints +
       photoPoints +
-      qualityGuardPoints;
+      qualityGuardPoints +
+      freshnessGuardPoints;
 
     let reasonLabel = "Notable drop";
-    if (item.kind === "editorial" && (upvotes >= 1 || comments >= 1 || clicks >= 2)) {
+    if (stale) {
+      reasonLabel = "Archive";
+    } else if (item.kind === "editorial" && (upvotes >= 1 || comments >= 1 || clicks >= 2)) {
       reasonLabel = "Trending Original";
     } else if (upvotes >= 3 || comments >= 2) {
       reasonLabel = "Community favorite";
@@ -329,6 +340,7 @@ export function computeTrendingMetricsMap<T extends TrendingCandidate>(
       comments,
       distinctSources48h,
       reasonLabel,
+      isStale: stale,
     });
   }
 
@@ -356,6 +368,7 @@ export function pickTopTrendingItems<T extends TrendingCandidate>(
         reasonLabel: "Notable drop",
       },
     }))
+    .filter((entry) => !entry.metrics.isStale)
     .sort((a, b) => {
       if (b.metrics.score !== a.metrics.score) {
         return b.metrics.score - a.metrics.score;

@@ -6,6 +6,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import { ARTICLES } from "@/data/articles";
 import { ReviewArticleView } from "@/components/ReviewArticleView";
 import { buildArticleMetaDescription, buildArticleSeoTitle } from "@/lib/seo";
+import { isStaleForPromotion } from "@/lib/timeliness";
 
 interface ReviewDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -133,14 +134,22 @@ export default async function ReviewDetailPage({ params }: ReviewDetailPageProps
       ? toNavCard(orderedArticles[currentIndex + 1])
       : null;
 
+  const nowMs = Date.now();
   const relatedArticles = orderedArticles
-    .filter((a) => a.slug !== article.slug)
+    .filter((a) => a.slug !== article.slug && !isStaleForPromotion(a, nowMs))
     .map((candidate) => {
       let score = 0;
       if (candidate.brandSlug === article.brandSlug) score += 6;
       if (candidate.category === article.category) score += 3;
       const sharedTags = candidate.tags.filter((t) => article.tags.includes(t)).length;
       score += sharedTags * 2;
+      const candMs = Date.parse(candidate.publishedTimestamp || candidate.publishedAt);
+      const ageDays = Number.isFinite(candMs)
+        ? Math.max(0, (nowMs - candMs) / (24 * 60 * 60 * 1000))
+        : 999;
+      if (ageDays <= 7) score += 5;
+      else if (ageDays <= 21) score += 2;
+      else if (ageDays > 45) score -= 4;
       return { candidate, score };
     })
     .sort((a, b) => {
