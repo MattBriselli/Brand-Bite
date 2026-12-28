@@ -4953,7 +4953,7 @@ export default {
       });
     }
 
-    if (url.pathname === "/health") {
+    if ((url.pathname === "/" || url.pathname === "/health") && (request.method === "GET" || request.method === "HEAD")) {
       return jsonResponse(request, { ok: true, service: "brandbite-sightings-api" });
     }
 
