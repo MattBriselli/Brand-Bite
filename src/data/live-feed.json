@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-28T01:14:14.630Z",
-  "totalItems": 3395,
+  "lastSyncedAt": "2026-12-28T03:17:59.997Z",
+  "totalItems": 3398,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 5
+      "count": 4
     },
     {
       "id": "nosh",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 6
     },
     {
       "id": "burger-taco-wire",
@@ -382,6 +382,45 @@
     }
   ],
   "items": [
+    {
+      "id": "tastingtable-7db529f5e17e",
+      "title": "11 Things McDonald's Did 10x Better In The '80s",
+      "url": "https://www.tastingtable.com/2352268/mcdonalds-better-80s-explained/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-28T01:20:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Back in the 1980s, McDonald's was more affordable, colorful, and playful. Times have changed, but these are a few things we wish would come back to the chain.",
+      "image": "https://www.tastingtable.com/img/gallery/11-things-mcdonalds-did-10x-better-in-the-80s/l-intro-1797864376.jpg",
+      "tags": [
+        "Food History",
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "tastingtable-a3ddada1be8b",
+      "title": "Reese's White Chocolate Peanut Butter Cups Couldn't Beat This Rival Brand In Our Taste Test",
+      "url": "https://www.tastingtable.com/2352652/white-chocolate-peanut-butter-cups-reeses-vs-justins/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-28T01:00:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Reese's",
+      "brandSlug": "reeses",
+      "type": "Review",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reese's may be the name known for peanut butter cups, but when the lining is coated in white chocolate, another brand is the only one thst matters.",
+      "image": "https://www.tastingtable.com/img/gallery/reeses-white-chocolate-peanut-butter-cups-couldnt-beat-this-rival-brand-in-our-taste-test/l-intro-1797643754.jpg",
+      "tags": [
+        "Shopping Tips"
+      ]
+    },
     {
       "id": "cpg-breakfast-snacks-bevs-wire-01c6e266ab80",
       "title": "The article argues Hershey may appeal more to d... - Pluang",
@@ -36492,6 +36531,23 @@
       "tags": []
     },
     {
+      "id": "coffee-sweets-wire-8a0722930aee",
+      "title": "Starbucks winter menu arrives Jan. 4 with new drinks and food - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxORlZmV2E4N3RiZ0xiSEFNYzBvU0h6eUw2LUZRd2MxZ2NvWVZ0UkxSRU5fT003OUhBelZ5Z3RZR3RfTHc3NWtVeUowQXJjTzgyc3RDQXdpVVlPVzZJeFliUUtiMHZ0cE1UZFNSVG50TWhzMXlaYUVFVG1aV20taE9yc29CQ3Jzb0FGM00td0IzRm1USXFzYTFiVVdVYmw5QW42cXZIWg?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "publishedFormatted": "Dec 7, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "diners-casual-wire-959db36100ea",
       "title": "Denny’s Accused of Coordinating Menu Prices With Help of AI Tool - Bloomberg Law News",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNT3NsTVNBSW1OQlU4NlBnV2w5YlpSc1hoemdhZlBrYmxwNjFsakV2dzFrQ2h2TVRQaFd3VVdlYkFNVUVGU1dZaGJzUENjc215ZVJfV05BTVNybFYyTjg3OHBNdFJmZEZROHh6WEQzUUVwajJCWmFaaGRQT0hkVjBkMVROa3prWDIyZUM5WEtiRnRJdHRPaUFoT2VIeFpfZENHMkNUNGd3?oc=5",
@@ -36539,23 +36595,6 @@
       "type": "News",
       "category": "Chicken & Wings",
       "excerpt": "Reported by Fox News • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "coffee-sweets-wire-8a0722930aee",
-      "title": "Starbucks winter menu arrives Jan. 4 with new drinks and food - Starbucks",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxORlZmV2E4N3RiZ0xiSEFNYzBvU0h6eUw2LUZRd2MxZ2NvWVZ0UkxSRU5fT003OUhBelZ5Z3RZR3RfTHc3NWtVeUowQXJjTzgyc3RDQXdpVVlPVzZJeFliUUtiMHZ0cE1UZFNSVG50TWhzMXlaYUVFVG1aV20taE9yc29CQ3Jzb0FGM00td0IzRm1USXFzYTFiVVdVYmw5QW42cXZIWg?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-07T08:00:00.000Z",
-      "publishedFormatted": "Dec 7, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Starbucks • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -45883,6 +45922,23 @@
       ]
     },
     {
+      "id": "pizza-subs-wire-f20779c989b5",
+      "title": "Subway Cookies Become Hypnotic in Brand Platform's Launch — LBB - LBB - Little Black Book",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5oQ3RfOHRmM3NjUFRWV3kzRUlrYThzMlBkd2VDNTZ0NGZ3THpLU0dSOGVNZ0YwWGdDbFUtX1FZeWQ1eWkwOERQTjFSckl1X1FGcTRadW9WNHEwUEVqN1Rfc3dOWWFTTXVtTWpmeUd2N1BVZ3puWVl6RHpvS0pWMDg?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Little Black Book • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "coffee-sweets-wire-db7245f97e4d",
       "title": "Dunkin' adds to holiday menu with Peppermint Mocha, Sugar Cookie drinks - Burlington Free Press",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYmQ3aWtGZGdzdG5TdE90U0VreVZ5d0xwMzFCYnNYU09pMG9YSmt2aGhjMmJabGQ0V3dFRmFVdkZ2V214cU5MWUFaR3lib1JBenZhTFA2S3l3cjh4Tm1OQXhfc1FSckFQOGNqdzNjOW1RWUdibER0YXBJQ2E3eXoxc3BoY3pkX2ZUZElrejg4b3lqMlV0cHFsNHJSM2tuN3UzMmdKN2ptYzdTVEtHQUJsRXlodmFoYWNTc3hyRFNkbUI0cEhhR0FTdmsyNHptTzFQeVBUZA?oc=5",
@@ -45958,23 +46014,6 @@
       "type": "News",
       "category": "Pizza & Italian",
       "excerpt": "Reported by Yahoo Finance • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "pizza-subs-wire-f20779c989b5",
-      "title": "Subway Cookies Become Hypnotic in Brand Platform's Launch — LBB - LBB - Little Black Book",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5oQ3RfOHRmM3NjUFRWV3kzRUlrYThzMlBkd2VDNTZ0NGZ3THpLU0dSOGVNZ0YwWGdDbFUtX1FZeWQ1eWkwOERQTjFSckl1X1FGcTRadW9WNHEwUEVqN1Rfc3dOWWFTTXVtTWpmeUd2N1BVZ3puWVl6RHpvS0pWMDg?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Little Black Book • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -58316,6 +58355,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-30T13:11:16.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-fc84a66716c2",
+      "title": "Fried Chicken & Biscuits in Aynor, SC | Bojangles 2780 US-501, Aynor, SC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOV19IUGU0b3pDNmlSMmFPMU9sZF9PUUhGcUZCazhwZFRnMUdNSjNMZHRnOUUtNEJaei12c3Q0ZkhWdUJIWFJ1bFhOTXBLLWdUS21HOXV1Y0RQS1NLREpidDVPbW9WUjRxQVdfWHpEamFhdUNnR1ktYXlpSWhXOFY2bg?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T10:29:46.000Z",
       "publishedFormatted": "Oct 30, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
