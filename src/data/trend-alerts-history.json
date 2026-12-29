@@ -135,6 +135,28 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-29",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "brandeating-4e3c147a3919",
+      "brandSlug": "krispy-kreme",
+      "crossoverBrandSlugs": [
+        "krispy-kreme"
+      ],
+      "category": "Cookies & Sweets",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "krispy-kreme-cinnamon-roll-2026-biscoff-cookie-crumbles-2026-12-29",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNOyzandcQn3exEjT4eLBbKHZcKhk-PkPYTT32aXrKUPwoaqbvp1Irte5_2HbxstkXYWrSwb1jXwvdwH44EtuEBADdDFYo1OafuoORLbvV0TrM-N2e4YYp2qPRPQCh0ARutRAAoYP9Euz77kQhrotJ_G6UZeoKnw9QzVrQmjSCOg7N4FB4xiDaJm1gsBM/w800-h500-p-k-no-nu/krispy-kreme-biscoff-cinnamon-roll.jpg",
+      "label": "Krispy Kreme — Krispy Kreme Launches New Cinnamon Roll with Biscoff Cookie Crumbles",
+      "publishedIds": {
+        "instagram": "18409326073200943",
+        "threads": "18194471590423692",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5sxa5mpkm2c"
+      },
+      "postedAt": "2026-12-29T15:17:28.265Z"
+    },
+    {
       "date": "2026-12-28",
       "slot": "evening",
       "kind": "trend",
@@ -2071,6 +2093,12 @@
       "threads": "18127033133589144",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5rbitfzcw2y",
       "postedAt": "2026-12-28T23:15:58.292Z"
+    },
+    "krispy-kreme-cinnamon-roll-2026-biscoff-cookie-crumbles-2026-12-29": {
+      "instagram": "18409326073200943",
+      "threads": "18194471590423692",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5sxa5mpkm2c",
+      "postedAt": "2026-12-29T15:17:28.265Z"
     }
   }
 }
