@@ -431,28 +431,49 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     : `${seriesBrand} (${formatEtDateDisplay(todayEt)})`;
   let subtitle = `Today's edition of The Daily Bite: verified drops, deals, and menu news across ${(trend.brandSlugs || []).length || "multiple"} chains and brands.`;
 
-  // Pick distinct-brand food items (excluding non-food noise) and actually read their source pages
+  // Pick distinct-brand food items (excluding non-food noise), preferring direct publisher URLs
+  // over news.google.com redirect stubs so the synthesizer gets full article facts instead of headlines.
+  const prioritizedMatched = [...matched].sort((a, b) => {
+    const aDirect = a?.url && !/^https?:\/\/news\.google\.com\//i.test(a.url) ? 1 : 0;
+    const bDirect = b?.url && !/^https?:\/\/news\.google\.com\//i.test(b.url) ? 1 : 0;
+    if (bDirect !== aDirect) return bDirect - aDirect;
+    const aImg = a?.image ? 1 : 0;
+    const bImg = b?.image ? 1 : 0;
+    return bImg - aImg;
+  });
+
   const seenBrands = new Set();
   const chosenItems = [];
-  for (const m of matched) {
+  for (const m of prioritizedMatched) {
     if (isNonFoodNoise(m)) continue;
     const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
     if (bSlug && seenBrands.has(bSlug)) continue;
     if (bSlug) seenBrands.add(bSlug);
     chosenItems.push(m);
-    if (chosenItems.length >= 5) break;
+    if (chosenItems.length >= 6) break;
   }
 
-  // Only attach a single brandSlug if the trend genuinely covers just 1 brand; multi-brand roundups use "industry-wire"
-  const primaryBrandSlug =
-    seenBrands.size === 1 ? [...seenBrands][0] : "industry-wire";
-
-  const readResults = await Promise.all(
+  const rawReadResults = await Promise.all(
     chosenItems.map(async (m) => {
       const extracted = await fetchFullArticleText(m.url);
       return { item: m, extracted };
     })
   );
+
+  // Drop thin headline-only stubs whenever we have at least 2 full-text readable sources
+  const richReadResults = rawReadResults.filter(
+    (r) => String(r.extracted?.fullText || "").trim().length >= 180
+  );
+  const readResults = (richReadResults.length >= 2 ? richReadResults : rawReadResults).slice(0, 5);
+
+  // Only attach a single brandSlug if the final roundup genuinely covers just 1 brand
+  const finalBrandSlugs = new Set(
+    readResults
+      .map((r) => (isRecognizedBrand(r.item) ? r.item.brandSlug : null))
+      .filter(Boolean)
+  );
+  const primaryBrandSlug =
+    finalBrandSlugs.size === 1 ? [...finalBrandSlugs][0] : "industry-wire";
 
   const allPromoCodes = Array.from(
     new Set(readResults.flatMap((r) => r.extracted?.promoCodes || []))

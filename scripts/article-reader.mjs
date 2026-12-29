@@ -20,8 +20,10 @@ const BOILERPLATE_PARA_RE =
 const SOURCE_REPRINT_PREFIX_RE =
   /^(?:this story was originally published on [^.]+\.\s*)?(?:to receive daily news and insights,\s*subscribe to [^.]+\.\s*)?/i;
 
+// Require explicit promo/discount/coupon/offer/use/enter/with context and an UPPERCASE/digit code token
+// so phrases like "ZIP code stock" or "dress code" never trigger false-positive promo codes.
 const PROMO_CODE_RE =
-  /\b(?:promo|discount|coupon|offer)?\s*code\s*[:\s"“'`]*([A-Z0-9]{4,18})\b/gi;
+  /\b(?:(?:promo|discount|coupon|offer|voucher|redemption)\s+code|(?:use|enter|with|apply)\s+code)\s*(?:is\s*)?[:\s"“'`]*([A-Z0-9][A-Z0-9-]{2,17})\b/g;
 
 const PROMO_STOPWORDS = new Set([
   "CODE",
@@ -48,6 +50,14 @@ const PROMO_STOPWORDS = new Set([
   "ENTER",
   "APPLY",
   "CHECKOUT",
+  "STOCK",
+  "STORE",
+  "LOCAL",
+  "AREA",
+  "POSTAL",
+  "ITEMS",
+  "NONE",
+  "NULL",
 ]);
 
 export function isNonFoodNoise(item) {
@@ -235,10 +245,13 @@ function extractBodyImagesFromHtml(html) {
 
 export function extractPromoCodes(text = "") {
   const found = new Set();
-  for (const match of String(text).matchAll(PROMO_CODE_RE)) {
-    const code = (match[1] || "").trim().toUpperCase();
-    if (code.length >= 4 && code.length <= 18 && !PROMO_STOPWORDS.has(code)) {
-      found.add(code);
+  // Match keyword case-insensitively while requiring the extracted code token itself to be uppercase/digits
+  const re = new RegExp(PROMO_CODE_RE.source, "gi");
+  for (const match of String(text).matchAll(re)) {
+    const rawCode = (match[1] || "").trim();
+    if (!/^[A-Z0-9][A-Z0-9-]{2,17}$/.test(rawCode)) continue;
+    if (rawCode.length >= 4 && rawCode.length <= 18 && !PROMO_STOPWORDS.has(rawCode)) {
+      found.add(rawCode);
     }
   }
   return Array.from(found).slice(0, 4);
