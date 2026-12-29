@@ -328,6 +328,87 @@ export async function fetchFullArticleText(url) {
   }
 }
 
+const NUTRITION_COUNT_RE =
+  /\b(?:\d[\d,]*(?:\.\d+)?\s*(?:calories?|kcals?)|\d[\d,]*(?:\.\d+)?\s*(?:g|grams?)\s+(?:of\s+)?(?:protein|(?:saturated\s+|trans\s+|total\s+)?fat|(?:added\s+)?sugars?|(?:net\s+|total\s+)?carbs?|(?:total\s+)?carbohydrates?)|nutrition\s+facts)\b/gi;
+
+export function stripNutritionCounts(value = "") {
+  if (typeof value !== "string" || !value) return "";
+  let out = value
+    // Remove parentheticals containing only nutrition counts/punctuation
+    .replace(/\(([^()]*)\)/g, (match, inner) => {
+      const stripped = inner.replace(NUTRITION_COUNT_RE, "").replace(/[,;/\s·–—-]+/g, "").trim();
+      return stripped ? match : "";
+    })
+    // Remove individual calorie, macro, and "Nutrition Facts" tokens
+    .replace(NUTRITION_COUNT_RE, "")
+    // Clean up orphaned connectors & punctuation left behind
+    .replace(/\(\s*[,;/\s·–—-]*\)/g, "")
+    .replace(/([:*])\s*(?:[,;]\s*)+(?:and\s+)?/g, "$1 ")
+    .replace(/(?:^|\s)(?:,\s*){2,}/g, ", ")
+    .replace(/,\s*(?:and\s+)?(?=[.;:!?]|$)/g, "")
+    .replace(/\b(?:with|has|packs|contains|at)\s*(?:,\s*)+(?=(?:and\s+)?(?:costs?|around|\$))/gi, "")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
+  // If stripping left a dangling leading comma/conjunction after a bold label (e.g. "**Item:** and costs $2"), tidy it
+  out = out.replace(/(\*\*[^*]+:\*\*)\s*(?:[,;]+\s*)?(?:and\s+)?/gi, "$1 ");
+  return out.replace(/\s{2,}/g, " ").trim();
+}
+
+function sanitizeQuickFacts(qf) {
+  if (!qf || typeof qf !== "object") return undefined;
+  const cleaned = {};
+  for (const [key, val] of Object.entries(qf)) {
+    if (typeof val === "string") {
+      const next = stripNutritionCounts(val);
+      if (next) cleaned[key] = next;
+    } else if (Array.isArray(val)) {
+      const nextArr = val
+        .map((entry) => {
+          if (typeof entry === "string") return stripNutritionCounts(entry);
+          if (entry && typeof entry === "object") {
+            const copy = { ...entry };
+            for (const [k, v] of Object.entries(copy)) {
+              if (typeof v === "string") copy[k] = stripNutritionCounts(v);
+            }
+            return copy;
+          }
+          return entry;
+        })
+        .filter(Boolean);
+      if (nextArr.length > 0) cleaned[key] = nextArr;
+    } else if (val !== undefined && val !== null) {
+      cleaned[key] = val;
+    }
+  }
+  return Object.keys(cleaned).length > 0 ? cleaned : undefined;
+}
+
+function sanitizeSections(sections) {
+  if (!Array.isArray(sections)) return undefined;
+  const cleaned = sections
+    .map((sec) => {
+      if (!sec || typeof sec !== "object") return null;
+      const next = { ...sec };
+      if (typeof next.heading === "string") {
+        next.heading = stripNutritionCounts(next.heading);
+      }
+      if (Array.isArray(next.items)) {
+        next.items = next.items.map((item) => stripNutritionCounts(String(item || ""))).filter(Boolean);
+      }
+      if (Array.isArray(next.tryItems)) {
+        next.tryItems = next.tryItems.map((item) => stripNutritionCounts(String(item || ""))).filter(Boolean);
+      }
+      if (Array.isArray(next.skipItems)) {
+        next.skipItems = next.skipItems.map((item) => stripNutritionCounts(String(item || ""))).filter(Boolean);
+      }
+      return next;
+    })
+    .filter(Boolean);
+  return cleaned.length > 0 ? cleaned : undefined;
+}
+
 /**
  * Calls BrandBite's Cloudflare Workers AI endpoint to synthesize a punchy,
  * click-worthy headline + full-context, zero-clickbait article body from
@@ -380,32 +461,36 @@ export async function synthesizeRichArticle({
         ((Array.isArray(data.sections) && data.sections.length >= 1) ||
           (Array.isArray(data.body) && data.body.length >= 3))
       ) {
-        const cleanSubtitle = String(data.subtitle || "")
-          .replace(SOURCE_REPRINT_PREFIX_RE, "")
-          .replace(/\s+/g, " ")
-          .trim();
-        const cleanTldr = String(data.tldr || "")
-          .replace(SOURCE_REPRINT_PREFIX_RE, "")
-          .replace(/\.,(?=\S)/g, ". ")
-          .replace(/\s+/g, " ")
-          .trim();
+        const cleanTitle = stripNutritionCounts(data.title.trim());
+        const cleanSeoTitle = stripNutritionCounts(String(data.seoTitle || "").trim()) || undefined;
+        const cleanSubtitle = stripNutritionCounts(
+          String(data.subtitle || "")
+            .replace(SOURCE_REPRINT_PREFIX_RE, "")
+            .replace(/\s+/g, " ")
+            .trim()
+        );
+        const cleanTldr = stripNutritionCounts(
+          String(data.tldr || "")
+            .replace(SOURCE_REPRINT_PREFIX_RE, "")
+            .replace(/\.,(?=\S)/g, ". ")
+            .replace(/\s+/g, " ")
+            .trim()
+        );
+        const cleanQuickFacts = sanitizeQuickFacts(data.quickFacts);
+        const cleanSections = sanitizeSections(data.sections);
+        const cleanBody = Array.isArray(data.body)
+          ? data.body
+              .map((p) => stripNutritionCounts(String(p).replace(/\.,(?=\S)/g, ". ").trim()))
+              .filter(Boolean)
+          : [];
         return {
-          title: data.title.trim(),
-          seoTitle: String(data.seoTitle || "").trim() || undefined,
+          title: cleanTitle,
+          seoTitle: cleanSeoTitle,
           subtitle: cleanSubtitle,
           ...(cleanTldr.length >= 24 ? { tldr: cleanTldr } : {}),
-          quickFacts:
-            data.quickFacts && typeof data.quickFacts === "object" && Object.keys(data.quickFacts).length > 0
-              ? data.quickFacts
-              : undefined,
-          ...(Array.isArray(data.sections) && data.sections.length > 0
-            ? { sections: data.sections }
-            : {}),
-          body: Array.isArray(data.body)
-            ? data.body
-                .map((p) => String(p).replace(/\.,(?=\S)/g, ". ").trim())
-                .filter(Boolean)
-            : [],
+          quickFacts: cleanQuickFacts,
+          ...(cleanSections ? { sections: cleanSections } : {}),
+          body: cleanBody,
           synthesizedByAi: true,
         };
       }
