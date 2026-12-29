@@ -239,6 +239,32 @@ if (Array.isArray(autoOriginals)) {
     if (FORBIDDEN_COPY_RE.test(fullText)) {
       errors.push(`Forbidden editorial copy in auto-originals.json (${o.slug})`);
     }
+    if (/\b\d{2,4}\s*calories\b|\bNutrition Facts\b/i.test(fullText)) {
+      errors.push(`Calorie/nutrition count violation in auto-originals.json (${o.slug})`);
+    }
+    if (/^https?:\/\//i.test(o.quickFacts?.whereToGet || "")) {
+      errors.push(`Raw URL in quickFacts.whereToGet in auto-originals.json (${o.slug}): ${o.quickFacts.whereToGet}`);
+    }
+    if (/\[https?:\/\/[^\]]+\]\(https?:\/\//.test(fullText)) {
+      errors.push(`Raw URL used as markdown link text in auto-originals.json (${o.slug})`);
+    }
+    if (/`CODE`\s+not\s+required|\*\*Promo Code:\*\*\s*None/i.test(fullText)) {
+      errors.push(`Negative/fake promo-code filler in auto-originals.json (${o.slug})`);
+    }
+    if (
+      Array.isArray(o.sections) &&
+      o.sections.some(
+        (s) =>
+          !(Array.isArray(s?.items) && s.items.length > 0) &&
+          !(Array.isArray(s?.tryItems) && s.tryItems.length > 0) &&
+          !(Array.isArray(s?.skipItems) && s.skipItems.length > 0)
+      )
+    ) {
+      errors.push(`Empty section in auto-originals.json (${o.slug})`);
+    }
+    if (o.publishedAt >= "2026-12-01" && /\bJan(?:uary)?\s+2026\b/i.test(o.seoTitle || "")) {
+      errors.push(`Stale "Jan 2026" in seoTitle in auto-originals.json (${o.slug}): ${o.seoTitle}`);
+    }
   }
 }
 

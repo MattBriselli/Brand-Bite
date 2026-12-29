@@ -1,0 +1,42 @@
+name: 24h Editorial Quality Audit
+
+on:
+  schedule:
+    # One-shot check after the next 24h of scheduled posts (Dec 30, 13:00 UTC / 8:00 AM EST / 2:00 PM CET)
+    - cron: "0 13 30 12 *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Lookback window in hours (default 26)"
+        required: false
+        default: "26"
+      dry_run:
+        description: "Log report without emailing"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  audit-and-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Run 24h editorial quality audit and email report
+        env:
+          DROP_EMAILS_API_TOKEN: ${{ secrets.DROP_EMAILS_API_TOKEN }}
+          AUDIT_HOURS: ${{ github.event.inputs.hours || '26' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/audit-recent-posts.mjs --hours "$AUDIT_HOURS" --dry-run
+          else
+            node scripts/audit-recent-posts.mjs --hours "$AUDIT_HOURS" --send
+          fi

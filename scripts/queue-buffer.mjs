@@ -205,9 +205,15 @@ function cleanEditorialMeta(text = "") {
 function clampMetaAtWord(text = "", maxLen = 158) {
   const clean = cleanEditorialMeta(text);
   if (clean.length <= maxLen) return clean;
-  const slice = clean.slice(0, maxLen - 1);
-  const lastSpace = slice.lastIndexOf(" ");
-  let cut = lastSpace >= Math.floor(maxLen * 0.6) ? slice.slice(0, lastSpace) : slice;
+  const slice = clean.slice(0, maxLen);
+  // Prefer ending cleanly at a full sentence boundary rather than mid-clause "…"
+  const lastPeriod = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("! "), slice.lastIndexOf("? "));
+  if (lastPeriod >= Math.floor(maxLen * 0.52)) {
+    return slice.slice(0, lastPeriod + 1).trim();
+  }
+  const trimmed = clean.slice(0, maxLen - 1);
+  const lastSpace = trimmed.lastIndexOf(" ");
+  let cut = lastSpace >= Math.floor(maxLen * 0.6) ? trimmed.slice(0, lastSpace) : trimmed;
   // Never end awkwardly on a dangling conjunction/preposition like ", and…" or "with…"
   let prev = "";
   while (cut !== prev && cut.length > 30) {
@@ -294,8 +300,13 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, pr
   });
 
   if (synthesized) {
-    finalTitle = synthesized.title;
-    if (synthesized.seoTitle) seoTitle = synthesized.seoTitle;
+    // Single-brand articles should never start with "The Daily Bite:" (reserved for multi-brand roundups)
+    finalTitle = String(synthesized.title || finalTitle)
+      .replace(/^The\s+Daily\s+Bite\s*[:\-–—]\s*/i, "")
+      .trim();
+    if (synthesized.seoTitle) {
+      seoTitle = String(synthesized.seoTitle).replace(/\s*\([^)]*$/, "").replace(/[,;:\-–—\s]+$/, "").trim();
+    }
     if (synthesized.subtitle) finalSubtitle = cleanEditorialMeta(synthesized.subtitle);
     if (synthesized.tldr) tldr = synthesized.tldr;
     if (synthesized.quickFacts) quickFacts = synthesized.quickFacts;
@@ -348,6 +359,18 @@ function normalizePromoFields(quickFacts, fallbackCodes = []) {
   }
   return { verifiedCode: primary, quickFacts: nextQuickFacts };
 }
+
+  // Reclassify year-end retrospectives ("every new menu item ... dropped in 2026") out of active LTOs
+  const isRetrospective = /\bevery\s+new\s+menu\s+item\b|\beverything\s+.*\bdropped\s+in\s+20\d{2}\b|\byear\s+in\s+review\b/i.test(
+    `${rawSourceTitle} ${finalTitle}`
+  );
+  if (isRetrospective) {
+    articleType = "News";
+    if (quickFacts) {
+      delete quickFacts.endDate;
+      delete quickFacts.launchDate;
+    }
+  }
 
   const normalizedPromo = normalizePromoFields(quickFacts, extracted?.promoCodes || []);
   const verifiedCode = normalizedPromo.verifiedCode;
@@ -528,10 +551,15 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
   });
 
   const formatDailyBiteTitle = (rawTitle) => {
-    const stripped = String(rawTitle || "")
+    let stripped = String(rawTitle || "")
       .replace(/\s*\((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s*\d{4}\)\s*$/i, "")
       .replace(/^The\s+Daily\s+Bite\s*[:\-–—]\s*/i, "")
       .trim();
+    // Collapse awkward double "&" like "A & B & C" -> "A, B & C"
+    const ampParts = stripped.split(/\s+&\s+/);
+    if (ampParts.length >= 3) {
+      stripped = `${ampParts.slice(0, -1).join(", ")} & ${ampParts[ampParts.length - 1]}`;
+    }
     return isDailyRoundupSeries ? `The Daily Bite: ${stripped}` : stripped || title;
   };
 

@@ -3697,22 +3697,35 @@ async function handleSynthesizeArticleRequest(request, env) {
     return jsonResponse(request, { ok: false, error: "Missing source content" }, 400);
   }
 
+  const nowDate = new Date();
+  const currentMonthYear = nowDate.toLocaleDateString("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    year: "numeric",
+  });
+  const currentFullDate = nowDate.toLocaleDateString("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
   const systemPrompt = [
-    "You are an editor for BrandBite (eatbrandbite.com), a friendly, upbeat, ultra-scannable fast-food & snack news site.",
+    `You are an editor for BrandBite (eatbrandbite.com), a friendly, upbeat, ultra-scannable fast-food & snack news site. Today's date is ${currentFullDate} (${currentMonthYear}).`,
     "RULES:",
-    "1. HEADLINE (`title`): Write a specific, high-intent, click-worthy headline (45 to 85 chars) that matches what real food fans search for: lead with Brand + Specific Menu Item/Offer + Key Hook/Year (e.g., 'Krispy Kreme Rudolph Doughnuts (2026): Flavors, Dates & Where to Find'). For multi-brand daily roundups (`mode: 'roundup'`), ALWAYS frame it as our recurring series starting with 'The Daily Bite: ' followed by the 2 to 3 sharpest drops/deals joined cleanly with '&' (e.g., 'The Daily Bite: Burger King Peanuts Menu, Arby’s BOGO & Shake Shack Free Shack') — NEVER output a raw comma-separated list with a parenthetical date like '(Dec 5, 2026)'. NEVER write vague generic titles or copy first-person 'I Tried...' headlines.",
-    "2. SEO TITLE (`seoTitle`): Provide a crisp 48 to 58 character Google Search title that front-loads the exact Brand + Item + Intent + Month/Year. No '| BrandBite' suffix.",
-    "3. META SUBTITLE (`subtitle`): Write a concrete, scannable 135 to 155 character summary packed with verified specifics — exact item/flavor names, prices, launch/end dates, and any verified promo code. NEVER write vague fluff, publisher boilerplate, or mention missing info (never say 'no promo code available' or 'prices not specified' — simply omit fields that aren't in the source).",
+    "1. HEADLINE (`title`): Write a specific, high-intent, click-worthy headline (45 to 85 chars) that matches what real food fans search for: lead with Brand + Specific Menu Item/Offer + Key Hook/Year (e.g., 'Krispy Kreme Rudolph Doughnuts (2026): Flavors, Dates & Where to Find'). For multi-brand daily roundups (`mode: 'roundup'`), ALWAYS frame it as our recurring series starting with 'The Daily Bite: ' followed by the 2 to 3 sharpest drops/deals joined cleanly as 'A, B & C' (NEVER two '&' symbols and NEVER a parenthetical date like '(Dec 5, 2026)'). For single-brand posts (`mode: 'single'`), NEVER start the title with 'The Daily Bite:'. NEVER write vague generic titles or copy first-person 'I Tried...' headlines.",
+    `2. SEO TITLE (\`seoTitle\`): Provide a complete, untruncated 45 to 58 character Google Search title that front-loads the exact Brand + Item + Intent + ${currentMonthYear} (NEVER write a past month/year like 'Jan 2026' and NEVER chop a word mid-way like 'Decemb'). No '| BrandBite' suffix.`,
+    "3. META SUBTITLE (`subtitle`): Write ONE complete, scannable sentence under 148 characters (ending cleanly with a period, NEVER trailing off mid-clause with '…') packed with verified specifics — exact item/flavor names, prices, launch/end dates, and any verified promo code. NEVER write vague fluff, publisher boilerplate, reader shoutouts ('spotted by Robbie'), or mention missing info (NEVER say 'no promo code available', 'prices not announced', 'CODE not required', or 'no dairy-free' — simply omit fields that aren't in the source).",
     "4. 10-SECOND TAKEAWAY (`tldr`): Write 1 to 2 ultra-punchy sentences (max 280 chars) that give a skimmer the entire story immediately: exact item/drop, standout flavors, and any stated price, dates, or verified promo code (in backticks like `CODE`). If price or promo code isn't stated, omit it completely — NEVER write 'no promo code available' or 'prices not specified'. ZERO filler intros like 'The holiday season is upon us'.",
     "5. QUICK FACTS (`quickFacts`): Extract ONLY explicitly verified facts from the source text into {\"launchDate\":null,\"endDate\":null,\"price\":null,\"promoCode\":null,\"whereToGet\":null,\"dietaryNote\":null}. Use null for anything not stated in the source — never guess. `whereToGet` MUST be a short human-readable place (e.g., 'Participating Burger King locations & the BK app'), NEVER a raw URL like 'https://bk.com'. Put dairy-free / oat-milk / plant-based / gluten-free notes into `dietaryNote` when relevant.",
     "6. SCANNABLE SECTIONS (`sections`): Instead of a wall of prose paragraphs, organize the article into 2 to 3 crisp, skimmable sections! Each section is either:",
     "   - A bulleted breakdown: {\"heading\":\"Full Flavor Lineup\",\"style\":\"list\",\"items\":[\"**Item Name:** Concrete details, price, flavor notes...\", ...]} (2 to 5 tight bullets, each starting with a **Bold Label:**).",
     "   - OR, when the source ranks/compares hits vs. misses or try vs. skip: {\"heading\":\"Quick Verdict: Worth Buying vs. Skip\",\"style\":\"try-skip\",\"tryItems\":[\"**Item:** Why it hits...\"],\"skipItems\":[\"**Item:** Why to skip...\"]}.",
     "   For `mode: 'roundup'`, include one bulleted section covering each story's concrete deal/drop (exact item names, prices, dates, official retailer link, and promo code in backticks if verified). Add a second section ONLY if there are concrete dates, promo codes, or redemption steps — NEVER write generic filler like 'Check Availability', 'Verify deals at your local store', or 'Use Official Apps'. Leave `quickFacts.price` as `null` on multi-brand roundups so one item's price isn't misread as applying to every brand.",
-    "7. CLOSING BODY (`body`): Return 1 short, useful closing paragraph with natural markdown links to the actual retailer/brand URLs and the specific source article URLs (NEVER link bare root publisher homepages when a specific article URL is given, and NEVER write generic filler like 'Stay up-to-date on the latest fast food and snack news with BrandBite' or 'Ultimately, it depends on individual preferences').",
-    "8. RETAILER & DUPE CLARITY: When Store A sells a dupe, lookalike, or rival version of Brand B's product (e.g., Costco selling a dupe of Starbucks' Bearista cup), ALWAYS credit Store A as the seller in the headline, bullets, and brand links — NEVER label it as Brand B's product or link to Brand B instead of Store A.",
-    "9. DAIRY-FREE / OAT-MILK WATCH: Whenever covering ice cream, milkshakes, lattes, cold foam, creamers, or dairy desserts, explicitly highlight any dairy-free, plant-based, or oat-milk option in `quickFacts.dietaryNote` (or note briefly if no dairy-free/oat-milk version was announced yet — never fabricate options).",
-    "10. ATTRIBUTION & GUARDRAILS: Never fabricate facts, prices, dates, promo codes, or first-hand tasting notes. Never write vague teasers like 'adds 3 new items' without naming them if the names are in the source; skip a story if you have no real details. Attribute outlet taste tests clearly (e.g., 'According to Delish...'). STRICTLY NEVER include calorie, fat, sodium, or sugar counts. Never mention 'Snack Wire'. Never use jargon like 'LTO' or 'CPG' — write 'limited-time' or 'snack'.",
+    "7. CLOSING BODY (`body`): Return 1 short, useful closing paragraph with natural markdown links using clean brand/publisher names (NEVER raw URLs as link text like '[https://culvers.com](https://culvers.com)' and NEVER link Brand A's name to Brand B's domain!). Link to the specific source article URL when given (not a bare publisher homepage). NEVER write AI clichés like 'Happy ordering!', 'offering something for every taste and preference', 'Stay up-to-date on the latest fast food and snack news with BrandBite', or 'Ultimately, it depends on individual preferences'.",
+    "8. RETAILER & DUPE CLARITY: When Store A sells a dupe, lookalike, or rival version of Brand B's product (e.g., Costco selling a dupe of Starbucks' Bearista cup), ALWAYS credit Store A as the seller in the headline, bullets, and brand links — NEVER label it as Brand B's product or link to Brand B instead of Store A. And in head-to-head comparisons, make sure `whereToGet` and official links match the actual featured/winning brand(s) as plain store names (NEVER a raw `https://...` URL in `whereToGet`).",
+    "9. DAIRY-FREE / OAT-MILK WATCH: Whenever covering ice cream, milkshakes, lattes, cold foam, creamers, or dairy desserts, explicitly highlight any dairy-free, plant-based, or oat-milk option in `quickFacts.dietaryNote` (never fabricate options; omit on non-dairy snacks/slurpees).",
+    "10. ATTRIBUTION & HARD GUARDRAILS: Never fabricate facts, prices, dates, promo codes, or first-hand tasting notes. Never write vague teasers like 'adds 3 new items' without naming them if the names are in the source; skip a story if you have no real details. Never copy tipster/reader first names ('spotted by Robbie') from source blogs. Attribute outlet taste tests clearly (e.g., 'According to Delish...'). STRICTLY NEVER include calorie, fat, protein, carb, fiber, sodium, or sugar counts or a Nutrition Facts section. Never put a negative/skip verdict inside `tryItems`. Never mention 'Snack Wire'. Never use jargon like 'LTO' or 'CPG' — write 'limited-time' or 'snack'.",
     '11. OUTPUT FORMAT: Respond ONLY with valid JSON: {"title":"...","seoTitle":"...","subtitle":"...","tldr":"...","quickFacts":{"launchDate":null,"endDate":null,"price":null,"promoCode":null,"whereToGet":null,"dietaryNote":null},"sections":[{"heading":"...","style":"list","items":["**Label:** ..."]}],"body":["closing para with official brand & source links"]}',
   ].join("\n");
 
@@ -3767,25 +3780,54 @@ async function handleSynthesizeArticleRequest(request, env) {
       const jsonMatch = cleanedRaw.match(/\{[\s\S]*\}/);
       if (!jsonMatch) continue;
       const parsed = JSON.parse(jsonMatch[0]);
+      const sanitizeProse = (text) =>
+        String(text || "")
+          .replace(/\.,(?=\S)/g, ". ")
+          .replace(/\[https?:\/\/(?:www\.)?([^\]/]+)[^\]]*\]\((https?:\/\/[^)]+)\)/gi, "[$1]($2)")
+          .replace(/`CODE`\s+not\s+required[^.!?]*[.!?]?/gi, "")
+          .replace(/,?\s*spotted by [A-Z][a-z]+(?:\s+[A-Z]\.?)?/g, "")
+          .replace(/,?\s*with no (?:verified )?promo code(?: available| found)?/gi, "")
+          .replace(/,?\s*prices? not (?:yet )?(?:announced|specified)/gi, "")
+          .replace(/\s*Happy ordering!?\s*/gi, " ")
+          .replace(/\s*Stay up-to-date on the latest fast food and snack news with BrandBite\.?\s*/gi, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const SLOP_BULLET_RE =
+        /(?:^|\*\*)\s*(?:Promo Code|Check Availability|Use Official Apps|Check Your Local Store|Official Website)\s*:?\*\*.*(?:None|Verify deals|Order ahead|Check your local|for more information)/i;
+      const NUTRITION_HEADING_RE = /\b(?:nutrition\s+facts?|calories|macros)\b/i;
+      const NUTRITION_BULLET_RE =
+        /^\*\*(?:Calories|Protein|Fat|Carbs|Carbohydrates|Fiber|Sugar|Sodium)\s*:?\*\*\s*\d/i;
+
       const cleanedSections = Array.isArray(parsed?.sections)
         ? parsed.sections
             .slice(0, 4)
             .map((sec) => {
               if (!sec || typeof sec !== "object") return null;
               const heading = cleanText(sec.heading || "", 80);
-              if (!heading) return null;
+              if (!heading || NUTRITION_HEADING_RE.test(heading)) return null;
               const style = sec.style === "try-skip" ? "try-skip" : "list";
               if (style === "try-skip") {
                 const tryItems = Array.isArray(sec.tryItems)
                   ? sec.tryItems
-                      .map((item) => String(item || "").replace(/\.,(?=\S)/g, ". ").trim())
-                      .filter((item) => item.length >= 12)
+                      .map((item) => sanitizeProse(item))
+                      .filter(
+                        (item) =>
+                          item.length >= 12 &&
+                          !SLOP_BULLET_RE.test(item) &&
+                          !NUTRITION_BULLET_RE.test(item)
+                      )
                       .slice(0, 6)
                   : [];
                 const skipItems = Array.isArray(sec.skipItems)
                   ? sec.skipItems
-                      .map((item) => String(item || "").replace(/\.,(?=\S)/g, ". ").trim())
-                      .filter((item) => item.length >= 12)
+                      .map((item) => sanitizeProse(item))
+                      .filter(
+                        (item) =>
+                          item.length >= 12 &&
+                          !SLOP_BULLET_RE.test(item) &&
+                          !NUTRITION_BULLET_RE.test(item)
+                      )
                       .slice(0, 6)
                   : [];
                 if (tryItems.length === 0 && skipItems.length === 0) return null;
@@ -3793,8 +3835,14 @@ async function handleSynthesizeArticleRequest(request, env) {
               }
               const items = Array.isArray(sec.items)
                 ? sec.items
-                    .map((item) => String(item || "").replace(/\.,(?=\S)/g, ". ").trim())
-                    .filter((item) => item.length >= 12)
+                    .map((item) => sanitizeProse(item))
+                    .filter(
+                      (item) =>
+                        item.length >= 12 &&
+                        !SLOP_BULLET_RE.test(item) &&
+                        !NUTRITION_BULLET_RE.test(item) &&
+                        !/\bpromo code:\s*none\b/i.test(item)
+                    )
                     .slice(0, 6)
                 : [];
               if (items.length === 0) return null;
@@ -3804,14 +3852,26 @@ async function handleSynthesizeArticleRequest(request, env) {
         : [];
       const cleanedBody = Array.isArray(parsed?.body)
         ? parsed.body
-            .map((p) => String(p || "").replace(/\.,(?=\S)/g, ". ").trim())
-            .filter((p) => p.length >= 20)
+            .map((p) => sanitizeProse(p))
+            .filter(
+              (p) =>
+                p.length >= 20 &&
+                !/offering something for every taste and preference/i.test(p)
+            )
         : [];
-      const cleanedTldr = String(parsed?.tldr || "")
-        .replace(/\.,(?=\S)/g, ". ")
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 340);
+      const cleanedTldr = sanitizeProse(parsed?.tldr || "").slice(0, 340);
+      const cleanedSubtitle = sanitizeProse(parsed?.subtitle || "");
+      let cleanedSeoTitle = cleanText(parsed?.seoTitle || "", 62);
+      // Guard against stale year hallucination (e.g. "Jan 2026" in late 2026)
+      if (
+        nowDate.getUTCMonth() >= 10 &&
+        new RegExp(`\\bJan(?:uary)?\\s+${nowDate.getUTCFullYear()}\\b`, "i").test(cleanedSeoTitle)
+      ) {
+        cleanedSeoTitle = cleanedSeoTitle.replace(
+          new RegExp(`\\bJan(?:uary)?\\s+${nowDate.getUTCFullYear()}\\b`, "gi"),
+          currentMonthYear
+        );
+      }
 
       if (
         typeof parsed?.title === "string" &&
@@ -3826,8 +3886,9 @@ async function handleSynthesizeArticleRequest(request, env) {
                 .filter(
                   ([k, v]) =>
                     Boolean(v) &&
-                    !/^(null|none|n\/a|unknown|tbd|not specified|not announced)$/i.test(v) &&
-                    !(k === "whereToGet" && /^https?:\/\/\S+$/i.test(v))
+                    !/^(null|none|n\/a|unknown|tbd|not specified|not announced|code)$/i.test(v) &&
+                    !(k === "whereToGet" && /^https?:\/\/\S+$/i.test(v)) &&
+                    !(mode === "roundup" && k === "price")
                 )
             )
           : null;
@@ -3837,8 +3898,8 @@ async function handleSynthesizeArticleRequest(request, env) {
             ok: true,
             model,
             title: parsed.title.trim(),
-            seoTitle: cleanText(parsed.seoTitle || "", 68),
-            subtitle: String(parsed.subtitle || "").trim(),
+            seoTitle: cleanedSeoTitle,
+            subtitle: cleanedSubtitle,
             ...(cleanedTldr.length >= 24 ? { tldr: cleanedTldr } : {}),
             ...(quickFacts && Object.keys(quickFacts).length > 0 ? { quickFacts } : {}),
             ...(cleanedSections.length > 0 ? { sections: cleanedSections } : {}),
@@ -5044,6 +5105,10 @@ export default {
 
     if (url.pathname === "/admin/daily-digest") {
       return handleDailyDigestRequest(request, env, url);
+    }
+
+    if (url.pathname === "/admin/send-editorial-audit") {
+      return handleSendEditorialAuditRequest(request, env);
     }
 
     if (url.pathname === "/admin/click-stats") {
@@ -6538,4 +6603,87 @@ async function handleDailyDigestRequest(request, env, url) {
   const force = url.searchParams.get("force") === "1" || url.searchParams.get("force") === "true";
   const result = await sendDailyDigestEmail(env, { dryRun, force });
   return jsonResponse(request, result, result.ok ? 200 : 500, { "Cache-Control": "no-store" });
+}
+
+async function handleSendEditorialAuditRequest(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405);
+  }
+  const expectedGh = (env.GH_WORKFLOW_TOKEN || "").trim();
+  const expectedDrop = (env.DROP_EMAILS_API_TOKEN || "").trim();
+  const authHeader = (request.headers.get("Authorization") || "")
+    .replace(/^Bearer\s+/i, "")
+    .trim();
+  const adminHeader = (request.headers.get("X-Admin-Token") || "").trim();
+  const provided = authHeader || adminHeader;
+
+  const valid =
+    Boolean(provided) &&
+    ((expectedGh && provided === expectedGh) ||
+      (expectedDrop && provided === expectedDrop));
+  if (!valid) {
+    return jsonResponse(request, { ok: false, error: "Unauthorized" }, 401);
+  }
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 60000) {
+      return jsonResponse(request, { ok: false, error: "Payload too large" }, 413);
+    }
+    body = JSON.parse(raw);
+  } catch {
+    return jsonResponse(request, { ok: false, error: "Invalid JSON" }, 400);
+  }
+
+  const subject = cleanText(body?.subject || "[BrandBite] 24h Editorial Quality Audit", 160);
+  const text = String(body?.text || "").trim();
+  const html = String(body?.html || "").trim();
+  if (!text) {
+    return jsonResponse(request, { ok: false, error: "Missing email text" }, 400);
+  }
+
+  const toEmail =
+    (env?.DIGEST_TO_EMAIL || env?.FEEDBACK_TO_EMAIL || "").trim() || "mattbriselli@gmail.com";
+  const fromEmail = "digest@eatbrandbite.com";
+  const msgId = `editorial-audit-${Date.now()}`;
+  let sent = false;
+
+  if (env?.FEEDBACK_EMAIL && typeof env.FEEDBACK_EMAIL.send === "function") {
+    try {
+      const { EmailMessage } = await import("cloudflare:email");
+      const rawMime = buildFeedbackMime({
+        from: fromEmail,
+        fromName: "BrandBite Editorial Audit",
+        to: toEmail,
+        replyTo: "digest@eatbrandbite.com",
+        subject,
+        text,
+        html: html || undefined,
+        messageId: msgId,
+      });
+      await env.FEEDBACK_EMAIL.send(new EmailMessage(fromEmail, toEmail, rawMime));
+      sent = true;
+    } catch (mimeErr) {
+      try {
+        await env.FEEDBACK_EMAIL.send({
+          from: { email: fromEmail, name: "BrandBite Editorial Audit" },
+          to: toEmail,
+          replyTo: "digest@eatbrandbite.com",
+          subject,
+          text,
+        });
+        sent = true;
+      } catch (structErr) {
+        console.error("Editorial audit email send failed:", mimeErr, structErr);
+      }
+    }
+  }
+
+  return jsonResponse(
+    request,
+    { ok: sent, sent, to: toEmail, subject },
+    sent ? 200 : 500,
+    { "Cache-Control": "no-store" }
+  );
 }
