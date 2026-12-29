@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-29T00:17:57.501Z",
-  "totalItems": 3483,
+  "lastSyncedAt": "2026-12-29T03:17:57.776Z",
+  "totalItems": 3491,
   "archivedItems": 3,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 7
+      "count": 6
     },
     {
       "id": "burger-taco-wire",
@@ -74,7 +74,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Carl%27s+Jr%22+OR+%22Hardee%27s%22+OR+%22Freddy%27s%22+OR+%22Checkers+%26+Rally%27s%22+OR+%22White+Castle%22+OR+%22Del+Taco%22+OR+%22Chipotle%22+OR+%22Qdoba%22+OR+%22Portillo%27s%22+OR+%22Habit+Burger%22+OR+%22Smashburger%22+OR+%22Taco+John%27s%22)+(menu+OR+launch)+-hockey+-AHL+-NHL+-stock+-%22comp+growth%22+-%22Five+Nights%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 23
+      "count": 22
     },
     {
       "id": "chicken-wings-wire",
@@ -114,7 +114,7 @@
       "url": "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 22
+      "count": 20
     },
     {
       "id": "trader-joes-new-drops",
@@ -242,7 +242,7 @@
       "url": "https://www.thetakeout.com/feed/",
       "homepage": "https://www.thetakeout.com",
       "status": "ok",
-      "count": 9
+      "count": 10
     },
     {
       "id": "dailymeal",
@@ -382,6 +382,168 @@
     }
   ],
   "items": [
+    {
+      "id": "tastingtable-ac4ccf03faeb",
+      "title": "Roast Beef Sandwich Lovers Will Fall For This Midwest Fast Food Chain",
+      "url": "https://www.tastingtable.com/2354381/midwest-fast-food-roast-beef-sandwich-lions-choice/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-29T03:00:00.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Arby's",
+      "brandSlug": "arbys",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "A lot of people, when they think about roast beef sandwiches, they think about Arby's, but that's not the only place that makes roast beef sandwiches.",
+      "image": "https://www.tastingtable.com/img/gallery/roast-beef-sandwich-lovers-will-fall-for-this-midwest-fast-food-chain/l-intro-1797963864.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "sporked-7ac217c9e9be",
+      "title": "These 2 Red Bull Flavors Are Being Discontinued In 2027",
+      "url": "https://sporked.com/article/these-2-red-bull-flavors-are-being-discontinued-in-2027/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-29T02:14:09.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Red Bull",
+      "brandSlug": "red-bull",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "When it comes to energy drinks, it seems to me one of the hottest topics where individuals who enjoy them are extraordinarily brand loyal and have very specific tastes and preferences that they don’t stray from.",
+      "image": "https://sporked.com/wp-content/uploads/2024/12/NEWS_PINK-REDBULL-UPDATE_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Beverages",
+        "Drink",
+        "2027"
+      ]
+    },
+    {
+      "id": "sporked-0fc33ecc5dc2",
+      "title": "New Reese’s Treats Were Just Spotted At Target",
+      "url": "https://sporked.com/article/new-reeses-treats-were-just-spotted-at-target/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-29T01:54:36.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Reese's",
+      "brandSlug": "reeses",
+      "type": "Review",
+      "category": "Chips & Crisps",
+      "excerpt": "When it comes to the holiday season, it feels like everything all revolves around the December holidays, namely Christmas and New Year’s. And while there are hordes of people all over the world who celebrate different holidays all throughout the year, the term the holidays generally makes you think of those two things.",
+      "image": "https://sporked.com/wp-content/uploads/2026/03/NEWS_EASTER-REESES-NEWS-2026_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Candy",
+        "Cookies",
+        "Desserts"
+      ]
+    },
+    {
+      "id": "sporked-ff437efb5c33",
+      "title": "We Tried The Cookie Dough Cookie From Crumbl",
+      "url": "https://sporked.com/article/we-tried-the-cookie-dough-cookie-from-crumbl/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-29T01:20:38.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Crumbl",
+      "brandSlug": "crumbl",
+      "type": "Review",
+      "category": "Chips & Crisps",
+      "excerpt": "It’s New Year’s at Crumbl and that means one thing: one final menu with this format to ring in the new year before big change hits the stores. And so, in honor of making the most of returning favorites while Crumbl still functions in the same capacity as we know it, we thought we would try one of the cookies that we’ve seen come back time and time again…",
+      "image": "https://sporked.com/wp-content/uploads/2026/12/crumbl-cookie-dough-cookie.jpg",
+      "tags": [
+        "Restaurants",
+        "Candy",
+        "Cookies",
+        "December Holidays"
+      ]
+    },
+    {
+      "id": "mashed-748fe6a11603",
+      "title": "Changes Coming To Dutch Bros In 2027",
+      "url": "https://www.mashed.com/2358494/changes-coming-to-dutch-bros-2027/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-29T01:03:00.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Dutch Bros Coffee",
+      "brandSlug": "dutch-bros",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "The coffee chain that's in 28 states (so far) is prepared to hit the ground running in 2027 - and we're here for it.",
+      "image": "https://www.mashed.com/img/gallery/changes-coming-to-dutch-bros-in-2027/l-intro-1798496618.jpg",
+      "tags": [
+        "News",
+        "Facts",
+        "Coffee Shops"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-0f5550769bb4",
+      "title": "Taco Bell fans have 9 days left to enter its $23,500 giveaway - TheStreet",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNc3BsbjlfSDFmcFJZSF9ndGVCSjR3a2pwUTVUenFPaERSa25jYkdXb1FZUXRLZ3c2b2pTT3ZYRWFRbDNmdEZuYk1UQ3JXWVRNQUk4aXA2bFh1cHk0Q0lKRUFneFZVV3JIN091SUVOMEl5V3pJejF3cldGajJPMW5GbFN6bU56YWwtQ2s1a2ptbDMyY0Zqd3hpOEZETHRNdkRDVnY2RmRyMW5XUVBQcmFHMndfVDFwTjRkMmNKVGNB?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-29T00:47:00.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Deal",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by TheStreet • Filed under Taco Bell (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "thetakeout-23a1b5659469",
+      "title": "10 Most Overhyped Items On Trader Joe's Shelves",
+      "url": "https://www.thetakeout.com/2356238/overhyped-items-trader-joes/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-29T00:40:00.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "While lots of Trader Joe's items have their devoted fans, others just don't live up to the hype, according to some customers who have tried them.",
+      "image": "https://www.thetakeout.com/img/gallery/10-most-overhyped-items-on-trader-joes-shelves/l-intro-1798125307.jpg",
+      "tags": [
+        "Stores And Chains"
+      ]
+    },
+    {
+      "id": "tastingtable-16f3d7a5014c",
+      "title": "9 Discontinued Burger King Breakfast Items You Might Never Get To Try Again",
+      "url": "https://www.tastingtable.com/2355295/discontinued-burger-king-breakfast-menu-items/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-29T00:20:00.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "From enormous omelet sandwiches to glazed donut holes, Burger King has retired some curious breakfast items. Here's a look at what disappeared from the menu.",
+      "image": "https://www.tastingtable.com/img/gallery/9-discontinued-burger-king-breakfast-items-you-might-never-get-to-try-again/l-intro-1798039590.jpg",
+      "tags": [
+        "Food History",
+        "Fast Food"
+      ]
+    },
     {
       "id": "thetakeout-52d6c843d7b0",
       "title": "10 Best Aldi Meat Finds Of 2026",
@@ -590,9 +752,9 @@
       ]
     },
     {
-      "id": "burger-taco-wire-df256eb08eb0",
+      "id": "burger-taco-wire-a800fe3b3107",
       "title": "Taco Bell fans divided as chain adds 3 value menu items under $3, drops 3 staples - Fox News",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbTFpdU82TnNPQ3k3S0J2WGh0ek9aTXJBaExfb2JwU3lPblZGWmRhRXNtZi1LMEpPWHhNUUJvQmRtSThNN0JVVjc4LWN1MS1YMFpBa29DT2NZNGNrMS1WdmJvWTV1QTlqODgxd0dSZTNGVzJYUzZhOWNMWjZNbW5XOVk5MTgxMnU4ZXBwT2FOcDJvUWpPYWQ1ODQ5Z25BZlcwTjRXenQ3R3Izcm5teElicNIBtgFBVV95cUxQaEhjaXdNNzdNUlJfOVFBODlTVDA4cTh0b1EzZ3NoaXFGb3B2cGVXYllSZDMwU3huRmI5anZ0YXdqbHJvSy1vOE1HM3hrS0FPVGtOY3d1OVBidGpzVkJRZG55QzZhcy0yRVlKT2JvLTFRa0d3QnZWNkNpRkZVSmF0Y3R4MDNMTjJkTkNSNzVpLVRGb0pxczRSQ2VvMWpubklNS01TdXdELV80MnA4aGZhSHJNNDd2QQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbTFpdU82TnNPQ3k3S0J2WGh0ek9aTXJBaExfb2JwU3lPblZGWmRhRXNtZi1LMEpPWHhNUUJvQmRtSThNN0JVVjc4LWN1MS1YMFpBa29DT2NZNGNrMS1WdmJvWTV1QTlqODgxd0dSZTNGVzJYUzZhOWNMWjZNbW5XOVk5MTgxMnU4ZXBwT2FOcDJvUWpPYWQ1ODQ5Z25BZlcwTjRXenQ3R3Izcm5teElicA?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -1775,6 +1937,25 @@
       ]
     },
     {
+      "id": "thetakeout-ecfbe8ae731f",
+      "title": "Why Your Aldi Doesn't Carry All The Cool New Items You See Online (You're Not Imagining It)",
+      "url": "https://www.thetakeout.com/2354107/why-aldi-items-vary-by-location/",
+      "sourceId": "thetakeout",
+      "sourceName": "The Takeout",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "publishedFormatted": "Dec 28, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "New Aldi Finds go viral online constantly, but you might not always see them at your local store. Here's why Aldi's offerings vary from store to store.",
+      "image": "https://www.thetakeout.com/img/gallery/why-your-aldi-doesnt-carry-all-the-cool-new-items-you-see-online-youre-not-imagining-it/l-intro-1797890218.jpg",
+      "tags": [
+        "Stores And Chains"
+      ]
+    },
+    {
       "id": "sporked-33937a7f0c8f",
       "title": "This New KFC Merch Is A Must For Chicken Lovers",
       "url": "https://sporked.com/article/kfc-valentines-day-plushies/",
@@ -1794,25 +1975,6 @@
         "Seasonal",
         "Valentine's Day",
         "Fast Food"
-      ]
-    },
-    {
-      "id": "thetakeout-ecfbe8ae731f",
-      "title": "Why Your Aldi Doesn't Carry All The Cool New Items You See Online (You're Not Imagining It)",
-      "url": "https://www.thetakeout.com/2354107/why-aldi-items-vary-by-location/",
-      "sourceId": "thetakeout",
-      "sourceName": "The Takeout",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-28T12:00:00.000Z",
-      "publishedFormatted": "Dec 28, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "New Aldi Finds go viral online constantly, but you might not always see them at your local store. Here's why Aldi's offerings vary from store to store.",
-      "image": "https://www.thetakeout.com/img/gallery/why-your-aldi-doesnt-carry-all-the-cool-new-items-you-see-online-youre-not-imagining-it/l-intro-1797890218.jpg",
-      "tags": [
-        "Stores And Chains"
       ]
     },
     {
@@ -47539,6 +47701,23 @@
       ]
     },
     {
+      "id": "chicken-wings-wire-d22c8e34ed22",
+      "title": "I Tried the KFC Dune Meal, and My Favorite Part Was Dessert - Taste of Home",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13Y2J1M1dYdlE5TFdNX09IdXVBV1R1ZUZhS1NoRWdYMXpVaEtUaEFJUV9nekVxOXRUVEhhVVgxRU1VMTRRVGx5cmIyMHc2ajVIZ1hKRjhzckl2ZlNvT0t3MnJha1VnWGl5?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "publishedFormatted": "Dec 2, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Taste of Home • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-fec64bbae111",
       "title": "Domino’s Pizza customers have a problem heading into 2027 - Yahoo Finance",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQN0JqOGpQWGRkNVVzWDN6cTRRSXc5amdFSmZSZGg1UG5USm1LMEN3WlpaU2xvczBxb2FiN2t6THFTUUwxSVJQR05IOURjaFY5TXZxaE9VZF9OQUlucnpYcG9jdTItdWdvdnVRU2ZaTXFZRWx2VUx1R2xURWx0bWNkYVpnVTE0TE0tOUx5eF95Q0hjVkdCaV9BTHMtQUtaSU9rSmFidTh3?oc=5",
@@ -47667,23 +47846,6 @@
         "dunkin",
         "insomnia-cookies"
       ]
-    },
-    {
-      "id": "chicken-wings-wire-d22c8e34ed22",
-      "title": "I Tried the KFC Dune Meal, and My Favorite Part Was Dessert - Taste of Home",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13Y2J1M1dYdlE5TFdNX09IdXVBV1R1ZUZhS1NoRWdYMXpVaEtUaEFJUV9nekVxOXRUVEhhVVgxRU1VMTRRVGx5cmIyMHc2ajVIZ1hKRjhzckl2ZlNvT0t3MnJha1VnWGl5?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "publishedFormatted": "Dec 2, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Taste of Home • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "coffee-sweets-wire-43a2ec2b891f",
@@ -62863,23 +63025,6 @@
       ]
     },
     {
-      "id": "regional-burger-mexican-wire-e13b074bb329",
-      "title": "Chipotle to place apprentice managers in all company-owned locations - Restaurant Dive",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSjlERmJvQ2x3S0pGc1ROdHZnOUtKZVhKWlE3NVVLbUN6WDlKcklYcFM2NVh2bldWNmtNa0xaUGM3TEpwV1RvTHF3bFg0T2x6eGZLb0R0N21LRERTeEtHeGllcXBQbUVyWTZkd09lSG5RSHFmVVNSYjlVbXBjZlhDdEstanZxOVJVbmprUklia1BsX1BL?oc=5",
-      "sourceId": "regional-burger-mexican-wire",
-      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-09-16T07:00:00.000Z",
-      "publishedFormatted": "Sep 16, 2026",
-      "brand": "Chipotle",
-      "brandSlug": "chipotle",
-      "type": "News",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by Restaurant Dive • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-1390fbbb5d9c",
       "title": "Kevin Morby Drops New Song “PBJ” and Van Leeuwen Ice Cream Flavor - Pitchfork",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWDZVZ1NqN00yYjFHQjc5QWZJQ2lZUGkxX29FbjNua1Zxam0tR2hPVkdyNGppR2luSm11TWhRdmpVNFdqMzBaOGVOZDY4Rmw1ZXhBTnhpNVJ5QUx1WVN4dURqSW5xeHNUc3JkeDNycERDZW9oVi1tcjkweGpVeDJCbU5tNkVIZzU2Uk4ySWNxSncyWjV3cUJV?oc=5",
@@ -62893,6 +63038,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Pitchfork • Filed under Van Leeuwen (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "regional-burger-mexican-wire-e13b074bb329",
+      "title": "Chipotle to place apprentice managers in all company-owned locations - Restaurant Dive",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSjlERmJvQ2x3S0pGc1ROdHZnOUtKZVhKWlE3NVVLbUN6WDlKcklYcFM2NVh2bldWNmtNa0xaUGM3TEpwV1RvTHF3bFg0T2x6eGZLb0R0N21LRERTeEtHeGllcXBQbUVyWTZkd09lSG5RSHFmVVNSYjlVbXBjZlhDdEstanZxOVJVbmprUklia1BsX1BL?oc=5",
+      "sourceId": "regional-burger-mexican-wire",
+      "sourceName": "Sliders, Regional Burgers & Mexican Wire",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-09-16T07:00:00.000Z",
+      "publishedFormatted": "Sep 16, 2026",
+      "brand": "Chipotle",
+      "brandSlug": "chipotle",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Restaurant Dive • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -63492,23 +63654,6 @@
       "tags": []
     },
     {
-      "id": "cult-grocery-snacks-wire-12794aba3611",
-      "title": "6 Aldi Fresh Seafood Items Worth Every Penny And 3 To Skip - Daily Meal",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9taU9IRWlPdk1ITkRRVnVZd3pSQk9SSkFYWjlrTUFZOHpmbXZNOGRNT2tORTZKSU9RNlBnWGVGZVFQZ0pzekhtUVRqeURGZzNocjZ2dl9oY2toZmI5SUxHNVdYZ2dPTGNRYWtBTVo5RlZFdEl4ZjJPbVN3?oc=5",
-      "sourceId": "cult-grocery-snacks-wire",
-      "sourceName": "Cult Grocery, Convenience & Snack Drops",
-      "sourceBadgeColor": "#0d9488",
-      "publishedAt": "2026-08-30T07:00:00.000Z",
-      "publishedFormatted": "Aug 30, 2026",
-      "brand": "Aldi",
-      "brandSlug": "aldi",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Daily Meal • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "international-menu-drops-wire-d122098b27b1",
       "title": "KFC Japan Just Put A Ridiculous Amount Of Eggs On One Sandwich - Sporked",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbDdfSDRxWThXbzJFbVA1TC14dUItdmFhZFlqTVZHYVlIdW5kby02dzVlOVNyUFFRVzRzYUt6V3h0R1hxV3NheEhLWks2aXBiOVUySndNMVhycU5GZW5ZTU9Kb0NmQm1UZzhuUlVjb0NKeWVlUDF2NzY5X1lYbzN2eGVwOU0xWS10QnhCSHBSY0g3bW14S2c?oc=5",
@@ -63522,6 +63667,23 @@
       "type": "News",
       "category": "Chicken & Wings",
       "excerpt": "Reported by Sporked • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cult-grocery-snacks-wire-12794aba3611",
+      "title": "6 Aldi Fresh Seafood Items Worth Every Penny And 3 To Skip - Daily Meal",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9taU9IRWlPdk1ITkRRVnVZd3pSQk9SSkFYWjlrTUFZOHpmbXZNOGRNT2tORTZKSU9RNlBnWGVGZVFQZ0pzekhtUVRqeURGZzNocjZ2dl9oY2toZmI5SUxHNVdYZ2dPTGNRYWtBTVo5RlZFdEl4ZjJPbVN3?oc=5",
+      "sourceId": "cult-grocery-snacks-wire",
+      "sourceName": "Cult Grocery, Convenience & Snack Drops",
+      "sourceBadgeColor": "#0d9488",
+      "publishedAt": "2026-08-30T07:00:00.000Z",
+      "publishedFormatted": "Aug 30, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Daily Meal • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -63611,23 +63773,6 @@
       "tags": []
     },
     {
-      "id": "international-menu-drops-wire-78675ccc579b",
-      "title": "Starbucks Japan adds a gooey sweet potato Frappuccino to its menu this autumn - SoraNews24",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZUdncGpmTEV1dXp5RmgzWm05d183ZjNzMkhDQUtvU1RlejV5LW9qalhTZzNRU29PTGs3WHFIa2FsdjZyZ0JtbnV1ajFRZ0xEaU1TZ1JCS1hHSndXNG5aWElRSmtoQmYzNGYwdS1YR3VBX01sOFpXX1hIN3VsdUNyUTc3YTBnWHEzdFpDYVJGUmg3YWJqc25DdnVxM3JtVGk2OElPUjhlLW5HMHpTb3JWcDV30gG3AUFVX3lxTFA4Q3ZXTEM0dFlfaXd4OHZJTGpHbG5GV3l6T2cwWFNEMURzQkk5RFZ1S3gwT1d4UTlqUlBySHZBRmc5TjNhQlFGWkM3ZzFlMkFtb2ZDVkZhWXk3dnowMUtxeVZmd2pNZEZLYVFYV2paMi1WQ1RzRmhGM2QxdFBoNm9Cdlc1TXpQRVd1M3BfbXFKSXZSUjBYVkJzRXF6cGFfcnd3cklCT3hxQmIyak5haW5xMTh1ajFrYw?oc=5",
-      "sourceId": "international-menu-drops-wire",
-      "sourceName": "International Menu Drops Wire",
-      "sourceBadgeColor": "#4338ca",
-      "publishedAt": "2026-08-27T07:00:00.000Z",
-      "publishedFormatted": "Aug 27, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "international-menu-drops-wire-40556399204a",
       "title": "McDonald's Australia Turns to Vintage Diners and Drops Pop Song to Launch Birdie Brekkie Meal — LBB - LBB - Little Black Book",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY0FtUnVUTmZJRU5Uc2VGODBjdUtGeGV6WlZzekItZ3JlRmJub2JsbXBvQ1dKV253NHZjQUV1S1BXczZGRWNQU3MzOVhHeGZsZTdJLTlpSW10dk1hT3lqdDlVWEV1cm5OOFhFbXVwc29tZUJQNS1hZzZ0U21JVmZ3ZWE0NnBjcWpORHVhbG5FWkstdw?oc=5",
@@ -63641,6 +63786,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Little Black Book • Filed under McDonald's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "international-menu-drops-wire-78675ccc579b",
+      "title": "Starbucks Japan adds a gooey sweet potato Frappuccino to its menu this autumn - SoraNews24",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZUdncGpmTEV1dXp5RmgzWm05d183ZjNzMkhDQUtvU1RlejV5LW9qalhTZzNRU29PTGs3WHFIa2FsdjZyZ0JtbnV1ajFRZ0xEaU1TZ1JCS1hHSndXNG5aWElRSmtoQmYzNGYwdS1YR3VBX01sOFpXX1hIN3VsdUNyUTc3YTBnWHEzdFpDYVJGUmg3YWJqc25DdnVxM3JtVGk2OElPUjhlLW5HMHpTb3JWcDV30gG3AUFVX3lxTFA4Q3ZXTEM0dFlfaXd4OHZJTGpHbG5GV3l6T2cwWFNEMURzQkk5RFZ1S3gwT1d4UTlqUlBySHZBRmc5TjNhQlFGWkM3ZzFlMkFtb2ZDVkZhWXk3dnowMUtxeVZmd2pNZEZLYVFYV2paMi1WQ1RzRmhGM2QxdFBoNm9Cdlc1TXpQRVd1M3BfbXFKSXZSUjBYVkJzRXF6cGFfcnd3cklCT3hxQmIyak5haW5xMTh1ajFrYw?oc=5",
+      "sourceId": "international-menu-drops-wire",
+      "sourceName": "International Menu Drops Wire",
+      "sourceBadgeColor": "#4338ca",
+      "publishedAt": "2026-08-27T07:00:00.000Z",
+      "publishedFormatted": "Aug 27, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
