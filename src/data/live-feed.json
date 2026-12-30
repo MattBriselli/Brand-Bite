@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-30T15:18:04.530Z",
-  "totalItems": 3637,
+  "lastSyncedAt": "2026-12-30T17:04:10.960Z",
+  "totalItems": 3639,
   "archivedItems": 4,
   "liveRunwayDays": 365,
   "sources": [
@@ -34,7 +34,7 @@
       "url": "https://www.qsrmagazine.com/feed/",
       "homepage": "https://www.qsrmagazine.com",
       "status": "ok",
-      "count": 21
+      "count": 22
     },
     {
       "id": "mashed",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 19
+      "count": 18
     },
     {
       "id": "coffee-sweets-wire",
@@ -258,7 +258,7 @@
       "url": "https://www.foodrepublic.com/feed/",
       "homepage": "https://www.foodrepublic.com",
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     {
       "id": "chowhound",
@@ -382,6 +382,61 @@
     }
   ],
   "items": [
+    {
+      "id": "burger-taco-wire-df117036631a",
+      "title": "Wendy’s Is Selling 1-Cent Cheeseburgers This Week: Here’s How to Get One - Men's Journal",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRWJNMldsS2RyQXFoVlhvbFdlU284TFRfemZqa05aQWhna200MWE1OEdBUThpUmVpaUFmVVRtQThvRHJNdDlqajNUYjFwV2VPaE1yZHdoNm5kV1E2UFpJZmRaVzhld3EyV0RjSGw4SlRHTjMxek80dERjZ3UtVmVOaDVFS3pqVmNNcjJobHk0RmZGM0N3TXotWmlzRXFVX3NlZHV5Rg?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-30T15:44:33.000Z",
+      "publishedFormatted": "Dec 30, 2026",
+      "brand": "Wendy's",
+      "brandSlug": "wendys",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Men's Journal • Filed under Wendy's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "qsrmag-b08163897ae3",
+      "title": "White Castle Kicks Off 2027 with New Winter Value Deals",
+      "url": "https://www.qsrmagazine.com/food/burgers/white-castle-kicks-off-2027-with-new-winter-value-deals/",
+      "sourceId": "qsrmag",
+      "sourceName": "QSR Magazine",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-30T15:13:38.000Z",
+      "publishedFormatted": "Dec 30, 2026",
+      "brand": "White Castle",
+      "brandSlug": "white-castle",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "This story was originally published on QSR. To receive daily news and insights, subscribe to our free daily QSR AM Jolt. White Castle, America’s first fast-food restaurant and the innovator of The Original Slider, is starting the new year by keeping a fan-favorite deal on the menu.",
+      "image": null,
+      "tags": [
+        "Burgers"
+      ]
+    },
+    {
+      "id": "qsrmag-5c2cfbdbe72d",
+      "title": "Scooter’s Coffee to Give Away Limited-Edition Charms Throughout January",
+      "url": "https://www.qsrmagazine.com/uncategorized/scooters-coffee-to-give-away-limited-edition-charms-throughout-january/",
+      "sourceId": "qsrmag",
+      "sourceName": "QSR Magazine",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-30T15:12:33.000Z",
+      "publishedFormatted": "Dec 30, 2026",
+      "brand": "Scooter's Coffee",
+      "brandSlug": "scooters-coffee",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "This story was originally published on QSR. To receive daily news and insights, subscribe to our free daily QSR AM Jolt. Scooter’s Coffee is launching a nationwide promotion featuring free limited-edition collectible charms every Monday in January. Beginning at 11 a.m.",
+      "image": null,
+      "tags": [
+        "News"
+      ]
+    },
     {
       "id": "coffee-sweets-wire-6365436f41a7",
       "title": "Starbucks reveals new menu plan of attack for 2027: ‘Elevate our food’ - Yahoo News UK",
@@ -635,23 +690,6 @@
       ]
     },
     {
-      "id": "burger-taco-wire-df117036631a",
-      "title": "Wendy’s Is Selling 1-Cent Cheeseburgers This Week: Here’s How to Get One - Men's Journal",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRWJNMldsS2RyQXFoVlhvbFdlU284TFRfemZqa05aQWhna200MWE1OEdBUThpUmVpaUFmVVRtQThvRHJNdDlqajNUYjFwV2VPaE1yZHdoNm5kV1E2UFpJZmRaVzhld3EyV0RjSGw4SlRHTjMxek80dERjZ3UtVmVOaDVFS3pqVmNNcjJobHk0RmZGM0N3TXotWmlzRXFVX3NlZHV5Rg?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-30T12:43:05.000Z",
-      "publishedFormatted": "Dec 30, 2026",
-      "brand": "Wendy's",
-      "brandSlug": "wendys",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Men's Journal • Filed under Wendy's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "sporked-7414e982446a",
       "title": "New Blue Bunny Ice Cream Sandwiches Were Spotted & We’re Hungry",
       "url": "https://sporked.com/article/blue-bunny-ice-cream-sandwiches/",
@@ -736,7 +774,7 @@
     },
     {
       "id": "coffee-sweets-wire-c3d20eef706f",
-      "title": "Dunkin’® Kicks Off 2027 with a New Menu, Available Now - Dunkin",
+      "title": "Dunkin’® Kicks Off 2027 with a New Menu, Available Now - Dunkin' Donuts",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1aUi1FdFFLUnEzZTNUcklnajBQN2Qxc1hVZ2p6VlNBTm5wQVcwVnJhR2dpZ0E1SnlZNlRaSy1jT0tWRWx4WFpmNXNqSEQ0NzExZFBwcFp1YkZlODJWT2hJdjI1dVhYUQ?oc=5",
       "sourceId": "coffee-sweets-wire",
       "sourceName": "Coffee, Bakery & Sweets Wire",
@@ -747,7 +785,7 @@
       "brandSlug": "dunkin",
       "type": "Limited-Time Offer",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by Dunkin • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -836,23 +874,6 @@
       ]
     },
     {
-      "id": "coffee-sweets-wire-3d9f9b5968ca",
-      "title": "Crumbl's New Menu Features Strawberry Tres Leches Cake Amid Store Closures - AOL.com",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdEgzZlZkQTFXZnVkTmhnMXhkbnBzcThLMmRmRmtOVFBHTEFzeExTblB1cm5ES2ljeVVkRWNaT3pLeGFacnBFRmJla1lWMGhrTUdJTHFaUlF3NjZfQUd5ZzlWbGpCdUpZR05DRVgyZ2MxOGpUUjZScVF0clBJeTR3U1ZsTk5NbWhN?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-30T03:41:00.000Z",
-      "publishedFormatted": "Dec 30, 2026",
-      "brand": "Crumbl",
-      "brandSlug": "crumbl",
-      "type": "Limited-Time Offer",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by AOL.com • Filed under Crumbl (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "coffee-sweets-wire-38457a23d6db",
       "title": "Crumbl’s Latest Rotating Menu Leaves Fans With Mixed Thoughts - Parade Magazine",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSFVXX0sxMUx4VWFKM2FvTTFnQlF0aHJxNHItSDZadUR3M3hNOVpyN01TbDZHRDZqekpPZmpQNjZQa3NkQ0VwMWd5R3BBaVpRQjk0WGRDVkw0dlZuTEJrWmVyU3hRUl8zV3lQSE1rU2RIMTZxR0VXT0V5RFRST1J4UmdCSl9tMDVWZElVSA?oc=5",
@@ -866,6 +887,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Parade Magazine • Filed under Crumbl (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "coffee-sweets-wire-3d9f9b5968ca",
+      "title": "Crumbl's New Menu Features Strawberry Tres Leches Cake Amid Store Closures - AOL.com",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdEgzZlZkQTFXZnVkTmhnMXhkbnBzcThLMmRmRmtOVFBHTEFzeExTblB1cm5ES2ljeVVkRWNaT3pLeGFacnBFRmJla1lWMGhrTUdJTHFaUlF3NjZfQUd5ZzlWbGpCdUpZR05DRVgyZ2MxOGpUUjZScVF0clBJeTR3U1ZsTk5NbWhN?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-30T03:41:00.000Z",
+      "publishedFormatted": "Dec 30, 2026",
+      "brand": "Crumbl",
+      "brandSlug": "crumbl",
+      "type": "Limited-Time Offer",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by AOL.com • Filed under Crumbl (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -64225,6 +64263,23 @@
       "tags": []
     },
     {
+      "id": "rotating-bakeries-scoops-wire-d70308c312d8",
+      "title": "Salt & Straw's Tacolate gets a new flavor — no chocolate required - OregonLive.com",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd2RxUDJRLTdpMEprZXhfdkhtR1NRTUxmRFVCcG40OUlUT3lDMTExV1laeldzaEo2Yl95eWhpTDU1YU5LbDRmcUpZaGw5c2t0MWU4RVZ2WjZqV0lHNjJleUltUmUwRGpaSF9OcjVNeXJnZlBTLVFjMjBJN0EyQnBFbzMyZElmMGZVWEsw?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-10-20T07:00:00.000Z",
+      "publishedFormatted": "Oct 20, 2026",
+      "brand": "Salt & Straw",
+      "brandSlug": "salt-and-straw",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by OregonLive.com • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "cpg-breakfast-snacks-bevs-wire-be6ba9d86f7b",
       "title": "Don't Always Reach For Betty Crocker Or Pillsbury: The Best Gluten-Free Brownies Are From This Overlooked Boxed Mix - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQc2NHLWFERnJuV1BZNUZGSmNoOXg1TzVpa25JSzVCaFJrNEo3S19tUG84c1paT2VuQnNnSnJKcnBRNnlhNmliZW1uNUlZekNQbnZCaXlRZnVaaFNjc2dJODNlVllGamlnbDNGUm5la3podWdBdU92VlNEMFJXMFhFbnpfZEprdHpyWGIzVXVadWJ0bndOc1QxcDVsOA?oc=5",
@@ -64272,23 +64327,6 @@
       "type": "News",
       "category": "Chips & Crisps",
       "excerpt": "Reported by MLive.com • Filed under Cracker Barrel (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "rotating-bakeries-scoops-wire-d70308c312d8",
-      "title": "Salt & Straw's Tacolate gets a new flavor — no chocolate required - OregonLive.com",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd2RxUDJRLTdpMEprZXhfdkhtR1NRTUxmRFVCcG40OUlUT3lDMTExV1laeldzaEo2Yl95eWhpTDU1YU5LbDRmcUpZaGw5c2t0MWU4RVZ2WjZqV0lHNjJleUltUmUwRGpaSF9OcjVNeXJnZlBTLVFjMjBJN0EyQnBFbzMyZElmMGZVWEsw?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-10-20T07:00:00.000Z",
-      "publishedFormatted": "Oct 20, 2026",
-      "brand": "Salt & Straw",
-      "brandSlug": "salt-and-straw",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by OregonLive.com • Filed under Salt & Straw (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -69644,23 +69682,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-a6e8715d7ee0",
-      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-04-28T07:00:00.000Z",
-      "publishedFormatted": "Apr 28, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "casual-convenience-coffee-wire-27353d5d7c73",
       "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - thestreet.com",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWDhQMFBXWmNIYUVrcjZBb2E2OWZxMGdjRGRoYk5XVk5KX2U5UUFRdk5OaUNfNFVld1RJVmc4U1NGUDRDUXYyU01TZWdONGRZYk9oTkxsSDdZYndrd0dYYlVhN1A3VjN1elBhYmpJNUZfZU1ualkxN2JuYTRzWFVoMHQtS3V6ZnhPNUhhNnE3b0xac2F3b25SWmU2Ui1wbVBPUlh1Zw?oc=5",
@@ -69687,6 +69708,23 @@
         "chipotle",
         "sweetgreen"
       ]
+    },
+    {
+      "id": "pizza-subs-wire-a6e8715d7ee0",
+      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-04-28T07:00:00.000Z",
+      "publishedFormatted": "Apr 28, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "pizza-subs-wire-d23356ab3587",
