@@ -3780,20 +3780,71 @@ async function handleSynthesizeArticleRequest(request, env) {
       const jsonMatch = cleanedRaw.match(/\{[\s\S]*\}/);
       if (!jsonMatch) continue;
       const parsed = JSON.parse(jsonMatch[0]);
+      const PUBLISHER_HOSTS = new Set([
+        "delish.com",
+        "qsrmagazine.com",
+        "tastingtable.com",
+        "foodrepublic.com",
+        "thetakeout.com",
+        "sporked.com",
+        "theimpulsivebuy.com",
+        "brandeating.com",
+        "mashed.com",
+        "eatthis.com",
+        "parade.com",
+        "foxnews.com",
+        "people.com",
+        "allrecipes.com",
+        "chewboom.com",
+        "fastfoodpost.com",
+      ]);
+      const sourceUrlByHost = new Map();
+      for (const rawUrl of [
+        sourceUrl,
+        ...(Array.isArray(roundupSources) ? roundupSources.map((s) => s?.sourceUrl) : []),
+      ]) {
+        if (!rawUrl || typeof rawUrl !== "string") continue;
+        try {
+          const parsedUrl = new URL(rawUrl);
+          const host = parsedUrl.hostname.replace(/^www\./i, "").toLowerCase();
+          if (parsedUrl.pathname && parsedUrl.pathname !== "/" && !sourceUrlByHost.has(host)) {
+            sourceUrlByHost.set(host, rawUrl);
+          }
+        } catch {
+          // Ignore malformed source URL
+        }
+      }
+      const upgradeBarePublisherLinks = (text) =>
+        String(text || "").replace(/\[([^\]]{1,80})\]\((https?:\/\/[^)\s]+)\)/g, (match, label, href) => {
+          try {
+            const parsedUrl = new URL(href);
+            const host = parsedUrl.hostname.replace(/^www\./i, "").toLowerCase();
+            if ((!parsedUrl.pathname || parsedUrl.pathname === "/") && PUBLISHER_HOSTS.has(host)) {
+              const deep = sourceUrlByHost.get(host);
+              return deep ? `[${label}](${deep})` : label;
+            }
+          } catch {
+            // Keep original
+          }
+          return match;
+        });
+
       const sanitizeProse = (text) =>
-        String(text || "")
-          .replace(/\.,(?=\S)/g, ". ")
-          .replace(/\[https?:\/\/(?:www\.)?([^\]/]+)[^\]]*\]\((https?:\/\/[^)]+)\)/gi, "[$1]($2)")
-          .replace(/`CODE`\s+not\s+required[^.!?]*[.!?]?/gi, "")
-          .replace(/,?\s*spotted by [A-Z][a-z]+(?:\s+[A-Z]\.?)?/g, "")
-          .replace(/,?\s*with no (?:verified )?promo code(?: available| found)?/gi, "")
-          .replace(/,?\s*prices? not (?:yet )?(?:announced|specified)/gi, "")
-          .replace(/(?:^|\s)No\s+(?:specific\s+)?(?:promo\s+codes?|discount\s+codes?|coupons?|prices?|pricing|launch\s+dates?|end\s+dates?)(?:\s+or\s+(?:promo\s+codes?|prices?|pricing|dates?))?[^.!?]{0,90}(?:mentioned|announced|specified|available|provided|required|listed|found)\.?/gi, " ")
-          .replace(/\s*Happy ordering!?\s*/gi, " ")
-          .replace(/\s*Stay up-to-date on the latest fast food and snack news with BrandBite\.?\s*/gi, " ")
-          .replace(/\s+([,.;:!?])/g, "$1")
-          .replace(/\s+/g, " ")
-          .trim();
+        upgradeBarePublisherLinks(
+          String(text || "")
+            .replace(/\.,(?=\S)/g, ". ")
+            .replace(/\[https?:\/\/(?:www\.)?([^\]/]+)[^\]]*\]\((https?:\/\/[^)]+)\)/gi, "[$1]($2)")
+            .replace(/`CODE`\s+not\s+required[^.!?]*[.!?]?/gi, "")
+            .replace(/,?\s*spotted by [A-Z][a-z]+(?:\s+[A-Z]\.?)?/g, "")
+            .replace(/,?\s*with no (?:verified )?promo code(?: available| found)?/gi, "")
+            .replace(/,?\s*prices? not (?:yet )?(?:announced|specified)/gi, "")
+            .replace(/(?:^|\s)No\s+(?:specific\s+)?(?:promo\s+codes?|discount\s+codes?|coupons?|prices?|pricing|launch\s+dates?|end\s+dates?)(?:\s+or\s+(?:promo\s+codes?|prices?|pricing|dates?))?[^.!?]{0,90}(?:mentioned|announced|specified|available|provided|required|listed|found)\.?/gi, " ")
+            .replace(/\s*Happy ordering!?\s*/gi, " ")
+            .replace(/\s*Stay up-to-date on the latest fast food and snack news with BrandBite\.?\s*/gi, " ")
+            .replace(/\s+([,.;:!?])/g, "$1")
+            .replace(/\s+/g, " ")
+            .trim()
+        );
 
       const trimSeoTitleAtWord = (value, maxLen = 60) => {
         let out = String(value || "").replace(/\s+/g, " ").trim();

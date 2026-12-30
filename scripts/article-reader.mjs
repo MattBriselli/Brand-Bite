@@ -424,7 +424,57 @@ function sanitizeQuickFacts(qf) {
   return Object.keys(cleaned).length > 0 ? cleaned : undefined;
 }
 
-function sanitizeSections(sections) {
+const PUBLISHER_HOSTS_SET = new Set([
+  "delish.com",
+  "qsrmagazine.com",
+  "tastingtable.com",
+  "foodrepublic.com",
+  "thetakeout.com",
+  "sporked.com",
+  "theimpulsivebuy.com",
+  "brandeating.com",
+  "mashed.com",
+  "eatthis.com",
+  "parade.com",
+  "foxnews.com",
+  "people.com",
+  "allrecipes.com",
+  "chewboom.com",
+  "fastfoodpost.com",
+]);
+
+export function upgradeBarePublisherLinks(text = "", knownSourceUrls = []) {
+  if (typeof text !== "string" || !text.includes("](")) return text;
+  const byHost = new Map();
+  for (const raw of knownSourceUrls || []) {
+    if (!raw || typeof raw !== "string") continue;
+    try {
+      const u = new URL(raw);
+      const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+      if (u.pathname && u.pathname !== "/" && !byHost.has(host)) {
+        byHost.set(host, raw);
+      }
+    } catch {
+      // Ignore malformed source URL
+    }
+  }
+  return text.replace(/\[([^\]]{1,80})\]\((https?:\/\/[^)\s]+)\)/g, (match, label, href) => {
+    try {
+      const u = new URL(href);
+      const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+      const isBareRoot = !u.pathname || u.pathname === "/";
+      if (isBareRoot && PUBLISHER_HOSTS_SET.has(host)) {
+        const deepUrl = byHost.get(host);
+        return deepUrl ? `[${label}](${deepUrl})` : label;
+      }
+    } catch {
+      // Keep original if unparseable
+    }
+    return match;
+  });
+}
+
+function sanitizeSections(sections, knownSourceUrls = []) {
   if (!Array.isArray(sections)) return undefined;
   const cleaned = sections
     .map((sec) => {
@@ -434,13 +484,19 @@ function sanitizeSections(sections) {
         next.heading = stripNutritionCounts(next.heading);
       }
       if (Array.isArray(next.items)) {
-        next.items = next.items.map((item) => stripNutritionCounts(String(item || ""))).filter(Boolean);
+        next.items = next.items
+          .map((item) => upgradeBarePublisherLinks(stripNutritionCounts(String(item || "")), knownSourceUrls))
+          .filter(Boolean);
       }
       if (Array.isArray(next.tryItems)) {
-        next.tryItems = next.tryItems.map((item) => stripNutritionCounts(String(item || ""))).filter(Boolean);
+        next.tryItems = next.tryItems
+          .map((item) => upgradeBarePublisherLinks(stripNutritionCounts(String(item || "")), knownSourceUrls))
+          .filter(Boolean);
       }
       if (Array.isArray(next.skipItems)) {
-        next.skipItems = next.skipItems.map((item) => stripNutritionCounts(String(item || ""))).filter(Boolean);
+        next.skipItems = next.skipItems
+          .map((item) => upgradeBarePublisherLinks(stripNutritionCounts(String(item || "")), knownSourceUrls))
+          .filter(Boolean);
       }
       return next;
     })
@@ -519,11 +575,20 @@ export async function synthesizeRichArticle({
               .trim()
           )
         );
+        const knownSourceUrls = [
+          sourceUrl,
+          ...(Array.isArray(roundupSources) ? roundupSources.map((s) => s?.sourceUrl) : []),
+        ].filter(Boolean);
         const cleanQuickFacts = sanitizeQuickFacts(data.quickFacts);
-        const cleanSections = sanitizeSections(data.sections);
+        const cleanSections = sanitizeSections(data.sections, knownSourceUrls);
         const cleanBody = Array.isArray(data.body)
           ? data.body
-              .map((p) => stripNutritionCounts(String(p).replace(/\.,(?=\S)/g, ". ").trim()))
+              .map((p) =>
+                upgradeBarePublisherLinks(
+                  stripNutritionCounts(String(p).replace(/\.,(?=\S)/g, ". ").trim()),
+                  knownSourceUrls
+                )
+              )
               .filter(Boolean)
           : [];
         return {

@@ -29,6 +29,7 @@ const HOURS =
     ? Math.min(Math.max(Number(args[hoursIdx + 1]), 1), 168)
     : 26;
 const SHOULD_SEND = args.includes("--send") && !args.includes("--dry-run");
+const ONLY_ISSUES = args.includes("--only-issues");
 
 const originals = JSON.parse(
   fs.readFileSync(path.join(ROOT, "src/data/auto-originals.json"), "utf8")
@@ -54,7 +55,7 @@ const NEGATIVE_FILLER_RE =
   /`CODE`\s+not\s+required|\*\*Promo Code:\*\*\s*None|with no (?:verified )?promo code|prices? not (?:yet )?(?:announced|specified)|spotted by [A-Z][a-z]+/i;
 const CALORIE_RE = /\b\d{2,4}\s*calories\b|\bNutrition Facts\b/i;
 const DAIRY_PRODUCT_RE =
-  /\b(ice cream|milkshake|shake|latte|cold foam|creamer|custard|gelato|frozen yogurt|frappuccino|blizzard|mcflurry|sundae|flurry)\b/i;
+  /\b(ice cream|milkshakes?|protein shakes?|frozen shakes?|malted shakes?|(?:chocolate|vanilla|strawberry|oreo|caramel|mint|cookie|pumpkin|peppermint)\s+shakes?|lattes?|cold foam|creamers?|frozen custard|custard|gelato|frozen yogurt|frappuccinos?|blizzards?|mcflurrys?|sundaes?)\b/i;
 const DAIRY_FREE_MENTION_RE = /\b(dairy[- ]free|oat\s*milk|plant[- ]based|non[- ]dairy|almond\s*milk|vegan)\b/i;
 const RETROSPECTIVE_RE =
   /\bevery\s+new\s+menu\s+item\b|\beverything\s+.*\bdropped\s+in\s+20\d{2}\b|\byear\s+in\s+review\b/i;
@@ -298,7 +299,7 @@ const flagged = results.filter((r) => r.findings.length > 0);
 const copyForAntigravity =
   flagged.length > 0
     ? [
-        `Fix these BrandBite 24h editorial audit findings in src/data/auto-originals.json and harden the generator/guardrails so they don't recur:`,
+        `Fix these BrandBite editorial audit findings in src/data/auto-originals.json and harden the generator/guardrails so they don't recur:`,
         ...flagged.map(
           (r) =>
             `- ${r.slug} (${r.status}): ${r.findings.map((f) => `[${f.code}] ${f.msg}`).join(" | ")}`
@@ -316,7 +317,7 @@ const statusLabel =
     : warnedPosts.length > 0
     ? `${warnedPosts.length} WARN`
     : "ALL CLEAN";
-const subject = `[BrandBite 24h Editorial Audit] ${dateLabel} — ${statusLabel}`;
+const subject = `[BrandBite Editorial Audit] ${dateLabel} — ${statusLabel}`;
 
 const knowText = [
   `- Audited ${results.length} new post(s) from the last ${HOURS}h: ${passedPosts.length} PASS, ${warnedPosts.length} WARN, ${failedPosts.length} FAIL.`,
@@ -335,10 +336,10 @@ const doText =
     ? [
         `- Copy the "Copy for Antigravity" block below into BrandBite chat to fix all ${flagged.length} flagged post(s) and tighten the pipeline.`,
       ]
-    : ["- Nothing — every post from the last 24h passed all 12 quality checks cleanly."];
+    : [`- Nothing — every post from the last ${HOURS}h passed all 12 quality checks cleanly.`];
 
 const text = [
-  `Matt commissioned his AI assistant to run this 24-hour BrandBite editorial quality audit:`,
+  `Matt commissioned his AI assistant to run this ${HOURS}-hour BrandBite editorial quality audit:`,
   ``,
   `1. WHAT YOU NEED TO KNOW`,
   ...knowText,
@@ -369,12 +370,12 @@ const doHtml =
     ? [
         `Paste the <strong>Copy for Antigravity</strong> box below into Antigravity to fix all ${flagged.length} flagged post(s) and harden any remaining gaps.`,
       ]
-    : ["Nothing — all posts in the last 24h passed cleanly."];
+    : [`Nothing — all posts in the last ${HOURS}h passed cleanly.`];
 
 const html = `<!doctype html>
 <html>
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5;color:#111827;max-width:600px;margin:0;padding:12px 4px;">
-  <p style="margin:0 0 14px;color:#6b7280;font-size:13px;">Matt commissioned his AI assistant to run this 24-hour BrandBite editorial quality audit:</p>
+  <p style="margin:0 0 14px;color:#6b7280;font-size:13px;">Matt commissioned his AI assistant to run this ${HOURS}-hour BrandBite editorial quality audit:</p>
   <h3 style="margin:0 0 6px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:#111827;">1. What you need to know</h3>
   <ul style="margin:0 0 16px;padding-left:18px;">
     ${knowHtml.map((item) => `<li style="margin:0 0 6px;">${item}</li>`).join("\n    ")}
@@ -393,6 +394,10 @@ console.log(`Subject: ${subject}\n`);
 console.log(text);
 
 if (SHOULD_SEND) {
+  if (ONLY_ISSUES && flagged.length === 0) {
+    console.log(`\n✅ All ${results.length} post(s) clean — suppressing all-green email (--only-issues).`);
+    process.exit(0);
+  }
   const token = (process.env.DROP_EMAILS_API_TOKEN || process.env.GH_WORKFLOW_TOKEN || "").trim();
   if (!token) {
     console.error("\n❌ Missing DROP_EMAILS_API_TOKEN — cannot send audit email.");

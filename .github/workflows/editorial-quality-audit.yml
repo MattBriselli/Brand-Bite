@@ -1,17 +1,22 @@
-name: 24h Editorial Quality Audit
+name: Twice-Weekly Editorial Quality Audit
 
 on:
   schedule:
-    # One-shot check after the next 24h of scheduled posts (Dec 30, 13:00 UTC / 8:00 AM EST / 2:00 PM CET)
-    - cron: "0 13 30 12 *"
+    # Twice a week (Mon & Thu at 13:23 UTC / 8:23 AM EST / 2:23 PM CET — off-minute to avoid :00 cron drops)
+    - cron: "23 13 * * 1,4"
   workflow_dispatch:
     inputs:
       hours:
-        description: "Lookback window in hours (default 26)"
+        description: "Lookback window in hours (default 96)"
         required: false
-        default: "26"
+        default: "96"
       dry_run:
         description: "Log report without emailing"
+        required: false
+        type: boolean
+        default: false
+      force_email:
+        description: "Send email even when all posts are clean"
         required: false
         type: boolean
         default: false
@@ -29,14 +34,17 @@ jobs:
         with:
           node-version: 24
 
-      - name: Run 24h editorial quality audit and email report
+      - name: Run twice-weekly editorial quality audit and email if findings exist
         env:
           DROP_EMAILS_API_TOKEN: ${{ secrets.DROP_EMAILS_API_TOKEN }}
-          AUDIT_HOURS: ${{ github.event.inputs.hours || '26' }}
+          AUDIT_HOURS: ${{ github.event.inputs.hours || '96' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          FORCE_EMAIL: ${{ github.event.inputs.force_email || 'false' }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             node scripts/audit-recent-posts.mjs --hours "$AUDIT_HOURS" --dry-run
-          else
+          elif [ "$FORCE_EMAIL" = "true" ]; then
             node scripts/audit-recent-posts.mjs --hours "$AUDIT_HOURS" --send
+          else
+            node scripts/audit-recent-posts.mjs --hours "$AUDIT_HOURS" --send --only-issues
           fi
