@@ -2,6 +2,12 @@
   "firedAlerts": [
     {
       "date": "2026-12-29",
+      "trendKey": "category-blitz-chicken-wings",
+      "label": "Chicken & Wings Blitz (3 brands)",
+      "firedAt": "2026-12-30T03:32:26.895Z"
+    },
+    {
+      "date": "2026-12-29",
       "trendKey": "category-blitz-coffee-drinks",
       "label": "Coffee & Drinks Blitz (5 brands)",
       "firedAt": "2026-12-30T00:30:46.959Z"
@@ -140,6 +146,29 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-29",
+      "slot": "evening",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "shake-shack",
+        "long-john-silvers"
+      ],
+      "category": "Chicken & Wings",
+      "type": "Trend",
+      "trendKey": "category-blitz-chicken-wings",
+      "originalSlug": "category-blitz-chicken-wings-2026-12-29",
+      "imageUrl": "https://www.mashed.com/img/gallery/the-popular-burger-chain-that-also-sells-high-quality-cage-free-chicken/l-intro-1796865618.jpg",
+      "label": "Special Day / Trend — Chicken & Wings Blitz (3 brands)",
+      "publishedIds": {
+        "instagram": "18124754216590209",
+        "threads": "18124290617078080",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5uacgbx7a2c"
+      },
+      "postedAt": "2026-12-30T03:32:26.895Z"
+    },
     {
       "date": "2026-12-29",
       "slot": "afternoon",
@@ -2137,6 +2166,12 @@
       "threads": "17893131789492711",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5tw5cioah2j",
       "postedAt": "2026-12-30T00:30:46.959Z"
+    },
+    "category-blitz-chicken-wings-2026-12-29": {
+      "instagram": "18124754216590209",
+      "threads": "18124290617078080",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5uacgbx7a2c",
+      "postedAt": "2026-12-30T03:32:26.895Z"
     }
   }
 }
