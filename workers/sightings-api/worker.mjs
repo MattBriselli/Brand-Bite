@@ -6268,23 +6268,43 @@ async function buildDailyDigestReport(env) {
       if (runsRes.ok) {
         const runsJson = await runsRes.json();
         const cutoffMs = now.getTime() - 24 * 3600 * 1000;
-        const recent = (runsJson.workflow_runs || []).filter(
+        const allRuns = (runsJson.workflow_runs || []).slice().sort(
+          (a, b) => Date.parse(b.created_at || "") - Date.parse(a.created_at || "")
+        );
+        const recent = allRuns.filter(
           (r) => Date.parse(r.created_at || "") >= cutoffMs
         );
         ghRunsTotal = recent.length;
-        ghRunsFailed = recent
-          .filter(
-            (r) =>
-              r.status === "completed" &&
-              r.conclusion !== "success" &&
-              r.conclusion !== "skipped" &&
-              r.name !== "Send BrandBite Daily Digest"
-          )
-          .map((r) => ({
-            name: r.name,
-            conclusion: r.conclusion,
-            url: r.html_url,
-          }));
+
+        // Track the newest completed non-skipped run per workflow so already-recovered
+        // failures (where a newer run succeeded) never trigger stale "Fix failed workflow" alerts.
+        const latestCompletedByWorkflow = new Map();
+        for (const r of allRuns) {
+          if (
+            r.status !== "completed" ||
+            r.conclusion === "skipped" ||
+            r.name === "Send BrandBite Daily Digest"
+          ) {
+            continue;
+          }
+          const wfKey = String(r.workflow_id || r.name || "");
+          if (!wfKey || latestCompletedByWorkflow.has(wfKey)) continue;
+          latestCompletedByWorkflow.set(wfKey, r);
+        }
+
+        ghRunsFailed = [];
+        for (const latest of latestCompletedByWorkflow.values()) {
+          if (
+            latest.conclusion !== "success" &&
+            Date.parse(latest.created_at || "") >= cutoffMs
+          ) {
+            ghRunsFailed.push({
+              name: latest.name,
+              conclusion: latest.conclusion,
+              url: latest.html_url,
+            });
+          }
+        }
       }
     } catch {
       // Non-fatal
