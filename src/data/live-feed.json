@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-29T23:43:38.394Z",
-  "totalItems": 3596,
+  "lastSyncedAt": "2026-12-30T00:17:59.264Z",
+  "totalItems": 3600,
   "archivedItems": 4,
   "liveRunwayDays": 365,
   "sources": [
@@ -34,7 +34,7 @@
       "url": "https://www.qsrmagazine.com/feed/",
       "homepage": "https://www.qsrmagazine.com",
       "status": "ok",
-      "count": 20
+      "count": 21
     },
     {
       "id": "mashed",
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 9
+      "count": 10
     },
     {
       "id": "nosh",
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 7
+      "count": 8
     },
     {
       "id": "burger-taco-wire",
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 19
+      "count": 18
     },
     {
       "id": "coffee-sweets-wire",
@@ -154,7 +154,7 @@
       "url": "https://news.google.com/rss/search?q=site:prnewswire.com+(%22limited-time%22+OR+%22new+flavor%22+OR+%22launches+new%22)+(burger+OR+cookie+OR+snack+OR+coffee+OR+pizza+OR+taco+OR+donut)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.prnewswire.com",
       "status": "ok",
-      "count": 7
+      "count": 8
     },
     {
       "id": "businesswire-food-drops",
@@ -234,7 +234,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 20
+      "count": 17
     },
     {
       "id": "thetakeout",
@@ -242,7 +242,7 @@
       "url": "https://www.thetakeout.com/feed/",
       "homepage": "https://www.thetakeout.com",
       "status": "ok",
-      "count": 9
+      "count": 8
     },
     {
       "id": "dailymeal",
@@ -330,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 11
+      "count": 12
     },
     {
       "id": "official-cpg-snacks-press",
@@ -383,22 +383,88 @@
   ],
   "items": [
     {
+      "id": "mashed-cbd9c4a4498e",
+      "title": "McDonald's Vs Wendy's: Whose Fish Sandwich Has The Better Value?",
+      "url": "https://www.mashed.com/2355748/mcdonalds-vs-wendys-fish-sandwich-better-value/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-30T00:03:00.000Z",
+      "publishedFormatted": "Dec 30, 2026",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "The fish sandwiches at Wendy's and McDonald's are different sizes and come with different price tags. One arguably offers more bang for your buck.",
+      "image": "https://www.mashed.com/img/gallery/mcdonalds-vs-wendys-whose-fish-sandwich-has-the-better-value/l-intro-1797881044.jpg",
+      "tags": [
+        "McDonald's",
+        "Wendy's"
+      ]
+    },
+    {
+      "id": "tastingtable-8a542fd0761c",
+      "title": "The Classic Potato Side You Should Avoid Ordering At Texas Roadhouse",
+      "url": "https://www.tastingtable.com/2355618/avoid-texas-roadhouse-steak-fries/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2026-12-30T00:00:00.000Z",
+      "publishedFormatted": "Dec 30, 2026",
+      "brand": "Texas Roadhouse",
+      "brandSlug": "texas-roadhouse",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "If you enjoy anything made of potatoes, you're not going to want to hear this, but you should: Avoid getting this classic side at Texas Roadhouse.",
+      "image": "https://www.tastingtable.com/img/gallery/the-classic-potato-side-you-should-avoid-ordering-at-texas-roadhouse/l-intro-1798384665.jpg",
+      "tags": [
+        "Casual Dining"
+      ]
+    },
+    {
       "id": "qsrmag-ec42065357b9",
       "title": "Starbucks Sees Growth Opportunity in its $6 Billion Food Business",
       "url": "https://www.qsrmagazine.com/story/starbucks-sees-growth-opportunity-in-its-6-billion-food-business/",
       "sourceId": "qsrmag",
       "sourceName": "QSR Magazine",
       "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-12-29T23:30:52.000Z",
+      "publishedAt": "2026-12-29T23:36:02.000Z",
       "publishedFormatted": "Dec 29, 2026",
       "brand": "Starbucks",
       "brandSlug": "starbucks",
       "type": "Deal",
       "category": "Coffee & Drinks",
-      "excerpt": "This story was originally published on QSR. To receive daily news and insights, subscribe to our free daily QSR AM Jolt. Food accounts for nearly 30 percent of U.S. morning sales, and the company sees more opportunity later in the day. Starbucks’ foundation is coffee and beverages, but food isn’t a second fiddle either.",
+      "excerpt": "This story was originally published on QSR. To receive daily news and insights, subscribe to our free daily QSR AM Jolt. Food accounts for nearly 30 percent of U.S. morning sales, and the company sees more opportunity later in the day. Starbucks’ foundation is coffee and beverages, but food isn’t a second fiddle.",
       "image": "https://www.qsrmagazine.com/wp-content/uploads/2026/12/starbucksfood.jpg",
       "tags": [
         "Story"
+      ]
+    },
+    {
+      "id": "qsrmag-06302697fa1f",
+      "title": "Inside KFC Global’s Deal with Doctor Doom, the Biggest Collaboration in its History",
+      "url": "https://www.qsrmagazine.com/story/inside-kfc-globals-deal-with-doctor-doom-the-biggest-collaboration-in-its-history/",
+      "sourceId": "qsrmag",
+      "sourceName": "QSR Magazine",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-29T23:34:56.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "Deal",
+      "category": "Chicken & Wings",
+      "excerpt": "This story was originally published on QSR. To receive daily news and insights, subscribe to our free daily QSR AM Jolt. Marvel Studios' Avengers: Doomsday released in theaters a week before Christmas. New York City is in ruins. The Avengers have fought Doctor Doom, and every restaurant in sight is rubble, except for one.",
+      "image": "https://www.qsrmagazine.com/wp-content/uploads/2026/12/kfcdoomsday.jpg",
+      "tags": [
+        "Story",
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "KFC"
+      ],
+      "crossoverBrandSlugs": [
+        "kfc"
       ]
     },
     {
@@ -8911,6 +8977,23 @@
       ]
     },
     {
+      "id": "official-qsr-coffee-press-e96f516e3ed1",
+      "title": "A look back at 25 years of Starbucks cards - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZGZpYTZkLW8xM09uTmJXWHZodmJBOW9kU3J4WkZYeWZIMUFLNV9xamJGUGc4Q2pWQjJYWDhQS2xxenFkN1RWSmZTWFBjU0s1emNVazJKNHZwcjlkbUxrZ3ZTaVNtdFJ0ZDNBOHhZc3RxNVFpVlplZ2pOWjZWd29MVFNaWGIySFN5WGpBQg?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-12-23T14:00:00.000Z",
+      "publishedFormatted": "Dec 23, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "official-qsr-coffee-press-bd53fdb8871c",
       "title": "Starbucks predicts Christmas Eve will be the biggest day of the year for Starbucks Card purchases - Starbucks",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMVBJVEJpUXNET3VLaV8zX3Q1dE5WZ1FFV0tRYnNDZzhEb2JCY3pvd3dTcC1lQVhrN1hqT19taFo2Q2lSU3FDMWhabmJydVNvR3o2OHFPQ2lvUXpleGZEbGlhZmNMQVBmNHJCdFpCejIwX0hWV1d4VUxfTkZQZC1MV2dCblFSN2M3ZFJtYXg1Wjd6SFUtdTR5Y3g1dUtneENCX0xQcEpaYkN3M3pvTHh1cnROZTg3SzlpTWc2czFRc1psa2trZnNXekZjWlNodDhBenBr?oc=5",
@@ -9684,7 +9767,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -22161,23 +22244,6 @@
       ]
     },
     {
-      "id": "diners-casual-wire-c22fbeb48b94",
-      "title": "CAVA Group (CAVA) Expands And Refreshes Its Menu, Is The Valuation Already Rich? - Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcXBpMGJzcFR6UHVYX05MRWxpQUVqdzBaYW9MaWVQdlI5Z05jcnpjTGE3ci0zdldDd3loZmxPdTVCWTNYc1VCQ0w3cEpZYjl1Sk1SdFVaamRXQlFYTThBelNwRC1tcVBHaEJEZHluYTdfaTBLOEJqcDlLRkpKUmtva2FWSzRxTTdUcWxtcG1LazFBOG93SnNRTTJTNkUxTDA?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-12-16T03:12:00.000Z",
-      "publishedFormatted": "Dec 16, 2026",
-      "brand": "CAVA",
-      "brandSlug": "cava",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Yahoo Finance • Filed under CAVA (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "pizza-subs-wire-ce13d9aa8a1e",
       "title": "Millie Mackintosh swaps chocolates for dips in Domino's festive tin - NationalWorld",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMWFwYjdiTXdDUjhfN0ZWajhZaURhdkNMOGVHczdMZU1YVVFsV3lVdWh0VHgyeGZpWHRBa0NxNF91dXBVUlBDYTF4WmxVSzJMRUZFUl9GdnFEelk2T2NBUTZ6dlZIY0FHOXh4YkVvTVd5XzNiQklwa3gwRHd6M0VrbGthdHBMTHp2eTBRbnd4TTFrb0NoZXRrX3U2U3RhM1liQUtJ?oc=5",
@@ -24093,6 +24159,23 @@
       "type": "News",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by Post and Courier • Filed under Culver's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "diners-casual-wire-c22fbeb48b94",
+      "title": "CAVA Group (CAVA) Expands And Refreshes Its Menu, Is The Valuation Already Rich? - Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcXBpMGJzcFR6UHVYX05MRWxpQUVqdzBaYW9MaWVQdlI5Z05jcnpjTGE3ci0zdldDd3loZmxPdTVCWTNYc1VCQ0w3cEpZYjl1Sk1SdFVaamRXQlFYTThBelNwRC1tcVBHaEJEZHluYTdfaTBLOEJqcDlLRkpKUmtva2FWSzRxTTdUcWxtcG1LazFBOG93SnNRTTJTNkUxTDA?oc=5",
+      "sourceId": "diners-casual-wire",
+      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
+      "sourceBadgeColor": "#0369a1",
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "publishedFormatted": "Dec 15, 2026",
+      "brand": "CAVA",
+      "brandSlug": "cava",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Yahoo Finance • Filed under CAVA (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -34267,23 +34350,6 @@
       ]
     },
     {
-      "id": "prnewswire-food-drops-916724b89243",
-      "title": "Papa Murphy's Introduces New Chicken Pesto Pizza to Papa's Picks Lineup for a Limited Time - PR Newswire",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSHI0ZXdVaFZTTDRtZ2k1TFFHUHVxNjlRcktaaXNDb0RRczhrNHRUc2V3d0pvQ2dXcFhHb0t3UTVkMjlYRU5BaktGUWdpQWJlMUdrTjFCY2l2cC1TSFhaQkthTENWdzRibkx5TnFnMXJBSGcwU2tXZXJkT2t3amJoTk4yTkp0REVmMEN3VFN4YjQ0RWk4ZGZtLWdkLWlmUnpSNUViVkk2V0xEZFl5X2NURWRUSl9PaktmbV9GUG1CU3F0eDhaS3BOalZzRFRLMTRjTjVKRS1nQ3c1VUkx?oc=5",
-      "sourceId": "prnewswire-food-drops",
-      "sourceName": "PR Newswire Food & Beverage",
-      "sourceBadgeColor": "#0284c7",
-      "publishedAt": "2026-12-09T15:30:00.000Z",
-      "publishedFormatted": "Dec 9, 2026",
-      "brand": "Papa Murphy's",
-      "brandSlug": "papa-murphys",
-      "type": "Limited-Time Offer",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by PR Newswire • Filed under Papa Murphy's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "foodrepublic-dc97cce3fc62",
       "title": "Trader Joe's Limited-Edition Holiday Pastry Is Beloved By Italy",
       "url": "https://www.foodrepublic.com/2339058/trader-joes-limited-edition-holiday-pastry-beloved-italy-sfogliatelle/",
@@ -35093,6 +35159,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Simply Recipes • Filed under Trader Joe's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "prnewswire-food-drops-916724b89243",
+      "title": "Papa Murphy's Introduces New Chicken Pesto Pizza to Papa's Picks Lineup for a Limited Time - PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNSHI0ZXdVaFZTTDRtZ2k1TFFHUHVxNjlRcktaaXNDb0RRczhrNHRUc2V3d0pvQ2dXcFhHb0t3UTVkMjlYRU5BaktGUWdpQWJlMUdrTjFCY2l2cC1TSFhaQkthTENWdzRibkx5TnFnMXJBSGcwU2tXZXJkT2t3amJoTk4yTkp0REVmMEN3VFN4YjQ0RWk4ZGZtLWdkLWlmUnpSNUViVkk2V0xEZFl5X2NURWRUSl9PaktmbV9GUG1CU3F0eDhaS3BOalZzRFRLMTRjTjVKRS1nQ3c1VUkx?oc=5",
+      "sourceId": "prnewswire-food-drops",
+      "sourceName": "PR Newswire Food & Beverage",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-12-09T08:00:00.000Z",
+      "publishedFormatted": "Dec 9, 2026",
+      "brand": "Papa Murphy's",
+      "brandSlug": "papa-murphys",
+      "type": "Limited-Time Offer",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by PR Newswire • Filed under Papa Murphy's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -37679,9 +37762,9 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-1b2b75e0fb75",
-      "title": "Starbucks 2027 menu: New drink, food and what you can expect - AL.com",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd3ktSll3VTh6TUdUbExaemd6QmZ6SE9GRmVWaWR4MUgwRDNVYmkwWU0xX244WXlwLVR3eTRKMzBXc25hRm5wbVVOeUtCOU5obkFSQTZkaG1FcGtRQ21adHAyUmtoODA1dElabUo0R2dZRDVlT0E5dzI1a0pCVG9yVmI4ZlRKdUo2S0VpSVl1WlVuZzdnLWxaUTV0UVVfUFVpaV80T2hhWFRmTnpLVTI4dVFrQXJuVDTSAcsBQVVfeXFMTzgyUXJYckZDcGUwRXEzUlBUMFM5eFd3Y3lJVGYwQWh5bGFpWWVmTmJkWjdSUXo0VHRuZjVuY1B4cDJrQm1EVHZ6SnhEeWhDN21Sb0RMbGJZZjlHaE1rR2VFRHd2Q2NpS3hPTDNuVktmeUdWaHNQZGMwaUx0ZzA5TzZROVBuNnB6LWtrdm9uRm9LdkxnZktLNUxoTEdOMU0wSF9oMi14NGNDOEd1TklWaV85NXVnUTVuaU1HdmZsNjhYYlBqXzNMenhQZlU?oc=5",
+      "id": "coffee-sweets-wire-ec93351a79a6",
+      "title": "Starbucks Drops First Look at Its 2027 Winter Menu, and Blueberry Steals the Show - Yahoo",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNalJjNGhHUE56T09EOUFrMHo2Nl9QRzBLNV9tZFRwcG5sbEdtYnBBdXhhdVBSWHlvVkhOR1loS3ZkMk9PYmhQTnFHXzJYMWNJdGtCa1FFOVJ1MmU0TnN2czhySWZWZm5NNlFsREFOZEVNQXNxblFqU1FlVXp2U2tzZHFMcDV0bmpFSW9zcmhJUzJlR3kyQ0QtOHdZZ3J6dk0?oc=5",
       "sourceId": "coffee-sweets-wire",
       "sourceName": "Coffee, Bakery & Sweets Wire",
       "sourceBadgeColor": "#be185d",
@@ -37691,7 +37774,7 @@
       "brandSlug": "starbucks",
       "type": "News",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by AL.com • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Yahoo • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -37713,9 +37796,9 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-ec93351a79a6",
-      "title": "Starbucks Drops First Look at Its 2027 Winter Menu, and Blueberry Steals the Show - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNalJjNGhHUE56T09EOUFrMHo2Nl9QRzBLNV9tZFRwcG5sbEdtYnBBdXhhdVBSWHlvVkhOR1loS3ZkMk9PYmhQTnFHXzJYMWNJdGtCa1FFOVJ1MmU0TnN2czhySWZWZm5NNlFsREFOZEVNQXNxblFqU1FlVXp2U2tzZHFMcDV0bmpFSW9zcmhJUzJlR3kyQ0QtOHdZZ3J6dk0?oc=5",
+      "id": "coffee-sweets-wire-1b2b75e0fb75",
+      "title": "Starbucks 2027 menu: New drink, food and what you can expect - AL.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd3ktSll3VTh6TUdUbExaemd6QmZ6SE9GRmVWaWR4MUgwRDNVYmkwWU0xX244WXlwLVR3eTRKMzBXc25hRm5wbVVOeUtCOU5obkFSQTZkaG1FcGtRQ21adHAyUmtoODA1dElabUo0R2dZRDVlT0E5dzI1a0pCVG9yVmI4ZlRKdUo2S0VpSVl1WlVuZzdnLWxaUTV0UVVfUFVpaV80T2hhWFRmTnpLVTI4dVFrQXJuVDTSAcsBQVVfeXFMTzgyUXJYckZDcGUwRXEzUlBUMFM5eFd3Y3lJVGYwQWh5bGFpWWVmTmJkWjdSUXo0VHRuZjVuY1B4cDJrQm1EVHZ6SnhEeWhDN21Sb0RMbGJZZjlHaE1rR2VFRHd2Q2NpS3hPTDNuVktmeUdWaHNQZGMwaUx0ZzA5TzZROVBuNnB6LWtrdm9uRm9LdkxnZktLNUxoTEdOMU0wSF9oMi14NGNDOEd1TklWaV85NXVnUTVuaU1HdmZsNjhYYlBqXzNMenhQZlU?oc=5",
       "sourceId": "coffee-sweets-wire",
       "sourceName": "Coffee, Bakery & Sweets Wire",
       "sourceBadgeColor": "#be185d",
@@ -37725,7 +37808,7 @@
       "brandSlug": "starbucks",
       "type": "News",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by Yahoo • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by AL.com • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -62951,23 +63034,6 @@
       "tags": []
     },
     {
-      "id": "trader-joes-new-drops-40215b7fd490",
-      "title": "This Award-Winning Trader Joe’s Cheese Is Finally Back—and It Deserves a Spot on Your Holiday Cheese Board - Real Simple",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcG1NaTg2MTZJWTlsWV9QVVJZTk1QcFE5UmstWFRwQ0V0UDM5UFFaWGJHQ1JRdFMyX2x5dW80Wk5BMmdIQXZKbXdCZk96NjQ1QmRyY2xkdTREU3FjbWJ5RnNIbjhORHlMcnlkZ3pxY1c2SlFPenlJa2Y1bE9HR25qaFd4SkNMWW9DOEJaZHdPbWdSQ0U?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-10-28T07:00:00.000Z",
-      "publishedFormatted": "Oct 28, 2026",
-      "brand": "Trader Joe's",
-      "brandSlug": "trader-joes",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "prnewswire-food-drops-3ab546168f74",
       "title": "Freddy's partners with The Hershey Company for new limited-time offers and brings back French Onion Steakburger - PR Newswire",
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQMUpVdlRBSTBUOGRzQ0JpYUN2MVJkUm5EajdOb2plblJxRDlOVXVTTFJBX0h1SENCcUJ4dm5oVjBlZDFQR3RTRTh0SUQ5MTRvSllMQUZGN2ZYRExmb2lUaUM3UnljSzY2VnliYmhwM21XVWlsbUJWN1hsYWlOQ0tWdXJ6Vzg0N0o5eW9ONWJqT1NnWTNBZTJqOWkxRzNtSlpoSDd2Ym1udXBJNEsyczlyejJNekZFd0lZbHMtTmdyR09xQjBLSVJqR2V6RHZTdDJWcTlvTnMtblV2aDFoYjhtRUY5QjBCTlh4MldLSzh4TGFrU3NxOG1jQVV3?oc=5",
@@ -62993,6 +63059,23 @@
       "crossoverBrandSlugs": [
         "freddys"
       ]
+    },
+    {
+      "id": "trader-joes-new-drops-40215b7fd490",
+      "title": "This Award-Winning Trader Joe’s Cheese Is Finally Back—and It Deserves a Spot on Your Holiday Cheese Board - Real Simple",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcG1NaTg2MTZJWTlsWV9QVVJZTk1QcFE5UmstWFRwQ0V0UDM5UFFaWGJHQ1JRdFMyX2x5dW80Wk5BMmdIQXZKbXdCZk96NjQ1QmRyY2xkdTREU3FjbWJ5RnNIbjhORHlMcnlkZ3pxY1c2SlFPenlJa2Y1bE9HR25qaFd4SkNMWW9DOEJaZHdPbWdSQ0U?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-10-28T07:00:00.000Z",
+      "publishedFormatted": "Oct 28, 2026",
+      "brand": "Trader Joe's",
+      "brandSlug": "trader-joes",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Real Simple • Filed under Trader Joe's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "coffee-sweets-wire-6f12a1f07ca0",
@@ -64278,23 +64361,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-77a4824cf1cb",
-      "title": "The One Jimmy John’s Menu Item Dietitians Love - EatingWell",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5QbUdqV01jdW15eXI3YnNZblZxVms2azdlenl4ek54UXl3VklCd3J1SnNvZlhrVEplMUFrR0xnUHdUM1lrdFZfRVF1U3R6MklDb202SEM2b1Q3UWx0cE1tX3g3aEpnVmpjcTZOQnpELTBvVVU?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-10-04T07:00:00.000Z",
-      "publishedFormatted": "Oct 4, 2026",
-      "brand": "Jimmy John's",
-      "brandSlug": "jimmy-johns",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by EatingWell • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cpg-breakfast-snacks-bevs-wire-c5e638b97ff7",
       "title": "Not Pillsbury Or Duncan Hines: This Is America's Best-Selling Cake Mix Brand - Mashed",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU1hsMVc4WFdFVkE2OFdHR0ZfMEQ2Sl9QU2ZtSGpGMWc0X3dmU1YtVzVaUE5rOFQyRy1xVVltNzVyaG1SN0t6WWVxY2Zzb09YUUV1RGlXYTdQS29KS0pSc0c5Sjg5T0swZGk3UGl1U0x1anR5MHNCbEFXTm1FOFhNWDA1WTc?oc=5",
@@ -64308,6 +64374,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Mashed • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-77a4824cf1cb",
+      "title": "The One Jimmy John’s Menu Item Dietitians Love - EatingWell",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5QbUdqV01jdW15eXI3YnNZblZxVms2azdlenl4ek54UXl3VklCd3J1SnNvZlhrVEplMUFrR0xnUHdUM1lrdFZfRVF1U3R6MklDb202SEM2b1Q3UWx0cE1tX3g3aEpnVmpjcTZOQnpELTBvVVU?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-10-04T07:00:00.000Z",
+      "publishedFormatted": "Oct 4, 2026",
+      "brand": "Jimmy John's",
+      "brandSlug": "jimmy-johns",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by EatingWell • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -66270,6 +66353,23 @@
       "tags": []
     },
     {
+      "id": "prnewswire-food-drops-2adeea9a2947",
+      "title": "Caribou Coffee® invites guests to fall for their favorites with the unveiling of its limited-time seasonal menu - PR Newswire",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPQXc0dEx3YjY5aTNDY1lhTnZJemw2bmJlSXNkUklxdV9WZkhrYlBEXzlyTERJS0V1c3YwWTJfc1FQbTRaS0c0eHVJX2ZlbllMbmJaNktpbTAtQndOTEpXc1JUb3pkYnRBU0kxdUVLcVdkVC1qckcyUm9kakhlaGxaQmJnWkNDN090emlFTncxTUVZZ0liX0wzbDQtTGJSaEFHeDJ4MFZwUy1wX01zbUp0d1R5bk4yZ0NaalBQV1FEblRGMzhkS1J5MjRQWUFHd1BxY1FCWUNDYU5OVWU5Vkt2dG9OVmRLbXVic3VSNXAyZGViS0tpREdNR3Nn?oc=5",
+      "sourceId": "prnewswire-food-drops",
+      "sourceName": "PR Newswire Food & Beverage",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2026-08-18T07:00:00.000Z",
+      "publishedFormatted": "Aug 18, 2026",
+      "brand": "Caribou Coffee",
+      "brandSlug": "caribou-coffee",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by PR Newswire • Filed under Caribou Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "international-menu-drops-wire-e0ac4ea573f1",
       "title": "McDonald’s Canada Sends Grimace Soaring for Red Bull Partnership Launch — LBB - LBB - Little Black Book",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUmVDRDBlTWlyREp1bFp2SWZyd3FjNmUxZm03Mm9LbkkweDB3RVJScjROUnR6UDA2QVVnSzZ6M2xqU1E1SVhVbVVPMkh2R25iRFp0a0t6Z2dEN3FSckFPRkJLR0RsSEFnek81SXcyZkhxc1dmY1BvWHV3UEVqMWczeG5wYzlUT1pCVUtYWHlB?oc=5",
@@ -66296,23 +66396,6 @@
         "mcdonalds",
         "red-bull"
       ]
-    },
-    {
-      "id": "prnewswire-food-drops-2adeea9a2947",
-      "title": "Caribou Coffee® invites guests to fall for their favorites with the unveiling of its limited-time seasonal menu - PR Newswire",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPQXc0dEx3YjY5aTNDY1lhTnZJemw2bmJlSXNkUklxdV9WZkhrYlBEXzlyTERJS0V1c3YwWTJfc1FQbTRaS0c0eHVJX2ZlbllMbmJaNktpbTAtQndOTEpXc1JUb3pkYnRBU0kxdUVLcVdkVC1qckcyUm9kakhlaGxaQmJnWkNDN090emlFTncxTUVZZ0liX0wzbDQtTGJSaEFHeDJ4MFZwUy1wX01zbUp0d1R5bk4yZ0NaalBQV1FEblRGMzhkS1J5MjRQWUFHd1BxY1FCWUNDYU5OVWU5Vkt2dG9OVmRLbXVic3VSNXAyZGViS0tpREdNR3Nn?oc=5",
-      "sourceId": "prnewswire-food-drops",
-      "sourceName": "PR Newswire Food & Beverage",
-      "sourceBadgeColor": "#0284c7",
-      "publishedAt": "2026-08-18T07:00:00.000Z",
-      "publishedFormatted": "Aug 18, 2026",
-      "brand": "Caribou Coffee",
-      "brandSlug": "caribou-coffee",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by PR Newswire • Filed under Caribou Coffee (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "pizza-subs-wire-0c843241ffe5",
