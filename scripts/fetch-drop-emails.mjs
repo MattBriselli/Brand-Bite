@@ -116,7 +116,7 @@ const SEGMENT_TO_CATEGORY = {
   "Ice Cream & Frozen": "Cookies & Sweets",
   "Pizza & Wings": "Pizza & Italian",
   "Casual & Diner": "Burgers & Sandwiches",
-  "Grocery": "Grocery & Club",
+  "Grocery": "Frozen & Grocery",
   "Beverages": "Coffee & Drinks",
 };
 
@@ -299,7 +299,8 @@ export async function loadActionableDropEmailItems({
 
     const matchedBrand = matchBrandForEmail(email, brands);
     const brandName = matchedBrand?.name || String(email.fromName || "").trim() || "Brand Drop";
-    const brandSlug = matchedBrand?.slug || brandName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // Only emit canonical BRANDS slugs; unregistered senders use "industry-wire" so site integrity never fails.
+    const brandSlug = matchedBrand?.slug || "industry-wire";
     const officialUrl =
       (matchedBrand?.slug && brandDomains.get(matchedBrand.slug)) ||
       (email.links || []).find((u) => !/unsubscribe|optout|click\.|links\./i.test(u)) ||

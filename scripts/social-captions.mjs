@@ -90,16 +90,28 @@ function clampToBudget(text = "", maxChars = 290) {
   return `${cut.replace(/[\s,;:–—-]+$/g, "").trim()}…`;
 }
 
+const ABBREV_DOT_RE =
+  /\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|Prof|Lt|vs|No|Inc|Co|Ltd|Jan|Feb|Mar|Apr|Aug|Sep|Sept|Oct|Nov|Dec)\.(?=\s)/gi;
+
+function splitSentencesSafe(text = "") {
+  const PLACEHOLDER = "\uE000";
+  const protectedText = String(text || "").replace(ABBREV_DOT_RE, `$1${PLACEHOLDER}`);
+  return protectedText
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.replaceAll(PLACEHOLDER, "."));
+}
+
 function clampAtSentence(text = "", maxChars = 340) {
   const clean = String(text || "").replace(/\s+/g, " ").trim();
   if (clean.length <= maxChars) return clean;
-  const slice = clean.slice(0, maxChars);
+  const PLACEHOLDER = "\uE000";
+  const slice = clean.slice(0, maxChars).replace(ABBREV_DOT_RE, `$1${PLACEHOLDER}`);
   // Prefer ending cleanly on a complete sentence rather than chopping mid-clause with "…"
   const matches = [...slice.matchAll(/[.!?](?=\s|$)/g)];
   if (matches.length > 0) {
     const lastEnd = matches[matches.length - 1].index + 1;
     if (lastEnd >= Math.floor(maxChars * 0.45)) {
-      return slice.slice(0, lastEnd).trim();
+      return slice.slice(0, lastEnd).replaceAll(PLACEHOLDER, ".").trim();
     }
   }
   return clampToBudget(clean, maxChars);
@@ -114,7 +126,7 @@ const NEGATIVE_MISSING_INFO_CLAUSE_RE =
 function stripVagueFillerSentences(text = "") {
   const clean = String(text || "").replace(/\s+/g, " ").trim();
   if (!clean) return "";
-  const sentences = clean.split(/(?<=[.!?])\s+/);
+  const sentences = splitSentencesSafe(clean);
   const kept = sentences
     .filter((s) => s.trim() && !VAGUE_FILLER_SENTENCE_RE.test(s))
     .map((s) =>

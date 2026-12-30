@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,7 +51,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEED_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
 const HISTORY_PATH = path.resolve(__dirname, "../src/data/trend-alerts-history.json");
 const AUTO_ORIGINALS_PATH = path.resolve(__dirname, "../src/data/auto-originals.json");
+const ARTICLES_PATH = path.resolve(__dirname, "../src/data/articles.ts");
 const BRAND_DOMAINS_PATH = path.resolve(__dirname, "../src/data/brand-domains.ts");
+
+function loadCanonicalBrandSlugsSync() {
+  try {
+    const raw = readFileSync(ARTICLES_PATH, "utf8");
+    const idx = raw.indexOf("export const BRANDS");
+    const section = idx >= 0 ? raw.slice(idx) : raw;
+    return new Set([...section.matchAll(/"slug":\s*"([^"]+)"/g)].map((m) => m[1]));
+  } catch {
+    return new Set();
+  }
+}
+
+const CANONICAL_BRAND_SLUGS = loadCanonicalBrandSlugsSync();
 const DOTENV_PATH = path.resolve(__dirname, "../.env");
 
 const SITE_URL = "https://eatbrandbite.com";
@@ -282,7 +297,7 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, pr
     item.type === "Deal" || item.type === "Limited-Time Offer" || item.type === "News"
       ? item.type
       : "News";
-  const brandSlug = isRecognizedBrand(item) ? item.brandSlug : "mcdonalds";
+  const brandSlug = isRecognizedBrand(item) ? item.brandSlug : "industry-wire";
   const brandUrl = isRecognizedBrand(item) ? brandDomains.get(item.brandSlug) : null;
 
   // Actually fetch and read the full source article before writing (reuse preExtracted if already read)
@@ -889,7 +904,11 @@ function resolveSlot(requestedSlot, now = new Date()) {
 }
 
 function isRecognizedBrand(item) {
-  return Boolean(item?.brandSlug && item.brandSlug !== "industry-wire");
+  return Boolean(
+    item?.brandSlug &&
+      item.brandSlug !== "industry-wire" &&
+      (CANONICAL_BRAND_SLUGS.size === 0 || CANONICAL_BRAND_SLUGS.has(item.brandSlug))
+  );
 }
 
 function isInterestingItem(item) {
@@ -898,7 +917,9 @@ function isInterestingItem(item) {
   if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
   if (AMBULANCE_CHASING_REGEX.test(titleAndExcerpt)) return false;
   if (B2B_AND_FLUFF_REGEX.test(titleAndExcerpt)) return false;
-  if (!isRecognizedBrand(item)) return false;
+  const isVerifiedBrandDirect =
+    item.sourceName === "Brand Direct" && Boolean(String(item.brand || "").trim());
+  if (!isRecognizedBrand(item) && !isVerifiedBrandDirect) return false;
   return Boolean(
     item.isCrossover ||
       item.type === "Deal" ||
@@ -1592,7 +1613,7 @@ function buildItemPayload(
     extracted,
     itemId: item.id || null,
     emailDropId: item.emailDropId || null,
-    brandSlug: item.brandSlug || null,
+    brandSlug: isRecognizedBrand(item) ? item.brandSlug : "industry-wire",
     crossoverBrandSlugs: Array.isArray(item.crossoverBrandSlugs)
       ? item.crossoverBrandSlugs
       : [],
@@ -1781,7 +1802,13 @@ function evaluateAfternoonInterest(items, now = new Date(), recentPublishedTopic
 
   const freshNotable = freshFoodItems.filter((item) => isInterestingItem(item));
   const distinctNotableBrands = new Set(
-    freshNotable.map((i) => i.brandSlug).filter(Boolean)
+    freshNotable
+      .map((i) =>
+        isRecognizedBrand(i)
+          ? i.brandSlug
+          : String(i.brand || "").trim().toLowerCase() || null
+      )
+      .filter(Boolean)
   );
   const freshCrossovers = freshNotable.filter((i) => i.isCrossover);
 
