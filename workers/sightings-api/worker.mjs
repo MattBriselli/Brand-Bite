@@ -3788,10 +3788,37 @@ async function handleSynthesizeArticleRequest(request, env) {
           .replace(/,?\s*spotted by [A-Z][a-z]+(?:\s+[A-Z]\.?)?/g, "")
           .replace(/,?\s*with no (?:verified )?promo code(?: available| found)?/gi, "")
           .replace(/,?\s*prices? not (?:yet )?(?:announced|specified)/gi, "")
+          .replace(/(?:^|\s)No\s+(?:specific\s+)?(?:promo\s+codes?|discount\s+codes?|coupons?|prices?|pricing|launch\s+dates?|end\s+dates?)(?:\s+or\s+(?:promo\s+codes?|prices?|pricing|dates?))?[^.!?]{0,90}(?:mentioned|announced|specified|available|provided|required|listed|found)\.?/gi, " ")
           .replace(/\s*Happy ordering!?\s*/gi, " ")
           .replace(/\s*Stay up-to-date on the latest fast food and snack news with BrandBite\.?\s*/gi, " ")
+          .replace(/\s+([,.;:!?])/g, "$1")
           .replace(/\s+/g, " ")
           .trim();
+
+      const trimSeoTitleAtWord = (value, maxLen = 60) => {
+        let out = String(value || "").replace(/\s+/g, " ").trim();
+        if (!out) return "";
+        out = out
+          .replace(/\s*\([^)]*$/, "")
+          .replace(/\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}$/i, "")
+          .replace(/[,;:\-–—\s]+$/, "")
+          .trim();
+        if (out.length <= maxLen) return out;
+        const slice = out.slice(0, maxLen);
+        const lastSpace = slice.lastIndexOf(" ");
+        let cut = lastSpace >= Math.floor(maxLen * 0.55) ? slice.slice(0, lastSpace) : slice;
+        let prev = "";
+        while (cut !== prev && cut.length > 16) {
+          prev = cut;
+          cut = cut
+            .replace(/\s*\([^)]*$/, "")
+            .replace(/\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s*\d{0,3}$/i, "")
+            .replace(/\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|the|to|with|&)$/i, "")
+            .replace(/[\s,;:–—-]+$/g, "")
+            .trim();
+        }
+        return cut;
+      };
 
       const SLOP_BULLET_RE =
         /(?:^|\*\*)\s*(?:Promo Code|Check Availability|Use Official Apps|Check Your Local Store|Official Website)\s*:?\*\*.*(?:None|Verify deals|Order ahead|Check your local|for more information)/i;
@@ -3860,16 +3887,22 @@ async function handleSynthesizeArticleRequest(request, env) {
             )
         : [];
       const cleanedTldr = sanitizeProse(parsed?.tldr || "").slice(0, 340);
-      const cleanedSubtitle = sanitizeProse(parsed?.subtitle || "");
-      let cleanedSeoTitle = cleanText(parsed?.seoTitle || "", 62);
+      const cleanedSubtitle = sanitizeProse(parsed?.subtitle || "").replace(
+        /^For\s+more\s+information(?:\s+on\s+[^,]{3,80})?,\s*visit[^.!?]{0,90}\.?\s*/i,
+        ""
+      ).trim();
+      let cleanedSeoTitle = trimSeoTitleAtWord(parsed?.seoTitle || "", 60);
       // Guard against stale year hallucination (e.g. "Jan 2026" in late 2026)
       if (
         nowDate.getUTCMonth() >= 10 &&
         new RegExp(`\\bJan(?:uary)?\\s+${nowDate.getUTCFullYear()}\\b`, "i").test(cleanedSeoTitle)
       ) {
-        cleanedSeoTitle = cleanedSeoTitle.replace(
-          new RegExp(`\\bJan(?:uary)?\\s+${nowDate.getUTCFullYear()}\\b`, "gi"),
-          currentMonthYear
+        cleanedSeoTitle = trimSeoTitleAtWord(
+          cleanedSeoTitle.replace(
+            new RegExp(`\\bJan(?:uary)?\\s+${nowDate.getUTCFullYear()}\\b`, "gi"),
+            currentMonthYear
+          ),
+          60
         );
       }
 

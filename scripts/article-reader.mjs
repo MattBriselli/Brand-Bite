@@ -12,7 +12,7 @@ const SYNTHESIZE_API_URL =
   "https://api.eatbrandbite.com/synthesize-article";
 
 const NON_FOOD_RE =
-  /\b(crossbody bag|handbag|tote bag|leggings|jacket|sweater|sneakers|shoes|furniture|mattress|luggage|vacuum|air fryer recall|gift card fraud|scam|lawsuit|sued|earnings|quarterly|stock|shares|ceo|bankrupt(?:cy)?|chapter 11|layoffs|store closures?|shutting down|e\.?\s*coli|salmonella|listeria|food poisoning|contaminat(?:ed|ion)|fda recall|usda recall|recalled|health violation|boycott|backlash|outraged|furious|never order|disgusting)\b/i;
+  /\b(crossbody bag|handbag|tote bag|leggings|jacket|sweater|sneakers|shoes|furniture|mattress|luggage|vacuum|air fryer recall|gift card fraud|scam|lawsuit|sued|earnings|quarterly|stock|shares|ceo|cfo|cmo|coo|bankrupt(?:cy)?|chapter 11|layoffs|store closures?|shutting down|e\.?\s*coli|salmonella|listeria|food poisoning|contaminat(?:ed|ion)|fda recall|usda recall|recalled|health violation|boycott|backlash|outraged|furious|never order|disgusting|sees?\s+growth|growth\s+opportunity|\$\d+(?:\.\d+)?\s*(?:billion|million)\s+(?:food\s+)?business|same[- ]store\s+sales|franchise(?:e|es|ing)?\s+(?:agreement|deal|expansion|growth|development)|investor\s+day|earnings\s+call|yougov\s+(?:report|poll|survey)|(?:boomers?|gen[- ]?z|millennials?|gen[- ]?x(?:ers?)?)\s+prefer(?:s)?\b|among\s+(?:boomers?|gen[- ]?z|millennials?|gen[- ]?x(?:ers?)?)\b)\b/i;
 
 const BOILERPLATE_PARA_RE =
   /^(subscribe|sign up|follow us|read more|related:|advertisement|copyright|all rights reserved|disclosure:|affiliate|this post may contain|we may earn|click here|photo:|image:|credit:|source:|share this|leave a comment|more from|also read|get the latest|newsletter|this story was originally published|to receive daily news|if you(?:'ve| have) spotted something new)/i;
@@ -331,6 +331,45 @@ export async function fetchFullArticleText(url) {
 const NUTRITION_COUNT_RE =
   /\b(?:\d[\d,]*(?:\.\d+)?\s*(?:calories?|kcals?)|\d[\d,]*(?:\.\d+)?\s*(?:g|grams?)\s+(?:of\s+)?(?:protein|(?:saturated\s+|trans\s+|total\s+)?fat|(?:added\s+)?sugars?|(?:net\s+|total\s+)?carbs?|(?:total\s+)?carbohydrates?)|nutrition\s+facts)\b/gi;
 
+const EDITORIAL_FILLER_SENTENCE_RE =
+  /(?:^|\s)(?:No\s+(?:specific\s+)?(?:promo\s+codes?|discount\s+codes?|coupons?|prices?|pricing|launch\s+dates?|end\s+dates?|dairy-free|plant-based)(?:\s+or\s+(?:promo\s+codes?|prices?|pricing|dates?))?[^.!?]{0,90}(?:mentioned|announced|specified|available|provided|required|listed|found)\.?|For\s+more\s+information(?:\s+on\s+[^,]{3,80})?,\s*visit[^.!?]{0,90}\.?)/gi;
+
+export function trimSeoTitleAtWord(value = "", maxLen = 60) {
+  let clean = stripNutritionCounts(String(value || "").replace(/\s+/g, " ").trim());
+  if (!clean) return "";
+  // Drop dangling partial year like "Dec 20" (truncated "Dec 2026") or open paren
+  clean = clean
+    .replace(/\s*\([^)]*$/, "")
+    .replace(/\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}$/i, "")
+    .replace(/[,;:\-–—\s]+$/, "")
+    .trim();
+  if (clean.length <= maxLen) return clean;
+
+  const slice = clean.slice(0, maxLen);
+  const lastSpace = slice.lastIndexOf(" ");
+  let cut = lastSpace >= Math.floor(maxLen * 0.55) ? slice.slice(0, lastSpace) : slice;
+  let prev = "";
+  while (cut !== prev && cut.length > 16) {
+    prev = cut;
+    cut = cut
+      .replace(/\s*\([^)]*$/, "")
+      .replace(/\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s*\d{0,3}$/i, "")
+      .replace(/\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|the|to|with|&)$/i, "")
+      .replace(/[\s,;:–—-]+$/g, "")
+      .trim();
+  }
+  return cut;
+}
+
+export function stripEditorialFiller(value = "") {
+  if (typeof value !== "string" || !value) return "";
+  return value
+    .replace(EDITORIAL_FILLER_SENTENCE_RE, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function stripNutritionCounts(value = "") {
   if (typeof value !== "string" || !value) return "";
   let out = value
@@ -462,19 +501,23 @@ export async function synthesizeRichArticle({
           (Array.isArray(data.body) && data.body.length >= 3))
       ) {
         const cleanTitle = stripNutritionCounts(data.title.trim());
-        const cleanSeoTitle = stripNutritionCounts(String(data.seoTitle || "").trim()) || undefined;
-        const cleanSubtitle = stripNutritionCounts(
-          String(data.subtitle || "")
-            .replace(SOURCE_REPRINT_PREFIX_RE, "")
-            .replace(/\s+/g, " ")
-            .trim()
+        const cleanSeoTitle = trimSeoTitleAtWord(data.seoTitle || "", 60) || undefined;
+        const cleanSubtitle = stripEditorialFiller(
+          stripNutritionCounts(
+            String(data.subtitle || "")
+              .replace(SOURCE_REPRINT_PREFIX_RE, "")
+              .replace(/\s+/g, " ")
+              .trim()
+          )
         );
-        const cleanTldr = stripNutritionCounts(
-          String(data.tldr || "")
-            .replace(SOURCE_REPRINT_PREFIX_RE, "")
-            .replace(/\.,(?=\S)/g, ". ")
-            .replace(/\s+/g, " ")
-            .trim()
+        const cleanTldr = stripEditorialFiller(
+          stripNutritionCounts(
+            String(data.tldr || "")
+              .replace(SOURCE_REPRINT_PREFIX_RE, "")
+              .replace(/\.,(?=\S)/g, ". ")
+              .replace(/\s+/g, " ")
+              .trim()
+          )
         );
         const cleanQuickFacts = sanitizeQuickFacts(data.quickFacts);
         const cleanSections = sanitizeSections(data.sections);

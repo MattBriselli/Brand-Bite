@@ -346,14 +346,42 @@ function resolveVerifiedInstagramUserTags({
   caption = "",
 } = {}) {
   const tags = [];
-  const addSlug = (slug) => {
+  const captionNorm = String(caption || "")
+    .toLowerCase()
+    .replace(/['’]/g, "");
+
+  const isSlugMentionedInCaption = (slug, username) => {
+    if (!captionNorm) return true;
+    if (username && captionNorm.includes(`@${username}`)) return true;
+    const phrase = String(slug || "").toLowerCase().replace(/-/g, " ").trim();
+    if (phrase.length >= 3 && captionNorm.includes(phrase)) return true;
+    // Match first distinctive brand word (e.g., "caribou" for "caribou-coffee", "scooters" for "scooters-coffee")
+    const leadWord = phrase.split(/\s+/)[0] || "";
+    if (
+      leadWord.length >= 4 &&
+      !["cafe", "food", "foods", "coffee", "pizza", "burger", "chicken", "taco", "sweet", "fresh", "little", "great", "golden", "black", "white", "green", "blue", "red"].includes(leadWord) &&
+      captionNorm.includes(leadWord)
+    ) {
+      return true;
+    }
+    return false;
+  };
+
+  const addSlug = (slug, { requireCaptionMatch = false } = {}) => {
     const h = slug ? BRAND_SOCIAL_HANDLES[slug] : null;
     if (!h) return;
     const u = h.replace(/^@+/, "").toLowerCase();
-    if (u && !tags.includes(u)) tags.push(u);
+    if (!u || tags.includes(u)) return;
+    if (requireCaptionMatch && !isSlugMentionedInCaption(slug, u)) return;
+    tags.push(u);
   };
+
+  const isMultiBrand = Array.isArray(crossoverBrandSlugs) && crossoverBrandSlugs.length > 1;
   if (Array.isArray(crossoverBrandSlugs) && crossoverBrandSlugs.length > 0) {
-    for (const s of crossoverBrandSlugs) addSlug(s);
+    // On multi-brand roundups with a caption, only tag brands actually mentioned in the caption
+    for (const s of crossoverBrandSlugs) {
+      addSlug(s, { requireCaptionMatch: isMultiBrand && Boolean(captionNorm) });
+    }
   }
   addSlug(brandSlug);
   // For manual/custom posts, also pick up verified handles explicitly written in the IG caption
@@ -364,6 +392,10 @@ function resolveVerifiedInstagramUserTags({
         tags.push(u);
       }
     }
+  }
+  // Safe fallback if a multi-brand roundup had a very terse caption with no explicit brand names
+  if (tags.length === 0 && isMultiBrand) {
+    for (const s of crossoverBrandSlugs) addSlug(s);
   }
   return tags.slice(0, 3);
 }

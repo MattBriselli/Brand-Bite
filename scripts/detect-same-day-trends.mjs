@@ -18,6 +18,10 @@ export const NON_FOOD_RETAIL_REGEX =
 export const AMBULANCE_CHASING_REGEX =
   /\b(?:e\.?\s*coli|salmonella|listeria|norovirus|food\s+poisoning|contaminat(?:ed|ion)|recall(?:ed|s)?\b|health\s+(?:code\s+)?violation|roach(?:es)?|rodent|rat\s+droppings|boycott(?:ed|ing|s)?|strike|walkout|layoffs?|bankrupt(?:cy)?|chapter\s+11|closing\s+(?:dozens|hundreds|\d+)\s+(?:stores?|locations?|restaurants?)|store\s+closures?|shutting\s+down|sued|lawsuit|class[- ]action|scandal|backlash|outraged|furious|slams?|blasts?|sparks?\s+(?:outrage|fury)|never\s+order|worst\s+mistake|disgusting|filthy|why\s+[a-z0-9'’\s]+\s+is\s+(?:dying|failing|doomed))\b/i;
 
+// Skip corporate B2B QSR business news and generic demographic-poll filler that isn't a real menu drop or deal.
+export const B2B_AND_FLUFF_REGEX =
+  /\b(?:sees?\s+growth|growth\s+opportunity|\$\d+(?:\.\d+)?\s*(?:billion|million)\s+(?:food\s+)?business|quarterly\s+earnings|same[- ]store\s+sales|franchise(?:e|es|ing)?\s+(?:agreement|deal|expansion|growth|development|partner)|c-suite|names?\s+(?:new\s+)?(?:ceo|cfo|cmo|coo|president|chief)|appoints?\s+(?:new\s+)?(?:ceo|cfo|cmo|coo|president)|investor\s+day|earnings\s+call|wall\s+street|accounting\s+for\s+nearly\s+\d+%|yougov\s+(?:report|poll|survey)|(?:boomers?|gen[- ]?z|millennials?|gen[- ]?x(?:ers?)?)\s+prefer(?:s)?\b|among\s+(?:boomers?|gen[- ]?z|millennials?|gen[- ]?x(?:ers?)?)\b)\b/i;
+
 export const BRAND_HANDLES = {
   "mcdonalds": "@mcdonalds",
   "burger-king": "@burgerking",
@@ -259,6 +263,7 @@ export function detectSameDayTrends(items = [], now = new Date(), { isItemCovere
     const titleAndExcerpt = `${item.title || ""} ${item.excerpt || ""}`;
     if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
     if (AMBULANCE_CHASING_REGEX.test(titleAndExcerpt)) return false;
+    if (B2B_AND_FLUFF_REGEX.test(titleAndExcerpt)) return false;
     const ts = Date.parse(item.publishedAt);
     if (!Number.isFinite(ts) || ts < cutoffMs) return false;
     if (typeof isItemCovered === "function" && isItemCovered(item)) return false;

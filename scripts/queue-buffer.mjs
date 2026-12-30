@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   AMBULANCE_CHASING_REGEX,
+  B2B_AND_FLUFF_REGEX,
   NON_FOOD_RETAIL_REGEX,
   currentEasternHour,
   pickEligibleTrend,
@@ -32,7 +33,9 @@ import {
   buildExtractiveFallbackBody,
   fetchFullArticleText,
   isNonFoodNoise,
+  stripEditorialFiller,
   synthesizeRichArticle,
+  trimSeoTitleAtWord,
 } from "./article-reader.mjs";
 import {
   checkSameWeekTopicDuplicate,
@@ -226,16 +229,31 @@ function clampMetaAtWord(text = "", maxLen = 158) {
   return `${cut}…`;
 }
 
-function ensureRichMetaDescription(candidate, { brand, body = [], promoCodes = [], quickFacts = null }) {
-  let desc = cleanEditorialMeta(candidate);
-  if (desc.length < 110 && Array.isArray(body) && body.length > 0) {
-    const firstPlain = String(body[0] || "")
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-      .replace(/\*\*([^*]+)\*\*/g, "$1")
-      .replace(/`([^`]+)`/g, "$1")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (firstPlain.length >= 80) {
+const CLOSING_LINK_BOILERPLATE_RE =
+  /^(?:for\s+more\s+information|visit\s+(?:the\s+)?|check\s+(?:out\s+)?the\s+full|read\s+the\s+(?:full|original)\s+(?:article|story))/i;
+
+function ensureRichMetaDescription(
+  candidate,
+  { brand, tldr = "", body = [], promoCodes = [], quickFacts = null }
+) {
+  let desc = stripEditorialFiller(cleanEditorialMeta(candidate));
+  if (CLOSING_LINK_BOILERPLATE_RE.test(desc)) desc = "";
+  if (desc.length < 75 && typeof tldr === "string" && tldr.trim().length >= 50) {
+    const cleanTldr = stripEditorialFiller(cleanEditorialMeta(tldr));
+    if (cleanTldr.length >= 50 && !CLOSING_LINK_BOILERPLATE_RE.test(cleanTldr)) {
+      desc = cleanTldr;
+    }
+  }
+  if (desc.length < 75 && Array.isArray(body) && body.length > 0) {
+    const firstPlain = stripEditorialFiller(
+      String(body[0] || "")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim()
+    );
+    if (firstPlain.length >= 60 && !CLOSING_LINK_BOILERPLATE_RE.test(firstPlain)) {
       desc = firstPlain;
     }
   }
@@ -305,7 +323,7 @@ async function buildOriginalFromItem(item, { imageUrl, todayEt, brandDomains, pr
       .replace(/^The\s+Daily\s+Bite\s*[:\-–—]\s*/i, "")
       .trim();
     if (synthesized.seoTitle) {
-      seoTitle = String(synthesized.seoTitle).replace(/\s*\([^)]*$/, "").replace(/[,;:\-–—\s]+$/, "").trim();
+      seoTitle = trimSeoTitleAtWord(synthesized.seoTitle, 60) || undefined;
     }
     if (synthesized.subtitle) finalSubtitle = cleanEditorialMeta(synthesized.subtitle);
     if (synthesized.tldr) tldr = synthesized.tldr;
@@ -377,6 +395,7 @@ function normalizePromoFields(quickFacts, fallbackCodes = []) {
   quickFacts = normalizedPromo.quickFacts;
   finalSubtitle = ensureRichMetaDescription(finalSubtitle, {
     brand: cleanBrand,
+    tldr,
     body,
     promoCodes: extracted?.promoCodes || [],
     quickFacts,
@@ -469,6 +488,7 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
   const chosenItems = [];
   for (const m of prioritizedMatched) {
     if (isNonFoodNoise(m)) continue;
+    if (B2B_AND_FLUFF_REGEX.test(`${m.title || ""} ${m.excerpt || ""}`)) continue;
     const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
     if (bSlug && seenBrands.has(bSlug)) continue;
     if (bSlug) seenBrands.add(bSlug);
@@ -566,7 +586,7 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
   if (synthesized) {
     title = formatDailyBiteTitle(synthesized.title);
     if (synthesized.seoTitle) {
-      seoTitle = synthesized.seoTitle.replace(/\s*\([^)]*$/, "").replace(/[,;:\-–—\s]+$/, "").trim();
+      seoTitle = trimSeoTitleAtWord(synthesized.seoTitle, 60) || undefined;
     }
     if (synthesized.subtitle) subtitle = cleanEditorialMeta(synthesized.subtitle);
     if (synthesized.tldr) tldr = synthesized.tldr;
@@ -629,10 +649,41 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
   }
   subtitle = ensureRichMetaDescription(subtitle, {
     brand: topBrandNames.join(", ") || cleanRoundupBrand,
+    tldr,
     body,
     promoCodes: allPromoCodes,
     quickFacts,
   });
+
+  // Restrict roundup brand tags/IG tags strictly to brands actually covered in the published Original
+  const publishedTextForBrandMatch = [
+    title,
+    subtitle,
+    tldr || "",
+    ...(Array.isArray(sections)
+      ? sections.flatMap((s) => [s.heading || "", ...(s.items || []), ...(s.tryItems || []), ...(s.skipItems || [])])
+      : []),
+    ...(Array.isArray(body) ? body : []),
+  ]
+    .join(" ")
+    .toLowerCase()
+    .replace(/['’]/g, "");
+
+  const coveredBrandSlugs = [];
+  for (const { item: m } of readResults) {
+    const bSlug = isRecognizedBrand(m) ? m.brandSlug : null;
+    if (!bSlug || coveredBrandSlugs.includes(bSlug)) continue;
+    const slugWords = bSlug.replace(/-/g, " ").trim();
+    const brandNameNorm = String(m.brand || "").toLowerCase().replace(/['’]/g, "").trim();
+    if (
+      (brandNameNorm.length >= 2 && publishedTextForBrandMatch.includes(brandNameNorm)) ||
+      (slugWords.length >= 2 && publishedTextForBrandMatch.includes(slugWords))
+    ) {
+      coveredBrandSlugs.push(bSlug);
+    }
+  }
+  const effectiveBrandSlugs =
+    coveredBrandSlugs.length > 0 ? coveredBrandSlugs : [...finalBrandSlugs];
 
   return {
     id: `orig-${slug}`,
@@ -641,8 +692,8 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     ...(seoTitle ? { seoTitle } : {}),
     subtitle,
     type: articleType,
-    brand: seenBrands.size === 1 ? topBrandNames[0] || cleanRoundupBrand : cleanRoundupBrand,
-    brandSlug: primaryBrandSlug,
+    brand: effectiveBrandSlugs.length === 1 ? topBrandNames[0] || cleanRoundupBrand : cleanRoundupBrand,
+    brandSlug: effectiveBrandSlugs.length === 1 ? effectiveBrandSlugs[0] : primaryBrandSlug,
     category: foodCategory,
     publishedAt: todayEt,
     publishedTimestamp: new Date().toISOString(),
@@ -656,11 +707,12 @@ async function buildOriginalFromTrend(trend, { imageUrl, todayEt, brandDomains }
     ...(tldr ? { tldr } : {}),
     ...(quickFacts ? { quickFacts } : {}),
     ...(sections ? { sections } : {}),
+    ...(effectiveBrandSlugs.length > 0 ? { crossoverBrandSlugs: effectiveBrandSlugs } : {}),
     tags: Array.from(
       new Set([
         trend.trendKey,
         articleType === "Deal" ? "deals" : "lto",
-        ...(trend.brandSlugs || []).slice(0, 5),
+        ...effectiveBrandSlugs.slice(0, 5),
       ])
     ),
     body,
@@ -845,6 +897,7 @@ function isInterestingItem(item) {
   const titleAndExcerpt = `${item.title || ""} ${item.excerpt || ""}`;
   if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
   if (AMBULANCE_CHASING_REGEX.test(titleAndExcerpt)) return false;
+  if (B2B_AND_FLUFF_REGEX.test(titleAndExcerpt)) return false;
   if (!isRecognizedBrand(item)) return false;
   return Boolean(
     item.isCrossover ||
@@ -1598,6 +1651,7 @@ async function pickBestItem({
     if (!cleanTitle || cleanTitle.length < 12) continue;
     if (NON_FOOD_RETAIL_REGEX.test(cleanTitle)) continue;
     if (AMBULANCE_CHASING_REGEX.test(`${cleanTitle} ${item.excerpt || ""}`)) continue;
+    if (B2B_AND_FLUFF_REGEX.test(`${cleanTitle} ${item.excerpt || ""}`)) continue;
     // Skip DIY/homemade recipes (e.g. "Tortilla Soup Recipe" false-matching "chipotle" pepper)
     if (/\brecipes?\b/i.test(cleanTitle)) continue;
 
@@ -1713,6 +1767,7 @@ function evaluateAfternoonInterest(items, now = new Date(), recentPublishedTopic
     const titleAndExcerpt = `${item.title || ""} ${item.excerpt || ""}`;
     if (NON_FOOD_RETAIL_REGEX.test(item.title || "")) return false;
     if (AMBULANCE_CHASING_REGEX.test(titleAndExcerpt)) return false;
+    if (B2B_AND_FLUFF_REGEX.test(titleAndExcerpt)) return false;
     const ts = Date.parse(item.publishedAt || "");
     if (!Number.isFinite(ts) || ts < cutoffMs) return false;
     if (
@@ -2081,7 +2136,7 @@ async function main() {
           kind: "trend",
           itemId: null,
           brandSlug: originalArticle.brandSlug,
-          crossoverBrandSlugs: detectedTrend.brandSlugs || [],
+          crossoverBrandSlugs: originalArticle.crossoverBrandSlugs || [],
           category: originalArticle.category,
           type: "Trend",
           trendKey: detectedTrend.trendKey,
@@ -2170,7 +2225,7 @@ async function main() {
           kind: "trend",
           itemId: null,
           brandSlug: originalArticle.brandSlug,
-          crossoverBrandSlugs: detectedTrend.brandSlugs || [],
+          crossoverBrandSlugs: originalArticle.crossoverBrandSlugs || [],
           category: originalArticle.category,
           type: "Trend",
           trendKey: detectedTrend.trendKey,
