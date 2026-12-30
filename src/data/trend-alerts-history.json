@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-29",
+      "trendKey": "category-blitz-coffee-drinks",
+      "label": "Coffee & Drinks Blitz (5 brands)",
+      "firedAt": "2026-12-30T00:30:46.959Z"
+    },
+    {
       "date": "2026-12-28",
       "trendKey": "sales-wave",
       "label": "Heavy Fast-Food Deal Wave (5 chains)",
@@ -134,6 +140,32 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-29",
+      "slot": "afternoon",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "starbucks",
+        "scooters-coffee",
+        "caribou-coffee",
+        "dunkin",
+        "red-bull"
+      ],
+      "category": "Coffee & Drinks",
+      "type": "Trend",
+      "trendKey": "category-blitz-coffee-drinks",
+      "originalSlug": "category-blitz-coffee-drinks-2026-12-29",
+      "imageUrl": "https://www.qsrmagazine.com/wp-content/uploads/2026/12/starbucksfood.jpg",
+      "label": "Special Day / Trend — Coffee & Drinks Blitz (5 brands)",
+      "publishedIds": {
+        "instagram": "18255538987311122",
+        "threads": "17893131789492711",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5tw5cioah2j"
+      },
+      "postedAt": "2026-12-30T00:30:46.959Z"
+    },
     {
       "date": "2026-12-29",
       "slot": "morning",
@@ -2099,6 +2131,12 @@
       "threads": "18194471590423692",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5sxa5mpkm2c",
       "postedAt": "2026-12-29T15:17:28.265Z"
+    },
+    "category-blitz-coffee-drinks-2026-12-29": {
+      "instagram": "18255538987311122",
+      "threads": "17893131789492711",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5tw5cioah2j",
+      "postedAt": "2026-12-30T00:30:46.959Z"
     }
   }
 }
