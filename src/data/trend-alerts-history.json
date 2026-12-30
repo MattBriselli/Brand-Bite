@@ -148,6 +148,26 @@
   "dailyPosts": [
     {
       "date": "2026-12-30",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "email-drop_myad5a1x_3c6a385f",
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [],
+      "category": "Burgers & Sandwiches",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "mrs-fields-polar-bear-cookie-towers-2026-prices-details-2026-12-30",
+      "imageUrl": "https://cdn.klaviyomail.com/company/YgCWWn/images/86ef0e05-4a93-4fb2-aafa-3243c27134b6.png",
+      "label": "Mrs. Fields — Introducing our NEW Polar Bear Cookie Towers",
+      "publishedIds": {
+        "instagram": "17898707226686927",
+        "threads": "18086660585729368",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5vyetzxan26"
+      },
+      "postedAt": "2026-12-30T20:16:05.275Z"
+    },
+    {
+      "date": "2026-12-30",
       "slot": "morning",
       "kind": "item",
       "itemId": "mashed-2c8e7b5afe67",
@@ -2201,6 +2221,12 @@
       "threads": "17899605003432967",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5vhplkqqz26",
       "postedAt": "2026-12-30T15:17:44.651Z"
+    },
+    "mrs-fields-polar-bear-cookie-towers-2026-prices-details-2026-12-30": {
+      "instagram": "17898707226686927",
+      "threads": "18086660585729368",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5vyetzxan26",
+      "postedAt": "2026-12-30T20:16:05.275Z"
     }
   }
 }
