@@ -1,6 +1,12 @@
 {
   "firedAlerts": [
     {
+      "date": "2026-12-31",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "label": "Burgers & Sandwiches Blitz (3 brands)",
+      "firedAt": "2026-12-31T19:15:59.558Z"
+    },
+    {
       "date": "2026-12-29",
       "trendKey": "category-blitz-chicken-wings",
       "label": "Chicken & Wings Blitz (3 brands)",
@@ -146,6 +152,29 @@
     }
   ],
   "dailyPosts": [
+    {
+      "date": "2026-12-31",
+      "slot": "afternoon",
+      "kind": "trend",
+      "itemId": null,
+      "brandSlug": "industry-wire",
+      "crossoverBrandSlugs": [
+        "pf-changs",
+        "whataburger"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "Trend",
+      "trendKey": "category-blitz-burgers-sandwiches",
+      "originalSlug": "category-blitz-burgers-sandwiches-2026-12-31",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhkzfOzWENGMIIDBJSmveUfFVMUGyUDHgv2-hh_6FFzC_xn2ctGpDMYQmr8mklvg1awhXFd-GTNJOsTRXYxp-b07UY7YS9qtNed3DfDWJ9z_oeDblf8V4L8KFOmEv4qSAD4RaUndDXbAaRIrx1DPS72LMW8zBe5cS8CBBsof5aAg2iYZnVXyPCoXGPUm7Y/w800-h500-p-k-no-nu/whataburger-a1-thick-hearty-burger.jpg",
+      "label": "Special Day / Trend — Burgers & Sandwiches Blitz (3 brands)",
+      "publishedIds": {
+        "instagram": "17974980155965567",
+        "threads": "17927343132530926",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5yfibiupg2r"
+      },
+      "postedAt": "2026-12-31T19:15:59.558Z"
+    },
     {
       "date": "2026-12-31",
       "slot": "morning",
@@ -2284,6 +2313,12 @@
       "threads": "18187266028471288",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5xy6chpdw2y",
       "postedAt": "2026-12-31T15:17:46.100Z"
+    },
+    "category-blitz-burgers-sandwiches-2026-12-31": {
+      "instagram": "17974980155965567",
+      "threads": "17927343132530926",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5yfibiupg2r",
+      "postedAt": "2026-12-31T19:15:59.558Z"
     }
   }
 }
