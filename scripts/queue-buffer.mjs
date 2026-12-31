@@ -19,6 +19,7 @@ import {
   publishToInstagramStoryDirect,
   publishToThreadsDirect,
 } from "./direct-social-publishers.mjs";
+import { renderStoryCard } from "./render-story-card.mjs";
 import { BRAND_IG_HANDLES as BRAND_SOCIAL_HANDLES } from "./brand-ig-handles.mjs";
 import {
   COMPETITOR_NAMES_REGEX,
@@ -2581,6 +2582,42 @@ function recordGateEvent(history, event) {
     await saveAutoOriginal(originalArticle);
   }
 
+  // Render a branded 1080x1920 (9:16) Editorial Story Card (photo + headline + takeaway + CTA)
+  // so Instagram Stories NEVER post a bare textless image.
+  const igChannelActive = channels.some((c) => c.service === "instagram");
+  if (igChannelActive && postPayload.imageUrl && postPayload.imageUrl !== DEFAULT_IMAGE_URL) {
+    try {
+      const captionLines = String(getChannelText(postPayload, "threads") || postPayload.text || "")
+        .split("\n")
+        .map((l) => l.trim())
+        .filter((l) => l && !/^https?:\/\//i.test(l) && !/^[@#]/.test(l));
+      const fallbackTitle = originalArticle?.title || captionLines[0] || postPayload.metaLabel || "BrandBite Drop";
+      const fallbackSubtitle =
+        originalArticle?.subtitle ||
+        originalArticle?.excerpt ||
+        captionLines.slice(1).find((l) => l.length >= 20 && !/^full\s/i.test(l)) ||
+        "";
+      const storyOutPath = path.resolve(__dirname, "../public/story-latest.png");
+      await renderStoryCard({
+        title: fallbackTitle,
+        subtitle: fallbackSubtitle,
+        brand: originalArticle?.brand || postPayload.metaLabel?.split("—")[0]?.trim() || "BrandBite",
+        type: originalArticle?.type || postPayload.type || "News",
+        isCrossover: Boolean(originalArticle?.isCrossover),
+        imageUrl: postPayload.imageUrl,
+        quickFacts: originalArticle?.quickFacts || {},
+        outPath: storyOutPath,
+      });
+      postPayload.storyImageUrl = `${SITE_URL}/story-latest.png?v=${Date.now()}`;
+      console.log(`🎨 Rendered 9:16 IG Story Card -> ${postPayload.storyImageUrl}`);
+    } catch (err) {
+      console.warn(
+        `⚠️  Could not render branded IG Story Card (${err.message}); IG Story will be skipped rather than posting a textless photo.`
+      );
+      postPayload.storyImageUrl = null;
+    }
+  }
+
   // In --prepare-only mode, write handoff JSON so CI can deploy the Original live before Buffer posts
   if (opts.prepareOnly) {
     const handoff = {
@@ -2593,6 +2630,7 @@ function recordGateEvent(history, event) {
       originalUrl: originalArticle
         ? `${SITE_URL}/reviews/${originalArticle.slug}`
         : SITE_URL,
+      storyCardUrl: postPayload.storyImageUrl || null,
       postPayload,
       detectedTrend: detectedTrend
         ? { trendKey: detectedTrend.trendKey, label: detectedTrend.label }
@@ -2685,22 +2723,27 @@ function recordGateEvent(history, event) {
         const wantStory =
           process.argv.includes("--ig-story") ||
           process.env.IG_ALSO_POST_STORY === "true";
-        if (result.ok && wantStory && imageAttempts.length > 0) {
-          const primaryStoryImg = result.imageUrl || imageAttempts[0];
-          const storyAttempts = Array.from(
-            new Set([primaryStoryImg, ...imageAttempts].filter(Boolean))
-          );
-          const storyRes = await publishToInstagramStoryDirect({
-            userId: creds.instagram.userId,
-            accessToken: creds.instagram.accessToken,
-            imageAttempts: storyAttempts,
-          });
-          if (storyRes?.ok) {
-            console.log(`📖 Cross-posted to Instagram Story (id=${storyRes.id})`);
-          } else {
+        if (result.ok && wantStory) {
+          const brandedStoryUrl =
+            postPayload.storyImageUrl || preparedData?.storyCardUrl || null;
+          if (!brandedStoryUrl) {
             console.log(
-              `⚠️  Instagram Story cross-post skipped/failed: ${storyRes?.error || "unknown"}`
+              "⚠️  Skipping Instagram Story: no branded 9:16 Story card rendered (never post bare textless photo)."
             );
+          } else {
+            const storyRes = await publishToInstagramStoryDirect({
+              userId: creds.instagram.userId,
+              accessToken: creds.instagram.accessToken,
+              imageAttempts: [brandedStoryUrl],
+              isPreRenderedCard: true,
+            });
+            if (storyRes?.ok) {
+              console.log(`📖 Cross-posted branded 9:16 Card to Instagram Story (id=${storyRes.id})`);
+            } else {
+              console.log(
+                `⚠️  Instagram Story cross-post skipped/failed: ${storyRes?.error || "unknown"}`
+              );
+            }
           }
         }
       } else if (ch.service === "threads") {

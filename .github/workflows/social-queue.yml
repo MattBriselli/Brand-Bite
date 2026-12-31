@@ -148,20 +148,36 @@ jobs:
           fi
           node scripts/queue-buffer.mjs "${args[@]}"
 
-      - name: Stage 2 — Publish Original to site & wait until live
+      - name: Stage 2 — Publish Original & Story card to site & wait until live
         run: |
           if [ ! -f /tmp/brandbite-prepared.json ]; then
             echo "No post prepared (skipped or dry run)."
             exit 0
           fi
 
+          HAS_ORIGINAL_DIFF=0
+          HAS_STORY_DIFF=0
           if ! git diff --quiet -- src/data/auto-originals.json; then
-            node scripts/build-agent-feeds.mjs
-            node scripts/verify-site-integrity.mjs
+            HAS_ORIGINAL_DIFF=1
+          fi
+          if [ -n "$(git status --porcelain public/story-latest.png)" ]; then
+            HAS_STORY_DIFF=1
+          fi
+
+          if [ "$HAS_ORIGINAL_DIFF" = "1" ] || [ "$HAS_STORY_DIFF" = "1" ]; then
+            if [ "$HAS_ORIGINAL_DIFF" = "1" ]; then
+              node scripts/build-agent-feeds.mjs
+              node scripts/verify-site-integrity.mjs
+            fi
             git config user.name "github-actions[bot]"
             git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-            git add src/data/auto-originals.json public/llms.txt public/llms-full.txt public/catalogs.json public/feed.json public/rss.xml public/reddit.xml public/live.xml public/polls.json
-            git commit -m "chore: publish BrandBite Original ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            if [ "$HAS_ORIGINAL_DIFF" = "1" ]; then
+              git add src/data/auto-originals.json public/llms.txt public/llms-full.txt public/catalogs.json public/feed.json public/rss.xml public/reddit.xml public/live.xml public/polls.json
+            fi
+            if [ "$HAS_STORY_DIFF" = "1" ]; then
+              git add public/story-latest.png
+            fi
+            git commit -m "chore: publish BrandBite Original & Story card ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git pull --rebase --autostash origin main
             git push origin main
 
@@ -169,22 +185,37 @@ jobs:
               curl -fsS -X POST "$CF_HOOK" || true
             fi
 
-            ORIGINAL_URL=$(node -e 'console.log(require("/tmp/brandbite-prepared.json").originalUrl || "")')
-            if [ -n "$ORIGINAL_URL" ] && [[ "$ORIGINAL_URL" == *"/reviews/"* ]]; then
-              echo "Waiting for Original to go live at $ORIGINAL_URL ..."
+            CHECK_URL=$(node -e 'const d=require("/tmp/brandbite-prepared.json"); console.log((d.originalUrl && d.originalUrl.includes("/reviews/")) ? d.originalUrl : (d.storyCardUrl || ""));')
+            EXPECTED_STORY_BYTES=""
+            if [ "$HAS_ORIGINAL_DIFF" = "0" ] && [ "$HAS_STORY_DIFF" = "1" ] && [ -f public/story-latest.png ]; then
+              EXPECTED_STORY_BYTES=$(wc -c < public/story-latest.png | tr -d ' ')
+            fi
+            if [ -n "$CHECK_URL" ]; then
+              echo "Waiting for live site deploy at $CHECK_URL ..."
               LIVE=0
               for i in $(seq 1 25); do
-                STATUS=$(curl -sSL -o /dev/null -w "%{http_code}" "$ORIGINAL_URL" || echo "000")
+                STATUS=$(curl -sSL -o /dev/null -w "%{http_code}" "$CHECK_URL" || echo "000")
                 if [ "$STATUS" = "200" ]; then
-                  echo "✅ Original is live (HTTP 200)!"
-                  LIVE=1
-                  break
+                  if [ -n "$EXPECTED_STORY_BYTES" ]; then
+                    REMOTE_BYTES=$(curl -sSL "$CHECK_URL" | wc -c | tr -d ' ')
+                    if [ "$REMOTE_BYTES" = "$EXPECTED_STORY_BYTES" ]; then
+                      echo "✅ Updated Story card is live (${REMOTE_BYTES} bytes)!"
+                      LIVE=1
+                      break
+                    fi
+                    echo "Attempt $i/25: waiting for new Story card (${REMOTE_BYTES} != ${EXPECTED_STORY_BYTES})..."
+                  else
+                    echo "✅ Deployed Original & Story card are live (HTTP 200)!"
+                    LIVE=1
+                    break
+                  fi
+                else
+                  echo "Attempt $i/25: HTTP $STATUS — waiting 8s..."
                 fi
-                echo "Attempt $i/25: HTTP $STATUS — waiting 8s..."
                 sleep 8
               done
               if [ "$LIVE" != "1" ]; then
-                echo "❌ Original did not go live in time ($ORIGINAL_URL). Aborting social post to avoid 404 link."
+                echo "❌ Deploy did not go live in time ($CHECK_URL). Aborting social post to avoid stale link/story."
                 exit 1
               fi
             fi

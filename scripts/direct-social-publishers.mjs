@@ -534,24 +534,31 @@ export async function publishToInstagramStoryDirect({
   imageAttempts = [],
   mediaUrl = null,
   videoUrl = null,
+  isPreRenderedCard = false,
 }) {
   const rawImages = [
     ...(Array.isArray(imageAttempts) ? imageAttempts : []),
     ...(mediaUrl ? [mediaUrl] : []),
   ].filter((u) => typeof u === "string" && u.trim() && !/brandbite-avatar\.png/i.test(u));
 
-  // Frame photos into clean 9:16 (1080x1920) dark-espresso Story JPEGs first,
-  // with the raw source image kept right behind as a fallback.
+  // Frame photos into clean 9:16 (1080x1920) Story JPEGs via wsrv.nl.
+  // For pre-rendered BrandBite 1080x1920 Story Cards (PNG), convert cleanly to JPEG with fit=cover.
   const expandedImageUrls = [];
   for (const raw of rawImages) {
-    const framed = buildWsrvNormalizedUrl(raw, {
-      w: 1080,
-      h: 1920,
-      fit: "contain",
-      cbg: "1C1410",
-    });
+    const framed = isPreRenderedCard
+      ? buildWsrvNormalizedUrl(raw, {
+          w: 1080,
+          h: 1920,
+          fit: "cover",
+        })
+      : buildWsrvNormalizedUrl(raw, {
+          w: 1080,
+          h: 1920,
+          fit: "contain",
+          cbg: "1C1410",
+        });
     if (framed && !expandedImageUrls.includes(framed)) expandedImageUrls.push(framed);
-    if (!expandedImageUrls.includes(raw)) expandedImageUrls.push(raw);
+    if (!isPreRenderedCard && !expandedImageUrls.includes(raw)) expandedImageUrls.push(raw);
   }
 
   const candidates = videoUrl
