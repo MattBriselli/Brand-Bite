@@ -174,6 +174,7 @@ export async function renderStoryCard({
   title,
   subtitle = "",
   brand = "BrandBite",
+  category = "",
   type = "News",
   isCrossover = false,
   imageUrl,
@@ -187,8 +188,11 @@ export async function renderStoryCard({
   const photoDataUri = await fetchImageAsDataUri(imageUrl);
   const avatarDataUri = loadAvatarDataUri();
 
-  const cleanBrand = stripEmojiAndControl(brand || "BrandBite").toUpperCase().slice(0, 34);
   const badgeText = pickBadgeLabel({ type, isCrossover, title, brand });
+  let cleanBrand = stripEmojiAndControl(brand || "BrandBite").toUpperCase().slice(0, 34);
+  if (cleanBrand === badgeText && category) {
+    cleanBrand = stripEmojiAndControl(category).toUpperCase().slice(0, 34);
+  }
 
   // Clean headline: strip redundant "(2026)" or "The Daily Bite: " prefix when eyebrow already shows it
   let displayTitle = stripEmojiAndControl(title || "");
@@ -197,119 +201,104 @@ export async function renderStoryCard({
   }
   displayTitle = displayTitle.replace(/\s*\(202\d\)\s*/g, " ").replace(/\s+/g, " ").trim();
 
-  const headlineLines = wrapText(displayTitle, 29, 3);
+  const headlineLines = wrapText(displayTitle, 26, 3);
   const summarySource =
     stripEmojiAndControl(subtitle) ||
     stripEmojiAndControl(quickFacts?.dietaryNote) ||
     "Full flavor lineup, prices, and official brand links now live on BrandBite.";
-  const summaryLines = wrapText(summarySource, 52, 3);
+  const summaryLines = wrapText(summarySource, 50, 3);
   const chips = buildStoryChips(quickFacts, `${displayTitle} ${summarySource}`);
 
-  // Vertical layout math (1080x1920, keeping y<180 and y>1720 clear of IG UI overlays)
-  // 16:9 hero photo card: y=292..832 (960x540) — prevents cropping wide press graphics
-  const eyebrowY = 918;
-  const headlineStartY = 994;
-  const headlineLineHeight = 72;
-  const summaryStartY = headlineStartY + headlineLines.length * headlineLineHeight + 28;
+  // Magazine-cover 9:16 layout (Eater / Complex / Infatuation editorial style):
+  // - Edge-to-edge full-width 16:9 hero photo (x=0..1080, y=288..896) so food dominates & press graphics never crop
+  // - Zero fake buttons or tappable-looking pills anywhere (pure print-editorial typography & hairline rules)
+  const photoY = 288;
+  const photoH = 608; // exact 16:9 at 1080px wide
+  const eyebrowY = 988;
+  const headlineStartY = 1068;
+  const headlineLineHeight = 76;
+  const headlineBlockH = headlineLines.length * headlineLineHeight;
+  const summaryStartY = headlineStartY + headlineBlockH + 26;
   const summaryLineHeight = 48;
-  const chipsY = summaryStartY + summaryLines.length * summaryLineHeight + 34;
-  const ctaY = 1585;
+  const metaLineY = summaryStartY + summaryLines.length * summaryLineHeight + 34;
+  const footerRuleY = 1618;
 
-  // Dynamic pill widths
-  const badgeWidth = Math.max(210, badgeText.length * 16.5 + 58);
-  const badgeX = 1020 - badgeWidth;
-
-  let chipOffsetX = 64;
-  const chipSvg = chips
-    .map((chip) => {
-      const w = Math.min(450, Math.max(190, chip.label.length * 15.2 + 54));
-      const x = chipOffsetX;
-      chipOffsetX += w + 18;
-      const fill = chip.accent ? "#FF385C" : "#1E293B";
-      const stroke = chip.accent ? "#FF5A79" : "#334155";
-      const textFill = chip.accent ? "#FFFFFF" : "#E2E8F0";
-      return `
-    <rect x="${x}" y="${chipsY}" width="${w}" height="56" rx="28" fill="${fill}" stroke="${stroke}" stroke-width="2" />
-    <text x="${x + w / 2}" y="${chipsY + 36}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="22" letter-spacing="0.8" fill="${textFill}">${escXml(chip.label)}</text>`;
-    })
-    .join("");
+  // Plain editorial metadata line (no fake tappable chip pills)
+  const metaInline = chips.map((c) => c.label).join("   •   ");
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
   <defs>
-    <linearGradient id="canvasBg" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#0B1120" />
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#0A0E17" />
       <stop offset="55%" stop-color="#111827" />
-      <stop offset="100%" stop-color="#090D18" />
+      <stop offset="100%" stop-color="#090C14" />
     </linearGradient>
-    <radialGradient id="coralGlow" cx="50%" cy="28%" r="52%">
-      <stop offset="0%" stop-color="#FF385C" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#FF385C" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="ctaGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FF385C" />
-      <stop offset="100%" stop-color="#E11D48" />
+    <linearGradient id="photoTopScrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A0E17" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#0A0E17" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="photoFade" x1="0" y1="0.72" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0B1120" stop-opacity="0" />
-      <stop offset="100%" stop-color="#0B1120" stop-opacity="0.32" />
+    <linearGradient id="photoBottomScrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1422" stop-opacity="0" />
+      <stop offset="70%" stop-color="#0E1422" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#101725" stop-opacity="1" />
     </linearGradient>
     <clipPath id="photoClip">
-      <rect x="60" y="292" width="960" height="540" rx="34" />
+      <rect x="0" y="${photoY}" width="1080" height="${photoH}" />
     </clipPath>
     <clipPath id="avatarClip">
-      <circle cx="102" cy="222" r="38" />
+      <circle cx="90" cy="222" r="28" />
     </clipPath>
   </defs>
 
-  <!-- Midnight Ink House Uniform Canvas -->
+  <!-- Midnight Ink Editorial Canvas -->
   <rect width="1080" height="1920" fill="url(#canvasBg)" />
-  <rect width="1080" height="1920" fill="url(#coralGlow)" />
 
-  <!-- Top Brand Header Bar (safely below IG Stories top chrome) -->
+  <!-- Minimalist Magazine Masthead (safely below IG Stories top chrome; zero button pills) -->
   ${
     avatarDataUri
-      ? `<image href="${avatarDataUri}" x="64" y="184" width="76" height="76" clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice" />`
-      : `<circle cx="102" cy="222" r="38" fill="#FF385C" />`
+      ? `<image href="${avatarDataUri}" x="62" y="194" width="56" height="56" clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice" />`
+      : `<circle cx="90" cy="222" r="28" fill="#FF385C" />`
   }
-  <text x="158" y="218" font-family="Plus Jakarta Sans" font-weight="800" font-size="34" fill="#FFFFFF" letter-spacing="-0.4">BrandBite</text>
-  <text x="158" y="250" font-family="Plus Jakarta Sans" font-weight="500" font-size="22" fill="#94A3B8">eatbrandbite.com</text>
+  <text x="134" y="232" font-family="Plus Jakarta Sans" font-weight="800" font-size="30" fill="#F8FAFC" letter-spacing="1.4">BRANDBITE</text>
+  <text x="1016" y="232" text-anchor="end" font-family="Plus Jakarta Sans" font-weight="800" font-size="24" letter-spacing="2.8" fill="#FF5A79">${escXml(badgeText)}</text>
 
-  <!-- Electric Coral Category / Type Pill -->
-  <rect x="${badgeX}" y="192" width="${badgeWidth}" height="58" rx="29" fill="#FF385C" />
-  <text x="${badgeX + badgeWidth / 2}" y="229" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="23" letter-spacing="1.4" fill="#FFFFFF">${escXml(badgeText)}</text>
+  <!-- Edge-to-Edge Full-Width 16:9 Real Product Photo -->
+  <image href="${photoDataUri}" x="0" y="${photoY}" width="1080" height="${photoH}" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice" />
+  <rect x="0" y="${photoY}" width="1080" height="90" fill="url(#photoTopScrim)" />
+  <rect x="0" y="${photoY + photoH - 180}" width="1080" height="182" fill="url(#photoBottomScrim)" />
 
-  <!-- Full-Bleed 16:9 Real Product Photo Frame -->
-  <rect x="58" y="290" width="964" height="544" rx="36" fill="#1E293B" />
-  <image href="${photoDataUri}" x="60" y="292" width="960" height="540" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice" />
-  <rect x="60" y="292" width="960" height="540" rx="34" fill="url(#photoFade)" />
-  <rect x="60" y="292" width="960" height="540" rx="34" fill="none" stroke="#334155" stroke-width="3" />
+  <!-- Brand Eyebrow (clean tracked uppercase) -->
+  <text x="64" y="${eyebrowY}" font-family="Plus Jakarta Sans" font-weight="800" font-size="25" letter-spacing="2.6" fill="#FF5A79">${escXml(cleanBrand)}</text>
 
-  <!-- Brand Eyebrow -->
-  <circle cx="74" cy="${eyebrowY - 9}" r="7" fill="#FF385C" />
-  <text x="96" y="${eyebrowY}" font-family="Plus Jakarta Sans" font-weight="800" font-size="26" letter-spacing="1.8" fill="#FF5A79">${escXml(cleanBrand)}</text>
-
-  <!-- Bold Editorial Headline -->
+  <!-- Electric Coral Vertical Newsroom Bar + Bold Tight-Led Editorial Headline -->
+  <rect x="64" y="${headlineStartY - 52}" width="7" height="${headlineBlockH - 4}" rx="3.5" fill="#FF385C" />
   ${headlineLines
     .map(
       (line, idx) =>
-        `<text x="64" y="${headlineStartY + idx * headlineLineHeight}" font-family="Plus Jakarta Sans" font-weight="800" font-size="56" letter-spacing="-0.8" fill="#F8FAFC">${escXml(line)}</text>`
+        `<text x="92" y="${headlineStartY + idx * headlineLineHeight}" font-family="Plus Jakarta Sans" font-weight="800" font-size="62" letter-spacing="-1.2" fill="#FFFFFF">${escXml(line)}</text>`
     )
     .join("\n  ")}
 
-  <!-- Concrete Value Takeaway -->
+  <!-- Crisp Editorial Subhead / Key Takeaway -->
   ${summaryLines
     .map(
       (line, idx) =>
-        `<text x="64" y="${summaryStartY + idx * summaryLineHeight}" font-family="Plus Jakarta Sans" font-weight="500" font-size="33" fill="#CBD5E1">${escXml(line)}</text>`
+        `<text x="64" y="${summaryStartY + idx * summaryLineHeight}" font-family="Plus Jakarta Sans" font-weight="500" font-size="34" fill="#CBD5E1">${escXml(line)}</text>`
     )
     .join("\n  ")}
 
-  <!-- Optional Quick Fact Pills (Promo Code / Price / Oat Milk Watch) -->
-  ${chipsY < ctaY - 76 ? chipSvg : ""}
+  <!-- Pure-Typography Quick Fact Callout (zero fake chip/button boxes) -->
+  ${
+    metaInline && metaLineY < footerRuleY - 40
+      ? `<circle cx="72" cy="${metaLineY - 8}" r="6" fill="#FF385C" />
+  <text x="92" y="${metaLineY}" font-family="Plus Jakarta Sans" font-weight="700" font-size="24" letter-spacing="1.6" fill="#94A3B8">${escXml(metaInline)}</text>`
+      : ""
+  }
 
-  <!-- Bottom CTA Bar (safely above IG Stories reply bar) -->
-  <rect x="60" y="${ctaY}" width="960" height="94" rx="47" fill="url(#ctaGrad)" />
-  <text x="540" y="${ctaY + 58}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="30" fill="#FFFFFF" letter-spacing="0.2">Full breakdown &amp; official links in bio  •  eatbrandbite.com</text>
+  <!-- Minimalist Print-Editorial Hairline Footer (clearly non-interactive; zero fake button) -->
+  <line x1="64" y1="${footerRuleY}" x2="1016" y2="${footerRuleY}" stroke="#334155" stroke-width="2" />
+  <text x="64" y="${footerRuleY + 52}" font-family="Plus Jakarta Sans" font-weight="700" font-size="23" letter-spacing="2.2" fill="#94A3B8">FULL DETAILS VIA LINK IN BIO</text>
+  <text x="1016" y="${footerRuleY + 52}" text-anchor="end" font-family="Plus Jakarta Sans" font-weight="800" font-size="24" letter-spacing="1.4" fill="#FF5A79">EATBRANDBITE.COM</text>
 </svg>
 `;
 
@@ -367,6 +356,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     title: art.title,
     subtitle: art.subtitle || art.excerpt,
     brand: art.brand,
+    category: art.category,
     type: art.type,
     isCrossover: art.isCrossover,
     imageUrl: art.image,

@@ -2602,6 +2602,7 @@ function recordGateEvent(history, event) {
         title: fallbackTitle,
         subtitle: fallbackSubtitle,
         brand: originalArticle?.brand || postPayload.metaLabel?.split("—")[0]?.trim() || "BrandBite",
+        category: originalArticle?.category || postPayload.category || "",
         type: originalArticle?.type || postPayload.type || "News",
         isCrossover: Boolean(originalArticle?.isCrossover),
         imageUrl: postPayload.imageUrl,
