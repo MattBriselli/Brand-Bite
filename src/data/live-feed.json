@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2026-12-31T21:17:57.537Z",
-  "totalItems": 3721,
+  "lastSyncedAt": "2026-12-31T23:40:02.042Z",
+  "totalItems": 3726,
   "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 7
+      "count": 8
     },
     {
       "id": "nosh",
@@ -170,7 +170,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pop-Tarts%22+OR+%22Eggo%22+OR+%22La+Colombe%22+OR+%22Cheez-It%22+OR+%22Goldfish+crackers%22+OR+%22Ritz+crackers%22+OR+%22Little+Debbie%22+OR+%22Hostess%22+OR+%22Pillsbury%22+OR+%22Kit+Kat%22+OR+%22Sour+Patch+Kids%22+OR+%22Coca-Cola%22+OR+%22Pepsi%22+OR+%22Dr+Pepper%22)+(new+OR+flavor)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 12
+      "count": 11
     },
     {
       "id": "fastfoodpost",
@@ -266,7 +266,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 1
+      "count": 2
     },
     {
       "id": "inspire-brands-press",
@@ -382,6 +382,108 @@
     }
   ],
   "items": [
+    {
+      "id": "mashed-aac8983064a3",
+      "title": "The Five Guys Ordering Hack That Turns Regular Fries Into Loaded Fries",
+      "url": "https://www.mashed.com/2358060/how-to-order-five-guys-loaded-fries/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-12-31T23:03:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Five Guys",
+      "brandSlug": "five-guys",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Five Guys makes it simple to customize your order, offering numerous menu items that can be combined to create a new dish. Consider this hack for your fries.",
+      "image": "https://www.mashed.com/img/gallery/the-five-guys-ordering-hack-that-turns-regular-fries-into-loaded-fries/l-intro-1798312593.jpg",
+      "tags": [
+        "Five Guys"
+      ]
+    },
+    {
+      "id": "sporked-a130869f016d",
+      "title": "4 Meats You Should Never Buy at Costco If You Want a Good Value",
+      "url": "https://sporked.com/article/4-meats-you-should-never-buy-at-costco-if-you-want-a-good-value/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-31T22:45:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Meat at Costco rarely misses the mark, but if you aren’t too familiar with everything that’s hiding in the meat aisle, you might wind up paying more than you anticipated. While most meats are a perfectly safe bet at this value-rich retailer, certain products offer worst value — so the below four are ones you’re better off skipping.",
+      "image": "https://sporked.com/wp-content/uploads/2026/05/NEWS_COSTCO-DELI-MUSTARD-RETURNS_HEADER.jpg",
+      "tags": [
+        "Grocery",
+        "Meat",
+        "Costco",
+        "grocery shopping"
+      ]
+    },
+    {
+      "id": "chowhound-104e5a98982d",
+      "title": "Walmart's Great Value Vs Aldi's Breakfast Best: Which Breakfast Sandwich Has Higher-Quality Ingredients?",
+      "url": "https://www.chowhound.com/2361222/walmart-great-value-vs-aldis-breakfast-best-which-breakfast-sandwich-higher-quality-ingredients/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2026-12-31T22:35:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Walmart's Great Value and Aldi's Breakfast Best offer some similar-looking frozen breakfast sandwiches. But which brand has higher-quality ingredients?",
+      "image": "https://www.chowhound.com/img/gallery/walmarts-great-value-vs-aldis-breakfast-best-which-breakfast-sandwich-has-higher-quality-ingredients/l-intro-1798741064.jpg",
+      "tags": [
+        "Stores and Chains"
+      ]
+    },
+    {
+      "id": "sporked-8ea5d720df81",
+      "title": "Coca-Cola Is Bringing 3 New Dirty Sodas To This Sports Bar",
+      "url": "https://sporked.com/article/coca-cola-is-bringing-3-new-dirty-sodas-to-this-sports-bar/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-31T22:00:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Coca-Cola",
+      "brandSlug": "coca-cola",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "There was a time when ordering a soda was simple. You said “Coke,” someone handed you a Coke, and that was the end of it. Nobody asked about purée. Nobody mentioned cream. Everyone went about their day. Those days are over. Dirty sodas have been popping up everywhere, and now they’ve found their way into sports bars.",
+      "image": "https://sporked.com/wp-content/uploads/2026/03/new-coca-cola-drinks-at-hard-rock.jpg",
+      "tags": [
+        "Drink",
+        "Soda"
+      ]
+    },
+    {
+      "id": "sporked-1e7eb1598424",
+      "title": "3 Meats You Should Never Buy at Sam’s Club If You Want a Good Value",
+      "url": "https://sporked.com/article/3-meats-you-should-never-buy-at-sams-club-if-you-want-a-good-value/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2026-12-31T21:45:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Thanks to the in-house butchers at most Sam’s Club locations, it’s possible to score some stellar meat options — and even deals and discounts, like closeouts on certain cuts each week. But if you walk into the store expecting every piece of beef, chicken, pork, or other meat to be an exceptional value and great item, you’re going to wind up disappointed.",
+      "image": "https://sporked.com/wp-content/uploads/2026/03/sams-club-changes.jpg",
+      "tags": [
+        "Food",
+        "Meat",
+        "grocery shopping",
+        "meat"
+      ]
+    },
     {
       "id": "impulsivebuy-99c7f9a0b33c",
       "title": "REVIEW: Oreo Frosted Sprinkle Cookies",
@@ -556,7 +658,7 @@
       "sourceId": "chicken-wings-wire",
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-12-31T16:30:00.000Z",
+      "publishedAt": "2026-12-31T16:32:17.000Z",
       "publishedFormatted": "Dec 31, 2026",
       "brand": "El Pollo Loco",
       "brandSlug": "el-pollo-loco",
@@ -12061,7 +12163,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -66545,23 +66647,6 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-c5e638b97ff7",
-      "title": "Not Pillsbury Or Duncan Hines: This Is America's Best-Selling Cake Mix Brand - Mashed",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU1hsMVc4WFdFVkE2OFdHR0ZfMEQ2Sl9QU2ZtSGpGMWc0X3dmU1YtVzVaUE5rOFQyRy1xVVltNzVyaG1SN0t6WWVxY2Zzb09YUUV1RGlXYTdQS29KS0pSc0c5Sjg5T0swZGk3UGl1U0x1anR5MHNCbEFXTm1FOFhNWDA1WTc?oc=5",
-      "sourceId": "cpg-breakfast-snacks-bevs-wire",
-      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-10-04T07:00:00.000Z",
-      "publishedFormatted": "Oct 4, 2026",
-      "brand": "Pillsbury",
-      "brandSlug": "pillsbury",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Mashed • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "pizza-subs-wire-77a4824cf1cb",
       "title": "The One Jimmy John’s Menu Item Dietitians Love - EatingWell",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5QbUdqV01jdW15eXI3YnNZblZxVms2azdlenl4ek54UXl3VklCd3J1SnNvZlhrVEplMUFrR0xnUHdUM1lrdFZfRVF1U3R6MklDb202SEM2b1Q3UWx0cE1tX3g3aEpnVmpjcTZOQnpELTBvVVU?oc=5",
@@ -66575,6 +66660,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by EatingWell • Filed under Jimmy John's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cpg-breakfast-snacks-bevs-wire-c5e638b97ff7",
+      "title": "Not Pillsbury Or Duncan Hines: This Is America's Best-Selling Cake Mix Brand - Mashed",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU1hsMVc4WFdFVkE2OFdHR0ZfMEQ2Sl9QU2ZtSGpGMWc0X3dmU1YtVzVaUE5rOFQyRy1xVVltNzVyaG1SN0t6WWVxY2Zzb09YUUV1RGlXYTdQS29KS0pSc0c5Sjg5T0swZGk3UGl1U0x1anR5MHNCbEFXTm1FOFhNWDA1WTc?oc=5",
+      "sourceId": "cpg-breakfast-snacks-bevs-wire",
+      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-10-04T07:00:00.000Z",
+      "publishedFormatted": "Oct 4, 2026",
+      "brand": "Pillsbury",
+      "brandSlug": "pillsbury",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Mashed • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -67157,9 +67259,9 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-c2a70edbdfdb",
-      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - Yahoo",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNDZHd0sxd2JobFZRZDRzZTExYjZhckJqaTB3M1IxaG9YU2pXSGR6NERWS0VKdHVrOVdqR0ZFVFI4R0tLcFhFSzV2UzZMektCOVZnOEI1YUVuV3ZGZnFMUjV1R1VQYzBpQ2tjSjEwN2w0aFQ0THpfWkZZOEcwVVRQNFM5Q3JyazFVTW1PQWZlWURoZw?oc=5",
+      "id": "cpg-breakfast-snacks-bevs-wire-f3cb99718028",
+      "title": "Not Pillsbury Or Duncan Hines: The Boxed-Cake Mix That Ranks Highest At Walmart - www.foodrepublic.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTV9pOUtDS0VzTDI5SEpjMlVkcE5sdEljUjExSl94bmhZZ05qRThNdWdwSWVLVHFKUmdNTzVKNm9XaE1ESDlNLXoxREFTMEpWRHVpeUZDdWk0dGVoRHpFMzhqTmlmN19uMm5lWGUzbGFpWU8xMDY4c1k4ZEhialJSV2taQlJQT2xVeVVsVzIzXzlpbnhha0lDUU81VUZRU3dBY2VV?oc=5",
       "sourceId": "cpg-breakfast-snacks-bevs-wire",
       "sourceName": "Grocery Aisle, Coffee & Soda Drops",
       "sourceBadgeColor": "#2563eb",
@@ -67169,7 +67271,7 @@
       "brandSlug": "pillsbury",
       "type": "News",
       "category": "Cookies & Sweets",
-      "excerpt": "Reported by Yahoo • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by www.foodrepublic.com • Filed under Pillsbury (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
