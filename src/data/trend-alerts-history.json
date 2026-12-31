@@ -148,6 +148,29 @@
   "dailyPosts": [
     {
       "date": "2026-12-30",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "tastingtable-dac3ba069914",
+      "brandSlug": "starbucks",
+      "crossoverBrandSlugs": [
+        "starbucks",
+        "dunkin"
+      ],
+      "category": "Coffee & Drinks",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "starbucks-7-brew-coffee-chain-growth-2026-500-locations-opened-2026-12-30",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/not-starbucks-not-dunkin-this-beloved-booming-coffee-chain-opened-over-500-locations-in-just-one-year/l-intro-1798654770.jpg",
+      "label": "Starbucks — Not Starbucks, Not Dunkin'",
+      "publishedIds": {
+        "instagram": "18115649801240930",
+        "threads": "18117430352350227",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5wrhk2slw26"
+      },
+      "postedAt": "2026-12-31T03:44:51.931Z"
+    },
+    {
+      "date": "2026-12-30",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "email-drop_myad5a1x_3c6a385f",
@@ -2227,6 +2250,12 @@
       "threads": "18086660585729368",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5vyetzxan26",
       "postedAt": "2026-12-30T20:16:05.275Z"
+    },
+    "starbucks-7-brew-coffee-chain-growth-2026-500-locations-opened-2026-12-30": {
+      "instagram": "18115649801240930",
+      "threads": "18117430352350227",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5wrhk2slw26",
+      "postedAt": "2026-12-31T03:44:51.931Z"
     }
   }
 }
