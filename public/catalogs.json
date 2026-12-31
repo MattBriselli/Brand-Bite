@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T19:15:56.154Z",
+  "updatedAt": "2026-12-31T20:58:33.105Z",
   "siteUrl": "https://eatbrandbite.com",
   "brandCount": 16,
-  "totalItems": 226,
+  "totalItems": 227,
   "catalogs": [
     {
       "brandSlug": "crumbl",
@@ -13,7 +13,7 @@
       "subtitle": "Track every cookie and dessert in this week's rotating lineup alongside Crumbl's permanent classics and fan-favorite vault drops.",
       "officialMenuUrl": "https://crumblcookies.com/",
       "dairyFreeNote": "Dairy-Free Watch: Crumbl's current cookies and cakes are baked with dairy butter and cream — no dedicated dairy-free cookie line is on the menu yet.",
-      "lastVerifiedAt": "Dec 30, 2026",
+      "lastVerifiedAt": "Dec 31, 2026",
       "itemCount": 22,
       "items": [
         {
@@ -253,7 +253,7 @@
       "subtitle": "Every signature Levain Bakery cookie plus holiday drops — crisp on the outside, molten in the middle, and ready to rate.",
       "officialMenuUrl": "https://levainbakery.com/collections/our-cookies",
       "dairyFreeNote": "Dairy-Free Watch: Levain bakes a dedicated Vegan & Gluten-Free Chocolate Chip Walnut cookie made with creamy cashew butter (shared bakery equipment).",
-      "lastVerifiedAt": "Dec 30, 2026",
+      "lastVerifiedAt": "Dec 31, 2026",
       "itemCount": 9,
       "items": [
         {
@@ -360,15 +360,27 @@
       "subtitle": "Track PopUp Bagels' hot rip-and-dip bagel lineup, always-on classic schmears, and rotating weekly limited schmear drops.",
       "officialMenuUrl": "https://www.popupbagels.com/menu",
       "dairyFreeNote": "Dairy-Free Watch: PopUp Bagels' five core bagels are dairy-free by default; schmears and butters are dairy-based (check local shops for seasonal plant-based drops).",
-      "lastVerifiedAt": "Dec 30, 2026",
-      "itemCount": 14,
+      "lastVerifiedAt": "Dec 31, 2026",
+      "itemCount": 15,
       "items": [
+        {
+          "slug": "morning-mocha-schmear",
+          "name": "Morning Mocha Schmear",
+          "group": "Weekly Schmear Drops",
+          "status": "new-drop",
+          "windowLabel": "Limited Weekly Drop",
+          "productUrl": "https://www.popupbagels.com/menu",
+          "summary": "Morning Mocha Schmear — limited weekly schmear/butter drop at PopUp Bagels.",
+          "dairyFree": false,
+          "oatMilk": false
+        },
         {
           "slug": "chocolate-chip-cannoli-cream-cheese",
           "name": "Chocolate Chip Cannoli Cream Cheese",
           "group": "Weekly Schmear Drops",
-          "status": "new-drop",
+          "status": "archived",
           "windowLabel": "Limited Weekly Drop",
+          "archivedAt": "2026-12-31",
           "productUrl": "https://www.popupbagels.com/menu",
           "summary": "Chocolate Chip Cannoli Cream Cheese — limited weekly schmear/butter drop at PopUp Bagels.",
           "dairyFree": false,
@@ -769,7 +781,7 @@
       "subtitle": "Track Salt & Straw's 5-flavor December Holiday Series, NYT Cooking Cookie Week collabs, signature scoop-shop classics, and plant-based pints.",
       "officialMenuUrl": "https://saltandstraw.com/collections/all-flavors",
       "dairyFreeNote": "Dairy-Free Watch: Roughly one-fifth of Salt & Straw's menu is vegan year-round — including 'The Great Cookie Swap (v)' for December plus coconut-cream classics.",
-      "lastVerifiedAt": "Dec 30, 2026",
+      "lastVerifiedAt": "Dec 31, 2026",
       "itemCount": 14,
       "items": [
         {
@@ -938,7 +950,7 @@
       "subtitle": "Rate Jeni's 2026 Splendid Holiday Collection (including their first-ever holiday ice cream sandwich & J-Bar), signature pints, and dairy-free favorites.",
       "officialMenuUrl": "https://jenis.com/pages/all-flavors",
       "dairyFreeNote": "Dairy-Free Watch: Jeni's stocks 8 dedicated Dairy-Free pints & sorbets (coconut-cream based) — tap 'Dairy-Free' below to browse and rate them.",
-      "lastVerifiedAt": "Dec 30, 2026",
+      "lastVerifiedAt": "Dec 31, 2026",
       "itemCount": 18,
       "items": [
         {
