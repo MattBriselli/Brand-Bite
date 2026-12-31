@@ -1,7 +1,7 @@
 {
-  "lastSyncedAt": "2026-12-31T06:18:00.861Z",
-  "totalItems": 3680,
-  "archivedItems": 4,
+  "lastSyncedAt": "2026-12-31T09:18:01.237Z",
+  "totalItems": 3681,
+  "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
     {
@@ -90,7 +90,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Pizza+Hut%22+OR+%22Domino%27s%22+OR+%22Little+Caesars%22+OR+%22Papa+Johns%22+OR+%22Marco%27s+Pizza%22+OR+%22Jet%27s+Pizza%22+OR+%22Subway%22+OR+%22Jimmy+John%27s%22+OR+%22Jersey+Mike%27s%22+OR+%22Firehouse+Subs%22+OR+%22Potbelly%22)+(menu+OR+launch)+-MTA+-NYPD+-surfing+-train+-station&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 19
+      "count": 18
     },
     {
       "id": "coffee-sweets-wire",
@@ -382,6 +382,37 @@
     }
   ],
   "items": [
+    {
+      "id": "burger-taco-wire-25f1f4bae80b",
+      "title": "Zacks Industry Outlook Highlights Domino's, Shake Shack, Cracker Barrel Old Country and Red Robin Gourmet - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOWjZOeURQNG1TSEJ0RmNacUJBWHlzVWNvZDFpV0c4UFZJc0ZFUk03d1ZCNmlsMlphR25Cb0lzVGFMTk5lNzhVeDYxc1VLTUxTcVRZSV9ONGFJVDA0WE1pdVJtT1VSZXJxdDZ3c1JONElXNW01UzBKQnUxeXYzOS1HREdBSmtXdlpxZE9XUmV6YVhtem15OUtCeS1uMGRxYkxUTzhkaDVmYWNxdWp6TEtCbGNIYnlUZFhsYVViNGJaRzVxNmxlamIzRmJheGNkTE9oR2gwSHpjYk5EOGZiQ0NHX2ZQS1Q0ZVl4UEVIaVNXZnc?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-31T07:00:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Shake Shack",
+      "brandSlug": "shake-shack",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by TradingView • Filed under Shake Shack (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Shake Shack",
+        "Domino's",
+        "Cracker Barrel"
+      ],
+      "crossoverBrandSlugs": [
+        "shake-shack",
+        "dominos",
+        "cracker-barrel",
+        "red-robin"
+      ]
+    },
     {
       "id": "sporked-b70e398afe42",
       "title": "We Tried The New Dunkin’ Neapolitan Lattes",
@@ -2232,6 +2263,23 @@
       "tags": [
         "Costco"
       ]
+    },
+    {
+      "id": "chicken-wings-wire-5f51afe71ee3",
+      "title": "KFC closed over 100 U.S. locations even as it expands aggressively abroad - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOaHFHcmFNVmVkSGRXOFFFSVo2UjYyWklMSS1WaGplc1dXSWRBREU2UVNkSHcxSktNeml1bUUxbFRsVWZzVnVCX2hvRHZrbUw2eEM3TXpXaUVvZS1pUEVsV0lVREs0U3B4eDFwcVg2NlowVWEtbV9Xd0JzZzZNY2pBaVFacVcyRUFYNmJyZTVfQm9jd0MwZ3FSRjZJaG5vZXV6aG5kQnpOeDlwNmV5TlEyQzlTS201WV9Ubk5aNS1NVkxTcmo0aDVVS2lncGlQNzEzdDBtcGpR?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-12-29T20:24:25.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under KFC (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "coffee-sweets-wire-c0176e32d29f",
@@ -21350,23 +21398,6 @@
       "tags": []
     },
     {
-      "id": "burger-taco-wire-0edb147c626d",
-      "title": "One Of Whataburger’s Most-Requested Burgers Is Returning To The Menu - Southern Living",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGJoMWw1ejdpUkVXYVM5VV8zSlBiVE1nZER1SkNZbk85cF9TYW5OeEt2ZVgzZ0dLcmVFRGNPOVU3akRVdjRlNG1lcy1fWlJpTUJEbnVlb0JnRDBTVUJCYTdQNThnU1BBX053NHluMk91UzB0SnJGd2kyaVh6b19lZkppTWRTR0Z3SjR2T2dCMkpzMXNGdGpr?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-17T08:00:00.000Z",
-      "publishedFormatted": "Dec 17, 2026",
-      "brand": "Whataburger",
-      "brandSlug": "whataburger",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Southern Living • Filed under Whataburger (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "candy-chips-grocery-wire-841c216a14f7",
       "title": "Sam’s Club Brought Back the Platter That ‘Makes Hosting So Much Easier’ - Allrecipes",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVkdrbl9vbzlwaHUzOEc2T2xnUVBQLXB6T1pCYTR4MWJfLU1EWWpjS0VWbXRrWkFUNUdfYmhxMzdvZU8tVnlOR25FT2xUODVCVDB5WGdKQ0U1U3VkX2t2djk3Vks1VS1JYlp4NDE5MmQ0bUozenQ4UWR6RU12NWdYZ09HSGVMY0pQT0E?oc=5",
@@ -21380,6 +21411,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Allrecipes • Filed under Sam's Club (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "burger-taco-wire-0edb147c626d",
+      "title": "One Of Whataburger’s Most-Requested Burgers Is Returning To The Menu - Southern Living",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGJoMWw1ejdpUkVXYVM5VV8zSlBiVE1nZER1SkNZbk85cF9TYW5OeEt2ZVgzZ0dLcmVFRGNPOVU3akRVdjRlNG1lcy1fWlJpTUJEbnVlb0JnRDBTVUJCYTdQNThnU1BBX053NHluMk91UzB0SnJGd2kyaVh6b19lZkppTWRTR0Z3SjR2T2dCMkpzMXNGdGpr?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-17T08:00:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Whataburger",
+      "brandSlug": "whataburger",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Southern Living • Filed under Whataburger (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -61400,23 +61448,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-bef6d0d1c7af",
-      "title": "Domino’s adds a new specialty pizza to the menu - Nation’s Restaurant News",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU1hTX3RaT3VKeUgzeGJSZWdQcTNWVnRROHRpb21RVlJ2MndaZklOQmY4bWNpd0NxY0pPQm82U2dXZGVXWk9rUDEzMGc4VEE5T3EwRmRyb1VGUFlXczlsdUN2NGh1WDVnOUVxNWZsSWdEWlRwMjFsZkhYWUJEdGRnb21VbTlZNlZsUWxZODdwMWc?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-16T08:00:00.000Z",
-      "publishedFormatted": "Nov 16, 2026",
-      "brand": "Domino's",
-      "brandSlug": "dominos",
-      "type": "News",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Nation’s Restaurant News • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "regional-burger-mexican-wire-e235406a6a33",
       "title": "Chicago hot dog king Portillo's closes 3 Houston-area restaurants - CultureMap Houston",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQnRPQzNzaS1CeEFlUVZKWTdNbXFNYVBORk9ON0NpYjFlNUc4OHFnR2NZVG9Sa2VUd0NOcFJ5XzVaZlBMVDl5cENBd0ZWSjVrT2NESFRsU1lzcFhBcVVEYkFuWGRoZklJWWxER1Rkb0lOcjJBb1pLRUtwUF9LamwyZG9RMjZYZ2dWXzhnUkZ1VkVoWFotcFc1QU54aV9WVFU?oc=5",
@@ -61430,6 +61461,23 @@
       "type": "News",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by CultureMap Houston • Filed under Portillo's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-bef6d0d1c7af",
+      "title": "Domino’s adds a new specialty pizza to the menu - Nation’s Restaurant News",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU1hTX3RaT3VKeUgzeGJSZWdQcTNWVnRROHRpb21RVlJ2MndaZklOQmY4bWNpd0NxY0pPQm82U2dXZGVXWk9rUDEzMGc4VEE5T3EwRmRyb1VGUFlXczlsdUN2NGh1WDVnOUVxNWZsSWdEWlRwMjFsZkhYWUJEdGRnb21VbTlZNlZsUWxZODdwMWc?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "publishedFormatted": "Nov 16, 2026",
+      "brand": "Domino's",
+      "brandSlug": "dominos",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Nation’s Restaurant News • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -65225,23 +65273,6 @@
       "tags": []
     },
     {
-      "id": "candy-chips-grocery-wire-20fac15ce07a",
-      "title": "Sam’s Club’s Massive Thanksgiving Meal Costs $10 Per Person and Comes With Double the Dessert - Food & Wine",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE83TDZjSHBfT19TRXpMTGRaQzRzOGJDdy1qdGlrNThJZG1iQU9tYzNKaDY1anRFWWlsRVJwSFA0QlRGS2NEcEM3YVVBa1BQczQ3WkZVZV9wd3JhdEhyVGN2SEZPZXY2WjZSeE1fN3F1bkRkTGxNbUpzcw?oc=5",
-      "sourceId": "candy-chips-grocery-wire",
-      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
-      "sourceBadgeColor": "#9333ea",
-      "publishedAt": "2026-10-15T07:00:00.000Z",
-      "publishedFormatted": "Oct 15, 2026",
-      "brand": "Sam's Club",
-      "brandSlug": "sams-club",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "casual-convenience-coffee-wire-8c64bd7413e5",
       "title": "10 Ways Olive Garden Outshines The Cheesecake Factory And Carrabba's - Tasting Table",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQd0lEenpOT3gyN28yTHM0UWl5LWN1UmJPN1V0RzVyOWh0ZzZwV0FreUNfcWViRThLX3d2VS1GdzVKODJGdk9BMVRjTWd6NS1FRkh5NGgxQVFRZ05ETVlCcm9aUnRvT2xhVl94R2U1Slhydktsb3Z5ajZsZ1JXTDRfV3BndFZMN3JCcTZwdDlJbWJCMk5rTklsWU9HN1VMUQ?oc=5",
@@ -65268,6 +65299,23 @@
         "olive-garden",
         "cheesecake-factory"
       ]
+    },
+    {
+      "id": "candy-chips-grocery-wire-20fac15ce07a",
+      "title": "Sam’s Club’s Massive Thanksgiving Meal Costs $10 Per Person and Comes With Double the Dessert - Food & Wine",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE83TDZjSHBfT19TRXpMTGRaQzRzOGJDdy1qdGlrNThJZG1iQU9tYzNKaDY1anRFWWlsRVJwSFA0QlRGS2NEcEM3YVVBa1BQczQ3WkZVZV9wd3JhdEhyVGN2SEZPZXY2WjZSeE1fN3F1bkRkTGxNbUpzcw?oc=5",
+      "sourceId": "candy-chips-grocery-wire",
+      "sourceName": "Candy, Chips, Cereal & Store Brands Wire",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2026-10-15T07:00:00.000Z",
+      "publishedFormatted": "Oct 15, 2026",
+      "brand": "Sam's Club",
+      "brandSlug": "sams-club",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Food & Wine • Filed under Sam's Club (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "regional-burger-mexican-wire-926ab11224af",
@@ -70480,23 +70528,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-a6e8715d7ee0",
-      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-04-28T07:00:00.000Z",
-      "publishedFormatted": "Apr 28, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "casual-convenience-coffee-wire-27353d5d7c73",
       "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - thestreet.com",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWDhQMFBXWmNIYUVrcjZBb2E2OWZxMGdjRGRoYk5XVk5KX2U5UUFRdk5OaUNfNFVld1RJVmc4U1NGUDRDUXYyU01TZWdONGRZYk9oTkxsSDdZYndrd0dYYlVhN1A3VjN1elBhYmpJNUZfZU1ualkxN2JuYTRzWFVoMHQtS3V6ZnhPNUhhNnE3b0xac2F3b25SWmU2Ui1wbVBPUlh1Zw?oc=5",
@@ -70523,6 +70554,23 @@
         "chipotle",
         "sweetgreen"
       ]
+    },
+    {
+      "id": "pizza-subs-wire-a6e8715d7ee0",
+      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-04-28T07:00:00.000Z",
+      "publishedFormatted": "Apr 28, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "pizza-subs-wire-d23356ab3587",
@@ -71942,23 +71990,6 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Tasting Table • Filed under Aldi (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "cpg-breakfast-snacks-bevs-wire-e42f15912286",
-      "title": "FDA Announces Recall of Major Grocery Brands, From Coke and Pepsi to Hershey's, Snickers, and More, Due To Potential Rodent Contamination - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOS0hOTWRpZksxSzE5OGs5M3I1OFlkMmVZYUs5OGZrb0lYZzgxUndIc0hzOTR1RFdRVVFoRmxwYkVyRkIyVVA3UVFmM2JpdTh2NlRZQjVXbUEwb1pZcDh0RElkUmNhUE13SFF5MkxvQ2t5bHJtLXcyeWx2aGtNUnRnOGtmWEhrZWh1OUNCRDFvM0U1Q2g2VVdxUXRn?oc=5",
-      "sourceId": "cpg-breakfast-snacks-bevs-wire",
-      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2025-12-31T08:00:00.000Z",
-      "publishedFormatted": "Dec 31, 2025",
-      "brand": "Hershey's",
-      "brandSlug": "hersheys",
-      "type": "News",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Allrecipes • Filed under Hershey's (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     }
