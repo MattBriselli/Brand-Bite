@@ -63,6 +63,7 @@ on:
 
 permissions:
   contents: write
+  checks: read
 
 concurrency:
   group: social-queue
@@ -71,7 +72,7 @@ concurrency:
 jobs:
   queue-buffer:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     env:
       CF_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -149,6 +150,8 @@ jobs:
           node scripts/queue-buffer.mjs "${args[@]}"
 
       - name: Stage 2 — Publish Original & Story card to site & wait until live
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ ! -f /tmp/brandbite-prepared.json ]; then
             echo "No post prepared (skipped or dry run)."
@@ -180,6 +183,7 @@ jobs:
             git commit -m "chore: publish BrandBite Original & Story card ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git pull --rebase --autostash origin main
             git push origin main
+            SHA=$(git rev-parse HEAD)
 
             if [ -n "$CF_HOOK" ]; then
               curl -fsS -X POST "$CF_HOOK" || true
@@ -191,31 +195,63 @@ jobs:
               EXPECTED_STORY_BYTES=$(wc -c < public/story-latest.png | tr -d ' ')
             fi
             if [ -n "$CHECK_URL" ]; then
-              echo "Waiting for live site deploy at $CHECK_URL ..."
+              CHECK_NAME="Workers Builds: eatbrandbite"
+              echo "Waiting for check-run '$CHECK_NAME' on commit $SHA (timeout ~5m)..."
+              BUILD_OK=0
+              for i in $(seq 1 30); do
+                RESP=$(curl -fsS \
+                  -H "Authorization: Bearer $GITHUB_TOKEN" \
+                  -H "Accept: application/vnd.github+json" \
+                  -H "X-GitHub-Api-Version: 2022-11-28" \
+                  "https://api.github.com/repos/${{ github.repository }}/commits/${SHA}/check-runs" || echo "{}")
+                CHECK_STATUS=$(printf '%s' "$RESP" | jq -r --arg name "$CHECK_NAME" '[.check_runs[]? | select(.name == $name)] | sort_by(.id) | last | .status // ""')
+                CHECK_CONCLUSION=$(printf '%s' "$RESP" | jq -r --arg name "$CHECK_NAME" '[.check_runs[]? | select(.name == $name)] | sort_by(.id) | last | .conclusion // ""')
+                if [ "$CHECK_STATUS" = "completed" ]; then
+                  if [ "$CHECK_CONCLUSION" = "success" ]; then
+                    echo "✅ '$CHECK_NAME' completed with conclusion=success!"
+                    BUILD_OK=1
+                    break
+                  else
+                    echo "❌ '$CHECK_NAME' finished with conclusion=${CHECK_CONCLUSION:-unknown}. Aborting social post."
+                    exit 1
+                  fi
+                fi
+                echo "Attempt $i/30: status=${CHECK_STATUS:-pending} — waiting 10s..."
+                sleep 10
+              done
+              if [ "$BUILD_OK" != "1" ]; then
+                echo "❌ '$CHECK_NAME' did not complete within 5 minutes for commit $SHA. Aborting social post."
+                exit 1
+              fi
+
+              echo "Verifying live deploy at $CHECK_URL ..."
               LIVE=0
-              for i in $(seq 1 25); do
-                STATUS=$(curl -sSL -o /dev/null -w "%{http_code}" "$CHECK_URL" || echo "000")
-                if [ "$STATUS" = "200" ]; then
+              for j in 1 2 3; do
+                if curl -fsSI "$CHECK_URL" >/dev/null 2>&1; then
                   if [ -n "$EXPECTED_STORY_BYTES" ]; then
-                    REMOTE_BYTES=$(curl -sSL "$CHECK_URL" | wc -c | tr -d ' ')
+                    REMOTE_BYTES=$(curl -fsSL "$CHECK_URL" | wc -c | tr -d ' ')
                     if [ "$REMOTE_BYTES" = "$EXPECTED_STORY_BYTES" ]; then
                       echo "✅ Updated Story card is live (${REMOTE_BYTES} bytes)!"
                       LIVE=1
                       break
                     fi
-                    echo "Attempt $i/25: waiting for new Story card (${REMOTE_BYTES} != ${EXPECTED_STORY_BYTES})..."
+                    echo "Edge propagation check $j/3: story bytes ${REMOTE_BYTES} != ${EXPECTED_STORY_BYTES} — retrying in 5s..."
                   else
-                    echo "✅ Deployed Original & Story card are live (HTTP 200)!"
+                    echo "✅ Original & Story card are live at $CHECK_URL!"
                     LIVE=1
                     break
                   fi
                 else
-                  echo "Attempt $i/25: HTTP $STATUS — waiting 8s..."
+                  if [ "$j" -lt 3 ]; then
+                    echo "Edge propagation check $j/3 failed — retrying in 5s..."
+                  fi
                 fi
-                sleep 8
+                if [ "$j" -lt 3 ]; then
+                  sleep 5
+                fi
               done
               if [ "$LIVE" != "1" ]; then
-                echo "❌ Deploy did not go live in time ($CHECK_URL). Aborting social post to avoid stale link/story."
+                echo "❌ Live URL failed verification after Workers Build succeeded ($CHECK_URL). Aborting social post."
                 exit 1
               fi
             fi
