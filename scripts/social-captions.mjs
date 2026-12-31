@@ -86,8 +86,17 @@ function clampToBudget(text = "", maxChars = 290) {
   if (clean.length <= maxChars) return clean;
   const slice = clean.slice(0, maxChars - 1);
   const lastBreak = Math.max(slice.lastIndexOf("\n"), slice.lastIndexOf(" "));
-  const cut = lastBreak > Math.floor(maxChars * 0.65) ? slice.slice(0, lastBreak) : slice;
-  return `${cut.replace(/[\s,;:–—-]+$/g, "").trim()}…`;
+  let cut = lastBreak > Math.floor(maxChars * 0.65) ? slice.slice(0, lastBreak) : slice;
+  // Never end awkwardly on a dangling preposition/article/conjunction ("with free…", "to over…")
+  let prev = "";
+  while (cut !== prev && cut.length > 30) {
+    prev = cut;
+    cut = cut
+      .replace(/\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|over|the|to|under|with|&)$/i, "")
+      .replace(/[\s,;:–—-]+$/g, "")
+      .trim();
+  }
+  return `${cut}…`;
 }
 
 const ABBREV_DOT_RE =
@@ -571,35 +580,76 @@ function buildRichPlatformCaptions({
 
   // 1. BLUESKY (<= 290 graphemes including URL):
   //    Never paste IG-only handles; only tag live-verified official Bluesky accounts!
-  const bskyDetailParts = [];
+  //    Prefer complete sentence boundaries over awkward mid-clause "…" truncation.
+  const bskyUrl = appendSocialUtm(url, "bluesky");
+  const bskyMentionSuffix =
+    verifiedBskyHandles.length > 0 ? ` ${verifiedBskyHandles.join(" ")}` : "";
+  const bskySuffixLen = `\n\n${bskyUrl}`.length;
+  const bskyTotalBodyBudget = Math.max(80, 290 - bskySuffixLen - bskyMentionSuffix.length);
+  const bskyDetailBudget = bskyTotalBodyBudget - opener.length - 2; // 2 for "\n\n"
+
+  const rawBskyCandidates = [];
   if (excerpt && !headline.toLowerCase().includes(excerpt.toLowerCase().slice(0, 28))) {
-    bskyDetailParts.push(excerpt);
-  } else if (trendBullets.length > 0) {
-    bskyDetailParts.push(trendBullets.slice(0, 2).join("\n"));
-  } else if (leadDetail) {
-    bskyDetailParts.push(leadDetail);
-  } else if (fallbackBody && !GENERIC_BOILERPLATE_RE.test(fallbackBody)) {
-    bskyDetailParts.push(
+    rawBskyCandidates.push(excerpt);
+  }
+  if (trendBullets.length > 0) {
+    rawBskyCandidates.push(trendBullets.slice(0, 2).join("\n"));
+    rawBskyCandidates.push(trendBullets[0]);
+  }
+  if (leadDetail) rawBskyCandidates.push(leadDetail);
+  if (fallbackBody && !GENERIC_BOILERPLATE_RE.test(fallbackBody)) {
+    rawBskyCandidates.push(
       fallbackBody
         .replace(/(^|\s)@[a-z0-9_]{2,30}(?=\s|$)/gi, " ")
         .replace(/\s{2,}/g, " ")
         .trim()
     );
   }
-  if (primaryCode && !bskyDetailParts.join(" ").toUpperCase().includes(primaryCode.toUpperCase())) {
-    bskyDetailParts.push(
-      `Code ${primaryCode}${hasMultipleCodes ? " (+ more codes on site)" : ""}.`
-    );
+
+  // Build crisp compact fact fallback (e.g. "$90.00 • Code SAVE10 (+ more on site).")
+  const compactFactParts = [];
+  if (qf.price) compactFactParts.push(qf.price);
+  if (qf.endDate) compactFactParts.push(`Through ${qf.endDate}`);
+  else if (qf.launchDate) compactFactParts.push(`Starts ${qf.launchDate}`);
+  if (primaryCode) {
+    compactFactParts.push(`Code ${primaryCode}${hasMultipleCodes ? " (+ more on site)" : ""}`);
   }
-  const bskyMentionSuffix =
-    verifiedBskyHandles.length > 0 ? ` ${verifiedBskyHandles.join(" ")}` : "";
-  const bskyBodyBase =
-    bskyDetailParts.length > 0
-      ? `${opener}\n\n${bskyDetailParts.join(" ")}`
-      : opener;
+  const compactFactLine = compactFactParts.length > 0 ? `${compactFactParts.join(" · ")}.` : "";
+
+  let chosenBskyDetail = "";
+  if (bskyDetailBudget >= 32) {
+    // Prefer a complete sentence that fits cleanly inside the remaining budget
+    for (const cand of rawBskyCandidates) {
+      const firstSentence = splitSentencesSafe(cand)[0]?.trim() || "";
+      if (firstSentence.length >= 24 && firstSentence.length <= bskyDetailBudget) {
+        chosenBskyDetail = firstSentence;
+        break;
+      }
+    }
+    // Otherwise try compact quick facts if clean and complete
+    if (!chosenBskyDetail && compactFactLine && compactFactLine.length <= bskyDetailBudget) {
+      chosenBskyDetail = compactFactLine;
+    }
+    // Otherwise use sentence-aware clamp on top candidate (avoiding dangling prepositions)
+    if (!chosenBskyDetail && rawBskyCandidates[0]) {
+      chosenBskyDetail = clampAtSentence(rawBskyCandidates[0], bskyDetailBudget);
+    }
+    // Append primary promo code if room allows and not already present
+    if (
+      primaryCode &&
+      !chosenBskyDetail.toUpperCase().includes(primaryCode.toUpperCase())
+    ) {
+      const codeBit = ` Code ${primaryCode}${hasMultipleCodes ? " (+ more on site)" : ""}.`;
+      if (chosenBskyDetail.length + codeBit.length <= bskyDetailBudget) {
+        chosenBskyDetail = `${chosenBskyDetail.replace(/[.!?]+$/, "")}.${codeBit}`;
+      }
+    }
+  }
+
+  const bskyBodyBase = chosenBskyDetail ? `${opener}\n\n${chosenBskyDetail}` : opener;
   const text = clampCaption(
     `${bskyBodyBase}${bskyMentionSuffix}`.trim(),
-    appendSocialUtm(url, "bluesky"),
+    bskyUrl,
     290
   );
 

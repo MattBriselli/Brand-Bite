@@ -14,6 +14,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { classifyCategory } from "./sync-feeds.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ARTICLES_PATH = path.resolve(__dirname, "../src/data/articles.ts");
@@ -332,7 +333,9 @@ export async function loadActionableDropEmailItems({
       backupImages: verifiedImgs.slice(1).map((v) => v.url),
       brand: brandName,
       brandSlug,
-      category: matchedBrand?.category || "Burgers & Sandwiches",
+      category:
+        matchedBrand?.category ||
+        classifyCategory(`${brandName} ${email.subject || ""} ${sanitizedTextBody.slice(0, 400)}`),
       type,
       sourceName: "Brand Direct",
       publishedAt: email.receivedAt || now.toISOString(),

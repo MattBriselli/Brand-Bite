@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { classifyBrand } from "./sync-feeds.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -21,31 +22,6 @@ const ROOT = path.resolve(__dirname, "..");
 const SEND_ENDPOINT =
   process.env.BRANDBITE_AUDIT_EMAIL_URL ||
   "https://api.eatbrandbite.com/admin/send-editorial-audit";
-
-const args = process.argv.slice(2);
-const hoursIdx = args.indexOf("--hours");
-const HOURS =
-  hoursIdx >= 0 && Number.isFinite(Number(args[hoursIdx + 1]))
-    ? Math.min(Math.max(Number(args[hoursIdx + 1]), 1), 168)
-    : 26;
-const SHOULD_SEND = args.includes("--send") && !args.includes("--dry-run");
-const ONLY_ISSUES = args.includes("--only-issues");
-
-const originals = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "src/data/auto-originals.json"), "utf8")
-);
-const history = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "src/data/trend-alerts-history.json"), "utf8")
-);
-
-const nowMs = Date.now();
-const cutoffMs = nowMs - HOURS * 3600 * 1000;
-const nowDate = new Date(nowMs);
-
-const recentPosts = originals.filter((o) => {
-  const ts = Date.parse(o.publishedTimestamp || `${o.publishedAt}T12:00:00Z`);
-  return Number.isFinite(ts) && ts >= cutoffMs;
-});
 
 const BARE_PUBLISHER_RE =
   /\]\((https?:\/\/(?:www\.)?(?:delish|qsrmagazine|tastingtable|foodrepublic|thetakeout|sporked|theimpulsivebuy|brandeating|mashed|eatthis|parade|foxnews)\.com\/?)\)/i;
@@ -59,6 +35,23 @@ const DAIRY_PRODUCT_RE =
 const DAIRY_FREE_MENTION_RE = /\b(dairy[- ]free|oat\s*milk|plant[- ]based|non[- ]dairy|almond\s*milk|vegan)\b/i;
 const RETROSPECTIVE_RE =
   /\bevery\s+new\s+menu\s+item\b|\beverything\s+.*\bdropped\s+in\s+20\d{2}\b|\byear\s+in\s+review\b/i;
+const FAKE_CROSSOVER_TITLE_RE =
+  /\b(vs\.?|versus|beats?|tops?|outperforms?|prefers?|prefer|dupe|knockoff|copycat|heavier than|cheaper than|better than|tastier|not\s+(?:starbucks|dunkin|mcdonald|wendy|costco|aldi|trader joe)|among\s+(?:boomers|millennials|gen\s*z)|taste test)\b/i;
+const IMAGE_BRAND_TOKENS = [
+  { token: "starbucks", re: /starbucks/i },
+  { token: "mcdonalds", re: /mcdonald/i },
+  { token: "dunkin", re: /dunkin/i },
+  { token: "wendys", re: /wendy/i },
+  { token: "tacobell", re: /taco\s*bell/i },
+  { token: "chipotle", re: /chipotle/i },
+  { token: "popeyes", re: /popeyes/i },
+  { token: "dominos", re: /domino/i },
+  { token: "pizzahut", re: /pizza\s*hut/i },
+  { token: "burgerking", re: /burger\s*king/i },
+  { token: "chickfila", re: /chick-?fil-?a/i },
+  { token: "krispykreme", re: /krispy\s*kreme/i },
+  { token: "crumbl", re: /crumbl/i },
+];
 
 const KNOWN_BRAND_HOSTS = [
   { name: /papa john/i, host: "papajohns.com" },
@@ -75,7 +68,7 @@ const KNOWN_BRAND_HOSTS = [
   { name: /dunkin/i, host: "dunkindonuts.com" },
 ];
 
-function auditPost(art) {
+export function auditPost(art, { history = null, nowDate = new Date() } = {}) {
   const findings = [];
   const sectionText = (art.sections || [])
     .flatMap((s) => [
@@ -262,6 +255,92 @@ function auditPost(art) {
     });
   }
 
+  // 13. Brand vs. title mismatch (FAIL)
+  if (
+    art.brandSlug &&
+    art.brandSlug !== "industry-wire" &&
+    art.brand &&
+    !/the daily bite/i.test(art.brand)
+  ) {
+    const normBrand = String(art.brand).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const normTitle = String(art.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const brandCore = normBrand.replace(/(?:drivethru|coffee|restaurants?|bakery|inc|llc|usa)$/g, "");
+    if (brandCore.length >= 3 && !normTitle.includes(brandCore.slice(0, Math.min(6, brandCore.length)))) {
+      const titleBrand = classifyBrand(art.title || "");
+      if (
+        titleBrand.brandSlug !== "industry-wire" &&
+        titleBrand.brandSlug !== art.brandSlug
+      ) {
+        findings.push({
+          severity: "FAIL",
+          code: "BRAND_TITLE_MISMATCH",
+          msg: `Tagged as brand "${art.brand}" (${art.brandSlug}) but title is about "${titleBrand.brand}" (${titleBrand.brandSlug}).`,
+        });
+      }
+    }
+  }
+
+  // 14. Hero image basename names a different brand not in the post (FAIL)
+  if (art.image && typeof art.image === "string") {
+    try {
+      const imgFile = path.posix
+        .basename(new URL(art.image).pathname)
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      const postBrandContext = `${art.brand || ""} ${art.title || ""} ${(art.crossoverBrands || []).join(" ")} ${sectionText}`;
+      for (const b of IMAGE_BRAND_TOKENS) {
+        if (imgFile.includes(b.token) && !b.re.test(postBrandContext)) {
+          findings.push({
+            severity: "FAIL",
+            code: "IMAGE_BRAND_MISMATCH",
+            msg: `Hero image filename references "${b.token}" which is not covered in this post.`,
+          });
+          break;
+        }
+      }
+    } catch {
+      // Ignore malformed image URL
+    }
+  }
+
+  // 15. Dangling truncated seoTitle (WARN)
+  if (
+    art.seoTitle &&
+    /(?:\$\d+(?:\.\d{1,2})?|[:&]|\b(?:a|an|and|at|by|for|from|in|of|on|or|the|to|with))$/i.test(
+      art.seoTitle.trim()
+    )
+  ) {
+    findings.push({
+      severity: "WARN",
+      code: "DANGLING_SEO_TITLE",
+      msg: `seoTitle "${art.seoTitle}" ends awkwardly on a dangling price, preposition, or punctuation.`,
+    });
+  }
+
+  // 16. Fake crossover flag on comparison/dupe/negation post (FAIL)
+  if (art.isCrossover && FAKE_CROSSOVER_TITLE_RE.test(art.title || "")) {
+    findings.push({
+      severity: "FAIL",
+      code: "FAKE_CROSSOVER",
+      msg: `Flagged isCrossover=true on a comparison/dupe/negation headline ("${art.title}").`,
+    });
+  }
+
+  // 17. Obvious category vs. title mismatch (WARN)
+  if (
+    art.category === "Burgers & Sandwiches" &&
+    /\b(cookie|cookies|donut|doughnut|brownie|cake|cupcake|ice cream|gelato|pastry|candy|chocolate)\b/i.test(
+      art.title || ""
+    ) &&
+    !/\b(burger|sandwich|sub|hoagie|slider|melt)\b/i.test(art.title || "")
+  ) {
+    findings.push({
+      severity: "WARN",
+      code: "CATEGORY_TITLE_MISMATCH",
+      msg: `Categorized as "${art.category}" despite sweet/dessert headline ("${art.title}").`,
+    });
+  }
+
   const socialEntry = history?.publishedBySlug?.[art.slug] || null;
   const failCount = findings.filter((f) => f.severity === "FAIL").length;
   const warnCount = findings.filter((f) => f.severity === "WARN").length;
@@ -282,97 +361,140 @@ function auditPost(art) {
   };
 }
 
-const results = recentPosts.map(auditPost);
-const failedPosts = results.filter((r) => r.status === "FAIL");
-const warnedPosts = results.filter((r) => r.status === "WARN");
-const passedPosts = results.filter((r) => r.status === "PASS");
+async function runCli() {
+  const args = process.argv.slice(2);
+  const hoursIdx = args.indexOf("--hours");
+  const hoursEq = args.find((a) => a.startsWith("--hours="));
+  const rawHours = hoursEq ? hoursEq.split("=")[1] : hoursIdx >= 0 ? args[hoursIdx + 1] : null;
+  const HOURS =
+    rawHours !== null && Number.isFinite(Number(rawHours))
+      ? Math.min(Math.max(Number(rawHours), 1), 168)
+      : 26;
+  const SHOULD_SEND = args.includes("--send") && !args.includes("--dry-run");
+  const ONLY_ISSUES = args.includes("--only-issues");
 
-const escHtml = (s) =>
-  String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  const originals = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/data/auto-originals.json"), "utf8")
+  );
+  const history = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/data/trend-alerts-history.json"), "utf8")
+  );
 
-// Build ready-to-paste "Copy for Antigravity" block
-const flagged = results.filter((r) => r.findings.length > 0);
-const copyForAntigravity =
-  flagged.length > 0
-    ? [
-        `Fix these BrandBite editorial audit findings in src/data/auto-originals.json and harden the generator/guardrails so they don't recur:`,
-        ...flagged.map(
-          (r) =>
-            `- ${r.slug} (${r.status}): ${r.findings.map((f) => `[${f.code}] ${f.msg}`).join(" | ")}`
-        ),
-        `Then rebuild, verify with node scripts/verify-site-integrity.mjs, commit, push, and deploy live.`,
-      ].join("\n")
-    : `All ${results.length} BrandBite post(s) from the last ${HOURS}h passed all 12 editorial quality checks — no fixes needed!`;
+  const nowMs = Date.now();
+  const cutoffMs = nowMs - HOURS * 3600 * 1000;
+  const nowDate = new Date(nowMs);
 
-const dateLabel = nowDate.toISOString().slice(0, 10);
-const statusLabel =
-  results.length === 0
-    ? "NO NEW POSTS"
-    : failedPosts.length > 0
-    ? `${failedPosts.length} FAIL / ${warnedPosts.length} WARN`
-    : warnedPosts.length > 0
-    ? `${warnedPosts.length} WARN`
-    : "ALL CLEAN";
-const subject = `[BrandBite Editorial Audit] ${dateLabel} — ${statusLabel}`;
+  const recentPosts = originals.filter((o) => {
+    const ts = Date.parse(o.publishedTimestamp || `${o.publishedAt}T12:00:00Z`);
+    return Number.isFinite(ts) && ts >= cutoffMs;
+  });
 
-const knowText = [
-  `- Audited ${results.length} new post(s) from the last ${HOURS}h: ${passedPosts.length} PASS, ${warnedPosts.length} WARN, ${failedPosts.length} FAIL.`,
-  ...results.map((r) => {
-    const icon = r.status === "PASS" ? "✅" : r.status === "WARN" ? "⚠️" : "❌";
-    const detail =
-      r.findings.length > 0
-        ? ` — ${r.findings.map((f) => f.msg).join(" ")}`
-        : " — passed all 12 quality checks.";
-    return `- ${icon} ${r.title} (${r.url})${detail}`;
-  }),
-];
+  const recentGateEvents = (history.gateEvents || []).filter((e) => {
+    const ts = Date.parse(e.at || "");
+    return Number.isFinite(ts) && ts >= cutoffMs;
+  });
 
-const doText =
-  flagged.length > 0
-    ? [
-        `- Copy the "Copy for Antigravity" block below into BrandBite chat to fix all ${flagged.length} flagged post(s) and tighten the pipeline.`,
-      ]
-    : [`- Nothing — every post from the last ${HOURS}h passed all 12 quality checks cleanly.`];
+  const results = recentPosts.map((art) => auditPost(art, { history, nowDate }));
+  const failedPosts = results.filter((r) => r.status === "FAIL");
+  const warnedPosts = results.filter((r) => r.status === "WARN");
+  const passedPosts = results.filter((r) => r.status === "PASS");
 
-const text = [
-  `Matt commissioned his AI assistant to run this ${HOURS}-hour BrandBite editorial quality audit:`,
-  ``,
-  `1. WHAT YOU NEED TO KNOW`,
-  ...knowText,
-  ``,
-  `2. WHAT YOU NEED TO DO`,
-  ...doText,
-  ``,
-  `3. COPY FOR ANTIGRAVITY`,
-  copyForAntigravity,
-  ``,
-  `— BrandBite AI Assistant`,
-].join("\n");
+  const escHtml = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
-const knowHtml = [
-  `<strong>Summary:</strong> Audited ${results.length} post(s) from the last ${HOURS}h — <strong>${passedPosts.length} PASS</strong>, ${warnedPosts.length} WARN, ${failedPosts.length} FAIL.`,
-  ...results.map((r) => {
-    const icon = r.status === "PASS" ? "✅" : r.status === "WARN" ? "⚠️" : "❌";
-    const detail =
-      r.findings.length > 0
-        ? ` — ${escHtml(r.findings.map((f) => f.msg).join(" "))}`
-        : " — passed all 12 checks.";
-    return `${icon} <a href="${escHtml(r.url)}"><strong>${escHtml(r.title)}</strong></a>${detail}`;
-  }),
-];
+  // Build ready-to-paste "Copy for Antigravity" block
+  const flagged = results.filter((r) => r.findings.length > 0);
+  const copyForAntigravity =
+    flagged.length > 0
+      ? [
+          `Fix these BrandBite editorial audit findings in src/data/auto-originals.json and harden the generator/guardrails so they don't recur:`,
+          ...flagged.map(
+            (r) =>
+              `- ${r.slug} (${r.status}): ${r.findings.map((f) => `[${f.code}] ${f.msg}`).join(" | ")}`
+          ),
+          `Then rebuild, verify with node scripts/verify-site-integrity.mjs, commit, push, and deploy live.`,
+        ].join("\n")
+      : `All ${results.length} BrandBite post(s) from the last ${HOURS}h passed all 17 editorial quality checks — no fixes needed!`;
 
-const doHtml =
-  flagged.length > 0
-    ? [
-        `Paste the <strong>Copy for Antigravity</strong> box below into Antigravity to fix all ${flagged.length} flagged post(s) and harden any remaining gaps.`,
-      ]
-    : [`Nothing — all posts in the last ${HOURS}h passed cleanly.`];
+  const dateLabel = nowDate.toISOString().slice(0, 10);
+  const statusLabel =
+    results.length === 0
+      ? "NO NEW POSTS"
+      : failedPosts.length > 0
+      ? `${failedPosts.length} FAIL / ${warnedPosts.length} WARN`
+      : warnedPosts.length > 0
+      ? `${warnedPosts.length} WARN`
+      : "ALL CLEAN";
+  const subject = `[BrandBite Editorial Audit] ${dateLabel} — ${statusLabel}`;
 
-const html = `<!doctype html>
+  const gateSummaryLine =
+    recentGateEvents.length > 0
+      ? `- Pre-publish gate auto-repaired/blocked ${recentGateEvents.length} issue(s) before publishing: ${recentGateEvents
+          .slice(0, 5)
+          .map((e) => `${e.action}:${(e.codes || []).join("+")}`)
+          .join(", ")}.`
+      : null;
+
+  const knowText = [
+    `- Audited ${results.length} new post(s) from the last ${HOURS}h: ${passedPosts.length} PASS, ${warnedPosts.length} WARN, ${failedPosts.length} FAIL.`,
+    ...(gateSummaryLine ? [gateSummaryLine] : []),
+    ...results.map((r) => {
+      const icon = r.status === "PASS" ? "✅" : r.status === "WARN" ? "⚠️" : "❌";
+      const detail =
+        r.findings.length > 0
+          ? ` — ${r.findings.map((f) => f.msg).join(" ")}`
+          : " — passed all 17 quality checks.";
+      return `- ${icon} ${r.title} (${r.url})${detail}`;
+    }),
+  ];
+
+  const doText =
+    flagged.length > 0
+      ? [
+          `- Copy the "Copy for Antigravity" block below into BrandBite chat to fix all ${flagged.length} flagged post(s) and tighten the pipeline.`,
+        ]
+      : [`- Nothing — every post from the last ${HOURS}h passed all 17 quality checks cleanly.`];
+
+  const text = [
+    `Matt commissioned his AI assistant to run this ${HOURS}-hour BrandBite editorial quality audit:`,
+    ``,
+    `1. WHAT YOU NEED TO KNOW`,
+    ...knowText,
+    ``,
+    `2. WHAT YOU NEED TO DO`,
+    ...doText,
+    ``,
+    `3. COPY FOR ANTIGRAVITY`,
+    copyForAntigravity,
+    ``,
+    `— BrandBite AI Assistant`,
+  ].join("\n");
+
+  const knowHtml = [
+    `<strong>Summary:</strong> Audited ${results.length} post(s) from the last ${HOURS}h — <strong>${passedPosts.length} PASS</strong>, ${warnedPosts.length} WARN, ${failedPosts.length} FAIL.`,
+    ...(gateSummaryLine ? [escHtml(gateSummaryLine.replace(/^- /, ""))] : []),
+    ...results.map((r) => {
+      const icon = r.status === "PASS" ? "✅" : r.status === "WARN" ? "⚠️" : "❌";
+      const detail =
+        r.findings.length > 0
+          ? ` — ${escHtml(r.findings.map((f) => f.msg).join(" "))}`
+          : " — passed all 17 checks.";
+      return `${icon} <a href="${escHtml(r.url)}"><strong>${escHtml(r.title)}</strong></a>${detail}`;
+    }),
+  ];
+
+  const doHtml =
+    flagged.length > 0
+      ? [
+          `Paste the <strong>Copy for Antigravity</strong> box below into Antigravity to fix all ${flagged.length} flagged post(s) and harden any remaining gaps.`,
+        ]
+      : [`Nothing — all posts in the last ${HOURS}h passed cleanly.`];
+
+  const html = `<!doctype html>
 <html>
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5;color:#111827;max-width:600px;margin:0;padding:12px 4px;">
   <p style="margin:0 0 14px;color:#6b7280;font-size:13px;">Matt commissioned his AI assistant to run this ${HOURS}-hour BrandBite editorial quality audit:</p>
@@ -390,31 +512,36 @@ const html = `<!doctype html>
 </body>
 </html>`;
 
-console.log(`Subject: ${subject}\n`);
-console.log(text);
+  console.log(`Subject: ${subject}\n`);
+  console.log(text);
 
-if (SHOULD_SEND) {
-  if (ONLY_ISSUES && flagged.length === 0) {
-    console.log(`\n✅ All ${results.length} post(s) clean — suppressing all-green email (--only-issues).`);
-    process.exit(0);
+  if (SHOULD_SEND) {
+    if (ONLY_ISSUES && flagged.length === 0) {
+      console.log(`\n✅ All ${results.length} post(s) clean — suppressing all-green email (--only-issues).`);
+      process.exit(0);
+    }
+    const token = (process.env.DROP_EMAILS_API_TOKEN || process.env.GH_WORKFLOW_TOKEN || "").trim();
+    if (!token) {
+      console.error("\n❌ Missing DROP_EMAILS_API_TOKEN — cannot send audit email.");
+      process.exit(1);
+    }
+    const res = await fetch(SEND_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ subject, text, html }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.sent) {
+      console.error(`\n❌ Audit email send failed (${res.status}):`, data);
+      process.exit(1);
+    }
+    console.log(`\n✅ Editorial audit email sent to ${data.to}`);
   }
-  const token = (process.env.DROP_EMAILS_API_TOKEN || process.env.GH_WORKFLOW_TOKEN || "").trim();
-  if (!token) {
-    console.error("\n❌ Missing DROP_EMAILS_API_TOKEN — cannot send audit email.");
-    process.exit(1);
-  }
-  const res = await fetch(SEND_ENDPOINT, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ subject, text, html }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data?.sent) {
-    console.error(`\n❌ Audit email send failed (${res.status}):`, data);
-    process.exit(1);
-  }
-  console.log(`\n✅ Editorial audit email sent to ${data.to}`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await runCli();
 }

@@ -337,10 +337,11 @@ const EDITORIAL_FILLER_SENTENCE_RE =
 export function trimSeoTitleAtWord(value = "", maxLen = 60) {
   let clean = stripNutritionCounts(String(value || "").replace(/\s+/g, " ").trim());
   if (!clean) return "";
-  // Drop dangling partial year like "Dec 20" (truncated "Dec 2026") or open paren
+  // Drop dangling partial year like "Dec 20", open paren, or dangling bare currency token like "... $6"
   clean = clean
     .replace(/\s*\([^)]*$/, "")
     .replace(/\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}$/i, "")
+    .replace(/\s+[&\-–—]\s+[^&\-–—]{1,28}\s+\$\d+(?:\.\d{1,2})?$/, "")
     .replace(/[,;:\-–—\s]+$/, "")
     .trim();
   if (clean.length <= maxLen) return clean;
@@ -354,6 +355,7 @@ export function trimSeoTitleAtWord(value = "", maxLen = 60) {
     cut = cut
       .replace(/\s*\([^)]*$/, "")
       .replace(/\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s*\d{0,3}$/i, "")
+      .replace(/\s+\$\d+(?:\.\d{1,2})?$/, "")
       .replace(/\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|the|to|with|&)$/i, "")
       .replace(/[\s,;:–—-]+$/g, "")
       .trim();

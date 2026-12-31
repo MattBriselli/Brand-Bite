@@ -421,6 +421,7 @@ const { execFileSync } = await import("node:child_process");
 for (const testScript of [
   "scripts/test-radar-lifecycle.mjs",
   "scripts/test-freshness.mjs",
+  "scripts/test-editorial-pipeline.mjs",
   "scripts/audit-site-freshness.mjs",
 ]) {
   try {

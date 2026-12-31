@@ -1074,10 +1074,29 @@ function matchesBrandEntry(matcher, text, fullContext = text) {
   return matcher.patterns.some((re) => re.test(text));
 }
 
+const NEGATED_BRAND_MENTION_RE =
+  /\b(?:not|isn't|aren't|unlike|skip|forget|ditch|instead of|better than|cheaper than|heavier than|tastier than|beats?|tops?|over|rivals?)\s+(?:your\s+|the\s+)?[A-Z0-9][A-Za-z0-9'&-]+(?:\s+[A-Z0-9][A-Za-z0-9'&-]+){0,2}/gi;
+
 export function classifyBrand(rawText) {
   const text = normalizeQuotes(rawText);
   // Prioritize matching in the headline portion first (first ~140 chars) before body mentions
   const headlineSlice = text.slice(0, 150);
+  // First pass: strip negated/comparison competitor mentions (e.g. "Not Starbucks, Not Dunkin'")
+  const positiveHeadline = headlineSlice.replace(NEGATED_BRAND_MENTION_RE, " ");
+  for (const matcher of BRAND_MATCHERS) {
+    if (matchesBrandEntry(matcher, positiveHeadline, text)) {
+      return { brand: matcher.name, brandSlug: matcher.slug };
+    }
+  }
+  // Second pass: search positive body text (excluding negated headline mentions) before raw headline
+  const positiveBody = text.slice(150).replace(NEGATED_BRAND_MENTION_RE, " ");
+  if (positiveBody.trim().length > 0) {
+    for (const matcher of BRAND_MATCHERS) {
+      if (matchesBrandEntry(matcher, positiveBody, text)) {
+        return { brand: matcher.name, brandSlug: matcher.slug };
+      }
+    }
+  }
   for (const matcher of BRAND_MATCHERS) {
     if (matchesBrandEntry(matcher, headlineSlice, text)) {
       return { brand: matcher.name, brandSlug: matcher.slug };
@@ -1129,7 +1148,60 @@ const CROSSOVER_PARTNER_MATCHERS = [
 ];
 
 const NON_CROSSOVER_RE =
-  /\b(menu tracker|new products:|new beverages:|and more\b|better than\b|isn't\b|versus\b|\bvs\.?\b|copies\b|coming for\b|takes aim at\b|going after\b|stock\b|earnings\b|better buy|rival|roundup|deals on black friday|best fast food|ranking|digital marketing|in-house)\b/i;
+  /\b(menu tracker|new products:|new beverages:|and more\b|better than\b|cheaper than\b|heavier than\b|tastier\b|isn't\b|not\s+(?:starbucks|dunkin|mcdonald|wendy|burger king|taco bell|chipotle|costco|aldi|trader joe|kfc|popeyes|subway|domino|pizza hut)|versus\b|\bvs\.?\b|copies\b|dupe\b|knockoff\b|copycat\b|own version of\b|beats?\b|tops?\b|outperforms?\b|prefers?\b|prefer\b|among\s+(?:boomers|millennials|gen\s*z)|coming for\b|takes aim at\b|going after\b|stock\b|earnings\b|better buy|rivals?\b|roundup|deals on black friday|best fast food|ranking|ranked\b|taste test|digital marketing|in-house)\b/i;
+
+// Packaged snack/candy/IP brands that genuinely collaborate with chains as ingredients/toppings
+const INGREDIENT_COLLAB_SLUGS = new Set([
+  "oreo",
+  "reeses",
+  "kit-kat",
+  "hersheys",
+  "snickers",
+  "mms",
+  "twix",
+  "butterfinger",
+  "doritos",
+  "cheetos",
+  "takis",
+  "fritos",
+  "lays",
+  "pringles",
+  "cheez-it",
+  "chips-ahoy",
+  "nutter-butter",
+  "pop-tarts",
+  "lucky-charms",
+  "cinnamon-toast-crunch",
+  "frosted-flakes",
+  "froot-loops",
+  "trolli",
+  "sour-patch-kids",
+  "nerds",
+  "skittles",
+  "starburst",
+  "life-savers",
+  "airheads",
+  "swedish-fish",
+  "dr-pepper",
+  "mountain-dew",
+  "coca-cola",
+  "pepsi",
+  "sprite",
+  "fanta",
+  "heinz",
+  "hidden-valley",
+  "franks-redhot",
+  "nutella",
+  "biscoff",
+  "hostess",
+  "little-debbie",
+  "pillsbury",
+  "betty-crocker",
+  "goldfish",
+  "ritz",
+  "kraft-mac-and-cheese",
+  "velveeta",
+]);
 
 const EXPLICIT_COLLAB_RE =
   /\b(collab|collaboration|crossover|teams? up with|teamed up with|teaming up with|partners? with|in partnership with|mashup|mash-up|co-branded)\b|(?:\s[x×]\s)/i;
@@ -1145,9 +1217,13 @@ export function classifyCrossover(title, primaryBrand = "", primaryBrandSlug = "
   const matchedSlugs = [];
   const seen = new Set();
   const seenSlugs = new Set();
-  const addMatch = (name, slug = "") => {
+  let hasPartnerOrIngredientBrand = false;
+  const addMatch = (name, slug = "", isPartner = false) => {
     const trimmed = String(name || "").trim();
     if (!trimmed) return;
+    if (isPartner || (slug && INGREDIENT_COLLAB_SLUGS.has(slug))) {
+      hasPartnerOrIngredientBrand = true;
+    }
     const key = trimmed.toLowerCase();
     if (!seen.has(key)) {
       seen.add(key);
@@ -1161,27 +1237,27 @@ export function classifyCrossover(title, primaryBrand = "", primaryBrandSlug = "
 
   for (const b of BRAND_MATCHERS) {
     if (matchesBrandEntry(b, headline, headline)) {
-      addMatch(b.name, b.slug);
+      addMatch(b.name, b.slug, false);
     }
   }
   for (const p of CROSSOVER_PARTNER_MATCHERS) {
     if (p.patterns.some((re) => re.test(headline))) {
-      addMatch(p.name);
+      addMatch(p.name, "", true);
     }
   }
 
   const hasExplicitCollab = EXPLICIT_COLLAB_RE.test(headline);
 
   if (matched.length >= 2) {
+    // Require either an explicit collab signal ("x", "collab", "partners with", "mashup")
+    // OR an ingredient/IP partner (e.g., Dunkin' Reese's Cereal, Krispy Kreme Biscoff).
+    // Two competing chains/grocers without collab language (e.g., "Subway, Jimmy John's", "Aldi & Trader Joe's")
+    // are comparisons/roundups, never true crossovers.
+    if (!hasExplicitCollab && !hasPartnerOrIngredientBrand) {
+      return { isCrossover: false, crossoverBrands: [], crossoverBrandSlugs: [] };
+    }
     // Guard against multi-brand news roundups ("A, B, and C")
-    if (
-      matched.length >= 3 &&
-      /,/.test(headline) &&
-      !hasExplicitCollab &&
-      !/\b(cereal|cookie|oreo|donut|doughnut|pizza|burger|meal|menu|shake|ice cream|blizzard|frosty|flavor|pop-tarts|cup|candy|chip|chips|snack|soda|coffee|latte|drink)\b/i.test(
-        headline
-      )
-    ) {
+    if (matched.length >= 3 && /,/.test(headline) && !hasExplicitCollab) {
       return { isCrossover: false, crossoverBrands: [], crossoverBrandSlugs: [] };
     }
     // Keep primary brand first when present
@@ -1207,7 +1283,7 @@ export function classifyCrossover(title, primaryBrand = "", primaryBrandSlug = "
       /(?:in partnership with|partners? with|teams? up with|teamed up with|teaming up with)\s+([A-Z][A-Za-z0-9&'\-\s]{1,32}?)(?:\s+(?:for|to|on|with|in|at)\b|[.,!?:;]|$)/i
     );
     if (partnerMatch?.[1]) {
-      addMatch(partnerMatch[1]);
+      addMatch(partnerMatch[1], "", true);
     }
     if (primaryBrandSlug && primaryBrandSlug !== "industry-wire" && !seenSlugs.has(primaryBrandSlug)) {
       matchedSlugs.unshift(primaryBrandSlug);
@@ -1236,7 +1312,7 @@ function classifyType(title, categoriesText = "") {
   return "News";
 }
 
-function classifyCategory(rawText) {
+export function classifyCategory(rawText) {
   const text = normalizeQuotes(rawText);
   if (/\bihop\b|\bdenny'?s\b|\bfirst watch\b|\beinstein bros\b|\bsizzli\b|\bpancake|\bwaffle|\bfrench toast\b|\bomelette\b|\bcrepe|\bbreakfast\b|\bhash brown|\bbagel\b/i.test(text)) {
     return "Breakfast & Diners";

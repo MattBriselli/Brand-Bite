@@ -46,6 +46,12 @@ import {
   loadActionableDropEmailItems,
   markDropEmailsProcessed,
 } from "./fetch-drop-emails.mjs";
+import {
+  classifyBrand,
+  classifyCategory,
+  classifyCrossover,
+} from "./sync-feeds.mjs";
+import { auditPost } from "./audit-recent-posts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEED_PATH = path.resolve(__dirname, "../src/data/live-feed.json");
@@ -145,6 +151,15 @@ function mapToFoodCategory(cat = "", brandSlug = "", title = "") {
   const brandDefault = brandSlug ? BRAND_PRIMARY_CATEGORY[String(brandSlug).toLowerCase()] : null;
   const titleLower = String(title || "").toLowerCase();
 
+  // For unregistered/wire brands (e.g., drop emails from brands not yet in BRANDS), trust explicit
+  // title signals over a weak default category so "Mrs. Fields Cookie Towers" never lands in Burgers.
+  if (!brandDefault && titleLower) {
+    const inferredFromTitle = classifyCategory(titleLower);
+    if (inferredFromTitle && inferredFromTitle !== "Frozen & Grocery") {
+      return inferredFromTitle;
+    }
+  }
+
   // If the feed item's category conflicts with a known chain's primary category and the title
   // doesn't explicitly mention that conflicting category (e.g., McDonald's Grinch Meal tagged
   // "Pizza & Italian" because the article mentioned Home Alone pizza fries), trust the brand default.
@@ -176,13 +191,16 @@ function mapToFoodCategory(cat = "", brandSlug = "", title = "") {
   return brandDefault || "Frozen & Grocery";
 }
 
-function slugify(str = "") {
-  return String(str)
+function slugify(str = "", maxLen = 44) {
+  const raw = String(str)
     .toLowerCase()
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 64);
+    .replace(/^-+|-+$/g, "");
+  if (raw.length <= maxLen) return raw;
+  const cut = raw.slice(0, maxLen);
+  const lastDash = cut.lastIndexOf("-");
+  return (lastDash >= Math.floor(maxLen * 0.6) ? cut.slice(0, lastDash) : cut).replace(/-+$/, "");
 }
 
 function formatEtDateDisplay(isoDate) {
@@ -416,21 +434,54 @@ function normalizePromoFields(quickFacts, fallbackCodes = []) {
     quickFacts,
   });
 
+  let finalBrand = cleanBrand;
+  let finalBrandSlug = brandSlug;
+  // Post-synthesis brand reconciliation: if the RSS feed guessed a brand from a blind-item
+  // headline (e.g. "Not Starbucks, Not Dunkin': This Coffee Chain..."), trust the real brand
+  // revealed in the synthesized headline after reading the full article.
+  const normCurrentBrand = finalBrand.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normFinalTitle = finalTitle.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const brandCore = normCurrentBrand.replace(/(?:drivethru|coffee|restaurants?|bakery|inc|llc|usa)$/g, "");
+  if (
+    finalBrandSlug === "industry-wire" ||
+    (brandCore.length >= 3 && !normFinalTitle.includes(brandCore.slice(0, Math.min(6, brandCore.length))))
+  ) {
+    const resolved = classifyBrand(finalTitle);
+    if (
+      resolved.brandSlug &&
+      resolved.brandSlug !== "industry-wire" &&
+      CANONICAL_BRAND_SLUGS.has(resolved.brandSlug) &&
+      resolved.brandSlug !== finalBrandSlug
+    ) {
+      console.log(
+        `🔄 Re-bound post-synthesis brand from "${finalBrand}" (${finalBrandSlug}) -> "${resolved.brand}" (${resolved.brandSlug})`
+      );
+      finalBrand = resolved.brand;
+      finalBrandSlug = resolved.brandSlug;
+    }
+  }
+
+  // Re-validate crossover status against the synthesized headline (prevents vs./dupe/negation false positives)
+  const recheckedCrossover = classifyCrossover(finalTitle, finalBrand, finalBrandSlug);
+  const finalIsCrossover = Boolean(item.isCrossover && recheckedCrossover.isCrossover);
+  const finalCrossoverBrands = finalIsCrossover ? recheckedCrossover.crossoverBrands : [];
+  const finalCrossoverBrandSlugs = finalIsCrossover ? recheckedCrossover.crossoverBrandSlugs : [];
+
   const titleHasBrand =
-    cleanBrand !== "Menu Drop" &&
-    finalTitle.toLowerCase().includes(cleanBrand.toLowerCase());
+    finalBrand !== "Menu Drop" &&
+    finalTitle.toLowerCase().includes(finalBrand.toLowerCase());
   const slugBase = slugify(
-    titleHasBrand || cleanBrand === "Menu Drop"
+    titleHasBrand || finalBrand === "Menu Drop"
       ? finalTitle
-      : `${cleanBrand} ${finalTitle}`
+      : `${finalBrand} ${finalTitle}`
   );
   const slug = `${slugBase}-${todayEt}`;
 
   const tags = Array.from(
     new Set([
-      ...(isRecognizedBrand(item) ? [item.brandSlug] : []),
-      ...(Array.isArray(item.crossoverBrandSlugs) ? item.crossoverBrandSlugs : []),
-      ...(item.isCrossover ? ["brand-crossover"] : []),
+      ...(finalBrandSlug !== "industry-wire" ? [finalBrandSlug] : []),
+      ...finalCrossoverBrandSlugs,
+      ...(finalIsCrossover ? ["brand-crossover"] : []),
       articleType === "Deal" ? "deals" : articleType === "Limited-Time Offer" ? "lto" : "news",
     ])
   );
@@ -442,15 +493,15 @@ function normalizePromoFields(quickFacts, fallbackCodes = []) {
     ...(seoTitle ? { seoTitle } : {}),
     subtitle: finalSubtitle,
     type: articleType,
-    brand: cleanBrand,
-    brandSlug,
-    category: mapToFoodCategory(item.category, brandSlug, finalTitle),
+    brand: finalBrand,
+    brandSlug: finalBrandSlug,
+    category: mapToFoodCategory(item.category, finalBrandSlug, finalTitle),
     publishedAt: todayEt,
     publishedTimestamp: new Date().toISOString(),
     publishedDateFormatted: formatEtDateDisplay(todayEt),
     author: "BrandBite Desk",
     image: imageUrl && imageUrl !== DEFAULT_IMAGE_URL ? imageUrl : null,
-    imageAlt: `${cleanBrand}: ${finalTitle}`,
+    imageAlt: `${finalBrand}: ${finalTitle}`,
     excerpt: finalSubtitle,
     tags,
     ...(verifiedCode ? { dealCode: verifiedCode } : {}),
@@ -458,11 +509,11 @@ function normalizePromoFields(quickFacts, fallbackCodes = []) {
     ...(tldr ? { tldr } : {}),
     ...(quickFacts ? { quickFacts } : {}),
     ...(sections ? { sections } : {}),
-    ...(item.isCrossover
+    ...(finalIsCrossover
       ? {
           isCrossover: true,
-          crossoverBrands: item.crossoverBrands || [],
-          crossoverBrandSlugs: item.crossoverBrandSlugs || [],
+          crossoverBrands: finalCrossoverBrands,
+          crossoverBrandSlugs: finalCrossoverBrandSlugs,
         }
       : {}),
     body,
@@ -1465,8 +1516,17 @@ async function pickValidImagesForTrend(trend, usedImageUrls = new Set()) {
     }
   };
 
+  // Filter out B2B/fluff and non-food items BEFORE selecting hero images so dropped items
+  // (e.g. a Starbucks earnings/food-growth note) never donate mismatched photos to unrelated roundups.
+  const eligibleTrendItems = (trend?.matchedItems || []).filter(
+    (item) =>
+      item &&
+      !isNonFoodNoise(item) &&
+      !B2B_AND_FLUFF_REGEX.test(`${item.title || ""} ${item.excerpt || ""}`)
+  );
+
   // 1. Direct RSS candidate images first (validated against matched item context)
-  for (const item of (trend?.matchedItems || []).slice(0, 8)) {
+  for (const item of eligibleTrendItems.slice(0, 8)) {
     if (!item?.image) continue;
     const valid = await validateSocialImageUrl(item.image, usedImageUrls, item);
     if (valid) {
@@ -1477,7 +1537,7 @@ async function pickValidImagesForTrend(trend, usedImageUrls = new Set()) {
 
   // 2. Fallback: scrape og:image from matched trend articles (recovers Sporked, etc.)
   if (validImages.length === 0) {
-    for (const item of (trend?.matchedItems || []).slice(0, 6)) {
+    for (const item of eligibleTrendItems.slice(0, 6)) {
       const ogImg = await extractOgImageFromArticle(item?.url, usedImageUrls, item);
       if (ogImg) {
         pushIfValid(ogImg);
@@ -1509,6 +1569,18 @@ const RICH_FULLTEXT_SOURCE_IDS = new Set([
   "mashed",
 ]);
 
+const CLICKBAIT_COMPARISON_SOURCE_IDS = new Set([
+  "tastingtable",
+  "mashed",
+  "thetakeout",
+  "chowhound",
+  "eatthis",
+  "foodrepublic",
+]);
+
+const EVERGREEN_COMPARISON_CLICKBAIT_RE =
+  /\b(vs\.?|versus|not\s+(?:starbucks|dunkin|mcdonald|wendy|costco|aldi)|this beloved|the popular\b|among\s+(?:boomers|millennials|gen\s*z)|why your (?:local\s+)?\w+\s+doesn't|heavier than|beats?\b|tops?\b|taste test|which\s+(?:chain|has the better|is tastier)|hack\b)\b/i;
+
 function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs = Date.now() } = {}) {
   let score = 0;
   const ts = Date.parse(item.publishedAt || "");
@@ -1521,13 +1593,29 @@ function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs 
   else if (ageHours <= 24) score += 25;
   else if (ageHours <= 48) score += 12;
 
+  // Re-verify crossover status so legacy feed flags from comparisons never grab +30
+  const verifiedCrossover =
+    Boolean(item.isCrossover) &&
+    classifyCrossover(item.title || "", item.brand || "", item.brandSlug || "").isCrossover;
+
   // Content value boost
-  if (item.isCrossover) score += 30;
+  if (verifiedCrossover) score += 30;
   if (item.type === "Deal") score += 22;
   else if (item.type === "Limited-Time Offer") score += 20;
+  if (item.sourceName === "Brand Direct") score += 14;
   if (isRecognizedBrand(item)) score += 15;
   // Strongly prioritize items with a unique, non-generic, unused product photo
   if (looksLikeUsableImageUrl(item.image, usedImageUrls, item)) score += 28;
+
+  // Down-rank evergreen comparison/blind-item filler from aggregator blogs vs. actual menu drops & deals
+  if (
+    item.type === "News" &&
+    !verifiedCrossover &&
+    CLICKBAIT_COMPARISON_SOURCE_IDS.has(item.sourceId) &&
+    EVERGREEN_COMPARISON_CLICKBAIT_RE.test(item.title || "")
+  ) {
+    score -= 25;
+  }
 
   // Prefer direct full-text food publishers over paywalled/Google News redirect shells
   if (item.sourceId && RICH_FULLTEXT_SOURCE_IDS.has(item.sourceId)) {
@@ -1810,7 +1898,11 @@ function evaluateAfternoonInterest(items, now = new Date(), recentPublishedTopic
       )
       .filter(Boolean)
   );
-  const freshCrossovers = freshNotable.filter((i) => i.isCrossover);
+  const freshCrossovers = freshNotable.filter(
+    (i) =>
+      Boolean(i.isCrossover) &&
+      classifyCrossover(i.title || "", i.brand || "", i.brandSlug || "").isCrossover
+  );
 
   // High-signal afternoon bar:
   // Either >= 3 fresh food items today with >= 2 distinct notable brand drops (LTO/Deal/Crossover),
@@ -1837,9 +1929,10 @@ async function readHistory() {
         raw.publishedBySlug && typeof raw.publishedBySlug === "object" && !Array.isArray(raw.publishedBySlug)
           ? raw.publishedBySlug
           : {},
+      gateEvents: Array.isArray(raw.gateEvents) ? raw.gateEvents : [],
     };
   } catch {
-    return { firedAlerts: [], dailyPosts: [], publishedBySlug: {} };
+    return { firedAlerts: [], dailyPosts: [], publishedBySlug: {}, gateEvents: [] };
   }
 }
 
@@ -1849,6 +1942,9 @@ async function writeHistory(history) {
     firedAlerts: (history.firedAlerts || []).slice(0, 100),
     dailyPosts: (history.dailyPosts || []).slice(0, 120),
     publishedBySlug: Object.fromEntries(slugEntries),
+    ...(Array.isArray(history.gateEvents) && history.gateEvents.length > 0
+      ? { gateEvents: history.gateEvents.slice(0, 50) }
+      : {}),
   };
   await fs.writeFile(
     HISTORY_PATH,
@@ -2324,7 +2420,137 @@ async function main() {
     return;
   }
 
+function runPrePublishEditorialGate(article, { backupImageUrls = [] } = {}) {
+  if (!article) return { ok: true, repaired: false, codes: [], report: null };
+  let report = auditPost(article);
+  if (report.findings.length === 0) {
+    return { ok: true, repaired: false, codes: [], report };
+  }
+
+  const repairedCodes = [];
+  const codes = new Set(report.findings.map((f) => f.code));
+
+  // Auto-repair 1: Fake crossover flag on comparison/dupe/negation headline
+  if (codes.has("FAKE_CROSSOVER")) {
+    delete article.isCrossover;
+    delete article.crossoverBrands;
+    delete article.crossoverBrandSlugs;
+    article.tags = (article.tags || []).filter((t) => t !== "brand-crossover");
+    repairedCodes.push("FAKE_CROSSOVER");
+  }
+
+  // Auto-repair 2: Category mismatch on sweet/dessert titles
+  if (codes.has("CATEGORY_TITLE_MISMATCH")) {
+    const inferred = classifyCategory(article.title || "");
+    if (inferred && inferred !== article.category) {
+      article.category = inferred;
+      repairedCodes.push("CATEGORY_TITLE_MISMATCH");
+    }
+  }
+
+  // Auto-repair 3: Dangling/truncated seoTitle
+  if (codes.has("DANGLING_SEO_TITLE") || codes.has("CHOPPED_SEO_TITLE")) {
+    article.seoTitle = trimSeoTitleAtWord(article.title || "", 58) || undefined;
+    repairedCodes.push("DANGLING_SEO_TITLE");
+  }
+
+  // Auto-repair 4: Brand vs. title mismatch
+  if (codes.has("BRAND_TITLE_MISMATCH")) {
+    const resolved = classifyBrand(article.title || "");
+    if (resolved.brandSlug !== "industry-wire" && CANONICAL_BRAND_SLUGS.has(resolved.brandSlug)) {
+      article.brand = resolved.brand;
+      article.brandSlug = resolved.brandSlug;
+      article.imageAlt = `${resolved.brand}: ${article.title}`;
+      article.tags = Array.from(
+        new Set([resolved.brandSlug, ...(article.tags || []).filter((t) => t !== "brand-crossover")])
+      );
+      repairedCodes.push("BRAND_TITLE_MISMATCH");
+    }
+  }
+
+  // Auto-repair 5: Hero image filename references an unrelated brand -> swap to a clean backup image
+  if (codes.has("IMAGE_BRAND_MISMATCH")) {
+    const cleanBackup = (backupImageUrls || []).find((u) => {
+      if (!u || u === article.image || u === DEFAULT_IMAGE_URL) return false;
+      const probe = auditPost({ ...article, image: u });
+      return !probe.findings.some((f) => f.code === "IMAGE_BRAND_MISMATCH");
+    });
+    if (cleanBackup) {
+      article.image = cleanBackup;
+      repairedCodes.push("IMAGE_BRAND_MISMATCH");
+    }
+  }
+
+  if (repairedCodes.length > 0) {
+    report = auditPost(article);
+  }
+  return {
+    ok: report.failCount === 0,
+    repaired: repairedCodes.length > 0,
+    repairedCodes,
+    codes: report.findings.map((f) => f.code),
+    report,
+  };
+}
+
+function recordGateEvent(history, event) {
+  if (!history) return;
+  if (!Array.isArray(history.gateEvents)) history.gateEvents = [];
+  history.gateEvents.unshift({
+    at: new Date().toISOString(),
+    ...event,
+  });
+  history.gateEvents = history.gateEvents.slice(0, 50);
+}
+
   if (originalArticle) {
+    const gate = runPrePublishEditorialGate(originalArticle, {
+      backupImageUrls: postPayload?.backupImageUrls || [],
+    });
+    if (gate.repaired) {
+      console.log(
+        `🛡️  Pre-publish editorial gate auto-repaired [${gate.repairedCodes.join(", ")}] on "${originalArticle.slug}".`
+      );
+      // Sync repaired fields back into postPayload & rebuild platform captions
+      const repairedUrl = `${SITE_URL}/reviews/${originalArticle.slug}`;
+      const refreshed = buildRichPlatformCaptions({
+        article: originalArticle,
+        trend: detectedTrend || null,
+        url: repairedUrl,
+        fallbackBody: postPayload.captionBody || "",
+      });
+      postPayload.brandSlug = originalArticle.brandSlug;
+      postPayload.crossoverBrandSlugs = originalArticle.crossoverBrandSlugs || [];
+      postPayload.category = originalArticle.category;
+      if (originalArticle.image) postPayload.imageUrl = originalArticle.image;
+      postPayload.text = refreshed.text;
+      postPayload.threadsText = refreshed.threadsText;
+      postPayload.instagramText = refreshed.instagramText;
+      postPayload.linkDescription = refreshed.linkDescription;
+      recordGateEvent(history, {
+        action: "repaired",
+        slug: originalArticle.slug,
+        codes: gate.repairedCodes,
+      });
+    }
+    if (!gate.ok) {
+      const failSummary = gate.report.findings
+        .filter((f) => f.severity === "FAIL")
+        .map((f) => `[${f.code}] ${f.msg}`)
+        .join(" | ");
+      console.error(
+        `🚫 Pre-publish editorial gate BLOCKED "${originalArticle.slug}": ${failSummary}`
+      );
+      recordGateEvent(history, {
+        action: "blocked",
+        slug: originalArticle.slug,
+        codes: gate.report.findings.filter((f) => f.severity === "FAIL").map((f) => f.code),
+      });
+      if (!opts.dryRun) {
+        await writeHistory(history);
+      }
+      return;
+    }
     console.log(
       `\n📝 BrandBite Original [${originalArticle.type}]: ${originalArticle.title}\n   URL: ${SITE_URL}/reviews/${originalArticle.slug}`
     );
