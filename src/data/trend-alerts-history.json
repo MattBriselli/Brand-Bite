@@ -154,6 +154,26 @@
   "dailyPosts": [
     {
       "date": "2026-12-31",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "email-drop_myc319u3_681bce1c",
+      "brandSlug": "baskin-robbins",
+      "crossoverBrandSlugs": [],
+      "category": "Coffee & Drinks",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "baskin-robbins-scoops-31-off-deal-2026-2026-12-31",
+      "imageUrl": "https://baskinrobbins.myguestaccount.com/staticfiles/eb/bos1px-MID929-user/26_BR_3109050_T4_OD_W12_Email%2011_C31_Hero_F.jpg",
+      "label": "Baskin-Robbins — Last call for 31% off Scoops ⌛🍨",
+      "publishedIds": {
+        "instagram": "17883955686567851",
+        "threads": "18019341914764513",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5yt2uwtlx2r"
+      },
+      "postedAt": "2026-12-31T23:18:52.736Z"
+    },
+    {
+      "date": "2026-12-31",
       "slot": "afternoon",
       "kind": "trend",
       "itemId": null,
@@ -2319,6 +2339,12 @@
       "threads": "17927343132530926",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5yfibiupg2r",
       "postedAt": "2026-12-31T19:15:59.558Z"
+    },
+    "baskin-robbins-scoops-31-off-deal-2026-2026-12-31": {
+      "instagram": "17883955686567851",
+      "threads": "18019341914764513",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5yt2uwtlx2r",
+      "postedAt": "2026-12-31T23:18:52.736Z"
     }
   }
 }
