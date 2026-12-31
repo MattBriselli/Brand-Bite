@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncSeasonalAssets } from "./sync-seasonal-assets.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -269,6 +270,11 @@ function gcSeasonalTheme() {
     if (WRITE && updated !== original) {
       fs.writeFileSync(filePath, updated);
       console.log(`✅ Updated ${filePath}`);
+      try {
+        syncSeasonalAssets({ theme: fallback });
+      } catch (err) {
+        console.warn(`⚠️  Could not regenerate seasonal logo assets for "${fallback}": ${err.message}`);
+      }
     }
     return { transitioned: true, changed: updated !== original };
   }

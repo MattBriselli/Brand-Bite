@@ -4,11 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       description:
-        description: "New Bluesky profile bio (<= 256 graphemes)"
-        required: true
+        description: "Optional new Bluesky profile bio (<= 256 graphemes)"
+        required: false
+        default: ""
         type: string
       display_name:
         description: "Optional new Bluesky display name (leave blank to keep current)"
+        required: false
+        default: ""
+        type: string
+      avatar_path:
+        description: "Optional repo-relative avatar image path (e.g. public/brandbite-avatar.png)"
         required: false
         default: ""
         type: string
@@ -26,10 +32,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Update Bluesky bio
+      - name: Update Bluesky profile
         env:
           BSKY_IDENTIFIER: ${{ secrets.BSKY_IDENTIFIER }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           BSKY_DESCRIPTION: ${{ github.event.inputs.description }}
           BSKY_DISPLAY_NAME: ${{ github.event.inputs.display_name }}
+          BSKY_AVATAR_PATH: ${{ github.event.inputs.avatar_path }}
         run: node scripts/update-bluesky-profile.mjs

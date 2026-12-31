@@ -1,18 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#141814" />
-      <stop offset="100%" stop-color="#1c271d" />
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1f2937" />
     </linearGradient>
     <radialGradient id="badge" cx="38%" cy="30%" r="72%">
-      <stop offset="0%" stop-color="#ef4444" />
-      <stop offset="55%" stop-color="#dc2626" />
-      <stop offset="100%" stop-color="#991b1b" />
+      <stop offset="0%" stop-color="#ff5a79" />
+      <stop offset="55%" stop-color="#ff385c" />
+      <stop offset="100%" stop-color="#be123c" />
     </radialGradient>
     <clipPath id="badgeCircle">
       <circle cx="256" cy="256" r="242" />
     </clipPath>
-    <!-- Signature 3-scallop bite carved cleanly into the upper-right of the circular emblem -->
     <mask id="avatarChomp">
       <rect width="512" height="512" fill="white" />
       <circle cx="428" cy="92" r="58" fill="black" />
@@ -21,123 +20,42 @@
     </mask>
   </defs>
 
-  <!-- Dark background visible only in the outer corners and bite negative space -->
   <rect width="512" height="512" fill="url(#bg)" />
 
-  <!-- Circular full-bleed crimson emblem optimized for circular social avatars -->
   <g mask="url(#avatarChomp)" clip-path="url(#badgeCircle)">
     <circle cx="256" cy="256" r="242" fill="url(#badge)" />
     <circle cx="256" cy="256" r="235" fill="none" stroke="#fef3c7" stroke-width="14" />
-    <!-- Matching cream rim clipped strictly to the badge edge -->
     <circle cx="428" cy="92" r="58" fill="none" stroke="#fef3c7" stroke-width="26" />
     <circle cx="366" cy="52" r="42" fill="none" stroke="#fef3c7" stroke-width="26" />
     <circle cx="464" cy="152" r="42" fill="none" stroke="#fef3c7" stroke-width="26" />
 
-    <!-- Centered, generously proportioned burger for crisp legibility at small avatar sizes -->
     <g transform="translate(0, 14)">
-      <!-- Sesame Top Bun -->
-      <path
-        d="M118 254 C118 144, 394 144, 394 254 Z"
-        fill="#fbbf24"
-        stroke="#181512"
-        stroke-width="15"
-        stroke-linejoin="round"
-      />
-      <!-- Soft warm highlight strictly inside the golden bun crown -->
-      <path
-        d="M286 186 C322 192, 348 208, 360 232"
-        fill="none"
-        stroke="#fde68a"
-        stroke-width="9"
-        stroke-linecap="round"
-        opacity="0.65"
-      />
-      <!-- Clean, unobstructed sesame seeds -->
+      <path d="M118 254 C118 144, 394 144, 394 254 Z" fill="#fbbf24" stroke="#181512" stroke-width="15" stroke-linejoin="round" />
+      <path d="M286 186 C322 192, 348 208, 360 232" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round" opacity="0.65" />
       <ellipse cx="272" cy="197" rx="14" ry="7.5" transform="rotate(8 272 197)" fill="#fffbeb" />
       <ellipse cx="322" cy="213" rx="13.5" ry="7" transform="rotate(20 322 213)" fill="#fffbeb" />
       <ellipse cx="232" cy="222" rx="13" ry="7" transform="rotate(-12 232 222)" fill="#fffbeb" />
+      <!-- New Year's gold starburst sparkles & champagne confetti (cleanly clear of hat & bun) -->
+      <path d="M92 134 L98 118 L104 134 L120 140 L104 146 L98 162 L92 146 L76 140 Z" fill="#fde047" stroke="#181512" stroke-width="5.5" stroke-linejoin="round" />
+      <path d="M414 218 L419 204 L424 218 L438 223 L424 228 L419 242 L414 228 L400 223 Z" fill="#fef08a" stroke="#181512" stroke-width="5" stroke-linejoin="round" />
+      <path d="M90 358 L95 345 L100 358 L113 363 L100 368 L95 381 L90 368 L77 363 Z" fill="#fde047" stroke="#181512" stroke-width="5" stroke-linejoin="round" />
+      <circle cx="294" cy="108" r="10" fill="#fde047" stroke="#181512" stroke-width="5" />
+      <circle cx="416" cy="350" r="10" fill="#facc15" stroke="#181512" stroke-width="5" />
+      <circle cx="76" cy="218" r="7.5" fill="#fef08a" stroke="#181512" stroke-width="4.5" />
 
       <!-- Festive New Year's Party Hat perched on top-left of bun -->
-      <path
-        d="M126 184 L162 84 L236 164 Z"
-        fill="#1e293b"
-        stroke="#181512"
-        stroke-width="14"
-        stroke-linejoin="round"
-      />
-      <path
-        d="M144 136 L204 128"
-        stroke="#facc15"
-        stroke-width="12"
-        stroke-linecap="round"
-      />
+      <path d="M126 184 L162 84 L236 164 Z" fill="#1e293b" stroke="#181512" stroke-width="14" stroke-linejoin="round" />
+      <path d="M144 136 L204 128" stroke="#facc15" stroke-width="12" stroke-linecap="round" />
       <circle cx="174" cy="154" r="8" fill="#fde047" />
       <circle cx="152" cy="164" r="6.5" fill="#fde047" />
-      <rect
-        x="116"
-        y="162"
-        width="132"
-        height="30"
-        rx="15"
-        transform="rotate(-11 182 177)"
-        fill="#facc15"
-        stroke="#181512"
-        stroke-width="13"
-      />
-      <circle
-        cx="162"
-        cy="78"
-        r="20"
-        fill="#fde047"
-        stroke="#181512"
-        stroke-width="13"
-      />
+      <rect x="116" y="162" width="132" height="30" rx="15" transform="rotate(-11 182 177)" fill="#facc15" stroke="#181512" stroke-width="13" />
+      <circle cx="162" cy="78" r="20" fill="#fde047" stroke="#181512" stroke-width="13" />
 
-      <!-- Crisp Lettuce Wave -->
-      <path
-        d="M110 273 Q146 254 183 273 T256 273 T329 273 T402 273"
-        fill="none"
-        stroke="#181512"
-        stroke-width="38"
-        stroke-linecap="round"
-      />
-      <path
-        d="M110 273 Q146 254 183 273 T256 273 T329 273 T402 273"
-        fill="none"
-        stroke="#22c55e"
-        stroke-width="22"
-        stroke-linecap="round"
-      />
-
-      <!-- Juicy Patty -->
-      <rect
-        x="114"
-        y="293"
-        width="284"
-        height="52"
-        rx="26"
-        fill="#451a03"
-        stroke="#181512"
-        stroke-width="15"
-      />
-
-      <!-- Melted Cheddar Drip -->
-      <path
-        d="M142 293 L370 293 L310 341 Q298 350 287 340 L244 301 Z"
-        fill="#facc15"
-        stroke="#181512"
-        stroke-width="13"
-        stroke-linejoin="round"
-      />
-
-      <!-- Bottom Bun -->
-      <path
-        d="M128 358 H384 C384 400, 350 416, 256 416 C162 416, 128 400, 128 358 Z"
-        fill="#f59e0b"
-        stroke="#181512"
-        stroke-width="15"
-        stroke-linejoin="round"
-      />
+      <path d="M110 273 Q146 254 183 273 T256 273 T329 273 T402 273" fill="none" stroke="#181512" stroke-width="38" stroke-linecap="round" />
+      <path d="M110 273 Q146 254 183 273 T256 273 T329 273 T402 273" fill="none" stroke="#22c55e" stroke-width="22" stroke-linecap="round" />
+      <rect x="114" y="293" width="284" height="52" rx="26" fill="#451a03" stroke="#181512" stroke-width="15" />
+      <path d="M142 293 L370 293 L310 341 Q298 350 287 340 L244 301 Z" fill="#facc15" stroke="#181512" stroke-width="13" stroke-linejoin="round" />
+      <path d="M128 358 H384 C384 400, 350 416, 256 416 C162 416, 128 400, 128 358 Z" fill="#f59e0b" stroke="#181512" stroke-width="15" stroke-linejoin="round" />
     </g>
   </g>
 </svg>
