@@ -147,6 +147,28 @@
   ],
   "dailyPosts": [
     {
+      "date": "2026-12-31",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "brandeating-025654c82b67",
+      "brandSlug": "burger-king",
+      "crossoverBrandSlugs": [
+        "burger-king"
+      ],
+      "category": "Burgers & Sandwiches",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "burger-king-peanuts-kids-meal-2026-details-2026-12-31",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiXkshNQW8LLGARDKvvCixWy6lNeesRgXPWpPr6PacHgLZMGFFGD4rWf6hQCNdCwY0CcuFYPKVqugrPpAc9ypcvx7UqT_NVj4QA6Eh3mv694ol7qi43a0X8xVJcSICqqU3uUPhliJCG18H3sQ2g0STFzU1VIGEtJJzSIYsAfdgJ-ckLa4FHohRRtKzs0Xs/w800-h500-p-k-no-nu/burger-king-peanuts-pack-meal.jpg",
+      "label": "Burger King — Burger King Launches New Peanuts Pack Meal and Peanuts Kid's Meal",
+      "publishedIds": {
+        "instagram": "17919453432563585",
+        "threads": "18187266028471288",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5xy6chpdw2y"
+      },
+      "postedAt": "2026-12-31T15:17:46.100Z"
+    },
+    {
       "date": "2026-12-30",
       "slot": "evening",
       "kind": "item",
@@ -2256,6 +2278,12 @@
       "threads": "18180029104398722",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5xuxi6xoq2r",
       "postedAt": "2026-12-31T14:20:16.692Z"
+    },
+    "burger-king-peanuts-kids-meal-2026-details-2026-12-31": {
+      "instagram": "17919453432563585",
+      "threads": "18187266028471288",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5xy6chpdw2y",
+      "postedAt": "2026-12-31T15:17:46.100Z"
     }
   }
 }
