@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * BrandBite 24-Hour Editorial Quality Audit & Email Reporter
+ * BrandBite Editorial Quality Audit & Email Reporter
  *
  * Audits all auto-originals published within the last N hours (default: 26h)
- * across 12 editorial quality rules, prints a structured report, generates a
+ * across 17 editorial quality rules, computes 3 north-star quality metrics
+ * (first-pass clean rate, real-drop share, crossover precision), generates a
  * ready-to-paste "Copy for Antigravity" prompt for any findings, and optionally
  * emails Matt via api.eatbrandbite.com/admin/send-editorial-audit.
  *
@@ -361,6 +362,52 @@ export function auditPost(art, { history = null, nowDate = new Date() } = {}) {
   };
 }
 
+export function computeQualityMetrics(recentPosts, results, recentGateEvents = []) {
+  const total = recentPosts.length;
+  const repairedSlugs = new Set(
+    recentGateEvents
+      .filter((e) => e.action === "repaired" && e.slug)
+      .map((e) => e.slug)
+  );
+  const blockedCount = recentGateEvents.filter((e) => e.action === "blocked").length;
+
+  const firstPassCleanCount = results.filter(
+    (r) => r.findings.length === 0 && !repairedSlugs.has(r.slug)
+  ).length;
+  const firstPassCleanPct =
+    total > 0 ? Math.round((firstPassCleanCount / total) * 100) : 100;
+
+  const realDropCount = recentPosts.filter(
+    (p) =>
+      ["Deal", "Limited-Time Offer", "New Drop", "Review"].includes(p.type) ||
+      /^The Daily Bite:/i.test(p.title || "")
+  ).length;
+  const realDropPct = total > 0 ? Math.round((realDropCount / total) * 100) : 100;
+  const aggregatorNewsCount = total - realDropCount;
+
+  const crossoverPublishedCount = recentPosts.filter((p) => Boolean(p.isCrossover)).length;
+  const falseCrossoverCount = results.filter((r) =>
+    r.findings.some((f) => f.code === "FAKE_CROSSOVER")
+  ).length;
+  const falseCrossoversBlockedOrRepaired = recentGateEvents.filter(
+    (e) => Array.isArray(e.codes) && e.codes.includes("FAKE_CROSSOVER")
+  ).length;
+
+  return {
+    total,
+    firstPassCleanCount,
+    firstPassCleanPct,
+    repairedCount: repairedSlugs.size,
+    blockedCount,
+    realDropCount,
+    realDropPct,
+    aggregatorNewsCount,
+    crossoverPublishedCount,
+    falseCrossoverCount,
+    falseCrossoversBlockedOrRepaired,
+  };
+}
+
 async function runCli() {
   const args = process.argv.slice(2);
   const hoursIdx = args.indexOf("--hours");
@@ -395,6 +442,7 @@ async function runCli() {
   });
 
   const results = recentPosts.map((art) => auditPost(art, { history, nowDate }));
+  const metrics = computeQualityMetrics(recentPosts, results, recentGateEvents);
   const failedPosts = results.filter((r) => r.status === "FAIL");
   const warnedPosts = results.filter((r) => r.status === "WARN");
   const passedPosts = results.filter((r) => r.status === "PASS");
@@ -411,7 +459,7 @@ async function runCli() {
   const copyForAntigravity =
     flagged.length > 0
       ? [
-          `Fix these BrandBite editorial audit findings in src/data/auto-originals.json and harden the generator/guardrails so they don't recur:`,
+          `Fix these BrandBite editorial audit findings in src/data/auto-originals.json, patch the upstream generator/guardrails, and add a regression fixture to scripts/test-editorial-pipeline.mjs so they never recur:`,
           ...flagged.map(
             (r) =>
               `- ${r.slug} (${r.status}): ${r.findings.map((f) => `[${f.code}] ${f.msg}`).join(" | ")}`
@@ -431,6 +479,11 @@ async function runCli() {
       : "ALL CLEAN";
   const subject = `[BrandBite Editorial Audit] ${dateLabel} — ${statusLabel}`;
 
+  const metricsSummaryLine =
+    metrics.total > 0
+      ? `North-Star Quality: ${metrics.firstPassCleanPct}% first-pass clean (${metrics.firstPassCleanCount}/${metrics.total}), ${metrics.realDropPct}% real drops/deals/roundups (${metrics.realDropCount}/${metrics.total} vs ${metrics.aggregatorNewsCount} news/comparisons), ${metrics.falseCrossoverCount} false crossovers (${metrics.crossoverPublishedCount} published${metrics.falseCrossoversBlockedOrRepaired ? `, ${metrics.falseCrossoversBlockedOrRepaired} caught pre-publish` : ""}).`
+      : null;
+
   const gateSummaryLine =
     recentGateEvents.length > 0
       ? `- Pre-publish gate auto-repaired/blocked ${recentGateEvents.length} issue(s) before publishing: ${recentGateEvents
@@ -441,6 +494,7 @@ async function runCli() {
 
   const knowText = [
     `- Audited ${results.length} new post(s) from the last ${HOURS}h: ${passedPosts.length} PASS, ${warnedPosts.length} WARN, ${failedPosts.length} FAIL.`,
+    ...(metricsSummaryLine ? [`- ${metricsSummaryLine}`] : []),
     ...(gateSummaryLine ? [gateSummaryLine] : []),
     ...results.map((r) => {
       const icon = r.status === "PASS" ? "✅" : r.status === "WARN" ? "⚠️" : "❌";
@@ -476,6 +530,7 @@ async function runCli() {
 
   const knowHtml = [
     `<strong>Summary:</strong> Audited ${results.length} post(s) from the last ${HOURS}h — <strong>${passedPosts.length} PASS</strong>, ${warnedPosts.length} WARN, ${failedPosts.length} FAIL.`,
+    ...(metricsSummaryLine ? [`<strong>${escHtml(metricsSummaryLine.split(":")[0])}:</strong> ${escHtml(metricsSummaryLine.slice(metricsSummaryLine.indexOf(":") + 1).trim())}`] : []),
     ...(gateSummaryLine ? [escHtml(gateSummaryLine.replace(/^- /, ""))] : []),
     ...results.map((r) => {
       const icon = r.status === "PASS" ? "✅" : r.status === "WARN" ? "⚠️" : "❌";

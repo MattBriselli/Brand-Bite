@@ -50,6 +50,10 @@
 - **No overfitting to tiny samples:** Require consistent multi-person signal across a full week before shifting ranking/suggestion weights, and keep every tweak transparent and reversible.
 
 ## Automation, Editorial Audit & Analytics Guardrails
+- **Fix the generator + add a regression test, never just the JSON:** Every cleanup to `src/data/auto-originals.json` must also fix the upstream pipeline root cause and add a permanent regression case to `scripts/test-editorial-pipeline.mjs` (enforced by `verify-site-integrity.mjs`).
+- **Strict crossover & real-drop priority:** `isCrossover` requires an explicit brand collaboration or ingredient/IP partner—never competitor comparisons, dupes, taste tests, or *"Not X"* headlines. Real brand drops, deals, and direct announcements always outrank evergreen aggregator comparisons.
+- **Post-read entity resolution & pre-publish gate:** Resolve final `brand`, `category`, and hero image *after* reading and filtering source items (never lock blind-item RSS guesses or dropped B2B images), and never push to socials if `auditPost()` returns `FAIL`.
+- **Sentence-complete social copy & compact slugs:** Keep auto-generated slugs ≤ 44 chars so Bluesky URLs preserve caption room, and end Bluesky captions on complete sentence boundaries (no mid-clause `with…` chops).
 - **Retailer clarity on dupes & crossovers:** On multi-brand or dupe posts (e.g., Costco vs. Starbucks dupes), make unmistakably clear which retailer sells the item, keep `seoTitle` untruncated, and never leave bare publisher links where official brand links belong.
 - **Graceful handling of uncataloged brand-direct emails:** Automated publish pipelines (`Publish BrandBite Originals & Socials`) must handle brand-direct emails for brands not yet in `BRANDS` gracefully rather than failing the workflow.
 - **Latest-run-only digest checks & twice-weekly editorial audit:** `workers/sightings-api/worker.mjs` Daily Digest evaluates only the **latest completed run per workflow** (never re-alerting on already-superseded failures). Keep the editorial quality audit on a twice-weekly (every 3–4d) cadence with copy-ready Antigravity handoff blocks.

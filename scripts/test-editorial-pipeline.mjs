@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { classifyBrand, classifyCategory, classifyCrossover } from "./sync-feeds.mjs";
-import { auditPost } from "./audit-recent-posts.mjs";
+import { auditPost, computeQualityMetrics } from "./audit-recent-posts.mjs";
 import { trimSeoTitleAtWord } from "./article-reader.mjs";
 import { buildRichPlatformCaptions } from "./social-captions.mjs";
 
@@ -169,4 +169,27 @@ for (const title of [
   );
 }
 
-console.log("✅ Editorial pipeline regression tests passed (7/7 suites).");
+// 8. North-star quality metrics compute cleanly
+{
+  const samplePosts = [
+    { slug: "a", title: "Mrs. Fields Cookies", type: "Deal", isCrossover: false },
+    { slug: "b", title: "KFC vs Popeyes", type: "News", isCrossover: false },
+    { slug: "c", title: "Krispy Kreme x Biscoff", type: "Limited-Time Offer", isCrossover: true },
+  ];
+  const sampleResults = [
+    { slug: "a", findings: [] },
+    { slug: "b", findings: [] },
+    { slug: "c", findings: [] },
+  ];
+  const sampleEvents = [{ slug: "b", action: "repaired", codes: ["FAKE_CROSSOVER"] }];
+  const m = computeQualityMetrics(samplePosts, sampleResults, sampleEvents);
+  assert.equal(m.firstPassCleanCount, 2);
+  assert.equal(m.firstPassCleanPct, 67);
+  assert.equal(m.realDropCount, 2);
+  assert.equal(m.aggregatorNewsCount, 1);
+  assert.equal(m.crossoverPublishedCount, 1);
+  assert.equal(m.falseCrossoverCount, 0);
+  assert.equal(m.falseCrossoversBlockedOrRepaired, 1);
+}
+
+console.log("✅ Editorial pipeline regression tests passed (8/8 suites).");
