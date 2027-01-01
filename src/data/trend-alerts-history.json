@@ -153,6 +153,26 @@
   ],
   "dailyPosts": [
     {
+      "date": "2027-01-01",
+      "slot": "morning",
+      "kind": "item",
+      "itemId": "email-drop_mycy3fkm_6efdf263",
+      "brandSlug": "starbucks",
+      "crossoverBrandSlugs": [],
+      "category": "Coffee & Drinks",
+      "type": "Deal",
+      "trendKey": null,
+      "originalSlug": "starbucks-rewards-redeem-stars-jan-2027-2027-01-01",
+      "imageUrl": "https://cloudassets.starbucks.com/is/image/sbuxcorp/FY26_NMO_Step6_HERO?fmt=png-alpha",
+      "label": "Starbucks — When those Stars add up...",
+      "publishedIds": {
+        "instagram": "18660620455017150",
+        "threads": "17887995510535167",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n62iqhcibc2p"
+      },
+      "postedAt": "2027-01-01T15:19:22.555Z"
+    },
+    {
       "date": "2026-12-31",
       "slot": "evening",
       "kind": "item",
@@ -2345,6 +2365,12 @@
       "threads": "18019341914764513",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n5yt2uwtlx2r",
       "postedAt": "2026-12-31T23:18:52.736Z"
+    },
+    "starbucks-rewards-redeem-stars-jan-2027-2027-01-01": {
+      "instagram": "18660620455017150",
+      "threads": "17887995510535167",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n62iqhcibc2p",
+      "postedAt": "2027-01-01T15:19:22.555Z"
     }
   }
 }
