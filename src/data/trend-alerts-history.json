@@ -154,6 +154,29 @@
   "dailyPosts": [
     {
       "date": "2027-01-01",
+      "slot": "evening",
+      "kind": "item",
+      "itemId": "tastingtable-3c98729298fd",
+      "brandSlug": "taco-bell",
+      "crossoverBrandSlugs": [
+        "taco-bell",
+        "doritos"
+      ],
+      "category": "Tacos & Burritos",
+      "type": "News",
+      "trendKey": null,
+      "originalSlug": "taco-bell-spicy-potato-soft-taco-outshines-2027-01-01",
+      "imageUrl": "https://www.tastingtable.com/img/gallery/one-of-taco-bells-best-tacos-outshines-all-of-its-doritos-options-and-it-doesnt-have-meat/l-intro-1798419595.jpg",
+      "label": "Taco Bell — One Of Taco Bell's Best Tacos Outshines All Of Its Doritos Options",
+      "publishedIds": {
+        "instagram": "18127535330613725",
+        "threads": "18160816675547982",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n63djsgtmn2t"
+      },
+      "postedAt": "2027-01-01T23:18:45.472Z"
+    },
+    {
+      "date": "2027-01-01",
       "slot": "afternoon",
       "kind": "item",
       "itemId": "sporked-af806aea1fcb",
@@ -2397,6 +2420,12 @@
       "threads": "18125737391080596",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n62w4iwglw2t",
       "postedAt": "2027-01-01T19:18:50.363Z"
+    },
+    "taco-bell-spicy-potato-soft-taco-outshines-2027-01-01": {
+      "instagram": "18127535330613725",
+      "threads": "18160816675547982",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n63djsgtmn2t",
+      "postedAt": "2027-01-01T23:18:45.472Z"
     }
   }
 }
