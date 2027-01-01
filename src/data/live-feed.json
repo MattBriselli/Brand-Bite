@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T23:40:02.042Z",
+  "lastSyncedAt": "2027-01-01T00:18:03.092Z",
   "totalItems": 3726,
   "archivedItems": 5,
   "liveRunwayDays": 365,
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 3
+      "count": 2
     },
     {
       "id": "burger-taco-wire",
@@ -74,7 +74,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Carl%27s+Jr%22+OR+%22Hardee%27s%22+OR+%22Freddy%27s%22+OR+%22Checkers+%26+Rally%27s%22+OR+%22White+Castle%22+OR+%22Del+Taco%22+OR+%22Chipotle%22+OR+%22Qdoba%22+OR+%22Portillo%27s%22+OR+%22Habit+Burger%22+OR+%22Smashburger%22+OR+%22Taco+John%27s%22)+(menu+OR+launch)+-hockey+-AHL+-NHL+-stock+-%22comp+growth%22+-%22Five+Nights%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 22
+      "count": 21
     },
     {
       "id": "chicken-wings-wire",
@@ -3421,23 +3421,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-f04fea8926b6",
-      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu - Here's What's Inside - NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaGwxZXRRMnc2YlBVQU9KN3dLTE5sMFZYTEpBWk5iT1dpdExoRjVTVnBIa096Z2lLNEtpOHQyX0IxSmI4QXYtMTRNbWw4TWptTWdSRDB2aFF2NnJuSFU3NXpvR3pSX3pER2lmcmR4Q2NBYzdKcjFTd0dzWnNleVFvLW1lRXV2d3V1eFlGdzVfa3p6V1B3YjNkSElQLTU3UXBWVXpmR01ITUJrRnZac3liMHVmZ2VPbTNoZ3JtWmZ4S08zVC0wMnRUUE1R?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-29T18:54:18.000Z",
-      "publishedFormatted": "Dec 29, 2026",
-      "brand": "Jersey Mike's",
-      "brandSlug": "jersey-mikes",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "sporked-55b71559eadc",
       "title": "New Chicken Could Be Coming To McDonald’s In 2027",
       "url": "https://sporked.com/article/new-chicken-could-be-coming-to-mcdonalds-in-2027/",
@@ -3565,6 +3548,23 @@
       "tags": [
         "Fast Food"
       ]
+    },
+    {
+      "id": "pizza-subs-wire-e8f57555a757",
+      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu — Here's What's Inside - Complex",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBiNEJ3bEJVdXY3dEEyMG5BdnBuaTR1UExIcW10R3NXT1ZXNldPSXpvTUZQaldTZnE4cDhaRlEtbjNmYmhOY2hCWFJrSkNSS0xQRVZkMFZFZkM5S3YxYnFZV1l3alBpMk9MME1oS2dhZUJjZm9tSlpUdDl3?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-29T18:09:30.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Jersey Mike's",
+      "brandSlug": "jersey-mikes",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Complex • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "impulsivebuy-17e2f1863c5f",
@@ -33631,23 +33631,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-71c8ecbcb528",
-      "title": "NYC-based Magnolia Bakery expanding into Connecticut with three locations - New Haven Register",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONFdHSkV0emtaSlkwaFB3NFBLZkQyZ0IxWG90Y3BENHVwQ1A1MHVacHlqSkxRRGRSWWJYSkUzU0RXRG9zaEJFSmUtdnVoOFhuYnFTQ1U0ZlNGZUd5MFVHU0w5RE95LV9sNVJPQmJadVQ2OWxYN3pzbEZlRmdEREZ6dUtkbWdJaUVEYnVaRGpHbDZBeE0?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "publishedFormatted": "Dec 11, 2026",
-      "brand": "Magnolia Bakery",
-      "brandSlug": "magnolia-bakery",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by New Haven Register • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cpg-breakfast-snacks-bevs-wire-0b8fcf6de820",
       "title": "I Tried Cheez-It Pretzlz, and Here's My Honest Review - Food Network",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1uOUdSYTE5UXRERDd2N2FWMmdXVjdXcFFkZ2dBTUhMeHZxWlNnRURsRU9pUU9rb09UNXVmRExYUEVmZ05pLVNGc0JIUHI0eHRYdmN0ZkVObk9tTXNqOGpWNkdKaUUzcHJ3V2Q1c1hyR0hIbFk?oc=5",
@@ -33695,6 +33678,23 @@
       "type": "Deal",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-71c8ecbcb528",
+      "title": "NYC-based Magnolia Bakery expanding into Connecticut with three locations - New Haven Register",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxONFdHSkV0emtaSlkwaFB3NFBLZkQyZ0IxWG90Y3BENHVwQ1A1MHVacHlqSkxRRGRSWWJYSkUzU0RXRG9zaEJFSmUtdnVoOFhuYnFTQ1U0ZlNGZUd5MFVHU0w5RE95LV9sNVJPQmJadVQ2OWxYN3pzbEZlRmdEREZ6dUtkbWdJaUVEYnVaRGpHbDZBeE0?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "publishedFormatted": "Dec 11, 2026",
+      "brand": "Magnolia Bakery",
+      "brandSlug": "magnolia-bakery",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by New Haven Register • Filed under Magnolia Bakery (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -58723,23 +58723,6 @@
       "tags": []
     },
     {
-      "id": "cpg-breakfast-snacks-bevs-wire-43d57a0ef737",
-      "title": "The Best Gluten-Free Cake Mix On Store Shelves Isn't Pillsbury Or Simple Mills - Tasting Table",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTmJKVkhHcmgyUXFvcnBHT1JlaVJOU0k1b2diV0VOdjJxMmtOdnlsdFJNZGZZblJkYzYzZ1VobmZVZ0ZiVDFlcTg2M2pscER5ZU1XeUM0VUZfUHZuYV9STlVkNTZZTlBkV0VOMWNWYzJaUTBZUERtMXlJYU51cFpFSU1QLVVscVZpYlV4SThn?oc=5",
-      "sourceId": "cpg-breakfast-snacks-bevs-wire",
-      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
-      "sourceBadgeColor": "#2563eb",
-      "publishedAt": "2026-11-29T08:00:00.000Z",
-      "publishedFormatted": "Nov 29, 2026",
-      "brand": "Pillsbury",
-      "brandSlug": "pillsbury",
-      "type": "Deal",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "rotating-bakeries-scoops-wire-bb01a1462a3a",
       "title": "This New Van Leeuwen Ice Cream Is Inspired By Liz Lemon ― And Cheese - Sporked",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdThLZGZXSVp0T2F4SkVPTlB3M2stYXJqeHlHb21qWDFydDdWT0FtRmpvM1gtRHhtel8xNmJYclZ4bnpSYkVuZnNIVTJuZUFKM1c2engzSDk4YkdzbmxJS29qV24tdER6WTN0MFhyT24tb19LRlZSSDRuelVES3ZKZEp4eG9XOWR6YU1qQThSVFZWS2ZMOFQ5aGdfWGZnazNnelhRVDlHc1M?oc=5",
@@ -58753,6 +58736,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Sporked • Filed under Van Leeuwen (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "cpg-breakfast-snacks-bevs-wire-43d57a0ef737",
+      "title": "The Best Gluten-Free Cake Mix On Store Shelves Isn't Pillsbury Or Simple Mills - Tasting Table",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTmJKVkhHcmgyUXFvcnBHT1JlaVJOU0k1b2diV0VOdjJxMmtOdnlsdFJNZGZZblJkYzYzZ1VobmZVZ0ZiVDFlcTg2M2pscER5ZU1XeUM0VUZfUHZuYV9STlVkNTZZTlBkV0VOMWNWYzJaUTBZUERtMXlJYU51cFpFSU1QLVVscVZpYlV4SThn?oc=5",
+      "sourceId": "cpg-breakfast-snacks-bevs-wire",
+      "sourceName": "Grocery Aisle, Coffee & Soda Drops",
+      "sourceBadgeColor": "#2563eb",
+      "publishedAt": "2026-11-29T08:00:00.000Z",
+      "publishedFormatted": "Nov 29, 2026",
+      "brand": "Pillsbury",
+      "brandSlug": "pillsbury",
+      "type": "Deal",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Tasting Table • Filed under Pillsbury (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
