@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2027-01-01T12:17:57.859Z",
-  "totalItems": 3751,
+  "lastSyncedAt": "2027-01-01T15:17:54.537Z",
+  "totalItems": 3755,
   "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 8
+      "count": 7
     },
     {
       "id": "nosh",
@@ -114,7 +114,7 @@
       "url": "https://news.google.com/rss/search?q=((%22Costco%22+OR+%22Aldi%22)+(food+OR+snack+OR+bakery+OR+dessert+OR+frozen+OR+drink+OR+flavor)+OR+%22Buc-ee%27s%22+OR+%22Wawa%22+OR+%22Sheetz%22+OR+%22Oreo%22+OR+%22Doritos%22+OR+%22Mountain+Dew%22+OR+%22Reese%27s%22+OR+%22Takis%22+OR+%22Pringles%22)+(new+OR+flavor)+-umbrella+-decor+-plates+-tech+-garage+-warehouse+-demolition+-opening&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 21
+      "count": 22
     },
     {
       "id": "trader-joes-new-drops",
@@ -194,7 +194,7 @@
       "url": "https://www.eatthis.com/feed/",
       "homepage": "https://www.eatthis.com",
       "status": "ok",
-      "count": 1
+      "count": 2
     },
     {
       "id": "delish",
@@ -202,7 +202,7 @@
       "url": "https://www.delish.com/rss/all.xml/",
       "homepage": "https://www.delish.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "foodbeast",
@@ -234,7 +234,7 @@
       "url": "https://news.google.com/rss/search?q=(%22Raising+Cane%27s%22+OR+%22In-N-Out%22+OR+%22Five+Guys%22+OR+%22Sweetgreen%22+OR+%22Cook+Out%22+OR+%22Steak+%27n+Shake%22+OR+%22Olive+Garden%22+OR+%22Red+Lobster%22+OR+%22Texas+Roadhouse%22+OR+%22Cheesecake+Factory%22+OR+%227-Eleven%22+OR+%22Casey%27s%22+OR+%22QuikTrip%22+OR+%22Scooter%27s+Coffee%22+OR+%22Peet%27s+Coffee%22+OR+%22Jamba%22)+(menu+OR+new)+-stock+-%22better+buy%22&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 19
+      "count": 20
     },
     {
       "id": "thetakeout",
@@ -266,7 +266,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 2
+      "count": 1
     },
     {
       "id": "inspire-brands-press",
@@ -382,6 +382,84 @@
     }
   ],
   "items": [
+    {
+      "id": "delish-e2c29c3ae726",
+      "title": "Costco Recalls Popular Meatballs Over Possible Foreign Material—Here’s What To Know",
+      "url": "https://www.delish.com/food-news/a74826808/costco-kirkland-signature-italian-beef-meatballs-recall/",
+      "sourceId": "delish",
+      "sourceName": "Delish",
+      "sourceBadgeColor": "#d97706",
+      "publishedAt": "2027-01-01T15:11:28.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Give that six-pound bag a closer look.",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/04043a24-0b51-44e5-b78b-24bea16bf4b4.jpeg",
+      "tags": []
+    },
+    {
+      "id": "tastingtable-988d1c3b01b2",
+      "title": "Costco Bakery Vs Sam's Club: Which Chain Makes The Best Muffins?",
+      "url": "https://www.tastingtable.com/2357073/costco-bakery-vs-sams-club-muffins/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2027-01-01T14:20:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "We put Costco and Sam's Club head-to-head to discover which makes the best-tasting muffin. We tried three flavors from each and ruled one as the winner.",
+      "image": "https://www.tastingtable.com/img/gallery/costco-bakery-vs-sams-club-which-chain-makes-the-best-muffins/l-intro-1798417375.jpg",
+      "tags": [
+        "Costco",
+        "Reviews"
+      ]
+    },
+    {
+      "id": "impulsivebuy-c01d28d50c8a",
+      "title": "New Cereals and More Spotted — January 1, 2027",
+      "url": "https://www.theimpulsivebuy.com/wordpress/2027/01/01/new-cereals-and-more-spotted-january-1-2027/",
+      "sourceId": "impulsivebuy",
+      "sourceName": "The Impulsive Buy",
+      "sourceBadgeColor": "#7e22ce",
+      "publishedAt": "2027-01-01T14:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Review",
+      "category": "Cookies & Sweets",
+      "excerpt": "Here are some interesting new products found on store shelves by your fellow readers. If you’ve tried any of them, share your thoughts in the comments. Spotted something new? Send your photos to theimpulsivebuy@gmail.com. Three Wishes Limited Edition Amy’s Pink Power Cotton Candy Cereal It appears Three Wishes used one of its wishes to get a movie tie-in.",
+      "image": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/12/3wishesleawcccer.jpeg?resize=600%2C750&ssl=1",
+      "tags": [
+        "Spotted on Shelves"
+      ]
+    },
+    {
+      "id": "eatthis-9ed8049cd4a7",
+      "title": "5 Restaurant Chains Serving T-Bone Steak and Eggs for Breakfast",
+      "url": "https://www.eatthis.com/5-restaurant-chains-serving-t-bone-steak-and-eggs-for-breakfast/",
+      "sourceId": "eatthis",
+      "sourceName": "Eat This, Not That!",
+      "sourceBadgeColor": "#059669",
+      "publishedAt": "2027-01-01T12:45:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Denny's",
+      "brandSlug": "dennys",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "Steak and eggs is one of the heartiest breakfast menu options. Most chains use sirloin for the morning steak meal. However, others go big and offer a T-bone steak for a protein-packed early-day meal. Not all T-bone and egg breakfasts are worth ordering. Here are 5 restaurant chains serving T-bone steak and eggs for breakfast.",
+      "image": "https://www.eatthis.com/wp-content/uploads/sites/4/2026/12/Dennys-t-bone-steak-and-eggs.png?strip=all&w=640",
+      "tags": [
+        "Restaurants",
+        "Breakfast",
+        "Eggs",
+        "Restaurant Chains"
+      ]
+    },
     {
       "id": "eatthis-db85f88b0092",
       "title": "5 Restaurant Chains Where You Still Get Warm Bread at No Extra Charge",
@@ -571,19 +649,19 @@
       ]
     },
     {
-      "id": "burger-taco-wire-0b5c2b24953f",
-      "title": "Taco Bell Value Menu Grows to 10 Items - NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYjFfVUVOWDRaSEhiSVQwbHBPSUhQdEk3REdDUktWbGVGdVVUTFFtVHlVV3dFWE5EMGRsN1hWY2J0NDF0cDRLQ3JySWhyOFdDZ2pQenBld3JFblQ5bGFNWVVCZU5ubUtZYVNtVGdHU191clRQMm1wVEpvSWhsaG5DQ2hFV3RmWVJQcE1aZzVxZENtMVBNaWxxaGwybG1ybHBSTHhwblp3?oc=5",
+      "id": "burger-taco-wire-e33df3e1a099",
+      "title": "Taco Bell Value Menu Grows to 10 Items - Rutherford Source",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5PRkl4OE9TLTY4Nm9PMGdtaUpmQlF6U05Fa3o3RDAxQ1l2aXlIN2JadVZOWTBfZGJOSFBKQjZ4QU0xWnkxYmF6RWNoTE5FVlhlUXJMSEZoYmIwdktDQXE3aEhFX09YS3pWOWttVVJJTXh3amRDRHJB?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2027-01-01T10:28:54.000Z",
+      "publishedAt": "2027-01-01T09:47:09.000Z",
       "publishedFormatted": "Jan 1, 2027",
       "brand": "Taco Bell",
       "brandSlug": "taco-bell",
       "type": "News",
       "category": "Tacos & Burritos",
-      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Rutherford Source • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -1868,6 +1946,23 @@
         "Coffee",
         "Drink"
       ]
+    },
+    {
+      "id": "coffee-sweets-wire-0996e8df0426",
+      "title": "Starbucks Holiday Drinks 2026: The Full Menu List - Digital Boom",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE44ZE5ZVU84elNTb2RvOUprVFN1Qk5OZlc5U2VLU2ZaVVRYN2tLWGVvVFhVWkVhS1FNOXdOdmliTFBZYjFrWHBuYkhTUEdZMURQOUpRWlFiTkNnaFB4U0plejJJUzl1NXJjM2c?oc=5",
+      "sourceId": "coffee-sweets-wire",
+      "sourceName": "Coffee, Bakery & Sweets Wire",
+      "sourceBadgeColor": "#be185d",
+      "publishedAt": "2026-12-30T23:02:00.000Z",
+      "publishedFormatted": "Dec 30, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Digital Boom • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "impulsivebuy-dc273b5e7f19",
@@ -3867,6 +3962,23 @@
       ]
     },
     {
+      "id": "pizza-subs-wire-f04fea8926b6",
+      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu - Here's What's Inside - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaGwxZXRRMnc2YlBVQU9KN3dLTE5sMFZYTEpBWk5iT1dpdExoRjVTVnBIa096Z2lLNEtpOHQyX0IxSmI4QXYtMTRNbWw4TWptTWdSRDB2aFF2NnJuSFU3NXpvR3pSX3pER2lmcmR4Q2NBYzdKcjFTd0dzWnNleVFvLW1lRXV2d3V1eFlGdzVfa3p6V1B3YjNkSElQLTU3UXBWVXpmR01ITUJrRnZac3liMHVmZ2VPbTNoZ3JtWmZ4S08zVC0wMnRUUE1R?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-29T18:54:18.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Jersey Mike's",
+      "brandSlug": "jersey-mikes",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "sporked-55b71559eadc",
       "title": "New Chicken Could Be Coming To McDonald’s In 2027",
       "url": "https://sporked.com/article/new-chicken-could-be-coming-to-mcdonalds-in-2027/",
@@ -3994,23 +4106,6 @@
       "tags": [
         "Fast Food"
       ]
-    },
-    {
-      "id": "pizza-subs-wire-e8f57555a757",
-      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu — Here's What's Inside - Complex",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBiNEJ3bEJVdXY3dEEyMG5BdnBuaTR1UExIcW10R3NXT1ZXNldPSXpvTUZQaldTZnE4cDhaRlEtbjNmYmhOY2hCWFJrSkNSS0xQRVZkMFZFZkM5S3YxYnFZV1l3alBpMk9MME1oS2dhZUJjZm9tSlpUdDl3?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-29T18:09:30.000Z",
-      "publishedFormatted": "Dec 29, 2026",
-      "brand": "Jersey Mike's",
-      "brandSlug": "jersey-mikes",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Complex • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "impulsivebuy-17e2f1863c5f",
@@ -5640,9 +5735,9 @@
       ]
     },
     {
-      "id": "burger-taco-wire-df256eb08eb0",
+      "id": "burger-taco-wire-a800fe3b3107",
       "title": "Taco Bell fans divided as chain adds 3 value menu items under $3, drops 3 staples - Fox News",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbTFpdU82TnNPQ3k3S0J2WGh0ek9aTXJBaExfb2JwU3lPblZGWmRhRXNtZi1LMEpPWHhNUUJvQmRtSThNN0JVVjc4LWN1MS1YMFpBa29DT2NZNGNrMS1WdmJvWTV1QTlqODgxd0dSZTNGVzJYUzZhOWNMWjZNbW5XOVk5MTgxMnU4ZXBwT2FOcDJvUWpPYWQ1ODQ5Z25BZlcwTjRXenQ3R3Izcm5teElicNIBtgFBVV95cUxQaEhjaXdNNzdNUlJfOVFBODlTVDA4cTh0b1EzZ3NoaXFGb3B2cGVXYllSZDMwU3huRmI5anZ0YXdqbHJvSy1vOE1HM3hrS0FPVGtOY3d1OVBidGpzVkJRZG55QzZhcy0yRVlKT2JvLTFRa0d3QnZWNkNpRkZVSmF0Y3R4MDNMTjJkTkNSNzVpLVRGb0pxczRSQ2VvMWpubklNS01TdXdELV80MnA4aGZhSHJNNDd2QQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbTFpdU82TnNPQ3k3S0J2WGh0ek9aTXJBaExfb2JwU3lPblZGWmRhRXNtZi1LMEpPWHhNUUJvQmRtSThNN0JVVjc4LWN1MS1YMFpBa29DT2NZNGNrMS1WdmJvWTV1QTlqODgxd0dSZTNGVzJYUzZhOWNMWjZNbW5XOVk5MTgxMnU4ZXBwT2FOcDJvUWpPYWQ1ODQ5Z25BZlcwTjRXenQ3R3Izcm5teElicA?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -10287,23 +10382,6 @@
       "tags": []
     },
     {
-      "id": "coffee-sweets-wire-0996e8df0426",
-      "title": "Starbucks Holiday Drinks 2026: The Full Menu List - Digital Boom",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE44ZE5ZVU84elNTb2RvOUprVFN1Qk5OZlc5U2VLU2ZaVVRYN2tLWGVvVFhVWkVhS1FNOXdOdmliTFBZYjFrWHBuYkhTUEdZMURQOUpRWlFiTkNnaFB4U0plejJJUzl1NXJjM2c?oc=5",
-      "sourceId": "coffee-sweets-wire",
-      "sourceName": "Coffee, Bakery & Sweets Wire",
-      "sourceBadgeColor": "#be185d",
-      "publishedAt": "2026-12-24T17:10:47.000Z",
-      "publishedFormatted": "Dec 24, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "Limited-Time Offer",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Digital Boom • Filed under Starbucks (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "mashed-3f5d1297a84b",
       "title": "Where Does Waffle House Source Its Beef Products From?",
       "url": "https://www.mashed.com/2350857/where-does-waffle-house-source-beef-from/",
@@ -12609,7 +12687,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -63522,6 +63600,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-07024bf5ec25",
+      "title": "Buffalo Wild Wings Is Coming for KFC With 3 New Menu Items - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9wdmJ6NDNHeVVnQkFzNklqM3cxYlFVZ3o5X1otbmV0MWd4VFlyaWZNQlkzVXhsODJFZlNUS1JYMURGQkI1Y0d3ZnZhakEwV05DWlFFQWQ5andMR0kxYjBWcTVFbTNZWlNhWGUwX1NLSXhYSmZV?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-09T08:00:00.000Z",
+      "publishedFormatted": "Nov 9, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "Limited-Time Offer",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Allrecipes • Filed under KFC (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-2d12c166589b",
       "title": "Burger King Copied Domino's 2009 Comeback Strategy. Then Sales of 1 Menu Item Jumped 35 Percent - Inc.com",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaElidDBIOS1lUG93X3F6YmlMNk1PNzVyc2EwT0JSRTVURERNa2ZMVGZ4MXNIT1NzU09BRW52ZEFqeWJpNFNTZjQ1VUVCMjlUclZCMHNBd05abTlKdVBGQ0ZGMjJnUl9wQ1NTZkpXa2owU2lRMjM0STlOdlhmVHU4dm4ta1N1cnh2OU5Wdm5IWjhQMlVGeEdVQzZ4TGlJZw?oc=5",
@@ -63646,23 +63741,6 @@
       "type": "Review",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "chicken-wings-wire-07024bf5ec25",
-      "title": "Buffalo Wild Wings Is Coming for KFC With 3 New Menu Items - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9wdmJ6NDNHeVVnQkFzNklqM3cxYlFVZ3o5X1otbmV0MWd4VFlyaWZNQlkzVXhsODJFZlNUS1JYMURGQkI1Y0d3ZnZhakEwV05DWlFFQWQ5andMR0kxYjBWcTVFbTNZWlNhWGUwX1NLSXhYSmZV?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "publishedFormatted": "Nov 9, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "Limited-Time Offer",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Allrecipes • Filed under KFC (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
