@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2027-01-01T09:18:17.786Z",
-  "totalItems": 3738,
+  "lastSyncedAt": "2027-01-01T12:17:57.859Z",
+  "totalItems": 3751,
   "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "id": "burger-taco-wire",
@@ -146,7 +146,7 @@
       "url": "https://news.google.com/rss/search?q=(%22PopUp+Bagels%22+OR+%22Insomnia+Cookies%22+OR+%22Dirty+Dough%22+OR+%22Salt+%26+Straw%22+OR+%22Jeni%27s%22+OR+%22Van+Leeuwen%22+OR+%22Magnolia+Bakery%22+OR+%22Voodoo+Doughnut%22+OR+%22Sprinkles%22+OR+%22Levain+Bakery%22)+(new+OR+flavor+OR+menu)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 22
+      "count": 20
     },
     {
       "id": "prnewswire-food-drops",
@@ -194,7 +194,7 @@
       "url": "https://www.eatthis.com/feed/",
       "homepage": "https://www.eatthis.com",
       "status": "ok",
-      "count": 0
+      "count": 1
     },
     {
       "id": "delish",
@@ -382,6 +382,211 @@
     }
   ],
   "items": [
+    {
+      "id": "eatthis-db85f88b0092",
+      "title": "5 Restaurant Chains Where You Still Get Warm Bread at No Extra Charge",
+      "url": "https://www.eatthis.com/restaurant-chains-unlimited-warm-rolls-butter/",
+      "sourceId": "eatthis",
+      "sourceName": "Eat This, Not That!",
+      "sourceBadgeColor": "#059669",
+      "publishedAt": "2027-01-01T12:15:52.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Texas Roadhouse",
+      "brandSlug": "texas-roadhouse",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "One of the best parts of going out to dinner happens before your meal even comes. There’s something inviting about being greeted with a basket of warm bread and butter to take the edge off. Although some restaurants choose to charge for bread service, these five restaurant chains know how important it is to keep this hospitable touch going.",
+      "image": "https://www.eatthis.com/wp-content/uploads/sites/4/2026/12/Texas-Roadhouse-rolls.png?strip=all&w=640",
+      "tags": [
+        "Restaurants",
+        "Bread",
+        "Restaurant Chains"
+      ]
+    },
+    {
+      "id": "sporked-c9edebe4fe2f",
+      "title": "Ronald McDonald’s Gone Missing & McDonald’s Customers Want Answers",
+      "url": "https://sporked.com/article/ronald-mcdonald-missing/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T12:04:46.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "It’s time to file an MMR. A Missing Mascot Report. Because Ronald McDonald’s nowhere to be seen. While other fast food restaurants, like Wendy’s, still keep their namesake mascots proudly front and center, in the last couple of years, McDonald’s customers have noticed that its eponymous clown has started to make way more infrequent appearances.",
+      "image": "https://sporked.com/wp-content/uploads/2026/12/NEWS-MCDONALDS-2026_HEADER.jpg",
+      "tags": [
+        "Restaurants",
+        "Fast Food",
+        "Food",
+        "mascot"
+      ]
+    },
+    {
+      "id": "impulsivebuy-074d643946a7",
+      "title": "SPOTTED: Post Hot Cocoa Oreo Puffs Cereal",
+      "url": "https://www.theimpulsivebuy.com/wordpress/2027/01/01/spotted-post-hot-cocoa-oreo-puffs-cereal/",
+      "sourceId": "impulsivebuy",
+      "sourceName": "The Impulsive Buy",
+      "sourceBadgeColor": "#7e22ce",
+      "publishedAt": "2027-01-01T12:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Oreo",
+      "brandSlug": "oreo",
+      "type": "Review",
+      "category": "Cookies & Sweets",
+      "excerpt": "Is this exactly the same cereal as original Oreo Puffs Cereal? It would be funny if it is. (Spotted by Amanda Y at Walmart.)",
+      "image": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/12/posthceopfscer.jpeg?resize=600%2C450&ssl=1",
+      "tags": [
+        "Spotted on Shelves"
+      ]
+    },
+    {
+      "id": "sporked-b051a5430d6a",
+      "title": "KitKat Is Already Ready For Easter ― With A Brand-New Shape",
+      "url": "https://sporked.com/article/kit-kat-bunnies-and-chicks/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T12:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Kit Kat",
+      "brandSlug": "kit-kat",
+      "type": "Limited-Time Offer",
+      "category": "Chips & Crisps",
+      "excerpt": "It’s all change at KitKat. The chocolate brand was busy throughout December, not just on its Holiday Collection (which saw its crispy candy arrive in Santa and Reindeer form ), but also on getting ready for the first few months of 2027.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/NEWS_KITKAT_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Seasonal",
+        "Sweets",
+        "Candy"
+      ]
+    },
+    {
+      "id": "sporked-af806aea1fcb",
+      "title": "Diet Coke’s Getting Romantic With A Valentine’s Bouquet",
+      "url": "https://sporked.com/article/diet-coke-valentines-day-bouquet/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T12:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Coca-Cola",
+      "brandSlug": "coca-cola",
+      "type": "Limited-Time Offer",
+      "category": "Coffee & Drinks",
+      "excerpt": "This year, Diet Coke’s all about love. The drink, which remains the most popular soda in the US to this day, spent the 2026 Valentine’s season focusing more on the return of Diet Coke Cherry than on making a big play for V-Day dominance. This year, though, that’s all changing.",
+      "image": "https://sporked.com/wp-content/uploads/2026/05/NEWS_DIET-COKE-DISSAPPEARS_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Seasonal",
+        "Valentine's Day",
+        "diet coke"
+      ]
+    },
+    {
+      "id": "sporked-21e39920e1e4",
+      "title": "Del Taco’s Just Launched A Taco Bell Mexican Pizza Dupe",
+      "url": "https://sporked.com/article/del-taco-mexican-pizza/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T12:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Taco Bell is clearly very proud of its Mexican Pizza – and honestly? It should be. The tortilla/beef/bean/cheese/sauce fusion dish (yes, it’s a little grand to call it a fusion dish, but it is fusion food, and it is a dish) was a home run for the restaurant when it first brought it out, leading to a permanent return a few years later and a subsequent string…",
+      "image": "https://sporked.com/wp-content/uploads/2022/07/TRADER-JOES-MEXICAN-PIZZA-NEWS_JESSICA-BLOCK_SPORKED_HEADER.jpg",
+      "tags": [
+        "Restaurants",
+        "Fast Food",
+        "Food",
+        "del taco"
+      ]
+    },
+    {
+      "id": "sporked-eac87e228354",
+      "title": "Ben & Jerry’s Is About To Drop A Brand New Flavor",
+      "url": "https://sporked.com/article/ben-and-jerrys-conestellation-sundae/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T12:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Ben & Jerry's",
+      "brandSlug": "ben-and-jerrys",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "While some ice cream brands thrive on putting out new flavors every other week, Ben & Jerry’s isn’t quite of the same mindset. It’s interesting, because you’d think it might be: It thrives on creative mashups and interesting texture-flavor combos, and there’s always been a strong sense of playful creativity at its very core.",
+      "image": "https://sporked.com/wp-content/uploads/2026/05/NEWS_BEN-JERRYS-NEWS_HEADER.jpg",
+      "tags": [
+        "Food",
+        "Frozen",
+        "Ice Cream",
+        "ben & jerry's"
+      ]
+    },
+    {
+      "id": "tastingtable-3b1913dc2c5f",
+      "title": "12 Sides And Entrees I Wish Texas Roadhouse Would Add To The Menu",
+      "url": "https://www.tastingtable.com/2353694/items-texas-roadhouse-should-add-menu/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2027-01-01T11:20:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Texas Roadhouse",
+      "brandSlug": "texas-roadhouse",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "While there's a lot to love on the current menu of Texas Roadhouse, there are certain sides and entrees that could flesh out whatever gaps remain on the menu.",
+      "image": "https://www.tastingtable.com/img/gallery/12-sides-and-entrees-i-wish-texas-roadhouse-would-add-to-the-menu/l-intro-1797929308.jpg",
+      "tags": [
+        "Casual Dining"
+      ]
+    },
+    {
+      "id": "mashed-18b052304d87",
+      "title": "Give Your Starbucks Breakfast Sandwiches A Flavor Upgrade By Ordering A Side Of This Spread",
+      "url": "https://www.mashed.com/2358065/starbucks-breakfast-sandwiches-flavor-upgrade-avocado-spread/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2027-01-01T11:03:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "This side offered at Starbucks is a tasty and convenient way to spruce up your morning breakfast sandwich. It adds richness and moisture while upping protein.",
+      "image": "https://www.mashed.com/img/gallery/give-your-starbucks-breakfast-sandwiches-a-flavor-upgrade-by-ordering-a-side-of-this-spread/l-intro-1798076434.jpg",
+      "tags": [
+        "Starbucks"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-0b5c2b24953f",
+      "title": "Taco Bell Value Menu Grows to 10 Items - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYjFfVUVOWDRaSEhiSVQwbHBPSUhQdEk3REdDUktWbGVGdVVUTFFtVHlVV3dFWE5EMGRsN1hWY2J0NDF0cDRLQ3JySWhyOFdDZ2pQenBld3JFblQ5bGFNWVVCZU5ubUtZYVNtVGdHU191clRQMm1wVEpvSWhsaG5DQ2hFV3RmWVJQcE1aZzVxZENtMVBNaWxxaGwybG1ybHBSTHhwblp3?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2027-01-01T10:28:54.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "News",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Taco Bell (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
     {
       "id": "official-qsr-coffee-press-1747cc22019a",
       "title": "New Year, Free Coffee! Dunkin’ Kicks Off 2027 with One Million Free Coffees Up for Grabs - Dunkin' Donuts",
@@ -758,6 +963,26 @@
       ]
     },
     {
+      "id": "brandeating-a82138f1d6d8",
+      "title": "Starbucks Reveals Its Five Most Viral Beverages of 2026",
+      "url": "https://www.brandeating.com/2026/12/starbucks-most-viral-beverages-2026.html",
+      "sourceId": "brandeating",
+      "sourceName": "Brand Eating",
+      "sourceBadgeColor": "#c2410c",
+      "publishedAt": "2026-12-31T19:00:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "News",
+      "category": "Chips & Crisps",
+      "excerpt": "Starbucks has revealed its five \"most viral\" beverages of 2026, and three are featured on the Starbucks app through January 18, 2027. The drinks you can order through the app include: - Iced Graham Cracker Latte (pictured) - Taking the number one spot, it's an iced latte with brown sugar syrup, honey blend syrups, caramel sauce, brown sugar cream cold foam…",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9ddgQTqr0_LNM8XDfFiHvN1jJx_AFftrnJR44wdBXPOIMiSh-NOGEFqPVK_Cn3_NflNE7G3CZ9Ghh99oyhOaFNVeeducSpN22LnW0HESe0e3ePd06tf7yD438QeoKMmE2Z5ABooqO-fq4L-vso20Zob0o3dUVzrE5frz3WiLTzyW3cNElUBywiGAwulU/w800-h500-p-k-no-nu/Starbucks-Graham-Cracker-Latte.jpg",
+      "tags": [
+        "News",
+        "Starbucks"
+      ]
+    },
+    {
       "id": "sporked-3331b49e6a8f",
       "title": "Oatly Wants You To Know Every Reason To Hate Them",
       "url": "https://sporked.com/article/oatly-wants-you-to-know-every-reason-to-hate-them/",
@@ -989,6 +1214,27 @@
         "Fast Food",
         "Coffee Shops",
         "Food History"
+      ]
+    },
+    {
+      "id": "brandeating-7d59082e413e",
+      "title": "Long John Silver's Offers $6 Chicken Basket",
+      "url": "https://www.brandeating.com/2026/12/long-john-silvers-6-dollar-chicken-basket.html",
+      "sourceId": "brandeating",
+      "sourceName": "Brand Eating",
+      "sourceBadgeColor": "#c2410c",
+      "publishedAt": "2026-12-31T15:00:00.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Long John Silver's",
+      "brandSlug": "long-john-silvers",
+      "type": "Deal",
+      "category": "Chicken & Wings",
+      "excerpt": "Long John Silver's is offering a $6 Chicken Basket deal for a limited time. The discounted meal includes two Chicken Planks, a side, and two hushpuppies. In addition to the $6 Chicken Basket, Long John Silver's continues to serve up its winter menu, which features several comfort foods, including: - Clam Chowder - Creamy chowder with sea clams, potatoes…",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaF7U1SMzpiMPdQDlrFTamSuYnxMe14t8AOXCyJneCshiQQanzSEoxdOoAEQmU92iziqRwydy8vkyRs5XmIRHBA1Rfmi0WmUKhpcayMyID-kHeauq9kkbFppXNsbpOQPyU4RxP65p7WUlhtSv7rk_HFvHTH41jLjrXIaCgxuUW_l93jsHy2HudUdL5MVQ/w800-h500-p-k-no-nu/Long-John-Silvers-6-dollar-Chicken-Basket.jpg",
+      "tags": [
+        "Limited-Time",
+        "Long John Silver's",
+        "News"
       ]
     },
     {
@@ -4824,7 +5070,7 @@
     },
     {
       "id": "pizza-subs-wire-de089f5c2d90",
-      "title": "Restaurant Franchise Owners Are Going Bankrupt Thanks to Inflation, Debt Costs - Bloomberg",
+      "title": "Restaurant Franchise Owners Are Going Bankrupt Thanks to Inflation, Debt Costs - Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNlo1eWtxX2x4MkJJWTRpcTRFN3dNQ3M1OGluMXhwYUl3U2ZTUTdsRTRkc2h0TGJyMEN6NF9MVWpUbkZ3M1pQNVhrSlBlek9icE9POXV1aDdYWHdUanNZd3hLRlU3YTFfLWVLOWpVbk5qYkJCbnBMMEt4TGRma0hYdDJ6ZGlqUWktVlBKdFJmZ1lLNS1YdnRiWC1vM25OZ19Ea3N3NWw1a0cwR0dtU1NoMUZHWC1WYUNXS2Z5cXR1ZlJ4Zw?oc=5",
       "sourceId": "pizza-subs-wire",
       "sourceName": "Pizza & Sub Shops Wire",
@@ -4835,7 +5081,7 @@
       "brandSlug": "industry-wire",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Bloomberg • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Bloomberg.com • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -10128,23 +10374,6 @@
       ]
     },
     {
-      "id": "trader-joes-new-drops-a6d2dc70441e",
-      "title": "Costco Now Has the ‘10/10’ Product That Sold Out at Trader Joe’s - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ndTBQMGpzOEFVTXhIZW1Cd1RoMlJoQ3g3NG5DQXZNNnVkMkdmNklkcV9HNFI3SlRQcUtHWFBtV2pZRHg5TjR3cHZuTVlHSEF5bmxHTm1SY0FHMjRfbFBJa1BhcUpIZUdlN01PWA?oc=5",
-      "sourceId": "trader-joes-new-drops",
-      "sourceName": "Trader Joe's New Product Drops",
-      "sourceBadgeColor": "#047857",
-      "publishedAt": "2026-12-24T16:00:00.000Z",
-      "publishedFormatted": "Dec 24, 2026",
-      "brand": "Costco",
-      "brandSlug": "costco",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Allrecipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "burger-taco-wire-ff397d13f56c",
       "title": "Burger King takes on a menu idea McDonald's failed at - Yahoo Finance Australia",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdGhpMTNsaUN1QlZEUXlGUy1OaGxUWFdreHdMVEhSZS1ncExqWWJBcjJwQ2RXS01jQU85cVh6X3cwTVJOUmhnN2taMWQ0aXBMR0U4U3l0S0JfcXZLaWhzVlBJN19rUjNpY0phNFBvZFY1cjRMSkFIU1hMYzVfekp3UHpB?oc=5",
@@ -10431,6 +10660,23 @@
         "Cooking",
         "Trader Joe's"
       ]
+    },
+    {
+      "id": "trader-joes-new-drops-a6d2dc70441e",
+      "title": "Costco Now Has the ‘10/10’ Product That Sold Out at Trader Joe’s - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ndTBQMGpzOEFVTXhIZW1Cd1RoMlJoQ3g3NG5DQXZNNnVkMkdmNklkcV9HNFI3SlRQcUtHWFBtV2pZRHg5TjR3cHZuTVlHSEF5bmxHTm1SY0FHMjRfbFBJa1BhcUpIZUdlN01PWA?oc=5",
+      "sourceId": "trader-joes-new-drops",
+      "sourceName": "Trader Joe's New Product Drops",
+      "sourceBadgeColor": "#047857",
+      "publishedAt": "2026-12-24T08:00:00.000Z",
+      "publishedFormatted": "Dec 24, 2026",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Allrecipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "chicken-wings-wire-41a67c8360af",
@@ -64458,6 +64704,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-b0790ae8991a",
+      "title": "Fried Chicken & Biscuits in West Columbia, SC | Bojangles 2865 Sunset Blvd, West Columbia, SC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNR3NpbHNaZkpYN2RocDBYNEt3T0xtR2hXajI4eGFIRU9TSWw1ZjJIcmVVQnJGNThUdHdkSFFzbWFrbGRGRUYyb0NYQWJKWTlGWmpwMVNXZUYzcHFlcWExXzJFNGh0SW1TVW1MUmh0MnYxMmdOWmZPS0h2YXpKR1NWUW13M05DdEVLdEdVdFRHT3d3N3FDV0JpM0syMnk2VE45d1RlaF93?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-31T20:15:06.000Z",
+      "publishedFormatted": "Oct 31, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-2fbf0a000e45",
       "title": "Fried Chicken & Biscuits in Ayden, NC | Bojangles 112 NC-102, Ayden, NC - Bojangles",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSW5XRnN3OU0wUFlxbjhvUE1EcnlsUVhqOGJVOGhKZEdqVVhDS0F4SHotajhwODNuYmFpWjZ0c3dmaWkwSERiNW9ZbXRlRHMyN2NZMnRFajhrY0oxSmJKTUw4ZVZXUk9CZkc1WDJ5bzBOV1l5eDF0RG9QUER0eUFwcw?oc=5",
@@ -65336,6 +65599,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-ff70f34d9379",
+      "title": "Fried Chicken & Biscuits in Orange, TX | Bojangles 5000 Interstate 10 W, Orange, TX - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSXduM2pRcmhvY3gtcmNjOUNneEViTDJiT3ZVREZFQ203a29KeGFENGRrUXp2NHJrUXZZWmcwUkp2eDRWZ3pmSjE3R09uT2hydU5Ia2lyQmkzYm9ZZ19nQzI3Z2ZvTXBWNmRMZHJaT2ZNcUFMVkpIcFRITmZ2SGl0NHdvVjNQZVBFQ1ZJVFk2V0RXOUE?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T00:20:33.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "chicken-wings-wire-150ff8d4644e",
       "title": "Fried Chicken & Biscuits in Little River, SC | Bojangles 91 State Hwy 57 N, Little River, SC - Bojangles",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZHRBVkdkWDNVMEh6bWc3b1dNU3pUSWoxNDQ5cFMtV0dmUFliWWtVWHdNMENzM2pHUmpZYnhRZDUySVJYbkxUSDRiRDV2UW1BMXYtM1ZiVllCblA2RWh0THlnZC1CZ0V4MlRGMkVaUXFlUHBPQy1ZWGk0Y3lyZ0ZCQ2lNcE10MTRUcU9MUU5tRXdaQXVhRUxuOF96bXBBcFoyM0E?oc=5",
@@ -65356,23 +65636,6 @@
       "id": "chicken-wings-wire-05d7b5a4fe1d",
       "title": "Fried Chicken & Biscuits in LaFollette, TN | Bojangles 2134 Jacksboro Pike, LaFollette, TN - Bojangles",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQb3IzOFhwajY3VXNoQzhyNFZlRnNfZGl4MFdSeW9XX0FHa0JwLVF4aDlCMTZiWWJZUWlnXzNfd3p4ZVpidHVrUkxUVm15SkJUNHVjczItaDdldDlNX08wRmVNc0VwYklZUFFiNENneDh6cW14Z1RXY0RyUmQ0eUh3Q3I5aF8xdDNVaWpSOERpdEVieVNnSVJV?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-10-30T00:20:33.000Z",
-      "publishedFormatted": "Oct 30, 2026",
-      "brand": "Bojangles",
-      "brandSlug": "bojangles",
-      "type": "News",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "chicken-wings-wire-ff70f34d9379",
-      "title": "Fried Chicken & Biscuits in Orange, TX | Bojangles 5000 Interstate 10 W, Orange, TX - Bojangles",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSXduM2pRcmhvY3gtcmNjOUNneEViTDJiT3ZVREZFQ203a29KeGFENGRrUXp2NHJrUXZZWmcwUkp2eDRWZ3pmSjE3R09uT2hydU5Ia2lyQmkzYm9ZZ19nQzI3Z2ZvTXBWNmRMZHJaT2ZNcUFMVkpIcFRITmZ2SGl0NHdvVjNQZVBFQ1ZJVFk2V0RXOUE?oc=5",
       "sourceId": "chicken-wings-wire",
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
@@ -69689,23 +69952,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-5706b6e13f54",
-      "title": "We Tried Jeni’s Ted Lasso Flavor (And It Didn’t Win Me Over) - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM2tKMVZfTXhCbmFCUTdlUkNuLVhNNlkxcUlhajhmS0VpeDNXRGlDTzhUazJxaDlSbEFFOVp2Z2ZkNXB2Y3VmNm9jc0ItLXRNRTl3eHNpeWp1d2F3SnhwLS0tRENBVTVsdWZiYnhXcGNoVl8xRnRVdDZmUUoyZ0ZhejNiWTVVTWNFaHE3eXl3?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-07-23T07:00:00.000Z",
-      "publishedFormatted": "Jul 23, 2026",
-      "brand": "Jeni's Splendid Ice Creams",
-      "brandSlug": "jenis-ice-cream",
-      "type": "Review",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "international-menu-drops-wire-60227d20be1e",
       "title": "Starbucks Japan adds a new summer Frappuccino to the menu, but is it as refreshing as it looks? - SoraNews24",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMkJSblJBMERkSVRmb1RwQjZHaEtxdTl3TEdnRzFjUWg2bGNEbHNLRjJnZFdzVmc4MVRHOHU3NnBEZEx0ZHBpelVydmROdm5TdVNxbnBIbzdKSGswUXA3MW1zc0EtMDJuc21GZjJ1MFctaHQwSVNxV040UklnVDJVZWRsQkVnWWtyOUhpeFlHcW1JVXp0ckhwR0xZYkc0OGNkckVFTmplemxVeEVYMHI1QVFFUWl3amZUU1ZWOEpKVW1MeVVEZkM40gHMAUFVX3lxTE9sZllpekRYQmpHYjBVczhZUTBtc3VSOGFyaGZDRXJXSjhXM2RkUmo4SUxrdktmNjFZVkpFem56V1hNN2swblJVSTJaQVRzckNaS2xoR3RRdGFzcUFLc0hDOGdfS2Q5eUw4THcySkZILXhFNkt1cGdYcmpRZ2V6Yld1ZnNqSkNLSVZiOEdIY0NoRnJTQ3RPdjBkWU5wOHdvMEg3bTZDYVQ3Qi0wZ0psYlVtU1Fxb2h1dllMNUxiU2V4VHVLR2tfODBjUE1LYw?oc=5",
@@ -69719,6 +69965,23 @@
       "type": "News",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-5706b6e13f54",
+      "title": "We Tried Jeni’s Ted Lasso Flavor (And It Didn’t Win Me Over) - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM2tKMVZfTXhCbmFCUTdlUkNuLVhNNlkxcUlhajhmS0VpeDNXRGlDTzhUazJxaDlSbEFFOVp2Z2ZkNXB2Y3VmNm9jc0ItLXRNRTl3eHNpeWp1d2F3SnhwLS0tRENBVTVsdWZiYnhXcGNoVl8xRnRVdDZmUUoyZ0ZhejNiWTVVTWNFaHE3eXl3?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-07-23T07:00:00.000Z",
+      "publishedFormatted": "Jul 23, 2026",
+      "brand": "Jeni's Splendid Ice Creams",
+      "brandSlug": "jenis-ice-cream",
+      "type": "Review",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -72320,23 +72583,6 @@
       ]
     },
     {
-      "id": "official-qsr-coffee-press-70fcec19b009",
-      "title": "Score a Free Starbucks Coffee on Monday, Feb. 9 - Starbucks",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GWUVBNUJtT1pxWFdza0UteW05WFVuQUdMUFhfS3VKdFB2Q292d25pcS1jTUtsZENKaThvd0VpRjdkY3ZrNUtFLWUwWF9sUDF2aTg3eEpEYw?oc=5",
-      "sourceId": "official-qsr-coffee-press",
-      "sourceName": "Official Fast Food & Coffee Newsrooms",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-02-05T08:00:00.000Z",
-      "publishedFormatted": "Feb 5, 2026",
-      "brand": "Starbucks",
-      "brandSlug": "starbucks",
-      "type": "Deal",
-      "category": "Coffee & Drinks",
-      "excerpt": "Reported by Starbucks • Filed under Starbucks (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-454b115e1fec",
       "title": "I Tasted 25 Costco Bakery Items, These Are the Ones Worth a Membership - Sporked",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wWmFsOUtzd0tSYzBCVEU1bmhCWUEzbUVZdVRuY2RzTlhvSjZIdG43TlZpMUZmTkI1SGtreUl0a3pnQkUyTTVNQ2tUNE5qc2k5SVZyTTNXNzFkY1RKQjdzdGR5YXJWdw?oc=5",
@@ -72350,6 +72596,23 @@
       "type": "News",
       "category": "Cookies & Sweets",
       "excerpt": "Reported by Sporked • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "official-qsr-coffee-press-70fcec19b009",
+      "title": "Score a Free Starbucks Coffee on Monday, Feb. 9 - Starbucks",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5GWUVBNUJtT1pxWFdza0UteW05WFVuQUdMUFhfS3VKdFB2Q292d25pcS1jTUtsZENKaThvd0VpRjdkY3ZrNUtFLWUwWF9sUDF2aTg3eEpEYw?oc=5",
+      "sourceId": "official-qsr-coffee-press",
+      "sourceName": "Official Fast Food & Coffee Newsrooms",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-02-05T08:00:00.000Z",
+      "publishedFormatted": "Feb 5, 2026",
+      "brand": "Starbucks",
+      "brandSlug": "starbucks",
+      "type": "Deal",
+      "category": "Coffee & Drinks",
+      "excerpt": "Reported by Starbucks • Filed under Starbucks (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
