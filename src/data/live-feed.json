@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2027-01-01T17:30:08.507Z",
-  "totalItems": 3763,
+  "lastSyncedAt": "2027-01-01T18:17:55.144Z",
+  "totalItems": 3768,
   "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
@@ -58,7 +58,7 @@
       "url": "https://www.tastingtable.com/feed/",
       "homepage": "https://www.tastingtable.com",
       "status": "ok",
-      "count": 5
+      "count": 6
     },
     {
       "id": "burger-taco-wire",
@@ -250,7 +250,7 @@
       "url": "https://www.thedailymeal.com/feed/",
       "homepage": "https://www.thedailymeal.com",
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     {
       "id": "foodrepublic",
@@ -383,6 +383,66 @@
   ],
   "items": [
     {
+      "id": "impulsivebuy-eec48b1551f6",
+      "title": "SPOTTED: Entenmann’s Chocolatey Covered Strawberry Donut Holes and Strawberry Chocolatey Donuts",
+      "url": "https://www.theimpulsivebuy.com/wordpress/2027/01/01/spotted-entenmanns-chocolatey-covered-strawberry-donut-holes-and-strawberry-chocolatey-donuts/",
+      "sourceId": "impulsivebuy",
+      "sourceName": "The Impulsive Buy",
+      "sourceBadgeColor": "#7e22ce",
+      "publishedAt": "2027-01-01T18:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Review",
+      "category": "Cookies & Sweets",
+      "excerpt": "Buy both if you want to put the holes back into the donuts. (Spotted by Robbie at Walmart.)",
+      "image": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/12/entschtbdonutholes.jpeg?resize=600%2C750&ssl=1",
+      "tags": [
+        "Spotted on Shelves"
+      ]
+    },
+    {
+      "id": "dailymeal-36ce67eb46ab",
+      "title": "The Best Donut From Dunkin' Is An Overlooked Hidden Gem",
+      "url": "https://www.thedailymeal.com/2361197/best-donut-dunkin-hidden-gem/",
+      "sourceId": "dailymeal",
+      "sourceName": "The Daily Meal",
+      "sourceBadgeColor": "#0284c7",
+      "publishedAt": "2027-01-01T17:39:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "Dunkin' may not have donuts in its name anymore, but we still know which one it offers is the best there is, and it may make you rethink your next order.",
+      "image": "https://www.thedailymeal.com/img/gallery/the-best-donut-from-dunkin-is-an-overlooked-hidden-gem/l-intro-1798739614.jpg",
+      "tags": [
+        "Guides",
+        "How-Tos",
+        "Dunkin’"
+      ]
+    },
+    {
+      "id": "mashed-2888b4ef6cd2",
+      "title": "McDonald's Vs Wendy's: Who Has The Better Breakfast?",
+      "url": "https://www.mashed.com/2357389/mcdonalds-vs-wendys-who-has-the-better-breakfast/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2027-01-01T17:23:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "McDonald's",
+      "brandSlug": "mcdonalds",
+      "type": "News",
+      "category": "Breakfast & Diners",
+      "excerpt": "When it comes to starting the day off right, we all know that breakfast is a must-have. Some chains do the first meal of the day better than others.",
+      "image": "https://www.mashed.com/img/gallery/mcdonalds-vs-wendys-who-has-the-better-breakfast/l-intro-1798467245.jpg",
+      "tags": [
+        "McDonald's",
+        "Wendy's"
+      ]
+    },
+    {
       "id": "sporked-cc585dbe7fc5",
       "title": "These Cereal-Inspired Peeps Were Just Spotted At Kroger",
       "url": "https://sporked.com/article/these-cereal-inspired-peeps-were-just-spotted-at-kroger/",
@@ -422,6 +482,26 @@
         "Drink",
         "Fast Food",
         "Valentine's Day"
+      ]
+    },
+    {
+      "id": "tastingtable-c7125e9269ea",
+      "title": "8 Restaurant Chains Known For Unforgettable Roast Beef Sandwiches (Beyond Arby's And Jersey Mike's)",
+      "url": "https://www.tastingtable.com/2357574/restaurant-chains-roast-beef-sandwiches-unforgettable/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2027-01-01T17:20:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Arby's",
+      "brandSlug": "arbys",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "These chains invest hours into making real-deal, freshly sliced roast beef sandwiches that will live rent-free in your head long after you've left.",
+      "image": "https://www.tastingtable.com/img/gallery/8-restaurant-chains-known-for-unforgettable-roast-beef-sandwiches-beyond-arbys-and-jersey-mikes/l-intro-1798471765.jpg",
+      "tags": [
+        "Fast Food",
+        "Casual Dining"
       ]
     },
     {
@@ -1456,6 +1536,23 @@
       ]
     },
     {
+      "id": "burger-taco-wire-1e0b05d73ba1",
+      "title": "Zacks Industry Outlook Highlights Domino's, Shake Shack, Cracker Barrel Old Country and Red Robin Gourmet - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOTDZCVjVsa2g1ekptbUhDaHd6VGZyaEZGdnpFUWdTWWJZNnlrRnJCeXhLUzJCYUxCX3ZBRlE1NFpmQnNQc0VsVmNuQ1dFcHNqWFgyUTJMZ2tlcnhZalNSTDR4THBDZHJmUlVSZXNwc0pqaGlJMXRjdWhSLUJLUFNvcWdqUXVzblB6dmkwRHdwb0pDZzl2c3JsOUxsRkJlYnA5ejUyNVlwOGxrd1hkQ05vc1VmNFJ0ck9pVDNsM3VWUmhpM3BNcWRoTGlzQXZUQmFYWXRrUXNSLVo4TzlpNHZ1Tnlkb3FCS3N3Qk5tcV9peWx4dlhiWDdnQUJqYVVrYVdsQ3dUOXVRU1FpanM?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-31T14:51:35.000Z",
+      "publishedFormatted": "Dec 31, 2026",
+      "brand": "Shake Shack",
+      "brandSlug": "shake-shack",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Shake Shack (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "sporked-715eeb0f8c70",
       "title": "Costco Just Dropped A New Fried Rice With A Trending Flavor",
       "url": "https://sporked.com/article/costco-ajinomoto-black-garlic-fried-rice/",
@@ -1884,23 +1981,6 @@
       "type": "News",
       "category": "Pizza & Italian",
       "excerpt": "Reported by Official Sit-Down, Pizza & Grocery Newsrooms • Filed under Domino's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "diners-casual-wire-25f1f4bae80b",
-      "title": "Zacks Industry Outlook Highlights Domino's, Shake Shack, Cracker Barrel Old Country and Red Robin Gourmet - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOWjZOeURQNG1TSEJ0RmNacUJBWHlzVWNvZDFpV0c4UFZJc0ZFUk03d1ZCNmlsMlphR25Cb0lzVGFMTk5lNzhVeDYxc1VLTUxTcVRZSV9ONGFJVDA0WE1pdVJtT1VSZXJxdDZ3c1JONElXNW01UzBKQnUxeXYzOS1HREdBSmtXdlpxZE9XUmV6YVhtem15OUtCeS1uMGRxYkxUTzhkaDVmYWNxdWp6TEtCbGNIYnlUZFhsYVViNGJaRzVxNmxlamIzRmJheGNkTE9oR2gwSHpjYk5EOGZiQ0NHX2ZQS1Q0ZVl4UEVIaVNXZnc?oc=5",
-      "sourceId": "diners-casual-wire",
-      "sourceName": "Diners, Breakfast & Fast-Casual Wire",
-      "sourceBadgeColor": "#0369a1",
-      "publishedAt": "2026-12-31T07:00:00.000Z",
-      "publishedFormatted": "Dec 31, 2026",
-      "brand": "Shake Shack",
-      "brandSlug": "shake-shack",
-      "type": "News",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by TradingView • Filed under Shake Shack (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -4102,6 +4182,23 @@
       ]
     },
     {
+      "id": "pizza-subs-wire-f04fea8926b6",
+      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu - Here's What's Inside - NewsBreak: Local News & Alerts",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaGwxZXRRMnc2YlBVQU9KN3dLTE5sMFZYTEpBWk5iT1dpdExoRjVTVnBIa096Z2lLNEtpOHQyX0IxSmI4QXYtMTRNbWw4TWptTWdSRDB2aFF2NnJuSFU3NXpvR3pSX3pER2lmcmR4Q2NBYzdKcjFTd0dzWnNleVFvLW1lRXV2d3V1eFlGdzVfa3p6V1B3YjNkSElQLTU3UXBWVXpmR01ITUJrRnZac3liMHVmZ2VPbTNoZ3JtWmZ4S08zVC0wMnRUUE1R?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-29T18:54:18.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Jersey Mike's",
+      "brandSlug": "jersey-mikes",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "sporked-55b71559eadc",
       "title": "New Chicken Could Be Coming To McDonald’s In 2027",
       "url": "https://sporked.com/article/new-chicken-could-be-coming-to-mcdonalds-in-2027/",
@@ -4229,23 +4326,6 @@
       "tags": [
         "Fast Food"
       ]
-    },
-    {
-      "id": "pizza-subs-wire-e8f57555a757",
-      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu — Here's What's Inside - Complex",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBiNEJ3bEJVdXY3dEEyMG5BdnBuaTR1UExIcW10R3NXT1ZXNldPSXpvTUZQaldTZnE4cDhaRlEtbjNmYmhOY2hCWFJrSkNSS0xQRVZkMFZFZkM5S3YxYnFZV1l3alBpMk9MME1oS2dhZUJjZm9tSlpUdDl3?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-29T18:09:30.000Z",
-      "publishedFormatted": "Dec 29, 2026",
-      "brand": "Jersey Mike's",
-      "brandSlug": "jersey-mikes",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by Complex • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
     },
     {
       "id": "impulsivebuy-17e2f1863c5f",
@@ -5305,7 +5385,7 @@
     },
     {
       "id": "pizza-subs-wire-de089f5c2d90",
-      "title": "Restaurant Franchise Owners Are Going Bankrupt Thanks to Inflation, Debt Costs - Bloomberg.com",
+      "title": "Restaurant Franchise Owners Are Going Bankrupt Thanks to Inflation, Debt Costs - Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNlo1eWtxX2x4MkJJWTRpcTRFN3dNQ3M1OGluMXhwYUl3U2ZTUTdsRTRkc2h0TGJyMEN6NF9MVWpUbkZ3M1pQNVhrSlBlek9icE9POXV1aDdYWHdUanNZd3hLRlU3YTFfLWVLOWpVbk5qYkJCbnBMMEt4TGRma0hYdDJ6ZGlqUWktVlBKdFJmZ1lLNS1YdnRiWC1vM25OZ19Ea3N3NWw1a0cwR0dtU1NoMUZHWC1WYUNXS2Z5cXR1ZlJ4Zw?oc=5",
       "sourceId": "pizza-subs-wire",
       "sourceName": "Pizza & Sub Shops Wire",
@@ -5316,7 +5396,7 @@
       "brandSlug": "industry-wire",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Bloomberg.com • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Bloomberg • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -12827,7 +12907,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -63740,23 +63820,6 @@
       "tags": []
     },
     {
-      "id": "chicken-wings-wire-07024bf5ec25",
-      "title": "Buffalo Wild Wings Is Coming for KFC With 3 New Menu Items - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9wdmJ6NDNHeVVnQkFzNklqM3cxYlFVZ3o5X1otbmV0MWd4VFlyaWZNQlkzVXhsODJFZlNUS1JYMURGQkI1Y0d3ZnZhakEwV05DWlFFQWQ5andMR0kxYjBWcTVFbTNZWlNhWGUwX1NLSXhYSmZV?oc=5",
-      "sourceId": "chicken-wings-wire",
-      "sourceName": "Chicken & Wings Chains Wire",
-      "sourceBadgeColor": "#dc2626",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "publishedFormatted": "Nov 9, 2026",
-      "brand": "KFC",
-      "brandSlug": "kfc",
-      "type": "Limited-Time Offer",
-      "category": "Chicken & Wings",
-      "excerpt": "Reported by Allrecipes • Filed under KFC (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-2021d3133640",
       "title": "I Stopped Buying This Freezer Find at Trader Joe’s—Costco’s Version Is Better and Cheaper - Simply Recipes",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1EQ0N0VC1BTzhHeXRHSHlxZUNSY3FYek5GcnNadE42bXJLcUdESzFhS3h6cWxIRC00OHZhMmo0Z0tkcG56eHczV0syVThKOHhudmFoZnE5UkZWQkhUR0M0MnJFUFU5RTRpT1lDbWxEWkdnZEtnQ05jdw?oc=5",
@@ -63770,6 +63833,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Simply Recipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-07024bf5ec25",
+      "title": "Buffalo Wild Wings Is Coming for KFC With 3 New Menu Items - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9wdmJ6NDNHeVVnQkFzNklqM3cxYlFVZ3o5X1otbmV0MWd4VFlyaWZNQlkzVXhsODJFZlNUS1JYMURGQkI1Y0d3ZnZhakEwV05DWlFFQWQ5andMR0kxYjBWcTVFbTNZWlNhWGUwX1NLSXhYSmZV?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-09T08:00:00.000Z",
+      "publishedFormatted": "Nov 9, 2026",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "Limited-Time Offer",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Allrecipes • Filed under KFC (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -64073,7 +64153,7 @@
     },
     {
       "id": "test-markets-spotted-wire-098efbf9e51b",
-      "title": "McDonald's is testing new value bundles after U.S. traffic slips in Q3 - Quartz",
+      "title": "McDonald's is testing new value bundles as U.S. restaurant traffic slips - Quartz",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZSFB3RDRUSWU3Mm1PaWIzc2U0bkk5Sjhfa2RtSzNIU0xDN3F0a0VDbDNrazJsNHFGcFViMEtrRkpmTnhEc1VMLWFlbzBiZkY1T1pXM1dBc2FpUGZEOXg3VU5qMW1XbFB3Y0REUDRuY2pGdkIxT1E?oc=5",
       "sourceId": "test-markets-spotted-wire",
       "sourceName": "Test Markets & Early Sightings Wire",
@@ -65212,6 +65292,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-30T21:04:56.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-7f98b07cb5ef",
+      "title": "Fried Chicken & Biscuits in Louisburg, NC | Bojangles 12 Golden Leaf Dr, Louisburg, NC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPOGxlbHJMaDVFSjdJa1JVeVE5Q3dhWXdaT0pHdHc2MGpvMVpIOFN0bDlKOHU0emQwcWVxZVlqSFFRS2hFOFZ1RnZOUWcyUDd1VlBLUmstUVpzRUppZFlzUUhyRE14QzNuZzBWN1RESUhKaEVWWjgyMWNSaUw1MUs5TXBrS2RIeDUzbTlwTTdFLWpxd0FXZmNzejlfQQ?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T20:31:26.000Z",
       "publishedFormatted": "Oct 30, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
