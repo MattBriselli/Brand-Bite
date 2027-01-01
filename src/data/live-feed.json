@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2027-01-01T15:17:54.537Z",
-  "totalItems": 3755,
+  "lastSyncedAt": "2027-01-01T17:30:08.507Z",
+  "totalItems": 3763,
   "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
@@ -42,7 +42,7 @@
       "url": "https://www.mashed.com/feed/",
       "homepage": "https://www.mashed.com",
       "status": "ok",
-      "count": 7
+      "count": 8
     },
     {
       "id": "nosh",
@@ -162,7 +162,7 @@
       "url": "https://news.google.com/rss/search?q=site:businesswire.com+(restaurant+OR+snack+OR+coffee+OR+pizza+OR+ice+cream)+(limited-time+OR+flavor+OR+menu+OR+launches)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.businesswire.com",
       "status": "ok",
-      "count": 6
+      "count": 5
     },
     {
       "id": "cpg-breakfast-snacks-bevs-wire",
@@ -266,7 +266,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 1
+      "count": 2
     },
     {
       "id": "inspire-brands-press",
@@ -330,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 10
+      "count": 11
     },
     {
       "id": "official-cpg-snacks-press",
@@ -382,6 +382,146 @@
     }
   ],
   "items": [
+    {
+      "id": "sporked-cc585dbe7fc5",
+      "title": "These Cereal-Inspired Peeps Were Just Spotted At Kroger",
+      "url": "https://sporked.com/article/these-cereal-inspired-peeps-were-just-spotted-at-kroger/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T17:22:58.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Review",
+      "category": "Frozen & Grocery",
+      "excerpt": "If you’ve ever bought a box of cereal with marshmallows in it and found yourself picking out the marshmallows (and who hasn’t?), Peeps may have saved you some trouble. Post has been putting marshmallows in Fruity Pebbles for years, and now somebody at Peeps has had the idea to make its marshmallows taste like Fruity Pebbles.",
+      "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f632.png",
+      "tags": [
+        "Food",
+        "Cereal",
+        "Easter"
+      ]
+    },
+    {
+      "id": "sporked-d3a0adb3e570",
+      "title": "Everything On Dunkin’s New Valentine’s Day Menu",
+      "url": "https://sporked.com/article/everything-on-dunkins-new-valentines-day-menu/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T17:20:41.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Dunkin'",
+      "brandSlug": "dunkin",
+      "type": "News",
+      "category": "Coffee & Drinks",
+      "excerpt": "One of the benefits of having a boyfriend is that when I can’t decide between two things on a menu, I have somebody to convince to order the other one. But even with his help, I’m going to need several trips to get through Dunkin’s rumored Valentine’s Day menu.",
+      "image": "https://sporked.com/wp-content/uploads/2026/04/LISTICLE_DUNKIN-SUMMER-MENU-2026_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Fast Food",
+        "Valentine's Day"
+      ]
+    },
+    {
+      "id": "sporked-579035bc3a03",
+      "title": "A Brand New Harry Potter Coffee Mate Flavor Was Just Spotted At Walmart",
+      "url": "https://sporked.com/article/a-brand-new-harry-potter-coffee-mate-flavor-was-just-spotted-at-walmart/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T17:17:16.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "Review",
+      "category": "Coffee & Drinks",
+      "excerpt": "It’s getting to the point where asking somebody if they’ve tried the Harry Potter coffee creamer is about as specific as asking them if they’ve watched Harry Potter. Which one? And we’ve got another one to add to the list. Another creamer, that is.",
+      "image": "https://sporked.com/wp-content/uploads/2025/07/NEWS_COFFEE-MATE-HARRY-POTTER_HEADER.jpg",
+      "tags": [
+        "Drink",
+        "Coffee"
+      ]
+    },
+    {
+      "id": "sporked-49d98244687c",
+      "title": "Culver’s Is Finally Coming To These States",
+      "url": "https://sporked.com/article/culvers-is-finally-coming-to-these-states/",
+      "sourceId": "sporked",
+      "sourceName": "Sporked",
+      "sourceBadgeColor": "#db2777",
+      "publishedAt": "2027-01-01T17:12:24.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Culver's",
+      "brandSlug": "culvers",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "We believe in Culver’s supremacy here at Sporked. Actually, so does the entire country. Culver’s seems to have been inspired to expand into new territory after they were named the number one fast food chain in America. I can understand the thought process there. And I have to say, we simply love to see it happen.",
+      "image": "https://sporked.com/wp-content/uploads/2026/06/NEWS_CULVERS-NEWS-JUNE-2026_HEADER.jpg",
+      "tags": [
+        "Restaurants",
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "chowhound-09a65941ec9c",
+      "title": "Not The Sweet Potato: Turn This Texas Roadhouse Side Into A Drool-Worthy Dessert With A Simple Request",
+      "url": "https://www.chowhound.com/2358192/texas-roadhouse-applesauce-request/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2027-01-01T17:05:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Texas Roadhouse",
+      "brandSlug": "texas-roadhouse",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Texas Roadhouse only has a few desserts (not including the loaded sweet potato), but you can turn this simple side into a tasty sweet treat for just under $5.",
+      "image": "https://www.chowhound.com/img/gallery/not-sweet-potatoes-turn-this-texas-roadhouse-side-into-a-drool-worthy-dessert-with-a-simple-request/l-intro-1798490430.jpg",
+      "tags": [
+        "Restaurants"
+      ]
+    },
+    {
+      "id": "mashed-b623a66d1084",
+      "title": "The Aldi Bread That's Perfect For Making Top-Notch Grilled Cheese",
+      "url": "https://www.mashed.com/2358201/aldi-bakery-bread-perfect-for-grilled-cheese-specially-selected-bistro-original/",
+      "sourceId": "mashed",
+      "sourceName": "Mashed (Fast Food & Grocery)",
+      "sourceBadgeColor": "#9333ea",
+      "publishedAt": "2027-01-01T17:03:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Aldi",
+      "brandSlug": "aldi",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "This dense loaf of bread is cut in thick slices, and its chewy texture is perfect for making grilled cheese, especially when adding other toppings.",
+      "image": "https://www.mashed.com/img/gallery/the-aldi-bread-thats-perfect-for-making-top-notch-grilled-cheese/l-intro-1798073275.jpg",
+      "tags": [
+        "Aldi",
+        "Cooking"
+      ]
+    },
+    {
+      "id": "impulsivebuy-8b9c6ae53c47",
+      "title": "SPOTTED: Skittles Tropical Splash Gummy Crystals",
+      "url": "https://www.theimpulsivebuy.com/wordpress/2027/01/01/spotted-skittles-tropical-splash-gummy-crystals/",
+      "sourceId": "impulsivebuy",
+      "sourceName": "The Impulsive Buy",
+      "sourceBadgeColor": "#7e22ce",
+      "publishedAt": "2027-01-01T16:00:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Skittles",
+      "brandSlug": "skittles",
+      "type": "Review",
+      "category": "Frozen & Grocery",
+      "excerpt": "This comes in a 12 oz “Sharing Size” and 4.2 oz “Don’t Feel Like Sharing Size.” (Spotted by Robbie at Target and Walmart.)",
+      "image": "https://i0.wp.com/www.theimpulsivebuy.com/wordpress/wp-content/uploads/2026/12/sktrospgumcry1.jpeg?resize=600%2C750&ssl=1",
+      "tags": [
+        "Spotted on Shelves"
+      ]
+    },
     {
       "id": "delish-e2c29c3ae726",
       "title": "Costco Recalls Popular Meatballs Over Possible Foreign Material—Here’s What To Know",
@@ -3962,23 +4102,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-f04fea8926b6",
-      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu - Here's What's Inside - NewsBreak: Local News & Alerts",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaGwxZXRRMnc2YlBVQU9KN3dLTE5sMFZYTEpBWk5iT1dpdExoRjVTVnBIa096Z2lLNEtpOHQyX0IxSmI4QXYtMTRNbWw4TWptTWdSRDB2aFF2NnJuSFU3NXpvR3pSX3pER2lmcmR4Q2NBYzdKcjFTd0dzWnNleVFvLW1lRXV2d3V1eFlGdzVfa3p6V1B3YjNkSElQLTU3UXBWVXpmR01ITUJrRnZac3liMHVmZ2VPbTNoZ3JtWmZ4S08zVC0wMnRUUE1R?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-29T18:54:18.000Z",
-      "publishedFormatted": "Dec 29, 2026",
-      "brand": "Jersey Mike's",
-      "brandSlug": "jersey-mikes",
-      "type": "News",
-      "category": "Burgers & Sandwiches",
-      "excerpt": "Reported by NewsBreak: Local News & Alerts • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "sporked-55b71559eadc",
       "title": "New Chicken Could Be Coming To McDonald’s In 2027",
       "url": "https://sporked.com/article/new-chicken-could-be-coming-to-mcdonalds-in-2027/",
@@ -4106,6 +4229,23 @@
       "tags": [
         "Fast Food"
       ]
+    },
+    {
+      "id": "pizza-subs-wire-e8f57555a757",
+      "title": "Jersey Mike's Just Added a New Sandwich to Its Menu — Here's What's Inside - Complex",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBiNEJ3bEJVdXY3dEEyMG5BdnBuaTR1UExIcW10R3NXT1ZXNldPSXpvTUZQaldTZnE4cDhaRlEtbjNmYmhOY2hCWFJrSkNSS0xQRVZkMFZFZkM5S3YxYnFZV1l3alBpMk9MME1oS2dhZUJjZm9tSlpUdDl3?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-29T18:09:30.000Z",
+      "publishedFormatted": "Dec 29, 2026",
+      "brand": "Jersey Mike's",
+      "brandSlug": "jersey-mikes",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Complex • Filed under Jersey Mike's (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "impulsivebuy-17e2f1863c5f",
@@ -22017,32 +22157,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-b24422371b65",
-      "title": "Subway x Buldak launches spicy menu and goggles in UAE - ContentGrip",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA0OTFJS2dCMzJKUEg3Y3lTMVR5WUZ6SG9ZUXIyaEN5WEdkcW00Wmtqc09EU2F1aTRubkpZSlFlS1RnMTREQnhuR09ONkpWY3VLbmNGa19rYjc2SFR1V19UUVY1UnYzVUk?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-17T15:21:39.000Z",
-      "publishedFormatted": "Dec 17, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by ContentGrip • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": [
-        "Brand Crossover"
-      ],
-      "isCrossover": true,
-      "crossoverBrands": [
-        "Subway"
-      ],
-      "crossoverBrandSlugs": [
-        "subway"
-      ]
-    },
-    {
       "id": "burger-taco-wire-0260b664ede5",
       "title": "Holiday Meals Boost Traffic at Burger King, McDonald’s and Wendy’s - NACS",
       "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQT3RpajZSSlc5UkZVNHlwNFJDSzB6eG9qbXhZMXVtOW43QVNqbzhpWkxxeWV1NlNJRHFPdmVVejBTMTlXT3N1UUlCYXpvQzY1Q2FnWjJaU3gxdTNQNVVuMWdSX3Jrc2htTFZNb2xnSHNRQnQ1M3VsZ1ZPYzBrckJidVphVFV0ZktRX1ZvbjJtd2JpUGQtS3pzNWpKQnVTMi1PeS0xOC1sQ09CZVFvNDl2NHE2RFVWMHY4aTVPdDA3aEFScnJuVXlaekxCQ1BOOGQ0WVFJcnBJWVU2VFJiSnJQbnZ6OHNmTHFhQzZhdFh3?oc=5",
@@ -22697,6 +22811,32 @@
       "excerpt": "Reported by ContentGrip • Filed under Popeyes (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-b24422371b65",
+      "title": "Subway x Buldak launches spicy menu and goggles in UAE - ContentGrip",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA0OTFJS2dCMzJKUEg3Y3lTMVR5WUZ6SG9ZUXIyaEN5WEdkcW00Wmtqc09EU2F1aTRubkpZSlFlS1RnMTREQnhuR09ONkpWY3VLbmNGa19rYjc2SFR1V19UUVY1UnYzVUk?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-17T08:00:00.000Z",
+      "publishedFormatted": "Dec 17, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by ContentGrip • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": [
+        "Brand Crossover"
+      ],
+      "isCrossover": true,
+      "crossoverBrands": [
+        "Subway"
+      ],
+      "crossoverBrandSlugs": [
+        "subway"
+      ]
     },
     {
       "id": "diners-casual-wire-05e1b2b95784",
@@ -40643,6 +40783,23 @@
       "tags": []
     },
     {
+      "id": "pizza-subs-wire-9d0c76b8c1f6",
+      "title": "Final tunnel boring machine arrives for Yonge North Subway Extension - Metrolinx",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPODBZOU9jZ1VhRldlUjZHWW40ZXhLajRqSE1pTm91U053blNtVFJobmY1Nm1RZTF0eHh5MHRHTWhUOGk4b3BoOXhIZ21aVjNUcC1FdkJFejFfWnR0dmV2UEpKWGNSWjdBcDhZR0xDZ3dpbVE3VFdsT2FZMGVmc29EU09xdldDOGtxWlN2d1picER4V0piS0pfSlRnZ0JiUG93MUJmRQ?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "publishedFormatted": "Dec 8, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Limited-Time Offer",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Metrolinx • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "diners-casual-wire-cf647ff02db1",
       "title": "CAVA Is Launching Its Biggest Comeback Menu Ever With Returning Fan Favorites Including Flavored Pita Chips - Parade Magazine",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTDg4OTdDN3d0ZXZHRDBlLTF4WEVFSjdiQ082ai1NdmNWaWhoOGxFT1g3WS1EdHE1U2xlQm51TkJsME44TldUYnN6amMxa1daSXlWZGNwWXpwM3RpMTVrVnNEVjBmcGZiOENzZU9yTFMzamFGRmVyNnZCbWh6N0pPNUlRZV9Nb0Z2dG41MzljaXBFazNxRDNLUE5NTUlFWEN5WGdMYks1VVF4ZVd5N3owQmx0cmYxdmx4eHZnbmVyWHFCMUxqX2RQdS1HOA?oc=5",
@@ -40656,23 +40813,6 @@
       "type": "News",
       "category": "Chips & Crisps",
       "excerpt": "Reported by Parade Magazine • Filed under CAVA (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "pizza-subs-wire-9d0c76b8c1f6",
-      "title": "Final TBM arrives for Yonge North Subway Extension - Metrolinx",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPODBZOU9jZ1VhRldlUjZHWW40ZXhLajRqSE1pTm91U053blNtVFJobmY1Nm1RZTF0eHh5MHRHTWhUOGk4b3BoOXhIZ21aVjNUcC1FdkJFejFfWnR0dmV2UEpKWGNSWjdBcDhZR0xDZ3dpbVE3VFdsT2FZMGVmc29EU09xdldDOGtxWlN2d1picER4V0piS0pfSlRnZ0JiUG93MUJmRQ?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-08T08:00:00.000Z",
-      "publishedFormatted": "Dec 8, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Limited-Time Offer",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Metrolinx • Filed under Subway (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -63617,23 +63757,6 @@
       "tags": []
     },
     {
-      "id": "pizza-subs-wire-2d12c166589b",
-      "title": "Burger King Copied Domino's 2009 Comeback Strategy. Then Sales of 1 Menu Item Jumped 35 Percent - Inc.com",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaElidDBIOS1lUG93X3F6YmlMNk1PNzVyc2EwT0JSRTVURERNa2ZMVGZ4MXNIT1NzU09BRW52ZEFqeWJpNFNTZjQ1VUVCMjlUclZCMHNBd05abTlKdVBGQ0ZGMjJnUl9wQ1NTZkpXa2owU2lRMjM0STlOdlhmVHU4dm4ta1N1cnh2OU5Wdm5IWjhQMlVGeEdVQzZ4TGlJZw?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-11-09T08:00:00.000Z",
-      "publishedFormatted": "Nov 9, 2026",
-      "brand": "Burger King",
-      "brandSlug": "burger-king",
-      "type": "News",
-      "category": "Pizza & Italian",
-      "excerpt": "Reported by Inc.com • Filed under Burger King (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "cult-grocery-snacks-wire-2021d3133640",
       "title": "I Stopped Buying This Freezer Find at Trader Joe’s—Costco’s Version Is Better and Cheaper - Simply Recipes",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1EQ0N0VC1BTzhHeXRHSHlxZUNSY3FYek5GcnNadE42bXJLcUdESzFhS3h6cWxIRC00OHZhMmo0Z0tkcG56eHczV0syVThKOHhudmFoZnE5UkZWQkhUR0M0MnJFUFU5RTRpT1lDbWxEWkdnZEtnQ05jdw?oc=5",
@@ -63647,6 +63770,23 @@
       "type": "News",
       "category": "Frozen & Grocery",
       "excerpt": "Reported by Simply Recipes • Filed under Costco (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-2d12c166589b",
+      "title": "Burger King Copied Domino's 2009 Comeback Strategy. Then Sales of 1 Menu Item Jumped 35 Percent - Inc.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaElidDBIOS1lUG93X3F6YmlMNk1PNzVyc2EwT0JSRTVURERNa2ZMVGZ4MXNIT1NzU09BRW52ZEFqeWJpNFNTZjQ1VUVCMjlUclZCMHNBd05abTlKdVBGQ0ZGMjJnUl9wQ1NTZkpXa2owU2lRMjM0STlOdlhmVHU4dm4ta1N1cnh2OU5Wdm5IWjhQMlVGeEdVQzZ4TGlJZw?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-11-09T08:00:00.000Z",
+      "publishedFormatted": "Nov 9, 2026",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "News",
+      "category": "Pizza & Italian",
+      "excerpt": "Reported by Inc.com • Filed under Burger King (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -63933,7 +64073,7 @@
     },
     {
       "id": "test-markets-spotted-wire-098efbf9e51b",
-      "title": "McDonald's is testing new value bundles as U.S. restaurant traffic slips - Quartz",
+      "title": "McDonald's is testing new value bundles after U.S. traffic slips in Q3 - Quartz",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZSFB3RDRUSWU3Mm1PaWIzc2U0bkk5Sjhfa2RtSzNIU0xDN3F0a0VDbDNrazJsNHFGcFViMEtrRkpmTnhEc1VMLWFlbzBiZkY1T1pXM1dBc2FpUGZEOXg3VU5qMW1XbFB3Y0REUDRuY2pGdkIxT1E?oc=5",
       "sourceId": "test-markets-spotted-wire",
       "sourceName": "Test Markets & Early Sightings Wire",
@@ -64806,6 +64946,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-31T16:58:33.000Z",
+      "publishedFormatted": "Oct 31, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-ec2536293d2d",
+      "title": "Fried Chicken & Biscuits in Pell City, AL | Bojangles 2028 Martin St S, Pell City, AL - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZ1NFRV8yajVNVFBqWUlib0ZFRkxBZDd5Y2dyaDNwOFBjcmdzRmhPeHpDNlZlQVpoSVRQNFZSY05HTU1haG14d1VYcDBEeFFUeGprcjlYNFY1VTFURndlTTZaUi1KcllLUWNQTjhaeHRYWG5jUjc3UkdJa1ZNb2hXNjYtYWtaY0VlNk13?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-31T16:52:08.000Z",
       "publishedFormatted": "Oct 31, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
@@ -71710,23 +71867,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-a6e8715d7ee0",
-      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-04-28T07:00:00.000Z",
-      "publishedFormatted": "Apr 28, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "Deal",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "casual-convenience-coffee-wire-27353d5d7c73",
       "title": "Cava protein strategy leaves Chipotle and Sweetgreen in the dust - thestreet.com",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWDhQMFBXWmNIYUVrcjZBb2E2OWZxMGdjRGRoYk5XVk5KX2U5UUFRdk5OaUNfNFVld1RJVmc4U1NGUDRDUXYyU01TZWdONGRZYk9oTkxsSDdZYndrd0dYYlVhN1A3VjN1elBhYmpJNUZfZU1ualkxN2JuYTRzWFVoMHQtS3V6ZnhPNUhhNnE3b0xac2F3b25SWmU2Ui1wbVBPUlh1Zw?oc=5",
@@ -71740,6 +71880,23 @@
       "type": "News",
       "category": "Tacos & Burritos",
       "excerpt": "Reported by thestreet.com • Filed under Chipotle (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-a6e8715d7ee0",
+      "title": "Subway enters value wars with menu priced under $5 - Restaurant Dive",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTDNINk81U05IRENhNndXaGFjY01nVkpBYjd0NVpnblVwZURNblA0Q1FIaV9BZkhYcS1PT2pYN3QyMFRTNTVWWHNydmpxdF9jVmVHRmhwYlc1WE1pM1dwWjlRUUJBMHpBeEhtUHNyR3d2Y3BVUHE0Y2ZCdktpTzNHMmtsRnRqQk9ONjBXYS1Ob18weXFuSWI0RWNrYw?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-04-28T07:00:00.000Z",
+      "publishedFormatted": "Apr 28, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "Deal",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Restaurant Dive • Filed under Subway (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
