@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2027-01-01T03:17:55.379Z",
-  "totalItems": 3735,
+  "lastSyncedAt": "2027-01-01T06:17:53.938Z",
+  "totalItems": 3737,
   "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
@@ -162,7 +162,7 @@
       "url": "https://news.google.com/rss/search?q=site:businesswire.com+(restaurant+OR+snack+OR+coffee+OR+pizza+OR+ice+cream)+(limited-time+OR+flavor+OR+menu+OR+launches)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://www.businesswire.com",
       "status": "ok",
-      "count": 6
+      "count": 4
     },
     {
       "id": "cpg-breakfast-snacks-bevs-wire",
@@ -330,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 11
+      "count": 9
     },
     {
       "id": "official-cpg-snacks-press",
@@ -382,6 +382,26 @@
     }
   ],
   "items": [
+    {
+      "id": "tastingtable-d04216d7abeb",
+      "title": "Yes, You Can Order Costco Groceries Online Without A Membership — But There's A Catch",
+      "url": "https://www.tastingtable.com/2356745/can-you-buy-costco-groceries-online-without-membership/",
+      "sourceId": "tastingtable",
+      "sourceName": "Tasting Table",
+      "sourceBadgeColor": "#4f46e5",
+      "publishedAt": "2027-01-01T04:40:00.000Z",
+      "publishedFormatted": "Jan 1, 2027",
+      "brand": "Costco",
+      "brandSlug": "costco",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Non-members' Costco grocery haven lies online, nestled beneath a few terms and conditions.",
+      "image": "https://www.tastingtable.com/img/gallery/yes-you-can-order-costco-groceries-online-without-a-membership-but-theres-a-catch/l-intro-1798302694.jpg",
+      "tags": [
+        "Costco",
+        "Shopping Tips"
+      ]
+    },
     {
       "id": "tastingtable-274d25ee242d",
       "title": "Burger King Breakfast Croissan'wiches Get A Tangy Upgrade When You Request This Sauce",
@@ -12326,7 +12346,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -29102,7 +29122,7 @@
     },
     {
       "id": "official-qsr-coffee-press-828bdd0e6118",
-      "title": "Enjoy a Free Holiday Latte at Dunkin’® - Dunkin",
+      "title": "Enjoy a Free Holiday Latte at Dunkin’® - Dunkin' Donuts",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQ1J3M21GUExfbjF5WHkyR3lwVTFVZnVUVzRITjY5OXFUR0tfdWlacWJEcl85eHltYUY0VkZkb0NtRm1CRVQwb0Zaa0hUdHp1alBrYWZNbFpKcHRLbDQ0S2pOWElpaTRkaFl5S3g2UW9Lc3pRel9SLVQ5bmQtUEk3QVJB?oc=5",
       "sourceId": "official-qsr-coffee-press",
       "sourceName": "Official Fast Food & Coffee Newsrooms",
@@ -29113,7 +29133,7 @@
       "brandSlug": "dunkin",
       "type": "Deal",
       "category": "Coffee & Drinks",
-      "excerpt": "Reported by Dunkin • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -33760,6 +33780,23 @@
       "tags": []
     },
     {
+      "id": "burger-taco-wire-3b258c2de2b0",
+      "title": "Taco Bell Quietly Added a New Menu Item—and It’s the Best Fast Food Launch I’ve Tried All Year - Allrecipes",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4zZG1ucHZDUkhsTllkVUVGU0hfSkRUZjlWTWQxRGgwTmVWNnFSdVY3aDItXzh6SlhCUllRRDVxQl8xWVotVV9TdTBuYzJ2N1FMUzRSOHNrT2dUT3M0Xzh6U1JqNTVtYUl5VHp0RW56bUkzaXZZRWF5Sm1PZnAwZw?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2026-12-11T08:00:00.000Z",
+      "publishedFormatted": "Dec 11, 2026",
+      "brand": "Taco Bell",
+      "brandSlug": "taco-bell",
+      "type": "Limited-Time Offer",
+      "category": "Tacos & Burritos",
+      "excerpt": "Reported by Allrecipes • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "rotating-bakeries-scoops-wire-493a3573a23b",
       "title": "Magnolia Bakery announces 3 new Connecticut locations - WTNH.com",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOX09yZnhxcjQwV3RyZERPZ3ZFODlFYjBuOGhfbXR0OVllOExwM1dfd3VSd1Z0Y1daZldDTXl6M3VDUWZKd0VvS3RvYzE5UzFiZkw0WERPN0pqYnIyQk9qa0p3TnI5V3VBLWlhY0EtMVpuYkxhQXhrcXc4SWl0WUpwQWhoaHo1cklmQmF0QXB0NlRTQ1RRTzlv0gGcAUFVX3lxTE9fRVpxc0ZieDVwalBEYWhvUUVGNDY0SWMydDg2UjA1ZUN6dmcxS2tCT0ZlZlpaa2VWUU5NaDE2d3FfdUFOVmNsZWJWWkx3aFYycFNSQWtJVWp0NXIzdlhGNGxjLVpSRGJmeURJQ1VzSldpRVZiNDdIQ1l6aDRHYlA3dTQwYWFWMlA3LUgxQXB4UXA2c3NjSk1EeW9QcA?oc=5",
@@ -33824,23 +33861,6 @@
       "type": "Deal",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by Dunkin' Donuts • Filed under Dunkin' (Deal). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
-      "id": "burger-taco-wire-3b258c2de2b0",
-      "title": "Taco Bell Quietly Added a New Menu Item—and It’s the Best Fast Food Launch I’ve Tried All Year - Allrecipes",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4zZG1ucHZDUkhsTllkVUVGU0hfSkRUZjlWTWQxRGgwTmVWNnFSdVY3aDItXzh6SlhCUllRRDVxQl8xWVotVV9TdTBuYzJ2N1FMUzRSOHNrT2dUT3M0Xzh6U1JqNTVtYUl5VHp0RW56bUkzaXZZRWF5Sm1PZnAwZw?oc=5",
-      "sourceId": "burger-taco-wire",
-      "sourceName": "Burger & Taco Giants Wire",
-      "sourceBadgeColor": "#1d4ed8",
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "publishedFormatted": "Dec 11, 2026",
-      "brand": "Taco Bell",
-      "brandSlug": "taco-bell",
-      "type": "Limited-Time Offer",
-      "category": "Tacos & Burritos",
-      "excerpt": "Reported by Allrecipes • Filed under Taco Bell (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -64125,6 +64145,23 @@
       "tags": []
     },
     {
+      "id": "chicken-wings-wire-4d5d32f68cbe",
+      "title": "Fried Chicken & Biscuits in Burnsville, NC | Bojangles 606 W US Hwy 19 E, Burnsville, NC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdGlIeGpYZ2JtN0JXVUFJaENGUDBxVEplZzRDT2ZpVkw5WXN3eHZvblE5Q1U0SEFoR0NycWtPbkZmeVNsT18xTUJiMHVPU3NDb2tfWExXenYxY3BWcTdwR2VVVWJkQm5PLWRvbDZIanl2MVB3Y216NGxyc3BMSklNaVR0SkxiV1lFc0JyUndXSQ?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-11-02T13:38:12.000Z",
+      "publishedFormatted": "Nov 2, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "papa-johns-press-d4b7d68228d3",
       "title": "Better Just Got Bigger: Papa Johns Canada Introduces New 16-Inch XL Pizza",
       "url": "https://ir.papajohns.com/news-events/news-releases/detail/681/better-just-got-bigger-papa-johns-canada-introduces-new-16-inch-xl-pizza",
@@ -67263,23 +67300,6 @@
       "tags": []
     },
     {
-      "id": "businesswire-food-drops-612b9d2e3b63",
-      "title": "with a Month-Long Bash at MUSEUM OF ICE CREAM, Mixing the Ultimate Cake and Ice Cream Duo - Business Wire",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPTTFlX0N4bGxsbXVEdk93QS1wWkZnY1MxdF9nRktSTnBNRkRHazdJRXhoUG5Zdjh3NmQ3SkJuenJiY0daT0RobHIyR0FUT003MU95eWNaSTQyVTZITDVVYVZPSkxZTm05dnhGdW5mWkFFZUE5LXEzRTVvTzBueU9fUVF3N1l2VkpaendILURfOVloVVQzdTNiY0hlY2dpRnV1VzROLW5yTFJjWkNBTl9jbVMtM0FjTEFwSXg3eFJuNzAxcXV4emFMUHNYZWl6dlAwRTROd1k5aG5EY0I4WG5WdU9OZVpRcE5lTXRMUmhZS1hoYzEzeGFwZUxnMGNEUQ?oc=5",
-      "sourceId": "businesswire-food-drops",
-      "sourceName": "Brand Press Releases Wire",
-      "sourceBadgeColor": "#0f766e",
-      "publishedAt": "2026-09-24T07:00:00.000Z",
-      "publishedFormatted": "Sep 24, 2026",
-      "brand": "Fast-Food & Snack Desk",
-      "brandSlug": "industry-wire",
-      "type": "News",
-      "category": "Cookies & Sweets",
-      "excerpt": "Reported by Business Wire • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "international-menu-drops-wire-56653aea9fcc",
       "title": "Pikachu Latte and Pokémon Tumblers Spark Up Starbucks Japan’s October Menu - DualShockers",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOb0lnVExrdUhFb0RzTjJPdWMzdTJXc21UbmhRRlhDZ0RaZ1FqUkpOcmppb21jYUdCemhnYkF0T2hkZHZmV3hDQmFKNlkwcDQ1clZVTmJKNXN1aFdTLUF1V1o4RnpxQ25xX3kyUTBCdkZodTlXb1BFMmJEUE9CM2dmbWpqUXhDZV9FeS1jSzNKajZ6a1pxOU5MU3NjYlhaWjRDYm5hbA?oc=5",
@@ -67305,6 +67325,23 @@
       "crossoverBrandSlugs": [
         "starbucks"
       ]
+    },
+    {
+      "id": "businesswire-food-drops-612b9d2e3b63",
+      "title": "with a Month-Long Bash at MUSEUM OF ICE CREAM, Mixing the Ultimate Cake and Ice Cream Duo - Business Wire",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPTTFlX0N4bGxsbXVEdk93QS1wWkZnY1MxdF9nRktSTnBNRkRHazdJRXhoUG5Zdjh3NmQ3SkJuenJiY0daT0RobHIyR0FUT003MU95eWNaSTQyVTZITDVVYVZPSkxZTm05dnhGdW5mWkFFZUE5LXEzRTVvTzBueU9fUVF3N1l2VkpaendILURfOVloVVQzdTNiY0hlY2dpRnV1VzROLW5yTFJjWkNBTl9jbVMtM0FjTEFwSXg3eFJuNzAxcXV4emFMUHNYZWl6dlAwRTROd1k5aG5EY0I4WG5WdU9OZVpRcE5lTXRMUmhZS1hoYzEzeGFwZUxnMGNEUQ?oc=5",
+      "sourceId": "businesswire-food-drops",
+      "sourceName": "Brand Press Releases Wire",
+      "sourceBadgeColor": "#0f766e",
+      "publishedAt": "2026-09-24T07:00:00.000Z",
+      "publishedFormatted": "Sep 24, 2026",
+      "brand": "Fast-Food & Snack Desk",
+      "brandSlug": "industry-wire",
+      "type": "News",
+      "category": "Cookies & Sweets",
+      "excerpt": "Reported by Business Wire • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
     },
     {
       "id": "regional-burger-mexican-wire-2531dfc2445d",

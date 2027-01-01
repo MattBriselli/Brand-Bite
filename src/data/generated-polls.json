@@ -1,5 +1,49 @@
 [
   {
+    "id": "matchup-2027-01-01-girl-scout-2027-season-first-box",
+    "kind": "matchup",
+    "badge": "Cookie Season 2027",
+    "question": "2027 Girl Scout Cookie season kicks off Jan 12 — which box are you grabbing first?",
+    "subtitle": "Includes brand-new vegan & gluten-free Sparkables™ (Partake® collab) and Patch Pals™ dog cookies!",
+    "options": [
+      {
+        "id": "sparkables",
+        "label": "NEW Sparkables™ (Vegan, GF & Allergen-Free)",
+        "emoji": "🌈",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "thin-mints",
+        "label": "Thin Mints® (Classic Freezer Staple)",
+        "emoji": "🍫",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "samoas-caramel-delites",
+        "label": "Samoas® / Caramel deLites®",
+        "emoji": "🥥",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "exploremores",
+        "label": "Exploremores™ (Rocky Road Sandwich)",
+        "emoji": "🏔️",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "patch-pals",
+        "label": "NEW Patch Pals™ (Blueberry Dog Cookies!)",
+        "emoji": "🐶",
+        "brandSlug": "girl-scout-cookies"
+      }
+    ],
+    "publishedAt": "2027-01-01T06:17:54.005Z",
+    "publishedFormatted": "Jan 1, 2027",
+    "closesAt": "2027-01-22T23:59:59.000Z",
+    "relatedHref": "/brands/girl-scout-cookies#menu-tracker",
+    "relatedLabel": "2027 Girl Scout Cookie Tracker"
+  },
+  {
     "id": "weekly-2026-12-26-drops",
     "kind": "weekly",
     "badge": "Weekly Poll • Dec 26–Jan 2",
