@@ -154,6 +154,26 @@
   "dailyPosts": [
     {
       "date": "2027-01-01",
+      "slot": "afternoon",
+      "kind": "item",
+      "itemId": "sporked-af806aea1fcb",
+      "brandSlug": "coca-cola",
+      "crossoverBrandSlugs": [],
+      "category": "Coffee & Drinks",
+      "type": "Limited-Time Offer",
+      "trendKey": null,
+      "originalSlug": "coca-cola-diet-coke-valentines-day-bouquet-2027-01-01",
+      "imageUrl": "https://sporked.com/wp-content/uploads/2026/05/NEWS_DIET-COKE-DISSAPPEARS_HEADER.jpg",
+      "label": "Coca-Cola — Diet Coke’s Getting Romantic With A Valentine’s Bouquet",
+      "publishedIds": {
+        "instagram": "18112451831338694",
+        "threads": "18125737391080596",
+        "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n62w4iwglw2t"
+      },
+      "postedAt": "2027-01-01T19:18:50.363Z"
+    },
+    {
+      "date": "2027-01-01",
       "slot": "morning",
       "kind": "item",
       "itemId": "email-drop_mycy3fkm_6efdf263",
@@ -2371,6 +2391,12 @@
       "threads": "17887995510535167",
       "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n62iqhcibc2p",
       "postedAt": "2027-01-01T15:19:22.555Z"
+    },
+    "coca-cola-diet-coke-valentines-day-bouquet-2027-01-01": {
+      "instagram": "18112451831338694",
+      "threads": "18125737391080596",
+      "bluesky": "at://did:plc:u6gf7t5tblffkve5lnynzkzs/app.bsky.feed.post/3n62w4iwglw2t",
+      "postedAt": "2027-01-01T19:18:50.363Z"
     }
   }
 }
