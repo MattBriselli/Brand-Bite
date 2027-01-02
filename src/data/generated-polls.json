@@ -1,5 +1,37 @@
 [
   {
+    "id": "matchup-2027-01-02-girl-scout-baker-name-debate",
+    "kind": "matchup",
+    "badge": "Cookie Debate",
+    "question": "Which Girl Scout Cookie names did you grow up with?",
+    "subtitle": "Every U.S. council uses either Little Brownie Bakers or ABC Bakers — which team is your hometown?",
+    "options": [
+      {
+        "id": "little-brownie",
+        "label": "Samoas®, Tagalongs® & Do-si-dos® (Little Brownie)",
+        "emoji": "🍪",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "abc-bakers",
+        "label": "Caramel deLites®, PB Patties® & Lemonades® (ABC)",
+        "emoji": "🍋",
+        "brandSlug": "girl-scout-cookies"
+      },
+      {
+        "id": "just-point",
+        "label": "I just point at the box color and grab Thin Mints",
+        "emoji": "💚",
+        "brandSlug": "girl-scout-cookies"
+      }
+    ],
+    "publishedAt": "2027-01-02T00:17:54.598Z",
+    "publishedFormatted": "Jan 2, 2027",
+    "closesAt": "2027-01-23T23:59:59.000Z",
+    "relatedHref": "/brands/girl-scout-cookies#menu-tracker",
+    "relatedLabel": "Girl Scout Cookies Tracker"
+  },
+  {
     "id": "matchup-2027-01-01-girl-scout-2027-season-first-box",
     "kind": "matchup",
     "badge": "Cookie Season 2027",
