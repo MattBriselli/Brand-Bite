@@ -8,6 +8,9 @@ import { classifyBrand, classifyCategory, classifyCrossover } from "./sync-feeds
 import { auditPost, computeQualityMetrics } from "./audit-recent-posts.mjs";
 import { trimSeoTitleAtWord } from "./article-reader.mjs";
 import { buildRichPlatformCaptions } from "./social-captions.mjs";
+import { isActionableDropEmail } from "./fetch-drop-emails.mjs";
+import { clampMetaAtWord } from "./queue-buffer.mjs";
+import { formatStoryHeadline } from "./render-story-card.mjs";
 
 // 1. Blind-item negated competitor headlines must NOT bind to negated brands
 {
@@ -25,6 +28,7 @@ for (const title of [
   "Costco Breakfast Sandwich: Starbucks Double-Smoked Bacon Dupe (2026)",
   "Papa Johns Crust Beats Domino's & Pizza Hut (2026): Freshness Wins",
   "Taco Bell Breakfast Quesadilla Bacon: Heavier Than Egg McMuffin (2026)",
+  "Taco Bell Spicy Potato Soft Taco Outshines Doritos Line (2027): Flavor & Price",
   "Aldi and Trader Joe's Holiday Panettone Taste Test",
 ]) {
   const res = classifyCrossover(title);
@@ -192,4 +196,59 @@ for (const title of [
   assert.equal(m.falseCrossoversBlockedOrRepaired, 1);
 }
 
-console.log("✅ Editorial pipeline regression tests passed (8/8 suites).");
+// 9. Onboarding / evergreen loyalty tier-chart emails must be blocked by isActionableDropEmail
+{
+  const starbucksNmo = {
+    subject: "Ways to redeem your Stars",
+    textBody:
+      "Starbucks Rewards members can redeem 25 Stars for $1 off a drink customization, 60 Stars for up to $2 off an order, 100 Stars for brewed coffee or bakery items, and 200 Stars for a handcrafted drink. Green tier earns 1 Star per $1, Gold earns 1.2 Stars per $1, and Reserve earns 1.7 Stars per $1.",
+    images: [
+      "https://cloudassets.starbucks.com/is/image/sbuxcorp/FY26_NMO_Step6_HERO?fmt=png-alpha",
+    ],
+    codes: [],
+    isConfirmation: false,
+    processed: false,
+  };
+  assert.equal(
+    isActionableDropEmail(starbucksNmo),
+    false,
+    "Expected Starbucks NMO onboarding tier email to be filtered out"
+  );
+
+  const realTimedDeal = {
+    subject: "31% off scoops today only at Baskin-Robbins",
+    textBody:
+      "Celebrate the 31st with Baskin-Robbins! Rewards members get 31% off all scoops today only through December 31 in-shop or in the BR App. Excludes waffle cones, toppings, and sundaes.",
+    images: ["https://baskinrobbins.example.com/26_BR_C31_Hero_F.jpg"],
+    codes: [],
+    isConfirmation: false,
+    processed: false,
+  };
+  assert.equal(
+    isActionableDropEmail(realTimedDeal),
+    true,
+    "Expected real timed 31% off deal email to remain actionable"
+  );
+}
+
+// 10. clampMetaAtWord terminates long subtitles at clean clause boundaries without dangling "through…"
+{
+  const clamped = clampMetaAtWord(
+    "Get a plush Diet Coke bouquet with two cans, a heart-shaped sentiment, and roses for $19.99 at Walmart, or try your luck to win one on January 4 through the Diet Coke website.",
+    158
+  );
+  assert.ok(!clamped.endsWith("…"), `Expected complete sentence without ellipsis, got: "${clamped}"`);
+  assert.ok(clamped.length <= 158, `Expected <= 158 chars, got ${clamped.length}`);
+}
+
+// 11. formatStoryHeadline strips (2027) cleanly without leaving "Line :" spacing or SEO suffix junk
+{
+  const headline = formatStoryHeadline(
+    "Taco Bell Spicy Potato Soft Taco Outshines Doritos Line (2027): Flavor & Price",
+    "FOOD NEWS"
+  );
+  assert.ok(!/\s:/.test(headline), `Stray space before colon in Story headline: "${headline}"`);
+  assert.equal(headline, "Taco Bell Spicy Potato Soft Taco Outshines Doritos Line");
+}
+
+console.log("✅ Editorial pipeline regression tests passed (11/11 suites).");

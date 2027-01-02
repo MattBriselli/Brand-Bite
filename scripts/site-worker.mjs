@@ -33,6 +33,10 @@ export default {
       url.pathname = "/reviews/ben-and-jerrys-razz-up-crackling-fudge-ice-cream-2026";
       return Response.redirect(url.toString(), 301);
     }
+    if (normalizedPath === "/reviews/starbucks-rewards-redeem-stars-jan-2027-2027-01-01") {
+      url.pathname = "/brands/starbucks";
+      return Response.redirect(url.toString(), 302);
+    }
 
     const assetResponse = await env.ASSETS.fetch(request);
 

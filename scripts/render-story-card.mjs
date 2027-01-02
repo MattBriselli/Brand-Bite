@@ -74,16 +74,35 @@ function wrapText(text, maxCharsPerLine, maxLines) {
 
 function tidyTruncatedLine(line, maxChars) {
   let out = String(line || "")
-    .replace(/[,:;—–-]+$/, "")
-    .replace(/\s+\b(?:a|an|and|at|by|for|from|in|of|on|or|the|to|with|over|into)$/i, "")
+    .replace(/[,:;—–&-]+$/, "")
+    .replace(/\s+\b(?:a|an|and|at|by|for|from|in|of|on|or|the|to|with|over|into|through)$/i, "")
+    .replace(/[,:;—–&-]+$/, "")
     .trim();
   if (!/[.!?]$/.test(out)) {
     if (out.length + 1 > maxChars) {
-      out = out.slice(0, Math.max(10, maxChars - 1)).replace(/\s+\S*$/, "").trim();
+      out = out.slice(0, Math.max(10, maxChars - 1)).replace(/\s+\S*$/, "").replace(/[,:;—–&-]+$/, "").trim();
     }
     out += "…";
   }
   return out;
+}
+
+export function formatStoryHeadline(title = "", badgeText = "") {
+  let displayTitle = stripEmojiAndControl(title || "");
+  if (badgeText === "THE DAILY BITE") {
+    displayTitle = displayTitle.replace(/^The Daily Bite:\s*/i, "");
+  }
+  // Remove redundant "(2026)" / "(2027)" and fix any stray space before punctuation (e.g. "Line : ")
+  displayTitle = displayTitle
+    .replace(/\s*\(202\d\)/g, "")
+    .replace(/\s+([:,;.!?])/g, "$1")
+    .replace(
+      /:\s*(?:Flavor|Flavors|Price|Prices|Details?|Dates?|Menu|Availability|Review|Guide)(?:\s*(?:&|and)\s*(?:Flavor|Flavors|Price|Prices|Details?|Dates?|Menu|Availability|Review|Guide))*\s*$/i,
+      ""
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+  return displayTitle;
 }
 
 function pickBadgeLabel({ type, isCrossover, title, brand }) {
@@ -194,19 +213,15 @@ export async function renderStoryCard({
     cleanBrand = stripEmojiAndControl(category).toUpperCase().slice(0, 34);
   }
 
-  // Clean headline: strip redundant "(2026)" or "The Daily Bite: " prefix when eyebrow already shows it
-  let displayTitle = stripEmojiAndControl(title || "");
-  if (badgeText === "THE DAILY BITE") {
-    displayTitle = displayTitle.replace(/^The Daily Bite:\s*/i, "");
-  }
-  displayTitle = displayTitle.replace(/\s*\(202\d\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  // Clean headline: strip redundant "(2026)" / trailing SEO suffixes & fix punctuation spacing
+  const displayTitle = formatStoryHeadline(title, badgeText);
 
   const headlineLines = wrapText(displayTitle, 26, 3);
   const summarySource =
     stripEmojiAndControl(subtitle) ||
     stripEmojiAndControl(quickFacts?.dietaryNote) ||
     "Full flavor lineup, prices, and official brand links now live on BrandBite.";
-  const summaryLines = wrapText(summarySource, 50, 3);
+  const summaryLines = wrapText(summarySource, 48, 4);
   const chips = buildStoryChips(quickFacts, `${displayTitle} ${summarySource}`);
 
   // Magazine-cover 9:16 layout (Eater / Complex / Infatuation editorial style):

@@ -37,7 +37,7 @@ const DAIRY_FREE_MENTION_RE = /\b(dairy[- ]free|oat\s*milk|plant[- ]based|non[- 
 const RETROSPECTIVE_RE =
   /\bevery\s+new\s+menu\s+item\b|\beverything\s+.*\bdropped\s+in\s+20\d{2}\b|\byear\s+in\s+review\b/i;
 const FAKE_CROSSOVER_TITLE_RE =
-  /\b(vs\.?|versus|beats?|tops?|outperforms?|prefers?|prefer|dupe|knockoff|copycat|heavier than|cheaper than|better than|tastier|not\s+(?:starbucks|dunkin|mcdonald|wendy|costco|aldi|trader joe)|among\s+(?:boomers|millennials|gen\s*z)|taste test)\b/i;
+  /\b(vs\.?|versus|beats?|tops?|outperforms?|outshines?|eclipses?|crushes?|trounces?|bests?|surpasses?|dethrones?|wins?\s+over|prefers?|prefer|dupe|knockoff|copycat|heavier than|cheaper than|better than|tastier|not\s+(?:starbucks|dunkin|mcdonald|wendy|costco|aldi|trader joe)|among\s+(?:boomers|millennials|gen\s*z)|ranks?\s+no\.?\s*\d|taste test)\b/i;
 const IMAGE_BRAND_TOKENS = [
   { token: "starbucks", re: /starbucks/i },
   { token: "mcdonalds", re: /mcdonald/i },

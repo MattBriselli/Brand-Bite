@@ -26,6 +26,17 @@ const WELCOME_OR_TRANSACTIONAL_RE =
 const GENERIC_APP_OR_LOYALTY_AD_RE =
   /\b(download (?:the|our) .{0,30}app|get the .{0,25}app|make the most of your perks|easiest way to .{0,30}rewards|earn (?:crowns|points|stars|rewards)\b.{0,45}\b(?:find deals|redeem free food)|join .{0,25}rewards|unlock .{0,25}perks|with the .{0,20}app!?)\b/i;
 
+// Evergreen loyalty tier / redemption-chart onboarding emails (e.g. Starbucks NMO Step 6:
+// "Redeem 25 Stars for $1 off, 60 Stars for $2 off... Green / Gold / Reserve")
+const LOYALTY_TIER_EXPLAINER_RE =
+  /\b(redeem\s+\d+\s+(?:stars|points|crowns|rewards?)\s+for\b|earn\s+\d+(?:\.\d+)?\s+(?:stars|points|crowns)\s+per\s+\$1\b|how\s+to\s+(?:earn|redeem)\s+(?:your\s+)?(?:stars|points|rewards)\b|(?:green|gold|reserve|silver|platinum)\s+(?:tier|status|level)\b.{0,80}\b(?:stars|points|birthday)|starbucks\s+rewards\s+tiers?)\b/i;
+
+const ONBOARDING_ASSET_URL_RE =
+  /(?:^|[/_-])(?:nmo[_-]?step\d*|new[_-]?member[_-]?onboarding|onboarding[_-]?step|welcome[_-]?step\d*)(?:[/_.-]|$)/i;
+
+const TIMED_LOYALTY_EVENT_RE =
+  /\b(double\s+(?:star|point)s?\s+day|bonus\s+(?:star|point)s?\s+(?:today|through|until|when|this)|limited[- ]time|today\s+only|this\s+week\s+only|ends\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}\/\d{1,2})|bogo|buy\s+one[, ]+(?:and\s+)?get\s+one|\d{1,2}%\s*off)\b/i;
+
 const SINGLE_USE_CODE_CONTEXT_RE =
   /\b(one[- ]time|single[- ]use|unique\s+(?:promo\s+)?code|personal\s+code|exclusive\s+to\s+you|just\s+for\s+you|valid\s+for\s+one\s+use|sign[- ]?up\s+(?:code|offer|discount|bonus|reward)|welcome\s+(?:code|offer|discount|gift)|first\s+(?:order|purchase)|new\s+subscribers?\s+only|thanks?\s+for\s+(?:signing\s+up|subscribing|joining)|birthday\s+(?:code|reward|treat))\b/i;
 
@@ -173,6 +184,9 @@ export function isActionableDropEmail(email) {
   if (!subject || rawBody.length < 140) return false;
   if (WELCOME_OR_TRANSACTIONAL_RE.test(subject)) return false;
   if (WELCOME_OR_TRANSACTIONAL_RE.test(rawBody.slice(0, 1800))) return false;
+  if (Array.isArray(email.images) && email.images.some((u) => ONBOARDING_ASSET_URL_RE.test(String(u || "")))) {
+    return false;
+  }
 
   const cleanBody = cleanEmailTextForScreening(rawBody);
   if (cleanBody.length < 100) return false;
@@ -185,6 +199,11 @@ export function isActionableDropEmail(email) {
   const hasCodes = shareable.length > 0;
   const hasConcreteDeal = CONCRETE_DEAL_SIGNAL_RE.test(screened);
   const hasConcreteDrop = CONCRETE_DROP_SIGNAL_RE.test(screened);
+
+  // Reject evergreen loyalty tier / redemption-chart onboarding emails unless tied to a real timed promo/drop
+  if (LOYALTY_TIER_EXPLAINER_RE.test(screened)) {
+    return hasCodes || hasConcreteDrop || TIMED_LOYALTY_EVENT_RE.test(screened);
+  }
 
   // Generic app-download / loyalty-program pitches feel like ads unless they carry a concrete public offer
   if (GENERIC_APP_OR_LOYALTY_AD_RE.test(screened)) {

@@ -239,24 +239,42 @@ function cleanEditorialMeta(text = "") {
     .trim();
 }
 
-function clampMetaAtWord(text = "", maxLen = 158) {
+export function clampMetaAtWord(text = "", maxLen = 158) {
   const clean = cleanEditorialMeta(text);
   if (clean.length <= maxLen) return clean;
   const slice = clean.slice(0, maxLen);
-  // Prefer ending cleanly at a full sentence boundary rather than mid-clause "…"
+  // 1. Prefer ending cleanly at a full sentence boundary rather than mid-clause "…"
   const lastPeriod = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("! "), slice.lastIndexOf("? "));
-  if (lastPeriod >= Math.floor(maxLen * 0.52)) {
+  if (lastPeriod >= Math.floor(maxLen * 0.45)) {
     return slice.slice(0, lastPeriod + 1).trim();
+  }
+  // 2. Otherwise end cleanly at the longest independent clause boundary (e.g. ", or ...", ", while ...", "; ")
+  // before falling back to ", and ..." so Oxford commas aren't split mid-list.
+  const clausePatterns = [
+    /^(.{55,})(?:,\s+(?:or|while|but|plus)\b|;\s+|\s+—\s+)/i,
+    /^(.{65,}),\s+and\b/i,
+  ];
+  for (const pat of clausePatterns) {
+    const clauseMatch = slice.match(pat);
+    if (clauseMatch && clauseMatch[1]) {
+      const candidate = clauseMatch[1].replace(/[\s,;:–—-]+$/g, "").trim();
+      if (candidate.length >= Math.floor(maxLen * 0.45)) {
+        return /[.!?]$/.test(candidate) ? candidate : `${candidate}.`;
+      }
+    }
   }
   const trimmed = clean.slice(0, maxLen - 1);
   const lastSpace = trimmed.lastIndexOf(" ");
   let cut = lastSpace >= Math.floor(maxLen * 0.6) ? trimmed.slice(0, lastSpace) : trimmed;
-  // Never end awkwardly on a dangling conjunction/preposition like ", and…" or "with…"
+  // Never end awkwardly on a dangling conjunction/preposition like ", and…" or "through…"
   let prev = "";
   while (cut !== prev && cut.length > 30) {
     prev = cut;
     cut = cut
-      .replace(/\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|the|to|with|&)$/i, "")
+      .replace(
+        /\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|the|to|with|through|until|via|around|about|before|after|during|without|between|&)$/i,
+        ""
+      )
       .replace(/[\s,;:–—-]+$/g, "")
       .trim();
   }
@@ -1580,7 +1598,7 @@ const CLICKBAIT_COMPARISON_SOURCE_IDS = new Set([
 ]);
 
 const EVERGREEN_COMPARISON_CLICKBAIT_RE =
-  /\b(vs\.?|versus|not\s+(?:starbucks|dunkin|mcdonald|wendy|costco|aldi)|this beloved|the popular\b|among\s+(?:boomers|millennials|gen\s*z)|why your (?:local\s+)?\w+\s+doesn't|heavier than|beats?\b|tops?\b|taste test|which\s+(?:chain|has the better|is tastier)|hack\b)\b/i;
+  /\b(vs\.?|versus|not\s+(?:starbucks|dunkin|mcdonald|wendy|costco|aldi)|this beloved|the popular\b|among\s+(?:boomers|millennials|gen\s*z)|why your (?:local\s+)?\w+\s+doesn't|heavier than|beats?\b|tops?\b|outshines?\b|eclipses?\b|crushes?\b|trounces?\b|ranks?\s+no\.?\s*\d|ranked\b|ranking\b|one of .{0,30} best|taste test|which\s+(?:chain|has the better|is tastier)|hack\b)\b/i;
 
 function scoreItem(item, { morningPost = null, usedImageUrls = new Set(), nowMs = Date.now() } = {}) {
   let score = 0;
@@ -2482,6 +2500,31 @@ function runPrePublishEditorialGate(article, { backupImageUrls = [] } = {}) {
     }
   }
 
+  // Auto-repair 6: Truncated mid-clause subtitle ("…") -> swap to clean complete sentence
+  if (codes.has("TRUNCATED_SUBTITLE")) {
+    const cleanTldr = cleanEditorialMeta(article.tldr || "");
+    let fixedSubtitle = "";
+    if (cleanTldr.length >= 50 && cleanTldr.length <= 165 && !cleanTldr.endsWith("…")) {
+      fixedSubtitle = /[.!?]$/.test(cleanTldr) ? cleanTldr : `${cleanTldr}.`;
+    } else {
+      const candidate = clampMetaAtWord(String(article.subtitle || "").replace(/…+$/, ""), 158);
+      if (!candidate.endsWith("…")) {
+        fixedSubtitle = candidate;
+      } else {
+        fixedSubtitle = candidate
+          .replace(/…+$/, "")
+          .replace(/\s+(?:a|an|and|at|by|for|from|in|into|of|on|or|the|to|with|through|until|via|&)$/i, "")
+          .replace(/[\s,;:–—-]+$/g, "")
+          .trim() + ".";
+      }
+    }
+    if (fixedSubtitle && !fixedSubtitle.endsWith("…")) {
+      article.subtitle = fixedSubtitle;
+      article.excerpt = fixedSubtitle;
+      repairedCodes.push("TRUNCATED_SUBTITLE");
+    }
+  }
+
   if (repairedCodes.length > 0) {
     report = auditPost(article);
   }
@@ -2934,7 +2977,9 @@ function recordGateEvent(history, event) {
   }
 }
 
-main().catch((err) => {
-  console.error("❌ Buffer automation error:", err.message);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error("❌ Buffer automation error:", err.message);
+    process.exit(1);
+  });
+}

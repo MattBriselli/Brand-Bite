@@ -1148,7 +1148,7 @@ const CROSSOVER_PARTNER_MATCHERS = [
 ];
 
 const NON_CROSSOVER_RE =
-  /\b(menu tracker|new products:|new beverages:|and more\b|better than\b|cheaper than\b|heavier than\b|tastier\b|isn't\b|not\s+(?:starbucks|dunkin|mcdonald|wendy|burger king|taco bell|chipotle|costco|aldi|trader joe|kfc|popeyes|subway|domino|pizza hut)|versus\b|\bvs\.?\b|copies\b|dupe\b|knockoff\b|copycat\b|own version of\b|beats?\b|tops?\b|outperforms?\b|prefers?\b|prefer\b|among\s+(?:boomers|millennials|gen\s*z)|coming for\b|takes aim at\b|going after\b|stock\b|earnings\b|better buy|rivals?\b|roundup|deals on black friday|best fast food|ranking|ranked\b|taste test|digital marketing|in-house)\b/i;
+  /\b(menu tracker|new products:|new beverages:|and more\b|better than\b|cheaper than\b|heavier than\b|tastier\b|isn't\b|not\s+(?:starbucks|dunkin|mcdonald|wendy|burger king|taco bell|chipotle|costco|aldi|trader joe|kfc|popeyes|subway|domino|pizza hut)|versus\b|\bvs\.?\b|copies\b|dupe\b|knockoff\b|copycat\b|own version of\b|beats?\b|tops?\b|outperforms?\b|outshines?\b|eclipses?\b|crushes?\b|trounces?\b|bests?\b|surpasses?\b|dethrones?\b|wins?\s+over\b|prefers?\b|prefer\b|among\s+(?:boomers|millennials|gen\s*z)|coming for\b|takes aim at\b|going after\b|stock\b|earnings\b|better buy|rivals?\b|roundup|deals on black friday|best fast food|ranking|ranked\b|ranks?\s+no\.?\s*\d|taste test|digital marketing|in-house)\b/i;
 
 // Packaged snack/candy/IP brands that genuinely collaborate with chains as ingredients/toppings
 const INGREDIENT_COLLAB_SLUGS = new Set([
