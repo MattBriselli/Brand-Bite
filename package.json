@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "verify": "node scripts/verify-site-integrity.mjs",
+    "test": "node scripts/verify-site-integrity.mjs && node --check workers/sightings-api/worker.mjs && node --test workers/sightings-api/telemetry.test.mjs",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "test:smoke:live": "node scripts/smoke-test.mjs --live",
     "build": "node scripts/verify-site-integrity.mjs && node scripts/build-agent-feeds.mjs && next build",
     "build-agent-feeds": "node scripts/build-agent-feeds.mjs",
     "start": "next start",

@@ -1,0 +1,55 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_live_smoke:
+        description: "Also run live production smoke checks against eatbrandbite.com and api.eatbrandbite.com"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Integrity, Unit Tests, Typecheck & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run site integrity, freshness, pipeline & worker tests
+        run: npm test
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Build static site & agent feeds
+        run: npm run build
+
+      - name: Run static export smoke tests
+        run: npm run test:smoke
+
+      - name: Run live production smoke tests (optional)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.run_live_smoke == 'true'
+        run: npm run test:smoke:live
