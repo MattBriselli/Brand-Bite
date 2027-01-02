@@ -1,6 +1,6 @@
 {
-  "lastSyncedAt": "2027-01-02T06:32:21.518Z",
-  "totalItems": 3787,
+  "lastSyncedAt": "2027-01-02T09:17:57.231Z",
+  "totalItems": 3791,
   "archivedItems": 5,
   "liveRunwayDays": 365,
   "sources": [
@@ -146,7 +146,7 @@
       "url": "https://news.google.com/rss/search?q=(%22PopUp+Bagels%22+OR+%22Insomnia+Cookies%22+OR+%22Dirty+Dough%22+OR+%22Salt+%26+Straw%22+OR+%22Jeni%27s%22+OR+%22Van+Leeuwen%22+OR+%22Magnolia+Bakery%22+OR+%22Voodoo+Doughnut%22+OR+%22Sprinkles%22+OR+%22Levain+Bakery%22)+(new+OR+flavor+OR+menu)&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 22
+      "count": 21
     },
     {
       "id": "prnewswire-food-drops",
@@ -178,8 +178,7 @@
       "url": "https://www.fastfoodpost.com/feed/",
       "homepage": "https://www.fastfoodpost.com",
       "status": "ok",
-      "error": "HTTP 403",
-      "count": 24
+      "count": 10
     },
     {
       "id": "guiltyeats",
@@ -267,7 +266,7 @@
       "url": "https://www.chowhound.com/feed/",
       "homepage": "https://www.chowhound.com",
       "status": "ok",
-      "count": 3
+      "count": 4
     },
     {
       "id": "inspire-brands-press",
@@ -331,7 +330,7 @@
       "url": "https://news.google.com/rss/search?q=(site:about.starbucks.com+OR+site:stories.starbucks.com+OR+site:corporate.mcdonalds.com+OR+site:news.dunkindonuts.com+OR+site:newsroom.chipotle.com+OR+site:tacobell.com/newsroom+OR+site:wendys.com/blog+OR+site:news.popeyes.com+OR+site:bk.com/newsroom)+(menu+OR+flavor+OR+new+OR+launch+OR+holiday+OR+limited+OR+deal+OR+free)+when:30d&hl=en-US&gl=US&ceid=US:en",
       "homepage": "https://news.google.com",
       "status": "ok",
-      "count": 11
+      "count": 12
     },
     {
       "id": "official-cpg-snacks-press",
@@ -383,6 +382,42 @@
     }
   ],
   "items": [
+    {
+      "id": "chowhound-a258fdbfca9e",
+      "title": "Make KFC Chicken Sandwiches 10x Tastier With This French-Style Twist",
+      "url": "https://www.chowhound.com/2318943/kfc-chicken-sandwich-french-style-upgrade/",
+      "sourceId": "chowhound",
+      "sourceName": "Chowhound",
+      "sourceBadgeColor": "#7c3aed",
+      "publishedAt": "2027-01-02T09:05:00.000Z",
+      "publishedFormatted": "Jan 2, 2027",
+      "brand": "KFC",
+      "brandSlug": "kfc",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Elevate your next KFC chicken sandwich to a whole other level of deliciousness by following the French menu's take, the Colonel Original, in just a few steps.",
+      "image": "https://www.chowhound.com/img/gallery/make-kfc-chicken-sandwiches-10x-tastier-with-this-french-style-twist/l-intro-1794922587.jpg",
+      "tags": [
+        "Fast Food"
+      ]
+    },
+    {
+      "id": "burger-taco-wire-c29a45255b01",
+      "title": "Firefighters called to Upstate Burger King - WYFF",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE56ekFrSnkzYmR5QXhkVHB3eUNsWGpwbVFacUpldnp0am5TTktpc1R5X1lVR2cxWUdjLUVGZzR4NUxReUdBSnVhOTdMZndEYjBRWkp1a2J2Y0VaUTN1ZExwRmJIaERhc1BaOGlybEpESllOSjhTWU5V?oc=5",
+      "sourceId": "burger-taco-wire",
+      "sourceName": "Burger & Taco Giants Wire",
+      "sourceBadgeColor": "#1d4ed8",
+      "publishedAt": "2027-01-02T04:23:00.000Z",
+      "publishedFormatted": "Jan 2, 2027",
+      "brand": "Burger King",
+      "brandSlug": "burger-king",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by WYFF • Filed under Burger King (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
     {
       "id": "coffee-sweets-wire-c4c4dabdefe5",
       "title": "What does this Christmas menu at this South Kolkata luxe cafe hold for you? - IndulgExpress",
@@ -4818,9 +4853,9 @@
       "tags": []
     },
     {
-      "id": "burger-taco-wire-325ae726b687",
-      "title": "Arby's is testing out 4 new menu items. But there's a catch. - KGW",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcHlDZVZyeTVSVEtpWG9aNWRaQ2tlSVNmaWk1Q2tkb1NRUTBvMV9xMnBFRWhHUGFka1dsVldNSVNkTkxZbE9xWUEwWDdDR2pzOUtheTNlWUQ0ZWtncGdDdDY0ZG1yeS1EeHFjTm42WngzcU1vaU9FNWZ0eFAyZTlOaGxBa28zamtMOFVoX0k1SmV1MjNrak5MZTdJaVBiTnk4UUZuZWRKZ3RPVzFqQnNNQmgwLXBvb0tJUWtYeg?oc=5",
+      "id": "burger-taco-wire-40b4109bdf46",
+      "title": "Arby's is testing out 4 new menu items. But there's a catch. - 9News",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdUwyTzNueVZKYzRRREh3M01QVkV0VEhxbUlLRjBsS3dCTVdwZmxwRHZSY2xIQzdJVW8xaDRwMThwTnVkY0J6MmYtOVVXT1VWNV96VTBxbWViMWJVdzUxTG5VRU9iOGFfUHBQS3NPZnhJeXNleUtlNzVzVzI1OGk5MDRUTXBSNDZNbnFyeUE5WEFnM29LNWhBWXI3Q2VsS1ZTaF9POWo2VWFWMFdQdjA3VzVlUW5LVlQ2UTBqdndhNA?oc=5",
       "sourceId": "burger-taco-wire",
       "sourceName": "Burger & Taco Giants Wire",
       "sourceBadgeColor": "#1d4ed8",
@@ -4830,7 +4865,7 @@
       "brandSlug": "arbys",
       "type": "Limited-Time Offer",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by KGW • Filed under Arby's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by 9News • Filed under Arby's (Limited-Time Offer). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -5753,7 +5788,7 @@
     },
     {
       "id": "pizza-subs-wire-de089f5c2d90",
-      "title": "Restaurant Franchise Owners Are Going Bankrupt Thanks to Inflation, Debt Costs - Bloomberg.com",
+      "title": "Restaurant Franchise Owners Are Going Bankrupt Thanks to Inflation, Debt Costs - Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNlo1eWtxX2x4MkJJWTRpcTRFN3dNQ3M1OGluMXhwYUl3U2ZTUTdsRTRkc2h0TGJyMEN6NF9MVWpUbkZ3M1pQNVhrSlBlek9icE9POXV1aDdYWHdUanNZd3hLRlU3YTFfLWVLOWpVbk5qYkJCbnBMMEt4TGRma0hYdDJ6ZGlqUWktVlBKdFJmZ1lLNS1YdnRiWC1vM25OZ19Ea3N3NWw1a0cwR0dtU1NoMUZHWC1WYUNXS2Z5cXR1ZlJ4Zw?oc=5",
       "sourceId": "pizza-subs-wire",
       "sourceName": "Pizza & Sub Shops Wire",
@@ -5764,7 +5799,7 @@
       "brandSlug": "industry-wire",
       "type": "News",
       "category": "Frozen & Grocery",
-      "excerpt": "Reported by Bloomberg.com • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "excerpt": "Reported by Bloomberg • Filed under Fast-Food & Snack Desk (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -13275,7 +13310,7 @@
       "brandSlug": "industry-wire",
       "type": "Deal",
       "category": "Frozen & Grocery",
-      "excerpt": "Shareholders allege the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
+      "excerpt": "Shareholders claim the Premier Protein maker artificially inflated its stock price by concealing consumption declines, which the company denies.",
       "image": "https://imgproxy.divecdn.com/RbhDSPRhHf-2X1AXfREODrjwGJHjUGg1-KY1Y82pENU/g:nowe:0:107/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy00ODIzMzgwMDIuanBn.webp",
       "tags": []
     },
@@ -23637,23 +23672,6 @@
       ]
     },
     {
-      "id": "pizza-subs-wire-0fc303823f7f",
-      "title": "Malliotakis Applauds Launch of Operation Safe Passage and Federal Action to Combat Subway Crime - House.gov",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbEVwQll1dWRFM3pYSzlOd3JwTFNmT2RpWXJKU29sb2t6NGdvWFhhandFZUQwX3l0MGJqVWkySHoteDNWZXhzTjlCUnJVMDdlZ0FmdTQ3NnhnaHdNOGdhTmdJaXlWZVdZWlA2OVNLZ0ljMXl0dzQyR0JjeUU2S3pZbHZNR05aeGRLWVhNdzhUOFNRZlJ6dEhvNllLOHg1TzZIQmJySi0yOWhMZnNyMkpROC1tbnVqVHJXNnhfaVJUekRNZEE5OFE?oc=5",
-      "sourceId": "pizza-subs-wire",
-      "sourceName": "Pizza & Sub Shops Wire",
-      "sourceBadgeColor": "#b91c1c",
-      "publishedAt": "2026-12-16T21:49:26.000Z",
-      "publishedFormatted": "Dec 16, 2026",
-      "brand": "Subway",
-      "brandSlug": "subway",
-      "type": "News",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by House.gov • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "burger-taco-wire-3bc7f9a8c671",
       "title": "Wendy's goes retro in a quest to recapture its growth and glory days - The Columbus Dispatch",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUzJnSDZyUWRmRW9YdDNIZ05jbkpTRUdFQ2NrdnEzVGMzYlczSHF5V2NYRlVBalZkOHJ6T0JiUzdsNkRsbWp4SHpPVHY2SXhNOFgtTzBpZXFLZzBQMnJPTldFb2JEWnRiaHhjSkNMajhBdFJhODVseFNmajRTdWNfZkQxb2Q0TGxrRUZKVFFKQXNNbTAtSlNJUW5wV0JzX2tLdS1KS1U5aFhQeFVCcHVjaXk1Sl9FWnJFck1IQlBlakMzRjVvVWFV?oc=5",
@@ -25461,6 +25479,23 @@
       "type": "News",
       "category": "Burgers & Sandwiches",
       "excerpt": "Reported by tandoorikitchen.com.au • Filed under Burger King (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "pizza-subs-wire-0fc303823f7f",
+      "title": "Malliotakis Applauds Launch of Operation Safe Passage and Federal Action to Combat Subway Crime - House.gov",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbEVwQll1dWRFM3pYSzlOd3JwTFNmT2RpWXJKU29sb2t6NGdvWFhhandFZUQwX3l0MGJqVWkySHoteDNWZXhzTjlCUnJVMDdlZ0FmdTQ3NnhnaHdNOGdhTmdJaXlWZVdZWlA2OVNLZ0ljMXl0dzQyR0JjeUU2S3pZbHZNR05aeGRLWVhNdzhUOFNRZlJ6dEhvNllLOHg1TzZIQmJySi0yOWhMZnNyMkpROC1tbnVqVHJXNnhfaVJUekRNZEE5OFE?oc=5",
+      "sourceId": "pizza-subs-wire",
+      "sourceName": "Pizza & Sub Shops Wire",
+      "sourceBadgeColor": "#b91c1c",
+      "publishedAt": "2026-12-16T08:00:00.000Z",
+      "publishedFormatted": "Dec 16, 2026",
+      "brand": "Subway",
+      "brandSlug": "subway",
+      "type": "News",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by House.gov • Filed under Subway (News). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
@@ -63621,6 +63656,23 @@
       "tags": []
     },
     {
+      "id": "rotating-bakeries-scoops-wire-4eada73faef8",
+      "title": "Voodoo Doughnut opens next week with a glazed doughnut hot dog - Time Out Worldwide",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQVkwTWJpTV9DeVZIcG9hcjlWTThjc0Rsa1BMVXpHNHZPWlh1MWFQY2JGeWo2ZnJPMWU3MWdDcjByNWVPeWxURy10RHpCdVdvckl4enA4MjRPQVRSVXFldHF5UnJMVVBjTkYtSXQtZThCQnlMM2RkNWJuS2xhRmMwdGpFMUlCZnpVTFl3QXRZZVZ1bi1YRzFZbmYxMk9mUVRMY3F1SlFWR0hZZw?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-11-13T08:00:00.000Z",
+      "publishedFormatted": "Nov 13, 2026",
+      "brand": "Voodoo Doughnut",
+      "brandSlug": "voodoo-doughnut",
+      "type": "News",
+      "category": "Burgers & Sandwiches",
+      "excerpt": "Reported by Time Out Worldwide • Filed under Voodoo Doughnut (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
       "id": "pizza-subs-wire-dbe1ba0191f4",
       "title": "The Discontinued Jersey Mike's Sub That Customers Want Back On The Menu - Mashed",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQckhfNWp6dDNUbnhBYUk1RUxGN2RMOEdnS3BpV0pVMVhMczRJZVRFdUU3RWxVaHVvVENuSl8xY2lNYUtabE9PcVVGRUkzUWhGUUNsRmJXNnpOM2xMMXA0Q0M1SU0wanRVT29HRE0xTkk1dHdmVks2WXBtN1dNdE1HYl9nYjZOYVFQSVRuVERlMXVRXy1xQnhSRmln?oc=5",
@@ -66255,6 +66307,23 @@
       "sourceName": "Chicken & Wings Chains Wire",
       "sourceBadgeColor": "#dc2626",
       "publishedAt": "2026-10-30T00:57:22.000Z",
+      "publishedFormatted": "Oct 30, 2026",
+      "brand": "Bojangles",
+      "brandSlug": "bojangles",
+      "type": "News",
+      "category": "Chicken & Wings",
+      "excerpt": "Reported by Bojangles • Filed under Bojangles (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "chicken-wings-wire-9d83205a28fe",
+      "title": "Fried Chicken & Biscuits in Newberry, SC | Bojangles 2980 Main St, Newberry, SC - Bojangles",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSHlPdjJfWW5uRnRWUThUV2V0X0RfSEJrU0dSa0cwZVFibTQ0YnIzSmtiUFU0NmYzVTZTYzRWQ0JqZzYtQUxyVDlhdHJlQ3g2d1RncGM0X2pPMFFHSTdHZWJVR0F5a3hnMVpWOTFaLVR0NWxLc2V2MU8yWnBMSndnQVNpaHcxX1RsNG03ZEJqRTJGYUZDdTlCVHln?oc=5",
+      "sourceId": "chicken-wings-wire",
+      "sourceName": "Chicken & Wings Chains Wire",
+      "sourceBadgeColor": "#dc2626",
+      "publishedAt": "2026-10-30T00:41:54.000Z",
       "publishedFormatted": "Oct 30, 2026",
       "brand": "Bojangles",
       "brandSlug": "bojangles",
@@ -70652,23 +70721,6 @@
       "tags": []
     },
     {
-      "id": "rotating-bakeries-scoops-wire-5706b6e13f54",
-      "title": "We Tried Jeni’s Ted Lasso Flavor (And It Didn’t Win Me Over) - Sporked",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM2tKMVZfTXhCbmFCUTdlUkNuLVhNNlkxcUlhajhmS0VpeDNXRGlDTzhUazJxaDlSbEFFOVp2Z2ZkNXB2Y3VmNm9jc0ItLXRNRTl3eHNpeWp1d2F3SnhwLS0tRENBVTVsdWZiYnhXcGNoVl8xRnRVdDZmUUoyZ0ZhejNiWTVVTWNFaHE3eXl3?oc=5",
-      "sourceId": "rotating-bakeries-scoops-wire",
-      "sourceName": "Weekly Bakeries, Bagels & Scoops",
-      "sourceBadgeColor": "#ec4899",
-      "publishedAt": "2026-07-23T07:00:00.000Z",
-      "publishedFormatted": "Jul 23, 2026",
-      "brand": "Jeni's Splendid Ice Creams",
-      "brandSlug": "jenis-ice-cream",
-      "type": "Review",
-      "category": "Frozen & Grocery",
-      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
-      "image": null,
-      "tags": []
-    },
-    {
       "id": "international-menu-drops-wire-60227d20be1e",
       "title": "Starbucks Japan adds a new summer Frappuccino to the menu, but is it as refreshing as it looks? - SoraNews24",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMkJSblJBMERkSVRmb1RwQjZHaEtxdTl3TEdnRzFjUWg2bGNEbHNLRjJnZFdzVmc4MVRHOHU3NnBEZEx0ZHBpelVydmROdm5TdVNxbnBIbzdKSGswUXA3MW1zc0EtMDJuc21GZjJ1MFctaHQwSVNxV040UklnVDJVZWRsQkVnWWtyOUhpeFlHcW1JVXp0ckhwR0xZYkc0OGNkckVFTmplemxVeEVYMHI1QVFFUWl3amZUU1ZWOEpKVW1MeVVEZkM40gHMAUFVX3lxTE9sZllpekRYQmpHYjBVczhZUTBtc3VSOGFyaGZDRXJXSjhXM2RkUmo4SUxrdktmNjFZVkpFem56V1hNN2swblJVSTJaQVRzckNaS2xoR3RRdGFzcUFLc0hDOGdfS2Q5eUw4THcySkZILXhFNkt1cGdYcmpRZ2V6Yld1ZnNqSkNLSVZiOEdIY0NoRnJTQ3RPdjBkWU5wOHdvMEg3bTZDYVQ3Qi0wZ0psYlVtU1Fxb2h1dllMNUxiU2V4VHVLR2tfODBjUE1LYw?oc=5",
@@ -70682,6 +70734,23 @@
       "type": "News",
       "category": "Coffee & Drinks",
       "excerpt": "Reported by SoraNews24 • Filed under Starbucks (News). Open the source article for full menu details, rollout dates, and pricing.",
+      "image": null,
+      "tags": []
+    },
+    {
+      "id": "rotating-bakeries-scoops-wire-5706b6e13f54",
+      "title": "We Tried Jeni’s Ted Lasso Flavor (And It Didn’t Win Me Over) - Sporked",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM2tKMVZfTXhCbmFCUTdlUkNuLVhNNlkxcUlhajhmS0VpeDNXRGlDTzhUazJxaDlSbEFFOVp2Z2ZkNXB2Y3VmNm9jc0ItLXRNRTl3eHNpeWp1d2F3SnhwLS0tRENBVTVsdWZiYnhXcGNoVl8xRnRVdDZmUUoyZ0ZhejNiWTVVTWNFaHE3eXl3?oc=5",
+      "sourceId": "rotating-bakeries-scoops-wire",
+      "sourceName": "Weekly Bakeries, Bagels & Scoops",
+      "sourceBadgeColor": "#ec4899",
+      "publishedAt": "2026-07-23T07:00:00.000Z",
+      "publishedFormatted": "Jul 23, 2026",
+      "brand": "Jeni's Splendid Ice Creams",
+      "brandSlug": "jenis-ice-cream",
+      "type": "Review",
+      "category": "Frozen & Grocery",
+      "excerpt": "Reported by Sporked • Filed under Jeni's Splendid Ice Creams (Review). Open the source article for full menu details, rollout dates, and pricing.",
       "image": null,
       "tags": []
     },
