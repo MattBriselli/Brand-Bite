@@ -37,7 +37,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Generate weekly & evergreen polls if needed
@@ -62,6 +62,10 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "Polls rotated!"
           fi
+
+      - name: Verify site integrity before commit
+        if: steps.poll_diff.outputs.changed == 'true'
+        run: node scripts/verify-site-integrity.mjs
 
       - name: Commit and push updated polls
         if: steps.poll_diff.outputs.changed == 'true'

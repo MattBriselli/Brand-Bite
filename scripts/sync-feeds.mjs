@@ -1510,7 +1510,7 @@ async function fetchSingleSource(source, previousPayload) {
         signal: controller.signal,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) BrandBiteFeedSynthesizer/1.1",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) BrandBite-FeedSynthesizerBot/1.1",
           Accept:
             "application/rss+xml, application/xml, application/json, text/xml, */*",
         },

@@ -70,7 +70,7 @@ export async function renderBrandBitePoster({
     imgBuffer = imageInput;
   } else if (/^https?:\/\//i.test(String(imageInput))) {
     const res = await fetch(String(imageInput), {
-      headers: { "User-Agent": "Mozilla/5.0 BrandBitePoster/1.0" },
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; BrandBite-PosterBot/1.0)" },
     });
     if (!res.ok) throw new Error(`Failed to fetch poster image (${res.status})`);
     imgBuffer = Buffer.from(await res.arrayBuffer());

@@ -372,9 +372,22 @@ export function stripEditorialFiller(value = "") {
     .trim();
 }
 
+const NEGATIVE_PROMO_FILLER_RE =
+  /(?:,\s*|\s+)?\b(?:with\s+)?no\s+(?:verified\s+)?promo\s+codes?\s+(?:available|needed|required|at\s+this\s+time)\b(?:\s+for\s+this\s+(?:deal|offer|promotion))?/gi;
+
+export function stripNegativePromoFiller(value = "") {
+  if (typeof value !== "string" || !value) return "";
+  return value
+    .replace(NEGATIVE_PROMO_FILLER_RE, "")
+    .replace(/,\s*(?=[.;:!?]|$)/g, "")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function stripNutritionCounts(value = "") {
   if (typeof value !== "string" || !value) return "";
-  let out = value
+  let out = stripNegativePromoFiller(value)
     // Remove parentheticals containing only nutrition counts/punctuation
     .replace(/\(([^()]*)\)/g, (match, inner) => {
       const stripped = inner.replace(NUTRITION_COUNT_RE, "").replace(/[,;/\s·–—-]+/g, "").trim();

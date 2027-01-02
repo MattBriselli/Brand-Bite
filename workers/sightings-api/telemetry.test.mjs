@@ -381,3 +381,22 @@ test("Scheduled 09:17 UTC 3h cron dispatches daily CI live smoke alongside sync-
     globalThis.fetch = originalFetch;
   }
 });
+
+test("Internal BrandBite automation User-Agents return 204 with zero D1 writes", async () => {
+  const db = createMockDb();
+  for (const ua of [
+    "BrandBite-Daily-Digest/1.0",
+    "BrandBite-Daily-DigestBot/1.0",
+    "BrandBite-CI-SmokeBot/1.0 (+https://eatbrandbite.com)",
+    "BrandBite-Cloudflare-Cron/1.0",
+    "BrandBite-PollsManifestBot/1.0",
+    "Mozilla/5.0 (compatible; BrandBite-SocialBot/1.0)",
+  ]) {
+    const res = await worker.fetch(
+      makeReq("/telemetry/pageview", { path: "/", authState: "logged_out" }, { ua }),
+      { DB: db }
+    );
+    assert.equal(res.status, 204, `Expected 204 for internal UA "${ua}"`);
+  }
+  assert.equal(db.calls.length, 0, "Internal BrandBite UAs must never write to D1");
+});

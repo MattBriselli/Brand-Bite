@@ -26,7 +26,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Fetch and synthesize feeds
@@ -42,6 +42,10 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "Feed updated!"
           fi
+
+      - name: Verify site integrity before commit
+        if: steps.feed_diff.outputs.changed == 'true'
+        run: node scripts/verify-site-integrity.mjs
 
       - name: Commit and push updated feed
         if: steps.feed_diff.outputs.changed == 'true'

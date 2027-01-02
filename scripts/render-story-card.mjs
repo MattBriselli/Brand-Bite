@@ -150,7 +150,7 @@ async function fetchImageAsDataUri(imageUrl) {
       const res = await fetch(url, {
         signal: controller.signal,
         headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; BrandBiteStoryRenderer/1.0)",
+          "User-Agent": "Mozilla/5.0 (compatible; BrandBite-StoryRendererBot/1.0)",
           Accept: "image/jpeg,image/png,*/*",
         },
       });

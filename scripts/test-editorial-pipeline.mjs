@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { classifyBrand, classifyCategory, classifyCrossover } from "./sync-feeds.mjs";
 import { auditPost, computeQualityMetrics } from "./audit-recent-posts.mjs";
-import { trimSeoTitleAtWord } from "./article-reader.mjs";
+import { stripNegativePromoFiller, trimSeoTitleAtWord } from "./article-reader.mjs";
 import { buildRichPlatformCaptions } from "./social-captions.mjs";
 import { isActionableDropEmail } from "./fetch-drop-emails.mjs";
 import { clampMetaAtWord } from "./queue-buffer.mjs";
@@ -251,4 +251,17 @@ for (const title of [
   assert.equal(headline, "Taco Bell Spicy Potato Soft Taco Outshines Doritos Line");
 }
 
-console.log("✅ Editorial pipeline regression tests passed (11/11 suites).");
+// 12. stripNegativePromoFiller removes "with no verified promo code available" filler cleanly
+{
+  const cleaned1 = stripNegativePromoFiller(
+    "Try the Cheese King sandwich, part of the lineup, with no verified promo code available."
+  );
+  assert.equal(cleaned1, "Try the Cheese King sandwich, part of the lineup.");
+
+  const cleaned2 = stripNegativePromoFiller(
+    "Visit participating stores for perks, with no promo code needed. Standout pick: app ordering."
+  );
+  assert.equal(cleaned2, "Visit participating stores for perks. Standout pick: app ordering.");
+}
+
+console.log("✅ Editorial pipeline regression tests passed (12/12 suites).");

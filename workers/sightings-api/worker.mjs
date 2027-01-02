@@ -4081,7 +4081,7 @@ async function handleArticlePreviewRequest(request, url) {
 }
 
 const TELEMETRY_BOT_UA_REGEX =
-  /bot|crawl|spider|slurp|mediapartners-google|adsbot-google|apis-google|google-read-aloud|google-inspectiontool|google-extended|chatgpt-user|perplexity-user|claude-user|meta-externalagent|anthropic-ai|headlesschrome|playwright|puppeteer|lighthouse|gtmetrix|pingdom|uptimerobot/i;
+  /bot|crawl|spider|slurp|brandbite-|mediapartners-google|adsbot-google|apis-google|google-read-aloud|google-inspectiontool|google-extended|chatgpt-user|perplexity-user|claude-user|meta-externalagent|anthropic-ai|headlesschrome|playwright|puppeteer|lighthouse|gtmetrix|pingdom|uptimerobot/i;
 
 const STATIC_TELEMETRY_PATH_REGEX =
   /^\/(?:_next|api|cdn-cgi)(?:\/|$)|^\/(?:favicon\.ico|robots\.txt|sitemap[^/]*\.xml|manifest\.webmanifest|sw\.js)$|\.(?:js|mjs|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|txt|xml)$/i;
@@ -4793,9 +4793,15 @@ async function getPollsManifest() {
   if (cachedPollsManifest && now - cachedPollsFetchedAt < POLLS_MANIFEST_TTL_MS) {
     return cachedPollsManifest;
   }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
   try {
     const res = await fetch("https://eatbrandbite.com/polls.json", {
-      headers: { Accept: "application/json" },
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "BrandBite-PollsManifestBot/1.0",
+      },
+      signal: controller.signal,
     });
     if (!res.ok) return cachedPollsManifest;
     const data = await res.json();
@@ -4819,6 +4825,8 @@ async function getPollsManifest() {
     return cachedPollsManifest;
   } catch {
     return cachedPollsManifest;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -6453,10 +6461,11 @@ async function buildDailyDigestReport(env) {
         .replace(/\b\w/g, (c) => c.toUpperCase());
     };
     try {
+      const fetchUrl = `${fullUrl}${fullUrl.includes("?") ? "&" : "?"}ignore_analytics=1`;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 3000);
-      const res = await fetch(fullUrl, {
-        headers: { "User-Agent": "BrandBite-Daily-Digest/1.0" },
+      const res = await fetch(fetchUrl, {
+        headers: { "User-Agent": "BrandBite-Daily-DigestBot/1.0" },
         signal: controller.signal,
       });
       clearTimeout(timer);

@@ -36,6 +36,7 @@ import {
   fetchFullArticleText,
   isNonFoodNoise,
   stripEditorialFiller,
+  stripNegativePromoFiller,
   synthesizeRichArticle,
   trimSeoTitleAtWord,
 } from "./article-reader.mjs";
@@ -1414,7 +1415,7 @@ async function extractOgImageFromArticle(articleUrl, usedImageUrls = new Set(), 
       redirect: "follow",
       signal: controller.signal,
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; BrandBite/1.0; +https://eatbrandbite.com)",
+        "User-Agent": "Mozilla/5.0 (compatible; BrandBite-SocialBot/1.0; +https://eatbrandbite.com)",
         Accept: "text/html,application/xhtml+xml",
       },
     });
@@ -1455,7 +1456,7 @@ async function findShopifyProductImage(shopUrl, itemContext, usedImageUrls = new
       const res = await fetch(`${origin}/products.json?limit=20`, {
         signal: controller.signal,
         headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; BrandBite/1.0; +https://eatbrandbite.com)",
+          "User-Agent": "Mozilla/5.0 (compatible; BrandBite-SocialBot/1.0; +https://eatbrandbite.com)",
           Accept: "application/json",
         },
       });
@@ -2523,6 +2524,24 @@ function runPrePublishEditorialGate(article, { backupImageUrls = [] } = {}) {
       article.excerpt = fixedSubtitle;
       repairedCodes.push("TRUNCATED_SUBTITLE");
     }
+  }
+
+  // Auto-repair 7: Negative/missing promo-code filler ("with no promo code available", etc.)
+  if (codes.has("NEGATIVE_INFO_FILLER")) {
+    if (article.subtitle) article.subtitle = stripNegativePromoFiller(article.subtitle);
+    if (article.excerpt) article.excerpt = stripNegativePromoFiller(article.excerpt);
+    if (article.tldr) article.tldr = stripNegativePromoFiller(article.tldr);
+    if (Array.isArray(article.body)) {
+      article.body = article.body.map((p) => stripNegativePromoFiller(p));
+    }
+    if (Array.isArray(article.sections)) {
+      for (const sec of article.sections) {
+        if (Array.isArray(sec?.items)) sec.items = sec.items.map((i) => stripNegativePromoFiller(i));
+        if (Array.isArray(sec?.tryItems)) sec.tryItems = sec.tryItems.map((i) => stripNegativePromoFiller(i));
+        if (Array.isArray(sec?.skipItems)) sec.skipItems = sec.skipItems.map((i) => stripNegativePromoFiller(i));
+      }
+    }
+    repairedCodes.push("NEGATIVE_INFO_FILLER");
   }
 
   if (repairedCodes.length > 0) {

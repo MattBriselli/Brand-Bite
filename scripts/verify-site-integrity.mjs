@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { auditPost } from "./audit-recent-posts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -265,6 +266,14 @@ if (Array.isArray(autoOriginals)) {
     if (o.publishedAt >= "2026-12-01" && /\bJan(?:uary)?\s+2026\b/i.test(o.seoTitle || "")) {
       errors.push(`Stale "Jan 2026" in seoTitle in auto-originals.json (${o.slug}): ${o.seoTitle}`);
     }
+
+    // 6b. Run full editorial auditPost() blocking gate on every auto-original (FAIL severity blocks build/push)
+    const auditRes = auditPost(o);
+    for (const finding of auditRes.findings || []) {
+      if (finding.severity === "FAIL") {
+        errors.push(`Editorial audit FAIL [${finding.code}] on auto-originals.json (${o.slug}): ${finding.msg}`);
+      }
+    }
   }
 }
 
@@ -416,12 +425,110 @@ for (const relDir of scanDirs) {
   }
 }
 
-// 12. Run radar-lifecycle, Freshness Is King unit tests & site-wide zero-orphan freshness audit
+// 12. Published-slug permanence & site-worker redirect target integrity (zero silent 404s)
+const siteWorkerRaw = readText("scripts/site-worker.mjs");
+const trendHistory = readJson("src/data/trend-alerts-history.json");
+const allLiveReviewSlugs = new Set([
+  ...canonicalArticleSlugs,
+  ...(Array.isArray(autoOriginals) ? autoOriginals.map((o) => o?.slug).filter(Boolean) : []),
+]);
+const CORE_STATIC_ROUTES = new Set([
+  "/",
+  "/live",
+  "/deals",
+  "/reviews",
+  "/crossovers",
+  "/specials",
+  "/brands",
+  "/trackers",
+  "/polls",
+  "/taste",
+  "/map",
+  "/about",
+  "/newsletter",
+  "/press",
+  "/privacy",
+]);
+
+if (trendHistory && typeof trendHistory === "object") {
+  const publishedSlugs = new Set();
+  for (const p of trendHistory.dailyPosts || []) {
+    if (p?.originalSlug) publishedSlugs.add(p.originalSlug);
+  }
+  for (const slug of Object.keys(trendHistory.publishedBySlug || {})) {
+    publishedSlugs.add(slug);
+  }
+  for (const slug of publishedSlugs) {
+    if (allLiveReviewSlugs.has(slug)) continue;
+    const hasExplicitRedirect = siteWorkerRaw.includes(`/reviews/${slug}`);
+    const hasPatternRedirect = /^(?:sales-wave|category-blitz-[a-z0-9-]+)-\d{4}-\d{2}-\d{2}$/.test(slug);
+    if (!hasExplicitRedirect && !hasPatternRedirect) {
+      errors.push(
+        `Orphaned published slug "${slug}" in trend-alerts-history.json (deleted without a 301/302 redirect in scripts/site-worker.mjs)`
+      );
+    }
+  }
+}
+
+for (const m of siteWorkerRaw.matchAll(/url\.pathname\s*=\s*"([^"]+)"/g)) {
+  const target = m[1];
+  if (CORE_STATIC_ROUTES.has(target)) continue;
+  const brandMatch = target.match(/^\/brands\/([a-z0-9-]+)$/);
+  const reviewMatch = target.match(/^\/reviews\/([a-z0-9-]+)$/);
+  if (brandMatch) {
+    if (!canonicalBrandSlugs.has(brandMatch[1])) {
+      errors.push(`Broken redirect target "${target}" in scripts/site-worker.mjs (unknown brand slug)`);
+    }
+  } else if (reviewMatch) {
+    if (!allLiveReviewSlugs.has(reviewMatch[1])) {
+      errors.push(`Broken redirect target "${target}" in scripts/site-worker.mjs (unknown review slug)`);
+    }
+  } else {
+    errors.push(`Unrecognized redirect target "${target}" in scripts/site-worker.mjs`);
+  }
+}
+
+// 13. Internal automation Bot-UA hygiene (every BrandBite* User-Agent token must match Worker bot filter)
+const INTERNAL_BOT_UA_RE = /bot|crawl|spider|brandbite-/i;
+const uaScanFiles = [
+  "workers/sightings-api/worker.mjs",
+  ...fs
+    .readdirSync(path.join(ROOT, "scripts"))
+    .filter((f) => f.endsWith(".mjs"))
+    .map((f) => `scripts/${f}`),
+];
+for (const rel of uaScanFiles) {
+  const src = readText(rel);
+  const foundUAs = new Set();
+  for (const m of src.matchAll(/["']User-Agent["']\s*:\s*["']([^"']*BrandBite[^"']*)["']/gi)) {
+    foundUAs.add(m[1]);
+  }
+  for (const m of src.matchAll(/["']([^"']*\bBrandBite[A-Za-z0-9_-]*\/\d+(?:\.\d+)*[^"']*)["']/g)) {
+    foundUAs.add(m[1]);
+  }
+  for (const uaVal of foundUAs) {
+    if (!INTERNAL_BOT_UA_RE.test(uaVal)) {
+      errors.push(
+        `Internal User-Agent "${uaVal}" in ${rel} does not match bot filter (use "BrandBite-...Bot/1.0" to avoid telemetry pollution)`
+      );
+    }
+  }
+}
+
+// 14. Run radar-lifecycle, Freshness Is King, editorial pipeline, site-worker & zero-orphan freshness tests
 const { execFileSync } = await import("node:child_process");
+try {
+  execFileSync(process.execPath, ["--check", path.join(ROOT, "scripts/site-worker.mjs")], {
+    stdio: "pipe",
+  });
+} catch (err) {
+  errors.push(`scripts/site-worker.mjs syntax check failed: ${err?.stderr?.toString()?.trim() || err?.message}`);
+}
 for (const testScript of [
   "scripts/test-radar-lifecycle.mjs",
   "scripts/test-freshness.mjs",
   "scripts/test-editorial-pipeline.mjs",
+  "scripts/test-site-worker.mjs",
   "scripts/audit-site-freshness.mjs",
 ]) {
   try {
