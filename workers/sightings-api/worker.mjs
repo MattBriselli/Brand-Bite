@@ -5607,48 +5607,70 @@ export default {
     };
 
     const target = CRON_TO_WORKFLOW[event.cron] || { workflow: "sync-feeds.yml" };
-    const workflowFile = target.workflow;
-    const dispatchBody = target.inputs
-      ? { ref: "main", inputs: target.inputs }
-      : { ref: "main" };
 
-    const res = await fetch(
-      `https://api.github.com/repos/MattBriselli/Brand-Bite/actions/workflows/${workflowFile}/dispatches`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: "application/vnd.github+json",
-          "User-Agent": "BrandBite-Cloudflare-Cron/1.0",
-          "X-GitHub-Api-Version": "2022-11-28",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(dispatchBody),
+    const dispatchWorkflow = async (workflowFile, inputs) => {
+      const dispatchBody = inputs ? { ref: "main", inputs } : { ref: "main" };
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      let res;
+      try {
+        res = await fetch(
+          `https://api.github.com/repos/MattBriselli/Brand-Bite/actions/workflows/${workflowFile}/dispatches`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "User-Agent": "BrandBite-Cloudflare-Cron/1.0",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(dispatchBody),
+            signal: controller.signal,
+          }
+        );
+      } finally {
+        clearTimeout(timeoutId);
       }
-    );
 
-    if (!res.ok) {
-      const errText = await res.text().catch(() => "");
-      console.error(
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.error(
+          JSON.stringify({
+            message: "cron_dispatch_failed",
+            cron: event.cron,
+            workflow: workflowFile,
+            status: res.status,
+            body: errText.slice(0, 300),
+          })
+        );
+        throw new Error(`GitHub workflow_dispatch (${workflowFile}) failed: HTTP ${res.status}`);
+      }
+
+      console.log(
         JSON.stringify({
-          message: "cron_dispatch_failed",
+          message: "cron_dispatch_ok",
           cron: event.cron,
           workflow: workflowFile,
-          status: res.status,
-          body: errText.slice(0, 300),
+          scheduledTime: new Date(event.scheduledTime).toISOString(),
         })
       );
-      throw new Error(`GitHub workflow_dispatch (${workflowFile}) failed: HTTP ${res.status}`);
-    }
+    };
 
-    console.log(
-      JSON.stringify({
-        message: "cron_dispatch_ok",
-        cron: event.cron,
-        workflow: workflowFile,
-        scheduledTime: new Date(event.scheduledTime).toISOString(),
-      })
-    );
+    await dispatchWorkflow(target.workflow, target.inputs);
+
+    // Daily full CI + live production smoke check at 09:17 UTC (4:17 AM EST / 5:17 AM EDT),
+    // 3 hours before the 12:17 UTC Daily Digest so any failure surfaces in the morning email.
+    // Piggybacks on the existing 3h cron to consume zero additional Cloudflare cron slots.
+    if (event.cron === "17 */3 * * *" && utcHour === 9) {
+      try {
+        await dispatchWorkflow("ci.yml", { run_live_smoke: "true" });
+      } catch (ciErr) {
+        console.error(
+          JSON.stringify({ message: "daily_ci_smoke_dispatch_failed", error: String(ciErr) })
+        );
+      }
+    }
   },
 
   /**

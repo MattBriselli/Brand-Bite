@@ -352,3 +352,32 @@ test("bb_owner=1 cookie classifies logged_out pageviews as owner and drops event
   assert.equal(outRes.status, 204);
   assert.equal(dbOutbound.calls.length, 0);
 });
+
+test("Scheduled 09:17 UTC 3h cron dispatches daily CI live smoke alongside sync-feeds", async () => {
+  const originalFetch = globalThis.fetch;
+  const dispatched = [];
+  globalThis.fetch = async (url, init) => {
+    dispatched.push({ url: String(url), body: JSON.parse(init?.body || "{}") });
+    return new Response(null, { status: 204 });
+  };
+  try {
+    await worker.scheduled(
+      { cron: "17 */3 * * *", scheduledTime: Date.UTC(2027, 0, 2, 9, 17, 0) },
+      { GH_WORKFLOW_TOKEN: "test-token" }
+    );
+    assert.equal(dispatched.length, 2);
+    assert.match(dispatched[0].url, /\/actions\/workflows\/sync-feeds\.yml\/dispatches$/);
+    assert.match(dispatched[1].url, /\/actions\/workflows\/ci\.yml\/dispatches$/);
+    assert.deepEqual(dispatched[1].body, { ref: "main", inputs: { run_live_smoke: "true" } });
+
+    dispatched.length = 0;
+    await worker.scheduled(
+      { cron: "17 */3 * * *", scheduledTime: Date.UTC(2027, 0, 2, 15, 17, 0) },
+      { GH_WORKFLOW_TOKEN: "test-token" }
+    );
+    assert.equal(dispatched.length, 1);
+    assert.match(dispatched[0].url, /\/actions\/workflows\/sync-feeds\.yml\/dispatches$/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
